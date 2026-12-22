@@ -11,7 +11,7 @@ import {
   School,
   ScrollText
 } from 'lucide-react'
-import logo from '../../../../../../resources/logo.svg'
+import logo from '../../../../../../resources/epsilonkit-mark.svg'
 import { DiscordIcon } from '../../icons/DiscordIcon'
 import { useAppStore } from '@/store/index'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
@@ -220,7 +220,7 @@ export function HelpMenuItems({
       {innerSeparator}
       <DropdownMenuItem onSelect={onRestartOrca} disabled={isRestartingOrca}>
         <RotateCw className="size-3.5" />
-        {t('auto.components.sidebar.SidebarSettingsHelpMenu.ad3d3ed7f1', 'Restart Orca')}
+        {t('auto.components.sidebar.SidebarSettingsHelpMenu.ad3d3ed7f1', 'Restart EpsilonKit')}
       </DropdownMenuItem>
     </>
   )

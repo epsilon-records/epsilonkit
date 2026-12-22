@@ -31,7 +31,7 @@ export function AgentSurfaceStep({
 }: AgentSurfaceStepProps) {
   const t = useTranslate()
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 p-2">
       <RadioGroup
         aria-label={t('components.onboarding.flow.stepTooltip.agentSurface', 'Chat or Terminal')}
         value={agentSurface}
@@ -142,13 +142,13 @@ function SurfaceOption({
         </div>
       </div>
       <div className="flex flex-1 flex-col gap-1.5 px-5 pt-4 pb-5">
-        <div className="flex items-center gap-2 text-sm font-medium text-foreground">
+        <div className="flex items-center gap-2 text-base font-bold text-foreground">
           <Icon className="size-4 text-muted-foreground" />
           {label}
           {badge ? <Badge variant="secondary">{badge}</Badge> : null}
           <span
             className={cn(
-              'ml-auto grid size-4 shrink-0 place-items-center rounded-full border transition-colors',
+              'ek-choice ml-auto grid size-4 shrink-0 place-items-center rounded-full border transition-colors',
               selected ? 'border-foreground bg-foreground text-background' : 'border-input'
             )}
           >
@@ -156,7 +156,7 @@ function SurfaceOption({
           </span>
         </div>
         <p className="text-xs leading-relaxed text-muted-foreground">{description}</p>
-        {note ? <p className="text-xs leading-relaxed text-muted-foreground/70">{note}</p> : null}
+        {note ? <p className="text-xs leading-relaxed text-muted-foreground">{note}</p> : null}
         {warning ? <p className="text-xs text-status-warning-text">{warning}</p> : null}
       </div>
     </RadioGroupItem>

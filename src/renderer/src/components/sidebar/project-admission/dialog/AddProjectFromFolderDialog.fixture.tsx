@@ -31,3 +31,12 @@ export const longPathOwnershipError = defineFixture({
     }
   }
 })
+
+export const confirmProject = defineFixture({
+  width: 560,
+  store: {
+    activeModal: 'confirm-add-project-from-folder',
+    modalData: { folderPath: '/home/dev/projects/epsilonkit' }
+  },
+  render: () => <AddProjectFromFolderDialog />
+})

@@ -99,7 +99,7 @@ export function Access({
             'If you already allowed Orca, restart it to apply the change.'
           )}{' '}
           <Button variant="link" size="inlineText" onClick={() => void window.api.app.relaunch()}>
-            {t('bots.imessage.restart', 'Restart Orca')}
+            {t('bots.imessage.restart', 'Restart EpsilonKit')}
           </Button>
         </p>
       )}

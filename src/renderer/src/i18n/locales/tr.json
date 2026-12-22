@@ -3460,8 +3460,8 @@
   "menu": {
     "checkForUpdates": "Güncellemeleri Kontrol Et...",
     "settings": "Ayarlar",
-    "exploreOrca": "Orca'yı Keşfet",
-    "gettingStarted": "Orca ile Başlarken",
+    "exploreOrca": "EpsilonKit'yı Keşfet",
+    "gettingStarted": "EpsilonKit ile Başlarken",
     "reportCrash": "Çökme Bildir...",
     "file": "Dosya",
     "exit": "Çıkış",
@@ -3473,7 +3473,7 @@
     "showStatusBar": "Durum Çubuğunu Göster",
     "showTasksButton": "Görevler Düğmesini Göster",
     "showAutomationsButton": "Otomasyonlar Düğmesini Göster",
-    "showMobileButton": "Orca Mobil Düğmesini Göster",
+    "showMobileButton": "EpsilonKit Mobil Düğmesini Göster",
     "showTitlebarAppName": "Başlık Çubuğunda Uygulama Adını Göster",
     "view": "Görünüm",
     "reload": "Yenile",
@@ -3490,9 +3490,9 @@
     "selectAll": "Tümünü Seç",
     "quitAndStopAllSessions": "Tamamen çık…",
     "quitAndStopAllSessionsTooltip": "Çalışan ajanlar da dahil olmak üzere tüm terminal oturumlarını da durdurur. Çık komutu bunları çalışır durumda tutar; böylece Orca bir sonraki açılışta yeniden bağlanır.",
-    "about": "Orca hakkında",
+    "about": "EpsilonKit hakkında",
     "cut": "Kes",
-    "hide": "Orca’yı gizle",
+    "hide": "EpsilonKit’yı gizle",
     "hideOthers": "Diğerlerini gizle",
     "minimize": "Simge durumuna küçült",
     "redo": "Yinele",
@@ -3610,7 +3610,7 @@
       "df1d56bf87": "Çalışma alanı kabuğu bir hatayla karşılaştı.",
       "9e0b441a91": "Sağ kenar çubuğunu aç/kapat",
       "e81217c1b7": "Uygulama Adını Gizle",
-      "5096cbbc86": "Orca",
+      "5096cbbc86": "EpsilonKit",
       "8b0b8eb54f": "Uygulama menüsü",
       "caea5b51b9": "Şimdi yeniden başlat",
       "0a9e810705": "Değişiklikler yeniden başlatana kadar kaydedilmeyecek. Önceki sekmeleriniz diskte güvende.",
@@ -5265,12 +5265,12 @@
       },
       "Landing": {
         "f9eaa9e12d": "Proje ekle",
-        "6ca6ff404e": "ORCA",
-        "520304a067": "Orca logosu",
+        "6ca6ff404e": "EpsilonKit",
+        "520304a067": "EpsilonKit logosu",
         "c1cf168479": "Gizle",
         "00cee697c1": "GitHub hesabınızı bağlamak için bir terminalde \"gh auth login\" komutunu çalıştırın.",
         "9f96d018b7": "GitHub CLI kimlik doğrulaması yapılmamış",
-        "73e1ad4282": "Orca, pull request'leri, sorunları ve kontrolleri göstermek için GitHub CLI'yi (gh) kullanır.",
+        "73e1ad4282": "EpsilonKit, pull request'leri, sorunları ve kontrolleri göstermek için GitHub CLI'yi (gh) kullanır.",
         "5beaef5f9e": "GitHub CLI kurulu değil",
         "b673e7cf1b": "Git, Git projeleri, kaynak kontrolü ve çalışma alanı yönetimi için gereklidir.",
         "e5b7296d9d": "Git kurulu değil",
@@ -8901,7 +8901,7 @@
         "AddProjectFromFolderDialog": {
           "7d1f51678c": "Proje Ekle",
           "7726a16374": "İptal",
-          "046751dbfb": "Bu klasörü ayrı bir Orca projesi olarak ekleyin."
+          "046751dbfb": "Bu klasörü ayrı bir EpsilonKit projesi olarak ekleyin."
         },
         "AddRepoCreateStep": {
           "0ae45b8238": "my-project",
@@ -9323,7 +9323,7 @@
           "80611a8b10": "Ara",
           "0c3395fd32": "Worktree'lerde ve tarayıcı sekmelerinde ara",
           "c86d83b5c3": "Yeni",
-          "1b5c41caee": "Orca Mobile",
+          "1b5c41caee": "EpsilonKit Mobile",
           "f323383e9a": "Otomasyonlar",
           "e7ad3c540d": "Jira görevlerini aç",
           "c39ab10000": "Linear görevlerini aç",
@@ -9348,7 +9348,7 @@
           "selectedProjects_other": "{{count}} proje"
         },
         "SidebarSettingsHelpMenu": {
-          "ad3d3ed7f1": "Orca'yı Yeniden Başlat",
+          "ad3d3ed7f1": "EpsilonKit'yı Yeniden Başlat",
           "29c56f30ee": "Güncellemeleri Kontrol Et",
           "eb9884e55b": "Discord",
           "5687ab246a": "GitHub",
@@ -18609,7 +18609,7 @@
           "yoloPermissionsDescription": "Ajanlar sormadan komut çalıştırır ve dosyaları düzenler; bazıları da korumalı alanlarını atlar. Yalnızca güvendiğiniz projelerde kullanın.",
           "showMoreAgents_other": "{{count}} ajan daha göster →",
           "showMoreAgents_one": "{{count}} ajan daha göster →",
-          "agentNotOnPath": "<agent>{{agent}}</agent> henüz PATH'inizde yok. Orca bunu varsayılan olarak ayarlayacak; istediğiniz zaman kurabilirsiniz.",
+          "agentNotOnPath": "<agent>{{agent}}</agent> henüz PATH'inizde yok. EpsilonKit bunu varsayılan olarak ayarlayacak; istediğiniz zaman kurabilirsiniz.",
           "showMoreAgents": "{{value0}} ajan daha göster →"
         },
         "IntegrationsStep": {
@@ -18638,7 +18638,7 @@
         "NotificationStep": {
           "3bede04483": "Test Bildirimi Gönder",
           "dc897423e1": "Bildirim sesi seç",
-          "0fe570690c": "Orca'nın masaüstü bildirimi gönderildikten sonra çalacağı sesi seçin.",
+          "0fe570690c": "EpsilonKit'nın masaüstü bildirimi gönderildikten sonra çalacağı sesi seçin.",
           "0af746e41f": "Bir ses seçin",
           "e52aacf380": "Bildirim ayarları yükleniyor…",
           "3cd5374e22": "Bildirim ayarları hâlâ yükleniyor",
@@ -18653,13 +18653,13 @@
           "90b5d2e363": "macOS, Orca bildirimlerini iletmiyor"
         },
         "OnboardingFlow": {
-          "1b5e182e9f": "Orca'ya Hoş Geldiniz",
+          "1b5e182e9f": "EpsilonKit'ya Hoş Geldiniz",
           "adaa0aa627": "Onboarding adımı {{value0}}'a git: {{value1}}",
-          "a249f81538": "Orca",
-          "277ba45540": "Orca onboarding",
+          "a249f81538": "EpsilonKit",
+          "277ba45540": "EpsilonKit onboarding",
           "97c42cda00": "Şunlar için GitHub CLI'yi kurun:",
           "ae3b00ca82": "GitHub görevlerini ayarla",
-          "ff92d15436": "Orca, ajanlar işlerini bitirdiğinde veya yardıma ihtiyaç duyduğunda size bildirim gönderecek.",
+          "ff92d15436": "EpsilonKit, ajanlar işlerini bitirdiğinde veya yardıma ihtiyaç duyduğunda size bildirim gönderecek.",
           "b054332836": "Bildirimleri ayarla",
           "f396db9f20": "Kendi evinizdeymiş gibi hissettirin",
           "198b148b3c": "Varsayılan ajanınızı seçin",
@@ -18725,7 +18725,7 @@
           "rightClickMenuDescription": "Sağ tık, terminal menüsünü açar. Menüden veya klavyeden yapıştırın.",
           "loading": "Terminal ayarları yükleniyor...",
           "defaultShell": "Varsayılan kabuk",
-          "defaultShellDescription": "Orca'nın yeni Windows terminal bölmeleri için açacağı kabuğu seçin.",
+          "defaultShellDescription": "EpsilonKit'nın yeni Windows terminal bölmeleri için açacağı kabuğu seçin.",
           "wslDistribution": "WSL Dağıtımı",
           "wslDistributionDescription": "Windows varsayılan dağıtımını kullanın veya belirli bir kurulu dağıtımı seçin.",
           "loadingDistros": "Dağıtımlar yükleniyor",
@@ -18885,7 +18885,7 @@
           "34f878d04f": "{{value0}} cihazını iptal et",
           "94829abdb1": "Eşleştirildi",
           "266c18c105": "Kaldığınız yerden devam etmek için Orca Mobile'ı açın veya başka bir cihaz eşleştirin.",
-          "5410d55d79": "Orca Mobile",
+          "5410d55d79": "EpsilonKit Mobile",
           "10d27b4cba": "Başlayın",
           "da1d5e5ed0": "Şunlarda kullanılabilir",
           "ec0607bf66": "Desteklenen mobil platformlar",
@@ -22992,7 +22992,7 @@
           "pickWhereAgentsOpen": "Yeni ajanların nerede açılacağını seçin."
         },
         "agentTerminal": {
-          "subtitle": "Orca tüm CLI ajanlarıyla çalışır. En sık kullanacağınız ajanı seçin."
+          "subtitle": "EpsilonKit tüm CLI ajanlarıyla çalışır. En sık kullanacağınız ajanı seçin."
         },
         "agentChat": {
           "subtitleShort": "Yeni ajanlar bununla başlar. İstediğiniz zaman Ayarlar bölümünden değiştirebilirsiniz."
@@ -23017,8 +23017,8 @@
           "lightLook": "Açık görünüm",
           "lightLooks": "Açık görünümler",
           "next": "Daha fazla görünüm",
-          "orcaDark": "Orca Koyu",
-          "orcaLight": "Orca Açık",
+          "orcaDark": "EpsilonKit Koyu",
+          "orcaLight": "EpsilonKit Açık",
           "previous": "Önceki görünümler",
           "showsWhenDark": "Sisteminiz koyu olduğunda gösterilir",
           "showsWhenLight": "Sisteminiz açık olduğunda gösterilir",
@@ -23031,9 +23031,9 @@
       "integrations": {
         "capabilities": {
           "startWorkspaceFromIssue": "Herhangi bir GitHub sorunundan veya pull request'inden, başlığı ve bağlamıyla önceden doldurulmuş bir çalışma alanı başlatın",
-          "browseIssues": "Orca'dan çıkmadan Görevler görünümünde GitHub sorunlarına ve pull request'lerine göz atın",
+          "browseIssues": "EpsilonKit'dan çıkmadan Görevler görünümünde GitHub sorunlarına ve pull request'lerine göz atın",
           "reviewStatus": "Her worktree'de sorun durumunu, inceleme durumunu ve CI kontrollerini görün",
-          "managePullRequests": "Orca'dan çıkmadan pull request'leri okuyun, yorum yapın ve merge edin"
+          "managePullRequests": "EpsilonKit'dan çıkmadan pull request'leri okuyun, yorum yapın ve merge edin"
         }
       },
       "yoloPermissions": {
@@ -29649,10 +29649,10 @@
     "startupRecovery": {
       "quitButton": "Çık",
       "copyCommandButton": "Kurtarma komutunu kopyala",
-      "copyCommandDetail": "Kurtarma komutunu kopyalayın, ardından Orca kapandıktan sonra çalıştırın.",
-      "quitDetail": "Orca'dan çıkın ve yeniden denemeden önce profil durumunun esas alınacak kaynağını belirleyin.",
-      "title": "Orca profil durumu açılamadı",
-      "message": "Bu profil Orca'da güvenli bir şekilde açılamadı."
+      "copyCommandDetail": "Kurtarma komutunu kopyalayın, ardından EpsilonKit kapandıktan sonra çalıştırın.",
+      "quitDetail": "EpsilonKit'dan çıkın ve yeniden denemeden önce profil durumunun esas alınacak kaynağını belirleyin.",
+      "title": "EpsilonKit profil durumu açılamadı",
+      "message": "Bu profil EpsilonKit'da güvenli bir şekilde açılamadı."
     },
     "copyChoice": {
       "lastSaved": "En son {{time}} kaydedildi.",
@@ -29661,23 +29661,23 @@
       "quitButton": "Çık",
       "title": "Profil durumunu seçin",
       "message": "Bu profilin birbiriyle uyuşmayan iki kayıtlı kopyası var.",
-      "cause": "Bu durum genellikle profilin Orca'nın eski bir sürümünde açılmasından sonra ortaya çıkar.",
-      "sqliteOption": "SQLite: Orca'nın bu sürümünün kaydettiği durum. Eski sürümde yapılan değişiklikler iptal edilir.",
+      "cause": "Bu durum genellikle profilin EpsilonKit'nın eski bir sürümünde açılmasından sonra ortaya çıkar.",
+      "sqliteOption": "SQLite: EpsilonKit'nın bu sürümünün kaydettiği durum. Eski sürümde yapılan değişiklikler iptal edilir.",
       "jsonOption": "JSON: eski sürümde yapılan değişiklikleri içerir. Bu sürümün o zamandan beri kaydettiği değişiklikler iptal edilir.",
-      "archiveNote": "Orca geçiş yapmadan önce her iki kopyayı arşivler, ardından yeniden başlar."
+      "archiveNote": "EpsilonKit geçiş yapmadan önce her iki kopyayı arşivler, ardından yeniden başlar."
     },
     "repairChoice": {
       "sectionStartsEmpty": "{{section}}: okunabilir yedek yok, bu yüzden boş başlayacak.",
       "sectionKeptCurrent": "{{section}}: mevcut çalıştırmalarınız korunacak",
       "sectionRestored": "{{section}}: {{time}} kaydedilen yedekten geri yüklendi.",
-      "projectsForgotten": "Orca projelerinizi ve çalışma alanı ayrıntılarını unutacak. Diskteki dosyalara dokunulmaz.",
-      "newerProjectsRemoved": "Bu yedekten sonra eklenen projeler, çalışma alanı ayrıntılarıyla birlikte Orca'dan kaldırılacak. Diskteki dosyalara dokunulmaz.",
+      "projectsForgotten": "EpsilonKit projelerinizi ve çalışma alanı ayrıntılarını unutacak. Diskteki dosyalara dokunulmaz.",
+      "newerProjectsRemoved": "Bu yedekten sonra eklenen projeler, çalışma alanı ayrıntılarıyla birlikte EpsilonKit'dan kaldırılacak. Diskteki dosyalara dokunulmaz.",
       "repairButton": "Onar ve yeniden başlat",
       "quitButton": "Çık",
       "title": "Profil onarımı",
       "message": "Bu profilin kayıtlı durumunun bir bölümü hasarlı.",
       "restUnchanged": "Diğer her şey şu an olduğu gibi kalır.",
-      "damagedCopyKept": "Orca hasarlı dosyanın bir kopyasını veri klasöründe saklar, ardından yeniden başlar."
+      "damagedCopyKept": "EpsilonKit hasarlı dosyanın bir kopyasını veri klasöründe saklar, ardından yeniden başlar."
     },
     "recoveryNotApplied": {
       "quitButton": "Çık",
@@ -30231,7 +30231,7 @@
       "pausedWhy": "Orca artık WSL projelerini Windows’tan açmıyor ve WSL ana bilgisayarlarına taşıma şu an duraklatıldı. Bu projeyi Orca’dan kaldırabilirsiniz. Dosyalarınız olduğu yerde kalır.",
       "drivePausedWhy": "Orca artık Windows sürücüsündeki projeleri WSL üzerinden açmıyor ve bunları sürücü yolundan açmak şu an duraklatıldı. Bu projeyi Orca'dan kaldırabilirsiniz. Dosyalarınız olduğu yerde kalır.",
       "wayBack": "WSL projelerini şimdilik Windows’tan açmak için Ayarlar’da WSL ana bilgisayarlarını kapatın, ardından Orca’yı yeniden başlatın.",
-      "restart": "Orca’yı yeniden başlat",
+      "restart": "EpsilonKit’yı yeniden başlat",
       "openSettings": "WSL ana bilgisayarı ayarlarını aç",
       "driveNoPathWhy": "Orca artık Windows sürücüsündeki projeleri WSL üzerinden açmıyor ve bu projenin Orca'nın açabileceği bir Windows sürücü yolu yok. Orca'dan kaldırabilirsiniz. Dosyalarınız olduğu yerde kalır.",
       "folderDriveNoPathWhy": "Orca artık Windows sürücüsündeki klasörleri WSL üzerinden açmıyor ve bunların Orca'nın açabileceği bir Windows sürücü yolu yok. Bu klasör çalışma alanlarını Orca'dan kaldırabilirsiniz. Dosyalarınız olduğu yerde kalır."
@@ -34714,7 +34714,7 @@
       "send": "Orca’nın yanıt göndermek için Mesajlar’ı kullanmasına izin verin.",
       "allow": "Mesajlar’a İzin Ver",
       "restartHint": "Orca’ya zaten izin verdiyseniz değişikliği uygulamak için yeniden başlatın.",
-      "restart": "Orca’yı Yeniden Başlat",
+      "restart": "EpsilonKit’yı Yeniden Başlat",
       "unsure": "Mesajlar’ı açın ve doğrulanmış bir iMessage e-posta adresiyle giriş yapın.",
       "pick": "Bir iMessage adresi seçin",
       "owner": "iMessage telefon numaranız veya e-posta adresiniz",
@@ -35839,7 +35839,7 @@
     "message": "Orca çalışırken bu bilgisayarda güncellendi.",
     "detailWithVersions": "Şu anda {{installedVersion}} sürümü yüklü ancak bu pencere hâlâ {{runningVersion}} sürümünü çalıştırıyor. Orca yeniden başlatılana kadar bazı paneller ve dosyalar açılmayabilir.",
     "detail": "Yüklü dosyalar artık bu pencerenin çalıştırdığı derlemeyle eşleşmiyor. Orca yeniden başlatılana kadar bazı paneller ve dosyalar açılmayabilir.",
-    "restart": "Orca’yı yeniden başlat",
+    "restart": "EpsilonKit’yı yeniden başlat",
     "later": "Daha sonra"
   },
   "sidebarPill": {

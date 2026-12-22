@@ -124,7 +124,7 @@ export function WslBridgeOfflineIndicator({
           </>
         ) : step === 'restart' ? (
           <DropdownMenuItem onSelect={() => restartOrcaFromUi(t)}>
-            {t('wslMove.offline.restart', 'Restart Orca')}
+            {t('wslMove.offline.restart', 'Restart EpsilonKit')}
           </DropdownMenuItem>
         ) : step === 'move' ? (
           <DropdownMenuItem onSelect={() => void moveWslBridgeDistro(distro, only())}>

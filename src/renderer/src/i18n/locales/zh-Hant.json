@@ -3451,8 +3451,8 @@
   "menu": {
     "checkForUpdates": "檢查更新...",
     "settings": "設定",
-    "exploreOrca": "探索 Orca",
-    "gettingStarted": "Orca 入門",
+    "exploreOrca": "探索 EpsilonKit",
+    "gettingStarted": "EpsilonKit 入門",
     "reportCrash": "傳送當機報告...",
     "file": "檔案",
     "exit": "結束",
@@ -3464,7 +3464,7 @@
     "showStatusBar": "顯示狀態列",
     "showTasksButton": "顯示任務按鈕",
     "showAutomationsButton": "顯示自動化按鈕",
-    "showMobileButton": "顯示 Orca Mobile 按鈕",
+    "showMobileButton": "顯示 EpsilonKit Mobile 按鈕",
     "showTitlebarAppName": "顯示標題列應用程式名稱",
     "view": "檢視",
     "reload": "重新載入",
@@ -3481,9 +3481,9 @@
     "selectAll": "全選",
     "quitAndStopAllSessions": "完全結束...",
     "quitAndStopAllSessionsTooltip": "同時停止所有終端機工作階段，包括執行中的代理程式。一般的「結束」會讓這些工作階段繼續執行，以便 Orca 下次啟動時重新連線。",
-    "about": "關於 Orca",
+    "about": "關於 EpsilonKit",
     "cut": "剪下",
-    "hide": "隱藏 Orca",
+    "hide": "隱藏 EpsilonKit",
     "hideOthers": "隱藏其他",
     "minimize": "最小化",
     "redo": "重做",
@@ -3601,7 +3601,7 @@
       "df1d56bf87": "工作區介面遇到錯誤。",
       "9e0b441a91": "切換右側邊欄",
       "e81217c1b7": "隱藏應用程式名稱",
-      "5096cbbc86": "Orca",
+      "5096cbbc86": "EpsilonKit",
       "8b0b8eb54f": "應用程式選單",
       "caea5b51b9": "立即重新啟動",
       "0a9e810705": "重新啟動前不會儲存變更。先前的分頁已安全儲存在磁碟上。",
@@ -5256,12 +5256,12 @@
       },
       "Landing": {
         "f9eaa9e12d": "新增專案",
-        "6ca6ff404e": "ORCA",
-        "520304a067": "Orca 標誌",
+        "6ca6ff404e": "EpsilonKit",
+        "520304a067": "EpsilonKit 標誌",
         "c1cf168479": "隱藏",
         "00cee697c1": "在終端機中執行「gh auth login」以連結你的 GitHub 帳戶。",
         "9f96d018b7": "GitHub CLI 未經過身分驗證",
-        "73e1ad4282": "Orca 使用 GitHub CLI (gh) 來顯示 PR、議題和檢查。",
+        "73e1ad4282": "EpsilonKit 使用 GitHub CLI (gh) 來顯示 PR、議題和檢查。",
         "5beaef5f9e": "GitHub CLI 未安裝",
         "b673e7cf1b": "Git 專案、原始碼控制和工作區管理需要 Git。",
         "e5b7296d9d": "未安裝 Git",
@@ -8890,7 +8890,7 @@
         "AddProjectFromFolderDialog": {
           "7d1f51678c": "新增專案",
           "7726a16374": "取消",
-          "046751dbfb": "將此資料夾新增為單獨的 Orca 專案。"
+          "046751dbfb": "將此資料夾新增為單獨的 EpsilonKit 專案。"
         },
         "AddRepoCreateStep": {
           "0ae45b8238": "my-project",
@@ -9317,7 +9317,7 @@
           "80611a8b10": "搜尋",
           "0c3395fd32": "搜尋工作樹和瀏覽器分頁",
           "c86d83b5c3": "新功能",
-          "1b5c41caee": "Orca Mobile",
+          "1b5c41caee": "EpsilonKit Mobile",
           "f323383e9a": "自動化",
           "e7ad3c540d": "開啟 Jira 任務",
           "c39ab10000": "開啟 Linear 任務",
@@ -9342,7 +9342,7 @@
           "selectedProjects_one": "{{count}} 個專案"
         },
         "SidebarSettingsHelpMenu": {
-          "ad3d3ed7f1": "重新啟動 Orca",
+          "ad3d3ed7f1": "重新啟動 EpsilonKit",
           "29c56f30ee": "檢查更新",
           "eb9884e55b": "Discord",
           "5687ab246a": "GitHub",
@@ -18597,7 +18597,7 @@
           "yoloModeLabel": "Yolo 模式",
           "yoloPermissionsDescription": "代理程式會在不詢問的情況下執行命令和編輯檔案，部分代理程式還會繞過沙箱。僅在你信任的專案中使用。",
           "showMoreAgents_other": "再顯示 {{count}} 個代理程式 →",
-          "agentNotOnPath": "<agent>{{agent}}</agent> 尚未加入 PATH。Orca 會將其設為預設，你可以隨時安裝。",
+          "agentNotOnPath": "<agent>{{agent}}</agent> 尚未加入 PATH。EpsilonKit 會將其設為預設，你可以隨時安裝。",
           "showMoreAgents": "再顯示 {{value0}} 個代理程式 →",
           "showMoreAgents_one": "再顯示 {{count}} 個代理程式 →"
         },
@@ -18627,7 +18627,7 @@
         "NotificationStep": {
           "3bede04483": "傳送測試通知",
           "dc897423e1": "選擇通知聲音",
-          "0fe570690c": "選擇傳送桌面通知後 Orca 播放的警報。",
+          "0fe570690c": "選擇傳送桌面通知後 EpsilonKit 播放的警報。",
           "0af746e41f": "選擇聲音",
           "e52aacf380": "正在載入通知設定…",
           "3cd5374e22": "通知設定仍在載入中",
@@ -18642,13 +18642,13 @@
           "90b5d2e363": "macOS 未送達 Orca 的通知"
         },
         "OnboardingFlow": {
-          "1b5e182e9f": "歡迎使用 Orca",
+          "1b5e182e9f": "歡迎使用 EpsilonKit",
           "adaa0aa627": "前往入門步驟 {{value0}}：{{value1}}",
-          "a249f81538": "Orca",
-          "277ba45540": "Orca 入門引導",
+          "a249f81538": "EpsilonKit",
+          "277ba45540": "EpsilonKit 入門引導",
           "97c42cda00": "安裝 GitHub CLI 以：",
           "ae3b00ca82": "設定 GitHub 任務",
-          "ff92d15436": "Orca 會在代理程式完成工作或需要協助時發出通知。",
+          "ff92d15436": "EpsilonKit 會在代理程式完成工作或需要協助時發出通知。",
           "b054332836": "設定通知",
           "f396db9f20": "讓這裡有家的感覺",
           "198b148b3c": "選擇預設代理程式",
@@ -18714,7 +18714,7 @@
           "rightClickMenuDescription": "右鍵按一下會開啟終端機選單。可透過選單或鍵盤貼上。",
           "loading": "正在載入終端機設定...",
           "defaultShell": "預設 Shell",
-          "defaultShellDescription": "選擇 Orca 在新的 Windows 終端機窗格中開啟的 shell。",
+          "defaultShellDescription": "選擇 EpsilonKit 在新的 Windows 終端機窗格中開啟的 shell。",
           "wslDistribution": "WSL 發行版",
           "wslDistributionDescription": "使用 Windows 預設發行版，或選擇一個已安裝的特定發行版。",
           "loadingDistros": "正在載入發行版",
@@ -18874,7 +18874,7 @@
           "34f878d04f": "撤銷 {{value0}}",
           "94829abdb1": "已配對",
           "266c18c105": "開啟 Orca Mobile 從上次中斷的地方繼續，或配對其他裝置。",
-          "5410d55d79": "Orca Mobile",
+          "5410d55d79": "EpsilonKit Mobile",
           "10d27b4cba": "開始使用",
           "da1d5e5ed0": "可用於",
           "ec0607bf66": "支援的手機平台",
@@ -22979,7 +22979,7 @@
           "pickWhereAgentsOpen": "選擇新代理程式要在哪裡開啟。"
         },
         "agentTerminal": {
-          "subtitle": "Orca 支援所有 CLI 代理程式。選擇你最常用的那一個。"
+          "subtitle": "EpsilonKit 支援所有 CLI 代理程式。選擇你最常用的那一個。"
         },
         "agentChat": {
           "subtitleShort": "新代理程式將預設使用此項目，隨時可在設定中變更。"
@@ -23004,8 +23004,8 @@
           "lightLook": "淺色外觀",
           "lightLooks": "淺色外觀",
           "next": "更多外觀",
-          "orcaDark": "Orca 深色",
-          "orcaLight": "Orca 淺色",
+          "orcaDark": "EpsilonKit 深色",
+          "orcaLight": "EpsilonKit 淺色",
           "previous": "上一組外觀",
           "showsWhenDark": "系統為深色時顯示",
           "showsWhenLight": "系統為淺色時顯示",
@@ -23018,9 +23018,9 @@
       "integrations": {
         "capabilities": {
           "startWorkspaceFromIssue": "從任何 GitHub 議題或 PR 建立工作區，並預先填入標題與上下文",
-          "browseIssues": "在「任務」檢視中瀏覽 GitHub 議題與 PR，無須離開 Orca",
+          "browseIssues": "在「任務」檢視中瀏覽 GitHub 議題與 PR，無須離開 EpsilonKit",
           "reviewStatus": "查看每個工作樹的議題狀態、審查狀態與 CI 檢查",
-          "managePullRequests": "不離開 Orca，即可閱讀、留言與合併 PR"
+          "managePullRequests": "不離開 EpsilonKit，即可閱讀、留言與合併 PR"
         }
       },
       "yoloPermissions": {
@@ -29636,10 +29636,10 @@
     "startupRecovery": {
       "quitButton": "結束",
       "copyCommandButton": "複製復原指令",
-      "copyCommandDetail": "複製復原指令，並在 Orca 關閉後執行。",
-      "quitDetail": "結束 Orca，確定要以哪份設定檔狀態為準後再重試。",
-      "title": "無法開啟 Orca 的設定檔狀態",
-      "message": "Orca 無法安全地開啟此設定檔。"
+      "copyCommandDetail": "複製復原指令，並在 EpsilonKit 關閉後執行。",
+      "quitDetail": "結束 EpsilonKit，確定要以哪份設定檔狀態為準後再重試。",
+      "title": "無法開啟 EpsilonKit 的設定檔狀態",
+      "message": "EpsilonKit 無法安全地開啟此設定檔。"
     },
     "copyChoice": {
       "lastSaved": "上次儲存於 {{time}}。",
@@ -29648,23 +29648,23 @@
       "quitButton": "結束",
       "title": "選擇設定檔狀態",
       "message": "此設定檔有兩份已儲存的副本，內容不一致。",
-      "cause": "這通常發生在使用舊版 Orca 開啟設定檔之後。",
-      "sqliteOption": "SQLite：此版本 Orca 儲存的內容。將捨棄在舊版中所做的變更。",
+      "cause": "這通常發生在使用舊版 EpsilonKit 開啟設定檔之後。",
+      "sqliteOption": "SQLite：此版本 EpsilonKit 儲存的內容。將捨棄在舊版中所做的變更。",
       "jsonOption": "JSON：包含在舊版中所做的變更。將捨棄此版本在那之後儲存的變更。",
-      "archiveNote": "Orca 會在切換前封存兩份副本，然後重新啟動。"
+      "archiveNote": "EpsilonKit 會在切換前封存兩份副本，然後重新啟動。"
     },
     "repairChoice": {
       "sectionStartsEmpty": "{{section}}：沒有可讀取的備份，因此將從空白狀態開始。",
       "sectionKeptCurrent": "{{section}}：將保留目前的執行記錄",
       "sectionRestored": "{{section}}：已從 {{time}} 儲存的備份還原。",
-      "projectsForgotten": "Orca 將清除專案及其工作區詳細資訊的紀錄。磁碟上的檔案不受影響。",
-      "newerProjectsRemoved": "該備份之後新增的專案及其工作區詳細資訊，將從 Orca 中移除。磁碟上的檔案不受影響。",
+      "projectsForgotten": "EpsilonKit 將清除專案及其工作區詳細資訊的紀錄。磁碟上的檔案不受影響。",
+      "newerProjectsRemoved": "該備份之後新增的專案及其工作區詳細資訊，將從 EpsilonKit 中移除。磁碟上的檔案不受影響。",
       "repairButton": "修復並重新啟動",
       "quitButton": "結束",
       "title": "修復設定檔",
       "message": "此設定檔儲存的部分狀態已損毀。",
       "restUnchanged": "其餘內容維持現狀。",
-      "damagedCopyKept": "Orca 會在其資料資料夾中保留損毀檔案的副本，然後重新啟動。"
+      "damagedCopyKept": "EpsilonKit 會在其資料資料夾中保留損毀檔案的副本，然後重新啟動。"
     },
     "recoveryNotApplied": {
       "quitButton": "結束",
@@ -30307,7 +30307,7 @@
       "pausedWhy": "Orca 不再從 Windows 開啟 WSL 專案，且移至 WSL 主機目前處於暫停狀態。你可以從 Orca 中移除此專案。你的檔案會保留在原處。",
       "drivePausedWhy": "Orca 不再透過 WSL 開啟 Windows 磁碟機上的專案，且在磁碟機路徑開啟目前處於暫停狀態。你可以從 Orca 中移除此專案。你的檔案會保留在原處。",
       "wayBack": "若要暫時從 Windows 開啟 WSL 專案，請在設定中關閉 WSL 主機，然後重新啟動 Orca。",
-      "restart": "重新啟動 Orca",
+      "restart": "重新啟動 EpsilonKit",
       "openSettings": "開啟 WSL 主機設定",
       "driveNoPathWhy": "Orca 不再透過 WSL 開啟 Windows 磁碟機上的專案，而此專案沒有 Orca 可以開啟的 Windows 磁碟機路徑。你可以將其從 Orca 中移除。你的檔案會保留在原處。",
       "folderDriveNoPathWhy": "Orca 不再透過 WSL 開啟 Windows 磁碟機上的資料夾，而這些資料夾沒有 Orca 可以開啟的 Windows 磁碟機路徑。你可以從 Orca 中移除這些資料夾工作區。你的檔案會保留在原處。"
@@ -34800,7 +34800,7 @@
       "send": "允許 Orca 要求「訊息」傳送回覆。",
       "allow": "允許「訊息」",
       "restartHint": "如果你已經允許 Orca，請重新啟動以套用變更。",
-      "restart": "重新啟動 Orca",
+      "restart": "重新啟動 EpsilonKit",
       "unsure": "開啟「訊息」並使用已驗證的 iMessage 電子郵件地址登入。",
       "pick": "選擇 iMessage 地址",
       "owner": "你的 iMessage 電話號碼或電子郵件",
@@ -35885,7 +35885,7 @@
     "message": "Orca 在執行期間已於此電腦上更新。",
     "detailWithVersions": "目前已安裝版本 {{installedVersion}}，但此視窗仍在執行 {{runningVersion}}。在重新啟動 Orca 之前，部分面板和檔案可能無法開啟。",
     "detail": "已安裝的檔案與此視窗正在執行的組建不再相符。在重新啟動 Orca 之前，部分面板和檔案可能無法開啟。",
-    "restart": "重新啟動 Orca",
+    "restart": "重新啟動 EpsilonKit",
     "later": "稍後"
   },
   "sidebarPill": {

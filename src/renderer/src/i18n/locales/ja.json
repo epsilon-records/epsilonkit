@@ -2382,8 +2382,8 @@
   "menu": {
     "checkForUpdates": "アップデートを確認…",
     "settings": "設定",
-    "exploreOrca": "Orca を探索",
-    "gettingStarted": "Orca を使い始める",
+    "exploreOrca": "EpsilonKit を探索",
+    "gettingStarted": "EpsilonKit を使い始める",
     "reportCrash": "クラッシュを報告…",
     "file": "ファイル",
     "exit": "終了",
@@ -2395,7 +2395,7 @@
     "showStatusBar": "ステータスバーを表示",
     "showTasksButton": "タスクボタンを表示",
     "showAutomationsButton": "オートメーションボタンを表示",
-    "showMobileButton": "Orca Mobile ボタンを表示",
+    "showMobileButton": "EpsilonKit Mobile ボタンを表示",
     "showTitlebarAppName": "タイトルバーのアプリ名を表示",
     "view": "表示",
     "reload": "リロード",
@@ -2412,9 +2412,9 @@
     "selectAll": "すべて選択",
     "quitAndStopAllSessions": "完全に終了…",
     "quitAndStopAllSessionsTooltip": "実行中の Agent を含む、すべてのターミナルセッションも停止します。通常の終了ではセッションは実行されたままになり、次回起動時に Orca が再接続します。",
-    "about": "Orca について",
+    "about": "EpsilonKit について",
     "cut": "切り取り",
-    "hide": "Orca を非表示",
+    "hide": "EpsilonKit を非表示",
     "hideOthers": "ほかを非表示",
     "minimize": "最小化",
     "redo": "やり直す",
@@ -2532,7 +2532,7 @@
       "df1d56bf87": "ワークスペースシェルでエラーが発生しました。",
       "9e0b441a91": "右サイドバーを切り替えます",
       "e81217c1b7": "アプリ名を非表示",
-      "5096cbbc86": "Orca",
+      "5096cbbc86": "EpsilonKit",
       "8b0b8eb54f": "アプリケーションメニュー",
       "caea5b51b9": "今すぐ再起動",
       "0a9e810705": "変更は再起動するまで保存されません。以前のタブはディスク上に安全に保存されています。",
@@ -4187,12 +4187,12 @@
       },
       "Landing": {
         "f9eaa9e12d": "プロジェクトを追加",
-        "6ca6ff404e": "ORCA",
-        "520304a067": "Orca のロゴ",
+        "6ca6ff404e": "EpsilonKit",
+        "520304a067": "EpsilonKit のロゴ",
         "c1cf168479": "非表示",
         "00cee697c1": "ターミナルで「gh auth login」を実行して、GitHub アカウントに接続します。",
         "9f96d018b7": "GitHub CLI が認証されていません",
-        "73e1ad4282": "Orca は、GitHub CLI (gh) を使用して、PR、Issue、チェックを表示します。",
+        "73e1ad4282": "EpsilonKit は、GitHub CLI (gh) を使用して、PR、Issue、チェックを表示します。",
         "5beaef5f9e": "GitHub CLIがインストールされていません",
         "b673e7cf1b": "Git は、Git プロジェクト、ソース管理、およびワークスペース管理に必要です。",
         "e5b7296d9d": "Git がインストールされていません",
@@ -7786,7 +7786,7 @@
         "AddProjectFromFolderDialog": {
           "7d1f51678c": "プロジェクトを追加",
           "7726a16374": "キャンセル",
-          "046751dbfb": "このフォルダーを別の Orca プロジェクトとして追加します。"
+          "046751dbfb": "このフォルダーを別の EpsilonKit プロジェクトとして追加します。"
         },
         "AddRepoCreateStep": {
           "0ae45b8238": "my-project",
@@ -8198,7 +8198,7 @@
           "80611a8b10": "検索",
           "0c3395fd32": "ワークツリーとブラウザタブを検索する",
           "c86d83b5c3": "新機能",
-          "1b5c41caee": "Orca モバイル",
+          "1b5c41caee": "EpsilonKit モバイル",
           "f323383e9a": "自動化",
           "e7ad3c540d": "Jira タスクを開く",
           "c39ab10000": "Linear タスクを開く",
@@ -8223,7 +8223,7 @@
           "selectedProjects_one": "{{count}} 件のプロジェクト"
         },
         "SidebarSettingsHelpMenu": {
-          "ad3d3ed7f1": "Orca を再起動",
+          "ad3d3ed7f1": "EpsilonKit を再起動",
           "29c56f30ee": "アップデートをチェックする",
           "eb9884e55b": "Discord",
           "5687ab246a": "GitHub",
@@ -17513,7 +17513,7 @@
           "yoloModeLabel": "Yolo モード",
           "yoloPermissionsDescription": "Agent は確認なしでコマンドを実行しファイルを編集します。一部はサンドボックスも回避します。信頼できるプロジェクトでのみ使用してください。",
           "showMoreAgents_other": "Agent をさらに {{count}} 件表示 →",
-          "agentNotOnPath": "<agent>{{agent}}</agent> はまだ PATH にありません。Orca がデフォルトに設定します。インストールはいつでも可能です。",
+          "agentNotOnPath": "<agent>{{agent}}</agent> はまだ PATH にありません。EpsilonKit がデフォルトに設定します。インストールはいつでも可能です。",
           "showMoreAgents": "{{value0}} 件の Agent をさらに表示 →",
           "showMoreAgents_one": "さらに {{count}} 個の Agent を表示 →"
         },
@@ -17543,7 +17543,7 @@
         "NotificationStep": {
           "3bede04483": "テスト通知を送信する",
           "dc897423e1": "通知音を選択する",
-          "0fe570690c": "デスクトップ通知が配信された後に Orca が再生するアラートを選択します。",
+          "0fe570690c": "デスクトップ通知が配信された後に EpsilonKit が再生するアラートを選択します。",
           "0af746e41f": "サウンドを選択",
           "e52aacf380": "通知設定を読み込んでいます…",
           "3cd5374e22": "通知設定をまだ読み込み中です",
@@ -17558,13 +17558,13 @@
           "90b5d2e363": "macOS が Orca の通知を配信していません"
         },
         "OnboardingFlow": {
-          "1b5e182e9f": "Orca へようこそ",
+          "1b5e182e9f": "EpsilonKit へようこそ",
           "adaa0aa627": "オンボーディングステップ {{value0}}: {{value1}} に進みます。",
-          "a249f81538": "Orca",
-          "277ba45540": "Orca のオンボーディング",
+          "a249f81538": "EpsilonKit",
+          "277ba45540": "EpsilonKit のオンボーディング",
           "97c42cda00": "GitHub CLI をインストールして以下を実行します。",
           "ae3b00ca82": "GitHub タスクをセットアップする",
-          "ff92d15436": "Orca は、Agent の作業が完了したとき、またはサポートが必要になったときに通知します。",
+          "ff92d15436": "EpsilonKit は、Agent の作業が完了したとき、またはサポートが必要になったときに通知します。",
           "b054332836": "通知を設定する",
           "f396db9f20": "まるで家にいるような気分にさせてくれる",
           "198b148b3c": "デフォルトの Agent を選択",
@@ -17630,7 +17630,7 @@
           "rightClickMenuDescription": "右クリックでターミナルメニューを開きます。メニューまたはキーボードから貼り付けます。",
           "loading": "ターミナル設定を読み込み中…",
           "defaultShell": "デフォルトのシェル",
-          "defaultShellDescription": "Orca が Windows ターミナルの新規ペインで開くシェルを選びます。",
+          "defaultShellDescription": "EpsilonKit が Windows ターミナルの新規ペインで開くシェルを選びます。",
           "wslDistribution": "WSL ディストリビューション",
           "wslDistributionDescription": "Windows の既定のディストリビューションを使うか、インストール済みの特定のディストリを選びます。",
           "loadingDistros": "ディストリビューションを読み込んでいます",
@@ -17790,7 +17790,7 @@
           "34f878d04f": "{{value0}}を取り消す",
           "94829abdb1": "ペアリング済み",
           "266c18c105": "Orca Mobile を開いて中断したところから再開するか、別のデバイスをペアリングします。",
-          "5410d55d79": "Orca モバイル",
+          "5410d55d79": "EpsilonKit モバイル",
           "10d27b4cba": "始めましょう",
           "da1d5e5ed0": "で利用可能",
           "ec0607bf66": "サポートされているモバイルプラットフォーム",
@@ -21910,7 +21910,7 @@
           "pickWhereAgentsOpen": "新しい Agent を開く場所を選択してください。"
         },
         "agentTerminal": {
-          "subtitle": "Orca はすべての CLI Agent で使えます。最もよく使うものを選択してください。"
+          "subtitle": "EpsilonKit はすべての CLI Agent で使えます。最もよく使うものを選択してください。"
         },
         "agentChat": {
           "subtitleShort": "新規 Agent はこれで起動します。設定からいつでも変更できます。"
@@ -21935,8 +21935,8 @@
           "lightLook": "ライトルック",
           "lightLooks": "ライトルック",
           "next": "その他のルック",
-          "orcaDark": "Orca ダーク",
-          "orcaLight": "Orca ライト",
+          "orcaDark": "EpsilonKit ダーク",
+          "orcaLight": "EpsilonKit ライト",
           "previous": "前のルック",
           "showsWhenDark": "システムがダークのときに表示",
           "showsWhenLight": "システムがライトのときに表示",
@@ -21949,9 +21949,9 @@
       "integrations": {
         "capabilities": {
           "startWorkspaceFromIssue": "GitHub の Issue や PR から、タイトルとコンテキストがあらかじめ入力されたワークスペースを開始",
-          "browseIssues": "Orca から離れずに、「タスク」ページで GitHub の Issue と PR を閲覧",
+          "browseIssues": "EpsilonKit から離れずに、「タスク」ページで GitHub の Issue と PR を閲覧",
           "reviewStatus": "すべてのワークツリーで Issue の状態、レビュー状況、CI チェックを確認",
-          "managePullRequests": "Orca から離れずに、PR の閲覧、コメント、マージ"
+          "managePullRequests": "EpsilonKit から離れずに、PR の閲覧、コメント、マージ"
         }
       },
       "yoloPermissions": {
@@ -29534,10 +29534,10 @@
     "startupRecovery": {
       "quitButton": "終了",
       "copyCommandButton": "復旧コマンドをコピー",
-      "copyCommandDetail": "復旧コマンドをコピーし、Orca が終了してから実行してください。",
-      "quitDetail": "Orca を終了し、どのプロファイル状態を正とするかを解決してから再試行してください。",
-      "title": "Orca のプロファイル状態を開けません",
-      "message": "Orca はこのプロファイルを安全に開けません。"
+      "copyCommandDetail": "復旧コマンドをコピーし、EpsilonKit が終了してから実行してください。",
+      "quitDetail": "EpsilonKit を終了し、どのプロファイル状態を正とするかを解決してから再試行してください。",
+      "title": "EpsilonKit のプロファイル状態を開けません",
+      "message": "EpsilonKit はこのプロファイルを安全に開けません。"
     },
     "copyChoice": {
       "lastSaved": "最終保存: {{time}}。",
@@ -29546,23 +29546,23 @@
       "quitButton": "終了",
       "title": "プロファイル状態を選択",
       "message": "このプロファイルには、一致しない保存コピーが 2 つあります。",
-      "cause": "これは通常、古いバージョンの Orca でプロファイルを開いた後に発生します。",
-      "sqliteOption": "SQLite: このバージョンの Orca が保存した内容です。古いバージョンで行った変更は破棄されます。",
+      "cause": "これは通常、古いバージョンの EpsilonKit でプロファイルを開いた後に発生します。",
+      "sqliteOption": "SQLite: このバージョンの EpsilonKit が保存した内容です。古いバージョンで行った変更は破棄されます。",
       "jsonOption": "JSON: 古いバージョンで行った変更を含みます。それ以降にこのバージョンが保存した変更は破棄されます。",
-      "archiveNote": "Orca は切り替える前に両方のコピーをアーカイブし、その後再起動します。"
+      "archiveNote": "EpsilonKit は切り替える前に両方のコピーをアーカイブし、その後再起動します。"
     },
     "repairChoice": {
       "sectionStartsEmpty": "{{section}}: 読み取れるバックアップがないため、空の状態から始まります。",
       "sectionKeptCurrent": "{{section}}：現在の実行履歴は保持されます",
       "sectionRestored": "{{section}}: {{time}} に保存されたバックアップから復元されます。",
-      "projectsForgotten": "Orca はプロジェクトとそのワークスペースの詳細を忘れます。ディスク上のファイルには影響しません。",
-      "newerProjectsRemoved": "そのバックアップ以降に追加したプロジェクトは、ワークスペースの詳細とともに Orca から削除されます。ディスク上のファイルには影響しません。",
+      "projectsForgotten": "EpsilonKit はプロジェクトとそのワークスペースの詳細を忘れます。ディスク上のファイルには影響しません。",
+      "newerProjectsRemoved": "そのバックアップ以降に追加したプロジェクトは、ワークスペースの詳細とともに EpsilonKit から削除されます。ディスク上のファイルには影響しません。",
       "repairButton": "修復して再起動",
       "quitButton": "終了",
       "title": "プロファイルを修復",
       "message": "このプロファイルの保存状態の一部が破損しています。",
       "restUnchanged": "それ以外はすべて現在のまま維持されます。",
-      "damagedCopyKept": "Orca は破損したファイルのコピーをデータフォルダーに保存してから再起動します。"
+      "damagedCopyKept": "EpsilonKit は破損したファイルのコピーをデータフォルダーに保存してから再起動します。"
     },
     "recoveryNotApplied": {
       "quitButton": "終了",
@@ -30359,7 +30359,7 @@
       "pausedWhy": "Orca は WSL プロジェクトを Windows から開かなくなりました。WSL ホストへの移動は現在一時停止しています。このプロジェクトは Orca から削除できます。ファイルはそのまま残ります。",
       "drivePausedWhy": "Orca は Windows ドライブ上のプロジェクトを WSL 経由で開かなくなりました。ドライブのパスで開く操作は現在一時停止しています。このプロジェクトは Orca から削除できます。ファイルはそのまま残ります。",
       "wayBack": "当面 WSL プロジェクトを Windows から開くには、設定で WSL ホストをオフにしてから Orca を再起動してください。",
-      "restart": "Orca を再起動",
+      "restart": "EpsilonKit を再起動",
       "openSettings": "WSL ホストの設定を開く",
       "driveNoPathWhy": "Orca は Windows ドライブ上のプロジェクトを WSL 経由で開かなくなりました。このプロジェクトには Orca が開ける Windows ドライブのパスがありません。Orca から削除できます。ファイルはそのまま残ります。",
       "folderDriveNoPathWhy": "Orca は Windows ドライブ上のフォルダーを WSL 経由で開かなくなりました。これらには Orca が開ける Windows ドライブのパスがありません。これらのフォルダーワークスペースは Orca から削除できます。ファイルはそのまま残ります。"
@@ -34993,7 +34993,7 @@
       "send": "Orca がメッセージ経由で返信を送信できるようにします。",
       "allow": "メッセージを許可",
       "restartHint": "すでに Orca を許可している場合は、変更を反映するために再起動してください。",
-      "restart": "Orca を再起動",
+      "restart": "EpsilonKit を再起動",
       "unsure": "メッセージを開き、確認済みの iMessage メールアドレスでサインインしてください。",
       "pick": "iMessage アドレスを選択",
       "owner": "自分の iMessage の電話番号またはメールアドレス",
@@ -35825,7 +35825,7 @@
     "message": "実行中にこのコンピューター上の Orca が更新されました。",
     "detailWithVersions": "バージョン {{installedVersion}} がインストールされていますが、このウィンドウは引き続き {{runningVersion}} を実行しています。Orca を再起動するまで、一部のパネルやファイルを開けない場合があります。",
     "detail": "インストール済みのファイルが、このウィンドウで実行中のビルドと一致しなくなりました。Orca を再起動するまで、一部のパネルやファイルを開けない場合があります。",
-    "restart": "Orca を再起動",
+    "restart": "EpsilonKit を再起動",
     "later": "後で"
   },
   "sidebarPill": {

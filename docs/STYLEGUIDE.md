@@ -1,8 +1,8 @@
-# Orca UI Style Guide
+# EpsilonKit UI Style Guide
 
-UI rules for Orca. Token values live in `src/renderer/src/assets/main.css` (canonical); this file documents _roles and rules_, not values.
+UI rules for EpsilonKit. Token values live in `src/renderer/src/assets/main.css` (canonical); this file documents _roles and rules_, not values.
 
-The identity is **monochrome and quiet**: neutral grays carry the chrome, color is reserved for state (selection ring, destructive, git decorations). Orca mostly hosts other tools (Monaco, xterm, Markdown previews), so its own UI should recede and frame. When in doubt:
+The default EpsilonKit theme uses neobrutalism. Use strong outlines, compact corners, hard offset shadows and bold headings for app controls. Reserve signal yellow for primary actions and selected marks, with lilac and mint for onboarding previews. Keep editor, terminal, diff and custom theme palettes independent.
 
 - Reach for **muted/accent/border** before color.
 - Reach for **CSS variables** before hardcoded hex.

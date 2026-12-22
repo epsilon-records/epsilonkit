@@ -3475,8 +3475,8 @@
   "menu": {
     "checkForUpdates": "Check for Updates...",
     "settings": "Settings",
-    "exploreOrca": "Explore Orca",
-    "gettingStarted": "Getting Started with Orca",
+    "exploreOrca": "Explore EpsilonKit",
+    "gettingStarted": "Getting Started with EpsilonKit",
     "reportCrash": "Report Crash...",
     "file": "File",
     "exit": "Exit",
@@ -3488,7 +3488,7 @@
     "showStatusBar": "Show Status Bar",
     "showTasksButton": "Show Tasks Button",
     "showAutomationsButton": "Show Automations Button",
-    "showMobileButton": "Show Orca Mobile Button",
+    "showMobileButton": "Show EpsilonKit Mobile Button",
     "showTitlebarAppName": "Show Titlebar App Name",
     "view": "View",
     "reload": "Reload",
@@ -3505,9 +3505,9 @@
     "selectAll": "Select All",
     "quitAndStopAllSessions": "Quit Completely...",
     "quitAndStopAllSessionsTooltip": "Also stops every terminal session, including running agents. Plain Quit keeps them running so Orca reattaches on next launch.",
-    "about": "About Orca",
+    "about": "About EpsilonKit",
     "cut": "Cut",
-    "hide": "Hide Orca",
+    "hide": "Hide EpsilonKit",
     "hideOthers": "Hide Others",
     "minimize": "Minimize",
     "redo": "Redo",
@@ -3625,7 +3625,7 @@
       "df1d56bf87": "The workspace shell hit an error.",
       "9e0b441a91": "Toggle right sidebar",
       "e81217c1b7": "Hide App Name",
-      "5096cbbc86": "Orca",
+      "5096cbbc86": "EpsilonKit",
       "8b0b8eb54f": "Application menu",
       "caea5b51b9": "Restart now",
       "0a9e810705": "Changes won't be saved until restart. Your previous tabs are safe on disk.",
@@ -5280,12 +5280,12 @@
       },
       "Landing": {
         "f9eaa9e12d": "Add project",
-        "6ca6ff404e": "ORCA",
-        "520304a067": "Orca logo",
+        "6ca6ff404e": "EpsilonKit",
+        "520304a067": "EpsilonKit logo",
         "c1cf168479": "Hide",
         "00cee697c1": "Run \"gh auth login\" in a terminal to connect your GitHub account.",
         "9f96d018b7": "GitHub CLI is not authenticated",
-        "73e1ad4282": "Orca uses the GitHub CLI (gh) to show pull requests, issues, and checks.",
+        "73e1ad4282": "EpsilonKit uses the GitHub CLI (gh) to show pull requests, issues, and checks.",
         "5beaef5f9e": "GitHub CLI is not installed",
         "b673e7cf1b": "Git is required for Git projects, source control, and workspace management.",
         "e5b7296d9d": "Git is not installed",
@@ -8923,7 +8923,7 @@
         "AddProjectFromFolderDialog": {
           "7d1f51678c": "Add Project",
           "7726a16374": "Cancel",
-          "046751dbfb": "Add this folder as a separate Orca project."
+          "046751dbfb": "Add this folder as a separate EpsilonKit project."
         },
         "AddRepoCreateStep": {
           "0ae45b8238": "my-project",
@@ -9350,7 +9350,7 @@
           "80611a8b10": "Search",
           "0c3395fd32": "Search worktrees and browser tabs",
           "c86d83b5c3": "New",
-          "1b5c41caee": "Orca Mobile",
+          "1b5c41caee": "EpsilonKit Mobile",
           "f323383e9a": "Automations",
           "e7ad3c540d": "Open Jira tasks",
           "c39ab10000": "Open Linear tasks",
@@ -9375,7 +9375,7 @@
           "selectedProjects_other": "{{count}} projects"
         },
         "SidebarSettingsHelpMenu": {
-          "ad3d3ed7f1": "Restart Orca",
+          "ad3d3ed7f1": "Restart EpsilonKit",
           "29c56f30ee": "Check for Updates",
           "eb9884e55b": "Discord",
           "5687ab246a": "GitHub",
@@ -18635,7 +18635,7 @@
           "yoloPermissionsDescription": "Agents run commands and edit files without asking, and some also bypass their sandbox. Use only in projects you trust.",
           "showMoreAgents_one": "Show {{count}} more agent →",
           "showMoreAgents_other": "Show {{count}} more agents →",
-          "agentNotOnPath": "<agent>{{agent}}</agent> isn't on your PATH yet. Orca will set it as your default and you can install it any time.",
+          "agentNotOnPath": "<agent>{{agent}}</agent> isn't on your PATH yet. EpsilonKit will set it as your default and you can install it any time.",
           "showMoreAgents": "Show {{value0}} more agents →"
         },
         "IntegrationsStep": {
@@ -18664,7 +18664,7 @@
         "NotificationStep": {
           "3bede04483": "Send test notification",
           "dc897423e1": "Choose notification sound",
-          "0fe570690c": "Pick the alert Orca plays after a desktop notification is delivered.",
+          "0fe570690c": "Pick the alert EpsilonKit plays after a desktop notification is delivered.",
           "0af746e41f": "Choose a sound",
           "e52aacf380": "Loading notification settings…",
           "3cd5374e22": "Notification settings are still loading",
@@ -18679,13 +18679,13 @@
           "90b5d2e363": "macOS is not delivering Orca notifications"
         },
         "OnboardingFlow": {
-          "1b5e182e9f": "Welcome to Orca",
+          "1b5e182e9f": "Welcome to EpsilonKit",
           "adaa0aa627": "Go to onboarding step {{value0}}: {{value1}}",
-          "a249f81538": "Orca",
-          "277ba45540": "Orca onboarding",
+          "a249f81538": "EpsilonKit",
+          "277ba45540": "EpsilonKit onboarding",
           "97c42cda00": "Install the GitHub CLI to:",
           "ae3b00ca82": "Set up GitHub tasks",
-          "ff92d15436": "Orca will notify you when agents are done or need help.",
+          "ff92d15436": "EpsilonKit will notify you when agents are done or need help.",
           "b054332836": "Set up notifications",
           "f396db9f20": "Make it feel like home",
           "198b148b3c": "Pick your default agent",
@@ -18751,7 +18751,7 @@
           "rightClickMenuDescription": "Right-click opens the terminal menu. Paste from the menu or keyboard.",
           "loading": "Loading terminal settings...",
           "defaultShell": "Default Shell",
-          "defaultShellDescription": "Choose the shell Orca opens for new Windows terminal panes.",
+          "defaultShellDescription": "Choose the shell EpsilonKit opens for new Windows terminal panes.",
           "wslDistribution": "WSL Distribution",
           "wslDistributionDescription": "Use the Windows default distribution or choose a specific installed distro.",
           "loadingDistros": "Loading distributions",
@@ -18911,7 +18911,7 @@
           "34f878d04f": "Revoke {{value0}}",
           "94829abdb1": "Paired",
           "266c18c105": "Open Orca Mobile to pick up where you left off, or pair another device.",
-          "5410d55d79": "Orca Mobile",
+          "5410d55d79": "EpsilonKit Mobile",
           "10d27b4cba": "Get started",
           "da1d5e5ed0": "Available on",
           "ec0607bf66": "Supported mobile platforms",
@@ -23021,7 +23021,7 @@
           "subtitleShort": "New agents start with this one. Change it any time in Settings."
         },
         "agentTerminal": {
-          "subtitle": "Orca works with every CLI agent. Choose the one you'll reach for most."
+          "subtitle": "EpsilonKit works with every CLI agent. Choose the one you'll reach for most."
         }
       },
       "skipConfirmation": {
@@ -23043,8 +23043,8 @@
           "lightLook": "Light look",
           "lightLooks": "Light looks",
           "next": "More looks",
-          "orcaDark": "Orca Dark",
-          "orcaLight": "Orca Light",
+          "orcaDark": "EpsilonKit Dark",
+          "orcaLight": "EpsilonKit Light",
           "previous": "Previous looks",
           "showsWhenDark": "Shows when your system is dark",
           "showsWhenLight": "Shows when your system is light",
@@ -23057,9 +23057,9 @@
       "integrations": {
         "capabilities": {
           "startWorkspaceFromIssue": "Start a workspace from any GitHub issue or pull request, prefilled with its title and context",
-          "browseIssues": "Browse GitHub issues and pull requests in the Tasks view without leaving Orca",
+          "browseIssues": "Browse GitHub issues and pull requests in the Tasks view without leaving EpsilonKit",
           "reviewStatus": "See issue state, review status, and CI checks on every worktree",
-          "managePullRequests": "Read, comment on, and merge pull requests without leaving Orca"
+          "managePullRequests": "Read, comment on, and merge pull requests without leaving EpsilonKit"
         }
       },
       "yoloPermissions": {
@@ -29593,7 +29593,7 @@
       "pausedWhy": "Orca no longer opens WSL projects from Windows, and moves to WSL hosts are paused for now. You can remove this project from Orca. Your files stay where they are.",
       "drivePausedWhy": "Orca no longer opens Windows-drive projects through WSL, and opening them at their drive path is paused for now. You can remove this project from Orca. Your files stay where they are.",
       "wayBack": "To open WSL projects from Windows for now, turn off WSL hosts in Settings, then restart Orca.",
-      "restart": "Restart Orca",
+      "restart": "Restart EpsilonKit",
       "openSettings": "Open WSL hosts settings",
       "driveNoPathWhy": "Orca no longer opens Windows-drive projects through WSL, and this one has no Windows drive path Orca can open. You can remove it from Orca. Your files stay where they are.",
       "folderDriveNoPathWhy": "Orca no longer opens Windows-drive folders through WSL, and these have no Windows drive path Orca can open. You can remove these folder workspaces from Orca. Your files stay where they are."
@@ -29997,10 +29997,10 @@
     "startupRecovery": {
       "quitButton": "Quit",
       "copyCommandButton": "Copy recovery command",
-      "copyCommandDetail": "Copy the recovery command, then run it after Orca closes.",
-      "quitDetail": "Quit Orca and resolve the profile-state authority before retrying.",
-      "title": "Orca profile state cannot be opened",
-      "message": "Orca cannot safely open this profile."
+      "copyCommandDetail": "Copy the recovery command, then run it after EpsilonKit closes.",
+      "quitDetail": "Quit EpsilonKit and resolve the profile-state authority before retrying.",
+      "title": "EpsilonKit profile state cannot be opened",
+      "message": "EpsilonKit cannot safely open this profile."
     },
     "copyChoice": {
       "lastSaved": "Last saved {{time}}.",
@@ -30009,22 +30009,22 @@
       "quitButton": "Quit",
       "title": "Choose profile state",
       "message": "This profile has two saved copies that don’t match.",
-      "cause": "This usually happens after opening the profile in an older version of Orca.",
-      "sqliteOption": "SQLite: what this version of Orca saved. Changes made in the older version are discarded.",
+      "cause": "This usually happens after opening the profile in an older version of EpsilonKit.",
+      "sqliteOption": "SQLite: what this version of EpsilonKit saved. Changes made in the older version are discarded.",
       "jsonOption": "JSON: includes changes made in the older version. Changes this version saved since then are discarded.",
-      "archiveNote": "Orca archives both copies before switching, then restarts."
+      "archiveNote": "EpsilonKit archives both copies before switching, then restarts."
     },
     "repairChoice": {
       "sectionStartsEmpty": "{{section}}: no readable backup, so it will start empty.",
       "sectionRestored": "{{section}}: restored from the backup saved {{time}}.",
-      "projectsForgotten": "Orca will forget your projects and their workspace details. Files on disk are not touched.",
-      "newerProjectsRemoved": "Projects added after that backup will be removed from Orca, along with their workspace details. Files on disk are not touched.",
+      "projectsForgotten": "EpsilonKit will forget your projects and their workspace details. Files on disk are not touched.",
+      "newerProjectsRemoved": "Projects added after that backup will be removed from EpsilonKit, along with their workspace details. Files on disk are not touched.",
       "repairButton": "Repair and Restart",
       "quitButton": "Quit",
       "title": "Repair profile",
       "message": "Part of this profile's saved state is damaged.",
       "restUnchanged": "Everything else stays as it is now.",
-      "damagedCopyKept": "Orca keeps a copy of the damaged file in its data folder, then restarts.",
+      "damagedCopyKept": "EpsilonKit keeps a copy of the damaged file in its data folder, then restarts.",
       "sectionKeptCurrent": "{{section}}: your current runs will be kept"
     },
     "recoveryNotApplied": {
@@ -34939,7 +34939,7 @@
       "send": "Let Orca ask Messages to send replies.",
       "allow": "Allow Messages",
       "restartHint": "If you already allowed Orca, restart it to apply the change.",
-      "restart": "Restart Orca",
+      "restart": "Restart EpsilonKit",
       "unsure": "Open Messages and sign in with a verified iMessage email address.",
       "pick": "Choose an iMessage address",
       "owner": "Your iMessage phone number or email",
@@ -35280,7 +35280,7 @@
   "installedBundleReplaced": {
     "detailWithVersions": "Version {{installedVersion}} is now installed, but this window is still running {{runningVersion}}. Until Orca restarts, some panels and files may fail to open.",
     "detail": "The installed files no longer match the build this window is running. Until Orca restarts, some panels and files may fail to open.",
-    "restart": "Restart Orca",
+    "restart": "Restart EpsilonKit",
     "later": "Later",
     "title": "Orca was updated on disk",
     "message": "Orca was updated on this computer while it was running."

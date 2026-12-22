@@ -73,7 +73,7 @@ async function presentInstalledBundleReplacedPrompt(
   const { response } = await deps.showMessageBox({
     type: 'info',
     buttons: [
-      translateMain('installedBundleReplaced.restart', 'Restart Orca'),
+      translateMain('installedBundleReplaced.restart', 'Restart EpsilonKit'),
       translateMain('installedBundleReplaced.later', 'Later')
     ],
     defaultId: 0,
