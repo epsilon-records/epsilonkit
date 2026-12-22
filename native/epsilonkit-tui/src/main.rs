@@ -55,6 +55,10 @@ struct App {
 }
 impl App {
     fn request(&mut self, op: &str) {
+        // A read is side-effect free. Drop its receiver when the user sends or switches chats.
+        if op != "read" && matches!(&self.pending, Some((op, _)) if op == "read") {
+            self.pending = None;
+        }
         if self.demo || self.pending.is_some() {
             return;
         }
@@ -78,7 +82,9 @@ impl App {
             let _ = tx.send(cli(args));
         });
         self.pending = Some((op.into(), rx));
-        self.notice = format!("{}…", op);
+        if op != "read" || self.entries.is_empty() {
+            self.notice = format!("{}…", op);
+        }
     }
     fn tick(&mut self) {
         if self.reload.is_some_and(|t| t <= std::time::Instant::now()) {
@@ -91,6 +97,9 @@ impl App {
         let data = match result {
             Ok(v) => v,
             Err(e) => {
+                if op == "read" {
+                    self.reload = Some(std::time::Instant::now() + Duration::from_secs(10));
+                }
                 self.notice = e;
                 return;
             }
@@ -134,11 +143,14 @@ impl App {
                 if data["state"].is_string() {
                     self.chats[self.index]["state"] = data["state"].clone()
                 }
-                if data["state"] == "working" {
-                    self.reload = Some(std::time::Instant::now() + Duration::from_secs(3))
-                }
+                // Desktop can start a turn even when the last response was complete.
+                let seconds = if data["state"] == "working" { 3 } else { 10 };
+                self.reload = Some(std::time::Instant::now() + Duration::from_secs(seconds));
             }
         }
+    }
+    fn input_locked(&self) -> bool {
+        matches!(&self.pending, Some((op, _)) if op != "read")
     }
     fn key(&mut self, k: event::KeyEvent) -> bool {
         let ctrl = k.modifiers.contains(M::CONTROL);
@@ -149,13 +161,12 @@ impl App {
             K::PageUp => self.scroll = self.scroll.saturating_add(5),
             K::PageDown => self.scroll = self.scroll.saturating_sub(5),
             _ if self.demo => {}
-            _ if matches!(&self.pending,Some((op,_)) if op=="send") => {}
+            _ if self.input_locked() => {}
             K::Backspace => {
                 self.draft.pop();
             }
             K::Char('u') if ctrl => self.draft.clear(),
             K::Char(c) if !ctrl && !self.chats.is_empty() && !c.is_control() => self.draft.push(c),
-            _ if self.pending.is_some() => {}
             K::Enter if !self.draft.trim().is_empty() => self.request("send"),
             K::Char('r') if ctrl && self.draft.is_empty() => self.request("list"),
             K::Tab | K::BackTab if !self.chats.is_empty() && self.draft.is_empty() => {
@@ -238,11 +249,7 @@ fn main() -> io::Result<()> {
         }))? {
             match event::read()? {
                 Event::Key(k) if k.kind != KeyEventKind::Release && !app.key(k) => break,
-                Event::Paste(text)
-                    if !app.demo
-                        && !app.chats.is_empty()
-                        && !matches!(&app.pending,Some((op,_)) if op=="send") =>
-                {
+                Event::Paste(text) if !app.demo && !app.chats.is_empty() && !app.input_locked() => {
                     app.draft
                         .extend(text.chars().map(|c| if c.is_control() { ' ' } else { c }));
                 }
