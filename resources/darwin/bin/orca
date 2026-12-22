@@ -12,6 +12,13 @@ function real_file() {
 	done
 	echo "$(cd -P "$(dirname "$source")" >/dev/null 2>&1 && pwd)/$(basename "$source")"
 }
+# The public EpsilonKit link must not dispatch into the caller's Orca session.
+if [[ ${BASH_SOURCE[0]##*/} == epsilonkit ]]; then
+	for key in "${!ORCA_@}"; do
+		[[ $key == ORCA_BACKGROUND_LAUNCH ]] || unset "$key"
+	done
+	export ORCA_CLI_COMMAND="$(real_file "${BASH_SOURCE[0]}")"
+fi
 SESSION_CLI="${ORCA_CLI_COMMAND:-}"
 if [[ $SESSION_CLI == /* ]] && [ "${ORCA_CLI_HANDOFF:-}" != "$SESSION_CLI" ] &&
 	[ -f "$SESSION_CLI" ] && [ -x "$SESSION_CLI" ] &&
@@ -39,7 +46,10 @@ if [ -z "$APP_PATH" ]; then
 fi
 
 CONTENTS="$APP_PATH/Contents"
-ELECTRON="$CONTENTS/MacOS/Orca"
+ELECTRON="$CONTENTS/MacOS/EpsilonKit"
+if [[ ! -x $ELECTRON && ${BASH_SOURCE[0]##*/} != epsilonkit ]]; then
+	ELECTRON="$CONTENTS/MacOS/Orca"
+fi
 CLI="$CONTENTS/Resources/app.asar.unpacked/out/cli/index.js"
 
 export ORCA_NODE_OPTIONS="${NODE_OPTIONS-}"
@@ -112,7 +122,11 @@ function read_packaged_version() {
 if [ "${ORCA_DISABLE_BUN_AOT_RUNTIME:-}" != "1" ]; then
 	AOT_CANDIDATES=("${ORCA_USER_DATA_PATH:-}")
 	if [ -n "${HOME:-}" ]; then
-		AOT_CANDIDATES+=("$HOME/Library/Application Support/Orca" "$HOME/Library/Application Support/orca")
+		if [[ $ELECTRON == */EpsilonKit ]]; then
+			AOT_CANDIDATES+=("$HOME/Library/Application Support/epsilonkit")
+		else
+			AOT_CANDIDATES+=("$HOME/Library/Application Support/Orca" "$HOME/Library/Application Support/orca")
+		fi
 	fi
 	AOT_ROOTS=()
 	for AOT_USER_DATA in "${AOT_CANDIDATES[@]}"; do

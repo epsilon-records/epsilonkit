@@ -1,4 +1,12 @@
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import {
+  copyFileSync,
+  chmodSync,
+  readFileSync,
+  mkdirSync,
+  mkdtempSync,
+  writeFileSync
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -52,3 +60,61 @@ describe('Windows CLI PATH registration with quoted entries', () => {
     }
   })
 })
+
+it.skipIf(process.platform === 'win32')(
+  'isolates the macOS fallback command from Orca',
+  async () => {
+    const root = mkdtempSync(join(tmpdir(), 'epsilonkit-mac-'))
+    try {
+      const contents = join(root, 'EpsilonKit.app', 'Contents')
+      const resourcesPath = join(contents, 'Resources')
+      const bin = join(root, '.local', 'bin')
+      const launcher = join(resourcesPath, 'bin', 'orca')
+      const execPath = join(contents, 'MacOS', 'EpsilonKit')
+      for (const dir of [bin, join(resourcesPath, 'bin'), join(contents, 'MacOS')]) {
+        mkdirSync(dir, { recursive: true })
+      }
+      copyFileSync('resources/darwin/bin/orca', launcher)
+      chmodSync(launcher, 0o755)
+      writeFileSync(execPath, '#!/bin/sh\ntest -z "$ORCA_SESSION_ID" && echo "$2"\n', {
+        mode: 0o755
+      })
+      const foreign = join(bin, 'orca')
+      writeFileSync(foreign, '#!/bin/sh\nexit 1\n', { mode: 0o755 })
+      const installer = new CliInstaller({
+        platform: 'darwin',
+        isPackaged: true,
+        resourcesPath,
+        execPath,
+        appPath: contents,
+        homePath: root,
+        userDataPath: root,
+        localAppDataPath: root,
+        processPathEnv: bin,
+        defaultMacCommandPath: join(root, 'missing', 'epsilonkit')
+      })
+      const commandPath = join(bin, 'epsilonkit')
+      expect((await installer.getStatus()).commandPath).toBe(commandPath)
+      expect(await installer.install()).toMatchObject({
+        commandPath,
+        commandName: 'epsilonkit',
+        state: 'installed'
+      })
+      expect(
+        execFileSync(commandPath, ['open'], {
+          encoding: 'utf8',
+          env: {
+            HOME: root,
+            PATH: process.env.PATH,
+            ORCA_CLI_COMMAND: foreign,
+            ORCA_SESSION_ID: 'foreign'
+          }
+        })
+      ).toBe('open\n')
+      await installer.remove()
+      expect(readFileSync(foreign, 'utf8')).toBe('#!/bin/sh\nexit 1\n')
+    } finally {
+      removeTreeSync(root)
+    }
+  }
+)
