@@ -49,6 +49,14 @@ export function CloneStep({
   const urlFieldId = useId()
   const destinationFieldId = useId()
   const [browsingDestination, setBrowsingDestination] = useState(false)
+  const [editFolder, setEditFolder] = useState(false)
+  const compact =
+    !editFolder &&
+    !runtimeEnvironmentId &&
+    !cloneTargetLabel &&
+    !cloneFolder &&
+    !cloneError &&
+    Boolean(cloneDestination.trim())
   const canBrowseRemoteDestination = Boolean(runtimeEnvironmentId)
   const [attempted, setAttempted] = useSubmitAttempt()
   const urlError = useFieldError(attempted && !cloneUrl.trim())
@@ -105,16 +113,23 @@ export function CloneStep({
           {t('auto.components.sidebar.AddRepoSteps.c05f88a31f', 'Clone from URL')}
         </DialogTitle>
         <DialogDescription>
-          {cloneTargetLabel
-            ? t(
-                'auto.components.sidebar.AddRepoSteps.cloneOnHostDescription',
-                'Enter the Git URL and choose where to clone it on {{value0}}.',
-                { value0: cloneTargetLabel }
-              )
-            : t(
-                'auto.components.sidebar.AddRepoSteps.5b2ea674b1',
-                'Enter the Git URL and choose where to clone it.'
-              )}
+          {compact ? (
+            <span className="break-all">
+              {t('auto.components.sidebar.AddRepoSteps.cloneParentFolder', 'Parent folder')} ·{' '}
+              {cloneDestination}
+            </span>
+          ) : cloneTargetLabel ? (
+            t(
+              'auto.components.sidebar.AddRepoSteps.cloneOnHostDescription',
+              'Enter the Git URL and choose where to clone it on {{value0}}.',
+              { value0: cloneTargetLabel }
+            )
+          ) : (
+            t(
+              'auto.components.sidebar.AddRepoSteps.5b2ea674b1',
+              'Enter the Git URL and choose where to clone it.'
+            )
+          )}
         </DialogDescription>
       </DialogHeader>
 
@@ -140,59 +155,71 @@ export function CloneStep({
           {urlError.hint}
         </div>
 
-        <div className="space-y-1">
-          <label
-            htmlFor={destinationFieldId}
-            className="text-[11px] font-medium text-muted-foreground"
+        {compact ? (
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setEditFolder(true)}
+            disabled={isCloning}
           >
-            {t('auto.components.sidebar.AddRepoSteps.cloneParentFolder', 'Parent folder')}
-          </label>
-          <div className="flex gap-2">
-            <Input
-              id={destinationFieldId}
-              {...destError.props}
-              value={cloneDestination}
-              onChange={(e) => onDestChange(e.target.value)}
-              onKeyDown={handleKeyDown}
-              placeholder={
-                runtimeEnvironmentId
-                  ? t(
-                      'auto.components.sidebar.AddRepoSteps.remoteCloneParentPlaceholder',
-                      '/home/user/projects'
-                    )
-                  : t('auto.components.sidebar.AddRepoSteps.2ce3f6edf8', '/path/to/destination')
-              }
-              className="h-8 text-xs flex-1"
-              disabled={isCloning}
-            />
-            <Button
-              variant="outline"
-              size="sm"
-              className="h-8 px-2 shrink-0"
-              onClick={() => {
-                if (canBrowseRemoteDestination) {
-                  setBrowsingDestination(true)
-                  return
-                }
-                onPickDestination()
-              }}
-              disabled={isCloning || (disableDestinationPicker && !canBrowseRemoteDestination)}
-              title={
-                canBrowseRemoteDestination
-                  ? t('auto.components.sidebar.AddRepoSteps.a93ef169b5', 'Browse host filesystem')
-                  : t('auto.components.sidebar.AddRepoSteps.569326d9cc', 'Choose folder')
-              }
-              aria-label={
-                canBrowseRemoteDestination
-                  ? t('auto.components.sidebar.AddRepoSteps.a93ef169b5', 'Browse host filesystem')
-                  : t('auto.components.sidebar.AddRepoSteps.569326d9cc', 'Choose folder')
-              }
+            <Folder />
+            {t('auto.components.sidebar.AddRepoSteps.569326d9cc', 'Choose folder')}
+          </Button>
+        ) : (
+          <div className="space-y-1">
+            <label
+              htmlFor={destinationFieldId}
+              className="text-[11px] font-medium text-muted-foreground"
             >
-              <Folder className="size-3.5" />
-            </Button>
+              {t('auto.components.sidebar.AddRepoSteps.cloneParentFolder', 'Parent folder')}
+            </label>
+            <div className="flex gap-2">
+              <Input
+                id={destinationFieldId}
+                {...destError.props}
+                value={cloneDestination}
+                onChange={(e) => onDestChange(e.target.value)}
+                onKeyDown={handleKeyDown}
+                placeholder={
+                  runtimeEnvironmentId
+                    ? t(
+                        'auto.components.sidebar.AddRepoSteps.remoteCloneParentPlaceholder',
+                        '/home/user/projects'
+                      )
+                    : t('auto.components.sidebar.AddRepoSteps.2ce3f6edf8', '/path/to/destination')
+                }
+                className="h-8 text-xs flex-1"
+                disabled={isCloning}
+              />
+              <Button
+                variant="outline"
+                size="sm"
+                className="h-8 px-2 shrink-0"
+                onClick={() => {
+                  if (canBrowseRemoteDestination) {
+                    setBrowsingDestination(true)
+                    return
+                  }
+                  onPickDestination()
+                }}
+                disabled={isCloning || (disableDestinationPicker && !canBrowseRemoteDestination)}
+                title={
+                  canBrowseRemoteDestination
+                    ? t('auto.components.sidebar.AddRepoSteps.a93ef169b5', 'Browse host filesystem')
+                    : t('auto.components.sidebar.AddRepoSteps.569326d9cc', 'Choose folder')
+                }
+                aria-label={
+                  canBrowseRemoteDestination
+                    ? t('auto.components.sidebar.AddRepoSteps.a93ef169b5', 'Browse host filesystem')
+                    : t('auto.components.sidebar.AddRepoSteps.569326d9cc', 'Choose folder')
+                }
+              >
+                <Folder className="size-3.5" />
+              </Button>
+            </div>
+            {destError.hint}
           </div>
-          {destError.hint}
-        </div>
+        )}
 
         {cloneFolder && onFolderNameChange && (
           <CloneFolderNameField

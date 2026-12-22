@@ -1,3 +1,5 @@
+import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
+import { ChatHome } from './ChatHome'
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
 import { AlertTriangle, ExternalLink, FolderPlus, GitBranchPlus, Star, X } from 'lucide-react'
 import { cn } from '../../../lib/class-names'
@@ -218,6 +220,15 @@ function PreflightBanner({
 }
 
 export default function Landing(): React.JSX.Element {
+  const chat = useAppStoreKey('settings', (settings) => settings?.agentDefaultSurface === 'chat')
+  const empty = useAppStoreKey('repos', (repos) => repos.length === 0)
+  if (chat && empty && !isProjectWindow() && !isWebClientLocation()) {
+    return <ChatHome />
+  }
+  return <WorkspaceLanding />
+}
+
+function WorkspaceLanding(): React.JSX.Element {
   const t = useTranslate()
   const repos = useAppStoreKey('repos')
   const openModal = appStoreActions.openModal

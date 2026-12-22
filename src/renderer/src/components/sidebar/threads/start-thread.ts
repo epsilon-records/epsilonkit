@@ -33,7 +33,11 @@ export function createThreadOwnerChangeCheck(hostId: ExecutionHostId) {
     !host || owner !== registration() || useAppStore.getState().activeOrcaProfileId !== profile
 }
 
-export async function startThread(destination: ThreadDestination, cancelled: () => boolean) {
+export async function startThread(
+  destination: ThreadDestination,
+  cancelled: () => boolean,
+  prompt?: string
+) {
   const initial = useAppStore.getState()
   const { settings, activeWorktreeId } = initial
   if (!settings) {
@@ -119,6 +123,7 @@ export async function startThread(destination: ThreadDestination, cancelled: () 
   const result = launchAgentInNewTabWithOutcome({
     requestId: createNonSecureContextUuid(),
     agent,
+    ...(prompt ? { prompt } : {}),
     worktreeId: destinationId,
     workspaceExecutionHostId: host.id,
     // The launcher may still be waiting for the host to choose chat or terminal.

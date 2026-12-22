@@ -6348,6 +6348,7 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
     :is(
       [data-slot='dialog-content'],
       [data-slot='dropdown-menu-content'],
+      .ek-chat-home,
       [data-onboarding-modal]
     ) {
     border: 2px solid var(--ek-edge);

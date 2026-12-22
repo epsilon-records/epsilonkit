@@ -15,6 +15,8 @@ import { savedChatUiWithTerminalDefaultView } from '../../applying-settings/term
 
 import type { StoreRuntimeState } from '../store-runtime-state'
 import {
+  APP_RAIL_ROLLOUT_KEYS,
+  seedChatHome,
   EXISTING_PROFILE_ON_COHORT_KEYS,
   isTelemetryOnlyProfile,
   NEW_PROFILE_COHORT_SEEDS,
@@ -22,20 +24,16 @@ import {
   ONE_SHOT_MIGRATION_MARKERS
 } from './new-profile-cohort-seeds'
 
-const APP_RAIL_ROLLOUT_KEYS = [
-  'experimentalAppRail',
-  'experimentalActivityCenter',
-  'showPluginsButton'
-] as const
-
-type LoadedCohortMigrationOperationsRuntime = Pick<StoreRuntimeState, 'loadNeedsSave'>
-
 export class LoadedCohortMigrationOperations {
-  constructor(private readonly runtime: LoadedCohortMigrationOperationsRuntime) {}
+  constructor(private readonly runtime: Pick<StoreRuntimeState, 'loadNeedsSave'>) {}
 
   /** Freezes each rollout's new-or-existing cohort on first load, before a save makes a fresh install look existing. */
   migrateCohortSeeds(state: PersistedState, fileExistedOnLoad: boolean): PersistedState {
     const existingProfile = fileExistedOnLoad && !isTelemetryOnlyProfile(state)
+    if (!existingProfile) {
+      this.runtime.loadNeedsSave = true
+      state = seedChatHome(state)
+    }
     for (const key of [
       'tabSwitchKeybindingSeed',
       'searchKeybindingSeed',

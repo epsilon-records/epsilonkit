@@ -1,3 +1,4 @@
+import { getDefaultOnboardingState } from '../../../../shared/onboarding/onboarding-defaults'
 import { homedir } from 'node:os'
 import { NEW_PROFILE_CHAT_UI_LAUNCH_TIP_AUDIENCE } from '../../../../shared/feature-education/chat-ui-launch-tip-audience'
 import { getDefaultPersistedState } from '../../../../shared/orca-profiles/constants'
@@ -8,6 +9,8 @@ import { getDefaultWorkspaceCleanupRules } from '../../../../shared/workspace-cl
 
 /** What the first load would seed for a new profile; writers that run before it must seed the same. */
 export const NEW_PROFILE_COHORT_SEEDS = {
+  agentDefaultSurface: 'chat',
+  experimentalThreadsView: true,
   tabSwitchKeybindingSeed: 'done',
   searchKeybindingSeed: 'done',
   nonMacSearchKeybindingSeed: 'done',
@@ -108,10 +111,15 @@ function readTelemetryOnlyProfileConsent(profile: unknown): Record<string, unkno
   return settings.telemetry
 }
 
+export function chatFirstOnboarding(): PersistedState['onboarding'] {
+  return { ...getDefaultOnboardingState(), closedAt: Date.now(), outcome: 'dismissed' }
+}
+
 export function newProfileSeededState(): PersistedState {
   const defaults = getDefaultPersistedState(homedir())
   return {
     ...defaults,
+    onboarding: chatFirstOnboarding(),
     settings: {
       ...defaults.settings,
       ...NEW_PROFILE_COHORT_SEEDS,
@@ -138,6 +146,7 @@ export function seedTelemetryOnlyProfileJson(rawJson: string): string {
     return rawJson
   }
   return JSON.stringify({
+    onboarding: chatFirstOnboarding(),
     settings: { telemetry, ...TELEMETRY_ONLY_PROFILE_COHORT_SEEDS },
     ui: NEW_OFFLINE_PROFILE_NOTICES,
     chatUiLaunchTipAudience: NEW_PROFILE_CHAT_UI_LAUNCH_TIP_AUDIENCE
@@ -146,4 +155,22 @@ export function seedTelemetryOnlyProfileJson(rawJson: string): string {
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+export const APP_RAIL_ROLLOUT_KEYS = [
+  'experimentalAppRail',
+  'experimentalActivityCenter',
+  'showPluginsButton'
+] as const
+
+export function seedChatHome(state: PersistedState): PersistedState {
+  return {
+    ...state,
+    onboarding: chatFirstOnboarding(),
+    settings: {
+      ...state.settings,
+      agentDefaultSurface: NEW_PROFILE_COHORT_SEEDS.agentDefaultSurface,
+      experimentalThreadsView: NEW_PROFILE_COHORT_SEEDS.experimentalThreadsView
+    }
+  }
 }
