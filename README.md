@@ -4,6 +4,12 @@ EpsilonKit is a desktop workspace for building software with AI agents. Start wi
 
 [Website](https://epsilonkit.co) · [Development setup](docs/epsilonkit-development.md) · [Report an issue](https://github.com/epsilon-records/epsilonkit/issues)
 
+## Chat first
+
+|                                                                            Light mode                                                                            |                                                                           Dark mode                                                                           |
+| :--------------------------------------------------------------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| [![EpsilonKit’s light chat screen with the New chat field and Add project button](docs/assets/epsilonkit-chat-light.png)](docs/assets/epsilonkit-chat-light.png) | [![EpsilonKit’s dark chat screen with the New chat field and Add project button](docs/assets/epsilonkit-chat-dark.png)](docs/assets/epsilonkit-chat-dark.png) |
+
 ## Your first project
 
 1. **Add a project.** Choose **Add project** and paste a Git repository URL. Use the suggested folder or choose another location.
