@@ -25,7 +25,7 @@ export function codexManagedTarget(
 }
 
 /** What a whole package needs, matching Codex's own installer's completeness check. */
-function codexPackageExecutables(platform: NodeJS.Platform = process.platform): string[] {
+export function codexPackageExecutables(platform: NodeJS.Platform = process.platform): string[] {
   const exe = platform === 'win32' ? '.exe' : ''
   const required = [`bin/codex${exe}`, `bin/codex-code-mode-host${exe}`, `codex-path/rg${exe}`]
   if (platform === 'linux') {

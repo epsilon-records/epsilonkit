@@ -48,3 +48,15 @@ variables for its own profile. This separates defaults and does not sandbox file
 
 Use this entry point for coexistence testing. Direct Electron launches, the upstream
 hot-reload runner and packaged installations are outside this verification.
+
+## Codex execution dependencies
+
+Use the managed Codex installer or the full official CLI package. For a container,
+preserve the release directory layout and executable permissions. Mounting only
+`bin/codex` can allow chat to respond while tool calls fail. Linux requires
+`bin/codex-code-mode-host`, `codex-path/rg` and `codex-resources/bwrap` alongside
+the CLI. Keep the remaining package resources with them.
+
+After installation, check that Codex can run a command in a disposable repository
+through EpsilonKit. A version check alone does not exercise the execution host.
+If tools are missing, reinstall the complete package for the same platform.

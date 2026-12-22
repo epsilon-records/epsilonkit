@@ -137,7 +137,7 @@ export function resolveInstalledRuntimeRelease(
   }
   const reads = names
     .filter((name) => !name.startsWith('.'))
-    .map((name) => ({ name, read: readRelease(join(root, name), name) }))
+    .map((name) => ({ name, read: readRelease(join(root, name), name, pin) }))
   const releases = reads.flatMap(({ name, read }) =>
     typeof read === 'object' ? [{ name, releaseId: read.releaseId }] : []
   )
@@ -238,7 +238,7 @@ export async function readReleaseReceipt(
     : null
 }
 
-function readRelease(folder: string, version: string): ReleaseRead {
+function readRelease(folder: string, version: string, pin: ManagedRuntimePin | null): ReleaseRead {
   try {
     const receiptPath = join(folder, RUNTIME_RELEASE_RECEIPT)
     const stat = lstatSync(receiptPath)
@@ -248,6 +248,18 @@ function readRelease(folder: string, version: string): ReleaseRead {
     const receipt = runtimeReleaseReceiptSchema.safeParse(
       parseJson(readFileSync(receiptPath, 'utf8'))
     )
+    // An older installer may have recorded only the CLI for this same archive.
+    if (
+      receipt.success &&
+      pin?.version === version &&
+      'executables' in pin &&
+      receipt.data.releaseId === runtimeReleaseId(pin)
+    ) {
+      const recorded = new Set(receipt.data.members.map((member) => member.path))
+      if (pin.executables.some((path) => !recorded.has(path))) {
+        return 'broken'
+      }
+    }
     const whole =
       receipt.success &&
       receipt.data.version === version &&
