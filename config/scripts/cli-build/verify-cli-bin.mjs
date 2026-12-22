@@ -1,7 +1,16 @@
 #!/usr/bin/env node
 
 import { execFileSync } from 'node:child_process'
-import { chmodSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import {
+  chmodSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  writeFileSync
+} from 'node:fs'
+import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { resolveBuildSourceCommit } from '../build-identity/build-source-commit.mjs'
@@ -20,7 +29,8 @@ export function verifyPackageCliBin({
   fixExecutable = false,
   fixPackageJson = false,
   sourceCommit,
-  runHelp = false
+  runHelp = false,
+  smoke = false
 } = {}) {
   const packageJsonPath = path.join(projectDir, 'package.json')
   const packageJson = JSON.parse(readFileSync(packageJsonPath, 'utf8'))
@@ -79,6 +89,9 @@ export function verifyPackageCliBin({
     chmodSync(binPath, stats.mode | 0o755)
   }
 
+  if (smoke) {
+    smokeTest(binPath, packageJson.version)
+  }
   if (runHelp) {
     execFileSync(process.execPath, [binPath, '--help'], {
       cwd: projectDir,
@@ -89,12 +102,47 @@ export function verifyPackageCliBin({
   return { binPath, outPackageJsonPath, size: statSync(binPath).size }
 }
 
+function smokeTest(binPath, version) {
+  const home = mkdtempSync(path.join(tmpdir(), 'epsilonkit-smoke-'))
+  try {
+    const run = (...args) =>
+      execFileSync(process.execPath, [binPath, ...args], {
+        cwd: home,
+        env: {
+          PATH: process.env.PATH,
+          SystemRoot: process.env.SystemRoot,
+          HOME: home,
+          USERPROFILE: home,
+          EPSILONKIT_HOME: path.join(home, 'kit'),
+          ORCA_BACKGROUND_LAUNCH: '1'
+        },
+        encoding: 'utf8',
+        timeout: 15000
+      })
+    if (run('--version').trim() !== version || !run('--help').includes('worktree create')) {
+      throw new Error('Unexpected EpsilonKit CLI version or help output')
+    }
+    const status = JSON.parse(run('status', '--json'))
+    if (
+      !status.ok ||
+      status.result?.target?.kind !== 'local' ||
+      status.result?.app?.running !== false ||
+      status.result?.runtime?.state !== 'not_running'
+    ) {
+      throw new Error('Expected an inactive local runtime in a fresh EpsilonKit profile')
+    }
+    console.log('[cli-bin] offline version, help and isolated runtime status passed')
+  } finally {
+    rmSync(home, { recursive: true, force: true })
+  }
+}
 function main() {
   const args = new Set(process.argv.slice(2))
   const result = verifyPackageCliBin({
     fixExecutable: args.has('--fix-executable'),
     fixPackageJson: args.has('--fix-package-json'),
     sourceCommit: args.has('--fix-package-json') ? resolveBuildSourceCommit() : undefined,
+    smoke: args.has('--smoke'),
     runHelp: args.has('--run-help')
   })
   console.log(

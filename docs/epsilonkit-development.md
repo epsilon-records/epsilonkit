@@ -25,6 +25,13 @@ pnpm -C mobile install --frozen-lockfile
 pnpm build
 ```
 
+## Offline CLI smoke test
+
+After setup, run `pnpm verify:cli-bin --smoke`. This checks the built launcher
+version, help output and JSON status in a temporary profile without provider
+credentials. It expects no running app in that profile, even if your regular
+desktop is open. The temporary profile is removed after the check.
+
 ## Verify the running app
 
 From another terminal in the checkout, run the following command.
