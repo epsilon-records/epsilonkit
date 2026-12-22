@@ -16,6 +16,19 @@ struct Snapshot: Decodable { let result: Session }
     @Published var declined = false
     @Published var folder: URL?
     @Published var bin: URL?
+    @Published var installed = [String: URL]()
+    @Published var scanning = false
+    private var manual = false
+
+    func discover() async {
+        guard !scanning else { return }
+        scanning = true
+        let results = await Task.detached(priority: .utility) { Providers.scan() }.value
+        installed = results
+        if !manual { bin = results["codex"] }
+        scanning = false
+    }
+
     @Published var draft = ""
     @Published var busy = false
     @Published var connected = false
@@ -43,6 +56,7 @@ struct Snapshot: Decodable { let result: Session }
                 notice = "Choose an executable file. Previous selection unchanged."
                 return
             }
+            manual = true
             bin = url
         }
         notice = ""
@@ -199,12 +213,31 @@ private struct Setup: View {
             Text("Connect Codex").font(.system(size: 32, weight: .black))
             picker(true)
             picker(false)
+            VStack(alignment: .leading, spacing: 8) {
+                HStack {
+                    Text(client.scanning ? "Checking provider CLIs…" : client.installed.isEmpty ? "No known CLIs found" : "Detected CLIs (\(client.installed.count))").font(mono)
+                    Spacer()
+                    Button("Rescan") { Task { await client.discover() } }.disabled(client.scanning)
+                }
+                if !client.installed.isEmpty {
+                    DisclosureGroup("Show executable paths") {
+                        ForEach(client.installed.keys.sorted(), id: \.self) { name in
+                            if let url = client.installed[name] {
+                                Text(verbatim: name + "  " + url.path).font(mono).textSelection(.enabled)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                            }
+                        }
+                    }
+                }
+                Text("This build runs Codex only. Check the selected path and sign in with codex login before opening.")
+                    .font(.callout).fixedSize(horizontal: false, vertical: true)
+            }.task { await client.discover() }
             Text("Your configured provider receives the conversation. Slack requires a separately paired bridge.")
                 .fixedSize(horizontal: false, vertical: true)
             if !client.notice.isEmpty { Text(client.notice).bold().padding(10).slab(pink) }
             Button { client.start() } label: {
                 HStack { Text("Open workspace"); Spacer(); Image(systemName: "arrow.right") }
-            }.buttonStyle(Key(fill: acid)).disabled(client.folder == nil || client.bin == nil)
+            }.buttonStyle(Key(fill: acid)).disabled(client.scanning || client.folder == nil || client.bin == nil)
                 .keyboardShortcut(.return, modifiers: [.command])
             Button("↗  Use a running worker instead") {
                 client.child = nil
