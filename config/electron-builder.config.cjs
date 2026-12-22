@@ -436,7 +436,7 @@ module.exports = {
     '!resources/plugins/launch/**',
     // extraResources/afterPack copy pruned runtime deps to resources/node_modules; exclude node_modules from app.asar so CI does not duplicate unpruned deps.
     '!node_modules{,/**/*}',
-    // CLI shim belongs beside resources/bin/orca.exe; unpacking source creates a second .cmd without its executable (#7351).
+    // CLI shim belongs beside resources/bin/epsilonkit.exe; unpacking source creates a second .cmd without its executable (#7351).
     '!resources/win32{,/**/*}',
     // Platform CLI launchers/scripts and ripgrep licenses ship via extraResources, not app.asar.
     '!resources/darwin{,/**/*}',
@@ -942,11 +942,11 @@ module.exports = {
       ...windowsRuntimeResources,
       {
         from: 'resources/win32/bin/orca.cmd',
-        to: 'bin/orca.cmd'
+        to: 'bin/epsilonkit.cmd'
       },
       {
         from: 'native/windows-cli-launcher/.build/orca.exe',
-        to: 'bin/orca.exe'
+        to: 'bin/epsilonkit.exe'
       },
       {
         from: 'native/windows-cli-launcher/.build/orca-administrator-restart.exe',

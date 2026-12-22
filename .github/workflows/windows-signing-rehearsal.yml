@@ -1005,7 +1005,7 @@ jobs:
           if (innerHashes.size !== expectedInnerSet.size) {
             throw new Error(`Unexpected extra files in inner artifact (inner=${innerHashes.size}, expected=${expectedInnerSet.size})`);
           }
-          for (const req of ['Orca.exe', 'resources/bin/orca.exe', 'resources/bin/orca-agent-hook.exe', 'resources/bin/orca-terminal-host.exe']) {
+          for (const req of ['Orca.exe', 'resources/bin/epsilonkit.exe', 'resources/bin/orca-agent-hook.exe', 'resources/bin/orca-terminal-host.exe']) {
             if (!expectedInnerSet.has(req)) throw new Error(`Canonical PE missing from inner inventory: ${req}`);
           }
           if (![...expectedInnerSet].some((p) => p.endsWith('conpty_console_list.node'))) {
@@ -1597,7 +1597,7 @@ jobs:
           $isStandIn = $env:SIGNING_POLICY -eq 'dry-run-standin'
           $requireValid = $env:SIGNING_POLICY -eq 'release-signing'
           $targets = @(Get-Content 'inner-signing-list.txt')
-          foreach ($req in @('Orca.exe', 'resources\bin\orca.exe', 'resources\bin\orca-agent-hook.exe')) {
+          foreach ($req in @('Orca.exe', 'resources\bin\epsilonkit.exe', 'resources\bin\orca-agent-hook.exe')) {
             if ($targets -notcontains $req) { $targets += $req }
           }
           foreach ($rel in $targets) {
@@ -1955,7 +1955,7 @@ jobs:
           }
 
           $targets = @(Get-Content 'inner-signing-list.txt')
-          foreach ($requiredTarget in @('Orca.exe', 'resources\bin\orca.exe', 'resources\bin\orca-agent-hook.exe')) {
+          foreach ($requiredTarget in @('Orca.exe', 'resources\bin\epsilonkit.exe', 'resources\bin\orca-agent-hook.exe')) {
             if ($targets -notcontains $requiredTarget) { $targets += $requiredTarget }
           }
           foreach ($relative in $targets) {

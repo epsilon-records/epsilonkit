@@ -71,7 +71,7 @@ export abstract class CliInstallLocation {
       // Why: development builds must not claim the production shell command.
       return DEV_COMMAND_NAME
     }
-    if (this.platform === 'darwin') {
+    if (this.platform === 'darwin' || this.platform === 'win32') {
       return 'epsilonkit'
     }
     return this.platform === 'linux' ? LINUX_CLI_COMMAND_NAME : 'orca'

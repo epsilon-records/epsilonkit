@@ -2,7 +2,7 @@
 //!
 //! Why a native binary rather than the `.cmd` alone: `cmd.exe` reparses `%*` and
 //! executes or truncates embedded newlines, so orchestration message bodies
-//! cannot survive it (#8374). `orca.cmd` refuses those subcommands and defers
+//! cannot survive it (#8374). `epsilonkit.cmd` refuses those subcommands and defers
 //! here.
 //!
 //! Why not a managed assembly: a small freshly-compiled MSIL image in a
@@ -41,21 +41,21 @@ fn main() {
 
     let Some(resources_directory) = launcher.parent().and_then(Path::parent) else {
         fail(&format!(
-            "Unable to locate Orca.exe next to \"{}\"",
+            "Unable to locate EpsilonKit.exe next to \"{}\"",
             launcher.display()
         ))
     };
     let Some(app_directory) = resources_directory.parent() else {
         fail(&format!(
-            "Unable to locate Orca.exe next to \"{}\"",
+            "Unable to locate EpsilonKit.exe next to \"{}\"",
             resources_directory.display()
         ))
     };
 
-    let electron_path = app_directory.join("Orca.exe");
+    let electron_path = app_directory.join("EpsilonKit.exe");
     if !electron_path.is_file() {
         fail(&format!(
-            "Unable to locate Orca.exe next to \"{}\"",
+            "Unable to locate EpsilonKit.exe next to \"{}\"",
             resources_directory.display()
         ));
     }
@@ -79,15 +79,7 @@ fn main() {
         "ORCA_NODE_REPL_EXTERNAL_MODULE",
     );
     env::set_var("ORCA_WINDOWS_PACKAGED_CLI_LAUNCHER", "1");
-    let requested_command = env::var("ORCA_CLI_COMMAND").unwrap_or_default();
-    env::set_var(
-        "ORCA_CLI_COMMAND",
-        if requested_command == "orca-ide" {
-            "orca-ide"
-        } else {
-            "orca"
-        },
-    );
+    env::set_var("ORCA_CLI_COMMAND", &launcher);
 
     if let Some(bun_aot_path) = resolve_desktop_bun_aot_runtime(resources_directory) {
         for name in ["ELECTRON_RUN_AS_NODE", "BUN_BE_BUN", "BUN_OPTIONS"] {
@@ -162,8 +154,7 @@ fn resolve_desktop_bun_aot_runtime(resources_directory: &Path) -> Option<PathBuf
     }
     if let Some(appdata) = env::var_os("APPDATA").filter(|v| !v.is_empty()) {
         let base = PathBuf::from(appdata);
-        user_data_candidates.push(base.join("Orca"));
-        user_data_candidates.push(base.join("orca"));
+        user_data_candidates.push(base.join("epsilonkit"));
     }
     let mut roots = user_data_candidates
         .into_iter()
