@@ -3497,15 +3497,15 @@
     "moveWorkspaceToNewWindow": "將工作區移至新視窗",
     "moveTabToNewWindow": "將分頁移至新視窗",
     "moveBackToMainWindow": "移回主視窗",
-    "windowTitleFormat": "{{title}} — Orca"
+    "windowTitleFormat": "{{title}} — EpsilonKit"
   },
   "tray": {
-    "openOrca": "開啟 Orca",
+    "openOrca": "開啟 EpsilonKit",
     "quit": "結束",
     "minimizeNotice": {
-      "body": "Orca 仍在系統匣中執行"
+      "body": "EpsilonKit 仍在系統匣中執行"
     },
-    "activityWaiting": "Orca - 活動等待中",
+    "activityWaiting": "EpsilonKit - 活動等待中",
     "activityWaitingSuffix": "活動等待中"
   },
   "worktreeJumpPalette": {
@@ -22929,7 +22929,7 @@
         "dashboard": {
           "popout": {
             "window": {
-              "title": "Orca 代理程式儀表板"
+              "title": "EpsilonKit 代理程式儀表板"
             }
           }
         }
@@ -27021,7 +27021,7 @@
   },
   "dashboardPopout": {
     "recoverableError": {
-      "title": "Orca 儀表板遇到錯誤。",
+      "title": "EpsilonKit 儀表板遇到錯誤。",
       "description": "儀表板未能完成繪製。請重試以重新掛載，或重新開啟。"
     },
     "bucket": {
@@ -29846,7 +29846,7 @@
       "pickAppIcon": "選擇應用程式圖示",
       "appIconImage": "應用程式圖示圖片",
       "cookieFiles": "Cookie 檔案",
-      "dashboardTitle": "Orca 代理程式儀表板",
+      "dashboardTitle": "EpsilonKit 代理程式儀表板",
       "images": "圖片",
       "importCookies": "匯入 Cookie",
       "importPetBundle": "選擇 .codex-pet 套件",
@@ -29855,7 +29855,7 @@
       "petImage": "寵物圖片",
       "pickPet": "選擇寵物",
       "repoIconImages": "存放庫圖示圖片",
-      "spaceTitle": "Orca 空間 Beta",
+      "spaceTitle": "EpsilonKit 空間 Beta",
       "warpThemeYaml": "Warp 主題 YAML"
     }
   },

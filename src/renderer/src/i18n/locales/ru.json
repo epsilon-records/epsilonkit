@@ -3714,15 +3714,15 @@
     "moveWorkspaceToNewWindow": "Переместить рабочее пространство в новое окно",
     "moveTabToNewWindow": "Переместить вкладку в новое окно",
     "moveBackToMainWindow": "Вернуть в главное окно",
-    "windowTitleFormat": "{{title}} — Orca"
+    "windowTitleFormat": "{{title}} — EpsilonKit"
   },
   "tray": {
-    "openOrca": "Открыть Orca",
+    "openOrca": "Открыть EpsilonKit",
     "quit": "Выход",
     "minimizeNotice": {
-      "body": "Orca продолжает работать в системном трее"
+      "body": "EpsilonKit продолжает работать в системном трее"
     },
-    "activityWaiting": "Orca — ожидает вашего ответа",
+    "activityWaiting": "EpsilonKit — ожидает вашего ответа",
     "activityWaitingSuffix": "ожидает вашего ответа"
   },
   "worktreeJumpPalette": {
@@ -23738,7 +23738,7 @@
         "dashboard": {
           "popout": {
             "window": {
-              "title": "Панель агентов Orca"
+              "title": "Панель агентов EpsilonKit"
             }
           }
         }
@@ -28056,7 +28056,7 @@
   },
   "dashboardPopout": {
     "recoverableError": {
-      "title": "Панель Orca столкнулась с ошибкой.",
+      "title": "Панель EpsilonKit столкнулась с ошибкой.",
       "description": "Не удалось отобразить панель. Повторите попытку или откройте её заново."
     },
     "bucket": {
@@ -30993,7 +30993,7 @@
       "allFiles": "Все файлы",
       "audio": "Аудио",
       "cookieFiles": "Файлы cookie",
-      "dashboardTitle": "Панель агентов Orca",
+      "dashboardTitle": "Панель агентов EpsilonKit",
       "images": "Изображения",
       "importCookies": "Импортировать файлы cookie",
       "importPetBundle": "Выбрать пакет .codex-pet",
@@ -31002,7 +31002,7 @@
       "petImage": "Изображение питомца",
       "pickPet": "Выбрать питомца",
       "repoIconImages": "Изображения для значка репозитория",
-      "spaceTitle": "Orca Space (бета)",
+      "spaceTitle": "EpsilonKit Space (бета)",
       "warpThemeYaml": "YAML темы Warp",
       "importGhosttyConfig": "Импортировать конфигурацию Ghostty",
       "importKittyConfig": "Импортировать конфигурацию Kitty",

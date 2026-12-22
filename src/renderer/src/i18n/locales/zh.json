@@ -2428,15 +2428,15 @@
     "moveWorkspaceToNewWindow": "将工作区移至新窗口",
     "moveTabToNewWindow": "将标签页移至新窗口",
     "moveBackToMainWindow": "移回主窗口",
-    "windowTitleFormat": "{{title}} — Orca"
+    "windowTitleFormat": "{{title}} — EpsilonKit"
   },
   "tray": {
-    "openOrca": "打开 Orca",
+    "openOrca": "打开 EpsilonKit",
     "quit": "退出",
     "minimizeNotice": {
-      "body": "Orca 仍在系统托盘中运行"
+      "body": "EpsilonKit 仍在系统托盘中运行"
     },
-    "activityWaiting": "Orca - 活动等待中",
+    "activityWaiting": "EpsilonKit - 活动等待中",
     "activityWaitingSuffix": "有待处理活动"
   },
   "worktreeJumpPalette": {
@@ -21864,7 +21864,7 @@
         "dashboard": {
           "popout": {
             "window": {
-              "title": "Orca 智能体仪表板"
+              "title": "EpsilonKit 智能体仪表板"
             }
           }
         }
@@ -25956,7 +25956,7 @@
   },
   "dashboardPopout": {
     "recoverableError": {
-      "title": "Orca 看板遇到错误",
+      "title": "EpsilonKit 看板遇到错误",
       "description": "看板未能完成渲染，请重试以重新挂载，或重新打开"
     },
     "bucket": {
@@ -29809,8 +29809,8 @@
     },
     "dialog": {
       "importCookies": "导入 Cookie",
-      "spaceTitle": "Orca 空间测试版",
-      "dashboardTitle": "Orca 智能体仪表盘",
+      "spaceTitle": "EpsilonKit 空间测试版",
+      "dashboardTitle": "EpsilonKit 智能体仪表盘",
       "cookieFiles": "Cookie 文件",
       "allFiles": "所有文件",
       "importPetBundle": "选择 .codex-pet 包",

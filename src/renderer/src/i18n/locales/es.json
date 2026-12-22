@@ -2481,15 +2481,15 @@
     "moveWorkspaceToNewWindow": "Mover espacio de trabajo a una ventana nueva",
     "moveTabToNewWindow": "Mover pestaña a una ventana nueva",
     "moveBackToMainWindow": "Devolver a la ventana principal",
-    "windowTitleFormat": "{{title}} — Orca"
+    "windowTitleFormat": "{{title}} — EpsilonKit"
   },
   "tray": {
-    "openOrca": "Abrir Orca",
+    "openOrca": "Abrir EpsilonKit",
     "quit": "Salir",
     "minimizeNotice": {
-      "body": "Orca sigue ejecutándose en la bandeja del sistema"
+      "body": "EpsilonKit sigue ejecutándose en la bandeja del sistema"
     },
-    "activityWaiting": "Orca: actividad en espera",
+    "activityWaiting": "EpsilonKit: actividad en espera",
     "activityWaitingSuffix": "activity waiting"
   },
   "worktreeJumpPalette": {
@@ -22211,7 +22211,7 @@
         "dashboard": {
           "popout": {
             "window": {
-              "title": "Panel de agentes de Orca"
+              "title": "Panel de agentes de EpsilonKit"
             }
           }
         }
@@ -26416,7 +26416,7 @@
   },
   "dashboardPopout": {
     "recoverableError": {
-      "title": "El panel Orca encontró un error.",
+      "title": "El panel EpsilonKit encontró un error.",
       "description": "El tablero no pudo terminar de mostrarse. Reintenta la carga o vuelve a abrirlo."
     },
     "bucket": {
@@ -30472,8 +30472,8 @@
     },
     "dialog": {
       "importCookies": "Importar cookies",
-      "spaceTitle": "Espacio de Orca (beta)",
-      "dashboardTitle": "Panel de agentes de Orca",
+      "spaceTitle": "Espacio de EpsilonKit (beta)",
+      "dashboardTitle": "Panel de agentes de EpsilonKit",
       "cookieFiles": "Archivos de cookies",
       "allFiles": "Todos los archivos",
       "importPetBundle": "Seleccionar un paquete .codex-pet",

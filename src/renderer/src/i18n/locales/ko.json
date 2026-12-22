@@ -2423,15 +2423,15 @@
     "moveWorkspaceToNewWindow": "워크스페이스를 새 창으로 이동",
     "moveTabToNewWindow": "탭을 새 창으로 이동",
     "moveBackToMainWindow": "기본 창으로 되돌리기",
-    "windowTitleFormat": "{{title}} — Orca"
+    "windowTitleFormat": "{{title}} — EpsilonKit"
   },
   "tray": {
-    "openOrca": "Orca 열기",
+    "openOrca": "EpsilonKit 열기",
     "quit": "종료",
     "minimizeNotice": {
-      "body": "Orca가 시스템 트레이에서 계속 실행 중입니다"
+      "body": "EpsilonKit가 시스템 트레이에서 계속 실행 중입니다"
     },
-    "activityWaiting": "Orca - 활동 대기 중",
+    "activityWaiting": "EpsilonKit - 활동 대기 중",
     "activityWaitingSuffix": "활동 대기 중"
   },
   "worktreeJumpPalette": {
@@ -21855,7 +21855,7 @@
         "dashboard": {
           "popout": {
             "window": {
-              "title": "Orca 에이전트 대시보드"
+              "title": "EpsilonKit 에이전트 대시보드"
             }
           }
         }
@@ -25947,7 +25947,7 @@
   },
   "dashboardPopout": {
     "recoverableError": {
-      "title": "Orca 대시보드에서 오류가 발생했습니다.",
+      "title": "EpsilonKit 대시보드에서 오류가 발생했습니다.",
       "description": "대시보드 렌더링을 완료하지 못했습니다. 다시 시도해 다시 마운트하거나 다시 열어 보세요."
     },
     "bucket": {
@@ -29885,8 +29885,8 @@
     },
     "dialog": {
       "importCookies": "쿠키 가져오기",
-      "spaceTitle": "Orca 저장 공간 (베타)",
-      "dashboardTitle": "Orca 에이전트 대시보드",
+      "spaceTitle": "EpsilonKit 저장 공간 (베타)",
+      "dashboardTitle": "EpsilonKit 에이전트 대시보드",
       "cookieFiles": "쿠키 파일",
       "allFiles": "모든 파일",
       "importPetBundle": ".codex-pet 번들 선택",

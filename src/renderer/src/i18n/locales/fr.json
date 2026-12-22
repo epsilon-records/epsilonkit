@@ -3137,15 +3137,15 @@
     "moveWorkspaceToNewWindow": "Déplacer l’espace de travail vers une nouvelle fenêtre",
     "moveTabToNewWindow": "Déplacer l’onglet vers une nouvelle fenêtre",
     "moveBackToMainWindow": "Ramener dans la fenêtre principale",
-    "windowTitleFormat": "{{title}} — Orca"
+    "windowTitleFormat": "{{title}} — EpsilonKit"
   },
   "tray": {
-    "openOrca": "Ouvrir Orca",
+    "openOrca": "Ouvrir EpsilonKit",
     "quit": "Quitter",
     "minimizeNotice": {
-      "body": "Orca continue de tourner dans la zone de notification"
+      "body": "EpsilonKit continue de tourner dans la zone de notification"
     },
-    "activityWaiting": "Orca - activité en attente",
+    "activityWaiting": "EpsilonKit - activité en attente",
     "activityWaitingSuffix": "activité en attente"
   },
   "worktreeJumpPalette": {
@@ -22867,7 +22867,7 @@
         "dashboard": {
           "popout": {
             "window": {
-              "title": "Tableau de bord des agents Orca"
+              "title": "Tableau de bord des agents EpsilonKit"
             }
           }
         }
@@ -27072,7 +27072,7 @@
   },
   "dashboardPopout": {
     "recoverableError": {
-      "title": "Le tableau de bord Orca a rencontré une erreur.",
+      "title": "Le tableau de bord EpsilonKit a rencontré une erreur.",
       "description": "Le tableau de bord n'a pas pu terminer son rendu. Réessayez pour le recharger, ou rouvrez-le."
     },
     "bucket": {
@@ -30472,8 +30472,8 @@
     },
     "dialog": {
       "importCookies": "Importer des cookies",
-      "spaceTitle": "Espace Orca bêta",
-      "dashboardTitle": "Tableau de bord des agents Orca",
+      "spaceTitle": "Espace EpsilonKit bêta",
+      "dashboardTitle": "Tableau de bord des agents EpsilonKit",
       "cookieFiles": "Fichiers de cookies",
       "allFiles": "Tous les fichiers",
       "importPetBundle": "Choisir un paquet .codex-pet",

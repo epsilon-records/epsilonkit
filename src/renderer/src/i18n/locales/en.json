@@ -3521,15 +3521,15 @@
     "moveWorkspaceToNewWindow": "Move Workspace to New Window",
     "moveTabToNewWindow": "Move Tab to New Window",
     "moveBackToMainWindow": "Move Back to Main Window",
-    "windowTitleFormat": "{{title}} — Orca"
+    "windowTitleFormat": "{{title}} — EpsilonKit"
   },
   "tray": {
-    "openOrca": "Open Orca",
+    "openOrca": "Open EpsilonKit",
     "quit": "Quit",
     "minimizeNotice": {
-      "body": "Orca is still running in the system tray"
+      "body": "EpsilonKit is still running in the system tray"
     },
-    "activityWaiting": "Orca - activity waiting",
+    "activityWaiting": "EpsilonKit - activity waiting",
     "activityWaitingSuffix": "activity waiting"
   },
   "worktreeJumpPalette": {
@@ -22968,7 +22968,7 @@
         "dashboard": {
           "popout": {
             "window": {
-              "title": "Orca Agent Dashboard"
+              "title": "EpsilonKit Agent Dashboard"
             }
           }
         }
@@ -27065,7 +27065,7 @@
   },
   "dashboardPopout": {
     "recoverableError": {
-      "title": "Orca dashboard hit an error.",
+      "title": "EpsilonKit dashboard hit an error.",
       "description": "The dashboard could not finish rendering. Retry to remount it, or reopen it."
     },
     "bucket": {
@@ -30250,8 +30250,8 @@
       }
     },
     "dialog": {
-      "spaceTitle": "Orca Space Beta",
-      "dashboardTitle": "Orca Agent Dashboard",
+      "spaceTitle": "EpsilonKit Space Beta",
+      "dashboardTitle": "EpsilonKit Agent Dashboard",
       "importCookies": "Import Cookies",
       "cookieFiles": "Cookie Files",
       "allFiles": "All Files",

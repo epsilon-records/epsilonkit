@@ -910,12 +910,12 @@
     }
   },
   "tray": {
-    "openOrca": "Abrir Orca",
+    "openOrca": "Abrir EpsilonKit",
     "quit": "Sair",
     "minimizeNotice": {
-      "body": "O Orca continua em execução na bandeja do sistema"
+      "body": "O EpsilonKit continua em execução na bandeja do sistema"
     },
-    "activityWaiting": "Orca - atividade em espera",
+    "activityWaiting": "EpsilonKit - atividade em espera",
     "activityWaitingSuffix": "atividade em espera"
   },
   "dashboard": {
@@ -1256,7 +1256,7 @@
     "moveWorkspaceToNewWindow": "Mover Espaço de Trabalho para Nova Janela",
     "moveTabToNewWindow": "Mover Aba para Nova Janela",
     "moveBackToMainWindow": "Mover de Volta para a Janela Principal",
-    "windowTitleFormat": "{{title}} — Orca"
+    "windowTitleFormat": "{{title}} — EpsilonKit"
   },
   "sessionHistory": {
     "status": {
@@ -1391,7 +1391,7 @@
   },
   "dashboardPopout": {
     "recoverableError": {
-      "title": "O painel do Orca encontrou um erro.",
+      "title": "O painel do EpsilonKit encontrou um erro.",
       "description": "O painel não conseguiu concluir a renderização. Tente novamente para remontá-lo, ou reabra-o."
     },
     "bucket": {
@@ -4752,7 +4752,7 @@
         "dashboard": {
           "popout": {
             "window": {
-              "title": "Painel de Agentes do Orca"
+              "title": "Painel de Agentes do EpsilonKit"
             }
           }
         }
@@ -30388,8 +30388,8 @@
     },
     "dialog": {
       "importCookies": "Importar Cookies",
-      "spaceTitle": "Espaço Orca Beta",
-      "dashboardTitle": "Painel de agentes do Orca",
+      "spaceTitle": "Espaço EpsilonKit Beta",
+      "dashboardTitle": "Painel de agentes do EpsilonKit",
       "cookieFiles": "Arquivos de cookies",
       "allFiles": "Todos os arquivos",
       "importPetBundle": "Selecionar um pacote .codex-pet",
