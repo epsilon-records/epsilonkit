@@ -7,7 +7,9 @@ use ratatui::{prelude::*, widgets::*};
 use serde_json::{json, Value};
 use std::{io, process::Command, sync::mpsc, thread, time::Duration};
 
+mod actions;
 mod view;
+use actions::Mode;
 type Reply = Result<Value, String>;
 fn cli(args: Vec<String>) -> Reply {
     let cli = std::env::var_os("EPSILONKIT_CLI").unwrap_or_else(|| "epsilonkit".into());
@@ -42,6 +44,8 @@ fn label(v: &Value) -> String {
 }
 #[derive(Default)]
 struct App {
+    mode: Mode,
+    provider: String,
     chats: Vec<Value>,
     index: usize,
     entries: Vec<Value>,
@@ -64,7 +68,43 @@ impl App {
         }
         self.reload = None;
         let mut args = vec!["agent".into(), op.into()];
-        if op != "list" {
+        if op == "worktrees" {
+            args = vec!["worktree".into(), "list".into()]
+        } else if op == "launch" {
+            let Mode::New { trees, index } = &self.mode else {
+                return;
+            };
+            args.extend([
+                "--agent".into(),
+                self.provider.clone(),
+                "--worktree".into(),
+                label(&trees[*index]["id"]),
+                "--surface".into(),
+                "chat".into(),
+                format!("--prompt={}", self.draft),
+            ]);
+        } else if matches!(op, "approvals" | "decide") {
+            args = vec![
+                "chat".into(),
+                op.into(),
+                "--session".into(),
+                label(&self.chats[self.index]["orcaSessionId"]),
+            ];
+            if op == "decide" {
+                let Mode::Review {
+                    item,
+                    choice: Some(i),
+                } = &self.mode
+                else {
+                    return;
+                };
+                args.extend([
+                    "--review".into(),
+                    label(&item["token"]),
+                    format!("--option={}", label(&item["options"][*i]["id"])),
+                ]);
+            }
+        } else if op != "list" {
             let Some(id) = self
                 .chats
                 .get(self.index)
@@ -97,7 +137,12 @@ impl App {
         let data = match result {
             Ok(v) => v,
             Err(e) => {
-                if op == "read" {
+                if op == "decide" {
+                    self.mode = Mode::Chat;
+                }
+                if matches!(op.as_str(), "read" | "approvals" | "decide" | "worktrees")
+                    && !self.chats.is_empty()
+                {
                     self.reload = Some(std::time::Instant::now() + Duration::from_secs(10));
                 }
                 self.notice = e;
@@ -105,6 +150,7 @@ impl App {
             }
         };
         match op.as_str() {
+            "worktrees" | "launch" | "approvals" | "decide" => self.action_reply(&op, &data),
             "list" => {
                 let old = self
                     .chats
@@ -124,8 +170,7 @@ impl App {
                     .unwrap_or(0);
                 self.entries.clear();
                 if self.chats.is_empty() {
-                    self.notice =
-                        "No open chats. Open a chat in EpsilonKit, then press Ctrl+R.".into()
+                    self.notice = "Ctrl+N  Start a conversation".into()
                 } else {
                     self.request("read")
                 }
@@ -153,6 +198,9 @@ impl App {
         matches!(&self.pending, Some((op, _)) if op != "read")
     }
     fn key(&mut self, k: event::KeyEvent) -> bool {
+        if self.actions(k) {
+            return true;
+        }
         let ctrl = k.modifiers.contains(M::CONTROL);
         match k.code {
             K::Esc => return false,
@@ -166,7 +214,13 @@ impl App {
                 self.draft.pop();
             }
             K::Char('u') if ctrl => self.draft.clear(),
-            K::Char(c) if !ctrl && !self.chats.is_empty() && !c.is_control() => self.draft.push(c),
+            K::Char(c)
+                if !ctrl
+                    && (!self.chats.is_empty() || matches!(self.mode, Mode::New { .. }))
+                    && !c.is_control() =>
+            {
+                self.draft.push(c)
+            }
             K::Enter if !self.draft.trim().is_empty() => self.request("send"),
             K::Char('r') if ctrl && self.draft.is_empty() => self.request("list"),
             K::Tab | K::BackTab if !self.chats.is_empty() && self.draft.is_empty() => {
@@ -217,11 +271,13 @@ impl Drop for Cleanup {
 }
 fn main() -> io::Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
-    if args
-        .iter()
-        .any(|a| !matches!(a.as_str(), "--light" | "--dark" | "--demo"))
-    {
-        println!("epsilonkit tui [--light | --dark] [--demo]\nTab switch chat · Ctrl+R refresh · Ctrl+T theme · Ctrl+U clear · Esc exit");
+    if args.iter().any(|a| {
+        !matches!(
+            a.as_str(),
+            "--light" | "--dark" | "--demo" | "--agent=pi" | "--agent=codex"
+        )
+    }) {
+        println!("epsilonkit tui [--light | --dark] [--demo] [--agent=codex|pi]\nTab switch chat · Ctrl+R refresh · Ctrl+T theme · Ctrl+U clear · Esc exit");
         return Ok(());
     }
     let mut app = if args.iter().any(|a| a == "--demo") {
@@ -229,6 +285,12 @@ fn main() -> io::Result<()> {
     } else {
         App::default()
     };
+    app.provider = if args.iter().any(|a| a == "--agent=pi") {
+        "pi"
+    } else {
+        "codex"
+    }
+    .into();
     app.light = args.iter().any(|a| a == "--light");
     enable_raw_mode()?;
     let _cleanup = Cleanup;
@@ -249,7 +311,12 @@ fn main() -> io::Result<()> {
         }))? {
             match event::read()? {
                 Event::Key(k) if k.kind != KeyEventKind::Release && !app.key(k) => break,
-                Event::Paste(text) if !app.demo && !app.chats.is_empty() && !app.input_locked() => {
+                Event::Paste(text)
+                    if !app.demo
+                        && (matches!(app.mode, Mode::New { .. })
+                            || (matches!(app.mode, Mode::Chat) && !app.chats.is_empty()))
+                        && !app.input_locked() =>
+                {
                     app.draft
                         .extend(text.chars().map(|c| if c.is_control() { ' ' } else { c }));
                 }

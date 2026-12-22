@@ -1,14 +1,25 @@
 # EpsilonKit TUI
 
-From the repository root, with the development CLI already built, run
+From the repository root, build the CLI and the TUI together.
 
 ```sh
+pnpm build:cli
 cargo build --release --locked --manifest-path native/epsilonkit-tui/Cargo.toml
-node config/scripts/development/launch/epsilonkit.mjs tui --demo --light
+node config/scripts/development/launch/epsilonkit.mjs tui
 ```
 
-With the repository CLI on PATH, use `epsilonkit tui`. Start EpsilonKit desktop and open a chat first. The TUI reads open chat sessions through the existing CLI. It checks the selected conversation three seconds after a working response and ten seconds after an idle response. Use Ctrl+R to discover newly opened chats. A new Codex chat becomes visible after the first desktop message. Create chats and respond to approvals in desktop. The read-only `--demo` uses sample data and never contacts the runtime.
+With the repository CLI on PATH, use `epsilonkit tui`. Start EpsilonKit desktop first. Use `--demo` for read-only sample data without a runtime. Dark is the default. Use `--light` or press Ctrl+T to switch themes.
 
-Use Tab and Shift+Tab to cycle through chats. Type a single line and press Enter to send. Ctrl+U clears a draft. Clear or send your draft before switching chats or refreshing with Ctrl+R. Page Up and Page Down scroll. Ctrl+T switches themes. Esc exits. Dark is the default. Use `--light` for light mode.
+## Conversations
+
+Press Ctrl+N with an empty draft. Use Tab to select a local Git worktree before typing. Enter sends the first prompt and creates a Codex chat. Use `epsilonkit tui --agent=pi` to create Pi chats instead. Esc cancels the new draft.
+
+Tab and Shift+Tab cycle open chats. Enter sends one line, Ctrl+U clears a draft, and Page Up and Page Down scroll. Clear or send your draft before switching chats or refreshing the list with Ctrl+R. The selected chat refreshes after three seconds while working and ten seconds while idle. Esc exits.
+
+## Approvals
+
+Press Ctrl+P to inspect a pending one-time approval. Review the request, use the arrow keys to select a decision and press Enter to confirm. Esc goes back without answering. If the desktop already answered, refresh the chat. The TUI never retries a decision automatically.
+
+The TUI only handles complete, supported approvals from recent local chat history. Use desktop for questions, standing permissions, requests requiring feedback, person-only prompts and specialized approvals such as plans or URLs. A request must fit on screen before you can confirm it.
 
 Messages pass through the CLI as process arguments and may be visible to local process monitors. Keep secrets out of prompts. Closing the TUI does not cancel a submitted turn. If delivery is uncertain, check the desktop conversation before resending.

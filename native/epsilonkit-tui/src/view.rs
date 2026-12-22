@@ -36,6 +36,54 @@ pub fn draw(f: &mut Frame, a: &App) {
         );
         return;
     }
+    if let Mode::Review { item, choice } = &a.mode {
+        let area = bounds.inner(Margin::new(2, 1));
+        f.render_widget(Line::from(badge("REVIEW APPROVAL", SUN)), row(area, 0));
+        let chat = &a.chats[a.index];
+        f.render_widget(
+            Line::from(format!(
+                "{} / {}",
+                label(&chat["agent"]),
+                label(&chat["title"])
+            ))
+            .fg(dim),
+            row(area, 1),
+        );
+        if !actions::review_fits(item, bounds.width, bounds.height) {
+            f.render_widget(
+                Paragraph::new("Enlarge the terminal or use desktop. Esc to cancel.")
+                    .wrap(Wrap { trim: false }),
+                row(area, 2),
+            );
+            return;
+        }
+        let lines = actions::review_lines(item);
+        let first = lines.len() - item["options"].as_array().unwrap().len();
+        let mut y = 2;
+        for (i, s) in lines.iter().enumerate() {
+            let selected = choice.is_some_and(|c| first + c == i);
+            for chunk in s.as_bytes().chunks((bounds.width - 8) as usize) {
+                let text = String::from_utf8_lossy(chunk);
+                let line = if selected {
+                    Line::from(badge(format!("> {text}"), SUN))
+                } else {
+                    Line::from(format!(" {text}"))
+                };
+                f.render_widget(line, row(area, y));
+                y += 1;
+            }
+        }
+        f.render_widget(
+            Line::from(if a.input_locked() {
+                "Submitting…"
+            } else {
+                "↑ ↓ Choose   Enter Confirm   Esc Back"
+            })
+            .bold(),
+            row(area, area.height - 1),
+        );
+        return;
+    }
     let [head, body, foot] = Layout::vertical([
         Constraint::Length(3),
         Constraint::Min(1),
@@ -181,7 +229,7 @@ pub fn draw(f: &mut Frame, a: &App) {
             ))
         }
         if e["pending"] == true {
-            lines.push(Line::from("Respond in the desktop app.").bold())
+            lines.push(Line::from("Ctrl+P to review approvals · Questions in desktop").bold())
         }
         lines.push(Line::default())
     }
@@ -189,10 +237,36 @@ pub fn draw(f: &mut Frame, a: &App) {
     let offset = (transcript.line_count(history.width) as u16)
         .saturating_sub(history.height)
         .saturating_sub(a.scroll);
-    f.render_widget(transcript.scroll((offset, 0)), history);
+    if let Mode::New { trees, index } = &a.mode {
+        f.render_widget(ratatui::widgets::Clear, main);
+        f.render_widget(Block::default().bg(bg).fg(fg), main);
+        let tree = &trees[*index];
+        f.render_widget(
+            Line::from(badge(
+                format!("NEW CHAT  /  {}", a.provider.to_uppercase()),
+                SUN,
+            )),
+            row(inner, 1),
+        );
+        f.render_widget(
+            Paragraph::new(format!(
+                "Workspace {} of {}   ·   Tab to change before typing\n{}\n{}",
+                index + 1,
+                trees.len(),
+                label(&tree["path"]),
+                label(&tree["branch"])
+            ))
+            .wrap(Wrap { trim: false }),
+            history,
+        );
+    } else {
+        f.render_widget(transcript.scroll((offset, 0)), history);
+    }
     f.render_widget(Line::from(a.notice.as_str()).fg(dim), status);
     let hint = if a.draft.is_empty() {
-        if a.demo {
+        if matches!(a.mode, Mode::New { .. }) {
+            "Start a conversation…"
+        } else if a.demo {
             "Ask a follow-up…"
         } else {
             "Message this chat…"
@@ -223,7 +297,7 @@ pub fn draw(f: &mut Frame, a: &App) {
             .scroll((0, shift)),
         input,
     );
-    if !a.demo && !a.chats.is_empty() {
+    if !a.demo && (!a.chats.is_empty() || matches!(a.mode, Mode::New { .. })) {
         f.set_cursor_position((
             input.x + 1 + if a.draft.is_empty() { 4 } else { x - shift },
             input.y + 2,
@@ -231,12 +305,14 @@ pub fn draw(f: &mut Frame, a: &App) {
     }
 
     f.render_widget(Block::default().bg(side), foot);
-    let keys = if a.demo {
+    let keys = if matches!(a.mode, Mode::New { .. }) {
+        " Tab Workspace   Enter Send   Esc Cancel"
+    } else if a.demo {
         "  ^T  Theme     PgUp/Dn  Scroll     Esc  Quit"
     } else if bounds.width >= 90 {
-        "  ^T  Theme     ^R  Refresh     PgUp/Dn  Scroll     ^U  Clear     Esc  Quit"
+        "  ^N New chat    ^P Approvals    ^T Theme    ^R Refresh    PgUp/Dn Scroll    Esc Quit"
     } else {
-        " Tab Chats  ^T Theme  ^R Refresh  Esc Quit"
+        " ^N New  ^P Approvals  Tab Chats  Esc Quit"
     };
     f.render_widget(Line::from(keys).fg(dim), row(foot, 1));
 }

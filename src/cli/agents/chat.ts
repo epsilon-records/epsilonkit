@@ -1,3 +1,4 @@
+import { APPROVAL_HANDLERS } from './chat-approval'
 import type { CommandHandler } from '../dispatch/dispatch'
 import { getPresentNonBlankStringFlag, getRequiredStringFlag } from '../arguments/flags'
 import { printResult } from '../output/command-result-output'
@@ -9,6 +10,7 @@ import { readInjectedAgentSessionId } from '../../shared/agent-session/lifecycle
 type ChatRenameResult = { name: string | null; applied: boolean }
 
 export const CHAT_HANDLERS: Record<string, CommandHandler> = {
+  ...APPROVAL_HANDLERS,
   'chat rename': async ({ flags, client, json }) => {
     const name = getRequiredStringFlag(flags, 'name')
     // An empty --session must not fall back to this chat; the injected id is local-only.

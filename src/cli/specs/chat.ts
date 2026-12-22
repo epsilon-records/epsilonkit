@@ -3,6 +3,22 @@ import { CLI_GLOBAL_FLAGS as GLOBAL_FLAGS } from '../../shared/cli/cli-argument-
 
 export const CHAT_COMMAND_SPECS: CommandSpec[] = [
   {
+    path: ['chat', 'approvals'],
+    hidden: true,
+    summary: 'Inspect one-time decisions for the local TUI',
+    usage: 'epsilonkit chat approvals --session <id> --json',
+    allowedFlags: [...GLOBAL_FLAGS, 'session']
+  },
+  {
+    path: ['chat', 'decide'],
+    hidden: true,
+    destructive: true,
+    summary: 'Submit a reviewed one-time decision',
+    usage: 'epsilonkit chat decide --session <id> --review <token> --option <id> --json',
+    allowedFlags: [...GLOBAL_FLAGS, 'session', 'review', 'option'],
+    valueFlags: ['review', 'option']
+  },
+  {
     path: ['chat', 'rename'],
     summary: 'Rename a chat tab',
     usage: 'orca chat rename [--session <id>] --name <text> [--json]',
