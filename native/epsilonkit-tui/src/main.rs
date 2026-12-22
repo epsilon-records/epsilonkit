@@ -114,6 +114,12 @@ impl App {
             };
             args.extend(["--id".into(), id.to_owned()]);
             if op == "send" {
+                if let Some(rev) = self.chats[self.index]["nativeRevision"].as_str() {
+                    if self.chats[self.index]["state"] == "waiting" {
+                        args = vec!["answer".into()];
+                    }
+                    args.extend(["--revision".into(), rev.into()]);
+                }
                 args.push(format!("--text={}", self.draft))
             }
         }
@@ -184,6 +190,19 @@ impl App {
                 self.entries = data["entries"].as_array().cloned().unwrap_or_default();
                 if data["limited"] == true {
                     self.notice = "Showing recent history".into()
+                }
+                if data["revision"].is_string() && std::env::var_os("EPSILONKIT_NATIVE").is_some() {
+                    if !self.draft.is_empty()
+                        && self.chats[self.index]["nativeRevision"] != data["revision"]
+                    {
+                        self.notice =
+                            "Session changed. Clear draft with Ctrl+U and refresh.".into();
+                        return;
+                    }
+                    self.chats[self.index]["nativeRevision"] = data["revision"].clone();
+                    if data["state"] == "waiting" {
+                        self.notice = "Ctrl+P for choices or type an answer".into();
+                    }
                 }
                 if data["state"].is_string() {
                     self.chats[self.index]["state"] = data["state"].clone()

@@ -1,0 +1,6 @@
+/target/
+/dist/
+/EpsilonKit-*
+/epsilonkit-*-arm64
+/epsilonkit-*-x86_64
+__pycache__/

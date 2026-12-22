@@ -141,11 +141,14 @@ pub(super) fn review_lines(item: &Value) -> Vec<String> {
         )
     }
     for option in item["options"].as_array().into_iter().flatten() {
-        let intent = if option["intent"] == "allow_once" {
-            "ALLOW ONCE"
-        } else {
-            "DENY ONCE"
-        };
+        let intent =
+            if option["intent"] == "answer" && std::env::var_os("EPSILONKIT_NATIVE").is_some() {
+                "ANSWER"
+            } else if option["intent"] == "allow_once" {
+                "ALLOW ONCE"
+            } else {
+                "DENY ONCE"
+            };
         lines.push(format!(
             "{}   {} {} {}",
             intent,

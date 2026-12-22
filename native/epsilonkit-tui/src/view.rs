@@ -38,7 +38,17 @@ pub fn draw(f: &mut Frame, a: &App) {
     }
     if let Mode::Review { item, choice } = &a.mode {
         let area = bounds.inner(Margin::new(2, 1));
-        f.render_widget(Line::from(badge("REVIEW APPROVAL", SUN)), row(area, 0));
+        f.render_widget(
+            Line::from(badge(
+                if std::env::var_os("EPSILONKIT_NATIVE").is_some() {
+                    "ANSWER QUESTION"
+                } else {
+                    "REVIEW APPROVAL"
+                },
+                SUN,
+            )),
+            row(area, 0),
+        );
         let chat = &a.chats[a.index];
         f.render_widget(
             Line::from(format!(
