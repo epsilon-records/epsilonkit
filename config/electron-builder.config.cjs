@@ -192,7 +192,7 @@ const extraMetadata = buildElectronBuilderExtraMetadata({
 })
 // Separate dev-channel repos: 24 hourly tags/day would evict stable/RC from the ten-entry release feed; isolate adhoc from hourly subscribers too.
 const devChannelRepo = isHourlyChannel ? 'orca-hourly' : isAdhocChannel ? 'orca-adhoc' : null
-const appId = 'com.stablyai.orca'
+const appId = 'com.epsilonrecords.epsilonkit'
 const featureWallResources = {
   from: 'resources/onboarding/feature-wall',
   to: 'onboarding/feature-wall'
@@ -356,8 +356,8 @@ const ORCA_MAC_TEAM_ID = '6CX3WHS9HZ'
 /** @type {import('electron-builder').Configuration} */
 module.exports = {
   appId,
-  productName: 'Orca',
-  protocols: [{ name: 'Orca', schemes: ['orca'] }],
+  productName: 'EpsilonKit',
+  protocols: [],
   releaseInfo: createUpdateManifestReleaseInfo(),
   toolsets: { appimage: '1.0.3' },
   // Temporary while on SignPath quota: omit the INTEGRITY/ELECTRONASAR resource from Orca.exe
@@ -927,7 +927,7 @@ module.exports = {
     })
   },
   win: {
-    executableName: 'Orca',
+    executableName: 'EpsilonKit',
     // SignPath signs Windows installers after packaging, so set release publisherName explicitly.
     // Unsigned dev channels omit it or updater signature checks reject dev updates and return to stable.
     // Sign hook signs nothing: it relays transient NSIS uninstaller files to CI SignPath; unset relay env leaves local/dev builds inert.
@@ -1092,9 +1092,8 @@ module.exports = {
   linux: {
     // No document MIME types: registering a handler for a subtype no other app claims (like text/markdown on stock GNOME)
     // makes Orca the double-click default because GLib picks the first registered handler before parent-type defaults (#33916).
-    // The orca:// scheme still registers via `protocols`.
     // Avoid GNOME Orca’s orca package and /usr/bin/orca names.
-    executableName: 'orca-ide',
+    executableName: 'epsilonkit-ide',
     // Keep the desktop filename aligned with Electron's Wayland app_id and X11 WM_CLASS (#29171).
     syncDesktopName: true,
     // Use icns to generate hicolor sizes; some Linux docks ignore a lone 1024px PNG.
@@ -1147,7 +1146,7 @@ module.exports = {
     artifactName: isLinuxArm64Release ? 'orca-linux-arm64.${ext}' : 'orca-linux.${ext}'
   },
   deb: {
-    packageName: 'orca-ide',
+    packageName: 'epsilonkit-ide',
     artifactName: 'orca-ide_${version}_${arch}.${ext}',
     // Headless Chromium still needs display service; orca serve starts packaged Xvfb when available (ensure-virtual-display.ts).
     depends: [
@@ -1167,7 +1166,7 @@ module.exports = {
     fpm: [...appImageNodeRuntimeFpmArgs, ...appImageServeLauncherFpmArgs]
   },
   rpm: {
-    packageName: 'orca-ide',
+    packageName: 'epsilonkit-ide',
     artifactName: 'orca-ide-${version}.${arch}.${ext}',
     // Why: see deb depends. RPM distros ship Xvfb as xorg-x11-server-Xvfb (there
     // is no `xvfb` package), so the name differs from the deb here.
@@ -1197,8 +1196,8 @@ module.exports = {
   npmRebuild: true,
   publish: {
     provider: 'github',
-    owner: 'stablyai',
-    repo: devChannelRepo ?? 'orca',
+    owner: 'epsilon-records',
+    repo: 'epsilonkit',
     // Keep main-repo releases draft until release-cut verifies all assets; early --publish always would expose missing Windows installers.
     releaseType: devChannelRepo ? 'prerelease' : 'draft',
     ...getWindowsUpdateChannelPublishOptions()
