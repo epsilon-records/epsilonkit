@@ -40,6 +40,30 @@ Object.assign(env, {
   ORCA_DEV_REPO_ROOT: root
 })
 const args = process.argv.slice(2)
+if (args[0] === 'tui') {
+  const target = resolve(process.env.CARGO_TARGET_DIR || join(root, 'native/epsilonkit-tui/target'))
+  const binary = join(
+    target,
+    'release',
+    process.platform === 'win32' ? 'epsilonkit-tui.exe' : 'epsilonkit-tui'
+  )
+  const tui = spawnSync(binary, args.slice(1), {
+    env: {
+      ...process.env,
+      EPSILONKIT_NODE: process.execPath,
+      EPSILONKIT_CLI: import.meta.filename,
+      EPSILONKIT_HOME: home
+    },
+    stdio: 'inherit'
+  })
+  if (tui.error) {
+    console.error(tui.error.message)
+    console.error(
+      'Build with cargo build --release --locked --manifest-path native/epsilonkit-tui/Cargo.toml'
+    )
+  }
+  process.exit(tui.status ?? 1)
+}
 const desktop = args[0] === '--desktop'
 const electron = createRequire(import.meta.url)('electron')
 env.ORCA_APP_EXECUTABLE = electron
