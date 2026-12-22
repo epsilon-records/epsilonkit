@@ -29,8 +29,13 @@ for arch in arm64 x86_64; do
 done
 for name in epsilonkit-service epsilonkit-tui EpsilonKit; do
   lipo -create "$name-arm64" "$name-x86_64" -output "$bin/$name"
-  lipo "$bin/$name" -verify_arch arm64 x86_64
-  lipo -info "$bin/$name"
+  archs=$(/usr/bin/lipo -archs "$bin/$name")
+  echo "$name $archs"
+  [[ "$archs" == "arm64 x86_64" || "$archs" == "x86_64 arm64" ]]
+  for arch in arm64 x86_64; do
+    /usr/bin/lipo "$bin/$name" -thin "$arch" -output "$name-$arch.check"
+    cmp "$name-$arch" "$name-$arch.check"
+  done
   codesign --force --sign - "$bin/$name"
 done
 cp ../../LICENSE README.md pair-slack.sh slack-manifest.yaml "$app/Contents/Resources/"
