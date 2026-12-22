@@ -17,6 +17,10 @@ for (const key of Object.keys(env)) {
     delete env[key]
   }
 }
+// Background launches must stay hidden even when started from another session.
+if (process.env.ORCA_BACKGROUND_LAUNCH === '1') {
+  env.ORCA_BACKGROUND_LAUNCH = '1'
+}
 Object.assign(env, {
   HOME: home,
   USERPROFILE: home,
