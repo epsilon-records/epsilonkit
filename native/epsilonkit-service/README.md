@@ -38,3 +38,13 @@ target/debug/epsilonkit-service serve
 ```
 
 For hot reload run `python3 reload.py --trust-checkout "$PWD"` **instead of** serve in a developer-owned checkout of this service. Start the app from that same environment with the external worker option. Never enable reload for a checkout that agents, other users or unreviewed PRs can modify. Any Rust edit there can execute as you. Keep the agent's project separate. The supervisor snapshots local src/*.rs changes after a debounce, freezes manifests and schema at startup, builds offline and checks health before draining the prior worker. It waits indefinitely for an active turn. A failed build leaves the current worker running. A failed startup restores the previous executable. Restart the supervisor manually for dependency, schema or supervisor changes. The separate Slack process stays connected.
+
+## Stage a macOS release candidate
+
+Keep using `bash mac/build.sh` for the private ZIP. Never distribute it through the website. Only run the following in a clean, trusted macOS release checkout after authorization to sign and submit to Apple. This requires the same build tools as dogfood, matching Developer ID Application and Installer certificates in Keychain, and a saved notarytool profile.
+
+From `native/epsilonkit-service`, set `EPSILONKIT_APPLICATION_IDENTITY` to the full certificate name (for example `Developer ID Application: Example Inc (ABCDEFGHIJ)`) and `EPSILONKIT_NOTARY_PROFILE` to the profile name. Run `python3 mac/package_public.py 1.2.3` with the intended version. Use three decimal components with a major version of 1–9999 and minor and patch values of 0–99.
+
+The script stages only the signed, notarized and stapled installer and `release.json` in a new private `dist/candidates/1.2.3/` directory. It does not publish or approve. The public bundle uses `co.epsilonkit.native` and installs to /Applications/EpsilonKit.app. Test on clean Macs without a dogfood installation because the application paths coincide.
+
+Before release, verify `shasum -a 256 EpsilonKit-1.2.3-universal.pkg` and byte count against the manifest, check Gatekeeper and test installation and launch on Apple silicon and Intel. Require separate trusted approval of the exact version, filename, size and digest for epsilonkit-web. Keep the candidate manifest with `approved` false until that review. Never expose the staging directory.

@@ -2,6 +2,10 @@
 set -euo pipefail
 export MACOSX_DEPLOYMENT_TARGET=14.0
 app=dist/EpsilonKit.app
+if [[ ${1:-} == --public ]]; then
+  app="$2/EpsilonKit.app"
+  mkdir "$app"
+fi
 bin="$app/Contents/MacOS"
 mkdir -p "$bin" "$app/Contents/Resources"
 cat > "$app/Contents/Info.plist" <<'PLIST'
@@ -17,6 +21,11 @@ cat > "$app/Contents/Info.plist" <<'PLIST'
 <key>NSHighResolutionCapable</key><true/>
 </dict></plist>
 PLIST
+if [[ ${1:-} == --public ]]; then
+  plutil -replace CFBundleIdentifier -string co.epsilonkit.native "$app/Contents/Info.plist"
+  plutil -replace CFBundleShortVersionString -string "$3" "$app/Contents/Info.plist"
+  plutil -replace CFBundleVersion -string "$3" "$app/Contents/Info.plist"
+fi
 plutil -lint "$app/Contents/Info.plist"
 for arch in arm64 x86_64; do
   target="${arch}-apple-darwin"
@@ -38,11 +47,13 @@ for name in epsilonkit-service epsilonkit-tui EpsilonKit; do
   done
   codesign --force --sign - "$bin/$name"
 done
-cp ../../LICENSE README.md pair-slack.sh slack-manifest.yaml "$app/Contents/Resources/"
+cp ../../LICENSE pair-slack.sh slack-manifest.yaml "$app/Contents/Resources/"
+if [[ ${1:-} != --public ]]; then cp README.md "$app/Contents/Resources/"; fi
 codesign --force --sign - "$app"
 codesign --verify --deep --strict --verbose=2 "$app"
 codesign -dv "$app" 2>&1 | grep Signature
 python3 smoke.py "$bin/epsilonkit-service"
 python3 -B test_reload.py "$bin/epsilonkit-service"
+if [[ ${1:-} == --public ]]; then exit 0; fi
 ditto -c -k --keepParent "$app" dist/EpsilonKit-dogfood.zip
 shasum -a 256 dist/EpsilonKit-dogfood.zip
