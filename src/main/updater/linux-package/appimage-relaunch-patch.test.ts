@@ -316,7 +316,7 @@ function runAfterInstall(root: string): void {
     'utf8'
   )
     .replaceAll('/opt/', `${root}/opt/`)
-    .replaceAll('/usr/bin/orca-ide', `${root}/usr/bin/orca-ide`)
+    .replaceAll('/usr/bin/epsilonkit', `${root}/usr/bin/epsilonkit`)
   execFileSync('bash', ['-c', script], { encoding: 'utf8', stdio: 'pipe' })
 }
 
@@ -324,8 +324,8 @@ function installTree(directory: string): void {
   mkdirSync(join(directory, 'resources', 'bin'), { recursive: true })
   writeFileSync(join(directory, 'chrome-sandbox'), '')
   chmodSync(join(directory, 'chrome-sandbox'), 0o755)
-  writeFileSync(join(directory, 'resources', 'bin', 'orca-ide'), '#!/bin/sh\n')
-  chmodSync(join(directory, 'resources', 'bin', 'orca-ide'), 0o755)
+  writeFileSync(join(directory, 'resources', 'bin', 'epsilonkit'), '#!/bin/sh\n')
+  chmodSync(join(directory, 'resources', 'bin', 'epsilonkit'), 0o755)
 }
 
 function scratchRoot(): string {
@@ -341,24 +341,24 @@ describe.skipIf(process.platform === 'win32')('Linux after-install.sh packaging 
     const root = scratchRoot()
     const outside = join(root, 'outside')
     installTree(outside)
-    symlinkSync(outside, join(root, 'opt', 'Orca'))
+    symlinkSync(outside, join(root, 'opt', 'EpsilonKit'))
 
     runAfterInstall(root)
 
     expect(statSync(join(outside, 'chrome-sandbox')).mode & 0o7777).toBe(0o755)
-    expect(existsSync(join(root, 'usr', 'bin', 'orca-ide'))).toBe(false)
+    expect(existsSync(join(root, 'usr', 'bin', 'epsilonkit'))).toBe(false)
   })
 
   it('never registers the CLI through a symlinked resources directory', () => {
     const root = scratchRoot()
     const outside = join(root, 'outside')
     installTree(outside)
-    const install = join(root, 'opt', 'Orca')
+    const install = join(root, 'opt', 'EpsilonKit')
     mkdirSync(install)
     symlinkSync(join(outside, 'resources'), join(install, 'resources'))
 
     runAfterInstall(root)
 
-    expect(existsSync(join(root, 'usr', 'bin', 'orca-ide'))).toBe(false)
+    expect(existsSync(join(root, 'usr', 'bin', 'epsilonkit'))).toBe(false)
   })
 })

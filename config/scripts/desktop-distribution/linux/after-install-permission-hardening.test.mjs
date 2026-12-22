@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process'
 import {
+  existsSync,
   lstatSync,
   mkdirSync,
   mkdtempSync,
@@ -51,34 +52,34 @@ describe.skipIf(process.platform === 'win32')('after-install.sh permission harde
       mkdirSync(join(r, 'victim'))
       // chmod via execFileSync after mkdir: umask would otherwise clear the write bits under test.
       execFileSync('chmod', ['777', join(r, 'victim')])
-      symlinkSync(join(r, 'victim'), join(r, 'opt/Orca'))
+      symlinkSync(join(r, 'victim'), join(r, 'opt/EpsilonKit'))
     })
     expect(mode(join(root, 'victim'))).toBe(0o777)
   })
 
   it('never sets setuid through a planted chrome-sandbox symlink', () => {
     const root = runRelocated((r) => {
-      mkdirSync(join(r, 'opt/orca-ide'))
+      mkdirSync(join(r, 'opt/epsilonkit-ide'))
       writeFileSync(join(r, 'victim-bin'), '#!/bin/sh\n')
-      symlinkSync(join(r, 'victim-bin'), join(r, 'opt/orca-ide/chrome-sandbox'))
+      symlinkSync(join(r, 'victim-bin'), join(r, 'opt/epsilonkit-ide/chrome-sandbox'))
     })
     expect(mode(join(root, 'victim-bin')) & 0o4000).toBe(0)
   })
 
   it('still strips group/world write bits and registers the CLI shim on a real tree', () => {
     const root = runRelocated((r) => {
-      mkdirSync(join(r, 'opt/orca/resources/bin'), { recursive: true })
-      writeFileSync(join(r, 'opt/orca/resources/bin/orca-ide'), '#!/bin/sh\n')
-      execFileSync('chmod', ['755', join(r, 'opt/orca/resources/bin/orca-ide')])
-      writeFileSync(join(r, 'opt/orca/resources/loose-file'), 'x')
-      execFileSync('chmod', ['777', join(r, 'opt/orca/resources')])
-      execFileSync('chmod', ['666', join(r, 'opt/orca/resources/loose-file')])
+      mkdirSync(join(r, 'opt/epsilonkit/resources/bin'), { recursive: true })
+      writeFileSync(join(r, 'opt/epsilonkit/resources/bin/epsilonkit'), '#!/bin/sh\n')
+      execFileSync('chmod', ['755', join(r, 'opt/epsilonkit/resources/bin/epsilonkit')])
+      writeFileSync(join(r, 'opt/epsilonkit/resources/loose-file'), 'x')
+      execFileSync('chmod', ['777', join(r, 'opt/epsilonkit/resources')])
+      execFileSync('chmod', ['666', join(r, 'opt/epsilonkit/resources/loose-file')])
     })
-    expect(mode(join(root, 'opt/orca/resources')) & 0o022).toBe(0)
-    expect(mode(join(root, 'opt/orca/resources/loose-file')) & 0o022).toBe(0)
-    // Case-insensitive: on macOS dev machines the /opt/Orca candidate matches this opt/orca tree first.
-    expect(readlinkSync(join(root, 'usr/bin/orca-ide')).toLowerCase()).toBe(
-      join(root, 'opt/orca/resources/bin/orca-ide').toLowerCase()
+    expect(mode(join(root, 'opt/epsilonkit/resources')) & 0o022).toBe(0)
+    expect(mode(join(root, 'opt/epsilonkit/resources/loose-file')) & 0o022).toBe(0)
+    // Case-insensitive: on macOS dev machines the /opt/EpsilonKit candidate matches this opt/epsilonkit tree first.
+    expect(readlinkSync(join(root, 'usr/bin/epsilonkit')).toLowerCase()).toBe(
+      join(root, 'opt/epsilonkit/resources/bin/epsilonkit').toLowerCase()
     )
   })
 
@@ -88,5 +89,38 @@ describe.skipIf(process.platform === 'win32')('after-install.sh permission harde
     // cannot be exercised deterministically, so pin the shape of the walk instead.
     expect(scriptSource).not.toContain('{} +')
     expect(scriptSource).toContain('-exec chmod go-w {} \\;')
+  })
+})
+
+describe.skipIf(process.platform !== 'linux')('EpsilonKit package CLI', () => {
+  it.each(['remove', '0'])('keeps Orca untouched across install, upgrade and %s', (action) => {
+    const root = runRelocated((r) => {
+      const app = join(r, 'opt/EpsilonKit')
+      mkdirSync(join(app, 'resources/bin'), { recursive: true })
+      const shim = readFileSync(join(scriptPath, '../../bin/epsilonkit'))
+      writeFileSync(join(app, 'resources/bin/epsilonkit'), shim, { mode: 0o755 })
+      writeFileSync(
+        join(app, 'epsilonkit-ide'),
+        '#!/bin/sh\nset -eu\ntest "$ELECTRON_RUN_AS_NODE" = 1\ntest -z "${ORCA_SESSION_ID-}" || exit 1\nprintf "%s\\n" "$@"\n',
+        { mode: 0o755 }
+      )
+      symlinkSync('/opt/Orca/resources/bin/orca-ide', join(r, 'usr/bin/orca-ide'))
+    })
+    const cli = join(root, 'usr/bin/epsilonkit')
+    const remove = readFileSync(join(scriptPath, '../after-remove.sh'), 'utf8')
+      .replaceAll('/opt/', `${root}/opt/`)
+      .replaceAll('/usr/bin/', `${root}/usr/bin/`)
+    execFileSync('bash', ['-c', remove, 'postrm', '1'])
+    expect(
+      execFileSync(cli, ['two words'], {
+        env: { PATH: process.env.PATH, ORCA_CLI_COMMAND: '/bin/false', ORCA_SESSION_ID: 'foreign' },
+        encoding: 'utf8'
+      })
+    ).toBe(
+      `${join(root, 'opt/EpsilonKit/resources/app.asar.unpacked/out/cli/index.js')}\ntwo words\n`
+    )
+    execFileSync('bash', ['-c', remove, 'postrm', action])
+    expect(existsSync(cli)).toBe(false)
+    expect(readlinkSync(join(root, 'usr/bin/orca-ide'))).toBe('/opt/Orca/resources/bin/orca-ide')
   })
 })

@@ -1124,6 +1124,10 @@ module.exports = {
         to: 'bin/orca-ide'
       },
       {
+        from: 'resources/linux/bin/epsilonkit',
+        to: 'bin/epsilonkit'
+      },
+      {
         from: 'node_modules/@agent-browser/cli-linux-${arch}-gnu/bin/agent-browser',
         to: 'agent-browser-linux-${arch}'
       },
@@ -1218,7 +1222,7 @@ function chmodUnixCliLaunchers(resourcesDir, electronPlatformName) {
   if (electronPlatformName === 'win32') {
     return
   }
-  for (const launcherName of ['orca', 'orca-ide']) {
+  for (const launcherName of ['orca', 'orca-ide', 'epsilonkit']) {
     const launcherPath = join(resourcesDir, 'bin', launcherName)
     if (!existsSync(launcherPath)) {
       continue
