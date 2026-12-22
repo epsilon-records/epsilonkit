@@ -339,6 +339,6 @@ Windows code signing sponsored/provided by [SignPath.io](https://signpath.io), c
 
 ## License
 
-Original EpsilonKit contributions are covered by the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE.epsilonkit).
+Original EpsilonKit contributions are covered by the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE).
 
 Upstream Orca code remains under the [MIT License](LICENSE), copyright 2026 Lovecast Inc. Third-party components retain their respective licenses.
