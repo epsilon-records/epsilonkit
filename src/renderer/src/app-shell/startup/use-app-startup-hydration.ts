@@ -1,3 +1,6 @@
+import { isMainWindow } from '@/lib/workspace/ownership/window-ownership-client'
+import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
+import { restoreChatHome } from './restore-chat-home'
 import { preloadWorktreeList } from '@/components/sidebar/worktree-list/listing/worktree-list-chunks'
 import { FileExplorer } from '@/components/right-sidebar/right-sidebar-panel-loaders'
 import { restoreStructuredLaunchSurfaces } from '@/lib/agent-session/launch/structured-agent-session-launch-surface'
@@ -211,6 +214,9 @@ export function useAppStartupHydration(onOnboardingLoaded: (state: OnboardingSta
           hydrateStartupSessionStores(actions, sessionRead, layoutStreams)
           restoreStructuredLaunchSurfaces()
           recoverStrandedEditorDrafts()
+          if (isMainWindow() && !isWebClientLocation()) {
+            restoreChatHome(useAppStore.getState())
+          }
           // Discovery must not wait for terminal or SSH restoration.
           const startupWorktreeRefresh = refreshStartupWorktrees(actions, () => cancelled)
           await timeRendererStartupStep('prepare-terminal-startup-restoration', () =>
