@@ -47,7 +47,7 @@ export function BotItemCommentFiles({
             key={path}
             href={href}
             title={name}
-            className="min-w-0 max-w-full truncate text-primary underline underline-offset-2 hover:text-primary/80"
+            className="min-w-0 max-w-full truncate text-foreground underline underline-offset-2 hover:decoration-2 focus-visible:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
             onClick={(event) => {
               event.preventDefault()
               handleChatAttachmentClick(event, { path, previewOnly, onLinkClick, openPreview })
