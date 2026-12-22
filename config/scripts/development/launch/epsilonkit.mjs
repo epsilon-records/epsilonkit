@@ -13,7 +13,9 @@ const profile = join(config, 'epsilonkit-dev')
 mkdirSync(profile, { recursive: true, mode: 0o700 })
 const env = { ...process.env }
 for (const key of Object.keys(env)) {
-  if (key.startsWith('ORCA_') || key === 'ELECTRON_RUN_AS_NODE') delete env[key]
+  if (key.startsWith('ORCA_') || key === 'ELECTRON_RUN_AS_NODE') {
+    delete env[key]
+  }
 }
 Object.assign(env, {
   HOME: home,
@@ -38,6 +40,10 @@ const result = spawnSync(
   desktop ? [root, ...args.slice(1)] : [join(root, 'out/cli/index.js'), ...args],
   { env, stdio: 'inherit' }
 )
-if (result.error) throw result.error
-if (result.signal) process.kill(process.pid, result.signal)
+if (result.error) {
+  throw result.error
+}
+if (result.signal) {
+  process.kill(process.pid, result.signal)
+}
 process.exitCode = result.status ?? 1
