@@ -1,3 +1,4 @@
+import { shouldSeedHomeProject } from '../../persistence/loading-store/profile-loading/new-profile-cohort-seeds'
 import { existsSync } from 'node:fs'
 import { access } from 'node:fs/promises'
 import { homedir } from 'node:os'
@@ -58,7 +59,9 @@ export async function initializeNewOrcaProfileState(
       cohorts.seedWorktreeCardStyle(inheritPageAvailability(initial, creator), undefined),
       undefined
     )
-    const home = await createInitialHomeProject()
+    const home = shouldSeedHomeProject(seeded.settings.agentDefaultSurface)
+      ? await createInitialHomeProject()
+      : undefined
     const initialState = home ? createInitialHomeWorkspaceState(seeded, home) : seeded
     let migrated: ReturnType<typeof migrateProfileStateToSqlite>
     try {

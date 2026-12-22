@@ -42,6 +42,7 @@ export function restoreChatHome(state: StartupState): void {
   if (active?.contentType !== 'terminal') {
     return
   }
+  const hostId = state.activeWorkspaceExecutionHostId ?? active.executionHostId ?? 'local'
   const chats = new Set(
     tabs
       .filter(
@@ -49,7 +50,7 @@ export function restoreChatHome(state: StartupState): void {
           tab.contentType === 'agent-session' &&
           tab.worktreeId === worktreeId &&
           tab.groupId === group.id &&
-          (!tab.executionHostId || tab.executionHostId === state.activeWorkspaceExecutionHostId)
+          (tab.executionHostId ?? 'local') === hostId
       )
       .map((tab) => tab.id)
   )

@@ -85,3 +85,19 @@ it('preserves explicit terminal mode', () => {
   expect(activateTab).not.toHaveBeenCalled()
   expect(setSidebarBody).not.toHaveBeenCalled()
 })
+
+it('uses the restored local terminal host before the workspace host is set', () => {
+  const { state, restore, activateTab } = startup()
+  state.activeWorkspaceExecutionHostId = null
+  restore()
+  expect(activateTab).toHaveBeenCalledExactlyOnceWith('last', expect.anything())
+})
+
+it('does not cross hosts when restoring from a remote terminal', () => {
+  const { state, restore, activateTab } = startup()
+  state.activeWorkspaceExecutionHostId = null
+  state.unifiedTabsByWorktree.repo[0].executionHostId = 'ssh:remote'
+  state.groupsByWorktree.repo[0].recentTabIds = ['remote', 'last', 'shell']
+  restore()
+  expect(activateTab).toHaveBeenCalledExactlyOnceWith('remote', expect.anything())
+})

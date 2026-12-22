@@ -1,3 +1,4 @@
+import { shouldSeedHomeProject } from './loading-store/profile-loading/new-profile-cohort-seeds'
 import { build } from 'esbuild'
 import type * as crypto from 'node:crypto'
 import {
@@ -98,6 +99,14 @@ async function close(store: Store): Promise<void> {
   await store.freezeWritesAsync()
   stores.delete(store)
 }
+
+it('leaves a fresh chat desktop empty for the composer while retaining terminal seeding', async () => {
+  const options = { ...profile(), initializeHomeWorkspace: shouldSeedHomeProject() }
+  const fresh = await start(options)
+  expect(fresh.getSettings().agentDefaultSurface).toBe('chat')
+  expect(fresh.getRepos()).toEqual([])
+  expect(shouldSeedHomeProject('terminal')).toBe(true)
+})
 
 it('reserves a new Home without adopting existing files or reseeding on restart', async () => {
   const options = { ...profile(), initializeHomeWorkspace: true }

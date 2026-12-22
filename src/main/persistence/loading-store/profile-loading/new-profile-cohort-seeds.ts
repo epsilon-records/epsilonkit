@@ -174,3 +174,10 @@ export function seedChatHome(state: PersistedState): PersistedState {
     }
   }
 }
+
+// Chat creates Home on first send. Seeding it earlier opens a shell over the composer.
+export function shouldSeedHomeProject(
+  surface: GlobalSettings['agentDefaultSurface'] = NEW_PROFILE_COHORT_SEEDS.agentDefaultSurface
+): boolean {
+  return surface !== 'chat'
+}

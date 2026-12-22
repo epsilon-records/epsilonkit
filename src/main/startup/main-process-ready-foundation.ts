@@ -1,3 +1,4 @@
+import { shouldSeedHomeProject } from '../persistence/loading-store/profile-loading/new-profile-cohort-seeds'
 import { app, session } from 'electron'
 import { configureMacMenuDeadKeyGuard } from '../menu/macos-menu-dead-key'
 import * as activation from '../window/activation/foreground-activation-policy'
@@ -172,7 +173,7 @@ export async function initializeReadyFoundation(): Promise<void> {
     profileId: profile.profile.id,
     runtime: 'desktop',
     onboardingAgentSurfaceLaunch: activation.isBackgroundLaunch() ? 'background' : 'interactive',
-    initializeHomeWorkspace: !state.isServeMode,
+    initializeHomeWorkspace: !state.isServeMode && shouldSeedHomeProject(),
     storageAuthority: state.isServeMode ? 'runtime' : 'desktop',
     onPersistenceFailure: reportProfileStateWriteFailure,
     onPersistenceSaveDelayChanged: reportProfileStateSaveDelay
