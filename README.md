@@ -1,3 +1,5 @@
+> **EpsilonKit** — [Linux development setup](docs/epsilonkit-development.md). The upstream Orca documentation follows.
+
 <h1 align="center">
   <a href="https://orca.dev"><img src="resources/build/icon.png" alt="Orca" width="64" valign="middle" /></a> Orca
 </h1>

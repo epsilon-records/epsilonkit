@@ -1,15 +1,49 @@
 # EpsilonKit Linux development
 
-After building the desktop and CLI, run `pnpm dev:epsilonkit` from the checkout.
-Use `config/scripts/development/launch/epsilonkit.mjs status --json` to check the running app.
-The package exposes the same launcher as `epsilonkit` and `epsilonkit-dev`.
-Building the CLI does not install a global command.
+## Build from a clean checkout
+
+Use Node.js 24.16 or later in the 24.x line, pnpm 12.18.0, Git, Python 3, a C++
+toolchain and Electron's Linux runtime libraries. See the [contributor guide](../.github/CONTRIBUTING.md)
+for toolchain details. Run the following in a graphical Linux session.
+
+```sh
+git clone https://github.com/epsilon-records/epsilonkit.git
+cd epsilonkit
+pnpm setup:epsilonkit
+pnpm dev:epsilonkit
+```
+
+The setup command installs the locked workspace dependencies, builds the CLI and
+Electron desktop bundles, then verifies the bundled skills CLI. It stops on the first
+failure. Rerun it after pulling code changes. It does not install a global command.
+
+This is the local desktop path. For a full build including the mobile web bundle and
+Linux Wayland clipboard helper, install Docker and run these additional commands.
+
+```sh
+pnpm -C mobile install --frozen-lockfile
+pnpm build
+```
+
+## Verify the running app
+
+From another terminal in the checkout, run the following command.
+
+```sh
+config/scripts/development/launch/epsilonkit.mjs status --json
+```
+
+Check that `result.app.running` is true and `result.runtime.state` is `ready`.
+The package exposes the launcher as `epsilonkit` and `epsilonkit-dev`.
+
+## Profile isolation
 
 The launcher defaults to a private home at `~/.epsilonkit`. Set `EPSILONKIT_HOME`
 to a dedicated absolute path for another instance and use the same value for its CLI.
 The desktop profile lives under `.config/epsilonkit-dev` within that home.
 Child processes see this home too, so sign-ins and shell settings may differ.
-The launcher discards inherited Orca variables and sets the internal compatibility
+The launcher preserves `ORCA_BACKGROUND_LAUNCH=1` for unattended runs. It discards
+other inherited Orca variables and sets the internal compatibility
 variables for its own profile. This separates defaults and does not sandbox file access.
 
 Use this entry point for coexistence testing. Direct Electron launches, the upstream
