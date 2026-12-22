@@ -7,11 +7,12 @@ import { createRequire } from 'node:module'
 
 // Keep inherited Orca sessions and tools that default to ~/.orca out of this dev instance.
 const root = resolve(import.meta.dirname, '../../../..')
-if (process.env.EPSILONKIT_HOME && !isAbsolute(process.env.EPSILONKIT_HOME)) {
+const override = process.env.EPSILONKIT_HOME
+if (override && !isAbsolute(override)) {
   console.error('EPSILONKIT_HOME must be an absolute path')
   process.exit(1)
 }
-const home = resolve(process.env.EPSILONKIT_HOME || join(homedir(), '.epsilonkit'))
+const home = resolve(override || join(homedir(), '.epsilonkit'))
 const config = join(home, '.config')
 const profile = join(config, 'epsilonkit-dev')
 mkdirSync(profile, { recursive: true, mode: 0o700 })
