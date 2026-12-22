@@ -1,5 +1,5 @@
-import { execFileSync } from 'node:child_process'
-import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { execFileSync, spawnSync } from 'node:child_process'
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { expect, it } from 'vitest'
@@ -35,5 +35,21 @@ it('preserves background launch without inheriting the parent Orca session', () 
     expect(JSON.parse(result)).toEqual(['1', null, join(home, '.config', 'epsilonkit-dev')])
   } finally {
     rmSync(root, { recursive: true, force: true })
+  }
+})
+
+it('rejects a relative profile before writing to the working directory', () => {
+  const cwd = mkdtempSync(join(tmpdir(), 'epsilonkit-relative-'))
+  try {
+    const result = spawnSync(
+      process.env.ORCA_TEST_NODE_EXECUTABLE ?? process.execPath,
+      [join(import.meta.dirname, 'epsilonkit.mjs'), '--version'],
+      { cwd, encoding: 'utf8', env: { ...process.env, EPSILONKIT_HOME: 'relative' } }
+    )
+    expect(result.status).toBe(1)
+    expect(result.stderr).toContain('EPSILONKIT_HOME must be an absolute path')
+    expect(existsSync(join(cwd, 'relative'))).toBe(false)
+  } finally {
+    rmSync(cwd, { recursive: true, force: true })
   }
 })
