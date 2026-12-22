@@ -1,4 +1,5 @@
-import { mkdir, unlink } from 'node:fs/promises'
+import { mkdir, readlink, unlink } from 'node:fs/promises'
+import { isExecutableFile } from './command-paths/cli-install-path-format'
 import { dirname } from 'node:path'
 import type { CliInstallStatus } from '../../shared/cli/cli-install-types'
 import {
@@ -87,6 +88,23 @@ export class CliInstaller extends CliPathRegistration {
       spec.installMethod === 'symlink'
         ? await this.inspectSymlink(spec.commandPath, launcherPath)
         : await this.inspectWindowsWrapper(spec.commandPath, launcherPath)
+    // Package hooks own system links. Only the user-local link is writable here.
+    if (this.usesLinuxPackageCli && inspectedStatus.state === 'not_installed') {
+      for (const candidate of this.getPathCommandCandidates(spec.commandPath)) {
+        if (!(await isExecutableFile(candidate))) {
+          continue
+        }
+        if ((await readlink(candidate).catch(() => null)) !== launcherPath) {
+          break
+        }
+        const system = await this.inspectSymlink(candidate, launcherPath)
+        if (system.state === 'installed') {
+          const directory = dirname(candidate)
+          return this.withPathInfo(system, directory, await this.probePathConfiguration(directory))
+        }
+        break
+      }
+    }
     const extractionOptions = this.appImageExtractionOptions()
     const baseStatus =
       inspectedStatus.state === 'installed' &&
@@ -109,6 +127,9 @@ export class CliInstaller extends CliPathRegistration {
 
   private async installUnlocked(): Promise<CliInstallStatus> {
     const initialStatus = await this.getStatus()
+    if (this.usesLinuxPackageCli && initialStatus.commandPath !== this.resolveCommandPath()) {
+      return initialStatus
+    }
     if (
       !initialStatus.supported ||
       !initialStatus.commandPath ||
@@ -167,6 +188,9 @@ export class CliInstaller extends CliPathRegistration {
   private async removeUnlocked(): Promise<CliInstallStatus> {
     await this.removeLinuxBareOrcaDispatcher()
     const status = await this.getStatus()
+    if (this.usesLinuxPackageCli && status.commandPath !== this.resolveCommandPath()) {
+      return status
+    }
     if (!status.supported || !status.commandPath || !status.launcherPath || !status.installMethod) {
       await this.removeLinuxAppImagePayloads()
       return status
@@ -208,7 +232,7 @@ export class CliInstaller extends CliPathRegistration {
 
   // Removing the `orca` command also retires the bare-name dispatcher headless serve installed.
   private async removeLinuxBareOrcaDispatcher(): Promise<void> {
-    if (this.platform !== 'linux' || this.commandPathOverride) {
+    if (this.platform !== 'linux' || this.commandPathOverride || this.usesLinuxPackageCli) {
       return
     }
     try {

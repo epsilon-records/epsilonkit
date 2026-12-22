@@ -3,6 +3,8 @@ import {
   copyFileSync,
   chmodSync,
   readFileSync,
+  symlinkSync,
+  readlinkSync,
   mkdirSync,
   mkdtempSync,
   writeFileSync
@@ -120,3 +122,56 @@ it.skipIf(process.platform === 'win32')(
     }
   }
 )
+
+describe.skipIf(process.platform !== 'linux')('Linux packaged CLI ownership', () => {
+  it.each([true, false])(
+    'keeps package and Orca links intact (package link present: %s)',
+    async (managed) => {
+      const home = mkdtempSync(join(tmpdir(), 'epsilonkit-package-'))
+      try {
+        const resourcesPath = join(home, 'opt/EpsilonKit/resources')
+        const bin = join(home, 'usr/bin')
+        const local = join(home, '.local/bin')
+        for (const dir of [bin, local, join(resourcesPath, 'bin')]) {
+          mkdirSync(dir, { recursive: true })
+        }
+        const launcher = join(resourcesPath, 'bin/epsilonkit')
+        writeFileSync(launcher, '#!/bin/sh\n', { mode: 0o755 })
+        const system = join(bin, 'epsilonkit')
+        if (managed) {
+          symlinkSync(launcher, system)
+        }
+        const orca = join(local, 'orca')
+        const ide = join(local, 'orca-ide')
+        symlinkSync('/opt/Orca/resources/bin/orca', orca)
+        symlinkSync('/opt/Orca/resources/bin/orca-ide', ide)
+        const installer = new CliInstaller({
+          platform: 'linux',
+          isPackaged: true,
+          resourcesPath,
+          homePath: home,
+          userDataPath: home,
+          execPath: join(home, 'opt/EpsilonKit/epsilonkit-ide'),
+          appPath: home,
+          localAppDataPath: home,
+          appImagePath: null,
+          processPathEnv: [local, bin].join(':')
+        })
+        const commandPath = managed ? system : join(local, 'epsilonkit')
+        expect((await installer.getStatus()).commandPath).toBe(commandPath)
+        expect(await installer.install()).toMatchObject({
+          commandPath,
+          state: 'installed',
+          commandName: 'epsilonkit',
+          pathConfigured: true
+        })
+        expect(readlinkSync(commandPath)).toBe(launcher)
+        expect((await installer.remove()).state).toBe(managed ? 'installed' : 'not_installed')
+        expect(readlinkSync(orca)).toBe('/opt/Orca/resources/bin/orca')
+        expect(readlinkSync(ide)).toBe('/opt/Orca/resources/bin/orca-ide')
+      } finally {
+        removeTreeSync(home)
+      }
+    }
+  )
+})

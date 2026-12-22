@@ -66,12 +66,21 @@ export abstract class CliInstallLocation {
   protected readonly appImageExtractRunner?: (appImagePath: string, cwd: string) => Promise<void>
   protected readonly appImageDeadlineAt?: number
 
+  protected get usesLinuxPackageCli(): boolean {
+    return (
+      this.platform === 'linux' &&
+      this.isPackaged &&
+      !this.isLinuxAppImage() &&
+      !this.commandPathOverride
+    )
+  }
+
   protected get commandName(): string {
     if (!this.isPackaged && !this.commandPathOverride) {
       // Why: development builds must not claim the production shell command.
       return DEV_COMMAND_NAME
     }
-    if (this.platform === 'darwin' || this.platform === 'win32') {
+    if (this.platform === 'darwin' || this.platform === 'win32' || this.usesLinuxPackageCli) {
       return 'epsilonkit'
     }
     return this.platform === 'linux' ? LINUX_CLI_COMMAND_NAME : 'orca'
@@ -237,7 +246,7 @@ export abstract class CliInstallLocation {
 
     if (this.platform === 'linux') {
       // Linux registration stays user-scoped; it has no privileged global install flow.
-      return join(this.homePath, '.local', 'bin', LINUX_CLI_COMMAND_NAME)
+      return join(this.homePath, '.local', 'bin', this.commandName)
     }
 
     if (this.platform === 'win32') {
@@ -265,6 +274,11 @@ export abstract class CliInstallLocation {
       return extractionOptions
         ? (resolveAppImageExtractedRoot(extractionOptions)?.stableLauncherPath ?? null)
         : null
+    }
+
+    if (this.usesLinuxPackageCli) {
+      const launcher = join(this.resourcesPath, 'bin', this.commandName)
+      return (await isExecutableFile(launcher)) ? launcher : null
     }
 
     if (this.isPackaged) {
