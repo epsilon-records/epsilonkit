@@ -10,6 +10,32 @@ EpsilonKit is a desktop workspace for building software with AI agents. Start wi
 | :--------------------------------------------------------------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------------------------------------------------------: |
 | [![EpsilonKit’s light chat screen with the New chat field and Add project button](docs/assets/epsilonkit-chat-light.png)](docs/assets/epsilonkit-chat-light.png) | [![EpsilonKit’s dark chat screen with the New chat field and Add project button](docs/assets/epsilonkit-chat-dark.png)](docs/assets/epsilonkit-chat-dark.png) |
 
+## Workspace
+
+Select a preview to see it at full size.
+
+|                                                                                 Light mode                                                                                 |                                                                                Dark mode                                                                                |
+| :------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| [![EpsilonKit workspace with the project sidebar and terminal tabs in light mode](docs/assets/epsilonkit-workspace-light.png)](docs/assets/epsilonkit-workspace-light.png) | [![EpsilonKit workspace with the project sidebar and terminal tabs in dark mode](docs/assets/epsilonkit-workspace-dark.png)](docs/assets/epsilonkit-workspace-dark.png) |
+
+<details>
+<summary>Sidebar</summary>
+
+|                                                                         Light mode                                                                         |                                                                        Dark mode                                                                        |
+| :--------------------------------------------------------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------------------------------------------------: |
+| [![Sidebar with project search, bots and Git worktrees in light mode](docs/assets/epsilonkit-sidebar-light.png)](docs/assets/epsilonkit-sidebar-light.png) | [![Sidebar with project search, bots and Git worktrees in dark mode](docs/assets/epsilonkit-sidebar-dark.png)](docs/assets/epsilonkit-sidebar-dark.png) |
+
+</details>
+
+<details>
+<summary>Terminal</summary>
+
+|                                                                                  Light mode                                                                                   |                                                                                 Dark mode                                                                                  |
+| :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| [![Terminal showing Git status, recent commits and the source directory in light mode](docs/assets/epsilonkit-terminal-light.png)](docs/assets/epsilonkit-terminal-light.png) | [![Terminal showing Git status, recent commits and the source directory in dark mode](docs/assets/epsilonkit-terminal-dark.png)](docs/assets/epsilonkit-terminal-dark.png) |
+
+</details>
+
 ## Your first project
 
 1. **Add a project.** Choose **Add project** and paste a Git repository URL. Use the suggested folder or choose another location.
