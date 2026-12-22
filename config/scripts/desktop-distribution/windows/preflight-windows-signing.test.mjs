@@ -21,7 +21,7 @@ function seedValidWorkspace(
   ].filter(([arch]) => arches.includes(arch))) {
     const unpacked = join(rootDir, 'dist', unpackedName)
     for (const rel of [
-      'Orca.exe',
+      'EpsilonKit.exe',
       'resources/bin/epsilonkit.exe',
       'resources/bin/orca-agent-hook.exe',
       'resources/bin/orca-terminal-host.exe',
@@ -40,7 +40,7 @@ function seedValidWorkspace(
     )
 
     const listRelPaths = [
-      'Orca.exe',
+      'EpsilonKit.exe',
       'resources/bin/epsilonkit.exe',
       'resources/bin/orca-agent-hook.exe',
       'resources/bin/orca-terminal-host.exe',
@@ -106,6 +106,22 @@ describe('preflight-windows-signing', () => {
       checkRepoScripts: false
     })
     expect(result).toEqual({ ok: true, needsSigning: true, errors: [] })
+  })
+
+  it('rejects an Orca desktop binary in place of EpsilonKit in the signing list', () => {
+    rootDir = mkdtempSync(join(tmpdir(), 'epsilonkit-win-preflight-'))
+    const { cacheDir } = seedValidWorkspace(rootDir, { needsSigning: true })
+    const list = join(rootDir, 'inner-signing-list-x64.txt')
+    writeFileSync(list, readFileSync(list, 'utf8').replace('EpsilonKit.exe', 'Orca.exe'))
+    const result = runWindowsSigningPreflight({
+      workspaceDir: rootDir,
+      cacheDir,
+      checkRepoScripts: false
+    })
+    expect(result.ok).toBe(false)
+    expect(result.errors).toContain(
+      '[x64] inner-signing-list-x64.txt does not include EpsilonKit.exe'
+    )
   })
 
   it('passes when 100% of inner PEs hit cache (empty combined-inner-stage, needsSigning=false)', () => {
@@ -254,7 +270,7 @@ describe('preflight-windows-signing', () => {
       const cacheDir = join(dir, 'pe-cache')
       mkdirSync(cacheDir, { recursive: true })
       const files = {
-        'Orca.exe': makePe('orca-'.repeat(200)),
+        'EpsilonKit.exe': makePe('orca-'.repeat(200)),
         'resources/bin/epsilonkit.exe': makePe('cli'),
         'resources/bin/orca-agent-hook.exe': makePe('hook'),
         'resources/bin/orca-terminal-host.exe': makePe('host'),
