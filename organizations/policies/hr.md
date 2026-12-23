@@ -1,7 +1,7 @@
 ---
 id: hr-policy
 title: HR policy
-version: 3
+version: 4
 status: active
 owner: Nathaniel Houk
 effective_date: 2026-12-23
@@ -21,6 +21,12 @@ supersedes: null
 - Unlimited sick days.
 - 30 vacation days per year, plus public holidays.
 - An agent that is in a failed state is recorded as out sick for that day and draws on sick leave. A failed state is any of:
-  - a usage-limit stop;
-  - a provider-error turn failure;
-  - a mid-task worker failure.
+  - a usage-limit stop: a provider usage, credit, rate or budget limit ended the turn;
+  - a provider-error turn failure: the model provider returned an error for the turn;
+  - a mid-task worker failure: a supervised worker failed before completing its task.
+- Detection is automatic and reads only signals the environment already exposes:
+  - pi session records (`~/.pi/agent/sessions/**/*.jsonl`): an assistant turn with `stopReason: "error"`; the error text decides usage-limit vs provider-error.
+  - the Orca orchestration database (`~/.config/orca/orchestration.db`): `worker_dock_facts` rows in state `failed` (mid-task worker failure), `dispatch_contexts.last_failure` turn failures (`provenance: "turn_failure"` / `failureKind: "providerResponseFailed"`), and `worker_dock_provider_failures` entries carrying a provider reason (usage-limit when the text names a limit).
+- Recording reuses the employee leave machinery: one `{ type: "sick", date: "YYYY-MM-DD" }` entry per agent per calendar day, validated by `addLeaveEntry` and appended to the auditable employee event log. Recording is idempotent: a second failed state for the same agent on the same calendar day never adds or counts a second sick day.
+- Run the sweep with `node organizations/employees/failed-state.mjs sweep` (add `--dry-run` to inspect without writing).
+- Attribution gap: pi bot sessions carry the bot handle, which maps to an employee record. Orca dispatch and worker rows identify the worker by Orca session id or terminal handle, which the public employee registry does not store; those signals are reported as unresolved unless the sweep is given `--employee <id>` or an explicit signal mapping. Until that link is recorded, only the bot-handle signals are attributed automatically.

@@ -4,6 +4,17 @@ Canonical employee records live in `organizations/employees/employees.json`, val
 
 Each record has `id`, `firstName`, `middleName?`, `lastName`, `email` (`firstname@madebyepsilon.com`), `bot` (the stable Orca bot UUID; `orcaName` holds the current display name and `legacyBot` the old handle), `role`, `model`, `status` (`candidate|hired|active|paused|departed`), `startedAt`, and optional `reportsTo`/`notes`/`leave`. Each `leave` entry is `{ type: "sick" | "vacation", date: "YYYY-MM-DD" }`; a failed agent is recorded as out sick for that day, and sick or vacation days are countable with `countLeaveDays`.
 
+## Failed-state detection
+
+`failed-state.mjs` detects the three failed states from the HR policy (hr.md v4) and records one sick day per agent per calendar day, idempotently. It reuses `addLeaveEntry`/`countLeaveDays` and the auditable event log. See the HR policy for the signal list and the attribution gap.
+
+```sh
+node organizations/employees/failed-state.mjs sweep --dry-run
+node organizations/employees/failed-state.mjs sweep
+node organizations/employees/failed-state.mjs sweep --since 2026-12-24
+node organizations/employees/failed-state.mjs sweep --employee audiokit --dry-run
+```
+
 ## CLI
 
 ```sh

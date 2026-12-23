@@ -9,7 +9,7 @@ test('company policy manifest is valid and lists the HR policy and channels', ()
   assert.deepEqual(validateManifest(manifest), []);
   assert.equal(manifest.channels.email, true);
   assert.equal(manifest.channels.slack, true);
-  assert.ok(manifest.policies.some((p) => p.id === 'hr-policy' && p.path === 'hr.md' && p.version === 3));
+  assert.ok(manifest.policies.some((p) => p.id === 'hr-policy' && p.path === 'hr.md' && p.version === 4));
   assert.ok(manifest.policies.every((p) => p.version >= 1 && p.status === 'active'));
 });
 
