@@ -1,4 +1,5 @@
 import * as z from 'zod'
+import { lazyZodSchema } from '../../schema/lazy-zod-schema'
 
 /** Fish Audio is the verified provider behind "fish.ai" (the domain resolves to fish.audio). */
 export const VOICE_PROVIDERS = ['fish-audio'] as const
@@ -35,46 +36,54 @@ export const VOICE_CONSENT_STATEMENT_MAX_LENGTH = 2000
 export const VOICE_PERSON_NAME_MAX_LENGTH = 200
 export const VOICE_MODEL_ID_MAX_LENGTH = 200
 
-const isoDate = z
-  .string()
-  .trim()
-  .refine((value) => !Number.isNaN(Date.parse(value)), 'Consent date must be an ISO date')
+const isoDate = lazyZodSchema(() =>
+  z
+    .string()
+    .trim()
+    .refine((value) => !Number.isNaN(Date.parse(value)), 'Consent date must be an ISO date')
+)
 
 /**
  * The record that makes a clone lawful to use. It is deliberately more than a boolean:
  * who consented, in what words, when, and where the written permission is kept.
  */
-export const VoiceConsentRecord = z.object({
-  /** The person whose voice this is, named so the record is attributable. */
-  grantedBy: z.string().trim().min(1).max(VOICE_PERSON_NAME_MAX_LENGTH),
-  evidence: z.enum(VOICE_CONSENT_EVIDENCE),
-  /** The permission, as given; never an interpretation of it. */
-  statement: z.string().trim().min(1).max(VOICE_CONSENT_STATEMENT_MAX_LENGTH),
-  grantedAt: isoDate,
-  /** Where the written permission is kept (ticket, folder, email). Never audio. */
-  reference: z.string().trim().max(500).optional()
-})
+export const VoiceConsentRecord = lazyZodSchema(() =>
+  z.object({
+    /** The person whose voice this is, named so the record is attributable. */
+    grantedBy: z.string().trim().min(1).max(VOICE_PERSON_NAME_MAX_LENGTH),
+    evidence: z.enum(VOICE_CONSENT_EVIDENCE),
+    /** The permission, as given; never an interpretation of it. */
+    statement: z.string().trim().min(1).max(VOICE_CONSENT_STATEMENT_MAX_LENGTH),
+    grantedAt: isoDate,
+    /** Where the written permission is kept (ticket, folder, email). Never audio. */
+    reference: z.string().trim().max(500).optional()
+  })
+)
 export type VoiceConsentRecord = z.infer<typeof VoiceConsentRecord>
 
-export const PersonVoiceProfile = z.object({
-  /** The bot id is the person: one bot, one voice. */
-  botId: z.string().trim().min(1).max(VOICE_MODEL_ID_MAX_LENGTH),
-  provider: z.enum(VOICE_PROVIDERS),
-  source: z.enum(VOICE_SOURCES),
-  /** The provider's voice model id, passed as `reference_id` at speak time. */
-  voiceModelId: z.string().trim().min(1).max(VOICE_MODEL_ID_MAX_LENGTH),
-  modelState: z.enum(VOICE_MODEL_STATES),
-  /** Required for cloned voices, absent for library voices. */
-  consent: VoiceConsentRecord.nullable(),
-  createdAt: isoDate,
-  updatedAt: isoDate
-})
+export const PersonVoiceProfile = lazyZodSchema(() =>
+  z.object({
+    /** The bot id is the person: one bot, one voice. */
+    botId: z.string().trim().min(1).max(VOICE_MODEL_ID_MAX_LENGTH),
+    provider: z.enum(VOICE_PROVIDERS),
+    source: z.enum(VOICE_SOURCES),
+    /** The provider's voice model id, passed as `reference_id` at speak time. */
+    voiceModelId: z.string().trim().min(1).max(VOICE_MODEL_ID_MAX_LENGTH),
+    modelState: z.enum(VOICE_MODEL_STATES),
+    /** Required for cloned voices, absent for library voices. */
+    consent: VoiceConsentRecord.nullable(),
+    createdAt: isoDate,
+    updatedAt: isoDate
+  })
+)
 export type PersonVoiceProfile = z.infer<typeof PersonVoiceProfile>
 
-export const VoiceProfileFile = z.object({
-  version: z.literal(1),
-  profiles: z.record(z.string(), PersonVoiceProfile)
-})
+export const VoiceProfileFile = lazyZodSchema(() =>
+  z.object({
+    version: z.literal(1),
+    profiles: z.record(z.string(), PersonVoiceProfile)
+  })
+)
 export type VoiceProfileFile = z.infer<typeof VoiceProfileFile>
 
 export const VOICE_CONSENT_REQUIRED_ERROR = 'voice_clone_consent_required'
