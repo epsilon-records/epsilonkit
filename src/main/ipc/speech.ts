@@ -35,6 +35,16 @@ import type {
 import type { Store } from '../persistence/loading-store/store'
 import type { DictationCleanupResult } from '../../shared/speech/dictation/dictation-cleanup'
 import { cancelDictationCleanup, cleanUpDictatedText } from '../speech/dictation-cleanup-service'
+import { getVoiceProfileStore } from '../speech/cloned-voice-runtime'
+import { getFishAudioVoiceKeyStore } from '../speech/cloned-voice-runtime'
+import {
+  cloneBotVoice,
+  refreshBotVoice,
+  speakBotReply
+} from '../speech/cloned-voice-runtime'
+import { assertTeamAllowsCloudVoice } from '../speech/voice-team-policy'
+import type { VoiceConsentRecord } from '../../shared/speech/voice/voice-profile'
+import type { FishAudioCloneSample } from '../speech/fish-audio-voice-client'
 import type { CommitMessageAgentEnvironmentResolvers } from '../text-generation/execution/commit-message-agent-environment'
 
 // Ten minutes of fast speech is under 20,000 characters; anything far past it isn't dictation.
@@ -94,6 +104,44 @@ export function registerSpeechHandlers(
     await clearOpenAiSpeechApiKey()
     return { configured: false, protection: null }
   })
+  // Per-person voices: the settings surface clones, refreshes and removes one person's voice.
+  ipc.handle('speech:getFishAudioKeyStatus', async () => {
+    const keys = getFishAudioVoiceKeyStore()
+    return { configured: await keys.has(), protection: await keys.protection() }
+  })
+  ipc.handle('speech:saveFishAudioKey', async (_event, apiKey: string) => {
+    assertTeamAllowsCloudVoice()
+    const keys = getFishAudioVoiceKeyStore()
+    await keys.save(apiKey)
+    return { configured: true, protection: await keys.protection() }
+  })
+  ipc.handle('speech:clearFishAudioKey', async () => {
+    await getFishAudioVoiceKeyStore().clear()
+    return { configured: false, protection: null }
+  })
+  ipc.handle('speech:listVoiceProfiles', () => getVoiceProfileStore().list())
+  ipc.handle('speech:getVoiceProfile', (_event, botId: string) =>
+    getVoiceProfileStore().get(botId)
+  )
+  ipc.handle(
+    'speech:cloneVoice',
+    (
+      _event,
+      args: {
+        botId: string
+        title: string
+        samples: FishAudioCloneSample[]
+        consent: VoiceConsentRecord
+      }
+    ) => cloneBotVoice(args)
+  )
+  ipc.handle('speech:refreshVoiceProfile', (_event, botId: string) => refreshBotVoice(botId))
+  ipc.handle('speech:removeVoiceProfile', (_event, botId: string) =>
+    getVoiceProfileStore().remove(botId)
+  )
+  ipc.handle('speech:speakAsPerson', (_event, args: { botId: string; text: string }) =>
+    speakBotReply(args)
+  )
   ipc.handle('speech:getOpenAiCompatibleProvider', async () => {
     try {
       return await summarizeOpenAiCompatibleSpeechProvider()
