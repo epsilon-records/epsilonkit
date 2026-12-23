@@ -254,12 +254,12 @@
       "startedAt": "2026-12-23"
     },
     {
-      "id": "consciousness-research",
+      "id": "consciousness",
       "firstName": "Noema",
       "middleName": "Iris",
       "lastName": "Calloway",
       "email": "noema@madebyepsilon.com",
-      "bot": "consciousness-research",
+      "bot": "consciousness",
       "role": "Research Scientist",
       "model": "openai codex astra 6.3",
       "status": "active",
