@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, unlinkSync } from 'node:fs'
 import type { SFTPWrapper } from 'ssh2'
 
-// Muse allowlists hook environment variables; persist Orca coordinates to preserve attribution.
+// Muse allowlists hook environment variables; persist EpsilonKit coordinates to preserve attribution.
 import type {
   AgentHookInstallState,
   AgentHookInstallStatus
@@ -37,7 +37,7 @@ import {
   refreshMuseManagedHooksFile
 } from './hook-settings'
 import {
-  hasOrcaEnvVars,
+  hasEpsilonKitEnvVars,
   MUSE_MANAGED_HOOK_ENV_VARS,
   parseMuseSettingsText,
   readMuseSettingsSource,
@@ -102,7 +102,7 @@ function buildStatus(
       ...base,
       state: 'error',
       managedHooksPresent: false,
-      detail: 'Could not read Orca managed hooks file'
+      detail: 'Could not read EpsilonKit managed hooks file'
     }
   }
   if (pointer !== managedHooksPath) {
@@ -113,10 +113,10 @@ function buildStatus(
       detail:
         pointer === undefined
           ? null
-          : `managed_hooks_path points at ${pointer}, not the Orca managed hooks file`
+          : `managed_hooks_path points at ${pointer}, not the EpsilonKit managed hooks file`
     }
   }
-  const parsed = parseMuseSettingsText(managedText, 'Orca managed Muse hooks')
+  const parsed = parseMuseSettingsText(managedText, 'EpsilonKit managed Muse hooks')
   const present = readManagedMuseHookEvents(parsed, getMuseManagedCommandMatcher())
   const missing = MUSE_HOOK_EVENTS.filter((event) => !present.has(event))
   const configuredEnv = Array.isArray(config.managed_hooks_env_vars)
@@ -296,7 +296,7 @@ export class MuseHookService {
     }
     // Builds before the env-var cleanup dropped only the pointer; finish those too.
     const pointer = source.config.managed_hooks_path
-    if (pointer === managedHooksPath || (pointer === undefined && hasOrcaEnvVars(source.config))) {
+    if (pointer === managedHooksPath || (pointer === undefined && hasEpsilonKitEnvVars(source.config))) {
       writeHooksJson(configPath, source.config, {
         serialized: serializeMuseSettings(source.text, undefined)
       })

@@ -210,11 +210,11 @@ describe.skipIf(process.platform === 'win32')('RustPtyHostClient live bridge', (
     const dir = mkdtempSync(join(tmpdir(), 'rust-pty-probe-'))
     try {
       const validBin = join(dir, 'valid-host')
-      writeFileSync(validBin, '#!/bin/sh\necho "orca-terminal-host 0.1.0"\n')
+      writeFileSync(validBin, '#!/bin/sh\necho "epsilonkit-terminal-host 0.1.0"\n')
       chmodSync(validBin, 0o755)
 
       const bogusBin = join(dir, 'bogus-host')
-      writeFileSync(bogusBin, '#!/bin/sh\necho "not-orca-host 1.0.0"\n')
+      writeFileSync(bogusBin, '#!/bin/sh\necho "not-epsilonkit-host 1.0.0"\n')
       chmodSync(bogusBin, 0o755)
 
       const failingBin = join(dir, 'failing-host')
@@ -424,7 +424,7 @@ describe.skipIf(process.platform === 'win32')('RustPtyHostClient live bridge', (
     try {
       // 1) Single transient startup timeout across all candidates: falls back once with
       //    startup_timeout/rpc_timeout, does NOT enter disabled_after_failure, and succeeds immediately after.
-      injectedPingError = new Error('orca-terminal-host request 1 timed out')
+      injectedPingError = new Error('epsilonkit-terminal-host request 1 timed out')
       expect(await getSharedRustPtyHostClient()).toBeNull()
       expect(getLastRustPtyHostLaunchStatus()).toMatchObject({
         outcome: 'fallback_node',
@@ -442,7 +442,7 @@ describe.skipIf(process.platform === 'win32')('RustPtyHostClient live bridge', (
       // Close the recovered client directly (WITHOUT shutdownSharedRustPtyHostClient) so we prove
       // the successful launch itself reset consecutiveTimeoutFailures before the next single timeout.
       await recovered!.shutdown()
-      injectedPingError = new Error('orca-terminal-host request 1 timed out')
+      injectedPingError = new Error('epsilonkit-terminal-host request 1 timed out')
       expect(await getSharedRustPtyHostClient()).toBeNull()
       expect(getLastRustPtyHostLaunchStatus()).toMatchObject({
         outcome: 'fallback_node',
@@ -462,7 +462,7 @@ describe.skipIf(process.platform === 'win32')('RustPtyHostClient live bridge', (
       await shutdownSharedRustPtyHostClient()
 
       // 3) Hard binary error (non-timeout) trips disabled_after_failure immediately on the first failure.
-      injectedPingError = new Error('orca-terminal-host exited (code=1)')
+      injectedPingError = new Error('epsilonkit-terminal-host exited (code=1)')
       expect(await getSharedRustPtyHostClient()).toBeNull()
       expect(getLastRustPtyHostLaunchStatus()).toMatchObject({
         outcome: 'fallback_node',

@@ -33,7 +33,7 @@ export const MOBILE_PROJECT_SECTIONS_METHODS = [
         mobileRelayHosts?.pauseProjectCatalogs?.()
         return { catalog: snapshot.catalog }
       }
-      // Without a live renderer snapshot (startup, closed windows, or headless orca serve), read own store + paired servers.
+      // Without a live renderer snapshot (startup, closed windows, or headless eki serve), read own store + paired servers.
       const store = runtime.peekStore()
       if (!store) {
         return { catalog: snapshot.catalog }

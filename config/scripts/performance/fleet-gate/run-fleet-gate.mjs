@@ -104,11 +104,11 @@ function isolatedEnv(runDir, userDataDir) {
   ]) {
     fs.mkdirSync(path.join(home, dir), { recursive: true })
   }
-  // Drop the launching Orca's own values so the copy never attaches to it.
+  // Drop the launching EpsilonKit's own values so the copy never attaches to it.
   const env = Object.fromEntries(
     Object.entries(process.env).filter(
       ([key]) =>
-        !key.startsWith('ORCA_') &&
+        !key.startsWith('EPSILONKIT_') &&
         ![
           'ELECTRON_RUN_AS_NODE',
           'NODE_OPTIONS',

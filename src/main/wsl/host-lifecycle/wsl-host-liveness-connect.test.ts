@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { isBackgroundFenced } from '../orcad/wsl-orcad-background-stop-fences'
-import type { WslOrcadConnection } from '../orcad/wsl-orcad-connection-types'
+import { isBackgroundFenced } from '../ekid/wsl-ekid-background-stop-fences'
+import type { WslEkidConnection } from '../ekid/wsl-ekid-connection-types'
 import { connectWslHostLiveness } from './wsl-host-liveness-connect'
 
-function connection(distro: string): WslOrcadConnection {
+function connection(distro: string): WslEkidConnection {
   return {
     distro,
     environmentId: `wsl:${distro}`,

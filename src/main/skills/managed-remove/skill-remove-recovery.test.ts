@@ -9,7 +9,7 @@ import { recoverPendingSkillTransactions } from '../transaction-state/skill-tran
 import { removeLocalSharedSkill } from './skill-remove-transaction'
 
 it('reinstalls a managed skill after cleanup stopped between backup deletions', async () => {
-  const home = await realpath(await mkdtemp(join(tmpdir(), 'orca-skill-removal-')))
+  const home = await realpath(await mkdtemp(join(tmpdir(), 'epsilonkit-skill-removal-')))
   onTestFinished(() => rm(home, { recursive: true, force: true }))
   const source = join(home, 'source')
   const archivePath = join(home, 'demo.tar.gz')
@@ -29,7 +29,7 @@ it('reinstalls a managed skill after cleanup stopped between backup deletions', 
     operationId: 'install',
     archivePath,
     homeDirectory: home,
-    orcaStateDirectory: home,
+    epsilonkitStateDirectory: home,
     scope: 'global' as const,
     destinationIdentity: 'global:test',
     hostIdentity: 'test',

@@ -5,7 +5,7 @@ import module, { createRequire } from 'node:module'
 import { homedir } from 'node:os'
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { crc32 } from 'node:zlib'
-import { ORCA_APP_ID } from '../../shared/remote-runtime/orcad-distribution/local-build-compatibility'
+import { ORCA_APP_ID } from '../../shared/remote-runtime/ekid-distribution/local-build-compatibility'
 import { enableLinearRegexpFallback } from './chromium-policy/linear-regexp-fallback'
 import { runAfterFirstWindowShown } from './main-window/first-window-deferral'
 
@@ -93,7 +93,7 @@ export async function pruneStaleMacMainCompileCaches(
       }
       await rm(target, { recursive: true, force: true })
     } catch {
-      // Another Orca instance may hold or have already removed the stale entry.
+      // Another EpsilonKit instance may hold or have already removed the stale entry.
     }
   }
 }
@@ -232,7 +232,7 @@ export function runMainCompileCacheGenerationPreflight(
   // Only the entry shim can authorize a macOS generation launch from the staging marker.
   if (
     (options.platform ?? process.platform) === 'darwin' &&
-    Reflect.get(globalThis, Symbol.for('orca.mainCompileCacheBuild')) !== true
+    Reflect.get(globalThis, Symbol.for('epsilonkit.mainCompileCacheBuild')) !== true
   ) {
     return false
   }

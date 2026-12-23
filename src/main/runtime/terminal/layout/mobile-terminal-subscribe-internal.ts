@@ -1,10 +1,10 @@
 import {
-  OrcaRuntimeWithHandleMobileSubscribe,
+  EpsilonKitRuntimeWithHandleMobileSubscribe,
   type MobileSubscribeOptions
 } from './mobile-terminal-subscribe'
 import { clampTerminalViewport } from '../../../../shared/terminal/viewport/terminal-viewport'
 
-export abstract class OrcaRuntimeWithHandleMobileSubscribeInternal extends OrcaRuntimeWithHandleMobileSubscribe {
+export abstract class EpsilonKitRuntimeWithHandleMobileSubscribeInternal extends EpsilonKitRuntimeWithHandleMobileSubscribe {
   protected async handleMobileSubscribeInternal(
     ptyId: string,
     clientId: string,

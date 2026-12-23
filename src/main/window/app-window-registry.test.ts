@@ -39,7 +39,7 @@ class FakeWebContents extends EventEmitter {
   isDestroyed = (): boolean => this.destroyed
   isCrashed = (): boolean => this.crashed
   getType = (): ReturnType<WebContents['getType']> => this.type
-  url = 'file:///orca/index.html'
+  url = 'file:///epsilonkit/index.html'
   getURL = (): string => this.url
 }
 

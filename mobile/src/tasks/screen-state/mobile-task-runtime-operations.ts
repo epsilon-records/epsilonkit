@@ -64,10 +64,10 @@ export const taskUiStateWrite = bindDeferredRpcOperation(
   })
 )
 
-export const orcaHookTrustMutationWrite = bindDeferredRpcOperation(
+export const epsilonkitHookTrustMutationWrite = bindDeferredRpcOperation(
   defineRpcOperation({
-    name: 'ui.mutate-orca-hook-trust',
-    method: 'ui.mutateOrcaHookTrust',
+    name: 'ui.mutate-epsilonkit-hook-trust',
+    method: 'ui.mutateEpsilonKitHookTrust',
     acceptance: 'require-result-or-throw-message',
     barrier: 'after-caller-barrier',
     read: rpcResultVariant('ui-state-written', taskPreferenceWriteSchema)

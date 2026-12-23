@@ -67,7 +67,7 @@ const BASELINE_HEADER = [
   '# execFileSync/spawnSync/execSync, runProcessSync and the repo sync wrappers listed in',
   '# config/scripts/static-analysis/process-boundaries/check-main-sync-spawn-ratchet.mjs (synchronous ACL rewrites and grants, which',
   '# can block on a whole directory subtree).',
-  '# Some entries run in the daemon or orcad process, or are test harnesses outside the test-path',
+  '# Some entries run in the daemon or ekid process, or are test harnesses outside the test-path',
   '# conventions. This is a RATCHET: counts may only go DOWN.',
   '# Prune after removing launches: pnpm check:main-sync-spawn-ratchet --prune'
 ]

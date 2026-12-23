@@ -16,14 +16,14 @@ describe.skipIf(process.platform === 'win32').each(['darwin', 'linux'])(
   '%s packaged CLI',
   (platform) => {
     function fixture() {
-      const home = realpathSync(mkdtempSync(join(tmpdir(), 'orca-cli-')))
+      const home = realpathSync(mkdtempSync(join(tmpdir(), 'eki-cli-')))
       onTestFinished(() => rmSync(home, { recursive: true, force: true }))
       const mac = platform === 'darwin'
-      const app = join(home, 'Orca.app', 'Contents')
+      const app = join(home, 'EpsilonKit.app', 'Contents')
       const resources = join(app, mac ? 'Resources' : 'resources')
-      const name = mac ? 'orca' : 'orca-ide'
+      const name = mac ? 'epsilonkit' : 'epsilonkit-ide'
       const launcher = join(resources, 'bin', name)
-      const electron = join(app, mac ? 'MacOS/Orca' : 'orca-ide')
+      const electron = join(app, mac ? 'MacOS/EpsilonKit' : 'epsilonkit-ide')
       const metadata = join(resources, 'app.asar.unpacked/out/package.json')
       for (const file of [launcher, electron, metadata]) {
         mkdirSync(dirname(file), { recursive: true })
@@ -60,16 +60,18 @@ describe.skipIf(process.platform === 'win32').each(['darwin', 'linux'])(
       const runtime = join(profile, 'runtime/bun-aot/1.2.3')
       mkdirSync(runtime, { recursive: true })
       writeFileSync(join(runtime, '.cli-enabled'), '1\n')
-      writeFileSync(join(runtime, 'orca-runtime'), `#!/bin/sh\necho "${output}"\n`, { mode: 0o755 })
+      writeFileSync(join(runtime, 'epsilonkit-runtime'), `#!/bin/sh\necho "${output}"\n`, {
+        mode: 0o755
+      })
     }
 
-    it('reads the version once and falls back to the capital-Orca runtime', () => {
+    it('reads the version once and falls back to the capital-EpsilonKit runtime', () => {
       const { custom, config, run } = fixture()
       mkdirSync(join(custom, 'runtime/bun-aot'), { recursive: true })
-      install(join(config, 'Orca'), '$@')
+      install(join(config, 'EpsilonKit'), '$@')
       const { stdout, stderr, status } = run()
       expect(status).toBe(0)
-      expect(stdout.trim()).toBe('--orca-internal-child cli status')
+      expect(stdout.trim()).toBe('--epsilonkit-internal-child cli status')
       expect(stderr.match(/read_packaged_version /g)).toHaveLength(1)
     })
 
@@ -90,17 +92,17 @@ describe.skipIf(process.platform === 'win32').each(['darwin', 'linux'])(
 
     it('keeps platform precedence when the default profiles are distinct', ({ skip }) => {
       const { config, run } = fixture()
-      install(join(config, 'orca'), 'lower')
-      if (existsSync(join(config, 'Orca'))) {
+      install(join(config, 'epsilonkit'), 'lower')
+      if (existsSync(join(config, 'EpsilonKit'))) {
         skip()
       }
-      install(join(config, 'Orca'), 'upper')
+      install(join(config, 'EpsilonKit'), 'upper')
       expect(run().stdout.trim()).toBe(platform === 'darwin' ? 'upper' : 'lower')
     })
 
     it('prefers the bundled runtime over a downloaded copy when .cli-enabled is present', () => {
       const { resources, custom, run } = fixture()
-      const bundled = join(resources, 'runtime/bun-aot/orca-runtime')
+      const bundled = join(resources, 'runtime/bun-aot/epsilonkit-runtime')
       mkdirSync(dirname(bundled), { recursive: true })
       writeFileSync(bundled, '#!/bin/sh\necho "bundled"\n', { mode: 0o755 })
       // Without .cli-enabled, bundled runtime must stay dormant on Electron.
@@ -110,7 +112,7 @@ describe.skipIf(process.platform === 'win32').each(['darwin', 'linux'])(
       writeFileSync(join(markerDir, '.cli-enabled'), '1\n')
       expect(run().stdout.trim()).toBe('bundled')
       // Even when a downloaded binary also exists, prefer the bundled signed copy.
-      writeFileSync(join(markerDir, 'orca-runtime'), '#!/bin/sh\necho "downloaded"\n', {
+      writeFileSync(join(markerDir, 'epsilonkit-runtime'), '#!/bin/sh\necho "downloaded"\n', {
         mode: 0o755
       })
       expect(run().stdout.trim()).toBe('bundled')

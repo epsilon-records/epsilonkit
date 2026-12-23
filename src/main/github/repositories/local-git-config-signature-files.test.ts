@@ -75,7 +75,7 @@ describe.skipIf(process.platform === 'win32')(
     }
 
     beforeEach(() => {
-      root = realpathSync(mkdtempSync(join(tmpdir(), 'orca-git-path-')))
+      root = realpathSync(mkdtempSync(join(tmpdir(), 'epsilonkit-git-path-')))
       for (const name of GIT_CONFIG_ENV_KEYS) {
         vi.stubEnv(name, undefined)
       }

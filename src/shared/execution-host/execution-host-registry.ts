@@ -15,7 +15,7 @@ import type { RuntimeEnvironmentSource } from '../remote-runtime/host-catalog/ru
 import type { GlobalSettings } from '../settings/global-settings-types'
 import type { Repo } from '../repository/repo-types'
 import { isRepoOnProjectsHiddenHost } from '../project/catalog/hidden-projects'
-import { annotateManagedOrcadExecutionHosts } from './managed-orcad-execution-host'
+import { annotateManagedEkidExecutionHosts } from './managed-ekid-execution-host'
 import {
   annotateRelayedWslHosts,
   readRelayedWslHosts
@@ -96,7 +96,7 @@ function addRuntimeHost(
     id: hostId,
     kind: 'runtime',
     label,
-    detail: 'Orca server',
+    detail: 'EpsilonKit server',
     health,
     ...(blockedReason ? { blockedReason } : {}),
     compatibility: compatibility ?? undefined,
@@ -228,7 +228,7 @@ export function buildExecutionHostRegistry(args: {
     addRuntimeHost(hosts, view.environmentId, view.label, undefined, undefined)
   }
   annotateRelayedWslHosts(hosts)
-  annotateManagedOrcadExecutionHosts({
+  annotateManagedEkidExecutionHosts({
     hosts,
     runtimeEnvironments: args.runtimeEnvironments ?? [],
     sshConnectionStates: args.sshConnectionStates

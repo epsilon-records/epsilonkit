@@ -49,7 +49,7 @@ vi.mock('@/lib/browser/navigation/app-http-link-open', async (orig) => {
 })
 vi.mock('@/lib/browser/navigation/http-link-destinations', async (orig) => {
   const actual = await orig<Record<string, unknown>>()
-  return { ...actual, openRoutedHttpLink: vi.fn(() => 'orca') }
+  return { ...actual, openRoutedHttpLink: vi.fn(() => 'epsilonkit') }
 })
 vi.mock('@/components/terminal-pane/links/files/terminal-file-open-routing', () => ({
   openDetectedFilePath: vi.fn()
@@ -78,10 +78,10 @@ const MOCK_FILE_CONTEXT: BotItemFileContext = {
 const SAMPLE_LINKS: readonly BotItemLinkView[] = [
   {
     kind: 'pr',
-    ref: 'stablyai/orca#66465',
+    ref: 'stablyai/epsilonkit#66465',
     pr: {
       shown: true,
-      ref: 'stablyai/orca#66465',
+      ref: 'stablyai/epsilonkit#66465',
       number: 66465,
       url: 'https://github.com/stablyai/orca/pull/66465',
       state: 'open',
@@ -192,7 +192,7 @@ let windowOpenSpy: { mockRestore: () => void } | null = null
 
 beforeEach(() => {
   vi.clearAllMocks()
-  vi.stubGlobal('navigator', { userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X) Orca' })
+  vi.stubGlobal('navigator', { userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X) EpsilonKit' })
   windowOpenSpy = vi.spyOn(window, 'open').mockImplementation(() => null)
   Object.defineProperty(window, 'api', {
     configurable: true,

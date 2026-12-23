@@ -108,7 +108,7 @@ export function useWorktreeJumpPaletteSelectionLifecycle({
               )?.activePageId ?? null)
             : null
         previousBrowserFocusTargetRef.current = focused?.closest(
-          '[data-orca-browser-address-bar="true"]'
+          '[data-epsilonkit-browser-address-bar="true"]'
         )
           ? 'address-bar'
           : 'webview'

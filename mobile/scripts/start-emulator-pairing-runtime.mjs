@@ -11,7 +11,7 @@ function primaryLanIp(lanIpCandidates) {
 
 export async function startHeadlessPairingRuntime({
   enabled,
-  orcaCli,
+  epsilonkitCli,
   cwd,
   lanIpCandidates,
   logStep,
@@ -22,14 +22,14 @@ export async function startHeadlessPairingRuntime({
   }
 
   logStep('0', 'Starting temporary desktop runtime for mobile pairing...')
-  const runDir = mkdtempSync(path.join(os.tmpdir(), 'orca-mobile-run.'))
+  const runDir = mkdtempSync(path.join(os.tmpdir(), 'epsilonkit-mobile-run.'))
   const userData = path.join(runDir, 'userData')
   // Give pairing runtime disposable HOME matching main-process E2E boot guard.
   const homeDir = path.join(runDir, 'home')
   mkdirSync(homeDir, { recursive: true, mode: 0o700 })
   const pairingAddress = primaryLanIp(lanIpCandidates)
   const child = spawn(
-    orcaCli,
+    epsilonkitCli,
     ['serve', '--mobile-pairing', '--pairing-address', pairingAddress, '--json'],
     {
       cwd,
@@ -85,7 +85,7 @@ async function waitForPairingRuntime({ child, userData, pairingAddress, logSucce
     env: {
       ...process.env,
       ORCA_USER_DATA_PATH: userData,
-      // orca-dev ignores ORCA_USER_DATA_PATH; override derived profile so CLI addresses disposable runtime. Plain orca ignores this.
+      // eki-dev ignores ORCA_USER_DATA_PATH; override derived profile so CLI addresses disposable runtime. Plain epsilonkit ignores this.
       ORCA_DEV_USER_DATA_PATH: userData
     },
     stop

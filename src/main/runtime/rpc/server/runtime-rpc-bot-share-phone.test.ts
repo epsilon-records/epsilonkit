@@ -1,5 +1,5 @@
 // A teammate's computer asks the shared agent's host for its phone's key through the real dispatcher:
-// the share allowlist admits it, the phone's key is a child of that computer's row, and Orca Cloud holds
+// the share allowlist admits it, the phone's key is a child of that computer's row, and EpsilonKit Cloud holds
 // the phone's credential before the answer. A phone's own key can't ask, and ending it leaves the cloud.
 import { randomUUID } from 'node:crypto'
 import { mkdtempSync, rmSync } from 'node:fs'
@@ -11,9 +11,9 @@ import type { Bot } from '../../../../shared/bot-types'
 import { openBotTeamShareOffer } from '../../../../shared/bots/bot-team-share-seal'
 import { NODE_PAIRED_E2EE_PRIMITIVES } from '../../../../shared/remote-runtime/e2ee/node/paired-e2ee-node-primitives'
 import type { ConnectorCloud } from '../../../connector-cloud/connector-cloud'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { EpsilonKitRuntimeService } from '../../epsilonkit-runtime'
 import type { BotShareDevice } from './pairing/bot-share-device-store'
-import { OrcaRuntimeRpcServer } from './runtime-rpc'
+import { EpsilonKitRuntimeRpcServer } from './runtime-rpc'
 import {
   BotShareProvisionedPhone,
   SharedBotPhoneGrant
@@ -30,7 +30,7 @@ withTeamSharingOn()
 const b64 = (bytes: Uint8Array) => Buffer.from(bytes).toString('base64')
 const HASH = 'h'.repeat(43)
 
-class PhoneShareServer extends OrcaRuntimeRpcServer {
+class PhoneShareServer extends EpsilonKitRuntimeRpcServer {
   callAs(device: BotShareDevice, method: string, params: unknown): Promise<unknown> {
     return this.callAsBotShareDevice(device, method, params)
   }
@@ -70,8 +70,8 @@ async function fakeCloudCall(
 }
 
 beforeEach(async () => {
-  userDataPath = mkdtempSync(join(tmpdir(), 'orca-share-phone-'))
-  const runtime = new OrcaRuntimeService()
+  userDataPath = mkdtempSync(join(tmpdir(), 'epsilonkit-share-phone-'))
+  const runtime = new EpsilonKitRuntimeService()
   bot = {
     id: 'bot-1',
     shares: [
@@ -196,7 +196,7 @@ describe('a teammate’s phone key', () => {
     expect(again.deviceId).toBe(answer.deviceId)
   })
 
-  it('is refused to a phone’s own key, and leaves no row when Orca Cloud took no credential', async () => {
+  it('is refused to a phone’s own key, and leaves no row when EpsilonKit Cloud took no credential', async () => {
     const computer = await teammateComputer()
     const first = await provision(computer, phoneAsk().params)
     const phone = server.getBotShareDevices()!.get(first.deviceId)!
@@ -216,7 +216,7 @@ describe('a teammate’s phone key', () => {
     ).toEqual([computer.deviceId, phone.deviceId])
   })
 
-  it('ends only that computer’s phone, and removes its credential from Orca Cloud', async () => {
+  it('ends only that computer’s phone, and removes its credential from EpsilonKit Cloud', async () => {
     const computer = await teammateComputer()
     const other = await teammateComputer()
     const { deviceId } = await provision(computer, phoneAsk().params)
@@ -360,7 +360,7 @@ describe('a phone asking its own computer for a key', () => {
 })
 
 describe('the phone credential outbox', () => {
-  it('keeps a removal Orca Cloud refused, and one whose write failed, until a later drain takes it', async () => {
+  it('keeps a removal EpsilonKit Cloud refused, and one whose write failed, until a later drain takes it', async () => {
     let answers = false
     const deletes: string[] = []
     const cloud = {
@@ -388,7 +388,7 @@ describe('the phone credential outbox', () => {
     await outbox.remove(phoneB)
     outbox.stop()
 
-    // Read back after a restart, and drained once Orca Cloud takes them.
+    // Read back after a restart, and drained once EpsilonKit Cloud takes them.
     const restarted = new BotSharePhoneCredentialOutbox(userDataPath, () => cloud)
     answers = true
     await restarted.drain()

@@ -33,7 +33,7 @@ describe('mobile crash reports', () => {
       '    at eval (eval at run (https://secret-host.ts.net/x.js:1:2), <anonymous>:3:4)',
       '    at anonymous (address at index.android.bundle:1:1492718)',
       '    at Rv (https://orca-page.local/h/secret-host/9f3c2d.js?token=abc:1:8812)',
-      'render@orca-page://bundle/Users/kelvin/9f3c2d.js:1:99',
+      'render@epsilonkit-page://bundle/Users/kelvin/9f3c2d.js:1:99',
       '    at boot (https://synthetic-laptop.ts.net:1:2)',
       '    at apply (native)'
     ].join('\n')
@@ -104,7 +104,7 @@ describe('mobile crash reports', () => {
     for (const kept of [
       "undefined is not an object (evaluating 't.length')",
       "Cannot read properties of undefined (reading 'length')",
-      'java.lang.IllegalStateException: needs 1.4.297: Orca crash test: native',
+      'java.lang.IllegalStateException: needs 1.4.297: EpsilonKit crash test: native',
       'this.props.items: expected an array',
       "Property 'hostId' doesn't exist",
       'host.split is not a function',

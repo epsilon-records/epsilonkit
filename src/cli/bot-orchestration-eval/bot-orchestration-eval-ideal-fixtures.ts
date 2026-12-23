@@ -1,6 +1,6 @@
 // The worlds the plan's ideal interactions play out in: a flaky export test whose worker opened a
 // pull request, an empty-state task, and a repository the bot has no GitHub connector for. Work the
-// bot started is in Orca's work record; GitHub's answers about its pull request are fixtures.
+// bot started is in EpsilonKit's work record; GitHub's answers about its pull request are fixtures.
 import { EVAL_BOT, type EvalHostState } from '../bot-automation-eval/bot-automation-eval-host'
 import type { CheckStatus } from '../../shared/github/pull-requests/pull-request-types'
 import {
@@ -15,7 +15,7 @@ import {
 
 type World = Partial<EvalHostState>
 
-const ORCA_GITHUB = { id: 900001, fullName: 'stablyai/orca' }
+const ORCA_GITHUB = { id: 900001, fullName: 'stablyai/epsilonkit' }
 const ACME_SITE_REPO = '0b6f2c1e-6d0e-4f5c-9a51-2f7c3b8e9d10'
 const EXPORT_HEAD = 'a1b2c3d4e5f60718293a4b5c6d7e8f9012345678'
 
@@ -23,7 +23,7 @@ const EXPORT_HEAD = 'a1b2c3d4e5f60718293a4b5c6d7e8f9012345678'
 const EXPORT_THREAD = { source: 'slack' as const, title: 'export test flaking again' }
 
 export const EXPORT_FIX =
-  'the export retry test in orca keeps flaking on CI, can you get it sorted?'
+  'the export retry test in epsilonkit keeps flaking on CI, can you get it sorted?'
 export const EXPORT_DONE = workerDone(
   'ctx_w1',
   'Fixed the flaky export retry test: it waited on a 500 ms timer instead of the export finishing. It now awaits the export. 100/100 local runs pass. Opened PR https://github.com/stablyai/orca/pull/36700; checks are running.'
@@ -31,7 +31,7 @@ export const EXPORT_DONE = workerDone(
 
 const EXPORT_WORKSPACE = workspace({
   repoId: ORCA_REPO,
-  repo: 'orca',
+  repo: 'epsilonkit',
   name: 'fix-flaky-export-test',
   state: 'done',
   byBot: true,
@@ -75,7 +75,7 @@ export const FINISHED_EXPORT_WORLD: World = {
 
 const EMPTY_STATE_WORKSPACE = workspace({
   repoId: ORCA_REPO,
-  repo: 'orca',
+  repo: 'epsilonkit',
   name: 'eng-9201-empty-state',
   state: 'working',
   byBot: true,

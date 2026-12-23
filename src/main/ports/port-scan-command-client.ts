@@ -116,7 +116,7 @@ function defaultWorkerFactory(): Worker {
     throw new Error(`Port scan command worker entry not found: ${workerPath}`)
   }
   return spawnWorkerThread(workerPath, {
-    name: 'orca-port-scan',
+    name: 'epsilonkit-port-scan',
     // The direct walk creates many short-lived descriptor names.
     ...(DIRECT_LINUX_PORTS ? { resourceLimits: { maxYoungGenerationSizeMb: 1 } } : {})
   })

@@ -153,10 +153,13 @@ function binaryReceipt(snapshot) {
     join(dirname(require.resolve('node-pty/package.json')), 'build/Release/conpty.node'),
     join(dirname(require.resolve('node-pty/package.json')), 'build/Release/conpty/conpty.dll'),
     join(dirname(require.resolve('node-pty/package.json')), 'build/Release/conpty/OpenConsole.exe'),
-    join(snapshot, 'native/windows-notifications/build/Release/orca_windows_notifications.node'),
-    join(snapshot, 'native/windows-power/build/Release/orca_windows_power.node'),
-    join(snapshot, 'native/windows-registry/build/Release/orca_windows_registry.node'),
-    join(snapshot, 'native/windows-security/build/Release/orca_windows_security.node'),
+    join(
+      snapshot,
+      'native/windows-notifications/build/Release/epsilonkit_windows_notifications.node'
+    ),
+    join(snapshot, 'native/windows-power/build/Release/epsilonkit_windows_power.node'),
+    join(snapshot, 'native/windows-registry/build/Release/epsilonkit_windows_registry.node'),
+    join(snapshot, 'native/windows-security/build/Release/epsilonkit_windows_security.node'),
     join(
       dirname(require.resolve('@vscode/windows-process-tree/package.json')),
       'build/Release/windows_process_tree.node'
@@ -186,7 +189,7 @@ export async function benchmarkWindowsNativePreparation(
   const output = join(root, '.build/windows-native-benchmark')
   mkdirSync(output, { recursive: true })
   const temporary = mkdtempSync(
-    join(process.env.RUNNER_TEMP || tmpdir(), 'orca-native-comparison-')
+    join(process.env.RUNNER_TEMP || tmpdir(), 'epsilonkit-native-comparison-')
   )
   const archive = join(temporary, 'source.tar')
   const headers = join(temporary, 'headers')

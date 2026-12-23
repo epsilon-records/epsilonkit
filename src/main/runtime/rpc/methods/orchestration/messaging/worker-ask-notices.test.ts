@@ -23,7 +23,7 @@ function setupCoordinator() {
     objective: 'Review',
     coordinatorHandle: null,
     coordinatorPaneKey: null,
-    coordinatorOrcaSessionId: coordinator.orcaSessionId
+    coordinatorEpsilonKitSessionId: coordinator.epsilonkitSessionId
   })
   let running = true
   const { reconciler, stop } = startRestingQuestionReconciler(
@@ -206,13 +206,13 @@ it('ends ask --wait at once after a threaded question back, which the asker cann
   expect(db.getQuestion(asked.id)?.status).toBe('pending')
 })
 
-const NEXT_CHAT = caller(RANGER_CHAT).orcaSessionId
+const NEXT_CHAT = caller(RANGER_CHAT).epsilonkitSessionId
 
 it.each([
   [
     'handed over to another chat',
     (db: OrchestrationDb) =>
-      handOverCoordinatorChatRuns(db, caller(DOCS_CHAT).orcaSessionId, NEXT_CHAT)
+      handOverCoordinatorChatRuns(db, caller(DOCS_CHAT).epsilonkitSessionId, NEXT_CHAT)
   ],
   [
     'rebound by run-use',
@@ -221,7 +221,7 @@ it.each([
         runId,
         coordinatorHandle: null,
         coordinatorPaneKey: null,
-        coordinatorOrcaSessionId: NEXT_CHAT
+        coordinatorEpsilonKitSessionId: NEXT_CHAT
       })
   ]
 ])('releases a held wait when its Run is %s', async (_, rebind) => {

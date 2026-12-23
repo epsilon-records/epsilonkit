@@ -113,7 +113,7 @@ describe('Slack question-card refresh and close metadata', () => {
   })
 
   const openDb = () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-slack-refresh-'))
+    const dir = mkdtempSync(join(tmpdir(), 'epsilonkit-slack-refresh-'))
     dirs.push(dir)
     return {
       dir,

@@ -11,11 +11,11 @@ describe('perf-notice-ledger once-only notices', () => {
     window.localStorage.clear()
   })
 
-  it('shows orca-chat-history at most once across windows and weeks', () => {
-    expect(canShowPerfNotice('orca-chat-history', AFTER_QUIET)).toBe(true)
+  it('shows epsilonkit-chat-history at most once across windows and weeks', () => {
+    expect(canShowPerfNotice('epsilonkit-chat-history', AFTER_QUIET)).toBe(true)
 
-    recordPerfNoticeShown('orca-chat-history', AFTER_QUIET)
-    expect(canShowPerfNotice('orca-chat-history', AFTER_QUIET + 30 * DAY)).toBe(false)
+    recordPerfNoticeShown('epsilonkit-chat-history', AFTER_QUIET)
+    expect(canShowPerfNotice('epsilonkit-chat-history', AFTER_QUIET + 30 * DAY)).toBe(false)
     // Repeating notices still recover after a week.
     expect(canShowPerfNotice('hidden-browser-tabs', AFTER_QUIET + 8 * DAY)).toBe(true)
   })

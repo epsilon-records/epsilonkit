@@ -40,12 +40,12 @@ it('counts retained local rows by why they stay, and moves before and after comm
     )
   )
   const repos: Repo[] = [
-    { ...repo('repo-1', MOVED_REPO_PATH), orcadRetained: retained },
+    { ...repo('repo-1', MOVED_REPO_PATH), ekidRetained: retained },
     // The host's own row of a moved project is no retained local row.
     {
       ...repo('repo-1', '/home/dev/repo-1'),
       executionHostId: 'runtime:wsl:Ubuntu',
-      orcadRetained: retained
+      ekidRetained: retained
     }
   ]
   const store = {

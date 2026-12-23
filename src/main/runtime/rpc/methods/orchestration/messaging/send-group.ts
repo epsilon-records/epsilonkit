@@ -3,7 +3,7 @@ import type {
   MessageType
 } from '../../../../orchestration/db/orchestration-records'
 import type { OrchestrationDb } from '../../../../orchestration/db/orchestration-db'
-import type { OrcaRuntimeService } from '../../../../orca-runtime'
+import type { EpsilonKitRuntimeService } from '../../../../epsilonkit-runtime'
 import { OrchestrationError } from '../../../../orchestration/orchestration-error'
 import { resolveGroupAddress } from '../../../../orchestration/addressing/groups/group-addressing'
 import { isEquivalentPaneKey } from '../../../../orchestration/db/pane-key-match'
@@ -44,7 +44,7 @@ const MAX_STATUS_READS = 3
 
 function listRunGroupCandidates(args: {
   db: OrchestrationDb
-  runtime: OrcaRuntimeService
+  runtime: EpsilonKitRuntimeService
   senderRunId: string
   groupAddress: string
   agents: readonly GroupAgentSnapshot[]
@@ -67,7 +67,7 @@ function listRunGroupCandidates(args: {
         warnings.push({
           code: 'recipient_unreachable',
           recipient: to,
-          message: `${to} runs on a remote Orca server; group fan-out does not relay there. Send --to ${to} instead.`
+          message: `${to} runs on a remote EpsilonKit server; group fan-out does not relay there. Send --to ${to} instead.`
         })
       }
       return []
@@ -109,7 +109,7 @@ function listRunGroupCandidates(args: {
 
 export async function sendGroupMessage(args: {
   params: SendParamsInput
-  runtime: OrcaRuntimeService
+  runtime: EpsilonKitRuntimeService
   db: OrchestrationDb
   from: string
   groupAddress: string
@@ -264,7 +264,7 @@ export async function sendGroupMessage(args: {
     deliverableRecipients
   )
   if (uniqueRecipients.length === 0) {
-    // A member another Orca's Task holds names where its mail goes; say that instead of no recipient.
+    // A member another EpsilonKit's Task holds names where its mail goes; say that instead of no recipient.
     const legacy = resolvedRecipients.flatMap((resolution) =>
       !resolution.ok && isLegacyAttachmentRefusal(resolution) ? [resolution] : []
     )

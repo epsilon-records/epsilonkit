@@ -2,15 +2,15 @@ import { scopeHooksToRepoKind } from '../../../shared/folder-workspaces/folder-w
 import type { Automation } from '../../../shared/automations/automation-definition'
 import type { AutomationDispatchResult } from '../../../shared/automations/history/automation-run'
 import type { Repo } from '../../../shared/repository/repo-types'
-import { getSetupTrustContent } from '../../../shared/workspace-setup/hooks/orca-hook-setup-config'
+import { getSetupTrustContent } from '../../../shared/workspace-setup/hooks/epsilonkit-hook-setup-config'
 import {
   checkCreatedWorktreeSetupTrust,
-  hashOrcaHookTrustContent,
+  hashEpsilonKitHookTrustContent,
   sharedSetupLacksApproval
 } from '../../workspace-hooks/created-worktree-setup-trust'
 import { readUnattendedSetupTrustContext } from '../../workspace-hooks/effective-hook-config'
 import { loadHooksAsync } from '../../workspace-hooks/hooks'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { EpsilonKitRuntimeService } from '../../runtime/epsilonkit-runtime'
 
 /**
  * Report on the run when its new workspace's setup was skipped because the branch's setup differs
@@ -18,8 +18,8 @@ import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
  */
 export async function automationRunSetupSkip(
   runtime: Pick<
-    OrcaRuntimeService,
-    'showManagedWorktree' | 'getCommittedTrustedOrcaHooks' | 'getUIState' | 'listRepos'
+    EpsilonKitRuntimeService,
+    'showManagedWorktree' | 'getCommittedTrustedEpsilonKitHooks' | 'getUIState' | 'listRepos'
   >,
   automation: Pick<Automation, 'workspaceMode' | 'setupDecision' | 'setupTrustHash'>,
   repo: Repo,
@@ -52,7 +52,7 @@ export async function automationRunSetupSkip(
         return {
           setupSkippedReason: 'setup-changed',
           setupSkippedContent: {
-            contentHash: hashOrcaHookTrustContent(scriptContent),
+            contentHash: hashEpsilonKitHookTrustContent(scriptContent),
             scriptContent
           }
         }

@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { afterEach, expect, it, vi } from 'vitest'
 import type { BotGroup, BotGroupMessage } from '../../shared/bots/bot-group'
 import { OrchestrationDb } from '../runtime/orchestration/db/orchestration-db'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { EpsilonKitRuntimeService } from '../runtime/epsilonkit-runtime'
 import { mintAgentSessionOperationId } from '../runtime/orchestration/mailbox/structured-pointer/structured-pointer-operation-id'
 import {
   createQueuedMessageTestRig,
@@ -40,7 +40,7 @@ afterEach(async () => {
 })
 
 it('a Stop returns the queued card of a stopped turn and shows its room turn as not started', async () => {
-  dir = mkdtempSync(join(tmpdir(), 'orca-stop-return-'))
+  dir = mkdtempSync(join(tmpdir(), 'epsilonkit-stop-return-'))
   const db = new OrchestrationDb(join(dir, 'o.db'))
   const bot = {
     id: 'bot-0',
@@ -59,14 +59,14 @@ it('a Stop returns the queued card of a stopped turn and shows its room turn as 
     updateFolderWorkspace: async () => {}
   }
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the group paths here only read these runtime ports.
-  const orca = runtime as unknown as OrcaRuntimeService
-  const groups = runtimeBotGroups(orca)
+  const epsilonkit = runtime as unknown as EpsilonKitRuntimeService
+  const groups = runtimeBotGroups(epsilonkit)
   rig = await createQueuedMessageTestRig({
     agent: 'claude',
     restartable: true,
     hostDeps: {
       assertQueuedMessageAllowed: (sessionId, messageId) =>
-        assertBotGroupQueuedMessageAllowed(orca, sessionId, messageId)
+        assertBotGroupQueuedMessageAllowed(epsilonkit, sessionId, messageId)
     }
   })
   holder.host = rig.host

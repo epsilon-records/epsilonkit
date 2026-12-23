@@ -1,27 +1,27 @@
 import {
   getPreferredPairedRuntimeConnection,
-  getOrcadSshDeployment,
+  getEkidSshDeployment,
   runtimePairingRepairRoute
 } from '../../../../shared/remote-runtime/host-catalog/runtime-environments'
 import { runtimeEnvironmentConnectionPairingKey } from '../connections/runtime-environment-capability-evidence'
 import { errorMessage } from '../../../../shared/errors/error-message'
 import { isRuntimeRelayEndpoint } from '../../../../shared/remote-runtime/pairing/runtime-relay-endpoint'
 import { resolveEnvironment } from '../../../../shared/remote-runtime/host-store/runtime-environment-store'
-import { managedOrcadRefusalNeedingUserCode } from '../../../managed-server/lifecycle/orcad-managed-tunnel-identity'
+import { managedEkidRefusalNeedingUserCode } from '../../../managed-server/lifecycle/ekid-managed-tunnel-identity'
 import {
-  managedOrcadPairingFailureStands,
-  recoverRefusedManagedOrcadPairing
-} from '../../../managed-server/lifecycle/orcad-managed-tunnel'
+  managedEkidPairingFailureStands,
+  recoverRefusedManagedEkidPairing
+} from '../../../managed-server/lifecycle/ekid-managed-tunnel'
 import { withRuntimeEnvironmentStatusOwner } from '../connections/runtime-environment-request-connections'
 
 /** Null leaves user-managed pairing recovery to the caller. */
 export async function recoverRefusedManagedPairing(
   userDataPath: string,
   environmentId: string,
-  recover: typeof recoverRefusedManagedOrcadPairing = recoverRefusedManagedOrcadPairing
+  recover: typeof recoverRefusedManagedEkidPairing = recoverRefusedManagedEkidPairing
 ): Promise<'built' | 'repaired' | null> {
   try {
-    if (!getOrcadSshDeployment(await resolveEnvironment(userDataPath, environmentId))) {
+    if (!getEkidSshDeployment(await resolveEnvironment(userDataPath, environmentId))) {
       return null
     }
   } catch {
@@ -35,8 +35,8 @@ export async function handleManagedSharedControlRefusal(
   userDataPath: string,
   environmentId: string,
   refusedPairingKey: string | null = null,
-  recover: typeof recoverRefusedManagedOrcadPairing = recoverRefusedManagedOrcadPairing,
-  failureStands: typeof managedOrcadPairingFailureStands = managedOrcadPairingFailureStands
+  recover: typeof recoverRefusedManagedEkidPairing = recoverRefusedManagedEkidPairing,
+  failureStands: typeof managedEkidPairingFailureStands = managedEkidPairingFailureStands
 ): Promise<'retry' | 'stop' | null> {
   const expected = await resolveEnvironment(userDataPath, environmentId).catch(() => null)
   if (
@@ -60,7 +60,7 @@ export async function handleManagedSharedControlRefusal(
     return outcome === null ? null : outcome === 'repaired' ? 'stop' : 'retry'
   } catch (error: unknown) {
     // A concurrent pairing has a successor owner this failure never judged.
-    const code = managedOrcadRefusalNeedingUserCode(error)
+    const code = managedEkidRefusalNeedingUserCode(error)
     if (code && error instanceof Error && (await failureStands(userDataPath, environmentId))) {
       // Authentication refusal blocks retries until an explicit user connect.
       await reportAuthenticationRejected(
@@ -75,7 +75,7 @@ export async function handleManagedSharedControlRefusal(
     }
     // Lost contact or a foreign answer is not a verdict on the pairing.
     console.warn(
-      '[runtime-environments] Could not re-pair the managed Orca server:',
+      '[runtime-environments] Could not re-pair the managed EpsilonKit server:',
       errorMessage(error)
     )
     return 'retry'

@@ -117,7 +117,7 @@ export function botRosterFields(
   }
 }
 
-/** Where a bot's connectors are linked, by the names Orca keeps for them. */
+/** Where a bot's connectors are linked, by the names EpsilonKit keeps for them. */
 export function botLinkedPlaces(
   bot: Pick<
     Bot,
@@ -154,8 +154,8 @@ function chatsLine(entry: BotRosterEntry): string | null {
     return '  Chats: none yet'
   }
   const list = entry.self
-    ? 'orca bot chats'
-    : `orca bot chats --bot ${quotePosixDoubleQuotedUnlessPlain(entry.name)}`
+    ? 'eki bot chats'
+    : `eki bot chats --bot ${quotePosixDoubleQuotedUnlessPlain(entry.name)}`
   const others = chats.count - (chats.home ? 1 : 0)
   const current = chats.current
   const where = entry.self
@@ -183,14 +183,14 @@ export function formatBotRosterEntry(entry: BotRosterEntry): string {
 }
 
 export const BOT_ROSTER_COMMANDS = [
-  "Hand work to a bot (it takes over; its answer appears in its own Chat): orca orchestration send --to bot:<name> --type handoff --subject '<the task>' --body '<what bounds it; what a good result is>'",
-  "Ask a bot for input (its answer comes back to you as mail and wakes you; you finish the job): orca orchestration send --to bot:<name> --type question --subject '<the question>'",
-  `${AGENT_STATUS_RULE} Yours: orca bot item comment <n> --text '<where it stands>'; another bot's: orca bot item show <n>.`,
+  "Hand work to a bot (it takes over; its answer appears in its own Chat): eki orchestration send --to bot:<name> --type handoff --subject '<the task>' --body '<what bounds it; what a good result is>'",
+  "Ask a bot for input (its answer comes back to you as mail and wakes you; you finish the job): eki orchestration send --to bot:<name> --type question --subject '<the question>'",
+  `${AGENT_STATUS_RULE} Yours: eki bot item comment <n> --text '<where it stands>'; another bot's: eki bot item show <n>.`,
   'A bot on another computer: put its `--on <server>` before `--to`, as its "On:" line shows.'
 ].join('\n')
 
-/** A computer paired to this Orca and connected now, as a server's `bot list` names it: what
- *  `--on-client` takes (its installation id), and its bots its owner always lets this Orca's agents
+/** A computer paired to this EpsilonKit and connected now, as a server's `bot list` names it: what
+ *  `--on-client` takes (its installation id), and its bots its owner always lets this EpsilonKit's agents
  *  ask; `moreBots` when it allows more than it named. Its other bots stay private to it. */
 export type BotRosterClient = {
   name: string
@@ -200,7 +200,7 @@ export type BotRosterClient = {
 }
 
 /** A connected paired computer's lines in a server's `bot list`: how to ask the bots it lets this
- *  Orca ask, and how its owner makes another one askable. Its name and its bots' names are its own
+ *  EpsilonKit ask, and how its owner makes another one askable. Its name and its bots' names are its own
  *  words, quoted as data. */
 export function formatPairedClient(client: BotRosterClient): string {
   const on = `--on-client ${quotePosixShellUnlessPlainNoAt(client.onClient)}`
@@ -213,7 +213,7 @@ export function formatPairedClient(client: BotRosterClient): string {
     client.bots.length > 0
       ? `  Bots it lets you ask${more}: ${listed}`
       : `  No bots listed${more}.`,
-    `  Ask: orca orchestration send ${on} --to bot:<id> --type question|handoff --subject … --body-file …`,
+    `  Ask: eki orchestration send ${on} --to bot:<id> --type question|handoff --subject … --body-file …`,
     ...(client.bots.length > 0
       ? []
       : [

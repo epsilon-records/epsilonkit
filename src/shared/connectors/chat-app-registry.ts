@@ -31,11 +31,11 @@ export type CoreChatVerb = (typeof CORE_CHAT_VERBS)[number]
 export type ChatAppDescriptor = {
   readonly source: ChatAppSource
   readonly label: string
-  /** Top-level `orca <command>` name once its CLI is registered; null when unavailable or owner-only. */
+  /** Top-level `epsilonkit <command>` name once its CLI is registered; null when unavailable or owner-only. */
   readonly command: string | null
   /** CLI verbs advertised in per-bot rules, look-around reads, and cross-app refusal hints. */
   readonly verbs?: readonly CoreChatVerb[]
-  /** True when the app is strictly paired-owner-only via `orca bot post --to owner`. */
+  /** True when the app is strictly paired-owner-only via `eki bot post --to owner`. */
   readonly ownerOnly?: true
 }
 
@@ -80,7 +80,7 @@ export function isLocalChatAppSource(value: string): value is LocalChatAppSource
   return LOCAL_CHAT_APP_SET.has(value)
 }
 
-/** Chat apps that currently expose a top-level `orca <command>` CLI. */
+/** Chat apps that currently expose a top-level `epsilonkit <command>` CLI. */
 export function availableChatAppCommands(): ChatAppDescriptor[] {
   return CHAT_APP_SOURCES.map((source) => CHAT_APPS[source]).filter((app) => app.command !== null)
 }
@@ -158,12 +158,12 @@ export function wrongSourceRefusal(
   const expectedLabel = CONNECTOR_SOURCE_NAMES[expected]
   const expectedCommand =
     isChatAppSource(expected) && CHAT_APPS[expected].command
-      ? `\`orca ${CHAT_APPS[expected].command}\``
+      ? `\`epsilonkit ${CHAT_APPS[expected].command}\``
       : expectedLabel
   if (detected === 'github' || detected === 'linear') {
     return {
       code: 'invalid_argument',
-      message: `${expectedCommand} works only in ${expectedLabel}. On GitHub use \`gh\`, on Linear \`orca linear\`; to answer where you were woken, \`orca bot reply\`.`
+      message: `${expectedCommand} works only in ${expectedLabel}. On GitHub use \`gh\`, on Linear \`eki linear\`; to answer where you were woken, \`eki bot reply\`.`
     }
   }
   const detectedLabel = CONNECTOR_SOURCE_NAMES[detected]
@@ -171,11 +171,11 @@ export function wrongSourceRefusal(
   const detectedApp = isChatAppSource(detected) ? CHAT_APPS[detected] : null
   const nextStep = detectedApp?.command
     ? detectedApp.verbs?.includes('read')
-      ? ` Use \`orca ${detectedApp.command} read <ref>\` to verify the destination.`
-      : ` Use \`orca ${detectedApp.command} find\` to verify the destination.`
+      ? ` Use \`epsilonkit ${detectedApp.command} read <ref>\` to verify the destination.`
+      : ` Use \`epsilonkit ${detectedApp.command} find\` to verify the destination.`
     : detectedApp?.ownerOnly
-      ? ' Use `orca bot post --to owner` for a paired owner DM.'
-      : ' Run `orca bot connectors` to see available commands.'
+      ? ' Use `eki bot post --to owner` for a paired owner DM.'
+      : ' Run `eki bot connectors` to see available commands.'
   return {
     code: 'wrong_source',
     message: `That is ${article} ${detectedLabel} ref. ${expectedCommand} works only in ${expectedLabel}. Nothing sent.${nextStep}`

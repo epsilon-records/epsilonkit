@@ -7,7 +7,7 @@ import { EmulatorError } from './emulator-errors'
 import { materializeServeSimRuntime } from './serve-sim-runtime-materializer'
 
 const EXEC_TIMEOUT_MS = 90_000
-const MAC_OPEN_SHIM_DIR = join(tmpdir(), 'orca-serve-sim-open-shim')
+const MAC_OPEN_SHIM_DIR = join(tmpdir(), 'epsilonkit-serve-sim-open-shim')
 const MAC_OPEN_SHIM_PATH = join(MAC_OPEN_SHIM_DIR, 'open')
 const MAC_OPEN_SHIM = `#!/bin/sh
 has_simulator_target=0
@@ -53,16 +53,16 @@ function getServeSimEnv(executable: ServeSimExecutable): NodeJS.ProcessEnv {
   const env: NodeJS.ProcessEnv = executable.usesElectronAsNode
     ? { ...process.env, ELECTRON_RUN_AS_NODE: '1' }
     : { ...process.env }
-  // Why: serve-sim 0.1.50's control daemon would be a detached Electron outliving Orca's helper reaping.
+  // Why: serve-sim 0.1.50's control daemon would be a detached Electron outliving EpsilonKit's helper reaping.
   env.SERVE_SIM_CONTROL = '0'
-  // Orca drives local simulators in the default set: no remote URL, saved `connect` profile, token or device set.
+  // EpsilonKit drives local simulators in the default set: no remote URL, saved `connect` profile, token or device set.
   for (const name of ['SERVE_SIM_URL', 'SERVE_SIM_AUTH_TOKEN', 'SERVE_SIM_DEVICE_SET']) {
     delete env[name]
   }
   env.XDG_CONFIG_HOME = '/dev/null'
   const openShimDir = ensureMacOpenShim()
   if (openShimDir) {
-    // Why: serve-sim needs Simulator.app attached for display/rotation, but Orca embeds the stream.
+    // Why: serve-sim needs Simulator.app attached for display/rotation, but EpsilonKit embeds the stream.
     env.PATH = `${openShimDir}${delimiter}${env.PATH ?? ''}`
   }
   return env
@@ -218,7 +218,7 @@ export async function execServeSimCommand(
     if (/^no serve-sim server/im.test(message)) {
       throw new EmulatorError(
         'emulator_no_active',
-        'No active emulator for this worktree — use orca emulator devices/attach or open the pane'
+        'No active emulator for this worktree — use eki emulator devices/attach or open the pane'
       )
     }
     throw new EmulatorError('emulator_error', message)

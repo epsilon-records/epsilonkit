@@ -11,7 +11,7 @@ export const CHAT_TEXT_FILE_NOTE =
   'Pass multiline text as a file with --text-file <path> (- reads stdin), not a heredoc: heredocs can hang the shell when macOS pipe memory is low.'
 
 export const CHAT_WOKEN_NOTE =
-  'To answer the thread that woke you, use `orca bot reply`; a post there is refused.'
+  'To answer the thread that woke you, use `eki bot reply`; a post there is refused.'
 
 export type ChatAppVerbSpec = {
   readonly summary: string

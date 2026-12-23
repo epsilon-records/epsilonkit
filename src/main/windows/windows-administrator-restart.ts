@@ -39,18 +39,18 @@ export function prepareWindowsAdministratorRestart(): Electron.RelaunchOptions {
   }
   const cliLauncher = getBundledLauncherPath('win32', process.resourcesPath)
   const launcher =
-    cliLauncher && win32.join(win32.dirname(cliLauncher), 'orca-administrator-restart.exe')
+    cliLauncher && win32.join(win32.dirname(cliLauncher), 'epsilonkit-administrator-restart.exe')
   if (!launcher || !existsSync(launcher)) {
     throw new Error('The Windows administrator launcher is unavailable.')
   }
-  // The user asked for this restart, so the elevated window comes forward even when `orca open` started this one.
+  // The user asked for this restart, so the elevated window comes forward even when `eki open` started this one.
   const args = process.argv
     .slice(1)
     .filter((arg) => arg !== RESTART_LOCAL_TERMINALS_ARG && arg !== BACKGROUND_OPEN_ARG)
   return {
     execPath: launcher,
     args: [
-      '--orca-restart-as-administrator',
+      '--epsilonkit-restart-as-administrator',
       process.execPath,
       [...args, RESTART_LOCAL_TERMINALS_ARG].map(quoteWindowsArgument).join(' '),
       args.map(quoteWindowsArgument).join(' ')
@@ -121,7 +121,7 @@ async function confirmElevatedRestart(): Promise<boolean> {
     ),
     detail: translateMain(
       'components.shared.useDaemonActions.adoptedDescription',
-      'Orca connected to an existing terminal service. Restarting it will end its terminals and agents, including those with no open tab. Unsaved work will be lost.'
+      'EpsilonKit connected to an existing terminal service. Restarting it will end its terminals and agents, including those with no open tab. Unsaved work will be lost.'
     )
   })
   return response === 0

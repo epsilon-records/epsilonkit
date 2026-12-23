@@ -1,5 +1,5 @@
 import { botGroupRoomMembers, type BotGroup } from '../../shared/bots/bot-group'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { EpsilonKitRuntimeService } from '../runtime/epsilonkit-runtime'
 
 export type BotGroupPermissionLookup = {
   readonly readable: boolean
@@ -24,7 +24,7 @@ function collectBotGroupMemberSessions(groups: readonly BotGroup[]): Map<string,
 /** Active group member session IDs per bot, read only from an orchestration database that already
  *  exists, so it never creates the database or a group runtime. */
 export function readBotGroupPermissionSessions(
-  runtime: Pick<OrcaRuntimeService, 'getExistingOrchestrationDbForReceipts'>
+  runtime: Pick<EpsilonKitRuntimeService, 'getExistingOrchestrationDbForReceipts'>
 ): BotGroupPermissionLookup {
   try {
     const db = runtime.getExistingOrchestrationDbForReceipts()

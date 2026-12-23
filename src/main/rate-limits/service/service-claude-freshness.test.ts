@@ -244,7 +244,7 @@ describe('RateLimitService Claude held-auth, freshness gate, and queued reuse', 
   )
 
   it('gates fresh Claude during non-forced fetchAll without flipping fetching, while preserving scheduled polls, credential recovery, and original observation time', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-claude-fresh-'))
+    const dir = mkdtempSync(join(tmpdir(), 'epsilonkit-claude-fresh-'))
     const credPath = join(dir, '.credentials.json')
     writeFileSync(credPath, '{"v":1}')
 
@@ -620,7 +620,7 @@ describe('RateLimitService Claude held-auth, freshness gate, and queued reuse', 
   })
 
   it('suppresses automatic requestUsageReading churn on unavailable missing-credentials until MIN_REFETCH_MS', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-claude-unavail-'))
+    const dir = mkdtempSync(join(tmpdir(), 'epsilonkit-claude-unavail-'))
     const credRead = vi.mocked(readClaudeOAuthCredentials)
     credRead.mockResolvedValue(cred(null))
     mockHttp(async () => okResponse(41))
@@ -691,7 +691,7 @@ describe('RateLimitService Claude held-auth, freshness gate, and queued reuse', 
       },
       proxySession: () => null
     })
-    const storeDir = mkdtempSync(join(tmpdir(), 'orca-claude-store-'))
+    const storeDir = mkdtempSync(join(tmpdir(), 'epsilonkit-claude-store-'))
     const store = new UsageReadingsStore(join(storeDir, 'readings.json'))
     const recordSpy = vi.spyOn(store, 'recordProviderLimits')
     const published: (number | undefined)[] = []

@@ -19,7 +19,7 @@ export function resetRustSidecarStateForTest(): void {
 }
 
 export function disableRustSidecarAfterFailure(): void {
-  // Standalone Bun orcad excludes @parcel/watcher, so orca-sidecar is its sole watcher backend.
+  // Standalone Bun ekid excludes @parcel/watcher, so epsilonkit-sidecar is its sole watcher backend.
   if (isBunStandaloneRuntime()) {
     return
   }
@@ -40,21 +40,21 @@ export function isRustSidecarEnabled(): boolean {
 export function rustSidecarCandidates(
   layout: WorkerEntryLayout = currentWorkerEntryLayout(__dirname)
 ): string[] {
-  const binName = process.platform === 'win32' ? 'orca-sidecar.exe' : 'orca-sidecar'
+  const binName = process.platform === 'win32' ? 'epsilonkit-sidecar.exe' : 'epsilonkit-sidecar'
   const execDir = dirname(process.execPath)
-  // Electron's argv[1] is a user argument, not a script: only plain-Node hosts (orcad) get a script dir.
+  // Electron's argv[1] is a user argument, not a script: only plain-Node hosts (ekid) get a script dir.
   const scriptDir = resolveEntryScriptDir()
-  // Never resolve relative to process.cwd(): a cloned repo could plant native/orca-sidecar/... and run at startup.
+  // Never resolve relative to process.cwd(): a cloned repo could plant native/epsilonkit-sidecar/... and run at startup.
   const checkoutRoot = resolveDevCheckoutRoot(layout)
   const devCandidates = checkoutRoot
     ? [
         join(
           checkoutRoot,
-          'native/orca-sidecar/.build',
+          'native/epsilonkit-sidecar/.build',
           `${process.platform}-${process.arch}`,
           binName
         ),
-        join(checkoutRoot, 'native/orca-sidecar/target/release', binName)
+        join(checkoutRoot, 'native/epsilonkit-sidecar/target/release', binName)
       ]
     : []
   return [

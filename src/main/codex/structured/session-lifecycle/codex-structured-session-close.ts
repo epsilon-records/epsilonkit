@@ -23,8 +23,8 @@ export function handleCodexSessionExit(input: {
   sessionId: string
   connection: CodexAppServerConnection | null
   error: Error
-  /** Includes root exits reported during or after an Orca close attempt. */
-  closedByOrca?: true
+  /** Includes root exits reported during or after an EpsilonKit close attempt. */
+  closedByEpsilonKit?: true
   prompts?: CodexSession['prompts']
   onEvent?: (event: CodexStructuredSessionEvent) => void
   logger?: StructuredAgentSessionLogger
@@ -41,15 +41,15 @@ export function handleCodexSessionExit(input: {
     type: 'ended',
     sessionId: input.sessionId,
     // Preserve the initiating close reason when its exit arrives.
-    reason: ((input.closedByOrca && session.orcaClose?.reason) || input.error).message,
-    // Orca-initiated closes are host faults, regardless of the exit report. No spawn ENOENT reaches
+    reason: ((input.closedByEpsilonKit && session.epsilonkitClose?.reason) || input.error).message,
+    // EpsilonKit-initiated closes are host faults, regardless of the exit report. No spawn ENOENT reaches
     // here: a session registers only after the CLI answered thread/start, so the acquire path owns it.
     failure:
-      input.closedByOrca || providerOutcomeLost(input.error)
+      input.closedByEpsilonKit || providerOutcomeLost(input.error)
         ? agentSessionFailureFact('hostFault')
         : agentSessionFailureFact('providerExited', { detail: providerDiagnosticOf(input.error) }),
-    cause: session.orcaClose?.requested ? 'requested-close' : 'unexpected-exit',
-    ...(input.closedByOrca && input.connection?.closeResult
+    cause: session.epsilonkitClose?.requested ? 'requested-close' : 'unexpected-exit',
+    ...(input.closedByEpsilonKit && input.connection?.closeResult
       ? {
           processExit: {
             root: input.connection.closeResult.root,
@@ -123,7 +123,7 @@ export async function closeCodexPublishedSession(
     return true
   }
   // Preserve unexpected-death settlement when sink failure forces a close.
-  session.orcaClose ??= {
+  session.epsilonkitClose ??= {
     requested: options?.requestedClose ?? true,
     reason: options?.unexpectedReason ?? new Error('codex session closed')
   }
@@ -137,8 +137,8 @@ export async function closeCodexPublishedSession(
       sessions,
       sessionId,
       connection: session.connection,
-      error: session.orcaClose.reason,
-      closedByOrca: true,
+      error: session.epsilonkitClose.reason,
+      closedByEpsilonKit: true,
       prompts: session.prompts,
       ...(onEvent ? { onEvent } : {}),
       ...(options?.logger ? { logger: options.logger } : {})

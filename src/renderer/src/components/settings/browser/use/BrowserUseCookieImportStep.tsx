@@ -6,8 +6,8 @@ import { SearchableSetting } from '../../section-layout/SearchableSetting'
 import { StepBadge } from '../../setup-guide/SetupStepBadge'
 import { getBrowserUsePaneSearchEntries } from './browser-use-search'
 import { useTranslate } from '@/i18n/use-translate'
-import { useOrcaTeamFeatureBlocked } from '@/lib/orca-team-policy'
-import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../../../../shared/orca-profiles/orca-cloud-team-policy'
+import { useEpsilonKitTeamFeatureBlocked } from '@/lib/epsilonkit-team-policy'
+import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../../../../shared/epsilonkit-profiles/epsilonkit-cloud-team-policy'
 import { BrowserDataImportDialog } from '../../../browser-pane/import/BrowserDataImportDialog'
 import type { BrowserImportDestinationRoute } from '../../../browser-pane/import/browser-data-import-model'
 import type { BrowserUseImportReason } from './browser-use-import-target'
@@ -35,7 +35,7 @@ export function BrowserUseCookieImportStep({
   onConfigureMoreBrowsers
 }: BrowserUseCookieImportStepProps): React.JSX.Element | null {
   const t = useTranslate()
-  const cookieImportBlocked = useOrcaTeamFeatureBlocked(
+  const cookieImportBlocked = useEpsilonKitTeamFeatureBlocked(
     ORCA_CLOUD_TEAM_POLICY_FLAGS.browserCookieImport
   )
   const [importProfileId, setImportProfileId] = useState<string | null>(null)

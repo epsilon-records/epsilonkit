@@ -7,14 +7,14 @@ import path from 'node:path'
 import type { Page } from '@stablyai/playwright-test'
 import { TEST_REPO_PATH_FILE } from './global-setup'
 import { closeElectronAppForE2E } from './helpers/electron-process-shutdown'
-import { expect, test } from './helpers/orca-app'
-import { attachRepoAndOpenTerminal, createRestartSession } from './helpers/orca-restart'
+import { expect, test } from './helpers/epsilonkit-app'
+import { attachRepoAndOpenTerminal, createRestartSession } from './helpers/epsilonkit-restart'
 import {
   launchPackagedDesktopOnProfile,
   packagedExecutable,
   packagedExecutableMissing,
   PACKAGED_EXECUTABLE_ENV
-} from './helpers/packaged-old-orca'
+} from './helpers/packaged-old-epsilonkit'
 import { createDesktopMobilePairingOffer } from './helpers/paired-electron-client'
 import { pairMobileClient } from './helpers/paired-mobile-client'
 import { readPersistedProfileState } from './helpers/persisted-profile-state'
@@ -87,29 +87,29 @@ async function triggerMainFrame(page: Page, worktreeId: string, source: string, 
 }
 
 test('Source Control split and chat chooser: Cmd+W, Cmd+T, drag tab in, and move source group', async ({
-  orcaPage,
+  epsilonkitPage,
   testRepoPath
 }) => {
   test.setTimeout(180_000)
-  await waitForSessionReady(orcaPage)
-  const worktreeId = await waitForActiveWorktree(orcaPage)
-  await waitForActiveTerminalManager(orcaPage, 30_000)
+  await waitForSessionReady(epsilonkitPage)
+  const worktreeId = await waitForActiveWorktree(epsilonkitPage)
+  await waitForActiveTerminalManager(epsilonkitPage, 30_000)
   const worktree = `id:${worktreeId}`
-  const phone = pairMobileClient(await createDesktopMobilePairingOffer(orcaPage))
+  const phone = pairMobileClient(await createDesktopMobilePairingOffer(epsilonkitPage))
   const list = () => phone.call<RuntimeMobileSessionTabsResult>('session.tabs.list', { worktree })
   let pinned = false
   const frameFromMain = async (source: string) => {
     pinned = !pinned
-    await triggerMainFrame(orcaPage, worktreeId, source, pinned)
+    await triggerMainFrame(epsilonkitPage, worktreeId, source, pinned)
   }
 
   try {
-    const initial = await windowGroups(orcaPage, worktreeId)
+    const initial = await windowGroups(epsilonkitPage, worktreeId)
     const source = initial.groups[0]!.id
 
     // 1. Source Control modifier-click split path: createEmptySplitGroup (non-landing) + openDiff.
     const readmePath = path.join(testRepoPath, 'README.md')
-    const scGroup = await orcaPage.evaluate(
+    const scGroup = await epsilonkitPage.evaluate(
       ([id, from, filePath]) => {
         const state = window.__store!.getState()
         const targetGroupId = state.createEmptySplitGroup(id, from, 'right') ?? ''
@@ -125,16 +125,16 @@ test('Source Control split and chat chooser: Cmd+W, Cmd+T, drag tab in, and move
     await expect
       .poll(
         async () =>
-          (await windowGroups(orcaPage, worktreeId)).groups.find((g) => g.id === scGroup)?.tabs ??
+          (await windowGroups(epsilonkitPage, worktreeId)).groups.find((g) => g.id === scGroup)?.tabs ??
           -1,
         { timeout: 30_000 }
       )
       .toBe(1)
     await frameFromMain(source)
-    expect((await windowGroups(orcaPage, worktreeId)).groups.map((g) => g.id)).toContain(scGroup)
+    expect((await windowGroups(epsilonkitPage, worktreeId)).groups.map((g) => g.id)).toContain(scGroup)
 
     // Close the diff tab so only the source group remains.
-    await orcaPage.evaluate(
+    await epsilonkitPage.evaluate(
       ([id, group]) => {
         const state = window.__store!.getState()
         const tabId = state.groupsByWorktree[id]!.find((g) => g.id === group)!.tabOrder[0]!
@@ -143,30 +143,30 @@ test('Source Control split and chat chooser: Cmd+W, Cmd+T, drag tab in, and move
       [worktreeId, scGroup] as const
     )
     await expect
-      .poll(async () => (await windowGroups(orcaPage, worktreeId)).groups.map((g) => g.id), {
+      .poll(async () => (await windowGroups(epsilonkitPage, worktreeId)).groups.map((g) => g.id), {
         timeout: 30_000
       })
       .toEqual([source])
 
     // 2. Chat split chooser: Cmd+W closes it; Cmd+T opens into it.
-    const chooserForClose = await splitEmptyChooser(orcaPage, worktreeId, source)
+    const chooserForClose = await splitEmptyChooser(epsilonkitPage, worktreeId, source)
     await frameFromMain(source)
-    expect((await windowGroups(orcaPage, worktreeId)).active).toBe(chooserForClose)
+    expect((await windowGroups(epsilonkitPage, worktreeId)).active).toBe(chooserForClose)
     expect((await list()).tabGroups?.map((g) => g.id)).toEqual([source])
 
-    await orcaPage.keyboard.press('ControlOrMeta+w')
+    await epsilonkitPage.keyboard.press('ControlOrMeta+w')
     await expect
-      .poll(async () => (await windowGroups(orcaPage, worktreeId)).groups.map((g) => g.id), {
+      .poll(async () => (await windowGroups(epsilonkitPage, worktreeId)).groups.map((g) => g.id), {
         timeout: 30_000
       })
       .toEqual([source])
 
-    const chooserForTerminal = await splitEmptyChooser(orcaPage, worktreeId, source)
-    await orcaPage.keyboard.press('ControlOrMeta+t')
+    const chooserForTerminal = await splitEmptyChooser(epsilonkitPage, worktreeId, source)
+    await epsilonkitPage.keyboard.press('ControlOrMeta+t')
     await expect
       .poll(
         async () =>
-          (await windowGroups(orcaPage, worktreeId)).groups.find((g) => g.id === chooserForTerminal)
+          (await windowGroups(epsilonkitPage, worktreeId)).groups.find((g) => g.id === chooserForTerminal)
             ?.tabs ?? -1,
         { timeout: 30_000 }
       )
@@ -176,7 +176,7 @@ test('Source Control split and chat chooser: Cmd+W, Cmd+T, drag tab in, and move
       .toEqual([source, chooserForTerminal])
 
     // 3. Drag a tab into an empty chooser (close the extra split first so both tabs stay visible in the strip).
-    await orcaPage.evaluate(
+    await epsilonkitPage.evaluate(
       ([id, group]) => {
         const state = window.__store!.getState()
         const tabId = state.groupsByWorktree[id]!.find((g) => g.id === group)!.tabOrder[0]!
@@ -186,12 +186,12 @@ test('Source Control split and chat chooser: Cmd+W, Cmd+T, drag tab in, and move
       [worktreeId, chooserForTerminal] as const
     )
     await expect
-      .poll(async () => (await windowGroups(orcaPage, worktreeId)).groups.map((g) => g.id), {
+      .poll(async () => (await windowGroups(epsilonkitPage, worktreeId)).groups.map((g) => g.id), {
         timeout: 30_000
       })
       .toEqual([source])
 
-    await orcaPage.evaluate(
+    await epsilonkitPage.evaluate(
       ([id, group, filePath]) => {
         window.__store!.getState().openFile(
           {
@@ -209,14 +209,14 @@ test('Source Control split and chat chooser: Cmd+W, Cmd+T, drag tab in, and move
     await expect
       .poll(
         async () =>
-          (await windowGroups(orcaPage, worktreeId)).groups.find((g) => g.id === source)?.tabs ?? 0,
+          (await windowGroups(epsilonkitPage, worktreeId)).groups.find((g) => g.id === source)?.tabs ?? 0,
         { timeout: 30_000 }
       )
       .toBeGreaterThanOrEqual(2)
 
-    const dropTarget = await splitEmptyChooser(orcaPage, worktreeId, source)
+    const dropTarget = await splitEmptyChooser(epsilonkitPage, worktreeId, source)
     await frameFromMain(source)
-    const draggedTabId = await orcaPage.evaluate(
+    const draggedTabId = await epsilonkitPage.evaluate(
       ([id, from]) => {
         const state = window.__store!.getState()
         const order = state.groupsByWorktree[id]!.find((g) => g.id === from)!.tabOrder
@@ -224,69 +224,69 @@ test('Source Control split and chat chooser: Cmd+W, Cmd+T, drag tab in, and move
       },
       [worktreeId, source] as const
     )
-    const fromTab = orcaPage.locator(`[data-tab-id="${draggedTabId}"]`).first()
-    const targetPane = orcaPage.locator(`[data-tab-group-body-id="${dropTarget}"]`).first()
+    const fromTab = epsilonkitPage.locator(`[data-tab-id="${draggedTabId}"]`).first()
+    const targetPane = epsilonkitPage.locator(`[data-tab-group-body-id="${dropTarget}"]`).first()
     await fromTab.scrollIntoViewIfNeeded()
     await expect(fromTab).toBeVisible({ timeout: 15_000 })
     await expect(targetPane).toBeVisible({ timeout: 15_000 })
     const fromBox = (await fromTab.boundingBox())!
     const toBox = (await targetPane.boundingBox())!
-    await orcaPage.mouse.move(fromBox.x + fromBox.width / 2, fromBox.y + fromBox.height / 2)
-    await orcaPage.mouse.down()
+    await epsilonkitPage.mouse.move(fromBox.x + fromBox.width / 2, fromBox.y + fromBox.height / 2)
+    await epsilonkitPage.mouse.down()
     // Cross dnd-kit's pointer activation threshold first so the pane-body droppable enables.
-    await orcaPage.mouse.move(fromBox.x + fromBox.width / 2 + 12, fromBox.y + fromBox.height / 2, {
+    await epsilonkitPage.mouse.move(fromBox.x + fromBox.width / 2 + 12, fromBox.y + fromBox.height / 2, {
       steps: 4
     })
-    await orcaPage.waitForTimeout(200)
-    await orcaPage.mouse.move(toBox.x + toBox.width / 2, toBox.y + toBox.height / 2, {
+    await epsilonkitPage.waitForTimeout(200)
+    await epsilonkitPage.mouse.move(toBox.x + toBox.width / 2, toBox.y + toBox.height / 2, {
       steps: 12
     })
-    await orcaPage.waitForTimeout(200)
-    await orcaPage.mouse.up()
+    await epsilonkitPage.waitForTimeout(200)
+    await epsilonkitPage.mouse.up()
     await expect
       .poll(
         async () =>
-          (await windowGroups(orcaPage, worktreeId)).groups.find((g) => g.id === dropTarget)
+          (await windowGroups(epsilonkitPage, worktreeId)).groups.find((g) => g.id === dropTarget)
             ?.tabs ?? 0,
         { timeout: 30_000 }
       )
       .toBe(1)
     await frameFromMain(source)
     expect(
-      (await windowGroups(orcaPage, worktreeId)).groups.find((g) => g.id === dropTarget)?.tabs
+      (await windowGroups(epsilonkitPage, worktreeId)).groups.find((g) => g.id === dropTarget)?.tabs
     ).toBe(1)
 
     // 4. Move the source group beside `dropTarget` by dragging its sole tab onto `dropTarget`'s bottom edge while a chooser is held beside it.
-    const heldBesideSource = await splitEmptyChooser(orcaPage, worktreeId, source)
-    const sourceTabId = await orcaPage.evaluate(
+    const heldBesideSource = await splitEmptyChooser(epsilonkitPage, worktreeId, source)
+    const sourceTabId = await epsilonkitPage.evaluate(
       ([id, from]) =>
         window.__store!.getState().groupsByWorktree[id]!.find((g) => g.id === from)!.tabOrder[0]!,
       [worktreeId, source] as const
     )
-    const sourceTabEl = orcaPage.locator(`[data-tab-id="${sourceTabId}"]`).first()
-    const dropTargetBody = orcaPage.locator(`[data-tab-group-body-id="${dropTarget}"]`).first()
+    const sourceTabEl = epsilonkitPage.locator(`[data-tab-id="${sourceTabId}"]`).first()
+    const dropTargetBody = epsilonkitPage.locator(`[data-tab-group-body-id="${dropTarget}"]`).first()
     await sourceTabEl.scrollIntoViewIfNeeded()
     const sourceBox = (await sourceTabEl.boundingBox())!
     const otherBox = (await dropTargetBody.boundingBox())!
-    await orcaPage.mouse.move(sourceBox.x + sourceBox.width / 2, sourceBox.y + sourceBox.height / 2)
-    await orcaPage.mouse.down()
-    await orcaPage.mouse.move(
+    await epsilonkitPage.mouse.move(sourceBox.x + sourceBox.width / 2, sourceBox.y + sourceBox.height / 2)
+    await epsilonkitPage.mouse.down()
+    await epsilonkitPage.mouse.move(
       sourceBox.x + sourceBox.width / 2 + 12,
       sourceBox.y + sourceBox.height / 2,
       { steps: 4 }
     )
-    await orcaPage.waitForTimeout(200)
-    await orcaPage.mouse.move(
+    await epsilonkitPage.waitForTimeout(200)
+    await epsilonkitPage.mouse.move(
       otherBox.x + otherBox.width / 2,
       otherBox.y + otherBox.height * 0.85,
       {
         steps: 12
       }
     )
-    await orcaPage.waitForTimeout(200)
-    await orcaPage.mouse.up()
+    await epsilonkitPage.waitForTimeout(200)
+    await epsilonkitPage.mouse.up()
     await frameFromMain(source)
-    expect((await windowGroups(orcaPage, worktreeId)).groups.map((g) => g.id)).toContain(
+    expect((await windowGroups(epsilonkitPage, worktreeId)).groups.map((g) => g.id)).toContain(
       heldBesideSource
     )
   } finally {
@@ -295,23 +295,23 @@ test('Source Control split and chat chooser: Cmd+W, Cmd+T, drag tab in, and move
 })
 
 test('splitting a chooser again and closing the source tab keeps both choosers', async ({
-  orcaPage
+  epsilonkitPage
 }) => {
-  await waitForSessionReady(orcaPage)
-  const worktreeId = await waitForActiveWorktree(orcaPage)
-  await waitForActiveTerminalManager(orcaPage, 30_000)
+  await waitForSessionReady(epsilonkitPage)
+  const worktreeId = await waitForActiveWorktree(epsilonkitPage)
+  await waitForActiveTerminalManager(epsilonkitPage, 30_000)
 
-  const source = (await windowGroups(orcaPage, worktreeId)).groups[0]!.id
-  const first = await splitEmptyChooser(orcaPage, worktreeId, source)
-  const second = await splitEmptyChooser(orcaPage, worktreeId, first)
+  const source = (await windowGroups(epsilonkitPage, worktreeId)).groups[0]!.id
+  const first = await splitEmptyChooser(epsilonkitPage, worktreeId, source)
+  const second = await splitEmptyChooser(epsilonkitPage, worktreeId, first)
   await expect
-    .poll(async () => (await windowGroups(orcaPage, worktreeId)).groups.map((g) => g.id), {
+    .poll(async () => (await windowGroups(epsilonkitPage, worktreeId)).groups.map((g) => g.id), {
       timeout: 30_000
     })
     .toEqual([source, first, second])
 
   // Close the source group's sole tab: both choosers must remain in main's layout and on screen.
-  await orcaPage.evaluate(
+  await epsilonkitPage.evaluate(
     ([id, group]) => {
       const state = window.__store!.getState()
       const tabId = state.groupsByWorktree[id]!.find((g) => g.id === group)!.tabOrder[0]!
@@ -320,8 +320,8 @@ test('splitting a chooser again and closing the source tab keeps both choosers',
     },
     [worktreeId, source] as const
   )
-  await orcaPage.waitForTimeout(2_000)
-  expect((await windowGroups(orcaPage, worktreeId)).groups.map((g) => g.id)).toEqual([
+  await epsilonkitPage.waitForTimeout(2_000)
+  expect((await windowGroups(epsilonkitPage, worktreeId)).groups.map((g) => g.id)).toEqual([
     first,
     second
   ])
@@ -441,7 +441,7 @@ test('a chooser outlives a window reload (main holds it), and a reloaded window 
 
 test('app relaunch drops choosers, disk profile stays clean, and released-build downgrade reads it cleanly', async (// oxlint-disable-next-line no-empty-pattern -- owns its launches
 {}, testInfo) => {
-  test.skip(packagedExecutableMissing, `${PACKAGED_EXECUTABLE_ENV} must point at a released Orca`)
+  test.skip(packagedExecutableMissing, `${PACKAGED_EXECUTABLE_ENV} must point at a released EpsilonKit`)
   const repoPath = readFileSync(TEST_REPO_PATH_FILE, 'utf8').trim()
   test.skip(!repoPath || !existsSync(repoPath), 'no seeded repo')
   test.setTimeout(360_000)
@@ -533,7 +533,7 @@ test('workspace sleep/wake and workspace delete with a chooser held', async (// 
 {}, testInfo) => {
   test.setTimeout(240_000)
 
-  const folderDir = mkdtempSync(path.join(os.tmpdir(), 'orca-empty-group-folder-'))
+  const folderDir = mkdtempSync(path.join(os.tmpdir(), 'epsilonkit-empty-group-folder-'))
   writeFileSync(path.join(folderDir, 'notes.txt'), 'hello\n')
   const session = createRestartSession(testInfo)
   let app: Awaited<ReturnType<typeof session.launch>>['app'] | undefined

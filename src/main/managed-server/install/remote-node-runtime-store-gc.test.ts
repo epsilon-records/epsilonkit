@@ -29,7 +29,7 @@ import { RUNTIME_REF_NODE_PREFIX } from './remote-node-runtime-store-inventory'
 import { execCommand } from '../../ssh/remote-exec/remote-exec-command'
 import { getRemoteHostPlatform } from '../../ssh/remote-host/ssh-remote-platform'
 import {
-  unusedOrcadHostTransport,
+  unusedEkidHostTransport,
   unusedSshConnection
 } from '../testing/managed-host-transport.test-fixture'
 
@@ -81,13 +81,13 @@ posixOnly('gcRemoteNodeRuntimeStore (real shell)', () => {
 
   it('removes only unreferenced, unpinned, idle, verified runtimes', async () => {
     runtime('a') // current pin
-    runtime('c') // referenced by an orcad slot marker
+    runtime('c') // referenced by an ekid slot marker
     runtime('d') // referenced by a relay ref file
     runtime('e') // unreferenced: collected
     const running_ = runtime('f') // executing
     runtime('9', false) // mid-promotion
     runtime('b') // newest other verified: the previous pin
-    writeFileSync(join(versionDir('orcad-0.1.0+aaa'), '.runtime-node'), `${sha('c')}\n`)
+    writeFileSync(join(versionDir('ekid-0.1.0+aaa'), '.runtime-node'), `${sha('c')}\n`)
     writeFileSync(join(versionDir('relay-0.1.0+aaa'), `${RUNTIME_REF_NODE_PREFIX}${sha('d')}`), '')
     running = spawn(join(running_, 'bin', 'node'), [], { stdio: 'ignore' })
     await once(running, 'spawn')
@@ -97,14 +97,14 @@ posixOnly('gcRemoteNodeRuntimeStore (real shell)', () => {
     expect(result).toMatchObject({
       state: 'collected',
       removed: [`node-${sha('e')}`],
-      legacyDirs: expect.arrayContaining(['orcad-0.1.0+aaa', 'relay-0.1.0+aaa'])
+      legacyDirs: expect.arrayContaining(['ekid-0.1.0+aaa', 'relay-0.1.0+aaa'])
     })
     for (const kept of ['a', 'b', 'c', 'd', 'f', '9']) {
       expect(existsSync(join(root, 'runtimes', `node-${sha(kept)}`))).toBe(true)
     }
     expect(existsSync(join(root, 'runtimes', `node-${sha('e')}`))).toBe(false)
     // Legacy version directories are diagnostics only; runtime GC must preserve them.
-    expect(existsSync(join(root, 'orcad-0.1.0+aaa'))).toBe(true)
+    expect(existsSync(join(root, 'ekid-0.1.0+aaa'))).toBe(true)
     expect(existsSync(join(root, 'relay-0.1.0+aaa'))).toBe(true)
   })
 
@@ -147,7 +147,7 @@ posixOnly('gcRemoteNodeRuntimeStore (real shell)', () => {
     let inventories = 0
     mockExec.mockImplementation(async (_conn, command) => {
       if (command.includes('__ORCA_RUNTIME_STORE__OK') && ++inventories === 2) {
-        writeFileSync(join(versionDir('orcad-0.3.0+ddd'), '.runtime-node'), `${sha('e')}\n`)
+        writeFileSync(join(versionDir('ekid-0.3.0+ddd'), '.runtime-node'), `${sha('e')}\n`)
       }
       return execFileSync('/bin/sh', ['-c', command], { encoding: 'utf8' })
     })
@@ -186,8 +186,8 @@ posixOnly('gcRemoteNodeRuntimeStore (real shell)', () => {
 
   // Only the local transport carries a cleanup transport; work on it is cancellable, bookkeeping is not.
   const cancellable = {
-    ...unusedOrcadHostTransport(),
-    cleanupTransport: unusedOrcadHostTransport()
+    ...unusedEkidHostTransport(),
+    cleanupTransport: unusedEkidHostTransport()
   }
   const cancelledError = (): Error => Object.assign(new Error('cancelled'), { name: 'AbortError' })
 

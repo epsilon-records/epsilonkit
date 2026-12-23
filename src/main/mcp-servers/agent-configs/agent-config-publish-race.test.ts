@@ -56,7 +56,7 @@ vi.mock('node:fs/promises', async (importOriginal) => {
 let home: string
 
 beforeEach(() => {
-  home = mkdtempSync(join(tmpdir(), 'orca-mcp-publish-race-'))
+  home = mkdtempSync(join(tmpdir(), 'epsilonkit-mcp-publish-race-'))
 })
 
 afterEach(() => {
@@ -86,7 +86,7 @@ async function codexGithub(): Promise<{
 
 it('keeps a Codex config save that lands just before Move replaces the file', async () => {
   const { config, server, remove } = await codexGithub()
-  // Codex saves its config after Orca's last check of the bytes, before the new file goes in.
+  // Codex saves its config after EpsilonKit's last check of the bytes, before the new file goes in.
   race.at = config
   race.save = () => writeFileSync(config, `model = "user-just-saved"\n\n${server}`)
   await remove()
@@ -104,7 +104,7 @@ it('leaves a config alone on a drive without hard links', async () => {
   expect(readdirSync(join(home, '.codex')).sort()).toEqual(['config.toml', 'config.toml.bak'])
 })
 
-it('puts back a config Orca held aside when it quit mid-publish', async () => {
+it('puts back a config EpsilonKit held aside when it quit mid-publish', async () => {
   const config = join(home, 'mcp.json')
   writeFileSync(`${config}.orca-publishing`, '{ "mcpServers": { "mine": { "command": "m" } } }')
 

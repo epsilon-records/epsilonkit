@@ -1,10 +1,10 @@
 import { expect } from '@stablyai/playwright-test'
-import { test } from '../electron-fixtures/orca-app'
+import { test } from '../electron-fixtures/epsilonkit-app'
 
 // Exercise the real sandboxed preload and IPC serialization without recording audio.
 test('dictation preserves floating-point samples through the sandboxed preload', async ({
   electronApp,
-  orcaPage
+  epsilonkitPage
 }, testInfo) => {
   await electronApp.evaluate(({ ipcMain }) => {
     ipcMain.removeHandler('speech:feedAudio')
@@ -22,11 +22,11 @@ test('dictation preserves floating-point samples through the sandboxed preload',
       }
     )
   })
-  await orcaPage.evaluate(async () => {
+  await epsilonkitPage.evaluate(async () => {
     const samples = new Float32Array([99, 0.25, -0.5, 1, 99]).subarray(1, 4)
     await window.api.speech.feedAudio(samples, 16000, 'electron-upgrade')
   })
-  await orcaPage.screenshot({ path: testInfo.outputPath('electron-45-startup.png') })
+  await epsilonkitPage.screenshot({ path: testInfo.outputPath('electron-45-startup.png') })
 })
 
 test('background network requests do not automatically select a client certificate', async ({

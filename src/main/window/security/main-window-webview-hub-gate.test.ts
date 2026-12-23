@@ -8,7 +8,7 @@ import { holdBrowserHubForTest, loadBrowserHubForTest } from './browser-hub-load
 vi.mock('electron', async () => {
   const { EventEmitter: Emitter } = await import('node:events')
   return {
-    app: Object.assign(new Emitter(), { getPath: () => '/tmp/orca-test-userdata' }),
+    app: Object.assign(new Emitter(), { getPath: () => '/tmp/epsilonkit-test-userdata' }),
     ipcMain: new Emitter(),
     shell: { openExternal: vi.fn() }
   }
@@ -43,8 +43,8 @@ describe('main window webview attach before the browser hub loads', () => {
 
     const attempts = [
       attachWebview(host, ORCA_BROWSER_PARTITION, 'https://example.com'),
-      attachWebview(host, `persist:orca-browser-v1-${'a'.repeat(64)}`, 'about:blank'),
-      attachWebview(host, DOC_PREVIEW_PARTITION, 'orca-preview://grant/docs/index.html'),
+      attachWebview(host, `persist:epsilonkit-browser-v1-${'a'.repeat(64)}`, 'about:blank'),
+      attachWebview(host, DOC_PREVIEW_PARTITION, 'epsilonkit-preview://grant/docs/index.html'),
       attachWebview(host, 'persist:unrecognized-partition', 'https://example.com'),
       attachWebview(host, '', 'https://example.com')
     ]

@@ -28,7 +28,7 @@ const nodeRuntimePaths = process.versions.bun
   : []
 const nodeRuntimeInclude = workerFilePatterns(nodeRuntimePaths)
 const balancedShards = process.env.ORCA_BALANCE_UNIT_SHARDS === '1'
-// An Orca terminal publishes its WSL hosts gate to children; empty reads as unset, so tests resolve their own.
+// An EpsilonKit terminal publishes its WSL hosts gate to children; empty reads as unset, so tests resolve their own.
 // Direct vitest runs must not reveal or focus windows, as `pnpm test` already ensures.
 const testEnv = {
   ...gitSigningOffEnv(),

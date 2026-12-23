@@ -1,11 +1,11 @@
 import { createHash } from 'node:crypto'
 import { resolveHookCommandSourcePolicy } from '../../shared/workspace-setup/hooks/hook-command-source-policy'
-import { getSetupTrustContent } from '../../shared/workspace-setup/hooks/orca-hook-setup-config'
+import { getSetupTrustContent } from '../../shared/workspace-setup/hooks/epsilonkit-hook-setup-config'
 import {
-  approvedOrcaHookContentHashes,
+  approvedEpsilonKitHookContentHashes,
   canUseRepoWideTrust
-} from '../../shared/workspace-setup/hooks/orca-hook-trust-entries'
-import type { OrcaHooks } from '../../shared/workspace-setup/orca-yaml-hook-types'
+} from '../../shared/workspace-setup/hooks/epsilonkit-hook-trust-entries'
+import type { EpsilonKitHooks } from '../../shared/workspace-setup/epsilonkit-yaml-hook-types'
 import type { WorkspaceHookOwner } from '../../shared/workspace-setup/hooks/workspace-hook-owner'
 import type {
   CreateWorktreeResult,
@@ -16,8 +16,8 @@ import type { ApprovedSetupHashes } from '../../shared/worktree/creation/approve
 import type { WorktreeDefaultTabsLaunch } from '../../shared/worktree/creation/launch-types'
 import { shouldRunSetupForCreate, type UnattendedSetupTrustContext } from './effective-hook-config'
 
-/** Same digest as the renderer's hashOrcaHookScript, so host and prompt hashes compare. */
-export function hashOrcaHookTrustContent(content: string): string {
+/** Same digest as the renderer's hashEpsilonKitHookScript, so host and prompt hashes compare. */
+export function hashEpsilonKitHookTrustContent(content: string): string {
   return createHash('sha256').update(content.trim()).digest('hex')
 }
 
@@ -27,7 +27,7 @@ export function hashOrcaHookTrustContent(content: string): string {
  */
 export function checkCreatedWorktreeSetupTrust(
   repo: WorkspaceHookOwner,
-  createdYamlHooks: OrcaHooks | null,
+  createdYamlHooks: EpsilonKitHooks | null,
   decision: SetupDecision | undefined,
   approved: ApprovedSetupHashes
 ): SetupTrustMismatch | undefined {
@@ -42,18 +42,18 @@ export function checkCreatedWorktreeSetupTrust(
   if (policy === 'local-only' || !scriptContent || !wouldRunSetup(repo, decision)) {
     return undefined
   }
-  const contentHash = hashOrcaHookTrustContent(scriptContent)
+  const contentHash = hashEpsilonKitHookTrustContent(scriptContent)
   const matches = contentHash === approvedSetupHash || approvedSetupHashes?.includes(contentHash)
   return matches ? undefined : { contentHash, scriptContent }
 }
 
 /**
  * When a caller omits approval hashes (CLI, unarchive, older clients, or unpinned run),
- * shared orca.yaml commands may run only when the host has committed trust for this repo or content.
+ * shared epsilonkit.yaml commands may run only when the host has committed trust for this repo or content.
  */
 export function sharedSetupLacksApproval(
   repo: WorkspaceHookOwner,
-  createdYamlHooks: OrcaHooks | null,
+  createdYamlHooks: EpsilonKitHooks | null,
   decision: SetupDecision | undefined,
   approved: ApprovedSetupHashes,
   trust?: UnattendedSetupTrustContext
@@ -71,13 +71,13 @@ export function sharedSetupLacksApproval(
   if (policy === 'local-only' || !scriptContent) {
     return false
   }
-  const trustedHooks = trust?.trustedOrcaHooks
+  const trustedHooks = trust?.trustedEpsilonKitHooks
   if (trustedHooks) {
     if (canUseRepoWideTrust(trustedHooks, trust?.repos ?? [repo], repo.id)) {
       return false
     }
-    const contentHash = hashOrcaHookTrustContent(scriptContent)
-    if (approvedOrcaHookContentHashes(trustedHooks, repo.id, 'setup').includes(contentHash)) {
+    const contentHash = hashEpsilonKitHookTrustContent(scriptContent)
+    if (approvedEpsilonKitHookContentHashes(trustedHooks, repo.id, 'setup').includes(contentHash)) {
       return false
     }
   }

@@ -1,15 +1,15 @@
 // Every Antigravity chat runs `agy acp`: on agy's own home and login for a Google account, or on a
-// home Orca owns (`--gemini-dir`) for any other method, and for chats Orca's retired server started.
+// home EpsilonKit owns (`--gemini-dir`) for any other method, and for chats EpsilonKit's retired server started.
 
 import { join } from 'node:path'
 import type { AcpLaunchSpec } from '../acp/launch/acp-launch-contract'
 import {
-  antigravityAgyOrcaHomeRevision,
+  antigravityAgyEpsilonKitHomeRevision,
   antigravityChatRunsOnAgyHome,
   captureAntigravityAgyAuthSnapshot,
   clearAntigravityAgySignedInProof,
   noteAntigravityAgySignedIn,
-  onAntigravityAgyOrcaHomeChanged,
+  onAntigravityAgyEpsilonKitHomeChanged,
   savedChatAuthIsPersonal,
   savedChatAuthOverridesAgyHost,
   savedChatAuthUsesAgyLogin
@@ -24,14 +24,14 @@ import {
   type AgentSessionAccountHome
 } from '../../shared/agent-session/lifecycle/accounts/agent-session-account-home'
 import {
-  agyOrcaHomeArgs,
-  antigravityAgyOrcaAccount,
-  antigravityAgyOrcaAccountHome,
-  antigravityLegacyOrcaAccount,
-  antigravityOrcaHomeFolder,
+  agyEpsilonKitHomeArgs,
+  antigravityAgyEpsilonKitAccount,
+  antigravityAgyEpsilonKitAccountHome,
+  antigravityLegacyEpsilonKitAccount,
+  antigravityEpsilonKitHomeFolder,
   ANTIGRAVITY_AGY_CHAT_HOME_FOLDER,
   prepareAntigravityOverrideAuth
-} from './antigravity-agy-orca-home'
+} from './antigravity-agy-epsilonkit-home'
 import {
   resumeInvocationFromOptions,
   type StructuredAgentSessionHistory
@@ -41,8 +41,8 @@ import { forgetReconcileCacheEntry } from './antigravity-transcript-reconcile-ca
 import { ANTIGRAVITY_ACCOUNT_TYPE_UNSUPPORTED } from '../../shared/agent-accounts/antigravity/antigravity-launch-messages'
 import { agentSessionSetupFor } from '../../shared/agent-session/lifecycle/launch/agent-session-setup-commands'
 import { deliverAntigravityInstructions } from '../acp/launch/acp-instructions'
-import { antigravityOrcaHostSessionMeta } from './antigravity-orca-host-prompt'
-import { scrubAgyOrcaHomeEnvironment } from './antigravity-agy-orca-home-environment'
+import { antigravityEpsilonKitHostSessionMeta } from './antigravity-epsilonkit-host-prompt'
+import { scrubAgyEpsilonKitHomeEnvironment } from './antigravity-agy-epsilonkit-home-environment'
 import { ANTIGRAVITY_LAUNCH_GATE } from './antigravity-chat-account'
 import { AGY_HOST_SELECTION } from './agy-account-selection'
 import {
@@ -132,7 +132,7 @@ const ANTIGRAVITY_AGY_LAUNCH_SPEC = {
   readsAntigravityChatAuth: true,
   scrubEnvironment: (env, inherited, auth) =>
     savedChatAuthOverridesAgyHost(auth)
-      ? scrubAgyOrcaHomeEnvironment(env, inherited, auth)
+      ? scrubAgyEpsilonKitHomeEnvironment(env, inherited, auth)
       : scrubAgyHostEnvironment(env, inherited),
   dialect: { ...ANTIGRAVITY_ACP_DIALECT, signInAccount: 'system' },
   dialectForAuth: (auth) =>
@@ -187,7 +187,7 @@ const ANTIGRAVITY_AGY_LAUNCH_SPEC = {
     join(homePath, '.gemini', 'bin'),
     join(homePath, '.local', 'bin')
   ],
-  // agy has no full-access mode; its flag skips most checks and Orca answers the rest in full access.
+  // agy has no full-access mode; its flag skips most checks and EpsilonKit answers the rest in full access.
   permissionModeConfig: {
     values: {
       ask: 'default',
@@ -201,7 +201,7 @@ const ANTIGRAVITY_AGY_LAUNCH_SPEC = {
   },
   instructions: deliverAntigravityInstructions,
   // Sent on session/new only; acpSessionOpenFields drops resolved antigravity.systemPrompt on reopen (#53195).
-  resolveSessionMeta: async ({ initialized }) => antigravityOrcaHostSessionMeta(initialized),
+  resolveSessionMeta: async ({ initialized }) => antigravityEpsilonKitHostSessionMeta(initialized),
   ownMcpServers: readAntigravityOwnHttpMcpServers,
   directBridgedMcp: true,
   // `agy` runs text after `/compact` as another turn, so leave compactionInstructions off.
@@ -221,8 +221,8 @@ const ANTIGRAVITY_AGY_LAUNCH_SPEC = {
   resumePreference: 'resume',
   conversationBackend: AGY_CONVERSATION_BACKEND,
   launchGate: ANTIGRAVITY_LAUNCH_GATE,
-  // Saved accounts swap agy's one login, which Orca's homes share too, so the home can't tell them
-  // apart; an Orca home on a key or gcloud runs on no saved account.
+  // Saved accounts swap agy's one login, which EpsilonKit's homes share too, so the home can't tell them
+  // apart; an EpsilonKit home on a key or gcloud runs on no saved account.
   launchAccount: {
     atLaunch: async () => {
       const selected = await AGY_HOST_SELECTION.atLaunch()
@@ -244,7 +244,7 @@ const ANTIGRAVITY_AGY_LAUNCH_SPEC = {
   keepsEverySession: true
 } satisfies AcpLaunchSpec
 
-// agy on a home Orca owns: the saved method's settings.json and credential, apart from agy's own
+// agy on a home EpsilonKit owns: the saved method's settings.json and credential, apart from agy's own
 // settings. agy's Google login still serves it (shared keyring, or a copy of its login file).
 const ANTIGRAVITY_AGY_ORCA_HOME_LAUNCH_SPEC: AcpLaunchSpec = {
   ...ANTIGRAVITY_AGY_LAUNCH_SPEC,
@@ -269,14 +269,14 @@ const ANTIGRAVITY_AGY_ORCA_HOME_LAUNCH_SPEC: AcpLaunchSpec = {
   scrubEnvironment: (env, inherited, auth) =>
     savedChatAuthIsPersonal(auth)
       ? scrubAgyHostEnvironment(env, inherited)
-      : scrubAgyOrcaHomeEnvironment(env, inherited, auth),
+      : scrubAgyEpsilonKitHomeEnvironment(env, inherited, auth),
   dialect: ANTIGRAVITY_AGY_ORCA_HOME_DIALECT,
-  account: antigravityAgyOrcaAccount
+  account: antigravityAgyEpsilonKitAccount
 }
 
-/** The Orca-home spec for one home: agy is pointed at it on every launch. */
-function agyOrcaHomeSpec(home: AgentSessionAccountHome): AcpLaunchSpec | null {
-  const folder = antigravityOrcaHomeFolder(home)
+/** The EpsilonKit-home spec for one home: agy is pointed at it on every launch. */
+function agyEpsilonKitHomeSpec(home: AgentSessionAccountHome): AcpLaunchSpec | null {
+  const folder = antigravityEpsilonKitHomeFolder(home)
   if (!folder) {
     return null
   }
@@ -285,9 +285,9 @@ function agyOrcaHomeSpec(home: AgentSessionAccountHome): AcpLaunchSpec | null {
     modelDiscovery: agySessionModelDiscovery(requireLegacyAgentSessionAccountHome(home).path),
     account:
       folder === ANTIGRAVITY_AGY_CHAT_HOME_FOLDER
-        ? antigravityAgyOrcaAccount
-        : antigravityLegacyOrcaAccount,
-    args: (options) => [...ANTIGRAVITY_AGY_LAUNCH_SPEC.args(options), ...agyOrcaHomeArgs(home)]
+        ? antigravityAgyEpsilonKitAccount
+        : antigravityLegacyEpsilonKitAccount,
+    args: (options) => [...ANTIGRAVITY_AGY_LAUNCH_SPEC.args(options), ...agyEpsilonKitHomeArgs(home)]
   }
 }
 
@@ -297,18 +297,18 @@ export const ANTIGRAVITY_LAUNCH_SPEC = {
     antigravityChatNamingHome(ANTIGRAVITY_AGY_ORCA_HOME_LAUNCH_SPEC, chatHome, folder),
   hostBackend: {
     spec: ANTIGRAVITY_AGY_LAUNCH_SPEC,
-    pins: (home) => isAntigravityHostAccountHome(home) || antigravityOrcaHomeFolder(home) !== null,
+    pins: (home) => isAntigravityHostAccountHome(home) || antigravityEpsilonKitHomeFolder(home) !== null,
     ownLogin: isAntigravityHostAccountHome,
     followsSelectionBeforeFirstTurn: true,
-    specFor: agyOrcaHomeSpec,
+    specFor: agyEpsilonKitHomeSpec,
     otherSpecs: [ANTIGRAVITY_AGY_ORCA_HOME_LAUNCH_SPEC],
     // The saved method alone picks the home, so nothing here waits on agy.
     select: async (input) =>
       antigravityChatRunsOnAgyHome(input.settings.antigravityChatAuth)
         ? antigravityHostAccountHome(input.homePath)
-        : antigravityAgyOrcaAccountHome(input.stateDirectory),
+        : antigravityAgyEpsilonKitAccountHome(input.stateDirectory),
     // A key coming or going decides whether key chats and their listings run.
-    selectionRevision: antigravityAgyOrcaHomeRevision,
-    onSelectionChanged: onAntigravityAgyOrcaHomeChanged
+    selectionRevision: antigravityAgyEpsilonKitHomeRevision,
+    onSelectionChanged: onAntigravityAgyEpsilonKitHomeChanged
   }
 } satisfies AcpLaunchSpec

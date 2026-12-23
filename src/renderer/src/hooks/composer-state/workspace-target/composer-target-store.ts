@@ -13,7 +13,7 @@ import {
   resolveComposerHostScope
 } from '@/lib/workspace/creation/new-workspace-composer-hosts'
 import { normalizeDefaultWorktreeHostId } from '../../../../../shared/execution-host/default-worktree-host'
-import { indexExecutionHostsById } from '../../../../../shared/execution-host/managed-orcad-execution-host'
+import { indexExecutionHostsById } from '../../../../../shared/execution-host/managed-ekid-execution-host'
 import { executionHostRouteId } from '../../../../../shared/remote-runtime/relay/relayed-wsl-direct-copies'
 import type { GitHubWorkItem } from '../../../../../shared/github/work-items/work-item-types'
 import type { TaskSourceContext } from '../../../../../shared/work-items/task-source-context'

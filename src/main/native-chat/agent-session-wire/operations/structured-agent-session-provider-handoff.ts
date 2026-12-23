@@ -207,7 +207,7 @@ export async function writeOwedProviderSwitchDivider(
     return false
   }
   const identity = {
-    provider: 'orca' as const,
+    provider: 'epsilonkit' as const,
     clientMessageId: providerSwitchDividerItemId(record.providerSwitchedAtFence)
   }
   if (await journal.reads.itemBody(agentJournalItemKey(identity))) {
@@ -303,7 +303,7 @@ export async function buildStructuredAgentSessionProviderHandoffText(
   const goalSource = await journal.reads.threadGoalSource()
   const id = goalSource.row?.identity
   const goalProvider =
-    id?.provider === 'legacy' ? id.agent : id && id.provider !== 'orca' ? id.provider : null
+    id?.provider === 'legacy' ? id.agent : id && id.provider !== 'epsilonkit' ? id.provider : null
   const stateHeader = formatAgentSessionHandoffState({
     goal: goalSource.goal,
     goalProvider,

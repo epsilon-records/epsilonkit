@@ -1,4 +1,4 @@
-import type { AgentJournalOrcaCardItem } from '../../../../shared/agent-journal-orca-card-items'
+import type { AgentJournalEpsilonKitCardItem } from '../../../../shared/agent-journal-epsilonkit-card-items'
 import type { AgentJournalCursor } from '../../../../shared/agent-session/journal/agent-session-journal-identity'
 import type {
   AgentJournalPlainStatusItem,
@@ -67,8 +67,8 @@ export type JournalWriterStep =
       kind: 'creation-fact'
       epoch: string
       reservedBytes: number
-      /** Orca's own cards and status lines; each named once by its identity. */
-      body: AgentJournalOrcaCardItem | AgentJournalPlainStatusItem
+      /** EpsilonKit's own cards and status lines; each named once by its identity. */
+      body: AgentJournalEpsilonKitCardItem | AgentJournalPlainStatusItem
     })
   | {
       kind: 'resolved-item'

@@ -4,8 +4,8 @@ import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { useTranslate } from '@/i18n/use-translate'
-import { useOrcaTeamFeatureBlocked } from '@/lib/orca-team-policy'
-import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../../../../shared/orca-profiles/orca-cloud-team-policy'
+import { useEpsilonKitTeamFeatureBlocked } from '@/lib/epsilonkit-team-policy'
+import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../../../../shared/epsilonkit-profiles/epsilonkit-cloud-team-policy'
 import { BrowserDataImportDialog } from '../../import/BrowserDataImportDialog'
 import { shouldShowBrowserImportHint } from './browser-import-hint-visibility'
 import {
@@ -27,7 +27,7 @@ export function BrowserImportHintButton({
   clientHostedPage = null
 }: BrowserImportHintButtonProps): React.JSX.Element | null {
   const t = useTranslate()
-  const cookieImportBlocked = useOrcaTeamFeatureBlocked(
+  const cookieImportBlocked = useEpsilonKitTeamFeatureBlocked(
     ORCA_CLOUD_TEAM_POLICY_FLAGS.browserCookieImport
   )
   const { pageRoute, detectedBrowsers, detectedBrowsersLoaded, fetchDetectedBrowsers } =

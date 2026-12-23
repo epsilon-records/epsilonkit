@@ -81,7 +81,7 @@ export async function inspectRemoteServerUpdate(
     liveTabCount: status.liveTabCount,
     liveLeafCount: status.liveLeafCount,
     support,
-    isLinuxOrcad:
+    isLinuxEkid:
       status.hostPlatform === 'linux' && support?.installMode === 'unsupported-headless-serve'
   }
 

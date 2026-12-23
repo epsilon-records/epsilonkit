@@ -131,9 +131,9 @@ export async function materializeRuntimeLocalWorktree<T>(args: {
           : {}),
         lastActivityAt: now,
         createdAt: now,
-        orcaCreatedAt: now,
-        orcaCreationSource: 'runtime',
-        orcaCreationWorkspaceLayout: getWorktreeCreationLayout(repo, settings),
+        epsilonkitCreatedAt: now,
+        epsilonkitCreationSource: 'runtime',
+        epsilonkitCreationWorkspaceLayout: getWorktreeCreationLayout(repo, settings),
         ...displayNameMeta,
         baseRef: metadataBaseRef,
         ...(checkoutExistingBranch || request.branchIntent === 'open-existing-v2'

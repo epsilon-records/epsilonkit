@@ -2,7 +2,7 @@ import { removeWorktreeViaStore } from '../terminal/input/dead-terminal'
 import { openSidebarWorkspaceComposer } from '../workspaces/sidebar/sidebar-project-dialog'
 import { dismissSetupScriptPrompts } from '../workspaces/sidebar/sidebar-setup-prompt'
 import type { Page } from '@stablyai/playwright-test'
-import { test } from '../desktop/electron-fixtures/orca-app'
+import { test } from '../desktop/electron-fixtures/epsilonkit-app'
 import { expect } from '@stablyai/playwright-test'
 import {
   ensureTerminalVisible,
@@ -30,60 +30,60 @@ async function createWorkspace(page: Page, name: string): Promise<void> {
 }
 
 test('creates a worktree, keeps its terminal isolated, and switches back @golden', async ({
-  orcaPage
+  epsilonkitPage
 }) => {
   test.setTimeout(180_000)
-  await waitForSessionReady(orcaPage)
-  await dismissSetupScriptPrompts(orcaPage)
-  const originalWorktreeId = await waitForActiveWorktree(orcaPage)
-  await waitForActiveTerminalManager(orcaPage, 30_000)
-  const parentPtyId = await waitForActivePanePtyId(orcaPage)
+  await waitForSessionReady(epsilonkitPage)
+  await dismissSetupScriptPrompts(epsilonkitPage)
+  const originalWorktreeId = await waitForActiveWorktree(epsilonkitPage)
+  await waitForActiveTerminalManager(epsilonkitPage, 30_000)
+  const parentPtyId = await waitForActivePanePtyId(epsilonkitPage)
   const workspaceName = `golden-switch-${Date.now()}`
   let childWorktreeId: string | null = null
 
   try {
-    await createWorkspace(orcaPage, workspaceName)
+    await createWorkspace(epsilonkitPage, workspaceName)
     await expect(
-      orcaPage.locator('[role="option"][aria-current="page"]').filter({ hasText: workspaceName })
+      epsilonkitPage.locator('[role="option"][aria-current="page"]').filter({ hasText: workspaceName })
     ).toBeVisible({ timeout: 30_000 })
-    childWorktreeId = await waitForActiveWorktree(orcaPage)
+    childWorktreeId = await waitForActiveWorktree(epsilonkitPage)
     // Why: the cleanup force-removes childWorktreeId, so it must never resolve to the original.
     expect(childWorktreeId).not.toBe(originalWorktreeId)
     await expect(
-      orcaPage.locator(`[role="option"][data-worktree-id="${childWorktreeId}"]`)
+      epsilonkitPage.locator(`[role="option"][data-worktree-id="${childWorktreeId}"]`)
     ).toHaveAttribute('aria-current', 'page')
 
-    await createTerminalTabFromMenu(orcaPage)
-    await waitForActiveTerminalManager(orcaPage, 30_000)
-    const childPtyId = await waitForActivePanePtyId(orcaPage)
+    await createTerminalTabFromMenu(epsilonkitPage)
+    await waitForActiveTerminalManager(epsilonkitPage, 30_000)
+    const childPtyId = await waitForActivePanePtyId(epsilonkitPage)
     expect(childPtyId).not.toBe(parentPtyId)
-    await waitForPtyShellEcho(orcaPage, childPtyId, 15_000)
-    await execInTerminal(orcaPage, childPtyId, splitMarkerEchoCommand('worktree', '-b'))
-    await waitForTerminalOutput(orcaPage, 'worktree-b')
+    await waitForPtyShellEcho(epsilonkitPage, childPtyId, 15_000)
+    await execInTerminal(epsilonkitPage, childPtyId, splitMarkerEchoCommand('worktree', '-b'))
+    await waitForTerminalOutput(epsilonkitPage, 'worktree-b')
 
-    await orcaPage.locator(`[role="option"][data-worktree-id="${originalWorktreeId}"]`).click()
+    await epsilonkitPage.locator(`[role="option"][data-worktree-id="${originalWorktreeId}"]`).click()
     await expect(
-      orcaPage.locator(`[role="option"][data-worktree-id="${originalWorktreeId}"]`)
+      epsilonkitPage.locator(`[role="option"][data-worktree-id="${originalWorktreeId}"]`)
     ).toHaveAttribute('aria-current', 'page', { timeout: 20_000 })
     // Wait for store activation too: sidebar aria-current can precede the child terminal’s manager remount.
     await expect
-      .poll(() => getActiveWorktreeId(orcaPage), {
+      .poll(() => getActiveWorktreeId(epsilonkitPage), {
         timeout: 20_000,
         message: 'store did not activate the original worktree after sidebar click'
       })
       .toBe(originalWorktreeId)
-    await ensureTerminalVisible(orcaPage)
-    await waitForActiveTerminalManager(orcaPage, 30_000)
-    expect(await waitForActivePanePtyId(orcaPage, 30_000)).toBe(parentPtyId)
+    await ensureTerminalVisible(epsilonkitPage)
+    await waitForActiveTerminalManager(epsilonkitPage, 30_000)
+    expect(await waitForActivePanePtyId(epsilonkitPage, 30_000)).toBe(parentPtyId)
   } finally {
     if (childWorktreeId) {
-      if ((await getActiveWorktreeId(orcaPage).catch(() => null)) !== originalWorktreeId) {
-        await orcaPage
+      if ((await getActiveWorktreeId(epsilonkitPage).catch(() => null)) !== originalWorktreeId) {
+        await epsilonkitPage
           .locator(`[role="option"][data-worktree-id="${originalWorktreeId}"]`)
           .click()
           .catch(() => undefined)
       }
-      await removeWorktreeViaStore(orcaPage, childWorktreeId)
+      await removeWorktreeViaStore(epsilonkitPage, childWorktreeId)
     }
   }
 })

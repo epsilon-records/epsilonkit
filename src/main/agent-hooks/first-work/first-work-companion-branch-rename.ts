@@ -13,14 +13,14 @@ import type { FirstWorkAttempt } from './first-work-rename-attempts'
 import { renameCheckedOutBranch } from './first-work-rename-recheck'
 import { reportingVerdictBuilders } from './first-work-rename-verdicts'
 
-/** Task Folder Git companions Orca created on the anchor's generated branch. */
+/** Task Folder Git companions EpsilonKit created on the anchor's generated branch. */
 export function companionsOnBranch(
   taskFolder: FirstWorkTaskFolder | undefined,
   branch: string
 ): TaskFolderMemberCheckout[] {
   return (taskFolder?.members ?? []).filter(
     (member) =>
-      member.kind === 'git' && member.branchCreatedByOrca === true && member.branch === branch
+      member.kind === 'git' && member.branchCreatedByEpsilonKit === true && member.branch === branch
   )
 }
 

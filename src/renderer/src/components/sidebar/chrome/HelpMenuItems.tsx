@@ -106,15 +106,15 @@ export function MilestonesMenuItemContent({
 export function HelpMenuItems({
   milestones,
   dividers,
-  isRestartingOrca,
-  onRestartOrca,
+  isRestartingEpsilonKit,
+  onRestartEpsilonKit,
   onOpenFeedback,
   lastShowOnboardingAtRef
 }: {
   milestones: SetupMilestones | null
   dividers: HelpMenuDividers
-  isRestartingOrca: boolean
-  onRestartOrca: () => void
+  isRestartingEpsilonKit: boolean
+  onRestartEpsilonKit: () => void
   onOpenFeedback: () => void
   lastShowOnboardingAtRef: React.RefObject<number>
 }): React.JSX.Element {
@@ -218,7 +218,7 @@ export function HelpMenuItems({
         {t('auto.components.sidebar.SidebarSettingsHelpMenu.29c56f30ee', 'Check for Updates')}
       </DropdownMenuItem>
       {innerSeparator}
-      <DropdownMenuItem onSelect={onRestartOrca} disabled={isRestartingOrca}>
+      <DropdownMenuItem onSelect={onRestartEpsilonKit} disabled={isRestartingEpsilonKit}>
         <RotateCw className="size-3.5" />
         {t('auto.components.sidebar.SidebarSettingsHelpMenu.ad3d3ed7f1', 'Restart EpsilonKit')}
       </DropdownMenuItem>

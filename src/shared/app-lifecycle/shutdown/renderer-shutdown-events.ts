@@ -1,14 +1,14 @@
-export const ORCA_RENDERER_UNLOAD_PREVENTED_EVENT = 'orca:renderer-unload-prevented'
+export const ORCA_RENDERER_UNLOAD_PREVENTED_EVENT = 'epsilonkit:renderer-unload-prevented'
 export const ORCA_RENDERER_SHUTDOWN_CHECKPOINT_FAILED_EVENT =
-  'orca:renderer-shutdown-checkpoint-failed'
+  'epsilonkit:renderer-shutdown-checkpoint-failed'
 export const ORCA_RENDERER_SHUTDOWN_CHECKPOINT_ABORTED_EVENT =
-  'orca:renderer-shutdown-checkpoint-aborted'
+  'epsilonkit:renderer-shutdown-checkpoint-aborted'
 /** Main-initiated reloads have no renderer caller to report a failed checkpoint. */
-export const ORCA_NATIVE_UNLOAD_FAILED_EVENT = 'orca:native-unload-failed'
+export const ORCA_NATIVE_UNLOAD_FAILED_EVENT = 'epsilonkit:native-unload-failed'
 
 // DOM attributes carry failure details across renderer/preload worlds; event JS payloads cannot cross.
 export const ORCA_SHUTDOWN_CHECKPOINT_FAILURE_REASON_ATTRIBUTE =
-  'data-orca-shutdown-checkpoint-failure'
+  'data-epsilonkit-shutdown-checkpoint-failure'
 
 export function formatShutdownCheckpointFailureReason(error: unknown): string {
   try {

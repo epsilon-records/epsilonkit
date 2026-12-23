@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Compile the shared Desktop multi-dispatch `orca-runtime` Bun AOT binary covering:
-// - `orca` CLI (default mode + `--orca-internal-child cli`)
+// Compile the shared Desktop multi-dispatch `epsilonkit-runtime` Bun AOT binary covering:
+// - `eki` CLI (default mode + `--epsilonkit-internal-child cli`)
 // - `daemon-entry` & `daemon-relay-entry`
 // - `session-scanner-service-entry`
 // - `computer-sidecar`
@@ -36,7 +36,7 @@ function argValue(flag) {
   return index !== -1 && index + 1 < argv.length ? argv[index + 1] : null
 }
 
-const bunExecutable = process.env.ORCAD_BUN_EXECUTABLE || 'bun'
+const bunExecutable = process.env.EKID_BUN_EXECUTABLE || 'bun'
 const outDir = resolve(
   argValue('--out-dir') ?? argValue('--out') ?? join(ROOT, 'out', 'desktop-bun-aot')
 )
@@ -46,7 +46,7 @@ const keepFunctionSource = argv.includes('--keep-function-source')
 const isReleaseAsset = argv.includes('--release-asset')
 const recordOrder = argv.includes('--record-order')
 const disableAotOrder = argv.includes('--no-aot-order')
-const defaultOrderFilePath = join(ROOT, 'config/scripts/desktop-build/orca-runtime-aot.order')
+const defaultOrderFilePath = join(ROOT, 'config/scripts/desktop-build/epsilonkit-runtime-aot.order')
 const hasExplicitOrderFlag = argv.includes('--aot-order')
 const rawExplicitOrderArg = argValue('--aot-order')
 if (hasExplicitOrderFlag && (!rawExplicitOrderArg || rawExplicitOrderArg.startsWith('--'))) {
@@ -73,10 +73,10 @@ if (recordOrder && !bunSupportsOrder) {
 }
 const exeSuffix = process.platform === 'win32' ? '.exe' : ''
 const binaryFileName = isReleaseAsset
-  ? `orca-runtime-${process.platform}-${process.arch}${exeSuffix}`
-  : `orca-runtime${exeSuffix}`
+  ? `epsilonkit-runtime-${process.platform}-${process.arch}${exeSuffix}`
+  : `epsilonkit-runtime${exeSuffix}`
 const runtimeBinPath = join(outDir, binaryFileName)
-const entryPoint = join(ROOT, 'config/scripts/desktop-build/orca-runtime-bun-entry.ts')
+const entryPoint = join(ROOT, 'config/scripts/desktop-build/epsilonkit-runtime-bun-entry.ts')
 const bundledWorkerEntries = [
   join(ROOT, 'src/main/usage/scan-worker/usage-scan-worker-entry.ts'),
   join(ROOT, 'src/main/ai-vault-search/worker/session-search-worker-entry.ts'),
@@ -101,7 +101,9 @@ if (!recordOrder) {
 
 // Stage in a separate temp dir when --smoke or --record-order is enabled so outDir has zero assets until validated.
 const stageDir =
-  shouldSmoke || recordOrder ? mkdtempSync(join(tmpdir(), 'orca-desktop-bun-aot-stage-')) : null
+  shouldSmoke || recordOrder
+    ? mkdtempSync(join(tmpdir(), 'epsilonkit-desktop-bun-aot-stage-'))
+    : null
 const buildBinPath = stageDir ? join(stageDir, binaryFileName) : runtimeBinPath
 
 const externalModules = ['electron', 'node-pty', '@parcel/watcher', 'fsevents', 'cpu-features']
@@ -210,7 +212,7 @@ try {
     : `, gzip=${(gzipSync(binaryBytes, { level: 6 }).length / (1024 * 1024)).toFixed(1)}MB`
 
   if (shouldSmoke || recordOrder) {
-    const isolatedCwd = mkdtempSync(join(tmpdir(), 'orca-desktop-bun-aot-smoke-'))
+    const isolatedCwd = mkdtempSync(join(tmpdir(), 'epsilonkit-desktop-bun-aot-smoke-'))
     const orderOutDir = recordOrder ? join(isolatedCwd, 'aot-orders') : null
     if (orderOutDir) {
       mkdirSync(orderOutDir, { recursive: true })
@@ -236,14 +238,14 @@ try {
         return { res, ms }
       }
 
-      const directVer = runProbe('orca-runtime --version', ['--version'], orderEnv('cli'))
+      const directVer = runProbe('epsilonkit-runtime --version', ['--version'], orderEnv('cli'))
       if (directVer.res.stdout.trim() !== cliVersion) {
         throw new Error(
-          `orca-runtime --version mismatch: expected ${cliVersion}, got ${directVer.res.stdout.trim()}`
+          `epsilonkit-runtime --version mismatch: expected ${cliVersion}, got ${directVer.res.stdout.trim()}`
         )
       }
-      const cliVer = runProbe('orca-runtime --orca-internal-child cli --version', [
-        '--orca-internal-child',
+      const cliVer = runProbe('epsilonkit-runtime --epsilonkit-internal-child cli --version', [
+        '--epsilonkit-internal-child',
         'cli',
         '--version'
       ])
@@ -253,20 +255,20 @@ try {
         )
       }
       const daemonCheck = runProbe(
-        'orca-runtime --orca-internal-child daemon-entry (load-check)',
-        ['--orca-internal-child', 'daemon-entry'],
+        'epsilonkit-runtime --epsilonkit-internal-child daemon-entry (load-check)',
+        ['--epsilonkit-internal-child', 'daemon-entry'],
         { ORCA_DAEMON_ENTRY_LOAD_CHECK: '1', ...orderEnv('daemon') }
       )
       const relayCheck = runProbe(
-        'orca-runtime --orca-internal-child daemon-relay-entry (load-check)',
-        ['--orca-internal-child', 'daemon-relay-entry'],
+        'epsilonkit-runtime --epsilonkit-internal-child daemon-relay-entry (load-check)',
+        ['--epsilonkit-internal-child', 'daemon-relay-entry'],
         { ORCA_DAEMON_ENTRY_LOAD_CHECK: '1', ...orderEnv('relay') }
       )
       const backendStart = performance.now()
       const backendUserData = join(isolatedCwd, 'backend-user-data')
       mkdirSync(backendUserData, { recursive: true })
       await new Promise((resolveBackend, rejectBackend) => {
-        const child = spawn(buildBinPath, ['--orca-internal-child', 'backend-entry'], {
+        const child = spawn(buildBinPath, ['--epsilonkit-internal-child', 'backend-entry'], {
           cwd: isolatedCwd,
           stdio: ['ignore', 'ignore', 'pipe', 'ipc'],
           env: { ...process.env, ...orderEnv('backend') }
@@ -301,7 +303,7 @@ try {
             return
           }
           // Answer minimal usage control RPCs so usage-role bootstrap completes cleanly.
-          if (raw.__orcaBackendIpc === 'port-msg' && raw.data?.type === 'request') {
+          if (raw.__epsilonkitBackendIpc === 'port-msg' && raw.data?.type === 'request') {
             const req = raw.data
             const result =
               req.method === 'usage.catalog'
@@ -310,15 +312,15 @@ try {
                   ? false
                   : []
             child.send({
-              __orcaBackendIpc: 'port-msg',
+              __epsilonkitBackendIpc: 'port-msg',
               portId: raw.portId,
               data: { type: 'response', id: req.id, result }
             })
             return
           }
-          if (raw.__orcaBackendIpc === 'child' && raw.data?.type === 'ready') {
+          if (raw.__epsilonkitBackendIpc === 'child' && raw.data?.type === 'ready') {
             settle('SIGTERM')
-          } else if (raw.__orcaBackendIpc === 'child' && raw.data?.type === 'failed') {
+          } else if (raw.__epsilonkitBackendIpc === 'child' && raw.data?.type === 'failed') {
             settle('SIGKILL', new Error(`backend-entry reported failed startup. stderr=${stderr}`))
           }
         })
@@ -329,7 +331,7 @@ try {
           )
         })
         child.send({
-          __orcaBackendIpc: 'parent',
+          __epsilonkitBackendIpc: 'parent',
           portIds: [1],
           data: {
             type: 'bootstrap',
@@ -357,11 +359,15 @@ try {
         smokeDb.close()
       }
       await new Promise((resolveUtility, rejectUtility) => {
-        const child = spawn(buildBinPath, ['--orca-internal-child', 'utility-worker-host-entry'], {
-          cwd: isolatedCwd,
-          stdio: ['ignore', 'ignore', 'pipe', 'ipc'],
-          env: { ...process.env, ...orderEnv('utility') }
-        })
+        const child = spawn(
+          buildBinPath,
+          ['--epsilonkit-internal-child', 'utility-worker-host-entry'],
+          {
+            cwd: isolatedCwd,
+            stdio: ['ignore', 'ignore', 'pipe', 'ipc'],
+            env: { ...process.env, ...orderEnv('utility') }
+          }
+        )
         let stderr = ''
         let settled = false
         const settle = (signal, error) => {
@@ -396,24 +402,24 @@ try {
           if (settled || !raw || typeof raw !== 'object') {
             return
           }
-          if (raw.__orcaBackendIpc === 'child' && raw.data?.type === 'ready') {
+          if (raw.__epsilonkitBackendIpc === 'child' && raw.data?.type === 'ready') {
             child.send({
-              __orcaBackendIpc: 'parent',
+              __epsilonkitBackendIpc: 'parent',
               portIds: [1],
               data: {
                 type: 'spawn',
                 id: 1,
-                name: 'orca-worktree-catalog',
+                name: 'epsilonkit-worktree-catalog',
                 filename: '/nonexistent/worktree-catalog-worker-entry.js'
               }
             })
             child.send({
-              __orcaBackendIpc: 'parent',
+              __epsilonkitBackendIpc: 'parent',
               portIds: [2],
               data: {
                 type: 'spawn',
                 id: 2,
-                name: 'orca-journal-sql-reader',
+                name: 'epsilonkit-journal-sql-reader',
                 filename: '/nonexistent/journal-sql-reader-entry.js',
                 workerData: {
                   filename: smokeJournalDb,
@@ -421,13 +427,13 @@ try {
                 }
               }
             })
-          } else if (raw.__orcaBackendIpc === 'port-msg' && raw.data?.type === 'loaded') {
+          } else if (raw.__epsilonkitBackendIpc === 'port-msg' && raw.data?.type === 'loaded') {
             loadedPorts.add(raw.portId)
             if (loadedPorts.has(1) && loadedPorts.has(2)) {
               settle('SIGTERM')
             }
           } else if (
-            raw.__orcaBackendIpc === 'port-msg' &&
+            raw.__epsilonkitBackendIpc === 'port-msg' &&
             raw.data?.type === 'json-message' &&
             typeof raw.data.json === 'string'
           ) {
@@ -441,7 +447,7 @@ try {
               )
             }
           } else if (
-            raw.__orcaBackendIpc === 'port-msg' &&
+            raw.__epsilonkitBackendIpc === 'port-msg' &&
             (raw.data?.type === 'error' || raw.data?.type === 'exit')
           ) {
             settle(
@@ -465,7 +471,7 @@ try {
       await new Promise((resolveScanner, rejectScanner) => {
         const child = spawn(
           buildBinPath,
-          ['--orca-internal-child', 'session-scanner-service-entry'],
+          ['--epsilonkit-internal-child', 'session-scanner-service-entry'],
           {
             cwd: isolatedCwd,
             stdio: ['ignore', 'ignore', 'pipe', 'ipc'],

@@ -26,9 +26,9 @@ import {
   parsePaneKey
 } from '../../../../../shared/workspace-layout/stable-pane-id'
 import {
-  isOrcaSessionId,
-  type OrcaSessionId
-} from '../../../../../shared/agent-session/identity/orca-session-address'
+  isEpsilonKitSessionId,
+  type EpsilonKitSessionId
+} from '../../../../../shared/agent-session/identity/epsilonkit-session-address'
 import type { TuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent'
 import {
   STRUCTURED_WORKER_HANDLE_PREFIX,
@@ -91,12 +91,12 @@ function persistedStructuredWorkerPaneKeyIsValid(
   )
 }
 
-/** The Orca session id a `structured:<sessionId>` incarnation names; null for any other. */
-export function structuredWorkerOrcaSessionIdForIncarnation(
+/** The EpsilonKit session id a `structured:<sessionId>` incarnation names; null for any other. */
+export function structuredWorkerEpsilonKitSessionIdForIncarnation(
   processIncarnation: string | null | undefined
-): OrcaSessionId | null {
+): EpsilonKitSessionId | null {
   const sessionId = sessionIdFromStructuredWorkerIncarnation(processIncarnation)
-  return sessionId !== null && isOrcaSessionId(sessionId) ? sessionId : null
+  return sessionId !== null && isEpsilonKitSessionId(sessionId) ? sessionId : null
 }
 
 /** Structured sessions can only exist local and outside WSL; anything else is not our authority. */

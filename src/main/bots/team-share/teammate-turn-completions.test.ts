@@ -36,7 +36,7 @@ import { refuseBotShareCall } from '../../runtime/rpc/dispatch/bot-share-call-ad
 import { withTeammateLists } from './teammate-workspace-lists'
 import type { RpcContext, RpcMethod } from '../../runtime/rpc/core'
 import { createNotificationDeliveryService } from '../../notifications/notification-delivery-service'
-import { getDefaultSettings } from '../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../shared/epsilonkit-profiles/constants'
 
 const NOW = 1_760_000_000_000
 const ALICE_ID = 'acct-teammate-a'
@@ -177,17 +177,17 @@ function recordWorkerDispatch(
 }
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'orca-teammate-completions-'))
+  dir = mkdtempSync(join(tmpdir(), 'epsilonkit-teammate-completions-'))
   db = new OrchestrationDb(join(dir, 'orchestration.db'))
   previousHost = getStructuredAgentSessionHost()
   db.recordBotConversationActsFor(SESSIONS.aliceHome.id, {
     actsFor: [
-      { kind: 'person', source: 'orca', userId: ALICE_ID, workspaceId: null, role: 'member' }
+      { kind: 'person', source: 'epsilonkit', userId: ALICE_ID, workspaceId: null, role: 'member' }
     ]
   })
   db.recordBotConversationActsFor(SESSIONS.aliceSide.id, {
     actsFor: [
-      { kind: 'person', source: 'orca', userId: ALICE_ID, workspaceId: null, role: 'member' }
+      { kind: 'person', source: 'epsilonkit', userId: ALICE_ID, workspaceId: null, role: 'member' }
     ]
   })
   db.recordBotConversationActsFor(SESSIONS.aliceSlack.id, {
@@ -203,7 +203,7 @@ beforeEach(() => {
     ]
   })
   db.recordBotConversationActsFor(SESSIONS.bobHome.id, {
-    actsFor: [{ kind: 'person', source: 'orca', userId: BOB_ID, workspaceId: null, role: 'member' }]
+    actsFor: [{ kind: 'person', source: 'epsilonkit', userId: BOB_ID, workspaceId: null, role: 'member' }]
   })
   db.recordBotConversationActsFor(SESSIONS.ownerHome.id, { actsFor: [...OWNER_ACTS_FOR] })
   db.recordBotConversationActsFor(SESSIONS.slackGuest.id, {
@@ -213,7 +213,7 @@ beforeEach(() => {
   })
   db.recordBotConversationActsFor(SESSIONS.aliceBetaHome.id, {
     actsFor: [
-      { kind: 'person', source: 'orca', userId: ALICE_ID, workspaceId: null, role: 'member' }
+      { kind: 'person', source: 'epsilonkit', userId: ALICE_ID, workspaceId: null, role: 'member' }
     ]
   })
 

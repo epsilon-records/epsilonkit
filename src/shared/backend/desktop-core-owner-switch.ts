@@ -32,7 +32,7 @@ export function readDesktopCoreOwnerEnvOverride(
   return readDesktopCoreOwner(env, warn)
 }
 
-export const BACKEND_OWNER_ARGUMENT = '--orca-desktop-core-owner=backend'
+export const BACKEND_OWNER_ARGUMENT = '--epsilonkit-desktop-core-owner=backend'
 
 export const ORCA_DESKTOP_CORE_OWNER: DesktopCoreOwner =
   typeof process !== 'undefined' && process.type === 'renderer'

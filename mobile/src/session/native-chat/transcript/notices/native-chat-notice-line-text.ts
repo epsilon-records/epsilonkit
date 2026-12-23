@@ -5,11 +5,11 @@ import {
 } from '../../../../../../src/shared/native-chat/native-chat-types'
 import { readWholeAgentSessionFailureFact } from '../../../../../../src/shared/agent-session/failures/agent-session-failure'
 import { agentSessionFailureSentence } from '../../../../../../src/shared/agent-session/failures/agent-session-failure-words'
-import { nativeChatOrcaStopRowText } from '../../../../../../src/shared/native-chat/transcript/continuation/native-chat-orca-stop-words'
+import { nativeChatEpsilonKitStopRowText } from '../../../../../../src/shared/native-chat/transcript/continuation/native-chat-epsilonkit-stop-words'
 import { botCodedText } from '../../../../../../src/shared/bots/bot-failure-copy'
 import { TIDY_UP_OFF_NOTE_COPY } from '../../../../../../src/shared/bots/bot-look-around-off-note'
 import type { MobileNativeChatNoticeView } from './mobile-native-chat-notice-context'
-import { nativeChatOrcaStopSay } from './native-chat-orca-stop-copy'
+import { nativeChatEpsilonKitStopSay } from './native-chat-epsilonkit-stop-copy'
 import { nativeChatRestartNoteText } from './native-chat-restart-note-copy'
 import { hostCopyStatusRowText } from '../../host-copy-text'
 import { nativeChatUsageLimitText } from './native-chat-usage-limit-copy'
@@ -36,7 +36,7 @@ export function quietNoticeText(blocks: readonly NativeChatBlock[], t: Translate
     .join('\n')
 }
 
-// The phone always reads its Orca host as remote.
+// The phone always reads its EpsilonKit host as remote.
 export function noticeLineText(
   notice: NativeChatTextBlock,
   names: MobileNativeChatNoticeView,
@@ -52,10 +52,10 @@ export function noticeLineText(
     })
     return `${t('chat.tidyUp.tidiedMemory', 'Tidied memory')} · ${changes}`
   }
-  if (notice.orcaStop) {
-    const say = nativeChatOrcaStopSay(t)
-    return nativeChatOrcaStopRowText(
-      notice.orcaStop.cause,
+  if (notice.epsilonkitStop) {
+    const say = nativeChatEpsilonKitStopSay(t)
+    return nativeChatEpsilonKitStopRowText(
+      notice.epsilonkitStop.cause,
       names.hostName ?? say('unnamedServer'),
       { continueAvailable: names.continuation?.continueAvailable === true, remoteHost: true },
       say

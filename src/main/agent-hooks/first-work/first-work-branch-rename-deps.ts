@@ -19,8 +19,8 @@ export type FirstWorkBranchRenameDeps = FirstWorkAttemptDeps &
     getFolderWorkspacePath?: (worktreeId: string) => string | undefined
     isFolderWorkspaceWslMoveBlocked?: (worktreeId: string) => boolean
     isPendingFirstAgentMessageRename?: (worktreeId: string) => boolean
-    /** Require Orca creation provenance before renaming a branch. */
-    canRenameOrcaCreatedBranch: (worktreeId: string) => boolean
+    /** Require EpsilonKit creation provenance before renaming a branch. */
+    canRenameEpsilonKitCreatedBranch: (worktreeId: string) => boolean
     setDisplayName: (worktreeId: string, displayName: string) => void
     /** Multi-repo Task Folder checkouts; companions on the generated branch follow its rename. */
     getTaskFolder: (worktreeId: string) => FirstWorkTaskFolder | undefined

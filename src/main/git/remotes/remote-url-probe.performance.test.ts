@@ -24,7 +24,7 @@ function git(cwd: string, args: string[]): string {
 }
 
 async function createRepo(): Promise<string> {
-  const root = await realpath(await mkdtemp(join(tmpdir(), 'orca-remote-url-probe-perf-')))
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'epsilonkit-remote-url-probe-perf-')))
   roots.push(root)
   const repoPath = join(root, 'repo')
   execFileSync('git', ['init', '--quiet', repoPath])
@@ -64,7 +64,7 @@ function spyRemoteSpawns(): {
 }
 
 beforeEach(() => {
-  vi.stubEnv('GIT_CONFIG_GLOBAL', join(tmpdir(), `orca-no-global-gitconfig-${process.pid}`))
+  vi.stubEnv('GIT_CONFIG_GLOBAL', join(tmpdir(), `epsilonkit-no-global-gitconfig-${process.pid}`))
   vi.stubEnv('GIT_CONFIG_NOSYSTEM', '1')
   vi.useFakeTimers({ shouldAdvanceTime: true })
   _resetRemoteNameListingCache()

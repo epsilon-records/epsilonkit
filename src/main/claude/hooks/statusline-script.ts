@@ -14,8 +14,8 @@ import {
 import { wrapWindowsDirectCmdHookCommand } from '../../agent-hooks/installation/commands/windows-direct-cmd-hook-command'
 import { getManagedCommand } from './hook-settings'
 
-const STATUSLINE_CLEANUP_LABEL = 'orca_statusline_cleanup'
-const STATUSLINE_PROBE_LABEL = 'orca_statusline_probe'
+const STATUSLINE_CLEANUP_LABEL = 'epsilonkit_statusline_cleanup'
+const STATUSLINE_PROBE_LABEL = 'epsilonkit_statusline_probe'
 
 // PowerShell needs a bare safe path; unsafe paths keep runtime HOME to avoid per-tick PowerShell spawns.
 export function getManagedStatusLineCommand(scriptPath: string): string {
@@ -38,10 +38,10 @@ export function getManagedStatusLineScript(target: 'local' | 'posix' = 'local'):
       'set "ORCA_STATUSLINE_PANE_ID=%ORCA_PANE_KEY:~-36%"',
       'set "ORCA_STATUSLINE_PANE_ID=%ORCA_STATUSLINE_PANE_ID::=_%"',
       // Buffer before spawning curl; per-pane names avoid same-second %RANDOM% collisions.
-      'set "ORCA_STATUSLINE_PAYLOAD_FILE=%TEMP%\\orca-claude-statusline-%ORCA_STATUSLINE_PANE_ID%.tmp"',
+      'set "ORCA_STATUSLINE_PAYLOAD_FILE=%TEMP%\\epsilonkit-claude-statusline-%ORCA_STATUSLINE_PANE_ID%.tmp"',
       `${WINDOWS_HOOK_STDIN_READER} >"%ORCA_STATUSLINE_PAYLOAD_FILE%" 2>nul`,
       // Builtin throttling avoids findstr and curl spawns on streaming ticks.
-      'set "ORCA_STATUSLINE_STAMP_FILE=%TEMP%\\orca-claude-statusline-last-%ORCA_STATUSLINE_PANE_ID%.tmp"',
+      'set "ORCA_STATUSLINE_STAMP_FILE=%TEMP%\\epsilonkit-claude-statusline-last-%ORCA_STATUSLINE_PANE_ID%.tmp"',
       'set "ORCA_STATUSLINE_NOW="',
       'set "ORCA_STATUSLINE_TIME=%TIME: =0%"',
       'for /f "tokens=1-3 delims=:.," %%a in ("%ORCA_STATUSLINE_TIME%") do set /a "ORCA_STATUSLINE_NOW=(1%%a %% 100)*3600+(1%%b %% 100)*60+(1%%c %% 100)" 2>nul',
@@ -57,7 +57,7 @@ export function getManagedStatusLineScript(target: 'local' | 'posix' = 'local'):
       // Escaped quotes match the JSON key, avoiding false matches in paths.
       '"%SystemRoot%\\System32\\findstr.exe" /c:\\"rate_limits\\" "%ORCA_STATUSLINE_PAYLOAD_FILE%" >nul 2>nul',
       `if errorlevel 1 goto :${STATUSLINE_CLEANUP_LABEL}`,
-      // Refresh stale endpoint coordinates after Orca restarts, falling back to PTY env.
+      // Refresh stale endpoint coordinates after EpsilonKit restarts, falling back to PTY env.
       WINDOWS_HOOK_ENDPOINT_LOAD_COMMAND,
       `if "%ORCA_AGENT_HOOK_PORT%"=="" goto :${STATUSLINE_CLEANUP_LABEL}`,
       `if "%ORCA_AGENT_HOOK_TOKEN%"=="" goto :${STATUSLINE_CLEANUP_LABEL}`,
@@ -88,7 +88,7 @@ export function getManagedStatusLineScript(target: 'local' | 'posix' = 'local'):
         `"http://127.0.0.1:%ORCA_AGENT_HOOK_PORT%${CLAUDE_STATUSLINE_PATHNAME}"`,
         '--connect-timeout 0.5 --max-time 1.5 --noproxy "127.0.0.1"',
         '-H "Content-Type: application/x-www-form-urlencoded"',
-        '-H "X-Orca-Agent-Hook-Token: %ORCA_AGENT_HOOK_TOKEN%"',
+        '-H "X-EpsilonKit-Agent-Hook-Token: %ORCA_AGENT_HOOK_TOKEN%"',
         '--data-urlencode "paneKey=%ORCA_PANE_KEY%"',
         '--data-urlencode "%ORCA_STATUSLINE_CONFIG_DIR_FIELD%"',
         '--data-urlencode "env=%ORCA_AGENT_HOOK_ENV%"',
@@ -108,8 +108,8 @@ export function getManagedStatusLineScript(target: 'local' | 'posix' = 'local'):
     '#!/bin/sh',
     // Builtin capture avoids per-tick cat spawns.
     'payload=',
-    'while IFS= read -r orca_statusline_line || [ -n "$orca_statusline_line" ]; do',
-    '  payload="${payload}${orca_statusline_line}\n"',
+    'while IFS= read -r epsilonkit_statusline_line || [ -n "$epsilonkit_statusline_line" ]; do',
+    '  payload="${payload}${epsilonkit_statusline_line}\n"',
     'done',
     'payload=${payload%?}',
     'if [ -z "$payload" ]; then',
@@ -128,55 +128,55 @@ export function getManagedStatusLineScript(target: 'local' | 'posix' = 'local'):
     '  exit 0',
     'fi',
     // The stable leaf UUID excludes path-unsafe and overlong tab IDs.
-    'orca_statusline_pane_id=${ORCA_PANE_KEY##*:}',
+    'epsilonkit_statusline_pane_id=${ORCA_PANE_KEY##*:}',
     // Legacy numeric leaf IDs were tab-local; include a safe tab ID to isolate their stamps.
-    'case "$orca_statusline_pane_id" in',
+    'case "$epsilonkit_statusline_pane_id" in',
     "  ''|*[!0-9]*) ;;",
     '  *)',
-    '    orca_statusline_tab_id=${ORCA_PANE_KEY%:*}',
-    '    case "$orca_statusline_tab_id" in',
+    '    epsilonkit_statusline_tab_id=${ORCA_PANE_KEY%:*}',
+    '    case "$epsilonkit_statusline_tab_id" in',
     "      ''|*[!A-Za-z0-9._-]*) ;;",
-    '      *) orca_statusline_pane_id="${orca_statusline_tab_id}_${orca_statusline_pane_id}" ;;',
+    '      *) epsilonkit_statusline_pane_id="${epsilonkit_statusline_tab_id}_${epsilonkit_statusline_pane_id}" ;;',
     '    esac',
     '    ;;',
     'esac',
-    'orca_statusline_stamp="${TMPDIR:-/tmp}/orca-claude-statusline-last-${orca_statusline_pane_id}"',
+    'epsilonkit_statusline_stamp="${TMPDIR:-/tmp}/epsilonkit-claude-statusline-last-${epsilonkit_statusline_pane_id}"',
     // Use the payload clock to avoid per-tick date spawns; fall back if the schema changes.
-    'orca_statusline_now=',
+    'epsilonkit_statusline_now=',
     'case "$payload" in',
     '  *\'"total_duration_ms"\'*)',
-    '    orca_statusline_duration=${payload#*\'"total_duration_ms"\'}',
-    '    orca_statusline_duration=${orca_statusline_duration#*:}',
-    '    orca_statusline_duration=${orca_statusline_duration#"${orca_statusline_duration%%[![:space:]]*}"}',
-    '    orca_statusline_duration=${orca_statusline_duration%%[!0-9]*}',
-    '    case "$orca_statusline_duration" in',
+    '    epsilonkit_statusline_duration=${payload#*\'"total_duration_ms"\'}',
+    '    epsilonkit_statusline_duration=${epsilonkit_statusline_duration#*:}',
+    '    epsilonkit_statusline_duration=${epsilonkit_statusline_duration#"${epsilonkit_statusline_duration%%[![:space:]]*}"}',
+    '    epsilonkit_statusline_duration=${epsilonkit_statusline_duration%%[!0-9]*}',
+    '    case "$epsilonkit_statusline_duration" in',
     '      0|[1-9]|[1-9][0-9]*)',
-    '        if [ "${#orca_statusline_duration}" -le 15 ]; then',
-    '          orca_statusline_now=$((orca_statusline_duration / 1000))',
+    '        if [ "${#epsilonkit_statusline_duration}" -le 15 ]; then',
+    '          epsilonkit_statusline_now=$((epsilonkit_statusline_duration / 1000))',
     '        fi',
     '        ;;',
     '    esac',
     '    ;;',
     'esac',
-    'if [ -z "$orca_statusline_now" ]; then',
-    '  orca_statusline_now=$(date +%s 2>/dev/null) || orca_statusline_now=',
+    'if [ -z "$epsilonkit_statusline_now" ]; then',
+    '  epsilonkit_statusline_now=$(date +%s 2>/dev/null) || epsilonkit_statusline_now=',
     'fi',
     // Canonical decimals avoid fatal dash octal errors (008); malformed stamps must fail open.
-    'case "$orca_statusline_now" in 0|[1-9]|[1-9][0-9]*) ;; *) orca_statusline_now= ;; esac',
-    'if [ -n "$orca_statusline_now" ] && [ -f "$orca_statusline_stamp" ]; then',
-    '  orca_statusline_last=',
-    '  IFS= read -r orca_statusline_last <"$orca_statusline_stamp" 2>/dev/null || :',
-    '  case "$orca_statusline_last" in 0|[1-9]|[1-9][0-9]*) ;; *) orca_statusline_last= ;; esac',
-    '  if [ "${#orca_statusline_last}" -gt 15 ]; then orca_statusline_last=; fi',
-    '  if [ -n "$orca_statusline_last" ]; then',
-    '    orca_statusline_elapsed=$((orca_statusline_now - orca_statusline_last))',
-    `    if [ "$orca_statusline_elapsed" -ge 0 ] && [ "$orca_statusline_elapsed" -lt ${CLAUDE_STATUSLINE_MIN_POST_INTERVAL_SECONDS} ]; then`,
+    'case "$epsilonkit_statusline_now" in 0|[1-9]|[1-9][0-9]*) ;; *) epsilonkit_statusline_now= ;; esac',
+    'if [ -n "$epsilonkit_statusline_now" ] && [ -f "$epsilonkit_statusline_stamp" ]; then',
+    '  epsilonkit_statusline_last=',
+    '  IFS= read -r epsilonkit_statusline_last <"$epsilonkit_statusline_stamp" 2>/dev/null || :',
+    '  case "$epsilonkit_statusline_last" in 0|[1-9]|[1-9][0-9]*) ;; *) epsilonkit_statusline_last= ;; esac',
+    '  if [ "${#epsilonkit_statusline_last}" -gt 15 ]; then epsilonkit_statusline_last=; fi',
+    '  if [ -n "$epsilonkit_statusline_last" ]; then',
+    '    epsilonkit_statusline_elapsed=$((epsilonkit_statusline_now - epsilonkit_statusline_last))',
+    `    if [ "$epsilonkit_statusline_elapsed" -ge 0 ] && [ "$epsilonkit_statusline_elapsed" -lt ${CLAUDE_STATUSLINE_MIN_POST_INTERVAL_SECONDS} ]; then`,
     '      exit 0',
     '    fi',
     '  fi',
     'fi',
-    'if [ -n "$orca_statusline_now" ]; then',
-    '  printf \'%s\' "$orca_statusline_now" >"$orca_statusline_stamp" 2>/dev/null || :',
+    'if [ -n "$epsilonkit_statusline_now" ]; then',
+    '  printf \'%s\' "$epsilonkit_statusline_now" >"$epsilonkit_statusline_stamp" 2>/dev/null || :',
     'fi',
     ...buildPosixFormHookPostCommand({
       pathname: CLAUDE_STATUSLINE_PATHNAME,

@@ -93,7 +93,7 @@ export async function repairWslMovedChatRecord(
   const path = wslMovedChatRecordPath(userDataPath)
   try {
     // A copy, never a rename: the record path is never absent, and a repair racing another
-    // (main and an orcad core) keeps the bytes it judged damaged, not a good record written since.
+    // (main and an ekid core) keeps the bytes it judged damaged, not a good record written since.
     const damaged = `${path}.damaged-${Date.now()}`
     await writeFileDurable(durableWriteTempPath(damaged), damaged, read.raw, 0o600)
     const again = await readWslMovedChatRecordFile(userDataPath)

@@ -1,6 +1,6 @@
 import { assertWslBridgePathOnline } from '../../../wsl/host-lifecycle/wsl-bridge-offline'
 import { assertWorktreeRemovalOnline } from '../../../ipc/worktrees/removal/local-worktree-removal-admission'
-import type { OrcaRuntimeWithRemoveManagedWorktree } from './workspace-removal'
+import type { EpsilonKitRuntimeWithRemoveManagedWorktree } from './workspace-removal'
 import type { RuntimeStore } from '../../construction/runtime-store-contract'
 import type { RuntimeWorktreeRemovalTarget } from '../catalog/runtime-worktree-selection'
 import type { Repo } from '../../../../shared/repository/repo-types'
@@ -38,7 +38,7 @@ import type { BeforeCallerStop } from './reply-before-caller-stop'
 
 type WorkspaceRegistrationRemovalRuntime = WorktreeTeardownRuntime &
   Pick<
-    OrcaRuntimeWithRemoveManagedWorktree,
+    EpsilonKitRuntimeWithRemoveManagedWorktree,
     | 'getLocalProvider'
     | 'onPtyStopped'
     | 'acquireFileWatcherRemoval'
@@ -182,7 +182,7 @@ export async function removeOrphanOrFolderWorktree({
       ? {
           archiveHookSkipped: { reason: 'skipped' as const },
           warning:
-            'orca.yaml archive hook skipped for this folder workspace; pass --run-hooks to run it.'
+            'epsilonkit.yaml archive hook skipped for this folder workspace; pass --run-hooks to run it.'
         }
       : {})
   }

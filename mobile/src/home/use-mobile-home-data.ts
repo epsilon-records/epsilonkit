@@ -6,7 +6,7 @@ import {
   useQueryClient,
   type QueryObserverResult
 } from '@tanstack/react-query'
-import { warmUpWebShell } from '../../modules/orca-mobile-web-shell/src/index'
+import { warmUpWebShell } from '../../modules/epsilonkit-mobile-web-shell/src/index'
 import {
   countAgentsNeedingYouByHost,
   selectAgentsNeedingYou,

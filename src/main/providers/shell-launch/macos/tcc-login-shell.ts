@@ -264,7 +264,7 @@ function buildMacosTccLoginSpec(
     return { file, args }
   }
   const shellEnvValue = env?.SHELL || file
-  // Login argv[0] disables Bash --rcfile; the Orca rcfile already implements login startup.
+  // Login argv[0] disables Bash --rcfile; the EpsilonKit rcfile already implements login startup.
   const trampoline =
     basename(file).toLowerCase() === 'bash' && args.includes('--rcfile')
       ? DIRECT_SHELL_TRAMPOLINE
@@ -281,7 +281,7 @@ function buildMacosTccLoginSpec(
       '-p',
       '-c',
       trampoline,
-      'orca-tcc-login',
+      'epsilonkit-tcc-login',
       shellEnvValue,
       file,
       ...args

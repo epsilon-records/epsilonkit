@@ -1,5 +1,5 @@
-export const AMP_PLUGIN_FILE = 'orca-agent-status.ts'
-export const AMP_PLUGIN_MARKER = 'Managed by Orca. Do not edit; changes may be overwritten.'
+export const AMP_PLUGIN_FILE = 'epsilonkit-agent-status.ts'
+export const AMP_PLUGIN_MARKER = 'Managed by EpsilonKit. Do not edit; changes may be overwritten.'
 
 export function getAmpPluginSource(): string {
   return [
@@ -41,14 +41,14 @@ export function getAmpPluginSource(): string {
     '    cachedEndpointValues = null',
     '    if ((error as { code?: unknown })?.code !== "ENOENT" && !warnedBadEndpoint) {',
     '      warnedBadEndpoint = true',
-    "      console.warn('[orca-hook] failed to parse Amp endpoint file:', (error as Error).message)",
+    "      console.warn('[epsilonkit-hook] failed to parse Amp endpoint file:', (error as Error).message)",
     '    }',
     '    return null',
     '  }',
     '}',
     '',
     'function resolveHookCoords(): HookCoords {',
-    '  // Re-read endpoints per event because Amp sessions can outlive an Orca restart.',
+    '  // Re-read endpoints per event because Amp sessions can outlive an EpsilonKit restart.',
     '  const fileEnv = readEndpointFile() ?? {}',
     '  return {',
     '    port: fileEnv.port || process.env.ORCA_AGENT_HOOK_PORT,',
@@ -101,7 +101,7 @@ export function getAmpPluginSource(): string {
     '      signal: controller.signal,',
     '      headers: {',
     '        "Content-Type": "application/json",',
-    '        "X-Orca-Agent-Hook-Token": coords.token',
+    '        "X-EpsilonKit-Agent-Hook-Token": coords.token',
     '      },',
     '      body: JSON.stringify({',
     '        paneKey,',
@@ -143,7 +143,7 @@ export function getAmpPluginSource(): string {
     '  }',
     '}',
     'function enqueuePost(hookEventName: string, payload: Record<string, unknown>): void {',
-    '  // Bound queued payloads while a disconnected Orca makes each POST time out.',
+    '  // Bound queued payloads while a disconnected EpsilonKit makes each POST time out.',
     '  if (postQueue.length >= MAX_PENDING_POSTS) {',
     '    postQueue.shift()',
     '  }',

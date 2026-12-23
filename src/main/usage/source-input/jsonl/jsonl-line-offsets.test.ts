@@ -6,7 +6,7 @@ import { openJsonlFileReader, validateJsonlFileReader } from './jsonl-file-check
 import { visitJsonlLinesFromOffset } from './jsonl-line-offsets'
 
 it('does not publish an unfinished line from an invalidated snapshot', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'orca-jsonl-'))
+  const dir = await mkdtemp(join(tmpdir(), 'epsilonkit-jsonl-'))
   const path = join(dir, 'events.jsonl')
   try {
     await writeFile(path, 'x'.repeat(200_000))

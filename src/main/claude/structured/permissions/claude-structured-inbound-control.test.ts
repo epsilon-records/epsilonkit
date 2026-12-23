@@ -29,7 +29,7 @@ function ask(
 }
 
 const ORCA_READ = {
-  command: '"${ORCA_CLI_COMMAND:-orca}" bot list',
+  command: '"${ORCA_CLI_COMMAND:-epsilonkit}" bot list',
   dangerouslyDisableSandbox: true
 }
 
@@ -62,7 +62,7 @@ describe('Claude permission requests in a read-only session (#56822)', () => {
 describe('Claude permission requests the SDK aborts', () => {
   it.each([
     ['ended with the agent', CLAUDE_AGENT_ENDED_ABORT, { agentEnded: true }],
-    ['withdrawn for a reason Orca cannot see', undefined, {}]
+    ['withdrawn for a reason EpsilonKit cannot see', undefined, {}]
   ] as const)('says when a request %s', async (_, reason, cause) => {
     const emit = vi.fn()
     const { canUseTool } = claudeLaunchPermissions(

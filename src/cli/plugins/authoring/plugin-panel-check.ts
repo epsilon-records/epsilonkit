@@ -30,9 +30,9 @@ export type PluginPanelCheck = {
   elements: number
   /** What a person notices first, one line each (headings, callouts, empty states, table sizes). */
   summary: string[]
-  /** The drawn tree as plain data (handlers as `[handler]`); `orca plugin check --json` only. */
+  /** The drawn tree as plain data (handlers as `[handler]`); `eki plugin check --json` only. */
   tree?: unknown
-  /** With `drawnTree`: the validated tree exactly as Orca draws it, handlers as `{ $callback }`. */
+  /** With `drawnTree`: the validated tree exactly as EpsilonKit draws it, handlers as `{ $callback }`. */
   drawnTree?: PluginDeclarativeNode | null
   issues: PluginPanelCheckIssue[]
   warnings: string[]
@@ -73,7 +73,7 @@ export function pluginStackLocation(dir: string, stack: string | undefined): str
   return undefined
 }
 
-// `src/panel.tsx:4:7: Unexpected token`, as Orca's loaders word transpile and import errors.
+// `src/panel.tsx:4:7: Unexpected token`, as EpsilonKit's loaders word transpile and import errors.
 const LOCATED_MESSAGE = /^([^\n:]+\.[a-z]+:\d+:\d+): ([\s\S]*)$/i
 
 /** One issue per distinct problem, located from its message or else its first plugin frame. */
@@ -120,7 +120,7 @@ export type CheckPluginPanelsOptions = {
   panel?: string
   /** Only this scenario of its `.check` file; an unknown name is reported as an issue. */
   scenario?: string
-  /** Also return each render's validated tree as Orca draws it (`drawnTree`), for replay. */
+  /** Also return each render's validated tree as EpsilonKit draws it (`drawnTree`), for replay. */
   drawnTree?: boolean
 }
 
@@ -137,7 +137,7 @@ async function checkTargets(
   panelId?: string
 ): Promise<{ panels: CheckTarget[]; main: { path: string; url: string } | null }> {
   const parsed = parsePluginManifest(
-    parseJsonWithoutByteOrderMark(await readFile(join(dir, 'orca-plugin.json'), 'utf8'))
+    parseJsonWithoutByteOrderMark(await readFile(join(dir, 'epsilonkit-plugin.json'), 'utf8'))
   )
   if (!parsed.ok) {
     return { panels: [], main: null }
@@ -195,7 +195,7 @@ async function runCheckChild(dir: string, input: CheckChildInput, appRoot?: stri
 
 /**
  * The scenario names `<entry>.check.ts` defines for a panel, in order; empty without the file.
- * Loads the fixture (it may import `orca/testing`), but mounts nothing.
+ * Loads the fixture (it may import `epsilonkit/testing`), but mounts nothing.
  */
 export async function readPluginCheckScenarioNames(
   dir: string,
@@ -301,7 +301,7 @@ export function formatPluginPanelCheck(check: PluginPanelCheck): string[] {
     `${head}failed`,
     ...check.issues.map(
       (issue) =>
-        `  ${issue.location ?? check.entry}: ${issue.kind === 'refused' ? 'Orca would refuse this render: ' : ''}${issue.message}`
+        `  ${issue.location ?? check.entry}: ${issue.kind === 'refused' ? 'EpsilonKit would refuse this render: ' : ''}${issue.message}`
     ),
     ...check.warnings.map((warning) => `  warning: ${warning}`)
   ]

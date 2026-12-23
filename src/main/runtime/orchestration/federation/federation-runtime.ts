@@ -1,7 +1,7 @@
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { EpsilonKitRuntimeService } from '../../epsilonkit-runtime'
 
 export type FederationRuntime = Pick<
-  OrcaRuntimeService,
+  EpsilonKitRuntimeService,
   | 'syncOrchestrationFederatedDispatch'
   | 'getOrchestrationDb'
   | 'resolveOrchestrationWorkerServer'

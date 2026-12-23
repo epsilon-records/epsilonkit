@@ -18,7 +18,7 @@ const BODY = `${JSON.stringify({ type: 'session_meta', payload: { session_id: 's
 
 let root: string
 beforeEach(() => {
-  root = fs.mkdtempSync(join(tmpdir(), 'orca-codex-rec-'))
+  root = fs.mkdtempSync(join(tmpdir(), 'epsilonkit-codex-rec-'))
   vi.stubEnv('ORCA_USER_DATA_PATH', join(root, 'ud'))
   vi.stubEnv('CODEX_SQLITE_HOME', '')
 })

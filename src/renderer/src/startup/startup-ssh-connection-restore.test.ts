@@ -14,7 +14,7 @@ function sshTarget(id: string, extra: Partial<SshTarget> = {}): SshTarget {
   }
 }
 
-describe('migrated SSH-to-managed-orcad startup reconnect & shutdown persistence (#71865)', () => {
+describe('migrated SSH-to-managed-ekid startup reconnect & shutdown persistence (#71865)', () => {
   const originalWindow = globalThis.window
   const connectSpy = vi.fn()
   const getStateSpy = vi.fn()
@@ -45,22 +45,22 @@ describe('migrated SSH-to-managed-orcad startup reconnect & shutdown persistence
     })
   })
 
-  it('skips dialing fenced managed-orcad, provisioning, opted-out, and deleted SSH targets on startup while still dialing direct and diverged targets', async () => {
+  it('skips dialing fenced managed-ekid, provisioning, opted-out, and deleted SSH targets on startup while still dialing direct and diverged targets', async () => {
     listTargetsSpy.mockResolvedValue([
       sshTarget('direct-ssh'),
-      sshTarget('migrated-fenced', { orcadFence: { environmentId: 'env-1' } }),
+      sshTarget('migrated-fenced', { ekidFence: { environmentId: 'env-1' } }),
       sshTarget('migrated-empty-changed', {
-        orcadFence: { environmentId: 'env-empty', sourceChangedAt: '' }
+        ekidFence: { environmentId: 'env-empty', sourceChangedAt: '' }
       }),
       sshTarget('interrupted-unregistered', {
-        orcadFence: { environmentId: 'env-unregistered' }
+        ekidFence: { environmentId: 'env-unregistered' }
       }),
       sshTarget('migrated-diverged', {
-        orcadFence: { environmentId: 'env-2', sourceChangedAt: '2026-12-01T00:00:00.000Z' }
+        ekidFence: { environmentId: 'env-2', sourceChangedAt: '2026-12-01T00:00:00.000Z' }
       }),
       sshTarget('provisioning', {
-        orcadFence: { environmentId: 'env-3' },
-        orcadProvisioning: { requestId: 'env-3', name: 'prov' }
+        ekidFence: { environmentId: 'env-3' },
+        ekidProvisioning: { requestId: 'env-3', name: 'prov' }
       }),
       sshTarget('opted-out', { reconnectOnLaunch: false })
     ])
@@ -96,7 +96,7 @@ describe('migrated SSH-to-managed-orcad startup reconnect & shutdown persistence
     ])
   })
 
-  it('omits managed-orcad SSH targets from activeConnectionIdsAtShutdown across connected and durable-PTY branches', () => {
+  it('omits managed-ekid SSH targets from activeConnectionIdsAtShutdown across connected and durable-PTY branches', () => {
     const states = new Map<string, SshConnectionState>([
       [
         'direct-ssh',

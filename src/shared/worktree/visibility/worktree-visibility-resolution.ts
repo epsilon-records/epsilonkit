@@ -28,7 +28,7 @@ export function shouldShowWorktree(args: {
   importedExternalWorktreePaths?: readonly string[] | undefined
   visibilitySource?: ReturnType<WorktreeVisibilitySourceMatcher>
 }): boolean {
-  if (args.isSelectedCheckout || args.ownership === 'orca-managed') {
+  if (args.isSelectedCheckout || args.ownership === 'epsilonkit-managed') {
     return true
   }
   if (
@@ -38,7 +38,7 @@ export function shouldShowWorktree(args: {
   ) {
     return true
   }
-  // Removed from Orca with its files kept: an import or a re-create brings it back.
+  // Removed from EpsilonKit with its files kept: an import or a re-create brings it back.
   if (
     isExplicitlyImportedExternalWorktreePath(args.worktree.path, {
       importedExternalWorktreePaths: args.repo.forgottenWorktreePaths

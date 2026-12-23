@@ -18,7 +18,7 @@ import { migrateLegacyOmpOverlayState } from './legacy-omp-overlay-migration'
 import type { PiAgentKind } from '../../../shared/agent-launch/catalog/pi-agent-kind'
 
 const PI_AGENT_SUBDIR = 'agent'
-export const ORCA_MANAGED_EXTENSION_MARKER = '@orca-managed-pi-extension'
+export const ORCA_MANAGED_EXTENSION_MARKER = '@epsilonkit-managed-pi-extension'
 const OMP_MANAGED_STATUS_EXTENSION_DIR = 'omp-managed-status-extension'
 
 type ManagedExtensionWriteResult = 'written' | 'skipped-user-owned' | 'failed'
@@ -53,7 +53,7 @@ function toSafeOverlayDirName(ptyId: string): string {
   return createHash('sha256').update(ptyId).digest('hex').slice(0, 32)
 }
 
-export function withOrcaManagedExtensionMarker(source: string): string {
+export function withEpsilonKitManagedExtensionMarker(source: string): string {
   return source.includes(ORCA_MANAGED_EXTENSION_MARKER)
     ? source
     : `// ${ORCA_MANAGED_EXTENSION_MARKER}\n${source}`
@@ -119,7 +119,7 @@ export class PiTitlebarExtensionService {
     return this.writeManagedExtension(fallbackPath, source) === 'written' ? fallbackPath : undefined
   }
 
-  /** Refreshes Orca-owned extension files in a Pi agent dir; user-owned files with these names stay. */
+  /** Refreshes EpsilonKit-owned extension files in a Pi agent dir; user-owned files with these names stay. */
   installManagedExtensions(sourceAgentDir: string, kind: PiAgentKind): PiManagedExtensionEnv {
     const extensionsDir = join(sourceAgentDir, 'extensions')
     try {
@@ -131,15 +131,15 @@ export class PiTitlebarExtensionService {
     if (kind !== 'prime-agent') {
       this.writeManagedExtension(
         join(extensionsDir, ORCA_PI_EXTENSION_FILE),
-        withOrcaManagedExtensionMarker(getPiTitlebarExtensionSource(kind))
+        withEpsilonKitManagedExtensionMarker(getPiTitlebarExtensionSource(kind))
       )
       this.writeManagedExtension(
         join(extensionsDir, ORCA_PI_PREFILL_EXTENSION_FILE),
-        withOrcaManagedExtensionMarker(getPiPrefillExtensionSource(kind))
+        withEpsilonKitManagedExtensionMarker(getPiPrefillExtensionSource(kind))
       )
     }
     const statusExtensionPath = join(extensionsDir, ORCA_PI_AGENT_STATUS_EXTENSION_FILE)
-    const statusSource = withOrcaManagedExtensionMarker(getPiAgentStatusExtensionSource(kind))
+    const statusSource = withEpsilonKitManagedExtensionMarker(getPiAgentStatusExtensionSource(kind))
     const statusResult = this.writeManagedExtension(statusExtensionPath, statusSource)
 
     return {
@@ -183,7 +183,7 @@ export class PiTitlebarExtensionService {
     const materializeDefaultHome = options?.materializeDefaultHome !== false
     if (!materializeDefaultHome && (options?.cliOnPath === false || !existsSync(sourceAgentDir))) {
       if (kind === 'omp') {
-        const statusSource = withOrcaManagedExtensionMarker(getPiAgentStatusExtensionSource(kind))
+        const statusSource = withEpsilonKitManagedExtensionMarker(getPiAgentStatusExtensionSource(kind))
         const statusExtensionPath = this.writeOmpFallbackStatusExtension(statusSource)
         return statusExtensionPath
           ? { ...freshConfigEnv, ORCA_OMP_STATUS_EXTENSION: statusExtensionPath }

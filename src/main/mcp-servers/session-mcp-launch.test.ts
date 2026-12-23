@@ -22,7 +22,7 @@ import {
 } from './mcp-host-list'
 import { addMcpServers } from './mcp-host-list-add'
 import { mcpServerConnection } from './mcp-server-connection'
-import { initOrcaProfilePaths } from '../orca-profiles/profile-storage-paths'
+import { initEpsilonKitProfilePaths } from '../epsilonkit-profiles/profile-storage-paths'
 import { withKnownSessionMcpServers } from './session-mcp-at-rest'
 import {
   deliverHostMcpServers,
@@ -97,17 +97,17 @@ describe('the MCP servers a chat launches with', () => {
         })
       ).tools.servers.map((server) => server.name)
 
-    expect(await names('claude', 'repo-1::/work/orca')).toEqual([
+    expect(await names('claude', 'repo-1::/work/epsilonkit')).toEqual([
       'linear',
       'postgres',
       'notion',
       'sentry'
     ])
-    expect(await names('codex', 'repo-1::/work/orca')).toEqual(['postgres', 'notion', 'sentry'])
+    expect(await names('codex', 'repo-1::/work/epsilonkit')).toEqual(['postgres', 'notion', 'sentry'])
     expect(await names('claude', 'repo-2::/work/docs')).toEqual(['linear', 'notion', 'sentry'])
     expect(await names('claude', 'folder:scratch')).toEqual(['linear', 'notion', 'sentry'])
 
-    // A server Orca holds the values for goes through the relay under the host's token, never a bot's.
+    // A server EpsilonKit holds the values for goes through the relay under the host's token, never a bot's.
     const chat = await sessionMcpLaunchTools(null, session('claude', 'repo-2::/d'), '/d', {
       relay,
       hostFolder
@@ -267,15 +267,15 @@ describe('the MCP servers a chat launches with', () => {
       listRepos: () => [
         {
           id: 'repo-1',
-          displayName: 'Orca',
-          path: '/work/orca',
+          displayName: 'EpsilonKit',
+          path: '/work/epsilonkit',
           badgeColor: '#000000',
           addedAt: 0
         },
         {
           id: 'ssh-repo',
           displayName: 'Remote',
-          path: '/remote/orca',
+          path: '/remote/epsilonkit',
           badgeColor: '#000000',
           addedAt: 0,
           connectionId: 'ssh-host'
@@ -284,7 +284,7 @@ describe('the MCP servers a chat launches with', () => {
       listProjects: () => [
         {
           id: 'proj-1',
-          displayName: 'Orca Project',
+          displayName: 'EpsilonKit Project',
           badgeColor: '#000000',
           sourceRepoIds: ['repo-1'],
           createdAt: 0,
@@ -401,7 +401,7 @@ describe('the MCP servers a chat launches with', () => {
       throw new Error('expected host launch tools')
     }
     const kept = await deliverHostMcpServers('grok-session-1', 'grok', tools, async () => ({
-      own: ['notion', 'linear-orca-abc123'],
+      own: ['notion', 'linear-epsilonkit-abc123'],
       bridged: ['linear']
     }))
     // Bridged `linear` is excluded from direct launch args so Grok doesn't load it twice.
@@ -503,7 +503,7 @@ describe('the MCP servers a chat launches with', () => {
 
   it('excludes disabled and tool-restricted synced bridge aliases under directBridgedMcp while keeping non-direct behavior', async () => {
     const root = tempDir('mcp-direct-bridged-')
-    const userDataPath = join(root, 'orca-data')
+    const userDataPath = join(root, 'epsilonkit-data')
     const hostFolder = await hostList(join(userDataPath, 'mcp-servers'))
     const chatHome = join(root, 'antigravity-agy-chat')
     mkdirSync(join(chatHome, 'config'), { recursive: true })
@@ -517,11 +517,11 @@ describe('the MCP servers a chat launches with', () => {
       exit: () => {},
       getAppMetrics: () => []
     })
-    initOrcaProfilePaths()
+    initEpsilonKitProfilePaths()
 
     const bridge = (id: string) =>
       mcpAgentFileEntry(
-        { userDataPath, launcher: '/usr/local/bin/orca' },
+        { userDataPath, launcher: '/usr/local/bin/eki' },
         id,
         'antigravity',
         'linux'
@@ -552,8 +552,8 @@ describe('the MCP servers a chat launches with', () => {
 
     const { tools } = await sessionMcpLaunchTools(
       null,
-      session('antigravity', 'repo-1::/work/orca'),
-      '/work/orca',
+      session('antigravity', 'repo-1::/work/epsilonkit'),
+      '/work/epsilonkit',
       { relay, hostFolder }
     )
     const direct = await loadAcpLaunchMcpInputs(
@@ -564,7 +564,7 @@ describe('the MCP servers a chat launches with', () => {
         toolServers: async () => tools
       },
       {
-        cwd: '/work/orca',
+        cwd: '/work/epsilonkit',
         env: { GEMINI_HOME: chatHome },
         envToDelete: [],
         inherited: {},
@@ -577,8 +577,8 @@ describe('the MCP servers a chat launches with', () => {
     const trayLaunch = (running: boolean) => ({
       sessionId: 'agy-direct-1',
       agent: 'antigravity',
-      workspaceId: 'repo-1::/work/orca',
-      cwd: async () => '/work/orca',
+      workspaceId: 'repo-1::/work/epsilonkit',
+      cwd: async () => '/work/epsilonkit',
       accountHome: { variable: 'GEMINI_HOME', path: chatHome },
       running,
       manages: false
@@ -590,24 +590,24 @@ describe('the MCP servers a chat launches with', () => {
     const atRest = await withKnownSessionMcpServers({ status: 'unsupported' }, trayLaunch(false))
     expect(atRest.status).toBe('not-running')
     expect(summarize(atRest)).toEqual([
-      { name: 'linear', source: 'orca', status: 'not-started' },
-      { name: 'postgres', source: 'orca', status: 'disabled' },
-      { name: 'notion', source: 'orca', status: 'not-started' },
-      { name: 'sentry', source: 'orca', status: 'not-started' }
+      { name: 'linear', source: 'epsilonkit', status: 'not-started' },
+      { name: 'postgres', source: 'epsilonkit', status: 'disabled' },
+      { name: 'notion', source: 'epsilonkit', status: 'not-started' },
+      { name: 'sentry', source: 'epsilonkit', status: 'not-started' }
     ])
     const running = await withKnownSessionMcpServers({ status: 'unsupported' }, trayLaunch(true))
     expect(running.status).toBe('ok')
     expect(summarize(running)).toEqual([
-      { name: 'linear', source: 'orca', status: 'unreported' },
-      { name: 'postgres', source: 'orca', status: 'disabled' },
-      { name: 'notion', source: 'orca', status: 'unreported' },
-      { name: 'sentry', source: 'orca', status: 'unreported' }
+      { name: 'linear', source: 'epsilonkit', status: 'unreported' },
+      { name: 'postgres', source: 'epsilonkit', status: 'disabled' },
+      { name: 'notion', source: 'epsilonkit', status: 'unreported' },
+      { name: 'sentry', source: 'epsilonkit', status: 'unreported' }
     ])
 
     const nonDirect = await deliverHostMcpServersBesideConfig(
       { record: { sessionId: 'agy-non-direct-1' }, toolServers: async () => tools },
       'antigravity',
-      { env: { GEMINI_HOME: chatHome }, cwd: '/work/orca', directBridged: false }
+      { env: { GEMINI_HOME: chatHome }, cwd: '/work/epsilonkit', directBridged: false }
     )
     expect(nonDirect.servers.map((server) => server.name)).toEqual([])
     expect(sessionHostMcpDelivered('agy-non-direct-1')).toEqual(
@@ -687,7 +687,7 @@ describe('the MCP servers a chat launches with', () => {
     expect(orphanedBot.tools.hostMcpConfigAbsent).toBe(false)
 
     // A symlinked (including dangling) workspace `.orca` component fails closed.
-    const symlinkedWorkspace = tempDir('mcp-symlinked-orca-')
+    const symlinkedWorkspace = tempDir('mcp-symlinked-epsilonkit-')
     symlinkSync(
       join(symlinkedWorkspace, 'missing-target'),
       join(symlinkedWorkspace, '.orca'),

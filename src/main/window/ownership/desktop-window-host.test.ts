@@ -238,7 +238,7 @@ function createFakeCore() {
   return { core, closedKeys, unregisteredKeys, crashedEvents, lateHeldInputs, snapshot, otherTabs }
 }
 
-describe('createDesktopWindowHost without OrcaRuntimeService', () => {
+describe('createDesktopWindowHost without EpsilonKitRuntimeService', () => {
   beforeEach(() => {
     resetAppWindowRegistryForTests()
     harness.ipcHandlers.clear()

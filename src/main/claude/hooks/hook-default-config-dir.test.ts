@@ -21,8 +21,8 @@ afterEach(() => vi.unstubAllEnvs())
 
 describe('Claude hook default config directory resolution', () => {
   it('isolates CLAUDE_CONFIG_DIR without leaking to profiles, other agents, or remote paths', () => {
-    const custom = join(tmpdir(), 'orca-custom-claude-config')
-    const profile = join(tmpdir(), 'orca-separate-claude-profile')
+    const custom = join(tmpdir(), 'epsilonkit-custom-claude-config')
+    const profile = join(tmpdir(), 'epsilonkit-separate-claude-profile')
     vi.stubEnv('QWEN_HOME', '')
     vi.stubEnv('CLAUDE_CONFIG_DIR', `  ${custom}  `)
 
@@ -39,11 +39,11 @@ describe('Claude hook default config directory resolution', () => {
   })
 
   it('follows an absolute or tilde QWEN_HOME and leaves empty or relative values on ~/.qwen', () => {
-    const custom = join(tmpdir(), 'orca-qwen-home')
+    const custom = join(tmpdir(), 'epsilonkit-qwen-home')
     const explicit = join(tmpdir(), 'explicit-qwen')
     vi.stubEnv('QWEN_HOME', custom)
-    vi.stubEnv('QWEN_CONFIG_DIR', join(tmpdir(), 'orca-qwen-config'))
-    vi.stubEnv('QWEN_CLI_HOME', join(tmpdir(), 'orca-qwen-cli-home'))
+    vi.stubEnv('QWEN_CONFIG_DIR', join(tmpdir(), 'epsilonkit-qwen-config'))
+    vi.stubEnv('QWEN_CLI_HOME', join(tmpdir(), 'epsilonkit-qwen-cli-home'))
     expect(getConfigPath(QWEN_CODE_HOOK_SETTINGS)).toBe(join(custom, 'settings.json'))
     expect(getConfigPath(QWEN_CODE_HOOK_SETTINGS, explicit)).toBe(join(explicit, 'settings.json'))
 
@@ -57,8 +57,8 @@ describe('Claude hook default config directory resolution', () => {
   })
 
   it('expands leading tilde and rejects empty, whitespace, or relative overrides', () => {
-    vi.stubEnv('CLAUDE_CONFIG_DIR', '~/.claude-orca')
-    expect(getConfigPath()).toBe(join(home, '.claude-orca', 'settings.json'))
+    vi.stubEnv('CLAUDE_CONFIG_DIR', '~/.claude-epsilonkit')
+    expect(getConfigPath()).toBe(join(home, '.claude-epsilonkit', 'settings.json'))
 
     for (const invalid of ['', '   ', './relative-claude', 'relative-claude']) {
       vi.stubEnv('CLAUDE_CONFIG_DIR', invalid)
@@ -66,9 +66,9 @@ describe('Claude hook default config directory resolution', () => {
     }
   })
 
-  it('ignores Orca-injected profile dirs and restores the saved user dir', () => {
-    const injected = join(tmpdir(), 'orca-injected-profile')
-    const userDir = join(tmpdir(), 'orca-user-claude-dir')
+  it('ignores EpsilonKit-injected profile dirs and restores the saved user dir', () => {
+    const injected = join(tmpdir(), 'epsilonkit-injected-profile')
+    const userDir = join(tmpdir(), 'epsilonkit-user-claude-dir')
 
     vi.stubEnv('CLAUDE_CONFIG_DIR', injected)
     vi.stubEnv(CLAUDE_INJECTED_CONFIG_DIR_ENV, injected)

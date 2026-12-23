@@ -18,7 +18,7 @@ const bot = {
 }
 const teammateNewChat: BotRequestPerson = {
   kind: 'person',
-  source: 'orca',
+  source: 'epsilonkit',
   userId: TEAMMATE.accountId,
   name: 'Teammate',
   workspaceId: null,

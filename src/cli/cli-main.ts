@@ -1,5 +1,5 @@
-// General Orca CLI dispatcher, lazy-loaded by `src/cli/index.ts` so lightweight subcommands like
-// `orca mcp stdio-bridge` never import command specs, host selectors, or environment stores.
+// General EpsilonKit CLI dispatcher, lazy-loaded by `src/cli/index.ts` so lightweight subcommands like
+// `eki mcp stdio-bridge` never import command specs, host selectors, or environment stores.
 import {
   findCommandSpec,
   isCommandGroup,
@@ -9,7 +9,7 @@ import {
   validateCommandAndFlags
 } from './arguments/args'
 import { specPaths } from './discovery/command-spec'
-import { readOrcaCliVersion } from './cli-version'
+import { readEpsilonKitCliVersion } from './cli-version'
 import { dispatch } from './dispatch/dispatch'
 import {
   resolveEnvironmentSelectorForStore,
@@ -54,9 +54,9 @@ export async function runCliMain(
 ): Promise<void> {
   // Why: version audits use the bundled launcher; Electron intercepts direct binary version flags.
   if (argv.length === 1 && (argv[0] === '--version' || argv[0] === '-v')) {
-    const version = readOrcaCliVersion()
+    const version = readEpsilonKitCliVersion()
     if (!version) {
-      process.stderr.write('Could not determine the Orca version for this build.\n')
+      process.stderr.write('Could not determine the EpsilonKit version for this build.\n')
       process.exitCode = 1
       return
     }
@@ -76,7 +76,7 @@ export async function runCliMain(
     await runClaudeTeams(argv.slice(1), cwd)
     return
   }
-  // Why: tools that use orca as BROWSER run it with the URL as the only argument (#21956).
+  // Why: tools that use epsilonkit as BROWSER run it with the URL as the only argument (#21956).
   const commandArgv =
     argv.length === 1 && /^https?:\/\//i.test(argv[0]) ? ['open-url', '--url', argv[0]] : argv
   const parsed = normalizeCommandPositionals(
@@ -115,7 +115,7 @@ export async function runCliMain(
     validateCommandAndFlags(COMMAND_SPECS, parsed)
     if (isInertAntigravityMcpConnect(parsed.commandPath, parsed.flags, process.env)) {
       const { serveNoTools } = await import('../main/mcp-servers/agent-files/mcp-connect-bridge.js')
-      await serveNoTools(readOrcaCliVersion() ?? '0.0.0')
+      await serveNoTools(readEpsilonKitCliVersion() ?? '0.0.0')
       process.exitCode = 0
       return
     }
@@ -136,21 +136,21 @@ export async function runCliMain(
     refuseConflictingSessionCallerFlags(commandSpec, parsed.flags)
     await refuseLocalManagementSelector(parsed.commandPath, parsed.flags)
     const RuntimeClientClass = await loadRuntimeClientClass()
-    // `--on` runs on the caller's own Orca, which reaches that server; an inherited selection never reroutes it.
-    const onCallersOrca = runsOnCallersOrca(parsed.commandPath, parsed.flags)
+    // `--on` runs on the caller's own EpsilonKit, which reaches that server; an inherited selection never reroutes it.
+    const onCallersEpsilonKit = runsOnCallersEpsilonKit(parsed.commandPath, parsed.flags)
     if (
-      onCallersOrca &&
+      onCallersEpsilonKit &&
       (parsed.flags.has('pairing-code') ||
         (parsed.flags.has('environment') &&
           !isLocalEnvironmentSelector(parsed.flags.get('environment'))))
     ) {
       throw new RuntimeClientError(
         'invalid_argument',
-        '--on already names the server; drop --environment. Your own Orca reaches it.'
+        '--on already names the server; drop --environment. Your own EpsilonKit reaches it.'
       )
     }
     const ignoreRemoteSelection =
-      onCallersOrca || ignoresRemoteSelection(parsed.commandPath, parsed.flags)
+      onCallersEpsilonKit || ignoresRemoteSelection(parsed.commandPath, parsed.flags)
     const pairingCode = ignoreRemoteSelection ? null : parsed.flags.get('pairing-code')
     const environmentSelector = ignoreRemoteSelection ? null : parsed.flags.get('environment')
     // An explicit local route suppresses ambient ORCA_ENVIRONMENT and pairing codes.
@@ -255,7 +255,7 @@ export function runCliExecutable(argv: string[], cwd: string): Promise<void> {
 
 const ON_CALLERS_ORCA_COMMANDS: ReadonlySet<string> = new Set(['send', 'reply', 'worker-start'])
 
-function runsOnCallersOrca(
+function runsOnCallersEpsilonKit(
   commandPath: readonly string[],
   flags: ReadonlyMap<string, string | boolean>
 ): boolean {
@@ -268,7 +268,7 @@ function runsOnCallersOrca(
 
 async function runClaudeTeams(argv: string[], cwd: string): Promise<void> {
   try {
-    // Forward Claude Code arguments verbatim so new flags work without Orca changes.
+    // Forward Claude Code arguments verbatim so new flags work without EpsilonKit changes.
     const client = new (await loadRuntimeClientClass())(undefined, undefined, null, null)
     await dispatch(['claude-teams'], {
       flags: new Map(),

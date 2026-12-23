@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import { removeTempDirs } from '../../../shared/testing/remove-temp-dirs.test-support'
 import type { WindowsProcessEvidence } from '../../daemon/endpoint/identity/daemon-incarnation-evidence-types'
-import { pinWslHostLinuxUsers } from '../orcad/wsl-orcad-host-user'
+import { pinWslHostLinuxUsers } from '../ekid/wsl-ekid-host-user'
 import { buildWslDistroHolderArgs, WSL_DISTRO_HOLDER_MARKER } from './wsl-distro-holder-command'
 import { createWslDistroHolder } from './wsl-distro-holder'
 import { writeWslDistroHolderRecord } from './wsl-distro-holder-record'
@@ -26,7 +26,7 @@ describe('WSL distro holder account', () => {
 
   // First in the file: no records read has happened yet in this module.
   it('keeps a holder until pins load, then replaces one running as another account', async () => {
-    const userDataPath = mkdtempSync(join(tmpdir(), 'orca-wsl-holder-user-'))
+    const userDataPath = mkdtempSync(join(tmpdir(), 'epsilonkit-wsl-holder-user-'))
     dirs.push(userDataPath)
     await writeWslDistroHolderRecord(userDataPath, {
       version: 1,

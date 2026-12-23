@@ -11,17 +11,17 @@ export function hasCustomCodexHomeOverride(
   platform: NodeJS.Platform = process.platform
 ): boolean {
   const codexHome = readOwnEnvValue(env, 'CODEX_HOME', platform)?.trim()
-  const orcaCodexHome = readOwnEnvValue(env, 'ORCA_CODEX_HOME', platform)?.trim()
+  const epsilonkitCodexHome = readOwnEnvValue(env, 'ORCA_CODEX_HOME', platform)?.trim()
   const normalizedCodexHome = codexHome
     ? normalizePathForComparison(codexHome, platform)
     : undefined
-  const normalizedOrcaCodexHome = orcaCodexHome
-    ? normalizePathForComparison(orcaCodexHome, platform)
+  const normalizedEpsilonKitCodexHome = epsilonkitCodexHome
+    ? normalizePathForComparison(epsilonkitCodexHome, platform)
     : undefined
-  // Custom native homes need ownership tracking before Orca can safely mutate and clean them.
+  // Custom native homes need ownership tracking before EpsilonKit can safely mutate and clean them.
   return Boolean(
     normalizedCodexHome &&
-    normalizedCodexHome !== normalizedOrcaCodexHome &&
+    normalizedCodexHome !== normalizedEpsilonKitCodexHome &&
     normalizedCodexHome !== normalizePathForComparison(getSystemCodexHomePath(), platform)
   )
 }

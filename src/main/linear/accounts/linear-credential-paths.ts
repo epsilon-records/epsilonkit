@@ -5,24 +5,24 @@ import { join } from 'node:path'
 
 export const LEGACY_WORKSPACE_ID = 'legacy'
 
-function getOrcaDir(): string {
+function getEpsilonKitDir(): string {
   return join(homedir(), '.orca')
 }
 
 function getLegacyTokenPath(): string {
-  return join(getOrcaDir(), 'linear-token.enc')
+  return join(getEpsilonKitDir(), 'linear-token.enc')
 }
 
 export function getLegacyViewerPath(): string {
-  return join(getOrcaDir(), 'linear-viewer.json')
+  return join(getEpsilonKitDir(), 'linear-viewer.json')
 }
 
 export function getWorkspaceFilePath(): string {
-  return join(getOrcaDir(), 'linear-workspaces.json')
+  return join(getEpsilonKitDir(), 'linear-workspaces.json')
 }
 
 export function getWorkspaceTokenDir(): string {
-  return join(getOrcaDir(), 'linear-tokens')
+  return join(getEpsilonKitDir(), 'linear-tokens')
 }
 
 export function getWorkspaceTokenPath(workspaceId: string): string {
@@ -37,8 +37,8 @@ export function getWorkspaceLoginPath(workspaceId: string): string {
   return join(getWorkspaceTokenDir(), `${Buffer.from(workspaceId).toString('base64url')}.login.enc`)
 }
 
-export async function ensureOrcaDir(): Promise<void> {
-  const dir = getOrcaDir()
+export async function ensureEpsilonKitDir(): Promise<void> {
+  const dir = getEpsilonKitDir()
   if (!(await credentialFileExists(dir))) {
     await mkdir(dir, { recursive: true })
   }

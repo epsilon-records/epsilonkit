@@ -38,14 +38,14 @@ describe('adoptSessionToolCaller', () => {
   })
 
   it("refuses a bot's tool whose token never arrived, and only a bot's", async () => {
-    const home = await mkdtemp(join(tmpdir(), 'orca-tool-caller-'))
+    const home = await mkdtemp(join(tmpdir(), 'epsilonkit-tool-caller-'))
     try {
-      await mkdir(join(home, 'orca-sessions'))
+      await mkdir(join(home, 'epsilonkit-sessions'))
       await writeFile(
-        join(home, 'orca-sessions', 'local-bot.json'),
-        JSON.stringify({ orcaBot: '1' })
+        join(home, 'epsilonkit-sessions', 'local-bot.json'),
+        JSON.stringify({ epsilonkitBot: '1' })
       )
-      await writeFile(join(home, 'orca-sessions', 'local-chat.json'), JSON.stringify({}))
+      await writeFile(join(home, 'epsilonkit-sessions', 'local-chat.json'), JSON.stringify({}))
       const noTrade = async () => {
         throw new Error('no token to trade')
       }
@@ -68,20 +68,20 @@ describe('adoptSessionToolCaller', () => {
   })
 
   it('applies CLI routing env from the matching session file before trading the token', async () => {
-    const home = await mkdtemp(join(tmpdir(), 'orca-tool-caller-'))
+    const home = await mkdtemp(join(tmpdir(), 'epsilonkit-tool-caller-'))
     try {
-      await mkdir(join(home, 'orca-sessions'))
+      await mkdir(join(home, 'epsilonkit-sessions'))
       await writeFile(
-        join(home, 'orca-sessions', 'local-b.json'),
+        join(home, 'epsilonkit-sessions', 'local-b.json'),
         JSON.stringify({
           ORCA_AGENT_SESSION_TOOL_TOKEN: 'token-b',
-          ORCA_USER_DATA_PATH: '/orca-b',
+          ORCA_USER_DATA_PATH: '/epsilonkit-b',
           ORCA_STRUCTURED_SESSION: '1',
           ORCA_ENVIRONMENT: '',
           ORCA_PAIRING_CODE: null,
           ORCA_RUNTIME_SOURCE_ID: 'src-b',
           ORCA_RUNTIME_SOURCE_INCARNATION: 'inc-b',
-          ORCA_RUNTIME_SOURCE_PROFILE_PATH: '/orca-b',
+          ORCA_RUNTIME_SOURCE_PROFILE_PATH: '/epsilonkit-b',
           UNRELATED_KEY: 'ignored'
         })
       )
@@ -106,7 +106,7 @@ describe('adoptSessionToolCaller', () => {
         return token === 'token-b' ? { env: { ORCA_AGENT_SESSION_ID: 'chat-b' } } : { env: null }
       })
       expect(seenDuringTrade).toEqual({
-        ORCA_USER_DATA_PATH: '/orca-b',
+        ORCA_USER_DATA_PATH: '/epsilonkit-b',
         ORCA_ENVIRONMENT: '',
         ORCA_PAIRING_CODE: undefined,
         ORCA_RUNTIME_SOURCE_ID: 'src-b',
@@ -115,12 +115,12 @@ describe('adoptSessionToolCaller', () => {
       expect(env).toMatchObject({
         ORCA_AGENT_SESSION_TOOL_TOKEN: 'token-b',
         ORCA_AGENT_SESSION_ID: 'chat-b',
-        ORCA_USER_DATA_PATH: '/orca-b',
+        ORCA_USER_DATA_PATH: '/epsilonkit-b',
         ORCA_STRUCTURED_SESSION: '1',
         ORCA_ENVIRONMENT: '',
         ORCA_RUNTIME_SOURCE_ID: 'src-b',
         ORCA_RUNTIME_SOURCE_INCARNATION: 'inc-b',
-        ORCA_RUNTIME_SOURCE_PROFILE_PATH: '/orca-b'
+        ORCA_RUNTIME_SOURCE_PROFILE_PATH: '/epsilonkit-b'
       })
       expect(env.ORCA_PAIRING_CODE).toBeUndefined()
       expect(env.UNRELATED_KEY).toBeUndefined()
@@ -130,21 +130,21 @@ describe('adoptSessionToolCaller', () => {
   })
 
   it('adopts Antigravity file tokens only under ORCA_SHARED_TOOL_PROCESS_PROVIDER=antigravity and fails closed on missing or unreadable files', async () => {
-    const appDataDir = await mkdtemp(join(tmpdir(), 'orca-agy-caller-'))
-    const lockedFile = join(appDataDir, 'orca-sessions', 'conv-sandboxed.json')
+    const appDataDir = await mkdtemp(join(tmpdir(), 'epsilonkit-agy-caller-'))
+    const lockedFile = join(appDataDir, 'epsilonkit-sessions', 'conv-sandboxed.json')
     try {
-      await mkdir(join(appDataDir, 'orca-sessions'))
+      await mkdir(join(appDataDir, 'epsilonkit-sessions'))
       await writeFile(
-        join(appDataDir, 'orca-sessions', 'conv-1.json'),
+        join(appDataDir, 'epsilonkit-sessions', 'conv-1.json'),
         JSON.stringify({
           ORCA_AGENT_SESSION_TOOL_TOKEN: 'agy-token-1',
-          ORCA_USER_DATA_PATH: '/orca-agy',
+          ORCA_USER_DATA_PATH: '/epsilonkit-agy',
           ORCA_STRUCTURED_SESSION: '1'
         })
       )
       await writeFile(
-        join(appDataDir, 'orca-sessions', 'conv-bot-closed.json'),
-        JSON.stringify({ orcaBot: '1' })
+        join(appDataDir, 'epsilonkit-sessions', 'conv-bot-closed.json'),
+        JSON.stringify({ epsilonkitBot: '1' })
       )
       await writeFile(lockedFile, JSON.stringify({ ORCA_AGENT_SESSION_TOOL_TOKEN: 'locked' }))
 
@@ -160,7 +160,7 @@ describe('adoptSessionToolCaller', () => {
         token === 'agy-token-1' ? { env: { ORCA_AGENT_SESSION_ID: 'agy-chat-1' } } : { env: null }
       )
       expect(sharedEnv.ORCA_AGENT_SESSION_ID).toBe('agy-chat-1')
-      expect(sharedEnv.ORCA_USER_DATA_PATH).toBe('/orca-agy')
+      expect(sharedEnv.ORCA_USER_DATA_PATH).toBe('/epsilonkit-agy')
 
       // Standalone terminal or nested non-Antigravity structured session ignores Antigravity's file.
       for (const extra of [{}, { ORCA_STRUCTURED_SESSION: '1' }]) {
@@ -231,18 +231,18 @@ describe('adoptSessionToolCaller', () => {
   })
 
   it('preserves ORCA_CLI_COMMAND under the packaged Windows launcher even when published as a path or null', async () => {
-    const appDataDir = await mkdtemp(join(tmpdir(), 'orca-win-launcher-'))
+    const appDataDir = await mkdtemp(join(tmpdir(), 'epsilonkit-win-launcher-'))
     try {
-      await mkdir(join(appDataDir, 'orca-sessions'))
+      await mkdir(join(appDataDir, 'epsilonkit-sessions'))
       for (const [id, publishedCommand] of [
-        ['conv-path', 'C:\\Users\\alice\\AppData\\Local\\Programs\\orca\\resources\\bin\\orca.exe'],
+        ['conv-path', 'C:\\Users\\alice\\AppData\\Local\\Programs\\epsilonkit\\resources\\bin\\epsilonkit.exe'],
         ['conv-null', null]
       ] as const) {
         await writeFile(
-          join(appDataDir, 'orca-sessions', `${id}.json`),
+          join(appDataDir, 'epsilonkit-sessions', `${id}.json`),
           JSON.stringify({
             ORCA_AGENT_SESSION_TOOL_TOKEN: `tok-${id}`,
-            ORCA_USER_DATA_PATH: '/orca-win',
+            ORCA_USER_DATA_PATH: '/epsilonkit-win',
             ORCA_CLI_COMMAND: publishedCommand
           })
         )
@@ -251,11 +251,11 @@ describe('adoptSessionToolCaller', () => {
           ANTIGRAVITY_APP_DATA_DIR: appDataDir,
           ANTIGRAVITY_CONVERSATION_ID: id,
           ORCA_WINDOWS_PACKAGED_CLI_LAUNCHER: '1',
-          ORCA_CLI_COMMAND: 'orca'
+          ORCA_CLI_COMMAND: 'epsilonkit'
         }
         await adoptSessionToolCaller(env, async () => ({ env: { ORCA_AGENT_SESSION_ID: id } }))
-        expect(env.ORCA_CLI_COMMAND).toBe('orca')
-        expect(env.ORCA_USER_DATA_PATH).toBe('/orca-win')
+        expect(env.ORCA_CLI_COMMAND).toBe('epsilonkit')
+        expect(env.ORCA_USER_DATA_PATH).toBe('/epsilonkit-win')
       }
     } finally {
       await rm(appDataDir, { recursive: true, force: true })

@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// Compile a standalone Bun AOT `orca` CLI executable with `--aot --trim --no-compile-function-source`
+// Compile a standalone Bun AOT `eki` CLI executable with `--aot --trim --no-compile-function-source`
 // so CLI invocations start in ~20ms (~22 MB RSS) without booting Electron via ELECTRON_RUN_AS_NODE.
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { chmodSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import process from 'node:process'
-import { ORCAD_EXTERNAL_MODULES } from '../orcad-distribution/server-bundle/orcad-entry-build.mjs'
+import { EKID_EXTERNAL_MODULES } from '../ekid-distribution/server-bundle/ekid-entry-build.mjs'
 import { verifyNativeBinaryFormat } from '../native-build/native-binary-format.mjs'
 
 const ROOT = join(import.meta.dirname, '../../..')
@@ -17,7 +17,7 @@ function argValue(flag) {
   return index !== -1 && index + 1 < argv.length ? argv[index + 1] : null
 }
 
-const bunExecutable = process.env.ORCAD_BUN_EXECUTABLE || 'bun'
+const bunExecutable = process.env.EKID_BUN_EXECUTABLE || 'bun'
 const outDir = resolve(
   argValue('--out-dir') ?? argValue('--out') ?? join(ROOT, 'out', 'cli-bun-aot')
 )
@@ -25,13 +25,13 @@ const shouldSmoke = argv.includes('--smoke')
 const explainKind = argValue('--explain')
 const isWindows = process.platform === 'win32'
 const exeSuffix = isWindows ? '.exe' : ''
-const cliBinPath = join(outDir, `orca${exeSuffix}`)
+const cliBinPath = join(outDir, `epsilonkit${exeSuffix}`)
 
 const helpRes = spawnSync(bunExecutable, ['build', '--help'], { cwd: ROOT, encoding: 'utf8' })
 const helpText = `${helpRes.stdout ?? ''}\n${helpRes.stderr ?? ''}`
 if (helpRes.status !== 0 || !helpText.includes('--aot')) {
   throw new Error(
-    `[build-cli-bun-aot] ${bunExecutable} does not support --aot; install Bun canary or set ORCAD_BUN_EXECUTABLE.`
+    `[build-cli-bun-aot] ${bunExecutable} does not support --aot; install Bun canary or set EKID_BUN_EXECUTABLE.`
   )
 }
 const supportsTrim = helpText.includes('--trim')
@@ -40,7 +40,7 @@ const supportsNoSource = helpText.includes('--no-compile-function-source')
 mkdirSync(outDir, { recursive: true })
 
 const { version: cliVersion } = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'))
-const externals = [...ORCAD_EXTERNAL_MODULES, 'cpu-features']
+const externals = [...EKID_EXTERNAL_MODULES, 'cpu-features']
 const bunArgs = [
   'build',
   join(ROOT, 'src', 'cli', 'index.ts'),
@@ -89,9 +89,9 @@ if (shouldSmoke) {
     const ms = (performance.now() - t0).toFixed(1)
     if (res.status !== 0) {
       throw new Error(
-        `[build-cli-bun-aot] Smoke failed for \`orca ${args.join(' ')}\` (exit=${res.status}): ${res.stderr}`
+        `[build-cli-bun-aot] Smoke failed for \`epsilonkit ${args.join(' ')}\` (exit=${res.status}): ${res.stderr}`
       )
     }
-    console.log(`[build-cli-bun-aot] Smoke \`orca ${args.join(' ')}\` OK (${ms}ms)`)
+    console.log(`[build-cli-bun-aot] Smoke \`epsilonkit ${args.join(' ')}\` OK (${ms}ms)`)
   }
 }

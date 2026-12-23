@@ -1,5 +1,5 @@
 import type { Plugin } from 'vite'
-import { createInheritedOrcaIdentityDropBanner } from './inherited-orca-identity-banner'
+import { createInheritedEpsilonKitIdentityDropBanner } from './inherited-epsilonkit-identity-banner'
 
 const MAIN_RUNTIME_FILE_NAME = 'main-runtime.js'
 const MAIN_RUNTIME_MAP_FILE_NAME = `${MAIN_RUNTIME_FILE_NAME}.map`
@@ -57,7 +57,7 @@ export function createMainCompileCacheEnableBanner(): string {
       }
       return
     }
-    if (mac) Reflect.set(globalThis, Symbol.for('orca.mainCompileCacheBuild'), true)
+    if (mac) Reflect.set(globalThis, Symbol.for('epsilonkit.mainCompileCacheBuild'), true)
     if (!generating) {
       const fs = require('node:fs')
       const prefix = process.version + '-' + process.arch + '-'
@@ -95,7 +95,7 @@ export function createMainCompileCacheEnableBanner(): string {
  */
 export function createMainCjsEntryShimPlugin(): Plugin {
   return {
-    name: 'orca-main-cjs-entry-shim',
+    name: 'epsilonkit-main-cjs-entry-shim',
     generateBundle(_options, bundle) {
       const entry = bundle['index.js']
       if (!entry || entry.type !== 'chunk') {
@@ -115,7 +115,7 @@ export function createMainCjsEntryShimPlugin(): Plugin {
         })
         delete bundle['index.js.map']
       }
-      entry.code = `${createInheritedOrcaIdentityDropBanner()}${createMainCompileCacheEnableBanner()}module.exports = require('./${MAIN_RUNTIME_FILE_NAME}')\n`
+      entry.code = `${createInheritedEpsilonKitIdentityDropBanner()}${createMainCompileCacheEnableBanner()}module.exports = require('./${MAIN_RUNTIME_FILE_NAME}')\n`
     }
   }
 }

@@ -5,7 +5,7 @@ import { expect, it } from 'vitest'
 import { sweepExpiredOwnedDirectories } from './owned-temp-staging-root'
 
 it('keeps a bounded sweep incomplete until the remaining owned directories are visited', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'orca-staging-sweep-'))
+  const root = await mkdtemp(join(tmpdir(), 'epsilonkit-staging-sweep-'))
   try {
     for (const name of ['one', 'two', 'three']) {
       const path = join(root, name)

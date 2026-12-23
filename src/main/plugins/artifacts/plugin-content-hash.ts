@@ -112,13 +112,13 @@ export async function hashPluginTree(
     }
     const hash = createHash('sha256')
     // Length framing prevents delimiter-containing paths/bytes from sharing a hash preimage.
-    hash.update('orca-plugin-tree-v1\0')
+    hash.update('epsilonkit-plugin-tree-v1\0')
     let totalBytes = 0
     let fileCount = 0
     for (const file of files) {
       // Normalize separators so the same tree hashes identically on Windows.
       const rel = relative(root, file.path).replaceAll('\\', '/')
-      // Why lowercased: macOS and Windows open `Orca-Plugin.json` for `orca-plugin.json`.
+      // Why lowercased: macOS and Windows open `EpsilonKit-Plugin.json` for `epsilonkit-plugin.json`.
       if (options.only && !options.only.has(rel.toLowerCase())) {
         continue
       }

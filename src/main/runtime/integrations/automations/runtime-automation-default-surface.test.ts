@@ -11,7 +11,7 @@ import {
   createStore,
   testState
 } from '../../../persistence/persistence-test-harness'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { EpsilonKitRuntimeService } from '../../epsilonkit-runtime'
 import { makeTestBot } from '../../../bots/bot.test-fixture'
 
 const NOW = Date.parse('2026-12-01T09:00:00Z')
@@ -24,7 +24,7 @@ const BASE_INPUT = {
 }
 
 beforeEach(() => {
-  testState.dir = mkdtempSync(join(tmpdir(), 'orca-automation-surface-'))
+  testState.dir = mkdtempSync(join(tmpdir(), 'epsilonkit-automation-surface-'))
 })
 
 afterEach(async () => {
@@ -61,7 +61,7 @@ function setupRuntime(agentDefaultSurface: 'chat' | 'terminal') {
     addedAt: 2,
     connectionId: 'ssh-1'
   })
-  const runtime = new OrcaRuntimeService(store)
+  const runtime = new EpsilonKitRuntimeService(store)
   return { store, runtime }
 }
 

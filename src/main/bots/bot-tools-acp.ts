@@ -10,9 +10,9 @@ export function acpBotMcpServers(tools: SessionMcpTools): McpServer[] {
   return tools.servers.map(acpMcpServer)
 }
 
-/** A launch's servers: Orca's (none when its tools are off) beside the agent's own, Orca's winning
- *  a shared name. `toolsKey` keys only Orca's; none when the agent's own couldn't be read (`ownRead`
- *  false: their names decide which of Orca's it gets), so no launch compares an unknown set. */
+/** A launch's servers: EpsilonKit's (none when its tools are off) beside the agent's own, EpsilonKit's winning
+ *  a shared name. `toolsKey` keys only EpsilonKit's; none when the agent's own couldn't be read (`ownRead`
+ *  false: their names decide which of EpsilonKit's it gets), so no launch compares an unknown set. */
 export async function acpLaunchServers(
   tools: SessionMcpTools,
   own: readonly McpServer[],
@@ -25,32 +25,32 @@ export async function acpLaunchServers(
      *  command is resolved from. */
     absoluteCommandsIn?: { env: Readonly<Record<string, string>>; cwd: string }
   }
-): Promise<{ mcpServers: McpServer[]; orcaMcpServerNames: string[]; toolsKey?: string }> {
-  const rawOrca = toolsOff ? [] : acpBotMcpServers(tools)
-  const orca = launchContext
+): Promise<{ mcpServers: McpServer[]; epsilonkitMcpServerNames: string[]; toolsKey?: string }> {
+  const rawEpsilonKit = toolsOff ? [] : acpBotMcpServers(tools)
+  const epsilonkit = launchContext
     ? await wrapAntigravityAcpMcpServers(
         launchContext.agent,
-        rawOrca,
+        rawEpsilonKit,
         launchContext.dataDirectory,
         {
           botId: tools.botId
         }
       )
-    : rawOrca
-  const orcaNames = new Set(rawOrca.map((bot) => bot.name))
-  const ownKept = own.filter((one) => !orcaNames.has(one.name))
+    : rawEpsilonKit
+  const epsilonkitNames = new Set(rawEpsilonKit.map((bot) => bot.name))
+  const ownKept = own.filter((one) => !epsilonkitNames.has(one.name))
   const absolute = launchContext?.absoluteCommandsIn
-  const deliveredOrca = absolute
-    ? await withAbsoluteMcpCommands(orca, absolute.env, absolute.cwd)
-    : orca
+  const deliveredEpsilonKit = absolute
+    ? await withAbsoluteMcpCommands(epsilonkit, absolute.env, absolute.cwd)
+    : epsilonkit
   const deliveredOwn = absolute
     ? await withAbsoluteMcpCommands(ownKept, absolute.env, absolute.cwd)
     : ownKept
-  const mcpServers = [...deliveredOrca, ...deliveredOwn]
+  const mcpServers = [...deliveredEpsilonKit, ...deliveredOwn]
   // The names as stored, so a PATH change alone never reads as different tools.
   return {
     mcpServers,
-    orcaMcpServerNames: deliveredOrca.map((server) => server.name),
-    ...(ownRead ? { toolsKey: await mcpServerSetKey(orca) } : {})
+    epsilonkitMcpServerNames: deliveredEpsilonKit.map((server) => server.name),
+    ...(ownRead ? { toolsKey: await mcpServerSetKey(epsilonkit) } : {})
   }
 }

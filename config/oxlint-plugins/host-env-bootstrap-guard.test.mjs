@@ -46,7 +46,7 @@ check(
     ...[
       'src/main/daemon/daemon-entry.ts',
       'src/main/daemon/daemon-relay-entry.ts',
-      'src/main/orcad/main.ts',
+      'src/main/ekid/main.ts',
       `${dir}/host-process-bootstrap.ts`,
       `${dir}/host-process-token.ts`,
       'src/main/host.test.ts',
@@ -100,8 +100,8 @@ check(
       code: 'delete process.env.ORCA_CLI_ELECTRON_EXECUTABLE; delete process.env.ORCA_CLI_APP_ROOT'
     },
     'Object.assign(process.env)',
-    'Object.assign(process, { title: "orca" })',
-    'Object.defineProperties(process, { title: { value: "orca" } })',
+    'Object.assign(process, { title: "epsilonkit" })',
+    'Object.defineProperties(process, { title: { value: "epsilonkit" } })',
     'const global = fake; delete global.process.env.X',
     "const proc = require('node:process'); { const proc = fake; delete proc.env.X }",
     "const require = mock; const proc = require('process'); delete proc.env.X",
@@ -112,7 +112,7 @@ check(
     'const env = Object.assign({}, process.env); delete env.X',
     'const env = process.env; { const env = {}; delete env.X }',
     'const { env } = process.env; delete env.X',
-    "Reflect.set(process, 'title', 'orca')",
+    "Reflect.set(process, 'title', 'epsilonkit')",
     'const process = { env: {} }; delete process.env.X',
     "import { env } from 'node:process'; { const env = {}; delete env.X }",
     "import { env } from 'node:process'; (({env}) => delete env.X)({env:{}})",
@@ -167,7 +167,7 @@ check(
     "Reflect.set(process, 'env', {})",
     "Object.defineProperty(process, 'env', { value: {} })",
     "import { withHostProcessBootstrap as enter } from './host-process-bootstrap'; enter(kind, fn)",
-    "import { dropInheritedOrcaIdentityEnv } from './%68ost-process-bootstrap.ts'; dropInheritedOrcaIdentityEnv(host)",
+    "import { dropInheritedEpsilonKitIdentityEnv } from './%68ost-process-bootstrap.ts'; dropInheritedEpsilonKitIdentityEnv(host)",
     "import { claimHostMallocTunables as claim } from './host-process-bootstrap'; claim(host)",
     "import * as malloc from './host-process-bootstrap'; malloc.claimHostMallocTunables(host)"
   ]

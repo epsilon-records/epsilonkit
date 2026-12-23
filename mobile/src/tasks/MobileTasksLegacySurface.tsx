@@ -56,7 +56,7 @@ import {
 import {
   renderMobileTasksWorkspaceSparseDrawer,
   renderMobileTasksSetupTrustDrawer,
-  renderMobileTasksOrcaYamlTrustDrawer
+  renderMobileTasksEpsilonKitYamlTrustDrawer
 } from './workspace-creation/mobile-tasks-workspace-trust-drawers'
 import { renderMobileTasksProjectDetailDrawer } from './project-board/mobile-tasks-project-detail-drawer'
 import { renderMobileTasksProjectMissingRepoDrawer } from './project-board/mobile-tasks-missing-repo-drawer'
@@ -232,7 +232,7 @@ export function MobileTasksLegacySurface({ model }: { model: ConnectionPresentat
 
         {renderMobileTasksSetupTrustDrawer(model)}
 
-        {renderMobileTasksOrcaYamlTrustDrawer(model)}
+        {renderMobileTasksEpsilonKitYamlTrustDrawer(model)}
 
         {renderMobileTasksProjectMissingRepoDrawer(model, addProject)}
 

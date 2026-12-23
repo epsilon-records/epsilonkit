@@ -6,7 +6,7 @@ export async function installSyntheticVisibleSpinners(page, count, animation, st
     animation === 'steps' ? `1s steps(${steps}, end) infinite` : '1s linear infinite'
   await page.addStyleTag({
     content: `
-      @keyframes orca-idle-bench-spin {
+      @keyframes epsilonkit-idle-bench-spin {
         to { transform: rotate(360deg); }
       }
       .orca-idle-bench-spinner-host {
@@ -25,18 +25,18 @@ export async function installSyntheticVisibleSpinners(page, count, animation, st
         border: 2px solid rgb(234 179 8);
         border-top-color: transparent;
         border-radius: 9999px;
-        animation: orca-idle-bench-spin ${animationTiming};
+        animation: epsilonkit-idle-bench-spin ${animationTiming};
       }
     `
   })
   await page.evaluate((spinnerCount) => {
-    document.querySelector('[data-orca-idle-bench-spinners]')?.remove()
+    document.querySelector('[data-epsilonkit-idle-bench-spinners]')?.remove()
     const host = document.createElement('div')
-    host.className = 'orca-idle-bench-spinner-host'
-    host.setAttribute('data-orca-idle-bench-spinners', String(spinnerCount))
+    host.className = 'epsilonkit-idle-bench-spinner-host'
+    host.setAttribute('data-epsilonkit-idle-bench-spinners', String(spinnerCount))
     for (let index = 0; index < spinnerCount; index += 1) {
       const spinner = document.createElement('div')
-      spinner.className = 'orca-idle-bench-spinner'
+      spinner.className = 'epsilonkit-idle-bench-spinner'
       host.appendChild(spinner)
     }
     document.body.appendChild(host)

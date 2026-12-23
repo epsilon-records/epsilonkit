@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { createDefaultLocalOrcaProfile } from '../../../../shared/orca-profiles/orca-profiles'
-import { initializeActiveTeamProfile } from '../../../orca-profiles/cloud-auth/active-team-capabilities'
+import { createDefaultLocalEpsilonKitProfile } from '../../../../shared/epsilonkit-profiles/epsilonkit-profiles'
+import { initializeActiveTeamProfile } from '../../../epsilonkit-profiles/cloud-auth/active-team-capabilities'
 import {
   resetManagedPolicyStateForTests,
   setManagedPolicyStateForTests
-} from '../../../orca-profiles/managed-policy/managed-policy-state'
+} from '../../../epsilonkit-profiles/managed-policy/managed-policy-state'
 import { isRpcMethodAllowedUnderManagedGate, managedAuthRpcFence } from './managed-auth-rpc-fence'
 
 const META = { runtimeId: 'test-runtime' }
@@ -15,8 +15,8 @@ afterEach(() => {
 
 describe('managedAuthRpcFence', () => {
   it('blocks non-auth RPCs when device is managed and signed out, while allowing auth methods', () => {
-    const profile = createDefaultLocalOrcaProfile(1)
-    initializeActiveTeamProfile('/tmp/orca-test', profile)(undefined)
+    const profile = createDefaultLocalEpsilonKitProfile(1)
+    initializeActiveTeamProfile('/tmp/epsilonkit-test', profile)(undefined)
     setManagedPolicyStateForTests({
       status: 'active',
       policy: {
@@ -27,7 +27,7 @@ describe('managedAuthRpcFence', () => {
       }
     })
 
-    expect(isRpcMethodAllowedUnderManagedGate('orcaAccount.signIn.start')).toBe(true)
+    expect(isRpcMethodAllowedUnderManagedGate('epsilonkitAccount.signIn.start')).toBe(true)
     expect(isRpcMethodAllowedUnderManagedGate('status.get')).toBe(true)
     expect(isRpcMethodAllowedUnderManagedGate('workspace.list')).toBe(false)
 
@@ -37,7 +37,7 @@ describe('managedAuthRpcFence', () => {
 
     expect(
       managedAuthRpcFence(
-        { id: '1', method: 'orcaAccount.signIn.start', params: {}, authToken: 'test' },
+        { id: '1', method: 'epsilonkitAccount.signIn.start', params: {}, authToken: 'test' },
         META
       )
     ).toBeNull()

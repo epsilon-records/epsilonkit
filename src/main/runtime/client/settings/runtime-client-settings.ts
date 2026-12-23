@@ -1,7 +1,7 @@
 import { publishedLegacyChatPermissionMode } from '../../../../shared/agent-launch/permissions/agent-chat-permission-mode'
-import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../../shared/orca-profiles/orca-cloud-team-policy'
+import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../../shared/epsilonkit-profiles/epsilonkit-cloud-team-policy'
 import { SharingUnavailableOnHostError } from '../../../../shared/remote-runtime/host-status/sharing-unavailable-on-host'
-import { isTeamFeatureBlocked } from '../../../orca-profiles/cloud-auth/active-team-capabilities'
+import { isTeamFeatureBlocked } from '../../../epsilonkit-profiles/cloud-auth/active-team-capabilities'
 import { applyPRBotAuthorOverride } from '../../../../shared/source-control/review-comments/pr-bot-author-overrides'
 import { TASK_PROVIDERS } from '../../../../shared/work-items/task-providers'
 import {
@@ -47,7 +47,7 @@ import * as hookReconcile from './runtime-client-settings-hook-reconcile'
 import { projectHostOwnedSettings } from '../../../../shared/settings/host-owned-settings'
 import { trackAutomaticAccountSwitchingSettingUpdate } from '../../../telemetry/automatic-account-switch-limit-telemetry'
 
-/** Which Orca cloud services this host registered; hosts that predate them register none. */
+/** Which EpsilonKit cloud services this host registered; hosts that predate them register none. */
 export type RuntimeSharingServicePresence = {
   artifacts(): boolean
   skills(): boolean

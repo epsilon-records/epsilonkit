@@ -18,7 +18,7 @@ import { createLiveProfileStateStore } from './profile-state-live-store-factory'
 export const DESKTOP_PROFILE_WRITER_IDLE_STOP_MS = 20_000
 export const DESKTOP_PROFILE_WRITER_IDLE_STOP_MAX_MS = 120_000
 
-export type ProfileStateStartupRuntime = 'desktop' | 'orcad'
+export type ProfileStateStartupRuntime = 'desktop' | 'ekid'
 
 export type ProfileStateStartupAuthorityOptions = Omit<
   ProfileStateStoreFactoryOptions,
@@ -37,17 +37,17 @@ export type ProfileStateStartupAuthorityOptions = Omit<
 }
 
 export class ProfileStateStartupAuthorityError extends Error {
-  readonly code = 'orcad-sqlite-authority-unsupported' as const
+  readonly code = 'ekid-sqlite-authority-unsupported' as const
 
   constructor() {
     super(
-      'orcad requires SQLite database and backup support. Launch it through its pinned Node runtime.'
+      'ekid requires SQLite database and backup support. Launch it through its pinned Node runtime.'
     )
     this.name = 'ProfileStateStartupAuthorityError'
   }
 }
 
-/** Desktop and orcad share the validated authority boundary. */
+/** Desktop and ekid share the validated authority boundary. */
 export async function createProfileStateStoreForStartup(
   options: ProfileStateStartupAuthorityOptions
 ): Promise<ProfileStateStoreFactoryResult> {
@@ -60,7 +60,7 @@ export async function createProfileStateStoreForStartup(
       'Desktop main must not open the profile Store when ORCA_DESKTOP_CORE_OWNER=backend'
     )
   }
-  if (options.runtime === 'orcad' && !isProfileStateSqliteAvailable()) {
+  if (options.runtime === 'ekid' && !isProfileStateSqliteAvailable()) {
     throw new ProfileStateStartupAuthorityError()
   }
   // Serve mode uses runtime storage authority even when the Electron desktop binary hosts it.
@@ -86,7 +86,7 @@ export async function createProfileStateStoreForStartup(
       onFailure:
         options.onPersistenceFailure ??
         ((error) =>
-          console.error('[persistence] Saving has stopped. Restart Orca before continuing.', error))
+          console.error('[persistence] Saving has stopped. Restart EpsilonKit before continuing.', error))
     }
   )
   // Before any window or client hydrates sessions, or a fresh tab under `C:/` strands the old ones

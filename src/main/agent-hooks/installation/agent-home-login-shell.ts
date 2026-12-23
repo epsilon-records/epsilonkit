@@ -154,8 +154,8 @@ async function probeLoginShellAgentHomeForBirthProof(
     // Print a completion marker after printenv so failed shell startup is never misread as unset.
     const command =
       shellName === 'fish'
-        ? `printenv ${envName}; set -l _orca_s $status; printf '${AGENT_HOME_PROBE_DONE_MARKER}'; exit $_orca_s`
-        : `_orca_s=0; printenv ${envName} || _orca_s=$?; printf '${AGENT_HOME_PROBE_DONE_MARKER}'; exit $_orca_s`
+        ? `printenv ${envName}; set -l _epsilonkit_s $status; printf '${AGENT_HOME_PROBE_DONE_MARKER}'; exit $_epsilonkit_s`
+        : `_epsilonkit_s=0; printenv ${envName} || _epsilonkit_s=$?; printf '${AGENT_HOME_PROBE_DONE_MARKER}'; exit $_epsilonkit_s`
     const result = await runProcess({
       program: shell,
       args: [mode, command],

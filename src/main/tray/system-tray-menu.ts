@@ -26,7 +26,7 @@ export function buildTrayMenu(opts: SystemTrayOptions, devLabel: string | null):
       : []),
     {
       id: 'open',
-      label: translateMain('tray.openOrca', 'Open EpsilonKit'),
+      label: translateMain('tray.openEpsilonKit', 'Open EpsilonKit'),
       click: safeMenuAction(() => opts.onOpen())
     },
     { type: 'separator' },

@@ -3,25 +3,25 @@ import {
   getRepoExecutionHostId,
   type ExecutionHostId
 } from '../../../../shared/execution-host/execution-host'
-import type { PersistedTrustedOrcaHooks } from '../../../../shared/workspace-setup/orca-yaml-hook-types'
+import type { PersistedTrustedEpsilonKitHooks } from '../../../../shared/workspace-setup/epsilonkit-yaml-hook-types'
 import {
-  approvedOrcaHookContentHashes,
+  approvedEpsilonKitHookContentHashes,
   canUseRepoWideTrust,
-  isOrcaHookContentApproved,
-  isOrcaHookRepoIdOnSeveralHosts,
-  isOrcaHookRepoTrusted,
-  type OrcaHookTrustKind
-} from '../../../../shared/workspace-setup/hooks/orca-hook-trust-entries'
+  isEpsilonKitHookContentApproved,
+  isEpsilonKitHookRepoIdOnSeveralHosts,
+  isEpsilonKitHookRepoTrusted,
+  type EpsilonKitHookTrustKind
+} from '../../../../shared/workspace-setup/hooks/epsilonkit-hook-trust-entries'
 import { projectGroupHookTrustKey } from '../../../../shared/workspace-setup/hooks/workspace-hook-owner'
 import { MODAL_DISMISSED_KEY } from '@/store/slices/ui/modal-slot-dismissal'
-import { hashOrcaHookScript } from './orca-hook-trust'
+import { hashEpsilonKitHookScript } from './epsilonkit-hook-trust'
 import { findHookRepo, hookExecutionHostLabel, hookRepoOwnerHostId } from './hook-owner-resolution'
 import {
   capturePairedHookTrustPairing,
   isPairedRuntimeHostId,
   reposForPairedHookTrustHost,
   type PairedHookTrustPairing
-} from './remote-orca-hook-trust'
+} from './remote-epsilonkit-hook-trust'
 import {
   HOOK_TRUST_ABORTED,
   raceHookTrustAbort,
@@ -32,7 +32,7 @@ export {
   HOOK_TRUST_ABORTED,
   raceHookTrustAbort,
   showHookSkippedWarningToast,
-  showOrcaYamlReviewInspectionError
+  showEpsilonKitYamlReviewInspectionError
 } from './hook-trust-prompt-queue'
 
 export type HookTrustContext = 'workspace' | 'vm' | 'automation'
@@ -45,13 +45,13 @@ export function usesVersionedHookTrust(
   hostId?: ExecutionHostId
 ): boolean {
   const trustRepos = reposForPairedHookTrustHost(state.repos, hostId)
-  return context === 'vm' || isOrcaHookRepoIdOnSeveralHosts(trustRepos, repoId)
+  return context === 'vm' || isEpsilonKitHookRepoIdOnSeveralHosts(trustRepos, repoId)
 }
 
 function sharedArchiveFolder(
   state: Pick<AppState, 'repos' | 'projectGroups'>,
   repoId: string,
-  scriptKind: OrcaHookTrustKind | undefined,
+  scriptKind: EpsilonKitHookTrustKind | undefined,
   hostId: ExecutionHostId | undefined
 ): string | null {
   if (scriptKind !== 'archive') {
@@ -62,15 +62,15 @@ function sharedArchiveFolder(
 }
 
 export function isDesktopHookRepoTrusted(
-  state: Pick<AppState, 'repos' | 'projectGroups' | 'trustedOrcaHooks'>,
+  state: Pick<AppState, 'repos' | 'projectGroups' | 'trustedEpsilonKitHooks'>,
   repoId: string,
   context: HookTrustContext,
-  scriptKind?: OrcaHookTrustKind,
+  scriptKind?: EpsilonKitHookTrustKind,
   hostId?: ExecutionHostId
 ): boolean {
   return context === 'vm' || scriptKind === 'setup'
-    ? canUseRepoWideTrust(state.trustedOrcaHooks, state.repos, repoId)
-    : isOrcaHookRepoTrusted(state.trustedOrcaHooks, state.repos, repoId, {
+    ? canUseRepoWideTrust(state.trustedEpsilonKitHooks, state.repos, repoId)
+    : isEpsilonKitHookRepoTrusted(state.trustedEpsilonKitHooks, state.repos, repoId, {
         sharedFolderArchive: sharedArchiveFolder(state, repoId, scriptKind, hostId) !== null
       })
 }
@@ -142,13 +142,13 @@ function resolveConfirmHostId(
 
 type ModalDecisionResolution = {
   decision: 'run' | 'trust' | 'skip'
-  persistence?: Promise<PersistedTrustedOrcaHooks | null>
+  persistence?: Promise<PersistedTrustedEpsilonKitHooks | null>
 }
 
 export async function confirmScriptContent(
   state: AppState,
   repoId: string,
-  scriptKind: OrcaHookTrustKind,
+  scriptKind: EpsilonKitHookTrustKind,
   scriptContent: string,
   hostId?: ExecutionHostId,
   isCancelled: () => boolean = NEVER_CANCEL_TRUST_CHECK,
@@ -156,7 +156,7 @@ export async function confirmScriptContent(
   skippedSetupReview?: SkippedSetupReview,
   context: HookTrustContext = 'workspace',
   inspectedHostId: ExecutionHostId | undefined = hostId,
-  effectiveTrustedOrcaHooks?: PersistedTrustedOrcaHooks,
+  effectiveTrustedEpsilonKitHooks?: PersistedTrustedEpsilonKitHooks,
   preCapturedPairing?: PairedHookTrustPairing | null
 ): Promise<HookTrustApproval> {
   if (isCancelled() || signal?.aborted) {
@@ -170,17 +170,17 @@ export async function confirmScriptContent(
   let pairing = pairedHost
     ? (preCapturedPairing ?? capturePairedHookTrustPairing(resolvedHostId))
     : null
-  let trustedOrcaHooks = effectiveTrustedOrcaHooks
-  if (trustedOrcaHooks === undefined) {
+  let trustedEpsilonKitHooks = effectiveTrustedEpsilonKitHooks
+  if (trustedEpsilonKitHooks === undefined) {
     if (pairedHost) {
       const paired = await readPairedTrustOrSkip(resolvedHostId, signal, isCancelled, pairing)
       if (paired.skip) {
         return paired.skip
       }
-      trustedOrcaHooks = paired.trust ?? {}
+      trustedEpsilonKitHooks = paired.trust ?? {}
       pairing = paired.pairing ?? pairing
     } else {
-      trustedOrcaHooks = state.trustedOrcaHooks
+      trustedEpsilonKitHooks = state.trustedEpsilonKitHooks
     }
   } else if (pairedHost && (!pairing || !pairing.isCurrent())) {
     return skipHookApproval('inspection-failed')
@@ -189,9 +189,9 @@ export async function confirmScriptContent(
   const trustRepos = [...reposForPairedHookTrustHost(state.repos, resolvedHostId)]
   const alreadyTrusted =
     skippedSetupReview === 'settings' || pairedHost
-      ? canUseRepoWideTrust(trustedOrcaHooks, trustRepos, repoId)
+      ? canUseRepoWideTrust(trustedEpsilonKitHooks, trustRepos, repoId)
       : isDesktopHookRepoTrusted(
-          { ...state, repos: trustRepos, trustedOrcaHooks },
+          { ...state, repos: trustRepos, trustedEpsilonKitHooks },
           repoId,
           context,
           scriptKind,
@@ -202,7 +202,7 @@ export async function confirmScriptContent(
   }
 
   const versionOnly = usesVersionedHookTrust(state, repoId, context, resolvedHostId)
-  const contentHash = await hashOrcaHookScript(scriptContent)
+  const contentHash = await hashEpsilonKitHookScript(scriptContent)
   if (isCancelled() || signal?.aborted) {
     return skipHookApproval('cancelled')
   }
@@ -214,7 +214,7 @@ export async function confirmScriptContent(
     approvedContentHash: contentHash,
     ...(hashes.length > 0 ? { approvedContentHashes: hashes } : {})
   })
-  const existingHashes = approvedOrcaHookContentHashes(trustedOrcaHooks, repoId, scriptKind)
+  const existingHashes = approvedEpsilonKitHookContentHashes(trustedEpsilonKitHooks, repoId, scriptKind)
   const sharedFolder = sharedArchiveFolder(state, repoId, scriptKind, resolvedHostId)
   // Setup includes command tabs and must match the content the host will run.
   if (
@@ -245,7 +245,7 @@ export async function confirmScriptContent(
     let settled = false
     const settle = (
       nextDecision: 'run' | 'trust' | 'skip',
-      nextPersistence?: Promise<PersistedTrustedOrcaHooks | null>
+      nextPersistence?: Promise<PersistedTrustedEpsilonKitHooks | null>
     ): void => {
       if (settled) {
         return
@@ -263,7 +263,7 @@ export async function confirmScriptContent(
       state.closeModal()
     }
     signal?.addEventListener('abort', cancel, { once: true })
-    state.openModal('confirm-orca-yaml-hooks', {
+    state.openModal('confirm-epsilonkit-yaml-hooks', {
       repoId,
       repoName,
       scriptKind,
@@ -271,7 +271,7 @@ export async function confirmScriptContent(
       contentHash,
       previouslyApproved,
       versionOnly,
-      repoWideTrust: !isOrcaHookRepoIdOnSeveralHosts(trustRepos, repoId),
+      repoWideTrust: !isEpsilonKitHookRepoIdOnSeveralHosts(trustRepos, repoId),
       automation: context === 'automation',
       ...(executionHostName ? { executionHostName } : {}),
       hostId: resolvedHostId,
@@ -291,7 +291,7 @@ export async function confirmScriptContent(
     return skipHookApproval('inspection-failed')
   }
   // Run once covers only the commands shown in the dialog.
-  let postDecisionTrust = versionOnly || scriptKind !== 'setup' ? trustedOrcaHooks : {}
+  let postDecisionTrust = versionOnly || scriptKind !== 'setup' ? trustedEpsilonKitHooks : {}
   const requiresWrite = decision === 'trust' || (versionOnly && Boolean(contentHash))
   if (requiresWrite && (pairedHost || persistence !== undefined)) {
     if (isCancelled() || signal?.aborted) {
@@ -312,7 +312,7 @@ export async function confirmScriptContent(
       (!pairedHost || Boolean(pairing?.isCurrent())) &&
       (decision === 'trust'
         ? Boolean(savedTrust[repoId]?.all)
-        : !versionOnly || isOrcaHookContentApproved(savedTrust, repoId, scriptKind, contentHash))
+        : !versionOnly || isEpsilonKitHookContentApproved(savedTrust, repoId, scriptKind, contentHash))
     if (!trustConfirmed) {
       return skipHookApproval('save-failed', { hasSharedScript: true })
     }
@@ -320,5 +320,5 @@ export async function confirmScriptContent(
   }
   return decision === 'trust' && !versionOnly
     ? RUN_ANY
-    : approvedWithHashes(approvedOrcaHookContentHashes(postDecisionTrust, repoId, scriptKind))
+    : approvedWithHashes(approvedEpsilonKitHookContentHashes(postDecisionTrust, repoId, scriptKind))
 }

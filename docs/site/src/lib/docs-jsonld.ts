@@ -82,7 +82,7 @@ export function buildDocJsonLd({
       publisher: ORGANIZATION,
       isPartOf: {
         '@type': 'WebSite',
-        name: 'Orca Docs',
+        name: 'EpsilonKit Docs',
         url: `${SITE_URL}/docs`
       }
     }
@@ -91,14 +91,14 @@ export function buildDocJsonLd({
   if (isIndexPage) {
     graph.push({
       '@type': 'SoftwareApplication',
-      name: 'Orca',
+      name: 'EpsilonKit',
       applicationCategory: 'DeveloperApplication',
       operatingSystem: 'macOS, Windows, Linux',
       url: SITE_URL,
       downloadUrl: `${SITE_URL}/download`,
       license: 'https://github.com/stablyai/orca/blob/main/LICENSE',
       description:
-        'Orca is the open-source Agent Development Environment (ADE) for running Claude Code, Codex, Gemini CLI, Cursor CLI, and other coding agents in parallel across isolated git worktrees.',
+        'EpsilonKit is the open-source Agent Development Environment (ADE) for running Claude Code, Codex, Gemini CLI, Cursor CLI, and other coding agents in parallel across isolated git worktrees.',
       offers: {
         '@type': 'Offer',
         price: '0',

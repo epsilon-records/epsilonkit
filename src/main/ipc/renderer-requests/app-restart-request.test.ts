@@ -7,7 +7,7 @@ vi.mock('electron', () => ({
 
 const { registerAppWindow, resetAppWindowRegistryForTests } =
   await import('../../window/app-window-registry')
-const { isOrcaAppWindowRenderer, routeAppRestartRequest } = await import('./app-restart-request')
+const { isEpsilonKitAppWindowRenderer, routeAppRestartRequest } = await import('./app-restart-request')
 
 function fakeWindow(id: number, type: ReturnType<WebContents['getType']> = 'window') {
   let destroyed = false
@@ -17,7 +17,7 @@ function fakeWindow(id: number, type: ReturnType<WebContents['getType']> = 'wind
     send,
     isDestroyed: () => destroyed,
     getType: () => type,
-    getURL: () => 'file:///orca/index.html',
+    getURL: () => 'file:///epsilonkit/index.html',
     once: vi.fn()
   }
   const win = {
@@ -62,12 +62,12 @@ afterEach(() => {
   resetAppWindowRegistryForTests()
 })
 
-it('accepts only Orca app windows, never guest content', () => {
-  expect(isOrcaAppWindowRenderer(main.contents)).toBe(true)
-  expect(isOrcaAppWindowRenderer(space.contents)).toBe(true)
-  expect(isOrcaAppWindowRenderer(popout.contents)).toBe(true)
-  expect(isOrcaAppWindowRenderer(workspace.contents)).toBe(true)
-  expect(isOrcaAppWindowRenderer(guest.contents)).toBe(false)
+it('accepts only EpsilonKit app windows, never guest content', () => {
+  expect(isEpsilonKitAppWindowRenderer(main.contents)).toBe(true)
+  expect(isEpsilonKitAppWindowRenderer(space.contents)).toBe(true)
+  expect(isEpsilonKitAppWindowRenderer(popout.contents)).toBe(true)
+  expect(isEpsilonKitAppWindowRenderer(workspace.contents)).toBe(true)
+  expect(isEpsilonKitAppWindowRenderer(guest.contents)).toBe(false)
   expect(() => routeAppRestartRequest(guest.contents)).toThrow('Unauthorized app restart request')
 })
 

@@ -24,13 +24,13 @@ export async function postLarkPromptCard(
   if (prompt.kind === 'unsupported') {
     return null
   }
-  // Outside a DM an Orca-raised prompt shows neither its text nor its option labels.
-  if (prompt.raisedBy === 'orca' && target.isGroup) {
+  // Outside a DM an EpsilonKit-raised prompt shows neither its text nor its option labels.
+  if (prompt.raisedBy === 'epsilonkit' && target.isGroup) {
     await deliverLarkMessage(
       client,
       target,
       'interactive',
-      buildNoteCard('Needs attention in Orca.'),
+      buildNoteCard('Needs attention in EpsilonKit.'),
       { replyInThreadDisabled }
     )
     return null
@@ -65,8 +65,8 @@ export async function postLarkPromptCard(
     })
     const fallbackText =
       prompt.kind === 'approval'
-        ? `${title}: please approve or deny in Orca.`
-        : `${title}: please answer in Orca.`
+        ? `${title}: please approve or deny in EpsilonKit.`
+        : `${title}: please answer in EpsilonKit.`
     await deliverLarkMessage(
       client,
       target,
@@ -119,7 +119,7 @@ export async function patchResolvedLarkPromptCard(
   })
 }
 
-/** Prompts answered in Orca, superseded, or whose turn ended lose their buttons and say so. */
+/** Prompts answered in EpsilonKit, superseded, or whose turn ended lose their buttons and say so. */
 export async function retireLarkPrompts(
   client: LarkRestClient | null | undefined,
   prompts: readonly LarkPendingPrompt[],
@@ -131,8 +131,8 @@ export async function retireLarkPrompts(
         ? 'This prompt is no longer pending.'
         : `✓ ${
             reason.answeredWith
-              ? `${prompt.kind === 'approval' ? '' : 'Selected: '}${escapeLarkMarkdownInline(reason.answeredWith)} in Orca`
-              : 'Answered in Orca'
+              ? `${prompt.kind === 'approval' ? '' : 'Selected: '}${escapeLarkMarkdownInline(reason.answeredWith)} in EpsilonKit`
+              : 'Answered in EpsilonKit'
           }`
     const resolved = buildResolvedPromptCard({ title: prompt.title, resolutionText })
     await client?.patchCardMessage(prompt.openMessageId, resolved).catch((error: unknown) => {

@@ -208,14 +208,14 @@ export function DiffCommentDraftCard({
   return (
     <div
       ref={cardRef}
-      className="orca-diff-comment-popover orca-diff-comment-draft-card"
+      className="epsilonkit-diff-comment-popover epsilonkit-diff-comment-draft-card"
       role="region"
       aria-labelledby={labelId}
       onMouseDown={(ev) => ev.stopPropagation()}
       onClick={(ev) => ev.stopPropagation()}
     >
-      <div className="orca-diff-comment-content-col gap-2">
-        <div id={labelId} className="orca-diff-comment-popover-label">
+      <div className="epsilonkit-diff-comment-content-col gap-2">
+        <div id={labelId} className="epsilonkit-diff-comment-popover-label">
           {headerLabel}
         </div>
 
@@ -224,7 +224,7 @@ export function DiffCommentDraftCard({
           {...field.props}
           ref={setTextareaRef}
           readOnly={submitting}
-          className="orca-diff-comment-popover-textarea"
+          className="epsilonkit-diff-comment-popover-textarea"
           placeholder={
             placeholder ??
             t('auto.components.diff.comments.DiffCommentPopover.f6c449191e', 'Add note for the AI')
@@ -244,7 +244,7 @@ export function DiffCommentDraftCard({
         {field.hint}
 
         {/* Footer */}
-        <div className="orca-diff-comment-popover-footer">
+        <div className="epsilonkit-diff-comment-popover-footer">
           <Button type="button" variant="ghost" size="sm" onClick={onCancel} disabled={submitting}>
             {t('auto.components.diff.comments.DiffCommentPopover.2b3ce6d394', 'Cancel')}
           </Button>

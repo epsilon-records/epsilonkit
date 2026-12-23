@@ -25,14 +25,14 @@ export function createFolderWorkspaceCreateAction(
       // Why: a new folder has no row yet, so creation goes to the host the caller picked.
       const target = runtimeTargetForOwnerEnvironment(options.runtimeEnvironmentId)
       const threadHome = args.projectGroupId === THREAD_HOME_REQUEST
-      const profile = get().activeOrcaProfileId
+      const profile = get().activeEpsilonKitProfileId
       const registration = () =>
         target.kind === 'environment'
           ? getRuntimeEnvironmentRegistration(target.environmentId)
           : undefined
       const owner = registration()
       const stale = () =>
-        threadHome && (profile !== get().activeOrcaProfileId || owner !== registration())
+        threadHome && (profile !== get().activeEpsilonKitProfileId || owner !== registration())
       await assertWorkspaceAttachmentWriteCapability(target, args)
       if (
         target.kind === 'environment' &&

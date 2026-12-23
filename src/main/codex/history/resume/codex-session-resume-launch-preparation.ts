@@ -10,9 +10,9 @@ import { ManagedCodexHomeTemporarilyUnavailableError } from '../../../codex-acco
 import { isCodexHistorySharedAcrossAccounts } from '../../../codex-accounts/runtime-home/routing/codex-history-sharing'
 import { ensureCodexDaemonSocketGuard } from '../../configuration/settings/codex-config-mirror'
 import {
-  getOrcaManagedCodexHomePath,
+  getEpsilonKitManagedCodexHomePath,
   getSystemCodexHomePath,
-  resolveOrcaManagedCodexHomePath
+  resolveEpsilonKitManagedCodexHomePath
 } from '../../configuration/homes/codex-home-paths'
 import { normalizeRuntimePathForComparison } from '../../../../shared/file-access/cross-platform-path'
 import type { CodexRuntimeHomeService } from '../../../codex-accounts/runtime-home-service'
@@ -108,7 +108,7 @@ export function createCodexSessionResumeLaunchPreparation(deps: {
     let targetHome = selectedAccountCodexHome ?? systemHomePath
     await settleLegacySessionCopyBeforeResume(
       args.providerSession.transcriptPath,
-      resolveOrcaManagedCodexHomePath()
+      resolveEpsilonKitManagedCodexHomePath()
     )
     const observations = () => deps.getRateLimits?.()?.cachedAccountUsage('codex', true)
     const now = () => (deps.now ?? Date.now)()
@@ -134,7 +134,7 @@ export function createCodexSessionResumeLaunchPreparation(deps: {
       trustedCodexHomes: trustedHomes,
       getSelectedAccountCodexHome: () => selectedAccountCodexHome,
       systemCodexHomePath: systemHomePath,
-      sharedRuntimeCodexHomePath: getOrcaManagedCodexHomePath(),
+      sharedRuntimeCodexHomePath: getEpsilonKitManagedCodexHomePath(),
       resolveVerifiedResumeHome: async (sessionSource) => {
         if (args.accountRestart) {
           if (automaticSwitching && isHomeBlocked(targetHome)) {
@@ -285,7 +285,7 @@ export function createCodexSessionResumeLaunchPreparation(deps: {
         : {}),
       reconcileSharedRuntimeAuth:
         normalizeRuntimePathForComparison(preparation.codexHomePath) ===
-        normalizeRuntimePathForComparison(getOrcaManagedCodexHomePath())
+        normalizeRuntimePathForComparison(getEpsilonKitManagedCodexHomePath())
     }
   }
 

@@ -5,7 +5,7 @@ import type { RemoteServerUpdateEntry } from '../../../../../../shared/remote-ru
 import { RUNTIME_PROTOCOL_VERSION } from '../../../../../../shared/remote-runtime/protocol/protocol-version'
 import type { RuntimeRpcResponse } from '../../../../../../shared/remote-runtime/rpc/runtime-rpc-envelope'
 import type { RuntimeStatus } from '../../../../../../shared/remote-runtime/session-graph/runtime-session-contracts'
-import { getDefaultSettings } from '../../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../../shared/epsilonkit-profiles/constants'
 import type { GlobalSettings } from '../../../../../../shared/settings/global-settings-types'
 import { useAppStore } from '@/store/index'
 import { defineFixture } from '../../../../component-fixtures/component-fixture'
@@ -45,7 +45,7 @@ const servers: PublicKnownRuntimeEnvironment[] = [
 const wslHost: PublicKnownRuntimeEnvironment = {
   ...environment('ubuntu-wsl', 'ws://192.0.2.16:6768'),
   name: 'Ubuntu (WSL)',
-  orcadDeployment: { kind: 'wsl', distro: 'Ubuntu', localPort: 6768, remotePort: 6768 }
+  ekidDeployment: { kind: 'wsl', distro: 'Ubuntu', localPort: 6768, remotePort: 6768 }
 }
 
 const oldManualServer = environment('build-box', 'ws://192.0.2.17:6768')
@@ -65,7 +65,7 @@ function update(
       runtimeId: null,
       liveTabCount: 0,
       liveLeafCount: 0,
-      isLinuxOrcad: true,
+      isLinuxEkid: true,
       support: {
         installMode: 'unsupported-headless-serve',
         automatic: false,
@@ -138,7 +138,7 @@ function installApi(
   runtimeServersLog = []
   Reflect.set(window, '__runtimeServersLog', runtimeServersLog)
   Reflect.set(window, '__ORCA_WEB_CLIENT__', web)
-  const baseManagedOrcad = previousApi.runtimeEnvironments.managedOrcad
+  const baseManagedEkid = previousApi.runtimeEnvironments.managedEkid
   const runtimeEnvironments: typeof window.api.runtimeEnvironments = {
     ...previousApi.runtimeEnvironments,
     list: () => (listSettles ? Promise.resolve(saved) : new Promise<never>(() => {})),
@@ -153,8 +153,8 @@ function installApi(
       unreachable.delete(selector)
       return okStatus(selector)
     },
-    managedOrcad: baseManagedOrcad
-      ? { ...baseManagedOrcad, listPendingMigrations: async () => [] }
+    managedEkid: baseManagedEkid
+      ? { ...baseManagedEkid, listPendingMigrations: async () => [] }
       : undefined
   }
   const mobile: typeof window.api.mobile = {
@@ -196,8 +196,8 @@ function Harness({
       <SettingsSection
         id="servers"
         forceVisible
-        title="Remote Orca servers"
-        description={web ? 'Connect to a saved Orca server.' : 'Work on another machine from here.'}
+        title="Remote EpsilonKit servers"
+        description={web ? 'Connect to a saved EpsilonKit server.' : 'Work on another machine from here.'}
         fullWidthDescriptionOnNarrow
       >
         <RuntimeEnvironmentsPane

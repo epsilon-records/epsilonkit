@@ -15,8 +15,8 @@ import {
 } from './hermes-managed-plugin-session-env'
 export { HERMES_VISUALS_PROMPT_SECTION_ID }
 
-export const HERMES_PLUGIN_NAME = 'orca-status'
-export const HERMES_PLUGIN_MARKER = 'Managed by Orca. Do not edit; changes may be overwritten.'
+export const HERMES_PLUGIN_NAME = 'epsilonkit-status'
+export const HERMES_PLUGIN_MARKER = 'Managed by EpsilonKit. Do not edit; changes may be overwritten.'
 
 export const HERMES_EVENTS = [
   'on_session_start',
@@ -32,18 +32,18 @@ export const HERMES_EVENTS = [
 ] as const
 
 // Hermes emits ~500 bytes of bash save/restore per registered session env name, which overflows
-// Windows Git Bash's ~8 KiB -c limit when all 14 ORCA_* names are registered (#51914).
-// Pass only the token, CLI launcher and visuals scratch dir here; `orca` reads the rest from the session file.
+// Windows Git Bash's ~8 KiB -c limit when all 14 EPSILONKIT_* names are registered (#51914).
+// Pass only the token, CLI launcher and visuals scratch dir here; `eki` reads the rest from the session file.
 export const HERMES_SESSION_ENV_NAMES: readonly string[] = [
   ORCA_AGENT_SESSION_TOOL_TOKEN_ENV,
   'ORCA_CLI_COMMAND',
   NATIVE_CHAT_SCRATCH_DIR_ENV
 ]
 
-/** Where, under the profile's home, Orca writes each chat's tool environment, named
+/** Where, under the profile's home, EpsilonKit writes each chat's tool environment, named
  *  `<session id>.json`: outside the plugin, so removing the plugin never strips a running chat. */
 export const HERMES_SESSION_ENV_DIR = SHARED_TOOL_PROCESS_SESSION_FILES[0].dir
-/** The Hermes session ids Orca writes and the plugin reads as file names. */
+/** The Hermes session ids EpsilonKit writes and the plugin reads as file names. */
 export const HERMES_SESSION_ID_PATTERN = SHARED_TOOL_PROCESS_SESSION_ID_PATTERN
 
 export function getPluginManifest(): string {
@@ -51,8 +51,8 @@ export function getPluginManifest(): string {
     `# ${HERMES_PLUGIN_MARKER}`,
     `name: ${HERMES_PLUGIN_NAME}`,
     'version: 1.0.0',
-    'description: "Reports Hermes Agent lifecycle events to Orca and runs each Orca chat\'s tools as that chat."',
-    'author: "Orca"',
+    'description: "Reports Hermes Agent lifecycle events to EpsilonKit and runs each EpsilonKit chat\'s tools as that chat."',
+    'author: "EpsilonKit"',
     'kind: standalone',
     'provides_hooks:',
     ...HERMES_EVENTS.map((event) => `  - ${event}`),
@@ -98,14 +98,14 @@ except ImportError:
     _bound_session_value = None
 
 EVENTS = ${JSON.stringify(HERMES_EVENTS)}
-# Why: the gateway runs every chat's tools, so its own environment names no chat. Orca writes each
+# Why: the gateway runs every chat's tools, so its own environment names no chat. EpsilonKit writes each
 # chat's here, by Hermes session id; only these names go through Hermes' bash wrapper (Windows'
-# bash -c caps at ~8 KiB), and \`orca\` loads the rest from the session file before connecting.
+# bash -c caps at ~8 KiB), and \`epsilonkit\` loads the rest from the session file before connecting.
 SESSION_ENV_NAMES = ${JSON.stringify(HERMES_SESSION_ENV_NAMES)}
-# <home>/plugins/orca-status/__init__.py -> <home>/<sessions dir>
+# <home>/plugins/epsilonkit-status/__init__.py -> <home>/<sessions dir>
 SESSION_ENV_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "${HERMES_SESSION_ENV_DIR}")
 # Why: under \`plugins.isolation: host\` Hermes loads plugins in a child, so the mark name pairs the
-# served gateway pid with this writer's pid; Orca filters by served pid without reading other marks.
+# served gateway pid with this writer's pid; EpsilonKit filters by served pid without reading other marks.
 _LOADED_SUFFIX = (
     "%d-%d" % (os.getppid(), os.getpid())
     if os.environ.get("HERMES_PLUGIN_HOST_PROCESS") == "1"
@@ -204,7 +204,7 @@ def _endpoint_env(env: dict[str, str]) -> dict[str, str]:
     return env
 
 
-def _post_to_orca(payload: dict[str, Any]) -> None:
+def _post_to_epsilonkit(payload: dict[str, Any]) -> None:
     pane_env = _pane_env()
     if pane_env is None:
         return
@@ -230,7 +230,7 @@ def _post_to_orca(payload: dict[str, Any]) -> None:
         method="POST",
         headers={
             "Content-Type": "application/json",
-            "X-Orca-Agent-Hook-Token": token,
+            "X-EpsilonKit-Agent-Hook-Token": token,
         },
     )
     try:
@@ -270,7 +270,7 @@ ${buildHermesSessionEnvPythonSnippet()}
 
 def _make_hook(event_name: str) -> Callable[..., None]:
     def _hook(**kwargs: Any) -> None:
-        _post_to_orca(_payload_for_event(event_name, kwargs))
+        _post_to_epsilonkit(_payload_for_event(event_name, kwargs))
 
     return _hook
 
@@ -278,10 +278,10 @@ def _make_hook(event_name: str) -> Callable[..., None]:
 def register(ctx: Any) -> None:
     for event_name in EVENTS:
         ctx.register_hook(event_name, _make_hook(event_name))
-    # Hermes before 0.23.1 has no per-session env: its chats' tools keep no Orca identity.
+    # Hermes before 0.23.1 has no per-session env: its chats' tools keep no EpsilonKit identity.
     if not hasattr(ctx, "register_session_env"):
         return
-    # Orca reads this process's mark to know its tools get this plugin's session env, so the mark
+    # EpsilonKit reads this process's mark to know its tools get this plugin's session env, so the mark
     # exists only while the env is registered: gone before a retry, and when Hermes unloads it.
     _unmark_loaded()
     try:

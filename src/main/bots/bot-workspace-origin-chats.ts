@@ -6,7 +6,7 @@ import {
 } from '../../shared/bots/bot-activity-handed-agents'
 import type { BotChatTreeWorker } from '../../shared/bots/bot-chat-tree'
 import type { BotChatTreeExtra, BotChatTreePlaced } from '../../shared/bots/bot-chat-tree-model'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { EpsilonKitRuntimeService } from '../runtime/epsilonkit-runtime'
 
 /** Retain worker chats for search while listing their dispatches under the originating chat. */
 export function partitionWorkerChats<T extends { chatId: string }>(
@@ -38,7 +38,7 @@ export function partitionWorkerChats<T extends { chatId: string }>(
 
 /** Origin chat sessions stamped on local workspaces under the bot's home. */
 export function readLocalWorkspaceOriginChats(
-  runtime: Pick<OrcaRuntimeService, 'requireStore'>,
+  runtime: Pick<EpsilonKitRuntimeService, 'requireStore'>,
   bot: Pick<Bot, 'id'>,
   workspaceIds: ReadonlySet<string>
 ): Record<string, string> {

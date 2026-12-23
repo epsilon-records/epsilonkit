@@ -670,7 +670,7 @@ describe('batched side-effect title replay equivalence', () => {
         owner: 'omp',
         titles: [
           { rawTitle: '⠋ Pi', normalizedTitle: '⠋ Pi' },
-          { rawTitle: 'π - orca', normalizedTitle: 'π - orca' },
+          { rawTitle: 'π - epsilonkit', normalizedTitle: 'π - epsilonkit' },
           { rawTitle: '⠙ Pi', normalizedTitle: '⠙ Pi' }
         ]
       },

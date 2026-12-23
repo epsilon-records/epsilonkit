@@ -78,7 +78,7 @@ export const BotSlackAppSchema = lazyZodSchema(() =>
   z.object({ appId: z.string().min(1), teamId: z.string().min(1) })
 )
 
-/** The Linear workspace the bot takes requests in, through Orca's one shared Linear app. */
+/** The Linear workspace the bot takes requests in, through EpsilonKit's one shared Linear app. */
 export const BotLinearSchema = lazyZodSchema(() =>
   z.object({
     workspaceId: z.string().min(1),
@@ -88,7 +88,7 @@ export const BotLinearSchema = lazyZodSchema(() =>
   })
 )
 
-/** The bot answers on GitHub, in every installation of Orca's one shared GitHub app the owner's link can see but the removed ones. */
+/** The bot answers on GitHub, in every installation of EpsilonKit's one shared GitHub app the owner's link can see but the removed ones. */
 export const BotGitHubSchema = lazyZodSchema(() =>
   z.object({
     removedInstallationIds: z.array(z.string().min(1)).max(100).optional()
@@ -103,7 +103,7 @@ export const BotDiscordServerSchema = lazyZodSchema(() =>
   })
 )
 
-/** A local Telegram bot bound 1:1 to this Orca bot (contains zero secrets). */
+/** A local Telegram bot bound 1:1 to this EpsilonKit bot (contains zero secrets). */
 export const BotTelegramBotSchema = lazyZodSchema(() =>
   z.object({
     telegramBotId: z.string().regex(TELEGRAM_NUMERIC_ID_PATTERN),
@@ -177,7 +177,7 @@ export const BotSchema = lazyZodSchema(() =>
     paused: z.boolean(),
     /** An owner's override; absent, the bot's chats start like any native chat. */
     permissionMode: z.enum(AGENT_CHAT_PERMISSION_MODES).optional(),
-    /** On Default, by Home chat or group seat: the mode Orca last gave it, at creation or from the
+    /** On Default, by Home chat or group seat: the mode EpsilonKit last gave it, at creation or from the
      *  Settings default, or `picked` once it was found on another mode, picked in that chat, which it
      *  keeps until a reset to Default. A Home with no entry takes the default once; a seat with no
      *  entry follows only if already on the default, else it is `picked`. Older hosts drop it. */
@@ -190,8 +190,8 @@ export const BotSchema = lazyZodSchema(() =>
     launch: BotLaunchSchema.optional().catch(undefined),
     notifications: BotNotificationsSchema,
     members: z.array(BotMemberSchema).max(BOT_MAX_MEMBERS),
-    shares: BotSharesSchema.optional().catch(undefined), // Orca accounts and invites; members: Slack/GitHub/Linear-only
-    /** The first of slackApps, kept for readers that know one workspace (older Orcas, the phone). */
+    shares: BotSharesSchema.optional().catch(undefined), // EpsilonKit accounts and invites; members: Slack/GitHub/Linear-only
+    /** The first of slackApps, kept for readers that know one workspace (older EpsilonKits, the phone). */
     slack: BotSlackLinkSchema.nullable(),
     /** Every Slack workspace the bot is in, first one first; absent on bots saved before several. */
     slackApps: z.array(BotSlackLinkSchema).max(BOT_MAX_CONNECTOR_WORKSPACES).optional(),
@@ -217,7 +217,7 @@ export const BotSchema = lazyZodSchema(() =>
       .max(BOT_MAX_CONNECTOR_WORKSPACES)
       .optional()
       .catch(undefined),
-    /** Whether a new Slack thread's chat posts the owner's Orca messages back to it; absent is on.
+    /** Whether a new Slack thread's chat posts the owner's EpsilonKit messages back to it; absent is on.
      *  Teammates' DMs and group DMs start off whatever this says. */
     slackMirror: z.boolean().optional().catch(undefined),
     /** The bot may use the Google accounts signed in on its host, for its owner's own requests. Absent is off. */

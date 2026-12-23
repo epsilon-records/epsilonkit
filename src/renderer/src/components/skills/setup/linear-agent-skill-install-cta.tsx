@@ -134,8 +134,8 @@ function BundledLinearAgentSkillInstallCta(): React.JSX.Element {
                   ? t('auto.components.settings.AgentSkillSetupPanel.installing', 'Installing...')
                   : replacePaths
                     ? t(
-                        'auto.components.settings.AgentSkillSetupPanel.replaceWithOrcaCopy',
-                        'Replace with Orca’s'
+                        'auto.components.settings.AgentSkillSetupPanel.replaceWithEpsilonKitCopy',
+                        'Replace with EpsilonKit’s'
                       )
                     : action.kind === 'run' && action.changes
                       ? bundledSkillSetupActionLabel(action.changes, t)
@@ -169,7 +169,7 @@ function BundledLinearAgentSkillInstallCta(): React.JSX.Element {
 
 export function LinearAgentSkillInstallCta(): React.JSX.Element {
   const activeRuntime = useActiveProjectSkillRuntime()
-  // COMPAT(wsl-bridge): removed when WSL runs as an orcad host.
+  // COMPAT(wsl-bridge): removed when WSL runs as an ekid host.
   if (activeRuntime.agentRuntime?.runtime === 'wsl') {
     return <WslLinearAgentSkillInstallCta runtime={activeRuntime.agentRuntime} />
   }

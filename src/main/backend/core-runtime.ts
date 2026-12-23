@@ -1,11 +1,11 @@
 import type { BackendTerminalIpcHost } from './backend-terminal-ipc-host'
 import { getAppEnvironment } from '../../shared/app-lifecycle/app-environment'
-import { startOrcadWithHost } from '../orcad/host-lifecycle/orcad-lifecycle'
-import type { OrcadHandle, OrcadOptions } from '../orcad/serve-startup/orcad-start-contract'
+import { startEkidWithHost } from '../ekid/host-lifecycle/ekid-lifecycle'
+import type { EkidHandle, EkidOptions } from '../ekid/serve-startup/ekid-start-contract'
 import type { AutomationService } from '../automations/automation-service'
 import type { AgentHookServer } from '../agent-hooks/server/agent-hook-server'
 import type { Store } from '../persistence/loading-store/store'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { EpsilonKitRuntimeService } from '../runtime/epsilonkit-runtime'
 import type { StatsCollector } from '../stats/collector'
 import { activateBackendServices, type BackendServiceCleanup } from './service-composition'
 import { BackendCoreProfileShutdown } from './core-profile-shutdown'
@@ -20,11 +20,11 @@ export type BackendCoreHost = {
   desktopTerminal?: BackendTerminalIpcHost['desktopTerminal']
   userDataPath: string
   supervised: boolean
-  options: OrcadOptions
+  options: EkidOptions
   agentHookEnv?: 'development' | 'production'
   agentHookEndpointNamespace?: string
   installDesktopAgentStatusPublisher?(
-    runtime: OrcaRuntimeService,
+    runtime: EpsilonKitRuntimeService,
     agentHookServer: AgentHookServer,
     registerCleanup: (cleanup: BackendServiceCleanup) => void
   ): void
@@ -34,17 +34,17 @@ export type BackendCoreHost = {
   runQuitHandlers(): void
   onProgress?(stage: string): void
   exposeRuntime?(
-    runtime: OrcaRuntimeService,
+    runtime: EpsilonKitRuntimeService,
     store: Store,
     services: BackendExposedCoreServices
   ): void
 }
 
-export async function startBackendCore(host: BackendCoreHost): Promise<OrcadHandle> {
+export async function startBackendCore(host: BackendCoreHost): Promise<EkidHandle> {
   const { userDataPath } = host
   let closeObservability = (): Promise<void> => Promise.resolve()
   const profileShutdown = new BackendCoreProfileShutdown()
-  const { readiness, instance, stop } = await startOrcadWithHost(
+  const { readiness, instance, stop } = await startEkidWithHost(
     userDataPath,
     (registerCleanup) =>
       activateBackendServices({

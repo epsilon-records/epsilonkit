@@ -9,7 +9,7 @@ import {
 } from '../../../../shared/workspace/identity/workspace-scope'
 import { splitWorktreeId } from '../../../../shared/worktree/id'
 import type { WorktreeSortOrderUpdate } from '../../../../shared/worktree/metadata/sort-order-update'
-import { stripOrcaProvenanceMetaUpdates } from '../../../workspaces/removal/worktree-removal-safety'
+import { stripEpsilonKitProvenanceMetaUpdates } from '../../../workspaces/removal/worktree-removal-safety'
 import { isRemovedFolderWorkspaceInstance } from '../../../workspaces/catalog/folder-workspace-meta-presence'
 import { worktreeRowTarget } from '../../../persistence/host-qualified-worktree-meta'
 import {
@@ -177,7 +177,7 @@ export async function updateRuntimeManagedWorktreeMetadata(args: {
       )
     }
   }
-  const metadataUpdates = stripOrcaProvenanceMetaUpdates(persisted)
+  const metadataUpdates = stripEpsilonKitProvenanceMetaUpdates(persisted)
   if (handedOverBotOwner) {
     const { installationId, botId } = handedOverBotOwner
     metadataUpdates.botOwner = { installationId, botId, how: 'handed-over' }

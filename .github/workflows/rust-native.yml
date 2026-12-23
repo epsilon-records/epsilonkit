@@ -8,8 +8,8 @@ on:
       - 'native/**/Cargo.lock'
       - 'native/**/.cargo/**'
       - 'config/scripts/native-build/rust-clippy.mjs'
-      - 'config/scripts/native-build/build-orca-sidecar.mjs'
-      - 'config/scripts/native-build/build-orca-terminal-host.mjs'
+      - 'config/scripts/native-build/build-epsilonkit-sidecar.mjs'
+      - 'config/scripts/native-build/build-epsilonkit-terminal-host.mjs'
       - 'config/scripts/native-build/rust-binary-build.mjs'
       - 'config/scripts/native-build/rustup-target.mjs'
       - 'src/main/pty/rust-pty-host/**'
@@ -22,8 +22,8 @@ on:
       - 'native/**/Cargo.lock'
       - 'native/**/.cargo/**'
       - 'config/scripts/native-build/rust-clippy.mjs'
-      - 'config/scripts/native-build/build-orca-sidecar.mjs'
-      - 'config/scripts/native-build/build-orca-terminal-host.mjs'
+      - 'config/scripts/native-build/build-epsilonkit-sidecar.mjs'
+      - 'config/scripts/native-build/build-epsilonkit-terminal-host.mjs'
       - 'config/scripts/native-build/rust-binary-build.mjs'
       - 'config/scripts/native-build/rustup-target.mjs'
       - 'src/main/pty/rust-pty-host/**'
@@ -68,8 +68,8 @@ jobs:
             ~/.cargo/registry/index
             ~/.cargo/registry/cache
             ~/.cargo/git/db
-            native/orca-sidecar/target
-            native/orca-terminal-host/target
+            native/epsilonkit-sidecar/target
+            native/epsilonkit-terminal-host/target
             .build/rust-checks
           key: rust-native-${{ runner.os }}-${{ runner.arch }}-${{ steps.compiler.outputs.id }}-${{ hashFiles('native/**/Cargo.lock') }}
           # Only PRs reuse an older lockfile so main never republishes obsolete dependencies.
@@ -82,10 +82,10 @@ jobs:
           CARGO_PROFILE_DEV_DEBUG: '0'
           CARGO_PROFILE_TEST_DEBUG: '0'
         run: node config/scripts/native-build/rust-clippy.mjs --require-toolchain --test
-      - name: Build release orca-sidecar binary
-        run: node config/scripts/native-build/build-orca-sidecar.mjs
-      - name: Build release orca-terminal-host binary
-        run: node config/scripts/native-build/build-orca-terminal-host.mjs
+      - name: Build release epsilonkit-sidecar binary
+        run: node config/scripts/native-build/build-epsilonkit-sidecar.mjs
+      - name: Build release epsilonkit-terminal-host binary
+        run: node config/scripts/native-build/build-epsilonkit-terminal-host.mjs
       - wait: rust-checks
       - name: Trim local crates and check Cargo cache size
         id: trim
@@ -109,7 +109,7 @@ jobs:
               cargo clean "${args[@]}" --package "$package" "${flags[@]}"
             done
           done
-          paths=(.build/rust-checks native/orca-{sidecar,terminal-host}/target "$HOME"/.cargo/registry/{index,cache})
+          paths=(.build/rust-checks native/epsilonkit-{sidecar,terminal-host}/target "$HOME"/.cargo/registry/{index,cache})
           if [[ -d "$HOME/.cargo/git/db" ]]; then paths+=("$HOME/.cargo/git/db"); fi
           kib=$(du -sk "${paths[@]}" | awk '{n += $1} END {print n}')
           echo "Rust cache inputs: $kib KiB"

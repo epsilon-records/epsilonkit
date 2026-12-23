@@ -171,7 +171,7 @@ export function createSecondaryWindowShortcutRouter(
     if (decision === 'consume') {
       return true
     }
-    // Why here, as in main's router: only a global plugin command (hasActiveWorktree=false) replaces what Orca would run.
+    // Why here, as in main's router: only a global plugin command (hasActiveWorktree=false) replaces what EpsilonKit would run.
     const pluginCommand = findPluginCommandForKeybinding(
       state.pluginCommands,
       input,

@@ -1,5 +1,5 @@
 /*
- * orca-worktree-cow-clone: copy-on-write worktree & directory clone helper.
+ * epsilonkit-worktree-cow-clone: copy-on-write worktree & directory clone helper.
  *
  * Subcommands:
  *   probe <srcPath> <dstParentDir>
@@ -178,7 +178,7 @@ static int rm_tree_at(int parent_fd, const char *name) {
 
 static void rollback_stage_dir(const char *stage_path) {
   if (rm_tree_at(AT_FDCWD, stage_path) != 0) {
-    fprintf(stderr, "orca-worktree-cow-clone: failed to remove stage dir %s\n", stage_path);
+    fprintf(stderr, "epsilonkit-worktree-cow-clone: failed to remove stage dir %s\n", stage_path);
   }
 }
 

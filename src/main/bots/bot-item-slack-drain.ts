@@ -141,7 +141,7 @@ export class BotItemSlackDrain {
       if (!this.isEnabled()) {
         const hostId = await this.deps.hostId()
         if (hostId && !this.rt.stale(epoch, signal)) {
-          await store.retireSlackIntents({ hostId, all: true }, 'continue_in_orca', this.rt.now())
+          await store.retireSlackIntents({ hostId, all: true }, 'continue_in_epsilonkit', this.rt.now())
         }
       } else {
         await reconcileUnlinkedOpenIntents({ rt: this.rt, store, epoch, signal })
@@ -210,7 +210,7 @@ export class BotItemSlackDrain {
           }
         })
 
-  /** Host opted out: retire all open intents for this host with `continue_in_orca` and flush now. */
+  /** Host opted out: retire all open intents for this host with `continue_in_epsilonkit` and flush now. */
   onDisabled = (): Promise<void> =>
     this.guarded(async (epoch, signal) => {
       const [hostId, store] = await Promise.all([this.deps.hostId(), this.deps.existingStore()])
@@ -218,7 +218,7 @@ export class BotItemSlackDrain {
         return
       }
       if (
-        (await store.retireSlackIntents({ hostId, all: true }, 'continue_in_orca', this.rt.now())) >
+        (await store.retireSlackIntents({ hostId, all: true }, 'continue_in_epsilonkit', this.rt.now())) >
           0 &&
         !this.rt.stale(epoch, signal)
       ) {

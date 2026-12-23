@@ -20,16 +20,16 @@ import {
 import { isLegacyRepoForExternalWorktreeVisibility } from './external-worktree-visibility'
 import { shouldShowWorktree } from './worktree-visibility-resolution'
 import type { GlobalSettings } from '../../settings/global-settings-types'
-import type { OrcaWorkspaceLayout } from '../paths/orca-workspace-layout'
+import type { EpsilonKitWorkspaceLayout } from '../paths/epsilonkit-workspace-layout'
 import type { Repo } from '../../repository/repo-types'
 import type { WorktreeMeta } from '../meta-types'
 import type { DetectedWorktree, Worktree, WorktreeOwnership } from '../types'
 
-export function buildKnownOrcaWorkspaceLayouts(
+export function buildKnownEpsilonKitWorkspaceLayouts(
   settings: Pick<GlobalSettings, 'workspaceDir' | 'nestWorkspaces' | 'workspaceDirHistory'>,
   repo?: Pick<Repo, 'path' | 'connectionId' | 'worktreeBasePath'>
-): OrcaWorkspaceLayout[] {
-  const layouts: OrcaWorkspaceLayout[] = []
+): EpsilonKitWorkspaceLayout[] {
+  const layouts: EpsilonKitWorkspaceLayout[] = []
   for (const basePath of resolveConfiguredWorktreeBasePaths(repo)) {
     layouts.push({ path: basePath, nestWorkspaces: settings.nestWorkspaces })
   }
@@ -66,8 +66,8 @@ export function buildKnownOrcaWorkspaceLayouts(
 }
 
 function appendWorkspaceLayouts(
-  target: OrcaWorkspaceLayout[],
-  source: readonly OrcaWorkspaceLayout[]
+  target: EpsilonKitWorkspaceLayout[],
+  source: readonly EpsilonKitWorkspaceLayout[]
 ): void {
   // Persisted workspace history can exceed the argument limit of push(...source).
   for (const layout of source) {
@@ -85,7 +85,7 @@ function shouldIncludeWorkspaceLayout(
 function buildWslWorkspaceLayouts(
   repoPath: string,
   settings: Pick<GlobalSettings, 'nestWorkspaces' | 'workspaceDirHistory'>
-): OrcaWorkspaceLayout[] {
+): EpsilonKitWorkspaceLayout[] {
   const parsed = parseWslUncPath(repoPath)
   if (!parsed) {
     return []
@@ -95,7 +95,7 @@ function buildWslWorkspaceLayouts(
   if (!linuxHome) {
     return []
   }
-  const root = `//wsl.localhost/${parsed.distro}${linuxHome}/orca/workspaces`
+  const root = `//wsl.localhost/${parsed.distro}${linuxHome}/epsilonkit/workspaces`
   const historicalModes = (settings.workspaceDirHistory ?? []).map(
     (layout) => layout.nestWorkspaces
   )
@@ -107,15 +107,15 @@ export function classifyWorktreeOwnership(args: {
   repo: Pick<Repo, 'path' | 'worktreeBasePath'>
   worktree: Pick<Worktree, 'path' | 'isMainWorktree'>
   meta?: WorktreeMeta
-  hasStrongOrcaMeta?: boolean
+  hasStrongEpsilonKitMeta?: boolean
   settings: Pick<GlobalSettings, 'workspaceDir' | 'nestWorkspaces' | 'workspaceDirHistory'>
-  knownOrcaLayouts: OrcaWorkspaceLayout[]
+  knownEpsilonKitLayouts: EpsilonKitWorkspaceLayout[]
   agentScratchWorktreePathMatcher?: AgentScratchWorktreePathMatcher
   worktreeVisibilitySourceMatcher?: WorktreeVisibilitySourceMatcher
   visibilitySource?: ReturnType<WorktreeVisibilitySourceMatcher>
 }): WorktreeOwnership {
-  if (args.hasStrongOrcaMeta ?? hasStrongOrcaMetadata(args.meta)) {
-    return 'orca-managed'
+  if (args.hasStrongEpsilonKitMeta ?? hasStrongEpsilonKitMetadata(args.meta)) {
+    return 'epsilonkit-managed'
   }
 
   const visibilitySource =
@@ -141,12 +141,12 @@ export function classifyWorktreeOwnership(args: {
     }
   }
 
-  if (isUnderFlatOrUntrustedOrcaRoot(args.worktree.path, args.knownOrcaLayouts)) {
+  if (isUnderFlatOrUntrustedEpsilonKitRoot(args.worktree.path, args.knownEpsilonKitLayouts)) {
     return 'unknown-legacy'
   }
 
-  if (canClassifyAsExternal(args.worktree.path, args.knownOrcaLayouts)) {
-    // An Orca-shaped path alone cannot prove creation; users can git worktree add there.
+  if (canClassifyAsExternal(args.worktree.path, args.knownEpsilonKitLayouts)) {
+    // An EpsilonKit-shaped path alone cannot prove creation; users can git worktree add there.
     return 'external'
   }
 
@@ -161,7 +161,7 @@ export function toDetectedWorktree(args: {
     GlobalSettings,
     'workspaceDir' | 'nestWorkspaces' | 'workspaceDirHistory' | 'worktreeVisibilityDefaults'
   >
-  knownOrcaLayouts: OrcaWorkspaceLayout[]
+  knownEpsilonKitLayouts: EpsilonKitWorkspaceLayout[]
   isLegacyRepoForVisibility?: boolean
   agentScratchWorktreePathMatcher?: AgentScratchWorktreePathMatcher
   worktreeVisibilitySourceMatcher?: WorktreeVisibilitySourceMatcher
@@ -179,7 +179,7 @@ export function toDetectedWorktree(args: {
     worktree: args.worktree,
     meta: args.meta,
     settings: args.settings,
-    knownOrcaLayouts: args.knownOrcaLayouts,
+    knownEpsilonKitLayouts: args.knownEpsilonKitLayouts,
     agentScratchWorktreePathMatcher: args.agentScratchWorktreePathMatcher,
     visibilitySource
   })
@@ -214,7 +214,7 @@ export function applyMetadataFallbackVisibility(detected: DetectedWorktree): Det
   return {
     ...detected,
     visible: true,
-    ownership: detected.ownership === 'orca-managed' ? 'orca-managed' : 'unknown-legacy'
+    ownership: detected.ownership === 'epsilonkit-managed' ? 'epsilonkit-managed' : 'unknown-legacy'
   }
 }
 
@@ -224,10 +224,10 @@ export function areRuntimePathsEqual(leftPath: string, rightPath: string): boole
   )
 }
 
-export function hasStrongOrcaMetadata(meta: WorktreeMeta | undefined): boolean {
+export function hasStrongEpsilonKitMetadata(meta: WorktreeMeta | undefined): boolean {
   return Boolean(
-    meta?.orcaCreatedAt ||
-    meta?.orcaCreationWorkspaceLayout ||
+    meta?.epsilonkitCreatedAt ||
+    meta?.epsilonkitCreationWorkspaceLayout ||
     meta?.createdAt ||
     meta?.createdWithAgent ||
     meta?.pushTarget ||
@@ -237,11 +237,11 @@ export function hasStrongOrcaMetadata(meta: WorktreeMeta | undefined): boolean {
   )
 }
 
-function isUnderFlatOrUntrustedOrcaRoot(
+function isUnderFlatOrUntrustedEpsilonKitRoot(
   worktreePath: string,
-  knownOrcaLayouts: OrcaWorkspaceLayout[]
+  knownEpsilonKitLayouts: EpsilonKitWorkspaceLayout[]
 ): boolean {
-  for (const layout of knownOrcaLayouts) {
+  for (const layout of knownEpsilonKitLayouts) {
     const relative = relativePathInsideRoot(layout.path, worktreePath)
     if (relative === null) {
       continue
@@ -255,12 +255,12 @@ function isUnderFlatOrUntrustedOrcaRoot(
 
 function canClassifyAsExternal(
   worktreePath: string,
-  knownOrcaLayouts: OrcaWorkspaceLayout[]
+  knownEpsilonKitLayouts: EpsilonKitWorkspaceLayout[]
 ): boolean {
-  if (knownOrcaLayouts.length === 0) {
+  if (knownEpsilonKitLayouts.length === 0) {
     return false
   }
-  for (const layout of knownOrcaLayouts) {
+  for (const layout of knownEpsilonKitLayouts) {
     const relative = relativePathInsideRoot(layout.path, worktreePath)
     if (relative === null) {
       continue

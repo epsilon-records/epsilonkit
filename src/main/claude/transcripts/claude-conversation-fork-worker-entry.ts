@@ -19,7 +19,7 @@ import {
   signalHostedUtilityWorkerLoaded
 } from '../../worker-threads/worker-send-ledger'
 
-installWorkerSendLedger('orca-claude-rewind-transcript')
+installWorkerSendLedger('epsilonkit-claude-rewind-transcript')
 
 export type ClaudeConversationForkWork = {
   sourcePath: string

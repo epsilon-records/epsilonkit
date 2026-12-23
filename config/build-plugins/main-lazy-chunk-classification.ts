@@ -65,7 +65,7 @@ export const MAIN_LAZY_DOMAIN_RULES: readonly { chunk: string; pattern: RegExp }
   {
     chunk: `${PACKED_LAZY_CHUNK_PREFIX}remote`,
     pattern:
-      /\/src\/(?:main|shared)\/(?:ssh|wsl|orcad|managed-server|remote-runtime|mobile|ports|serve)\//
+      /\/src\/(?:main|shared)\/(?:ssh|wsl|ekid|managed-server|remote-runtime|mobile|ports|serve)\//
   },
   {
     chunk: `${PACKED_LAZY_CHUNK_PREFIX}workspace`,

@@ -54,7 +54,7 @@ export const WORKTREE_REMOVE_BRANCH_POLICY_RUNTIME_CAPABILITY =
 // strip it and stop the caller's own terminal before replying (#47665).
 export const WORKTREE_REMOVE_REPLY_BEFORE_CALLER_STOP_RUNTIME_CAPABILITY =
   'worktree.remove-reply-before-caller-stop.v1' as const
-// A failed running archive hook blocks deletion. This does not prove a hook was found: unreadable SSH orca.yaml is indistinguishable from absence (#20196).
+// A failed running archive hook blocks deletion. This does not prove a hook was found: unreadable SSH epsilonkit.yaml is indistinguishable from absence (#20196).
 // Advertise the gate so callers need not risk their checkout by probing a failure (#19334).
 export const WORKTREE_ARCHIVE_FAILURE_BLOCKING_RUNTIME_CAPABILITY =
   'worktree.archive-failure-blocking.v1' as const
@@ -73,7 +73,7 @@ export const WORKTREE_CLIENT_AUTOMATION_PROVENANCE_RUNTIME_CAPABILITY =
 export const WORKTREE_CREATE_AGENT_OPTIONS_RUNTIME_CAPABILITY =
   'worktree.create-agent-options.v1' as const
 
-// Hosts that save a parent from another Orca store; older hosts strip `crossStoreParent` and write no link.
+// Hosts that save a parent from another EpsilonKit store; older hosts strip `crossStoreParent` and write no link.
 export const WORKTREE_CROSS_STORE_LINEAGE_RUNTIME_CAPABILITY =
   'worktree.lineage.crossMachine' as const
 
@@ -88,7 +88,7 @@ export function assertCrossStoreLineageSupported(
 ): void {
   if (!supportsCrossStoreLineage(capabilities)) {
     throw new Error(
-      `Update Orca on ${hostLabel} to nest workspaces under a parent on another machine. Nothing was changed.`
+      `Update EpsilonKit on ${hostLabel} to nest workspaces under a parent on another machine. Nothing was changed.`
     )
   }
 }
@@ -108,7 +108,7 @@ export function assertFolderParentSetSupported(
 ): void {
   if (!supportsFolderParent(capabilities)) {
     throw new Error(
-      `Update Orca on ${hostLabel} to attach a worktree to a folder workspace. Nothing was changed.`
+      `Update EpsilonKit on ${hostLabel} to attach a worktree to a folder workspace. Nothing was changed.`
     )
   }
 }

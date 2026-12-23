@@ -7,7 +7,7 @@ import type { RepoHostTarget } from '../../../../shared/repository/repo-host-ide
 import {
   removeRepoFromHostWorkspaceSessions,
   removeRepoFromWorkspaceSession
-} from '../../../orca-profiles/project-transfer/profile-project-session-state'
+} from '../../../epsilonkit-profiles/project-transfer/profile-project-session-state'
 import {
   getRepoExecutionHostId,
   parseExecutionHostId,
@@ -33,7 +33,7 @@ import {
   mayBeWslMovedRepo
 } from '../../moving-wsl-projects/desktop-state/wsl-moved-chat-record-lookup'
 import { isWslMoveProjectSessionFrozen } from '../../moving-wsl-projects/quiescence/wsl-move-scope-guard'
-import { dropOrcadTerminalRestoreHintsForWorktrees } from '../../migrating-orcad-catalog/terminal-history/orcad-terminal-restore-hint-store'
+import { dropEkidTerminalRestoreHintsForWorktrees } from '../../migrating-ekid-catalog/terminal-history/ekid-terminal-restore-hint-store'
 import { getRepoIdFromWorktreeId } from '../../../../shared/worktree/id'
 import {
   applyNewWindowsDriveProjectDefault,
@@ -238,8 +238,8 @@ export class RepoLifecycleOperations {
 }
 
 function dropRepoRestoreHints(owner: RepoLifecycleOperations, repoId: string): void {
-  dropOrcadTerminalRestoreHintsForWorktrees(
-    owner[repoLifecycleOperationsContext].runtime.orcadTerminalRestoreHints,
+  dropEkidTerminalRestoreHintsForWorktrees(
+    owner[repoLifecycleOperationsContext].runtime.ekidTerminalRestoreHints,
     (worktreeId) => getRepoIdFromWorktreeId(worktreeId) === repoId
   )
 }

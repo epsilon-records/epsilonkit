@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { ORCA_CLOUD_TELEGRAM_CONNECTOR_FLAG } from '../../shared/orca-profiles/orca-cloud-capabilities'
-import { createDefaultLocalOrcaProfile } from '../../shared/orca-profiles/orca-profiles'
+import { ORCA_CLOUD_TELEGRAM_CONNECTOR_FLAG } from '../../shared/epsilonkit-profiles/epsilonkit-cloud-capabilities'
+import { createDefaultLocalEpsilonKitProfile } from '../../shared/epsilonkit-profiles/epsilonkit-profiles'
 import {
   initializeActiveTeamProfile,
   observeActiveTeamSession
-} from '../orca-profiles/cloud-auth/active-team-capabilities'
+} from '../epsilonkit-profiles/cloud-auth/active-team-capabilities'
 import {
   isTelegramConnectorEnabled,
   onTelegramConnectorSwitched,
@@ -17,7 +17,7 @@ const identity = {
   email: 'tester@example.test',
   linkedAt: 1
 }
-const profile = { ...createDefaultLocalOrcaProfile(1), cloud: identity }
+const profile = { ...createDefaultLocalEpsilonKitProfile(1), cloud: identity }
 
 /** `null` signs out; `undefined` signs in without the flag. */
 async function setFlag(flagValue: boolean | null | undefined): Promise<void> {
@@ -30,7 +30,7 @@ async function setFlag(flagValue: boolean | null | undefined): Promise<void> {
     identity,
     capabilities: { flags, refreshedAt: 1 }
   }
-  observeActiveTeamSession('/orca', profile.id, flagValue === null ? undefined : session)
+  observeActiveTeamSession('/epsilonkit', profile.id, flagValue === null ? undefined : session)
   await Promise.resolve()
 }
 
@@ -40,7 +40,7 @@ describe('telegram-switch', () => {
   beforeEach(() => {
     prevEnv = process.env.ORCA_TELEGRAM_CONNECTOR
     delete process.env.ORCA_TELEGRAM_CONNECTOR
-    initializeActiveTeamProfile('/orca', profile)
+    initializeActiveTeamProfile('/epsilonkit', profile)
   })
 
   afterEach(async () => {

@@ -1,20 +1,52 @@
 // Chinese phrase fixes from high-visibility UI audit round 5.
 export const ZH_PHRASE_FIXES_ROUND5 = [
-  { pattern: /Orca集成开发环境/g, replacement: 'Orca IDE', whenEnIncludes: 'Orca IDE' },
-  { pattern: /Orca第一/g, replacement: 'Orca 优先', whenEnIncludes: 'Orca first' },
-  { pattern: /Orca移动/g, replacement: 'Orca Mobile', whenEnIncludes: 'Orca Mobile' },
-  { pattern: /Orca标志/g, replacement: 'Orca 标志', whenEnIncludes: 'Orca logo' },
-  { pattern: /喜欢Orca/g, replacement: '喜欢 Orca', whenEnIncludes: 'Enjoying Orca' },
-  { pattern: /认识Orca/g, replacement: '了解 Orca', whenEnIncludes: 'Get to know Orca' },
-  { pattern: /支持Orca/g, replacement: '支持 Orca', whenEnIncludes: 'Support Orca' },
-  { pattern: /展开Orca/g, replacement: '展开 Orca', whenEnIncludes: 'Expand Orca' },
-  { pattern: /来自Orca/g, replacement: '来自 Orca', whenEnIncludes: 'from Orca' },
   {
-    pattern: /正在重新启动Orca/g,
-    replacement: '正在重启 Orca',
-    whenEnIncludes: 'Restarting Orca'
+    pattern: /EpsilonKit集成开发环境/g,
+    replacement: 'EpsilonKit IDE',
+    whenEnIncludes: 'EpsilonKit IDE'
   },
-  { pattern: /Orca([\u4e00-\u9fff])/g, replacement: 'Orca $1', whenEnIncludes: 'Orca' },
+  {
+    pattern: /EpsilonKit第一/g,
+    replacement: 'EpsilonKit 优先',
+    whenEnIncludes: 'EpsilonKit first'
+  },
+  {
+    pattern: /EpsilonKit移动/g,
+    replacement: 'EpsilonKit Mobile',
+    whenEnIncludes: 'EpsilonKit Mobile'
+  },
+  { pattern: /EpsilonKit标志/g, replacement: 'EpsilonKit 标志', whenEnIncludes: 'EpsilonKit logo' },
+  {
+    pattern: /喜欢EpsilonKit/g,
+    replacement: '喜欢 EpsilonKit',
+    whenEnIncludes: 'Enjoying EpsilonKit'
+  },
+  {
+    pattern: /认识EpsilonKit/g,
+    replacement: '了解 EpsilonKit',
+    whenEnIncludes: 'Get to know EpsilonKit'
+  },
+  {
+    pattern: /支持EpsilonKit/g,
+    replacement: '支持 EpsilonKit',
+    whenEnIncludes: 'Support EpsilonKit'
+  },
+  {
+    pattern: /展开EpsilonKit/g,
+    replacement: '展开 EpsilonKit',
+    whenEnIncludes: 'Expand EpsilonKit'
+  },
+  { pattern: /来自EpsilonKit/g, replacement: '来自 EpsilonKit', whenEnIncludes: 'from EpsilonKit' },
+  {
+    pattern: /正在重新启动EpsilonKit/g,
+    replacement: '正在重启 EpsilonKit',
+    whenEnIncludes: 'Restarting EpsilonKit'
+  },
+  {
+    pattern: /EpsilonKit([\u4e00-\u9fff])/g,
+    replacement: 'EpsilonKit $1',
+    whenEnIncludes: 'EpsilonKit'
+  },
   { pattern: /Linear([\u4e00-\u9fff])/g, replacement: 'Linear $1', whenEnIncludes: 'Linear' },
   { pattern: /Codex([\u4e00-\u9fff])/g, replacement: 'Codex $1', whenEnIncludes: 'Codex' },
   { pattern: /Claude([\u4e00-\u9fff])/g, replacement: 'Claude $1', whenEnIncludes: 'Claude' },
@@ -49,8 +81,8 @@ export const ZH_PHRASE_FIXES_ROUND5 = [
     whenEnIncludes: 'actionable issues'
   },
   {
-    pattern: /显示 Orca 移动按钮/g,
-    replacement: '显示 Orca Mobile 按钮',
-    whenEnIncludes: 'Show Orca Mobile Button'
+    pattern: /显示 EpsilonKit 移动按钮/g,
+    replacement: '显示 EpsilonKit Mobile 按钮',
+    whenEnIncludes: 'Show EpsilonKit Mobile Button'
   }
 ]

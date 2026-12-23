@@ -38,9 +38,9 @@ export function ensureWindowsRendererRuntimeFiles(isServeMode: boolean): boolean
     return true
   }
   const message =
-    `Orca's installation is incomplete: ${fileName} is missing, empty, or in use. ` +
-    'If Orca is updating, wait for the installer to finish, then open Orca again. ' +
-    'Otherwise, reinstall Orca.'
+    `EpsilonKit's installation is incomplete: ${fileName} is missing, empty, or in use. ` +
+    'If EpsilonKit is updating, wait for the installer to finish, then open EpsilonKit again. ' +
+    'Otherwise, reinstall EpsilonKit.'
   console.error(`[startup] ${message}`)
   handleMainProcessPreflightFailure(new Error(message))
   return false

@@ -124,18 +124,18 @@ function updatePassthrough(
     : { ...config, terminal: { ...terminal, client_env_passthrough: next } }
 }
 
-function addOrcaPassthrough(config: HermesConfig): HermesConfig {
+function addEpsilonKitPassthrough(config: HermesConfig): HermesConfig {
   return updatePassthrough(config, (names) => [
     ...names,
     ...HERMES_CLIENT_ENV_PASSTHROUGH.filter((name) => !names.includes(name))
   ])
 }
 
-export function installOrcaStatusConfig(config: HermesConfig): HermesConfig {
-  return addOrcaPassthrough(enablePlugin(config))
+export function installEpsilonKitStatusConfig(config: HermesConfig): HermesConfig {
+  return addEpsilonKitPassthrough(enablePlugin(config))
 }
 
-export function removeOrcaStatusConfig(config: HermesConfig): HermesConfig {
+export function removeEpsilonKitStatusConfig(config: HermesConfig): HermesConfig {
   return updatePassthrough(disablePlugin(config), (names) =>
     names.filter((name) => !HERMES_CLIENT_ENV_PASSTHROUGH.includes(name))
   )
@@ -166,12 +166,12 @@ function updateWithPluginFallback(
   return next.content === null ? updateConfigContent(content, pluginOnly) : next
 }
 
-export function installOrcaStatusContent(content: string | null) {
-  return updateWithPluginFallback(content, installOrcaStatusConfig, enablePlugin)
+export function installEpsilonKitStatusContent(content: string | null) {
+  return updateWithPluginFallback(content, installEpsilonKitStatusConfig, enablePlugin)
 }
 
-export function removeOrcaStatusContent(content: string | null) {
-  return updateWithPluginFallback(content, removeOrcaStatusConfig, disablePlugin)
+export function removeEpsilonKitStatusContent(content: string | null) {
+  return updateWithPluginFallback(content, removeEpsilonKitStatusConfig, disablePlugin)
 }
 
 export function getConfigEnablement(config: HermesConfig): {
@@ -197,9 +197,9 @@ export function getConfigEnablement(config: HermesConfig): {
   }
 }
 
-/** A named profile's passthrough, refreshed only while the user keeps orca-status enabled there; a
+/** A named profile's passthrough, refreshed only while the user keeps epsilonkit-status enabled there; a
  *  profile Hermes runs (`wanted`) also gets it enabled unless the user disabled it. Null skips the profile. */
-export function refreshProfileOrcaStatusContent(
+export function refreshProfileEpsilonKitStatusContent(
   content: string | null,
   wanted: boolean
 ): { content: string | null } {
@@ -212,6 +212,6 @@ export function refreshProfileOrcaStatusContent(
     return { content: null }
   }
   return wanted
-    ? installOrcaStatusContent(content)
-    : updateConfigContent(content, addOrcaPassthrough)
+    ? installEpsilonKitStatusContent(content)
+    : updateConfigContent(content, addEpsilonKitPassthrough)
 }

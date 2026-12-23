@@ -1,4 +1,4 @@
-// CLI wiring for `orca bot reply --file`: timeout, payload, max-files check, and cloud redirect.
+// CLI wiring for `eki bot reply --file`: timeout, payload, max-files check, and cloud redirect.
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -20,7 +20,7 @@ describe('bot reply --file CLI wiring', () => {
   let logs: string[]
 
   beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), 'orca-bot-reply-files-'))
+    dir = mkdtempSync(join(tmpdir(), 'epsilonkit-bot-reply-files-'))
     logs = []
     vi.stubEnv('ORCA_AGENT_SESSION_ID', SESSION_ID)
     vi.stubEnv('ORCA_PANE_KEY', undefined)

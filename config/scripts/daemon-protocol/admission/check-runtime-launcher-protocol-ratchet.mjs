@@ -10,24 +10,24 @@ import {
   parseDaemonProtocolFacts
 } from '../schema-facts/daemon-protocol-facts.mjs'
 
-/** Files that decide which runtime executable launches orcad or the terminal daemon. */
+/** Files that decide which runtime executable launches ekid or the terminal daemon. */
 export const RUNTIME_LAUNCHER_PATHS = [
-  // orcad handoff to its bundled runtime, and the pinned runtimes it can hand off to.
-  'src/main/orcad/runtime-launch/orcad-bundled-runtime.ts',
-  'src/main/orcad/launcher.ts',
-  'config/scripts/orcad-distribution/server-bundle/orcad-entry-build.mjs',
-  'config/scripts/orcad-distribution/server-bundle/orcad-node-javascript.mjs',
+  // ekid handoff to its bundled runtime, and the pinned runtimes it can hand off to.
+  'src/main/ekid/runtime-launch/ekid-bundled-runtime.ts',
+  'src/main/ekid/launcher.ts',
+  'config/scripts/ekid-distribution/server-bundle/ekid-entry-build.mjs',
+  'config/scripts/ekid-distribution/server-bundle/ekid-node-javascript.mjs',
   'src/shared/node-runtime/node-runtime-pin.ts',
   'src/main/node-runtime/pinned-runtime-materializer.ts',
   'src/main/node-runtime/runtime-archive-download.ts',
-  'src/main/managed-server/install/orcad-remote-node-runtime.ts',
-  // orcad slot layout: which runtime file a packaged slot carries.
-  'src/shared/remote-runtime/orcad-distribution/orcad-artifacts.ts',
-  'config/scripts/orcad-distribution/server-bundle/build-orcad.mjs',
-  'config/scripts/orcad-distribution/prebuilds/build-orcad-node.mjs',
-  'config/scripts/orcad-distribution/template/build-orcad-template.mjs',
+  'src/main/managed-server/install/ekid-remote-node-runtime.ts',
+  // ekid slot layout: which runtime file a packaged slot carries.
+  'src/shared/remote-runtime/ekid-distribution/ekid-artifacts.ts',
+  'config/scripts/ekid-distribution/server-bundle/build-ekid.mjs',
+  'config/scripts/ekid-distribution/prebuilds/build-ekid-node.mjs',
+  'config/scripts/ekid-distribution/template/build-ekid-template.mjs',
   // Remote slot runtime selection.
-  'src/main/managed-server/install/orcad-remote-runtime.ts',
+  'src/main/managed-server/install/ekid-remote-runtime.ts',
   // Terminal daemon host launch: which executable the daemon child is forked from.
   'src/main/daemon/launch/daemon-launched-child.ts',
   'src/main/daemon/launch/daemon-launched-child-spawn.ts',

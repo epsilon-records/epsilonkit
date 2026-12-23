@@ -1,6 +1,6 @@
 // One event in an item's Activity as its card: the sentence, its actor first, heads it (each locale's
 // words are written around the actor); a status note and an edit's before and after go in its body.
-// Orca's own events stay one muted line on the rail, with no card.
+// EpsilonKit's own events stay one muted line on the rail, with no card.
 import { useContext, useState } from 'react'
 import {
   AlarmClock,
@@ -280,8 +280,8 @@ function EventIcon({ event }: { event: BotItemEvent }): React.JSX.Element | null
   }
 }
 
-/** Orca's own event: its glyph on the rail, the sentence and the time on one muted line. */
-function OrcaEventRow({
+/** EpsilonKit's own event: its glyph on the rail, the sentence and the time on one muted line. */
+function EpsilonKitEventRow({
   event,
   sentence
 }: {
@@ -329,14 +329,14 @@ export function BotItemEventCard({
 }): React.JSX.Element | null {
   const t = useTranslate()
   const botNames = useContext(BotItemBotNamesContext)
-  const viewerAccountId = useAppStoreKey('orcaProfileAuthStatus', (s) => s?.cloud?.userId)
+  const viewerAccountId = useAppStoreKey('epsilonkitProfileAuthStatus', (s) => s?.cloud?.userId)
   // The Activity list leaves out a wait's end it can't read.
   if (event.kind === 'wait_ended' && !itemWaitEnded(event.data)) {
     return null
   }
   const name =
     otherBotName(event, item, botNames) ?? botItemActorName(event, item, t, bot, viewerAccountId)
-  const orca = !showsBotItemSenderHeader(event.actor)
+  const epsilonkit = !showsBotItemSenderHeader(event.actor)
   const card = {
     avatar: <BotItemActorAvatar bot={bot} actor={event.actor} name={name} />,
     name,
@@ -344,9 +344,9 @@ export function BotItemEventCard({
     at: event.at,
     quiet: true
   }
-  const sentence = <EventBody bot={bot} actorName={name} event={event} statusGlyph={!orca} />
-  if (orca) {
-    return <OrcaEventRow event={event} sentence={sentence} />
+  const sentence = <EventBody bot={bot} actorName={name} event={event} statusGlyph={!epsilonkit} />
+  if (epsilonkit) {
+    return <EpsilonKitEventRow event={event} sentence={sentence} />
   }
   if (
     event.kind === 'edited' ||

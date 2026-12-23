@@ -1,11 +1,11 @@
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { EpsilonKitRuntimeService } from '../../epsilonkit-runtime'
 import type { OrchestrationEntryCaller } from '../addressing/orchestration-caller-identity'
 import { OrchestrationError } from '../orchestration-error'
 import { readCallerStoreInstallationId } from '../../hosts/platform-probe/host-descriptor'
 import { getCanonicalUserDataPath } from '../../../persistence/loading-store/user-data-path'
 import type { CrossStoreParentRef } from '../../../../shared/worktree/lineage-types'
 import type { WorkspaceBotOwner } from '../../../../shared/worktree/types'
-import { ORCA_SESSION_ADDRESS_PREFIX } from '../../../../shared/agent-session/identity/orca-session-address-prefix'
+import { ORCA_SESSION_ADDRESS_PREFIX } from '../../../../shared/agent-session/identity/epsilonkit-session-address-prefix'
 import { resolveDispatchCallerWorktreeId } from '../../rpc/methods/orchestration/orchestration-caller-workspace'
 
 const sessionIdOf = (from: string): string | undefined =>
@@ -16,7 +16,7 @@ const sessionIdOf = (from: string): string | undefined =>
 /** Durable `botOwner` for the actor on this machine starting a worker on a paired server. */
 export async function resolveCrossMachineActorBotOwner(
   runtime: Pick<
-    OrcaRuntimeService,
+    EpsilonKitRuntimeService,
     'showTerminal' | 'getOrchestrationDispatchAuthority' | 'resolveActorBotOwner'
   >,
   from: string,
@@ -31,7 +31,7 @@ export async function resolveCrossMachineActorBotOwner(
 /** Cross-machine parent (`new-child`) and durable `botOwner` (`new-child` / `new-top-level`) for `--on <server>`. */
 export async function resolveRemoteOwnedWorktreeLinkage(
   runtime: Pick<
-    OrcaRuntimeService,
+    EpsilonKitRuntimeService,
     | 'showTerminal'
     | 'getOrchestrationDispatchAuthority'
     | 'resolveCallerParentForAnotherStore'
@@ -62,7 +62,7 @@ export async function resolveRemoteOwnedWorktreeLinkage(
  */
 export async function resolveCrossMachineChildParent(
   runtime: Pick<
-    OrcaRuntimeService,
+    EpsilonKitRuntimeService,
     | 'showTerminal'
     | 'getOrchestrationDispatchAuthority'
     | 'resolveCallerParentForAnotherStore'

@@ -5,12 +5,12 @@ import { rejectRemoteSelectionFlags } from '../dispatch/remote-selection-flag-re
 import {
   ORCA_ACCOUNT_APPROVE_IN_BROWSER_RUNTIME_CAPABILITY,
   ORCA_ACCOUNT_SERVER_SIGN_IN_RUNTIME_CAPABILITY
-} from '../../shared/orca-account-runtime-capabilities'
+} from '../../shared/epsilonkit-account-runtime-capabilities'
 import {
-  isOrcaAccountApprovalPrompt,
-  type OrcaAccountServerStatus,
-  type OrcaAccountSignInStatus
-} from '../../shared/orca-account-server-sign-in'
+  isEpsilonKitAccountApprovalPrompt,
+  type EpsilonKitAccountServerStatus,
+  type EpsilonKitAccountSignInStatus
+} from '../../shared/epsilonkit-account-server-sign-in'
 import { type AuthInterruptSource, processInterrupts } from './auth-interrupts'
 import { assertHostCapability, driveHostSignIn } from './host-sign-in-driver'
 import { resolveInvokedCliCommand } from '../orchestration/recovery/runtime-compatibility'
@@ -22,7 +22,7 @@ function assertHostSupportsSignIn(
   return assertHostCapability(
     ctx,
     capability,
-    'The running Orca on this host is too old to sign in from the terminal. Update Orca on this host and try again.'
+    'The running EpsilonKit on this host is too old to sign in from the terminal. Update EpsilonKit on this host and try again.'
   )
 }
 
@@ -33,22 +33,22 @@ function rejectRemoteFlags(ctx: HandlerContext, command: string): void {
   )
 }
 
-function describeStorageWarning(status: OrcaAccountServerStatus): string | null {
+function describeStorageWarning(status: EpsilonKitAccountServerStatus): string | null {
   return status.storage.kind === 'host-key' ? `Note: ${status.storage.warning}` : null
 }
 
-function formatStatus(status: OrcaAccountServerStatus): string {
+function formatStatus(status: EpsilonKitAccountServerStatus): string {
   const lines: string[] = []
   if (status.state === 'signed-in') {
     const org = status.orgName ? ` · ${status.orgName}` : ''
     lines.push(`Signed in as ${status.email ?? 'unknown'}${org}`)
     if (status.lastConfirmedAt) {
       lines.push(
-        `Last confirmed by Orca Cloud: ${new Date(status.lastConfirmedAt).toLocaleString()}`
+        `Last confirmed by EpsilonKit Cloud: ${new Date(status.lastConfirmedAt).toLocaleString()}`
       )
     }
   } else if (status.state === 'unconfigured') {
-    lines.push('Orca account sign-in is not configured for this build.')
+    lines.push('EpsilonKit account sign-in is not configured for this build.')
   } else {
     lines.push(
       status.state === 'reconnect-required' ? 'Signed out: sign in again.' : 'Not signed in.'
@@ -61,13 +61,13 @@ function formatStatus(status: OrcaAccountServerStatus): string {
   if (warning) {
     lines.push(warning)
   } else if (status.storage.kind === 'refused') {
-    lines.push(`Orca can't save a sign-in on this host: ${status.storage.reason}`)
+    lines.push(`EpsilonKit can't save a sign-in on this host: ${status.storage.reason}`)
   }
   return lines.join('\n')
 }
 
 /** Picks an org by id or exact name, case-insensitively. */
-function findOrg(status: OrcaAccountServerStatus, wanted: string): string {
+function findOrg(status: EpsilonKitAccountServerStatus, wanted: string): string {
   const needle = wanted.trim().toLowerCase()
   const match = status.organizations?.find(
     (org) => org.orgId.toLowerCase() === needle || org.name.toLowerCase() === needle
@@ -86,32 +86,32 @@ export async function runAuthLogin(
   ctx: HandlerContext,
   interrupts: AuthInterruptSource = processInterrupts
 ): Promise<void> {
-  rejectRemoteFlags(ctx, 'orca auth login')
+  rejectRemoteFlags(ctx, 'eki auth login')
   const orgFlag = ctx.flags.get('org')
   if (orgFlag === true) {
     throw new RuntimeClientError('invalid_argument', 'Missing a value for --org.')
   }
   // Hosts from before approve-in-browser would show a paste prompt this command no longer reads.
   await assertHostSupportsSignIn(ctx, ORCA_ACCOUNT_APPROVE_IN_BROWSER_RUNTIME_CAPABILITY)
-  const started = await ctx.client.call<OrcaAccountSignInStatus>('orcaAccount.signIn.start', {
+  const started = await ctx.client.call<EpsilonKitAccountSignInStatus>('epsilonkitAccount.signIn.start', {
     switchAccount: ctx.flags.get('switch') === true,
     approveInBrowser: true
   })
   const done = await driveHostSignIn(ctx, {
     flow: started.result,
-    methods: { wait: 'orcaAccount.signIn.wait', cancel: 'orcaAccount.signIn.cancel' },
+    methods: { wait: 'epsilonkitAccount.signIn.wait', cancel: 'epsilonkitAccount.signIn.cancel' },
     interrupts,
-    accepts: (waiting) => isOrcaAccountApprovalPrompt(waiting.prompt),
+    accepts: (waiting) => isEpsilonKitAccountApprovalPrompt(waiting.prompt),
     onWaiting: async (waiting) => {
       const prompt = waiting.prompt
-      if (!isOrcaAccountApprovalPrompt(prompt)) {
+      if (!isEpsilonKitAccountApprovalPrompt(prompt)) {
         return
       }
-      const before = (await ctx.client.call<OrcaAccountServerStatus>('orcaAccount.status')).result
+      const before = (await ctx.client.call<EpsilonKitAccountServerStatus>('epsilonkitAccount.status')).result
       const warning = describeStorageWarning(before)
       process.stderr.write(
         [
-          `Sign in Orca on ${prompt.machineLabel}:`,
+          `Sign in EpsilonKit on ${prompt.machineLabel}:`,
           '',
           `  ${prompt.verificationUrl}`,
           '',
@@ -140,7 +140,7 @@ export async function runAuthLogin(
   let account = done.account
   if (typeof orgFlag === 'string') {
     account = (
-      await ctx.client.call<OrcaAccountServerStatus>('orcaAccount.selectOrg', {
+      await ctx.client.call<EpsilonKitAccountServerStatus>('epsilonkitAccount.selectOrg', {
         orgId: findOrg(account, orgFlag)
       })
     ).result
@@ -159,18 +159,18 @@ export async function runAuthLogin(
 export const AUTH_HANDLERS: Record<string, CommandHandler> = {
   'auth login': (ctx) => runAuthLogin(ctx),
   'auth status': async (ctx) => {
-    rejectRemoteFlags(ctx, 'orca auth status')
+    rejectRemoteFlags(ctx, 'eki auth status')
     await assertHostSupportsSignIn(ctx)
-    const status = await ctx.client.call<OrcaAccountServerStatus>('orcaAccount.status')
+    const status = await ctx.client.call<EpsilonKitAccountServerStatus>('epsilonkitAccount.status')
     printResult(status, ctx.json, formatStatus)
     if (status.result.state !== 'signed-in') {
       process.exitCode = 1
     }
   },
   'auth logout': async (ctx) => {
-    rejectRemoteFlags(ctx, 'orca auth logout')
+    rejectRemoteFlags(ctx, 'eki auth logout')
     await assertHostSupportsSignIn(ctx)
-    const status = await ctx.client.call<OrcaAccountServerStatus>('orcaAccount.signOut')
+    const status = await ctx.client.call<EpsilonKitAccountServerStatus>('epsilonkitAccount.signOut')
     printResult(status, ctx.json, formatStatus)
   }
 }

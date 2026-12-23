@@ -7,9 +7,9 @@ import { getIntegrationsPaneSearchEntries } from '@/components/settings/integrat
 import { getLinearAgentSkillPaneSearchEntries } from '@/components/settings/skills/linear/linear-agent-skill-search'
 import { getMcpServersPaneSearchEntries } from '@/components/settings/mcp-servers/mcp-servers-search'
 import { getMobileSettingsPaneSearchEntries } from '@/components/settings/mobile/mobile-settings-search'
-import { getOrcaAccountSettingsSearchEntries } from '@/components/settings/accounts/orca/orca-account-settings-search'
+import { getEpsilonKitAccountSettingsSearchEntries } from '@/components/settings/accounts/epsilonkit/epsilonkit-account-settings-search'
 import { GeneralHomeIcon } from '@/components/settings/page/general-home-icon'
-import { OrcaLogoSettingsIcon } from '@/components/settings/page/orca-logo-settings-icon'
+import { EpsilonKitLogoSettingsIcon } from '@/components/settings/page/epsilonkit-logo-settings-icon'
 import { getOrchestrationPaneSearchEntries } from '@/components/settings/orchestration/orchestration-search'
 import { getVoicePaneSearchEntries } from '@/components/settings/voice/voice-pane-search'
 import { getWorkspaceCleanupSettingsSearchEntries } from '@/components/settings/workspace-cleanup/workspace-cleanup-settings-search'
@@ -93,7 +93,7 @@ export function buildCapabilitySettingsSections(
       title: t('auto.hooks.useSettingsNavigationMetadata.58a868e8e4', 'Orchestration'),
       description: t(
         'auto.hooks.useSettingsNavigationMetadata.cd50cec5d7',
-        'Coordinate multiple coding agents through Orca.'
+        'Coordinate multiple coding agents through EpsilonKit.'
       ),
       icon: Network,
       searchEntries: getOrchestrationPaneSearchEntries({
@@ -109,7 +109,7 @@ export function buildCapabilitySettingsSections(
             title: t('auto.hooks.useSettingsNavigationMetadata.linearTitle', 'Linear'),
             description: t(
               'auto.hooks.useSettingsNavigationMetadata.linearDescription',
-              'How Linear works in Orca, setup checklist, agent skill, and example prompts.'
+              'How Linear works in EpsilonKit, setup checklist, agent skill, and example prompts.'
             ),
             icon: LinearIcon,
             searchEntries: getLinearAgentSkillPaneSearchEntries(),
@@ -161,14 +161,14 @@ export function buildSetupSettingsSections(
     ...(showDesktopOnlySettings
       ? [
           {
-            id: 'orca-account',
-            title: t('auto.components.settings.orcaAccount.title', 'Orca Account'),
+            id: 'epsilonkit-account',
+            title: t('auto.components.settings.epsilonkitAccount.title', 'EpsilonKit Account'),
             description: t(
-              'auto.components.settings.orcaAccount.description',
-              'Share work instantly and reach your desktop from Orca Mobile wherever you are.'
+              'auto.components.settings.epsilonkitAccount.description',
+              'Share work instantly and reach your desktop from EpsilonKit Mobile wherever you are.'
             ),
             icon: CircleUserRound,
-            searchEntries: getOrcaAccountSettingsSearchEntries(),
+            searchEntries: getEpsilonKitAccountSettingsSearchEntries(),
             group: 'setup'
           }
         ]
@@ -178,9 +178,9 @@ export function buildSetupSettingsSections(
       title: t('auto.hooks.useSettingsNavigationMetadata.ded9e9032f', 'Onboarding checklist'),
       description: t(
         'auto.hooks.useSettingsNavigationMetadata.5f32ac08f3',
-        'Finish the onboarding checklist for core Orca workflows.'
+        'Finish the onboarding checklist for core EpsilonKit workflows.'
       ),
-      icon: OrcaLogoSettingsIcon,
+      icon: EpsilonKitLogoSettingsIcon,
       searchEntries: [
         {
           title: t('auto.hooks.useSettingsNavigationMetadata.ded9e9032f', 'Onboarding checklist'),
@@ -190,7 +190,7 @@ export function buildSetupSettingsSections(
           ),
           keywords: [
             t('auto.hooks.useSettingsNavigationMetadata.ea0b1bc7b8', 'setup guide'),
-            t('auto.hooks.useSettingsNavigationMetadata.0505d0df29', 'get started with Orca'),
+            t('auto.hooks.useSettingsNavigationMetadata.0505d0df29', 'get started with EpsilonKit'),
             t('auto.hooks.useSettingsNavigationMetadata.724c440e72', 'getting started')
           ]
         }
@@ -221,7 +221,7 @@ export function buildSetupSettingsSections(
             title: t('components.settings.workspaceCleanup.title', 'Workspace Cleanup'),
             description: t(
               'components.settings.workspaceCleanup.description',
-              'Orca rechecks for unsaved work before removing workspaces.'
+              'EpsilonKit rechecks for unsaved work before removing workspaces.'
             ),
             icon: BrushCleaning,
             searchEntries: getWorkspaceCleanupSettingsSearchEntries(),

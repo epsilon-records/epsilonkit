@@ -58,7 +58,7 @@ export function createBotTurnContext(
     sessionId: string,
     message: AgentJournalMessageItem
   ) => Promise<string | null> = async () => null,
-  /** Each bot's MEMORY.md as Orca last recorded it, which Forget also updates. */
+  /** Each bot's MEMORY.md as EpsilonKit last recorded it, which Forget also updates. */
   record: Pick<
     BotMemoryRecord,
     'started' | 'version' | 'changedBesides' | 'removedSince' | 'after' | 'noted' | 'history'
@@ -108,21 +108,21 @@ export function createBotTurnContext(
     }
     return given.get(sessionId) ?? entry
   }
-  /** Orca's Tools and Rules, under the bot's current name and connected chat apps, go first. */
-  const withOrcaRules = (sessionId: string, entry: Given, held: Held, plan: TurnPlan | null) =>
+  /** EpsilonKit's Tools and Rules, under the bot's current name and connected chat apps, go first. */
+  const withEpsilonKitRules = (sessionId: string, entry: Given, held: Held, plan: TurnPlan | null) =>
     withBotRulesUpdate(
       resolvedBotTurnRules(
-        entry.orcaRules,
+        entry.epsilonkitRules,
         entry.botId,
         currentBot(entry.botId),
         currentBotChatApps
       ),
       held,
       plan,
-      (orcaRules) => update(sessionId, { orcaRules })
+      (epsilonkitRules) => update(sessionId, { epsilonkitRules })
     )
   return {
-    launched: (sessionId, botId, folder, files, delivered, orcaRules, resumed, recordedKeys) => {
+    launched: (sessionId, botId, folder, files, delivered, epsilonkitRules, resumed, recordedKeys) => {
       if (!resumed) {
         turnEnd.clear(sessionId)
         firstRunEnd.clear(sessionId)
@@ -140,7 +140,7 @@ export function createBotTurnContext(
             linkedSkills.launchScanned(sessionId),
             linkedSkills.launchDisabledSkills?.(sessionId)
           ),
-          orcaRules,
+          epsilonkitRules,
           prior: given.get(sessionId),
           resumed,
           recordedKeys
@@ -165,7 +165,7 @@ export function createBotTurnContext(
     launchedInstructions: (sessionId) => {
       const entry = given.get(sessionId)
       return entry
-        ? { ...botLaunchedInstructions(entry.orcaRules), botContextKeys: entry.launchedHomeKeys }
+        ? { ...botLaunchedInstructions(entry.epsilonkitRules), botContextKeys: entry.launchedHomeKeys }
         : null
     },
     providerDisconnected: (sessionId) => update(sessionId, { lists: unknownBotLists() }),
@@ -224,7 +224,7 @@ export function createBotTurnContext(
               ...(botContextKeys ? { botContextKeys } : {}),
               given: taken
             }
-      return withOrcaRules(sessionId, entry, held, plan)
+      return withEpsilonKitRules(sessionId, entry, held, plan)
     },
     plan: async (sessionId, message, held, clientMessageId) => {
       const stored = await storedAfterTurn(sessionId)
@@ -267,9 +267,9 @@ export function createBotTurnContext(
       const workNotes = [work, unanswered?.text].filter(Boolean)
       const updates = [...home.updates, skillsNow?.text, lists?.text].filter(Boolean)
       if (updates.length === 0 && !rules && workNotes.length === 0 && !unanswered) {
-        return withOrcaRules(sessionId, entry, held, null)
+        return withEpsilonKitRules(sessionId, entry, held, null)
       }
-      return withOrcaRules(sessionId, entry, held, {
+      return withEpsilonKitRules(sessionId, entry, held, {
         text: [...(rules ? [rules] : []), ...updates, ...workNotes].join('\n\n'),
         ...(home.note ? { note: home.note } : {}),
         ...(botContextKeys ? { botContextKeys } : {}),

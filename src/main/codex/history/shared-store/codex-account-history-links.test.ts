@@ -53,7 +53,7 @@ async function holdThreadLock(lock: string): Promise<() => Promise<void>> {
 }
 
 const roots: string[] = []
-// Without a platform, the home is one Orca manages on this host, as share runs it in the app.
+// Without a platform, the home is one EpsilonKit manages on this host, as share runs it in the app.
 function fixture(platform?: NodeJS.Platform) {
   const root = realpathSync(mkdtempSync(join(tmpdir(), 'codex-account-history-')))
   roots.push(root)
@@ -116,7 +116,7 @@ describe('shareCodexAccountHistory', () => {
     )
     expect(readdirSync(f.pending)).toEqual([OTHER])
     expect(readFileSync(join(f.account, 'config.toml'), 'utf8')).toBe(
-      `sqlite_home = ${JSON.stringify(f.store)} # orca: Codex history shared across accounts\n`
+      `sqlite_home = ${JSON.stringify(f.store)} # epsilonkit: Codex history shared across accounts\n`
     )
     expect(lstatSync(join(f.account, 'auth.json')).isFile()).toBe(true)
     expect(lstatSync(join(f.account, 'log')).isSymbolicLink()).toBe(false)

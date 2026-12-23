@@ -10,7 +10,7 @@ import { lazyZodSchema } from '../../schema/lazy-zod-schema'
  * host's cell, Relay host id and first invite, kept where a paired server keeps its address. No
  * socket opener can dial it, so a host reached this way is reached only over its Relay link.
  */
-const RELAY_ENDPOINT_PREFIX = 'orca-relay:'
+const RELAY_ENDPOINT_PREFIX = 'epsilonkit-relay:'
 const RUNTIME_RELAY_PAIRING_TEST_SWITCH = 'ORCA_TEST_RUNTIME_RELAY_PAIRING'
 
 /** Both sides: a host mints runtime offers with a Relay invite, a client pairs over it. */

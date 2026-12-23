@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useMemo, useSyncExternalStore } from 'react'
 import { useMobileAgentMessageReadableName } from './mobile-agent-message-readable-name'
-import { parseOrcaSessionAddress } from '../../../../../../src/shared/agent-session/identity/orca-session-address'
+import { parseEpsilonKitSessionAddress } from '../../../../../../src/shared/agent-session/identity/epsilonkit-session-address'
 import type { AgentMessageSource } from '../../../../../../src/shared/agent-session/journal/agent-session-message-source'
 import {
   agentMessageSavedKind,
@@ -56,11 +56,11 @@ function legacyTabForSender(
   scope: MobileLiveTabScope | undefined,
   sender: Sender
 ): ResolvedTabMatch {
-  const { address, orcaSessionId, terminalHandle } = sender.party
+  const { address, epsilonkitSessionId, terminalHandle } = sender.party
   if (!scope || !address || address.startsWith('dispatch:')) {
     return { facts: undefined, now: 0, isChat: false }
   }
-  const session = orcaSessionId ?? parseOrcaSessionAddress(address)
+  const session = epsilonkitSessionId ?? parseEpsilonKitSessionAddress(address)
   if (session) {
     const facts = scope.legacy.get(`chat:${session}`)
     return { facts, now: scope.now, isChat: facts?.tab.type === 'agent-session' }

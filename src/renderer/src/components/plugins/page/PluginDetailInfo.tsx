@@ -134,13 +134,13 @@ export function PluginDetailInfo({
               value={formatPluginInstallCount(installCount, intlLocale)}
             />
           ) : null}
-          {entry.minimumOrca ? (
+          {entry.minimumEpsilonKit ? (
             <InfoRow
               label={t('auto.components.settings.PluginDetailPage.requires', 'Requires')}
               value={t(
                 'auto.components.settings.PluginDetailPage.requiresValue',
-                'Orca {{value0}} or later',
-                { value0: entry.minimumOrca }
+                'EpsilonKit {{value0}} or later',
+                { value0: entry.minimumEpsilonKit }
               )}
             />
           ) : null}

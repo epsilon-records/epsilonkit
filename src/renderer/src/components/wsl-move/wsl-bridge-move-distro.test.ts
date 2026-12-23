@@ -23,7 +23,7 @@ vi.mock('./wsl-move-entry', () => ({ openWslMoveDialogFor: mocks.openWslMoveDial
 const { moveWslBridgeDistro, shortWslFailureReason } = await import('./wsl-bridge-move-distro')
 
 const RAW =
-  'Command "sed -n \'s/.*"publicKeyB64".*/\\1/p\' < "$HOME/.orca/orca-e2ee-keypair.json"" failed (exit 4294967295): Catastrophic failure\r\nError code: Wsl/Service/E_UNEXPECTED'
+  'Command "sed -n \'s/.*"publicKeyB64".*/\\1/p\' < "$HOME/.orca/epsilonkit-e2ee-keypair.json"" failed (exit 4294967295): Catastrophic failure\r\nError code: Wsl/Service/E_UNEXPECTED'
 
 beforeEach(() => {
   vi.clearAllMocks()
@@ -36,10 +36,10 @@ describe('moveWslBridgeDistro', () => {
         "Error invoking remote method 'wslHosts:add': Error: Catastrophic failure E_UNEXPECTED"
       )
     )
-    await expect(moveWslBridgeDistro('orca-qa-s3a')).resolves.toBeUndefined()
+    await expect(moveWslBridgeDistro('epsilonkit-qa-s3a')).resolves.toBeUndefined()
     expect(mocks.openWslMoveDialogFor).not.toHaveBeenCalled()
-    expect(mocks.toastError).toHaveBeenCalledWith("Couldn't set up the orca-qa-s3a host.", {
-      id: 'wsl-bridge-move-failed:orca-qa-s3a',
+    expect(mocks.toastError).toHaveBeenCalledWith("Couldn't set up the epsilonkit-qa-s3a host.", {
+      id: 'wsl-bridge-move-failed:epsilonkit-qa-s3a',
       description: 'Catastrophic failure E_UNEXPECTED'
     })
   })
@@ -58,12 +58,12 @@ describe('moveWslBridgeDistro', () => {
 
   it("shows a refusal's short WSL reason, never the command, once per distro", async () => {
     mocks.runWslDistroAsHost.mockResolvedValue({ ok: false, kind: 'failed', message: RAW })
-    await moveWslBridgeDistro('orca-qa-s3a')
-    await moveWslBridgeDistro('orca-qa-s3a')
+    await moveWslBridgeDistro('epsilonkit-qa-s3a')
+    await moveWslBridgeDistro('epsilonkit-qa-s3a')
     const expected = [
-      "Couldn't set up the orca-qa-s3a host.",
+      "Couldn't set up the epsilonkit-qa-s3a host.",
       {
-        id: 'wsl-bridge-move-failed:orca-qa-s3a',
+        id: 'wsl-bridge-move-failed:epsilonkit-qa-s3a',
         description: 'Catastrophic failure (Wsl/Service/E_UNEXPECTED)'
       }
     ]

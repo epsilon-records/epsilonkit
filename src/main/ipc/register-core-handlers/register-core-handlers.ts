@@ -10,7 +10,7 @@ import { registerNonWindowsWslIpcStubs } from '../wsl/non-windows-wsl-ipc-stubs'
 import { installProjectRuntimeGitRouter } from '../../workspaces/execution-host/project-runtime-git-router'
 import type { Store } from '../../persistence/loading-store/store'
 import { resolveDesktopAuthorizedPath } from '../filesystem/access/local-file-access-resolution'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { EpsilonKitRuntimeService } from '../../runtime/epsilonkit-runtime'
 import type { StatsCollector } from '../../stats/collector'
 import { registerFilesystemHandlers } from '../filesystem/filesystem'
 import type { CommitMessageAgentEnvironmentResolvers } from '../../text-generation/execution/commit-message-agent-environment'
@@ -46,7 +46,7 @@ import { registerLazyPluginHandlers } from '../plugins/lazy-plugins-ipc'
 import { registerUIHandlers } from '../ui'
 import { registerLazyEmulatorHandlers } from '../emulator/lazy-emulator-handlers'
 import { registerLazySpeechHandlers } from '../lazy-speech-handlers'
-import { registerOrcaProfileHandlers } from '../profiles/orca-profiles'
+import { registerEpsilonKitProfileHandlers } from '../profiles/epsilonkit-profiles'
 import { registerLazyCodexAccountHandlers } from '../accounts/lazy-codex-accounts-handlers'
 import { registerAgentHookHandlers } from '../agent-hooks/agent-hooks'
 import { tagAgentStatusSnapshotForSender } from '../runtime-client/backend-core-ipc-forwarding'
@@ -76,7 +76,7 @@ let registration: Promise<void> | null = null
 
 export async function registerCoreHandlers(
   store: Store,
-  runtime: OrcaRuntimeService,
+  runtime: EpsilonKitRuntimeService,
   stats: StatsCollector,
   codexAccounts: CodexAccountService,
   claudeAccounts: ClaudeAccountService,
@@ -171,11 +171,11 @@ export async function registerCoreHandlers(
       })
     }
     registerTelemetryHandlers(store)
-    const orcaAccount = lifecycleOptions.orcaAccount
-    if (!orcaAccount) {
-      throw new Error('Orca account service must be initialized before core handlers')
+    const epsilonkitAccount = lifecycleOptions.epsilonkitAccount
+    if (!epsilonkitAccount) {
+      throw new Error('EpsilonKit account service must be initialized before core handlers')
     }
-    registerOrcaProfileHandlers(store, orcaAccount, {
+    registerEpsilonKitProfileHandlers(store, epsilonkitAccount, {
       onBeforeRelaunch: lifecycleOptions.onBeforeRelaunch,
       onRelaunchCommitted: lifecycleOptions.onRelaunchCommitted
     })

@@ -51,8 +51,8 @@ vi.mock('@/runtime/provider-accounts/observations/runtime-provider-accounts-clie
     }
   }
 }))
-vi.mock('@/attention/orca-window-foreground-focus', () => ({
-  isOrcaWindowForegroundFocused: () => true
+vi.mock('@/attention/epsilonkit-window-foreground-focus', () => ({
+  isEpsilonKitWindowForegroundFocused: () => true
 }))
 vi.mock('../../../store/index', async () => ({
   useAppStore: (await import('zustand')).create(() => ({

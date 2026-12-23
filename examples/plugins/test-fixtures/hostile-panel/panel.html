@@ -155,14 +155,14 @@
 
         // Floods must spend rate budget before parsing; the final valid call proves it. A srcdoc
         // iframe can post raw invalid, pong and binary messages; an isolated guest (its own top
-        // window, no raw channel) can only flood through orca.host.call.
+        // window, no raw channel) can only flood through epsilonkit.host.call.
         setTimeout(function () {
           // Past the 120-per-10-seconds panel budget.
           for (var i = 0; i < 150; i++) {
             if (window.parent !== window) {
               var payload =
                 i % 3 === 0
-                  ? { orca: 1, kind: 'evt', event: 'pong', payload: i }
+                  ? { epsilonkit: 1, kind: 'evt', event: 'pong', payload: i }
                   : i % 3 === 1
                     ? { type: 'invalid-hostile-message', sequence: i }
                     : new Uint8Array(2048)
@@ -191,7 +191,7 @@
         if (
           event.source === window.parent &&
           event.data &&
-          event.data.type === 'orca-hostile-busy-probe'
+          event.data.type === 'epsilonkit-hostile-busy-probe'
         ) {
           enterBusyLoop()
         }

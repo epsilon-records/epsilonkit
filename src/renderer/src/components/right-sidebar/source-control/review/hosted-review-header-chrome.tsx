@@ -90,7 +90,7 @@ export function HostedReviewHeaderLink({
               return
             }
           }
-          // Keep review details in Orca’s Checks tab.
+          // Keep review details in EpsilonKit’s Checks tab.
           onOpenHostedReviewInChecks()
         }}
       >

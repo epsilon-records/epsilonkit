@@ -77,7 +77,7 @@ export function ChecksPanelEmptyContent({
     linkedPR,
     linkedReviewNumber,
     manualRefreshError,
-    orcaRebase,
+    epsilonkitRebase,
     panelContextKey,
     prAiGenerationEnabled,
     prBase,
@@ -219,7 +219,7 @@ export function ChecksPanelEmptyContent({
         requiresForcePushWithLease: shouldForcePushWithLeaseForUpstream(publishActionRemoteStatus),
         divergedTwins: checksPanelDivergedTwins(
           publishActionRemoteStatus,
-          orcaRebase,
+          epsilonkitRebase,
           branch,
           activeWorktree.pushTarget
         )
@@ -241,7 +241,7 @@ export function ChecksPanelEmptyContent({
       reviewState.autoRetryAt !== undefined && reviewState.autoRetryAt > now
         ? t(
             'auto.components.right.sidebar.ChecksPanel.review.auto_retry',
-            'Orca will retry at {{time}}.',
+            'EpsilonKit will retry at {{time}}.',
             { time: new Date(reviewState.autoRetryAt).toLocaleTimeString(intlLocale) }
           )
         : null

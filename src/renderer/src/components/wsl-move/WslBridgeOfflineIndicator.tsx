@@ -1,6 +1,6 @@
 import React from 'react'
 import { copyClipboardText } from '@/lib/clipboard/copy-clipboard-text'
-import { restartOrcaFromUi } from '@/lib/app-restart/restart-orca-from-ui'
+import { restartEpsilonKitFromUi } from '@/lib/app-restart/restart-epsilonkit-from-ui'
 import { Unplug } from 'lucide-react'
 import {
   DropdownMenu,
@@ -51,7 +51,7 @@ export function WslBridgeOfflineIndicator({
   distro: string
   why: (step: WslBridgeOfflineNextStep) => string
   only: () => WslMoveRowRef | readonly WslMoveRowRef[]
-  /** A Windows drive seen through WSL; `drivePath` null when it has none Orca can open. */
+  /** A Windows drive seen through WSL; `drivePath` null when it has none EpsilonKit can open. */
   drive?: { drivePath: string | null; onConvert: () => void } | null
   onRemove: () => void
 }): React.JSX.Element {
@@ -96,7 +96,7 @@ export function WslBridgeOfflineIndicator({
               <div className="text-xs font-normal text-muted-foreground">
                 {t(
                   'wslMove.offline.wayBack',
-                  'To open WSL projects from Windows for now, turn off WSL hosts in Settings, then restart Orca.'
+                  'To open WSL projects from Windows for now, turn off WSL hosts in Settings, then restart EpsilonKit.'
                 )}
               </div>
             ) : null}
@@ -123,7 +123,7 @@ export function WslBridgeOfflineIndicator({
             </DropdownMenuItem>
           </>
         ) : step === 'restart' ? (
-          <DropdownMenuItem onSelect={() => restartOrcaFromUi(t)}>
+          <DropdownMenuItem onSelect={() => restartEpsilonKitFromUi(t)}>
             {t('wslMove.offline.restart', 'Restart EpsilonKit')}
           </DropdownMenuItem>
         ) : step === 'move' ? (
@@ -143,7 +143,7 @@ export function WslBridgeOfflineIndicator({
           </DropdownMenuItem>
         ) : null}
         <DropdownMenuItem variant="destructive" onSelect={onRemove}>
-          {t('wslMove.offline.remove', 'Remove from Orca…')}
+          {t('wslMove.offline.remove', 'Remove from EpsilonKit…')}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

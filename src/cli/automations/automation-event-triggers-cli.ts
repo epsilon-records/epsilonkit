@@ -23,7 +23,7 @@ import { callBots, findBot, type BotsListResult } from '../bots/bot'
 import { botEventSources, wontFireNote } from '../../shared/bot-event-sources'
 import type { AutomationListPayload } from './automation-format'
 import type { AutomationOnce } from '../../shared/automation-once'
-import { orcaCloudNeedsSignIn } from '../../shared/bots/host-orca-sign-in'
+import { epsilonkitCloudNeedsSignIn } from '../../shared/bots/host-epsilonkit-sign-in'
 
 type Flags = Map<string, string | boolean>
 
@@ -66,7 +66,7 @@ export function getEventTriggersFlag(flags: Flags): AutomationEventTrigger[] | u
   return [...triggers.values()]
 }
 
-/** With --on, the schedule is optional; without one the automation keeps a schedule no Orca reaches. */
+/** With --on, the schedule is optional; without one the automation keeps a schedule no EpsilonKit reaches. */
 export function getCreateScheduleFlag(
   flags: Flags,
   on: AutomationEventTrigger[] | undefined,
@@ -111,7 +111,7 @@ export async function withWontFire<Listed extends { result: AutomationListPayloa
         {
           ...bot,
           webhooks,
-          cloudSignedOut: orcaCloudNeedsSignIn(connectorStatus),
+          cloudSignedOut: epsilonkitCloudNeedsSignIn(connectorStatus),
           ...(signInServer !== undefined ? { signInServer } : {})
         },
         on ?? []

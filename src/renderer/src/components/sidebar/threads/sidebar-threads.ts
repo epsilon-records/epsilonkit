@@ -166,7 +166,7 @@ export function placeUntitledChat(
   const { worktreeId, id: tabId } = thread.tab
   const sessionId = chatPaneKeySessionId(thread.paneKey)
   const initial = useAppStore.getState()
-  const profile = initial.activeOrcaProfileId
+  const profile = initial.activeEpsilonKitProfileId
   const destination = initial.groupsByWorktree[worktreeId]?.find((group) => group.activeTabId)
   const source = initial.activeGroupIdByWorktree[worktreeId]
   if (!source || !destination?.activeTabId || source === destination.id) {

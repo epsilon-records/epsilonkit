@@ -15,7 +15,7 @@ import {
   type WslMoveDesktopRewriteContext
 } from './wsl-move-desktop-rewrite-stores'
 import { advanceAutomationNextRuns } from '../../scheduling-automations/automation-schedule-operations'
-import type { PersistedState } from '../../../../shared/orca-profiles/persisted-state-types'
+import type { PersistedState } from '../../../../shared/epsilonkit-profiles/persisted-state-types'
 import {
   disableLocalAutomationsOfEarlierWslMoves,
   registerWslMoveLocalAutomationsStore

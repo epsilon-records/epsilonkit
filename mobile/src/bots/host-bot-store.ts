@@ -20,9 +20,9 @@ type HostBotsEntry = {
   statusByBotId: ReadonlyMap<string, BotRowStatus>
   /** Each bot's Needs you items that aren't stale, by bot id; empty from an older host. */
   needsYou: Readonly<Record<string, number>>
-  /** This host's Orca Cloud link. A list that omits it clears a status kept from an older read. */
+  /** This host's EpsilonKit Cloud link. A list that omits it clears a status kept from an older read. */
   connectorStatus?: ConnectorCloudStatus
-  /** Its Orca Cloud answers an event in that event's thread; false from an older host. */
+  /** Its EpsilonKit Cloud answers an event in that event's thread; false from an older host. */
   threadReplies: boolean
   /** Each bot's work that is someone else's, as the list read it, which its panel's count leaves out. */
   othersWork?: Readonly<Record<string, BotOthersWork>>
@@ -139,7 +139,7 @@ export const BOT_PURPOSES_FAMILY = 'bots.purposes'
 /** Takes a host's reply to an edit, so every screen shows it before the next read. */
 export function publishHostBot(key: string, bot: PhoneBot, queryClient: QueryClient): void {
   const [hostId, exec = LOCAL_EXECUTION_HOST_ID] = key.split('\n')
-  const filter = { queryKey: ['orca', hostId, BOT_PURPOSES_FAMILY, { exec }] }
+  const filter = { queryKey: ['epsilonkit', hostId, BOT_PURPOSES_FAMILY, { exec }] }
   // A first read in flight would otherwise absorb the invalidation and publish pre-edit purposes.
   void queryClient.cancelQueries(filter)
   void queryClient.invalidateQueries(filter)

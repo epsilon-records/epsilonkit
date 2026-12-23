@@ -254,7 +254,7 @@ describe('bot own-skills turn sync performance contracts (STA-29799)', () => {
     counts.blockNextLink = false
     counts.releaseBlockedLink = null
     previousEnv = getAppEnvironment()
-    root = await mkdtemp(join(tmpdir(), 'orca-bot-own-skills-turn-perf-'))
+    root = await mkdtemp(join(tmpdir(), 'epsilonkit-bot-own-skills-turn-perf-'))
     const userData = join(root, 'userData')
     await mkdir(userData, { recursive: true })
     setAppEnvironment({ ...previousEnv, getPath: () => userData, getAppPath: () => userData })

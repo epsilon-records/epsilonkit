@@ -39,10 +39,10 @@ describe('native-chat-sent-image-prompt-markers backtick protection', () => {
       '[Image #4] `code [Image #2]`\r\n```\r\n[Image #1]\r\n```\r\n~~~\n[Image #2]\n~~~\nsee [Image #5] and [Image #9]'
     )
     expect(remapSentImagePromptMarkers(sample, [null, 1])).toBe(
-      '[Orca: image expired] `code [Image #2]`\r\n```\r\n[Image #1]\r\n```\r\n~~~\n[Image #2]\n~~~\nsee [Image #1] and [Image #9]'
+      '[EpsilonKit: image expired] `code [Image #2]`\r\n```\r\n[Image #1]\r\n```\r\n~~~\n[Image #2]\n~~~\nsee [Image #1] and [Image #9]'
     )
     expect(promptMarkersToImageReferences(sample, ['a', 'b'])).toBe(
-      '[Image](orca-image:a) `code [Image #2]`\r\n```\r\n[Image #1]\r\n```\r\n~~~\n[Image #2]\n~~~\nsee [Image](orca-image:b) and [Image #9]'
+      '[Image](epsilonkit-image:a) `code [Image #2]`\r\n```\r\n[Image #1]\r\n```\r\n~~~\n[Image #2]\n~~~\nsee [Image](epsilonkit-image:b) and [Image #9]'
     )
   })
 })

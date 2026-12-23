@@ -1,9 +1,9 @@
 import type { BrowserPageZoomCommand } from '../../../../../../shared/browser/site-settings/browser-page-zoom'
 import type { BrowserPageSiteDisplay } from '../../../../../../shared/browser/site-settings/browser-site-display'
 
-export const ORCA_BROWSER_PAGE_ZOOM_EVENT = 'orca:browser-page-zoom'
+export const ORCA_BROWSER_PAGE_ZOOM_EVENT = 'epsilonkit:browser-page-zoom'
 
-/** Zoom chords that land in Orca's own window while a browser pane holds focus. */
+/** Zoom chords that land in EpsilonKit's own window while a browser pane holds focus. */
 export function dispatchBrowserPageZoom(command: BrowserPageZoomCommand): void {
   window.dispatchEvent(new CustomEvent(ORCA_BROWSER_PAGE_ZOOM_EVENT, { detail: command }))
 }
@@ -20,7 +20,7 @@ export function addBrowserPageZoomEventListener(
   return () => window.removeEventListener(ORCA_BROWSER_PAGE_ZOOM_EVENT, listener)
 }
 
-const ORCA_BROWSER_PAGE_SITE_DISPLAY_EVENT = 'orca:browser-page-site-display'
+const ORCA_BROWSER_PAGE_SITE_DISPLAY_EVENT = 'epsilonkit:browser-page-site-display'
 
 type BrowserPageSiteDisplayUpdate = {
   browserPageId: string

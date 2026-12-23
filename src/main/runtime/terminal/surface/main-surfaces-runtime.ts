@@ -9,8 +9,8 @@ import {
   type WorkspaceIdentityHostHint
 } from '../../window-ownership/workspace-identity-resolution'
 import * as surfaceWorkspaceLookup from '../../window-ownership/runtime-surface-workspace-lookup'
-import type { OrcaRuntimeWithTouchMobileSessionTabsForWorktree as TouchMobileSessionTabsForWorktreeMethods } from '../../session-tabs/restoration/mobile-session-membership'
-import { OrcaRuntimeWithSyncWindowGraph } from '../../session-graph/session-window-graph'
+import type { EpsilonKitRuntimeWithTouchMobileSessionTabsForWorktree as TouchMobileSessionTabsForWorktreeMethods } from '../../session-tabs/restoration/mobile-session-membership'
+import { EpsilonKitRuntimeWithSyncWindowGraph } from '../../session-graph/session-window-graph'
 import {
   collectRuntimeBrowserPageIds,
   emptyMobileSessionTabsSnapshot,
@@ -18,7 +18,7 @@ import {
   startedMainTerminalSurfaces
 } from './main-terminal-surfaces'
 import { createMainRowExternalChangeReader } from './main-owned-session-rows'
-import { RetainedSourcePartitionExclusionCache } from '../../../persistence/migrating-orcad-catalog/retained-source/orcad-retained-source-session'
+import { RetainedSourcePartitionExclusionCache } from '../../../persistence/migrating-ekid-catalog/retained-source/ekid-retained-source-session'
 import type { MainTerminalSurfacesHost } from './main-terminal-surfaces-host'
 import type { WorkspaceLayoutReads } from './workspace-layout-stream'
 import type { MainSessionTabRows } from '../../session-tabs/layout/main-session-tab-rows'
@@ -30,7 +30,7 @@ import {
 } from '../../../../shared/remote-runtime/session-graph/runtime-session-contracts'
 import type { PaneStartStatuses } from './pane-start-statuses'
 import { isHeadlessBuiltPublication } from '../../session-tabs/publication/mobile-session-snapshot-equality'
-import type { OrcaRuntimeWithStoredMobileSnapshotHasStalePreservedTab as PublicationPreservationMethods } from '../../session-tabs/restoration/mobile-session-publication-preservation'
+import type { EpsilonKitRuntimeWithStoredMobileSnapshotHasStalePreservedTab as PublicationPreservationMethods } from '../../session-tabs/restoration/mobile-session-publication-preservation'
 import type { BrowserTabLiveRowFields } from '../../../browser/guest-lifecycle/manager/browser-tab-live-row-fields'
 import { getRuntimeBrowserPageRegistry } from '../../browser/client-pages/runtime-browser-page-registry'
 import { runtimeBrowserEngineSessionTabs } from '../../browser/installation/runtime-browser-commands-factory'
@@ -46,7 +46,7 @@ const NO_LIVE_PAGE: BrowserTabLiveRowFields = { certificateFailure: null }
 
 const MAIN_REPUBLISH = { includeAgentSenders: false, republishedByMain: true } as const
 
-export abstract class OrcaRuntimeWithMainSurfaces extends OrcaRuntimeWithSyncWindowGraph {
+export abstract class EpsilonKitRuntimeWithMainSurfaces extends EpsilonKitRuntimeWithSyncWindowGraph {
   abstract get workspaceLayoutReads(): WorkspaceLayoutReads
   declare protected readonly paneStartStatuses: PaneStartStatuses
 

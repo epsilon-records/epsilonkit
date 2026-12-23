@@ -3,7 +3,7 @@ import type {
   WslMoveCutover,
   WslMoveCutoverPhase
 } from '../../../../shared/wsl-move/wsl-move-cutover'
-import type { OrcadMigrationDormantStatePayload } from '../../../../shared/orcad-migration/orcad-migration-manifest'
+import type { EkidMigrationDormantStatePayload } from '../../../../shared/ekid-migration/ekid-migration-manifest'
 import { wslMoveCutoverFixture } from '../../__fixtures__/wsl-mover/wsl-move-cutover-fixture'
 import { wslMoveFenceFromCutovers } from './wsl-move-fence'
 
@@ -13,7 +13,7 @@ const dormantState = {
     { id: 'on-here', projectId: 'repo-1', workspaceId: null },
     { id: 'paused-here', projectId: 'repo-1', workspaceId: null }
   ]
-} as unknown as OrcadMigrationDormantStatePayload
+} as unknown as EkidMigrationDormantStatePayload
 
 function hostHeld(phase: WslMoveCutoverPhase, extra: Partial<WslMoveCutover> = {}): string[] {
   const cutover = wslMoveCutoverFixture(

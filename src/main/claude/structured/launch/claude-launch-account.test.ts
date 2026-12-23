@@ -2,7 +2,7 @@ import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { CLAUDE_PROFILE_POINTER_ENV } from '../../../../shared/agent-accounts/claude/claude-profile-routing'
-import { ORCAD_WSL_HOST_ENV } from '../../../../shared/remote-runtime/serve-supervisor/orcad-server-launch-env'
+import { EKID_WSL_HOST_ENV } from '../../../../shared/remote-runtime/serve-supervisor/ekid-server-launch-env'
 import {
   followsDesktopClaudeSelection,
   prepareClaudeLaunchAccount,
@@ -28,7 +28,7 @@ describe('Claude chat resume on a desktop-managed WSL host', () => {
 
   it('keeps the saved account unless a WSL host received the desktop selection', async () => {
     const pointer = { [CLAUDE_PROFILE_POINTER_ENV]: '~/.orca/claude-profile' }
-    const wslHost = { [ORCAD_WSL_HOST_ENV]: '1', WSL_DISTRO_NAME: 'Ubuntu' }
+    const wslHost = { [EKID_WSL_HOST_ENV]: '1', WSL_DISTRO_NAME: 'Ubuntu' }
     const launchHome = async (...gate: Parameters<typeof followsDesktopClaudeSelection>) =>
       (
         await prepareClaudeLaunchAccount(

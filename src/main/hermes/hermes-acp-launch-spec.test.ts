@@ -17,7 +17,7 @@ describe('Hermes chat account home', () => {
 
   beforeEach(async () => {
     vi.spyOn(console, 'warn').mockImplementation(() => {})
-    root = await mkdtemp(join(tmpdir(), 'orca-hermes-home-'))
+    root = await mkdtemp(join(tmpdir(), 'epsilonkit-hermes-home-'))
     process.env.HERMES_HOME = root
     for (const profile of ['work', 'sticky', 'ghost', 'deleted', '.deleted']) {
       await mkdir(join(root, 'profiles', profile), { recursive: true })
@@ -125,8 +125,8 @@ describe('Hermes chat account home', () => {
       spec: HERMES_LAUNCH_SPEC,
       env: {
         HERMES_HOME: root,
-        ORCA_CHAT_SCRATCH_DIR: '/orca-data/chat-scratch/abc',
-        ORCA_CHAT_VISUALS_DIR: '/orca-data/native-chat-visuals/abc'
+        ORCA_CHAT_SCRATCH_DIR: '/epsilonkit-data/chat-scratch/abc',
+        ORCA_CHAT_VISUALS_DIR: '/epsilonkit-data/native-chat-visuals/abc'
       },
       envToDelete: []
     })

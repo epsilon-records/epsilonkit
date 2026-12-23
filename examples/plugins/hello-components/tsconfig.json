@@ -6,15 +6,15 @@
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "jsx": "react-jsx",
-    "jsxImportSource": "orca",
+    "jsxImportSource": "epsilonkit",
     "lib": ["ES2022", "DOM"],
     "skipLibCheck": false
   },
   "files": [
-    "../../../resources/plugins/declarative/orca.d.ts",
-    "../../../resources/plugins/declarative/orca-components.d.ts",
-    "../../../resources/plugins/declarative/orca-components-layout.d.ts",
-    "../../../resources/plugins/declarative/orca-components-data.d.ts",
+    "../../../resources/plugins/declarative/epsilonkit.d.ts",
+    "../../../resources/plugins/declarative/epsilonkit-components.d.ts",
+    "../../../resources/plugins/declarative/epsilonkit-components-layout.d.ts",
+    "../../../resources/plugins/declarative/epsilonkit-components-data.d.ts",
     "src/panel.tsx"
   ]
 }

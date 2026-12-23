@@ -8,10 +8,10 @@ import {
   type PlainShellDisambiguationTab
 } from './tab-title-resolution'
 
-const ORCA_WORKTREE = 'repo-1::/Users/dev/code/orca'
+const ORCA_WORKTREE = 'repo-1::/Users/dev/code/epsilonkit'
 const FOLDER_WORKSPACE =
   'repo-1::/Users/dev/demo/web::workspace:11111111-1111-4111-8111-111111111111'
-const WINDOWS_WORKTREE = 'repo-1::C:\\Users\\dev\\orca'
+const WINDOWS_WORKTREE = 'repo-1::C:\\Users\\dev\\epsilonkit'
 
 describe('tab-title-resolution', () => {
   it('matches the focused pane header folder name for plain shell tabs', () => {
@@ -19,46 +19,46 @@ describe('tab-title-resolution', () => {
       {
         title: 'Terminal 2',
         defaultTitle: 'Terminal 2',
-        folder: '/Users/dev/code/orca',
-        expected: 'orca'
+        folder: '/Users/dev/code/epsilonkit',
+        expected: 'epsilonkit'
       },
       {
         title: 'Terminal 1',
         defaultTitle: 'Terminal 1',
-        folder: '/Users/dev/code/orca',
-        expected: 'orca'
+        folder: '/Users/dev/code/epsilonkit',
+        expected: 'epsilonkit'
       },
       {
         title: 'zsh',
         defaultTitle: 'Terminal 2',
-        folder: '/Users/dev/code/orca',
-        expected: 'orca'
+        folder: '/Users/dev/code/epsilonkit',
+        expected: 'epsilonkit'
       },
       {
         title: '-zsh',
         defaultTitle: 'Terminal 2',
-        folder: '/Users/dev/code/orca',
-        expected: 'orca'
+        folder: '/Users/dev/code/epsilonkit',
+        expected: 'epsilonkit'
       },
       {
         title: '/bin/bash',
         defaultTitle: 'Terminal 2',
-        folder: '/Users/dev/code/orca',
-        expected: 'orca'
+        folder: '/Users/dev/code/epsilonkit',
+        expected: 'epsilonkit'
       },
       {
         title: 'pwsh.exe',
         defaultTitle: 'Terminal 2',
-        folder: '/Users/dev/code/orca',
-        expected: 'orca'
+        folder: '/Users/dev/code/epsilonkit',
+        expected: 'epsilonkit'
       },
       {
-        title: 'MINGW64:/c/Users/dev/orca',
+        title: 'MINGW64:/c/Users/dev/epsilonkit',
         defaultTitle: 'Terminal 2',
-        folder: '/Users/dev/code/orca',
-        expected: 'orca'
+        folder: '/Users/dev/code/epsilonkit',
+        expected: 'epsilonkit'
       },
-      { title: '', defaultTitle: 'Terminal 2', folder: '/Users/dev/code/orca', expected: 'orca' }
+      { title: '', defaultTitle: 'Terminal 2', folder: '/Users/dev/code/epsilonkit', expected: 'epsilonkit' }
     ]
 
     for (const c of cases) {
@@ -88,7 +88,7 @@ describe('tab-title-resolution', () => {
           title: 'Terminal 2',
           defaultTitle: 'Terminal 2',
           worktreeId: ORCA_WORKTREE,
-          startupCwd: '/Users/dev/code/orca/apps/desktop'
+          startupCwd: '/Users/dev/code/epsilonkit/apps/desktop'
         },
         true
       )
@@ -114,7 +114,7 @@ describe('tab-title-resolution', () => {
         },
         true
       )
-    ).toBe('orca')
+    ).toBe('epsilonkit')
   })
 
   it('keeps user renames, quick commands, agent titles, and meaningful shell titles winning', () => {
@@ -204,7 +204,7 @@ describe('tab-title-resolution', () => {
         },
         false
       )
-    ).toBe('orca')
+    ).toBe('epsilonkit')
 
     // Meaningful shell title wins over folder name.
     expect(
@@ -267,7 +267,7 @@ describe('tab-title-resolution', () => {
         },
         false
       )
-    ).toBe('orca')
+    ).toBe('epsilonkit')
 
     expect(
       resolveTerminalTabTitle(
@@ -330,7 +330,7 @@ describe('tab-title-resolution', () => {
         },
         true
       )
-    ).toBe('orca')
+    ).toBe('epsilonkit')
 
     expect(
       resolveUnifiedTabLabel(
@@ -383,8 +383,8 @@ describe('tab-title-resolution', () => {
     it('adds no suffix when only one plain-shell tab uses a folder title', () => {
       const onlyOne = [
         shellTab('t1', 100, { defaultTitle: 'Terminal 2' }),
-        // A user rename or agent tab sharing the word "orca" is not a plain-shell fallback.
-        shellTab('t2', 200, { defaultTitle: 'Terminal 3', customTitle: 'orca' }),
+        // A user rename or agent tab sharing the word "epsilonkit" is not a plain-shell fallback.
+        shellTab('t2', 200, { defaultTitle: 'Terminal 3', customTitle: 'epsilonkit' }),
         shellTab('t3', 300, { defaultTitle: 'Terminal 4', title: 'pnpm dev' })
       ]
       expect(disambiguatePlainShellTabTitles(onlyOne, true).size).toBe(0)
@@ -396,35 +396,35 @@ describe('tab-title-resolution', () => {
       const t3 = shellTab('t3', 300, { defaultTitle: 'Terminal 3' })
 
       expect(labelsOf([t1, t2, t3])).toEqual({
-        t1: 'orca',
-        t2: 'orca · 2',
-        t3: 'orca · 3'
+        t1: 'epsilonkit',
+        t2: 'epsilonkit · 2',
+        t3: 'epsilonkit · 3'
       })
 
       // Reordering tabs in the strip keeps every label unchanged.
       expect(labelsOf([t3, t1, t2])).toEqual({
-        t1: 'orca',
-        t2: 'orca · 2',
-        t3: 'orca · 3'
+        t1: 'epsilonkit',
+        t2: 'epsilonkit · 2',
+        t3: 'epsilonkit · 3'
       })
 
       // Closing the middle tab does not renumber t3.
       expect(labelsOf([t1, t3])).toEqual({
-        t1: 'orca',
-        t3: 'orca · 3'
+        t1: 'epsilonkit',
+        t3: 'epsilonkit · 3'
       })
 
       // Closing the first tab does not renumber t2 or t3.
       expect(labelsOf([t2, t3])).toEqual({
-        t2: 'orca · 2',
-        t3: 'orca · 3'
+        t2: 'epsilonkit · 2',
+        t3: 'epsilonkit · 3'
       })
 
       // Running a command in t2 leaves t1 and t3 untouched.
       const t2Running = { ...t2, title: 'pnpm dev' }
       expect(labelsOf([t1, t2Running, t3])).toEqual({
-        t1: 'orca',
-        t3: 'orca · 3'
+        t1: 'epsilonkit',
+        t3: 'epsilonkit · 3'
       })
 
       // Closing down to a single plain-shell tab drops the suffix completely.
@@ -432,17 +432,17 @@ describe('tab-title-resolution', () => {
     })
 
     it('keeps different folders separate and falls back to creation order when defaultTitle is absent', () => {
-      const orca1 = shellTab('a', 100, { defaultTitle: undefined, title: 'zsh' })
-      const orca2 = shellTab('b', 200, { defaultTitle: undefined, title: 'zsh' })
+      const epsilonkit1 = shellTab('a', 100, { defaultTitle: undefined, title: 'zsh' })
+      const epsilonkit2 = shellTab('b', 200, { defaultTitle: undefined, title: 'zsh' })
       const webOnly = shellTab('c', 300, {
         defaultTitle: 'Terminal 3',
-        startupCwd: '/Users/dev/code/orca/apps/web'
+        startupCwd: '/Users/dev/code/epsilonkit/apps/web'
       })
 
       // Even when passed out of creation order, createdAt decides 1 vs 2.
-      expect(labelsOf([orca2, webOnly, orca1])).toEqual({
-        a: 'orca',
-        b: 'orca · 2'
+      expect(labelsOf([epsilonkit2, webOnly, epsilonkit1])).toEqual({
+        a: 'epsilonkit',
+        b: 'epsilonkit · 2'
       })
     })
 
@@ -450,12 +450,12 @@ describe('tab-title-resolution', () => {
       const t1 = shellTab('t1', 100, { defaultTitle: 'Terminal 1' })
       const t2 = shellTab('t2', 200, { defaultTitle: 'Terminal 2' })
       const disambiguated = disambiguatePlainShellTabTitles([t1, t2], true).get('t2')
-      expect(disambiguated).toEqual({ label: 'orca · 2', baseTitle: 'orca' })
+      expect(disambiguated).toEqual({ label: 'epsilonkit · 2', baseTitle: 'epsilonkit' })
 
-      for (const liveTitle of ['zsh', '-bash', 'pwsh.exe', 'MINGW64:/c/Users/dev/orca', '']) {
+      for (const liveTitle of ['zsh', '-bash', 'pwsh.exe', 'MINGW64:/c/Users/dev/epsilonkit', '']) {
         expect(
           applyPlainShellDisambiguation({ ...t2, title: liveTitle }, true, disambiguated)
-        ).toBe('orca · 2')
+        ).toBe('epsilonkit · 2')
       }
 
       // Meaningful command overrides the suffix; returning to a bare shell restores it.
@@ -463,7 +463,7 @@ describe('tab-title-resolution', () => {
         'pnpm dev'
       )
       expect(applyPlainShellDisambiguation({ ...t2, title: 'zsh' }, true, disambiguated)).toBe(
-        'orca · 2'
+        'epsilonkit · 2'
       )
 
       // Custom rename or agent title wins over disambiguation.

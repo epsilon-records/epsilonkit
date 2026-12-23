@@ -77,7 +77,7 @@ export function getManagedScript(
       'set "BUN_BE_BUN=1"',
       'set "BUN_OPTIONS="',
       `if not defined ORCA_AGENT_HOOK_NODE set "ORCA_AGENT_HOOK_NODE=${windowsRuntimePath.replaceAll('%', '%%')}"`,
-      // Run from Orca's own hooks directory so BUN_BE_BUN cannot autoload untrusted repo bunfig.toml/.env; fail closed if pushd fails.
+      // Run from EpsilonKit's own hooks directory so BUN_BE_BUN cannot autoload untrusted repo bunfig.toml/.env; fail closed if pushd fails.
       'pushd "%~dp0" >nul 2>nul || exit /b 0',
       '"%ORCA_AGENT_HOOK_NODE%" "%~dp0antigravity-hook-post.cjs" >nul 2>nul',
       'popd >nul 2>nul',
@@ -100,8 +100,8 @@ export function getManagedScript(
     'esac',
     // Events without stdin still need a status post.
     ...buildPosixHookPayloadCapture('empty-object', POSIX_HOOK_BOUNDED_STDIN),
-    'orca_hook_tool_event=',
-    'case "${ORCA_ANTIGRAVITY_EVENT:-}" in PreToolUse|PostToolUse|PostToolUseFailure|PostToolBatch) orca_hook_tool_event=1 ;; esac',
+    'epsilonkit_hook_tool_event=',
+    'case "${ORCA_ANTIGRAVITY_EVENT:-}" in PreToolUse|PostToolUse|PostToolUseFailure|PostToolBatch) epsilonkit_hook_tool_event=1 ;; esac',
     ...buildPosixHookMetadataCacheLines(),
     ...buildHookProcessCapture({ reuseOnToolEvents: true, createCacheFile: true }),
     ...buildPosixHookSpoolLines('antigravity', 'ORCA_ANTIGRAVITY_EVENT'),
@@ -123,8 +123,8 @@ export function getManagedScript(
         'env=${ORCA_AGENT_HOOK_ENV}',
         'version=${ORCA_AGENT_HOOK_VERSION}',
         'hook_event_name=${ORCA_ANTIGRAVITY_EVENT}',
-        'agentProcess=${orca_agent_process}',
-        'tmuxPane=${orca_tmux_pane}'
+        'agentProcess=${epsilonkit_agent_process}',
+        'tmuxPane=${epsilonkit_tmux_pane}'
       ],
       suffix: ' >/dev/null 2>&1 || spool_hook_event'
     }),

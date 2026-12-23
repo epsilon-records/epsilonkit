@@ -27,7 +27,7 @@ import { AcpStructuredSessionAdapter } from './acp-structured-session-adapter'
 
 const SESSION = 'ses_opencode_subagent_stop'
 const CHILD_ID = 'ses_child_stop_1'
-const SUBAGENT_ROW_ID = `orca:subagent%3A${CHILD_ID}`
+const SUBAGENT_ROW_ID = `epsilonkit:subagent%3A${CHILD_ID}`
 
 let cleanup = async () => {}
 

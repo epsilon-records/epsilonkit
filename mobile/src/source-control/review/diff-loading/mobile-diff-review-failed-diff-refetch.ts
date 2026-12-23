@@ -8,7 +8,7 @@ export function refetchFailedReviewDiffs(
   target: HostQueryTarget
 ): void {
   void queryClient.refetchQueries({
-    queryKey: ['orca', hostId, 'git.diff', target],
+    queryKey: ['epsilonkit', hostId, 'git.diff', target],
     type: 'active',
     // A worktree diff is re-keyed by the rebuild's status read instead.
     predicate: (query) => {

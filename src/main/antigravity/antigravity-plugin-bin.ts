@@ -5,7 +5,7 @@ import { randomUUID } from 'node:crypto'
 import * as fs from 'node:fs/promises'
 import { basename, dirname, isAbsolute, join, relative } from 'node:path'
 import { ANTIGRAVITY_ACP_HOME } from '../../shared/agent-session/lifecycle/provider-handles/antigravity-session-origin'
-import { ANTIGRAVITY_AGY_CHAT_HOME_FOLDER } from './antigravity-agy-orca-home'
+import { ANTIGRAVITY_AGY_CHAT_HOME_FOLDER } from './antigravity-agy-epsilonkit-home'
 import { ANTIGRAVITY_CHAT_HOME_FOLDER } from './antigravity-chat-home'
 import { linkAntigravityFolder } from './antigravity-chat-user-skills'
 
@@ -29,7 +29,7 @@ function targetIsOutsideSlot(slotReal: string, targetReal: string, plat: NodeJS.
   return rel === '..' || rel.startsWith('../') || rel.startsWith('..\\') || isAbsolute(rel)
 }
 
-/** True when any shared `plugin_bin` folder (host canonical, Orca-owned homes, or Orca fallback)
+/** True when any shared `plugin_bin` folder (host canonical, EpsilonKit-owned homes, or EpsilonKit fallback)
  *  resolves to or inside `slotPluginBin`. Fails closed on unexpected realpath errors so cleanup
  *  still strips secrets and never deletes an unreadable alias. */
 export async function isCanonicalPluginBinAliasedInSlot(
@@ -80,7 +80,7 @@ export async function isCanonicalPluginBinAliasedInSlot(
   }
 }
 
-/** Shares canonical `plugin_bin` (or an Orca-owned fallback outside `agy-sessions` when canonical
+/** Shares canonical `plugin_bin` (or an EpsilonKit-owned fallback outside `agy-sessions` when canonical
  *  is absent) without creating a missing canonical home; swaps legacy slot copies atomically. */
 export async function linkAntigravitySlotPluginBin(input: {
   slotDir: string

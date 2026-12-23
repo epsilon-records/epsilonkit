@@ -41,7 +41,7 @@ describe('grokUpdateCheckRelease channel and config cache invalidation', () => {
     vi.resetAllMocks()
     vi.resetModules()
     configReadGate.next = null
-    grokHome = mkdtempSync(join(tmpdir(), 'orca-grok-check-'))
+    grokHome = mkdtempSync(join(tmpdir(), 'epsilonkit-grok-check-'))
   })
 
   afterEach(() => {

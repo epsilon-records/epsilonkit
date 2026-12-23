@@ -4,17 +4,17 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import nacl from 'tweetnacl'
 import { describe, expect, it, vi } from 'vitest'
-import { OrcaRuntimeService } from '../../orca-runtime'
-import { OrcaRuntimeRpcServer } from './runtime-rpc'
+import { EpsilonKitRuntimeService } from '../../epsilonkit-runtime'
+import { EpsilonKitRuntimeRpcServer } from './runtime-rpc'
 import { revokeDeletedBotShareDevices } from '../../../bots/team-share/bot-share-access'
 
 const key = () => Buffer.from(nacl.sign.keyPair().publicKey).toString('base64')
 
 describe('revoking a teammate’s share devices', () => {
   it('removes their desktop and the phone under it, closes both, and keeps everyone else', async () => {
-    const userDataPath = mkdtempSync(join(tmpdir(), 'orca-share-revoke-'))
-    const server = new OrcaRuntimeRpcServer({
-      runtime: new OrcaRuntimeService(),
+    const userDataPath = mkdtempSync(join(tmpdir(), 'epsilonkit-share-revoke-'))
+    const server = new EpsilonKitRuntimeRpcServer({
+      runtime: new EpsilonKitRuntimeService(),
       userDataPath,
       enableWebSocket: true,
       wsPort: 0
@@ -83,9 +83,9 @@ describe('revoking a teammate’s share devices', () => {
   })
 
   it('closes their sockets even when the Relay cleanup cannot be queued', async () => {
-    const userDataPath = mkdtempSync(join(tmpdir(), 'orca-share-revoke-'))
-    const server = new OrcaRuntimeRpcServer({
-      runtime: new OrcaRuntimeService(),
+    const userDataPath = mkdtempSync(join(tmpdir(), 'epsilonkit-share-revoke-'))
+    const server = new EpsilonKitRuntimeRpcServer({
+      runtime: new EpsilonKitRuntimeService(),
       userDataPath,
       enableWebSocket: true,
       wsPort: 0
@@ -121,9 +121,9 @@ describe('revoking a teammate’s share devices', () => {
   })
 
   it('ends every teammate’s devices on a deleted bot, through the server the runtime holds', async () => {
-    const userDataPath = mkdtempSync(join(tmpdir(), 'orca-share-revoke-'))
-    const runtime = new OrcaRuntimeService()
-    const server = new OrcaRuntimeRpcServer({
+    const userDataPath = mkdtempSync(join(tmpdir(), 'epsilonkit-share-revoke-'))
+    const runtime = new EpsilonKitRuntimeService()
+    const server = new EpsilonKitRuntimeRpcServer({
       runtime,
       userDataPath,
       enableWebSocket: true,

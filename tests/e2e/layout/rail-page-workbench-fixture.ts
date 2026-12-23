@@ -3,7 +3,7 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { expect, type ElectronApplication, type Page } from '@stablyai/playwright-test'
 import type { ArtifactListItem } from '../../../src/shared/artifacts/artifacts'
-import { test as electronTest } from '../desktop/electron-fixtures/orca-app'
+import { test as electronTest } from '../desktop/electron-fixtures/epsilonkit-app'
 import type { JiraIssue } from '../../../src/shared/jira/jira-types'
 import { waitForSessionReady } from '../desktop/renderer-probes/store'
 
@@ -34,7 +34,7 @@ export const test = electronTest.extend<{
   inventory: async ({}, provideFixture) => {
     await provideFixture({ artifacts: [], artifactsUnavailable: false, artifactRequests: 0 })
   },
-  orcaAppExtraEnv: async ({ inventory }, provideFixture) => {
+  epsilonkitAppExtraEnv: async ({ inventory }, provideFixture) => {
     const server = createServer(async (request, response) => {
       const path = request.url?.split('?')[0]
       if (path === '/v1/artifacts') {
@@ -155,11 +155,11 @@ export async function seedAutomations(page: Page): Promise<void> {
 }
 
 export async function seedTaskProviders(
-  orcaPage: Page,
+  epsilonkitPage: Page,
   jiraIssues: JiraIssue[] = []
 ): Promise<void> {
-  await waitForSessionReady(orcaPage)
-  await orcaPage.evaluate(async (issues) => {
+  await waitForSessionReady(epsilonkitPage)
+  await epsilonkitPage.evaluate(async (issues) => {
     const store = window.__store!
     const state = store.getState()
     await state.updateSettings({

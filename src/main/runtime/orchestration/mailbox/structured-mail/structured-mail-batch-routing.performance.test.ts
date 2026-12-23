@@ -6,7 +6,7 @@ import '../../db/contract-constants'
 import '../../db/messages/mailbox-routing-page'
 import '../../db/dispatch-row-writer'
 import type { AgentMessageSource } from '../../../../../shared/agent-session/journal/agent-session-message-source'
-import { testOrcaSessionId } from '../../../../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { testEpsilonKitSessionId } from '../../../../../shared/agent-session/identity/epsilonkit-session-address-test-fixture'
 import type { ChatMailPlace } from '../../../../../shared/connectors/external-conversation-link'
 import { isConversationReport } from '../../../../external-conversations/external-conversation-turn-opener'
 import {
@@ -18,8 +18,8 @@ import { resendStructuredMailCards } from '../structured-pointer/structured-mail
 import { StructuredMailAuthority } from './structured-mail-custody'
 import type { AgentJournalMessageItem } from '../../../../../shared/agent-session/journal/agent-session-journal-types'
 
-const SESSION = testOrcaSessionId('00000000-0000-4000-8000-000000000001')
-const COORDINATOR = `orca_session_id:${SESSION}`
+const SESSION = testEpsilonKitSessionId('00000000-0000-4000-8000-000000000001')
+const COORDINATOR = `epsilonkit_session_id:${SESSION}`
 
 describe('folded mail conversation-routing performance contract', () => {
   const dbs: OrchestrationDb[] = []
@@ -37,7 +37,7 @@ describe('folded mail conversation-routing performance contract', () => {
       objective: 'batch perf',
       coordinatorHandle: COORDINATOR,
       coordinatorPaneKey: null,
-      coordinatorOrcaSessionId: SESSION
+      coordinatorEpsilonKitSessionId: SESSION
     })
     const mailboxHandle = `run:${run.id}`
     const connectorTask = db.createTask({ runId: run.id, spec: 'connector work' })
@@ -47,24 +47,24 @@ describe('folded mail conversation-routing performance contract', () => {
       creator: { kind: 'terminal', handle: COORDINATOR, turnSource: 'connector' },
       maxDepth: Number.MAX_SAFE_INTEGER
     })
-    const orcaDispatch = mixed
+    const epsilonkitDispatch = mixed
       ? db.createDispatchContext({
-          taskId: db.createTask({ runId: run.id, spec: 'orca work' }).id,
-          assigneeHandle: 'term_orca_worker',
+          taskId: db.createTask({ runId: run.id, spec: 'epsilonkit work' }).id,
+          assigneeHandle: 'term_epsilonkit_worker',
           creator: { kind: 'terminal', handle: COORDINATOR },
           maxDepth: Number.MAX_SAFE_INTEGER
         })
       : null
     const messages = Array.from({ length: count }, (_, index) => {
-      const useOrca = mixed && index > 0
+      const useEpsilonKit = mixed && index > 0
       return db.insertMessage({
         runId: run.id,
-        from: useOrca ? 'term_orca_worker' : 'term_connector_worker',
+        from: useEpsilonKit ? 'term_epsilonkit_worker' : 'term_connector_worker',
         to: mailboxHandle,
         subject: `report ${index}`,
         body: `body ${index}`,
         type: 'escalation',
-        senderDispatchId: useOrca ? orcaDispatch!.id : connectorDispatch.id
+        senderDispatchId: useEpsilonKit ? epsilonkitDispatch!.id : connectorDispatch.id
       })
     })
     return { db, mailboxHandle, messages }
@@ -82,7 +82,7 @@ describe('folded mail conversation-routing performance contract', () => {
         mailboxHandle,
         dispatchId: null,
         members: messages,
-        cliCommand: 'orca',
+        cliCommand: 'epsilonkit',
         senderSnapshot: () => ({ name: 'worker', agent: null }),
         sessionId: SESSION,
         conversationPlace: boundPlace
@@ -102,7 +102,7 @@ describe('folded mail conversation-routing performance contract', () => {
         mailboxHandle,
         dispatchId: null,
         members: messages.map((message) => ({ message, followUp: undefined })),
-        cliCommand: 'orca',
+        cliCommand: 'epsilonkit',
         senderSnapshot: () => ({ name: 'worker', agent: null }),
         sessionId: SESSION,
         conversationPlace: boundPlace
@@ -128,7 +128,7 @@ describe('folded mail conversation-routing performance contract', () => {
         mailboxHandle,
         dispatchId: null,
         members: messages,
-        cliCommand: 'orca',
+        cliCommand: 'epsilonkit',
         senderSnapshot: () => ({ name: 'worker', agent: null }),
         sessionId: SESSION,
         conversationPlace: boundPlace
@@ -147,7 +147,7 @@ describe('folded mail conversation-routing performance contract', () => {
         mailboxHandle,
         dispatchId: null,
         members: messages,
-        cliCommand: 'orca',
+        cliCommand: 'epsilonkit',
         senderSnapshot: () => ({ name: 'worker', agent: null }),
         sessionId: SESSION,
         conversationPlace: () => null
@@ -175,7 +175,7 @@ describe('folded mail conversation-routing performance contract', () => {
         coordinatorHandle: coordinatorKind === 'terminal' ? 'term_peer_coordinator' : null,
         coordinatorPaneKey: null,
         ...(coordinatorKind === 'chat'
-          ? { coordinatorOrcaSessionId: testOrcaSessionId('00000000-0000-4000-8000-000000000002') }
+          ? { coordinatorEpsilonKitSessionId: testEpsilonKitSessionId('00000000-0000-4000-8000-000000000002') }
           : {})
       })
       const mailboxHandle = COORDINATOR
@@ -200,7 +200,7 @@ describe('folded mail conversation-routing performance contract', () => {
         mailboxHandle,
         dispatchId: null,
         members: messages,
-        cliCommand: 'orca',
+        cliCommand: 'epsilonkit',
         senderSnapshot,
         sessionId: SESSION,
         conversationPlace: boundPlace
@@ -243,7 +243,7 @@ describe('folded mail conversation-routing performance contract', () => {
             getDb: () => db,
             getMessageWaiters: () => undefined,
             resolveStructuredTarget: () => ({ sessionId: SESSION, dispatchId: null }),
-            getCliCommand: () => 'orca',
+            getCliCommand: () => 'epsilonkit',
             senderSnapshot,
             conversationPlace: (_sessionId, from) => boundPlace(from),
             host: {
@@ -332,7 +332,7 @@ describe('folded mail conversation-routing performance contract', () => {
             getDb: () => db,
             getMessageWaiters: () => undefined,
             resolveStructuredTarget: () => ({ sessionId: SESSION, dispatchId: null }),
-            getCliCommand: () => 'orca',
+            getCliCommand: () => 'epsilonkit',
             senderSnapshot,
             conversationPlace: (_sessionId, from) => boundPlace(from),
             host: {
@@ -385,18 +385,18 @@ describe('folded mail conversation-routing performance contract', () => {
     (count) => {
       const db = new OrchestrationDb(':memory:')
       dbs.push(db)
-      const coordSession = testOrcaSessionId('11111111-1111-4111-8111-111111111111')
+      const coordSession = testEpsilonKitSessionId('11111111-1111-4111-8111-111111111111')
       const run = db.createRun({
         objective: 'historical answers perf',
-        coordinatorHandle: `orca_session_id:${coordSession}`,
+        coordinatorHandle: `epsilonkit_session_id:${coordSession}`,
         coordinatorPaneKey: null,
-        coordinatorOrcaSessionId: coordSession
+        coordinatorEpsilonKitSessionId: coordSession
       })
       const task = db.createTask({ runId: run.id, spec: 'work' })
       const dispatch = db.createDispatchContext({
         taskId: task.id,
         assigneeHandle: 'term_worker',
-        creator: { kind: 'terminal', handle: `orca_session_id:${coordSession}` },
+        creator: { kind: 'terminal', handle: `epsilonkit_session_id:${coordSession}` },
         maxDepth: Number.MAX_SAFE_INTEGER
       })
       const mailboxHandle = `dispatch:${dispatch.id}`
@@ -423,7 +423,7 @@ describe('folded mail conversation-routing performance contract', () => {
         mailboxHandle,
         dispatchId: dispatch.id,
         members: messages,
-        cliCommand: 'orca',
+        cliCommand: 'epsilonkit',
         senderSnapshot,
         sessionId: SESSION,
         conversationPlace: boundPlace

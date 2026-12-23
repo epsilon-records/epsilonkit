@@ -129,8 +129,8 @@ pnpm --dir cloud audit --prod
 osv-scanner scan --lockfile cloud/pnpm-lock.yaml
 gitleaks dir cloud --config cloud/.gitleaks.toml --redact
 semgrep scan --config p/security-audit --config p/javascript --config p/typescript --metrics off --jobs 2 --timeout 60 --timeout-threshold 0 cloud
-docker build --platform linux/amd64 -f cloud/apps/relay/Dockerfile -t orca-relay-security cloud
-trivy image --scanners vuln --ignorefile '' orca-relay-security
+docker build --platform linux/amd64 -f cloud/apps/relay/Dockerfile -t epsilonkit-relay-security cloud
+trivy image --scanners vuln --ignorefile '' epsilonkit-relay-security
 ```
 
 Cloud Verify additionally builds push and broker (supplying the exact checkout

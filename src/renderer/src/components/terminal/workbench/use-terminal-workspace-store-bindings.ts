@@ -27,7 +27,7 @@ export function useTerminalWorkspaceStoreBindings(controller: TerminalWorkspaceF
   const keybindings = useAppStoreKey('keybindings')
   const terminalShortcutPolicy = useAppStoreKey(
     'settings',
-    (settings) => settings?.terminalShortcutPolicy ?? 'orca-first'
+    (settings) => settings?.terminalShortcutPolicy ?? 'epsilonkit-first'
   )
   const mobileEmulatorEnabled = useAppStoreKey(
     'settings',

@@ -18,7 +18,7 @@ afterEach(async () => {
   await Promise.all(cleanups.splice(0).map((fn) => fn()))
 })
 
-const ua = (version: string) => ({ userAgent: `orca_desktop/${version} (Linux; x86_64)` })
+const ua = (version: string) => ({ userAgent: `epsilonkit_desktop/${version} (Linux; x86_64)` })
 
 function fakeNativeBinary(payload: string): Buffer {
   const magic =
@@ -45,7 +45,7 @@ async function makeWorkspaceFleet(prefix: string) {
 
 describe('CodexCliFreshnessTracker send-path probe contract', () => {
   it('spawns 0 --version probes across 20 workspaces after a managed Codex update and retires all outdated chats', async () => {
-    const { root, workspaces } = await makeWorkspaceFleet('orca-codex-managed-perf-')
+    const { root, workspaces } = await makeWorkspaceFleet('epsilonkit-codex-managed-perf-')
     const exeName = process.platform === 'win32' ? 'codex.exe' : 'codex'
     const folderA = join(root, 'agent-runtimes', 'codex', '0.167.0')
     const folderB = join(root, 'agent-runtimes', 'codex', '0.177.4')
@@ -145,7 +145,7 @@ describe('CodexCliFreshnessTracker send-path probe contract', () => {
   })
 
   it('deduplicates external --version probes across 20 workspaces and uses 0 probes when the binary changes on disk', async () => {
-    const { root, workspaces } = await makeWorkspaceFleet('orca-codex-ext-perf-')
+    const { root, workspaces } = await makeWorkspaceFleet('epsilonkit-codex-ext-perf-')
     const exeName = process.platform === 'win32' ? 'codex.exe' : 'codex'
     const extBin = join(root, 'usr-local-bin', exeName)
     await mkdir(join(root, 'usr-local-bin'), { recursive: true })
@@ -204,7 +204,7 @@ describe('CodexCliFreshnessTracker send-path probe contract', () => {
   })
 
   it('deduplicates --version probes across 20 workspaces for npm, pnpm 9/11/12, distro, and Nix wrappers', async () => {
-    const { root, workspaces } = await makeWorkspaceFleet('orca-codex-wrappers-perf-')
+    const { root, workspaces } = await makeWorkspaceFleet('epsilonkit-codex-wrappers-perf-')
     const exeName = process.platform === 'win32' ? 'codex.exe' : 'codex'
     const nativeBin = join(root, 'opt-codex', exeName)
     const nixWrapped = join(root, 'opt-codex', '.codex-wrapped')

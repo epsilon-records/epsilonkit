@@ -1,6 +1,6 @@
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { EpsilonKitRuntimeService } from '../../epsilonkit-runtime'
 
-export const availableRevealWorkspace: OrcaRuntimeService['prepareStructuredAgentSessionRevealWorkspace'] =
+export const availableRevealWorkspace: EpsilonKitRuntimeService['prepareStructuredAgentSessionRevealWorkspace'] =
   async () => ({
     current: () => true,
     check: () => {},

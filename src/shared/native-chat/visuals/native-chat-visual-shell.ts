@@ -16,14 +16,14 @@ export {
 const INERT_BASE = '<base href="about:srcdoc">'
 
 /** Frame names carry this prefix so the main process registers them before content runs. */
-export const NATIVE_CHAT_VISUAL_FRAME_NAME_PREFIX = 'orca-chat-visual:'
+export const NATIVE_CHAT_VISUAL_FRAME_NAME_PREFIX = 'epsilonkit-chat-visual:'
 
-export const NATIVE_CHAT_VISUAL_SIZE_TYPE = 'orca-visual-size'
-export const NATIVE_CHAT_VISUAL_OPEN_LINK_TYPE = 'orca-visual-open-link'
-export const NATIVE_CHAT_VISUAL_THEME_TYPE = 'orca-visual-theme'
-export const NATIVE_CHAT_VISUAL_PING_TYPE = 'orca-visual-ping'
-export const NATIVE_CHAT_VISUAL_PONG_TYPE = 'orca-visual-pong'
-export const NATIVE_CHAT_VISUAL_READER_SCROLL_TYPE = 'orca-visual-reader-scroll'
+export const NATIVE_CHAT_VISUAL_SIZE_TYPE = 'epsilonkit-visual-size'
+export const NATIVE_CHAT_VISUAL_OPEN_LINK_TYPE = 'epsilonkit-visual-open-link'
+export const NATIVE_CHAT_VISUAL_THEME_TYPE = 'epsilonkit-visual-theme'
+export const NATIVE_CHAT_VISUAL_PING_TYPE = 'epsilonkit-visual-ping'
+export const NATIVE_CHAT_VISUAL_PONG_TYPE = 'epsilonkit-visual-pong'
+export const NATIVE_CHAT_VISUAL_READER_SCROLL_TYPE = 'epsilonkit-visual-reader-scroll'
 /** Visuals' own wait for an answer: at 1 s, a busy visual in WebKit answered too late. */
 export const NATIVE_CHAT_VISUAL_PONG_TIMEOUT_MS = 5_000
 
@@ -118,7 +118,7 @@ document.addEventListener('click', function (event) {
 }, true)
 document.addEventListener('submit', function (event) { event.preventDefault() }, true)
 // Only the host window may restyle the visual, or ask whether this document still runs the shell.
-var themeStyle = document.getElementById('orca-visual-theme')
+var themeStyle = document.getElementById('epsilonkit-visual-theme')
 window.addEventListener('message', function (event) {
   var data = event.data
   if (event.source !== host || !data || data.channel !== C.channel) return
@@ -180,7 +180,7 @@ function measure(force) {
   if (body && body.scrollHeight > body.clientHeight) height = Math.max(height, body.getBoundingClientRect().height + (body.scrollHeight - body.clientHeight))
   height = Math.ceil(height)
   // One-way latch prevents classic-scrollbar width oscillation near maxHeight.
-  if (height > C.maxHeight) docEl.classList.add('orca-visual-capped')
+  if (height > C.maxHeight) docEl.classList.add('epsilonkit-visual-capped')
   if ((force === true || height !== reported) && height > 0) { reported = height; send({ type: C.size, height: height }) }
 }
 function schedule() {
@@ -235,7 +235,7 @@ export function buildNativeChatVisualDocument(args: {
 ${INERT_BASE}
 <meta http-equiv="Content-Security-Policy" content="${csp}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<style id="orca-visual-theme">${nativeChatVisualThemeCss(args.theme)}</style>
+<style id="epsilonkit-visual-theme">${nativeChatVisualThemeCss(args.theme)}</style>
 <style>${BASE_CSS}</style>
 ${scriptOpen}${bootstrapScript(args.channel)}</script>
 </head>

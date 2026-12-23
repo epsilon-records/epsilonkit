@@ -47,7 +47,7 @@ describe('worktree-trash legacy sweep roots', () => {
   let scratchDir: string
 
   beforeEach(async () => {
-    scratchDir = await mkdtemp(join(tmpdir(), 'orca-worktree-trash-'))
+    scratchDir = await mkdtemp(join(tmpdir(), 'epsilonkit-worktree-trash-'))
   })
 
   afterEach(async () => {

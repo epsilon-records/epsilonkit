@@ -37,7 +37,7 @@ describe('bot own skills on Windows Antigravity', () => {
   let home: string
 
   beforeEach(async () => {
-    root = await mkdtemp(join(tmpdir(), 'orca-bot-own-skills-test-'))
+    root = await mkdtemp(join(tmpdir(), 'epsilonkit-bot-own-skills-test-'))
     home = join(root, 'bot-home')
     useBotToolCredentialsRoot(join(root, 'credentials'))
     await writeText(home, 'SOUL.md', '# Bot\n')
@@ -373,7 +373,7 @@ describe('linkBotOwnSkills', () => {
   let root: string
 
   beforeEach(async () => {
-    root = await mkdtemp(join(tmpdir(), 'orca-bot-own-skill-links-test-'))
+    root = await mkdtemp(join(tmpdir(), 'epsilonkit-bot-own-skill-links-test-'))
   })
 
   afterEach(async () => {
@@ -423,7 +423,7 @@ describe('linkBotOwnSkills', () => {
         expect(await realpath(join(home, folder))).toBe(realSkills)
       }
 
-      // Writing a new skill mid-chat appears under .claude/skills and .agents/skills with no Orca call.
+      // Writing a new skill mid-chat appears under .claude/skills and .agents/skills with no EpsilonKit call.
       await writeText(home, 'skills/mid-chat/SKILL.md', skillDoc('mid-chat', 'Added live.'))
       expect(await readFile(join(home, '.claude/skills/mid-chat/SKILL.md'), 'utf8')).toContain(
         'Added live.'
@@ -506,7 +506,7 @@ describe('linkBotOwnSkills', () => {
       expect(await readFile(join(home, 'skills/alpha/SKILL.md'), 'utf8')).toContain('Skill alpha')
       expect(await readFile(join(home, 'skills/beta/SKILL.md'), 'utf8')).toContain('Skill beta')
 
-      // Mid-chat addition after migration appears immediately with no Orca call.
+      // Mid-chat addition after migration appears immediately with no EpsilonKit call.
       await writeText(home, 'skills/gamma/SKILL.md', skillDoc('gamma'))
       expect(await readFile(join(home, '.claude/skills/gamma/SKILL.md'), 'utf8')).toContain(
         'Skill gamma'
@@ -589,7 +589,7 @@ describe('botOwnSkillFolders', () => {
   let root: string
 
   beforeEach(async () => {
-    root = await mkdtemp(join(tmpdir(), 'orca-bot-own-skill-folders-test-'))
+    root = await mkdtemp(join(tmpdir(), 'epsilonkit-bot-own-skill-folders-test-'))
   })
 
   afterEach(async () => {

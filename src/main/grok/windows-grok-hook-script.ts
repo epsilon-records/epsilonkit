@@ -20,15 +20,15 @@ export function buildWindowsGrokHookScript(): string {
     WINDOWS_HOOK_ENDPOINT_LOAD_COMMAND,
     ...buildWindowsHookEnvironmentGuardLines(),
     'set "ORCA_GROK_HOME="',
-    'if not defined GROK_HOME goto :orca_grok_home_ready',
-    `if not "%GROK_HOME:~${GROK_HOME_ENVELOPE_MAX_LENGTH},1%"=="" goto :orca_grok_home_ready`,
+    'if not defined GROK_HOME goto :epsilonkit_grok_home_ready',
+    `if not "%GROK_HOME:~${GROK_HOME_ENVELOPE_MAX_LENGTH},1%"=="" goto :epsilonkit_grok_home_ready`,
     // setx can store a trailing quote, which is illegal in paths and breaks cmd parsing; strip it first.
     'set "ORCA_GROK_HOME=%GROK_HOME:"=%"',
-    'if not defined ORCA_GROK_HOME goto :orca_grok_home_ready',
+    'if not defined ORCA_GROK_HOME goto :epsilonkit_grok_home_ready',
     'if "%ORCA_GROK_HOME:~-1%"=="\\" set "ORCA_GROK_HOME=%ORCA_GROK_HOME%."',
     // Leave room for the trailing-backslash sentinel in the relay envelope.
     `if not "%ORCA_GROK_HOME:~${GROK_HOME_ENVELOPE_MAX_LENGTH},1%"=="" set "ORCA_GROK_HOME="`,
-    ':orca_grok_home_ready',
+    ':epsilonkit_grok_home_ready',
     WINDOWS_GROK_HOOK_POST_COMMAND,
     'exit /b 0',
     ''

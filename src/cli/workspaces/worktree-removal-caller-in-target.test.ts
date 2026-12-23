@@ -38,8 +38,8 @@ const panes: Record<
 }
 
 const chats: Record<string, string> = {
-  'orca_session_id:sess-self': 'repo-1::/work/probe',
-  'orca_session_id:sess-folder': 'folder:f1'
+  'epsilonkit_session_id:sess-self': 'repo-1::/work/probe',
+  'epsilonkit_session_id:sess-folder': 'folder:f1'
 }
 
 const lookupFailures: Record<string, string> = {
@@ -96,7 +96,7 @@ function makeHost(
       return { result: { terminal } }
     }
     const address = params.address ?? ''
-    if (address === 'orca_session_id:sess-unreachable') {
+    if (address === 'epsilonkit_session_id:sess-unreachable') {
       throw new RuntimeClientError('runtime_unavailable', 'runtime_unavailable')
     }
     const worktreeId = chats[address]
@@ -157,7 +157,7 @@ describe('findCallerInRemovalTarget', () => {
   })
 
   it('names a structured chat session that belongs to the target workspace on the same host', async () => {
-    const self = { kind: 'session', address: 'orca_session_id:sess-self' }
+    const self = { kind: 'session', address: 'epsilonkit_session_id:sess-self' }
     await expect(
       find(host, target, {
         ORCA_TERMINAL_HANDLE: 'structworker_1',
@@ -166,7 +166,7 @@ describe('findCallerInRemovalTarget', () => {
     ).resolves.toEqual(self)
     await expect(
       find(host, { id: 'folder:f1' }, { ORCA_AGENT_SESSION_ID: 'sess-folder' })
-    ).resolves.toEqual({ kind: 'session', address: 'orca_session_id:sess-folder' })
+    ).resolves.toEqual({ kind: 'session', address: 'epsilonkit_session_id:sess-folder' })
     await expect(
       find(
         host,
@@ -176,7 +176,7 @@ describe('findCallerInRemovalTarget', () => {
     ).resolves.toBeUndefined()
   })
 
-  it('finds no caller for another host, another Orca profile, remote targets, or no caller env', async () => {
+  it('finds no caller for another host, another EpsilonKit profile, remote targets, or no caller env', async () => {
     await expect(find(host, target, { ORCA_TERMINAL_HANDLE: 'term_twin' })).resolves.toBeUndefined()
     await expect(find(host, target, {})).resolves.toBeUndefined()
     await expect(

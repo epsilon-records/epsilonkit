@@ -8,8 +8,8 @@ type ManagedXdgHelpers = {
   registerManagedDataAccountShellXdgHook: (shell: unknown) => Promise<unknown>
 }
 
-const MANAGED_DATA = '/orca/managed/opencode/uuid/data'
-const MANAGED_STATE = '/orca/managed/opencode/uuid/state'
+const MANAGED_DATA = '/epsilonkit/managed/opencode/uuid/data'
+const MANAGED_STATE = '/epsilonkit/managed/opencode/uuid/state'
 
 function loadHelpers(env: Environment = {}, platform = 'linux'): ManagedXdgHelpers {
   const evaluate = new Function(

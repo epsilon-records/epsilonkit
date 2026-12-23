@@ -62,7 +62,7 @@ function writeMobileReporter() {
 }
 
 beforeEach(() => {
-  root = mkdtempSync(path.join(tmpdir(), 'orca-changed-test-'))
+  root = mkdtempSync(path.join(tmpdir(), 'epsilonkit-changed-test-'))
 })
 
 afterEach(() => rmSync(root, { recursive: true, force: true }))
@@ -156,9 +156,9 @@ it('selects the check-changed suite when only the mobile test helper changes', (
 
 it('compares Windows report paths across different separators and drive/path casing', () => {
   const missing = unreportedMobileTests(
-    'C:\\Dev\\Orca\\mobile',
+    'C:\\Dev\\EpsilonKit\\mobile',
     [mobileTest, 'src/dropped.test.ts'],
-    { testResults: [{ name: 'c:/dev/ORCA/mobile/SRC/device-key-proof.test.ts' }] },
+    { testResults: [{ name: 'c:/dev/EPSILONKIT/mobile/SRC/device-key-proof.test.ts' }] },
     'win32'
   )
   expect(missing).toEqual(['src/dropped.test.ts'])
@@ -173,7 +173,8 @@ it('keeps Windows chunks under the escaped cmd.exe limit without dropping paths'
   const chunks = chunkMobileTestFiles(files, 'win32')
   expect(chunks.flat()).toEqual(files)
   const command = 'C:\\Users\\Build Agent (CI)\\AppData\\Roaming\\npm\\pnpm.cmd'
-  const report = 'C:\\Users\\Build Agent (CI)\\AppData\\Local\\Temp\\orca-mobile\\results.json'
+  const report =
+    'C:\\Users\\Build Agent (CI)\\AppData\\Local\\Temp\\epsilonkit-mobile\\results.json'
   for (const chunk of chunks) {
     const line = buildWindowsCmdShimCommandLine(command, [
       '--dir',

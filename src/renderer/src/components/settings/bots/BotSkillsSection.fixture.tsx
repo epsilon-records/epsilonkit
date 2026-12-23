@@ -14,7 +14,7 @@ const ORCA_SKILLS = [
   ['electron', 'Launch and validate Electron apps over CDP'],
   ['perf', 'Audit slow UI, input lag, high CPU, leaks'],
   ['ref-oss', 'Look at local open-source reference repos'],
-  ['orca-rc-release-audit', 'Audit an RC against the last stable release'],
+  ['epsilonkit-rc-release-audit', 'Audit an RC against the last stable release'],
   ['readiness-checklist', 'Exhaustive pre-release readiness review'],
   ...Array.from({ length: 55 }, (_, index) => [`skill-${index}`, 'More'])
 ].map(([name, description]) => ({ name: name!, description: description! }))
@@ -31,7 +31,7 @@ function repo(id: string, extra: Partial<Repo> = {}): Repo {
 }
 
 const REPOS = [
-  repo('orca'),
+  repo('epsilonkit'),
   repo('notes-app'),
   repo('website'),
   repo('api', { connectionId: 'gpu-box' }),
@@ -60,11 +60,11 @@ const OWN: BotOwnSkillsView = {
 }
 
 const VIEWS: Record<string, BotSkillProjectView> = {
-  orca: {
-    repoId: 'orca',
-    name: 'orca',
+  epsilonkit: {
+    repoId: 'epsilonkit',
+    name: 'epsilonkit',
     status: 'local',
-    skillsDir: '/Users/owner/globex/orca/.agents/skills',
+    skillsDir: '/Users/owner/globex/epsilonkit/.agents/skills',
     skills: ORCA_SKILLS
   },
   'notes-app': {
@@ -168,7 +168,7 @@ function Page({ bot, skills }: { bot: Bot; skills: boolean }): React.JSX.Element
   )
 }
 
-const linked = atlas({ skillProjects: ['orca', 'api', 'website'] })
+const linked = atlas({ skillProjects: ['epsilonkit', 'api', 'website'] })
 
 export const before = defineFixture({
   width: 720,
@@ -193,7 +193,7 @@ export const projectsLinked = defineFixture({
   interact: async (frame) => {
     await new Promise((resolve) => setTimeout(resolve, 100))
     const rows = Array.from(frame.querySelectorAll<HTMLButtonElement>('button[aria-expanded]'))
-    rows.find((button) => button.textContent === 'orca')?.click()
+    rows.find((button) => button.textContent === 'epsilonkit')?.click()
   }
 })
 
@@ -201,7 +201,7 @@ export const linkPicker = defineFixture({
   width: 720,
   store: { repos: REPOS },
   setup: () => stubRuntime(),
-  render: () => <Page bot={atlas({ skillProjects: ['orca'] })} skills />,
+  render: () => <Page bot={atlas({ skillProjects: ['epsilonkit'] })} skills />,
   interact: async (frame) => {
     const link = Array.from(frame.querySelectorAll<HTMLButtonElement>('button')).find(
       (button) => button.textContent === 'Link a project'
@@ -215,7 +215,7 @@ export const listedForGrok = defineFixture({
   width: 720,
   store: { repos: REPOS },
   setup: () => stubRuntime(),
-  render: () => <Page bot={atlas({ agent: 'grok', skillProjects: ['orca'] })} skills />
+  render: () => <Page bot={atlas({ agent: 'grok', skillProjects: ['epsilonkit'] })} skills />
 })
 
 export const noneLinked = defineFixture({

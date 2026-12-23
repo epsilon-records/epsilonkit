@@ -17,7 +17,7 @@ import { diagnosticsBundleFailure } from '../../shared/diagnostics/bundles/diagn
 import type { CollectedBundle } from '../observability/bundle'
 import type { UploadBundleResult } from '../observability/diagnostic-bundle-upload'
 import {
-  resolveDiagnosticOrcaChannel,
+  resolveDiagnosticEpsilonKitChannel,
   resolveDiagnosticTokenEndpoint
 } from '../observability/diagnostic-upload-endpoint'
 import { openPathWithSystemDefault } from '../system-default-open-path'
@@ -154,7 +154,7 @@ function getPreviewDirectory(): string {
   } catch {
     base = tmpdir()
   }
-  return join(base, 'orca-diagnostic-bundle-previews')
+  return join(base, 'epsilonkit-diagnostic-bundle-previews')
 }
 
 function writeBundlePreviewFile(bundle: CollectedBundle): string {
@@ -232,7 +232,7 @@ export function registerDiagnosticsHandlers(ipc: IpcHandleRegistrar = ipcMain): 
         platform: osPlatform(),
         arch: osArch(),
         osRelease: osRelease(),
-        orcaChannel: resolveDiagnosticOrcaChannel(),
+        epsilonkitChannel: resolveDiagnosticEpsilonKitChannel(),
         ...(lookbackMinutes !== undefined ? { lookbackMinutes } : {})
       })
       rememberBundle(bundle)

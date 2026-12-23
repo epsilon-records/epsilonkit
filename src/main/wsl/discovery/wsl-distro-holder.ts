@@ -5,9 +5,9 @@ import {
   listConfirmedRunningWslDistros,
   noteWslDistroMayHaveStopped
 } from './wsl-background-distro-gate'
-import { WslDistroNotRunningError } from '../orcad/wsl-orcad-connection-errors'
+import { WslDistroNotRunningError } from '../ekid/wsl-ekid-connection-errors'
 import { spawnDetachedHolder } from './wsl-distro-holder-command'
-import { knownWslHostLinuxUser } from '../orcad/wsl-orcad-host-user'
+import { knownWslHostLinuxUser } from '../ekid/wsl-ekid-host-user'
 import {
   listWslDistroHolderRecordDistros,
   readWslDistroHolderRecord,
@@ -136,7 +136,7 @@ export function createWslDistroHolder(dependencies: WslDistroHolderDependencies)
         child.once('spawn', resolve)
         child.once('error', reject)
       })
-      // Unref so the surviving holder cannot keep Orca alive.
+      // Unref so the surviving holder cannot keep EpsilonKit alive.
       child.unref()
       signalWslDistroLaunched(distro)
       const pid = child.pid

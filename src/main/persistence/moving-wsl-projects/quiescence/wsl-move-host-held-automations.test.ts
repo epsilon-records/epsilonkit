@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import type { Automation } from '../../../../shared/automations/automation-definition'
 import type { AutomationListResult } from '../../../../shared/automations/ownership/automation-list-scope'
-import type { OrcadMigrationDormantStatePayload } from '../../../../shared/orcad-migration/orcad-migration-manifest'
+import type { EkidMigrationDormantStatePayload } from '../../../../shared/ekid-migration/ekid-migration-manifest'
 import { wslMoveCutoverFixture } from '../../__fixtures__/wsl-mover/wsl-move-cutover-fixture'
 import { seedWslMoveCutover } from '../../__fixtures__/wsl-mover/wsl-move-journal-seeding'
 import { loadWslMoveFence } from './wsl-move-scope-guard'
@@ -22,7 +22,7 @@ vi.mock(
 )
 vi.mock('../../../wsl/host-lifecycle/wsl-host-gate', () => ({ isGatedOffWslHost: () => false }))
 
-const UBUNTU_HOST = { id: 'env-1', orcadDeployment: { kind: 'wsl', distro: 'Ubuntu' } }
+const UBUNTU_HOST = { id: 'env-1', ekidDeployment: { kind: 'wsl', distro: 'Ubuntu' } }
 
 const row = (id: string, projectId: string): Automation => ({
   id,
@@ -65,7 +65,7 @@ let userDataPath: string
 beforeAll(() => {
   userDataPath = mkdtempSync(join(tmpdir(), 'wsl-move-host-held-'))
   loadWslMoveFence(userDataPath)
-  const dormantState: OrcadMigrationDormantStatePayload = {
+  const dormantState: EkidMigrationDormantStatePayload = {
     version: 1,
     worktreeMeta: [],
     worktreeLineage: [],

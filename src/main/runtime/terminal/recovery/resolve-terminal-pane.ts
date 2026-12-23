@@ -1,5 +1,5 @@
-import type { OrcaRuntimeWithCreateTerminal } from '../launch/terminal-create'
-import { OrcaRuntimeWithRestoredHandlePaneStart } from '../surface/restored-handle-pane-start'
+import type { EpsilonKitRuntimeWithCreateTerminal } from '../launch/terminal-create'
+import { EpsilonKitRuntimeWithRestoredHandlePaneStart } from '../surface/restored-handle-pane-start'
 import type {
   RuntimeTerminalRead,
   RuntimeTerminalResolvePane,
@@ -26,11 +26,11 @@ import { readStructuredWorkerTerminal } from '../../orchestration/terminal-autho
 import { workspaceSessionListsTerminalTab } from '../../../../shared/workspace-session/workspace-session-terminal-tab-close'
 import { physicalWorkspaceOf } from '../../../../shared/workspace/identity/person-workspace-key'
 
-export abstract class OrcaRuntimeWithResolveTerminalPane extends OrcaRuntimeWithRestoredHandlePaneStart {
+export abstract class EpsilonKitRuntimeWithResolveTerminalPane extends EpsilonKitRuntimeWithRestoredHandlePaneStart {
   protected abstract assertLiveTerminalHandleTargetsPty(handle: string, expectedPtyId: string): void
   abstract createTerminal(
-    ...args: Parameters<OrcaRuntimeWithCreateTerminal['createTerminal']>
-  ): ReturnType<OrcaRuntimeWithCreateTerminal['createTerminal']>
+    ...args: Parameters<EpsilonKitRuntimeWithCreateTerminal['createTerminal']>
+  ): ReturnType<EpsilonKitRuntimeWithCreateTerminal['createTerminal']>
 
   abstract getTerminalHandleForPaneKey(paneKey: string): string | null
   abstract getPtyExecutionHostMetadata(

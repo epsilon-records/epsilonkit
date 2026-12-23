@@ -21,7 +21,7 @@ import { trackGitOperationWriters } from './git-writer-lifetime'
 it.skipIf(process.platform !== 'win32')(
   'releases Git write, fetch, maintenance, and removal fences after the worker exits before its PID reply',
   async () => {
-    const cwd = await mkdtemp(join(tmpdir(), 'orca-git-lost-launch-'))
+    const cwd = await mkdtemp(join(tmpdir(), 'epsilonkit-git-lost-launch-'))
     try {
       await mkdir(join(cwd, '.git'))
       vi.spyOn(workerProcesses, 'whenSpawnWorkerReady').mockResolvedValue(true)

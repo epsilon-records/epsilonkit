@@ -1,13 +1,13 @@
 import { getPiAgentStatusPostQueueSourceLines } from './agent-status-post-queue-source'
 import { getPiAgentStatusToolInputCacheSourceLines } from './agent-status-tool-handlers-source'
-// Pi has no settings hook surface; install a self-contained extension that posts through the pane's Orca endpoint.
+// Pi has no settings hook surface; install a self-contained extension that posts through the pane's EpsilonKit endpoint.
 import type { PiAgentKind } from '../../../../shared/agent-launch/catalog/pi-agent-kind'
 import { getPiAgentStatusHandlerSourceLines } from './agent-status-handler-source'
 import { getPiAgentStatusRuntimeDetectionSourceLines } from './agent-status-runtime-detection-source'
 import { getPiAgentStatusWslCurlSourceLines } from './agent-status-wsl-curl-source'
 import { getPiSubagentSnapshotSourceLines } from './agent-status-subagent-roster-source'
 
-export const ORCA_PI_AGENT_STATUS_EXTENSION_FILE = 'orca-agent-status.ts'
+export const ORCA_PI_AGENT_STATUS_EXTENSION_FILE = 'epsilonkit-agent-status.ts'
 
 const piSessionMetadata = [
   'let sessionMetadata: Record<string, unknown> = {}',
@@ -34,7 +34,7 @@ export function getPiChatRosterExtensionSource(): string {
   ].join('\n')
 }
 
-/** Self-contained source runs inside Pi-family agents without Orca module imports. */
+/** Self-contained source runs inside Pi-family agents without EpsilonKit module imports. */
 export function getPiAgentStatusExtensionSource(kind: PiAgentKind = 'pi'): string {
   // OMP resumes by id; its persistent file path lets native chat skip discovery.
   const sessionMetadataSourceLines =
@@ -110,7 +110,7 @@ export function getPiAgentStatusExtensionSource(kind: PiAgentKind = 'pi'): strin
     "    if (!model || typeof model !== 'object') return",
     "    const provider = 'provider' in model && typeof model.provider === 'string' ? model.provider : ''",
     "    const id = 'id' in model && typeof model.id === 'string' ? model.id : ''",
-    "    if (provider && id) modelMetadata = { model: provider + '/' + id, ...(ompModelSwitchSupported ? { model_switch_command: 'orca-model' } : {}) }",
+    "    if (provider && id) modelMetadata = { model: provider + '/' + id, ...(ompModelSwitchSupported ? { model_switch_command: 'epsilonkit-model' } : {}) }",
     '  } catch {',
     '    // Throwing model getters cannot interrupt status delivery.',
     '  }',
@@ -123,7 +123,7 @@ export function getPiAgentStatusExtensionSource(kind: PiAgentKind = 'pi'): strin
       ? '    payload: { hook_event_name: hookEventName, ...(ompRuntime ? metadata : getPersistedSessionMetadata(metadata)), ...subagents, ...extra },'
       : '    payload: { hook_event_name: hookEventName, ...metadata, ...subagents, ...extra },'
 
-  // Read endpoint files after Orca restarts because PTY-spawn environment stays frozen.
+  // Read endpoint files after EpsilonKit restarts because PTY-spawn environment stays frozen.
   return [
     '// Pi/OMP share APIs but publish types under different package names.',
     '// Warn once so malformed endpoint files cannot flood the TUI on every event.',
@@ -172,7 +172,7 @@ export function getPiAgentStatusExtensionSource(kind: PiAgentKind = 'pi'): strin
     '    const code = (err as { code?: string } | null)?.code',
     "    if (err && code !== 'ENOENT' && !warnedBadEndpoint) {",
     '      warnedBadEndpoint = true',
-    "      console.warn('[orca-pi-status] failed to parse endpoint file:', (err as Error).message)",
+    "      console.warn('[epsilonkit-pi-status] failed to parse endpoint file:', (err as Error).message)",
     '    }',
     '    return null',
     '  }',
@@ -273,7 +273,7 @@ export function getPiAgentStatusExtensionSource(kind: PiAgentKind = 'pi'): strin
     '  const timeoutPromise = new Promise<never>((_resolve, reject) => {',
     '    timeout = setTimeout(() => {',
     '      controller?.abort()',
-    "      reject(new Error('Orca hook delivery timed out'))",
+    "      reject(new Error('EpsilonKit hook delivery timed out'))",
     '    }, HOOK_POST_TIMEOUT_MS)',
     "    if (typeof timeout.unref === 'function') timeout.unref()",
     '  })',
@@ -283,15 +283,15 @@ export function getPiAgentStatusExtensionSource(kind: PiAgentKind = 'pi'): strin
     "        method: 'POST',",
     '        headers: {',
     "          'Content-Type': 'application/json',",
-    "          'X-Orca-Agent-Hook-Token': coords.token,",
+    "          'X-EpsilonKit-Agent-Hook-Token': coords.token,",
     '        },',
     '        body,',
     '        ...(controller ? { signal: controller.signal } : {}),',
     '      }),',
     '      timeoutPromise,',
     '    ])',
-    "    if (!response.ok) throw new Error('Orca hook HTTP ' + response.status)",
-    "    const wantedHeader = response.headers?.get?.('x-orca-tool-hooks')",
+    "    if (!response.ok) throw new Error('EpsilonKit hook HTTP ' + response.status)",
+    "    const wantedHeader = response.headers?.get?.('x-epsilonkit-tool-hooks')",
     "    if (wantedHeader === '1') postQueue.pluginToolHooksWanted = true",
     "    else if (wantedHeader === '0') disablePluginToolHooks()",
     '  } catch (error) {',

@@ -14,7 +14,7 @@ const NOT_NAMES = new Set([
   'bot',
   'claude',
   'codex',
-  'orca',
+  'epsilonkit',
   'the',
   'test',
   'team',

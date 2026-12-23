@@ -22,7 +22,7 @@ export type RuntimeWorktreeAgentSource = Pick<AgentStatusIpcPayload, 'subagents'
   agentType: string | null
   /** Names the provider session whose saved title the row may wear. */
   providerSessionId?: string
-  orcaSessionId?: string
+  epsilonkitSessionId?: string
   prompt: string
   lastAssistantMessage: string | null
   /** A bot chat's newest request from a person or automation, from its published summary. */

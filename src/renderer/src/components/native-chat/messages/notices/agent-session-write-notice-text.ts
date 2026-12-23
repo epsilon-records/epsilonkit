@@ -72,17 +72,17 @@ const SENTENCES: Record<AgentSessionWriteNoticeSentence, () => string> = {
     translate('components.native-chat.writeNotice.freeDiskSpace', COPY.freeDiskSpace),
   savedInOtherFolder: () =>
     translate('components.native-chat.writeNotice.savedInOtherFolder', COPY.savedInOtherFolder),
-  savedByNewerOrca: () =>
-    translate('components.native-chat.writeNotice.savedByNewerOrca', COPY.savedByNewerOrca),
-  updateOrcaToKeepUsing: () =>
+  savedByNewerEpsilonKit: () =>
+    translate('components.native-chat.writeNotice.savedByNewerEpsilonKit', COPY.savedByNewerEpsilonKit),
+  updateEpsilonKitToKeepUsing: () =>
     translate(
-      'components.native-chat.writeNotice.updateOrcaToKeepUsing',
-      COPY.updateOrcaToKeepUsing
+      'components.native-chat.writeNotice.updateEpsilonKitToKeepUsing',
+      COPY.updateEpsilonKitToKeepUsing
     ),
-  chatSavedByNewerOrca: () =>
-    translate('components.native-chat.writeNotice.chatSavedByNewerOrca', COPY.chatSavedByNewerOrca),
-  updateOrcaToOpenChat: () =>
-    translate('components.native-chat.writeNotice.updateOrcaToOpenChat', COPY.updateOrcaToOpenChat),
+  chatSavedByNewerEpsilonKit: () =>
+    translate('components.native-chat.writeNotice.chatSavedByNewerEpsilonKit', COPY.chatSavedByNewerEpsilonKit),
+  updateEpsilonKitToOpenChat: () =>
+    translate('components.native-chat.writeNotice.updateEpsilonKitToOpenChat', COPY.updateEpsilonKitToOpenChat),
   unsupported: () => translate('components.native-chat.writeNotice.unsupported', COPY.unsupported),
   notAvailable: () =>
     translate('components.native-chat.writeNotice.notAvailable', COPY.notAvailable),

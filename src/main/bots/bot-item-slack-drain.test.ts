@@ -84,7 +84,7 @@ describe('durable Slack item-ask drain and path sanitization', () => {
   afterEach(() => dirs.splice(0).forEach((d) => rmSync(d, { recursive: true, force: true })))
 
   const openDb = (options?: { slackIntentsEnabled?: boolean }) => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-slack-drain-'))
+    const dir = mkdtempSync(join(tmpdir(), 'epsilonkit-slack-drain-'))
     dirs.push(dir)
     const path = join(dir, 'bot-items.sqlite')
     return { path, store: BotItemsStore.open(path, options) }
@@ -484,11 +484,11 @@ describe('durable Slack item-ask drain and path sanitization', () => {
     ;[drain, d2, d3, store].forEach((x) => x.dispose())
   })
 
-  it('defaults off, enables live on toggle without retroactive spam, and retires open intents with continue_in_orca on disable', async () => {
+  it('defaults off, enables live on toggle without retroactive spam, and retires open intents with continue_in_epsilonkit on disable', async () => {
     const { store } = openDb()
     // Default OFF: asking an item creates zero intents.
     const earlierUid = addItem(store, 'Asked while off', ORIGIN, 1500)
-    store.set(earlierUid, { status: 'needs_you', comment: 'Should stay in Orca?' }, BOT, 1600)
+    store.set(earlierUid, { status: 'needs_you', comment: 'Should stay in EpsilonKit?' }, BOT, 1600)
     expect(store.slackIntentsDirty()).toEqual([])
 
     // Toggle OFF -> ON: new ask creates an intent; older already-open item is not retroactively spammed.
@@ -517,7 +517,7 @@ describe('durable Slack item-ask drain and path sanitization', () => {
     expect(requests).toHaveLength(1)
     expect(requests[0]).toMatchObject({ itemUid: uid, state: 'open' })
 
-    // Toggle ON -> OFF: stops new intents and immediately retires currently open intents with continue_in_orca.
+    // Toggle ON -> OFF: stops new intents and immediately retires currently open intents with continue_in_epsilonkit.
     enabled = false
     store.setSlackIntentsEnabled(false)
     await drain.onDisabled()
@@ -526,7 +526,7 @@ describe('durable Slack item-ask drain and path sanitization', () => {
     expect(requests[1]).toMatchObject({
       itemUid: uid,
       state: 'terminal',
-      reason: 'continue_in_orca'
+      reason: 'continue_in_epsilonkit'
     })
     expect(store.slackIntentsDirty()).toEqual([])
 
@@ -539,7 +539,7 @@ describe('durable Slack item-ask drain and path sanitization', () => {
     ;[drain, store].forEach((x) => x.dispose())
   })
 
-  it('retires leftover open intents with continue_in_orca on startup recovery when disabled', async () => {
+  it('retires leftover open intents with continue_in_epsilonkit on startup recovery when disabled', async () => {
     const { path, store } = openDb({ slackIntentsEnabled: true })
     const postedUid = addItem(store, 'Posted before crash', ORIGIN, 1000)
     store.set(postedUid, { status: 'needs_you', comment: 'Ship now?' }, BOT, 1100)
@@ -562,12 +562,12 @@ describe('durable Slack item-ask drain and path sanitization', () => {
           itemUid: postedUid,
           cycle: postedCycle,
           state: 'terminal',
-          reason: 'continue_in_orca'
+          reason: 'continue_in_epsilonkit'
         }),
         expect.objectContaining({
           itemUid: unackedUid,
           state: 'terminal',
-          reason: 'continue_in_orca'
+          reason: 'continue_in_epsilonkit'
         })
       ])
     )

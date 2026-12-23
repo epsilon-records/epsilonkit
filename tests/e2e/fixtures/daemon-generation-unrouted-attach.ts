@@ -64,7 +64,7 @@ async function main(): Promise<void> {
         terminalShellArgs: [
           '-c',
           'exec "$@"',
-          'orca-fixture',
+          'epsilonkit-fixture',
           nodeExecutable,
           canaryPath,
           'saved',

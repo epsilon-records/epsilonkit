@@ -1,6 +1,6 @@
-// Incremental window-graph install and shared post-install finalization for OrcaRuntimeWithSyncWindowGraph.
+// Incremental window-graph install and shared post-install finalization for EpsilonKitRuntimeWithSyncWindowGraph.
 
-import { OrcaRuntimeWithSleptLeafHandles } from './slept-leaf-handles'
+import { EpsilonKitRuntimeWithSleptLeafHandles } from './slept-leaf-handles'
 import {
   HEADLESS_RUNTIME_WINDOW_ID,
   type RuntimeRendererSyncWindowGraph,
@@ -20,7 +20,7 @@ import * as windowGraphLeaves from './window-graph-stale-leaves'
 
 type Graph = RuntimeSyncWindowGraph
 
-export abstract class OrcaRuntimeWithIncrementalWindowGraph extends OrcaRuntimeWithSleptLeafHandles {
+export abstract class EpsilonKitRuntimeWithIncrementalWindowGraph extends EpsilonKitRuntimeWithSleptLeafHandles {
   protected readonly leafRecordReuse = new LeafRecordReuse()
   protected lastInstalledGraphToken: symbol | null = null
   protected lastInstalledGraphStructureVersion = -1
@@ -51,9 +51,9 @@ export abstract class OrcaRuntimeWithIncrementalWindowGraph extends OrcaRuntimeW
 
   protected finishInstalledWindowGraph(
     args: FinishInstalledWindowGraphArgs<
-      ReturnType<OrcaRuntimeWithIncrementalWindowGraph['admitWindowPublisher']>,
-      ReturnType<OrcaRuntimeWithIncrementalWindowGraph['beginScopedSessionTitleAuthority']>,
-      ReturnType<OrcaRuntimeWithIncrementalWindowGraph['captureSessionTitleAuthority']> | null
+      ReturnType<EpsilonKitRuntimeWithIncrementalWindowGraph['admitWindowPublisher']>,
+      ReturnType<EpsilonKitRuntimeWithIncrementalWindowGraph['beginScopedSessionTitleAuthority']>,
+      ReturnType<EpsilonKitRuntimeWithIncrementalWindowGraph['captureSessionTitleAuthority']> | null
     >
   ): void {
     this.markGraphReady(args.windowId)
@@ -124,12 +124,12 @@ export abstract class OrcaRuntimeWithIncrementalWindowGraph extends OrcaRuntimeW
     rendererGraph: Graph | RuntimeRendererSyncWindowGraph
     graphDelta: ComposedGraphDelta | null
     trackedMainOwned: ReadonlySet<string> | null
-    rendererGeneration: ReturnType<OrcaRuntimeWithIncrementalWindowGraph['admitWindowPublisher']>
+    rendererGeneration: ReturnType<EpsilonKitRuntimeWithIncrementalWindowGraph['admitWindowPublisher']>
     scopedTitleAuthority: ReturnType<
-      OrcaRuntimeWithIncrementalWindowGraph['beginScopedSessionTitleAuthority']
+      EpsilonKitRuntimeWithIncrementalWindowGraph['beginScopedSessionTitleAuthority']
     >
     previousTitleAuthority: ReturnType<
-      OrcaRuntimeWithIncrementalWindowGraph['captureSessionTitleAuthority']
+      EpsilonKitRuntimeWithIncrementalWindowGraph['captureSessionTitleAuthority']
     > | null
   }): Set<string> | null {
     const { windowId, graph, rendererGraph, graphDelta, rendererGeneration } = args

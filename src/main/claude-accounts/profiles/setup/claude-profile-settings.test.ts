@@ -59,13 +59,13 @@ it('keeps an account edit saved between the sync’s read and its write', async 
   write(source, { model: 'opus', effort: 'low', theme: 'light' })
   expect(await syncClaudeProfileSettings(source, target, record)).toBe('synced')
 
-  write(target, { model: 'sonnet', effort: 'low', theme: 'custom:orca' })
+  write(target, { model: 'sonnet', effort: 'low', theme: 'custom:epsilonkit' })
   write(source, { model: 'opus', effort: 'high', theme: 'dark' })
   let edited = false
   onRead.current = (file) => {
     if (file === target && !edited) {
       edited = true
-      write(target, { model: 'haiku', effort: 'low', theme: 'custom:orca' })
+      write(target, { model: 'haiku', effort: 'low', theme: 'custom:epsilonkit' })
     }
   }
   expect(await syncClaudeProfileSettings(source, target, record)).toBe('synced')
@@ -216,21 +216,21 @@ it('copies personal shortcuts while withholding only the owned Agent View chord'
   writeFileSync(file, JSON.stringify(bindings(personal)))
   await setup(true)
   expect(JSON.parse(readFileSync(target, 'utf8'))).toEqual(bindings(personal))
-  const user = { ...personal, 'ctrl+j': 'command:orca-agent-view' }
+  const user = { ...personal, 'ctrl+j': 'command:epsilonkit-agent-view' }
   writeFileSync(
     file,
-    JSON.stringify(bindings({ ...user, 'ctrl+alt+g': 'command:orca-agent-view' }))
+    JSON.stringify(bindings({ ...user, 'ctrl+alt+g': 'command:epsilonkit-agent-view' }))
   )
   writeFileSync(
-    join(home, 'orca-agent-view.json'),
+    join(home, 'epsilonkit-agent-view.json'),
     JSON.stringify({
-      owner: 'stablyai/orca/claude-agent-view',
+      owner: 'stablyai/epsilonkit/claude-agent-view',
       binding: { context: 'Chat', chord: 'ctrl+alt+g' }
     })
   )
   await setup(true)
   expect(JSON.parse(readFileSync(target, 'utf8'))).toEqual(bindings(user))
-  expect(existsSync(join(profile.home, 'orca-agent-view.json'))).toBe(false)
+  expect(existsSync(join(profile.home, 'epsilonkit-agent-view.json'))).toBe(false)
 })
 
 it('updates mixed user hooks while deferred and retains only the existing managed commands', async () => {

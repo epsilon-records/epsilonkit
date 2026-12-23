@@ -49,7 +49,7 @@ async function interruptedUpdate(phase: SkillInstallJournalV1['phase']): Promise
   stateDirectory: string
   journal: SkillInstallJournalV1
 }> {
-  const root = await mkdtemp(join(tmpdir(), 'orca-skill-recovery-test-'))
+  const root = await mkdtemp(join(tmpdir(), 'epsilonkit-skill-recovery-test-'))
   roots.push(root)
   const first = await packageVersion(root, 'version_1', '# First')
   const second = await packageVersion(root, 'version_2', '# Second')
@@ -137,7 +137,7 @@ async function createBundleRequest(root: string, versionId: string) {
     bundleDigest: archive.manifest.bundleDigest,
     selectedSkillIds: ['item_1'],
     homeDirectory: root,
-    orcaStateDirectory: join(root, 'state'),
+    epsilonkitStateDirectory: join(root, 'state'),
     scope: 'global' as const,
     hostIdentity: 'test',
     destinationIdentity: 'global:test',
@@ -173,7 +173,7 @@ describe('skill install recovery', () => {
   ] as const)(
     'restores the $previous skill and allows retry after cancelling a bundle update',
     async ({ previous, local, replace, retryStatus }) => {
-      const root = await mkdtemp(join(tmpdir(), 'orca-skill-bundle-cancel-'))
+      const root = await mkdtemp(join(tmpdir(), 'epsilonkit-skill-bundle-cancel-'))
       roots.push(root)
       const canonicalPath = join(root, '.agents', 'skills', 'recovery-skill')
       const stateDirectory = join(root, 'state', 'skill-installs')
@@ -208,7 +208,7 @@ describe('skill install recovery', () => {
   )
 
   it('retires the placement journal when cancelled right after placement prepare', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'orca-skill-cancel-after-prepare-'))
+    const root = await mkdtemp(join(tmpdir(), 'epsilonkit-skill-cancel-after-prepare-'))
     roots.push(root)
     const first = await packageVersion(root, 'version_1', '# First')
     const second = await packageVersion(root, 'version_2', '# Second')
@@ -269,7 +269,7 @@ describe('skill install recovery', () => {
   })
 
   it('completes a rollback replayed after the backup was restored and verifies staging first', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'orca-skill-rollback-replay-'))
+    const root = await mkdtemp(join(tmpdir(), 'epsilonkit-skill-rollback-replay-'))
     roots.push(root)
     await installSkillBundle(await createBundleRequest(root, 'first'))
     const update = await createBundleRequest(root, 'second')

@@ -14,7 +14,7 @@ vi.mock('@orca/process-host', async (importOriginal) => {
 let dir: string
 
 beforeEach(async () => {
-  dir = await mkdtemp(join(tmpdir(), 'orca-release-entry-'))
+  dir = await mkdtemp(join(tmpdir(), 'epsilonkit-release-entry-'))
   vi.stubEnv('GIT_CEILING_DIRECTORIES', tmpdir())
 })
 

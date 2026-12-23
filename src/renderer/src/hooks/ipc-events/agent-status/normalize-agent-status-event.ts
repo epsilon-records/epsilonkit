@@ -39,14 +39,14 @@ export function normalizeAgentStatusMetadata(
     !authorityRestartId &&
     !data.paneOwner &&
     data.executionHost !== 'shared' &&
-    data.orcaSessionId === undefined
+    data.epsilonkitSessionId === undefined
   ) {
     return undefined
   }
   return {
     ...(authorityRestartId ? { authorityRestartId } : {}),
     ...(data.providerSession ? { providerSession: data.providerSession } : {}),
-    ...(data.orcaSessionId !== undefined ? { orcaSessionId: data.orcaSessionId } : {}),
+    ...(data.epsilonkitSessionId !== undefined ? { epsilonkitSessionId: data.epsilonkitSessionId } : {}),
     ...(data.launchToken ? { launchToken: data.launchToken } : {}),
     ...(data.launchConfig !== undefined ? { launchConfig: data.launchConfig } : {}),
     ...(data.paneOwner ? { paneOwner: data.paneOwner } : {}),

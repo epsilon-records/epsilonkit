@@ -1,8 +1,8 @@
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { EpsilonKitRuntimeService } from '../../../epsilonkit-runtime'
 import { getTerminalInputSequenceLedger } from './terminal-input-sequence-ledger'
 
 type RegistrationRuntime = Pick<
-  OrcaRuntimeService,
+  EpsilonKitRuntimeService,
   | 'registerOwnedSubscriptionCleanup'
   | 'subscribeToPtyExit'
   | 'handleMobileSubscribe'

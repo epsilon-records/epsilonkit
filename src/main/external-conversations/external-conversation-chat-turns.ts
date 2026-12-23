@@ -217,7 +217,7 @@ export class ChatTurns {
     this.news({ kind: 'prompt', sessionId })
   }
 
-  /** A delivery an already linked chat took joins the turn begun in Orca it runs, which is the
+  /** A delivery an already linked chat took joins the turn begun in EpsilonKit it runs, which is the
    *  conversation's from then. An ended turn is never told again. */
   delivered(paneKey: string, sessionId: string): void {
     const at = this.startedAt.get(paneKey)
@@ -296,7 +296,7 @@ export class ChatTurns {
         current: live,
         leave: turnLeave(linked.link, ended.turnId, this.deps.leaveLines, live)
       }
-      // A synced Orca-typed turn the thread didn't hear posts its reply too.
+      // A synced EpsilonKit-typed turn the thread didn't hear posts its reply too.
       if (mirrored && !heard) {
         return settle.track(endMirroredTurn(end, mirrored, linked.link))
       }
@@ -306,7 +306,7 @@ export class ChatTurns {
         end.leave.settle()
         return settle.track(endAdoptedTurn(end, this.deps.promptsAudience))
       }
-      // A turn begun in Orca never reached the conversation, so its end doesn't either.
+      // A turn begun in EpsilonKit never reached the conversation, so its end doesn't either.
       if (shared && !heard && !persistedAdopted) {
         end.leave.settle()
         return settle.finish()

@@ -109,7 +109,7 @@ describe('withoutAgentSessionAttachmentUploads', () => {
   })
 
   it('matches a Windows root with either separator', () => {
-    const windows = 'C:\\Users\\Ann Smith\\AppData\\Roaming\\orca\\agent-session-attachments'
+    const windows = 'C:\\Users\\Ann Smith\\AppData\\Roaming\\epsilonkit\\agent-session-attachments'
     const text = `See ~/x then C:/Users/Ann Smith/AppData/Roaming/orca/agent-session-attachments/${SWEPT}/a.png now`
     expect(withoutAgentSessionAttachmentUploads(windows, text, new Set([SWEPT]), 'win32')).toBe(
       'See ~/x then a.png now'

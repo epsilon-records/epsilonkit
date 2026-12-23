@@ -5,6 +5,6 @@ export const MOBILE_NATIVE_CHAT_VISUAL_FRAME_PATH = '/chat-visual-frame'
 export function mobileNativeChatVisualDocumentMessage(
   html: string,
   title: string
-): { type: 'orca-visual-document'; html: string; title: string } {
-  return { type: 'orca-visual-document', html, title }
+): { type: 'epsilonkit-visual-document'; html: string; title: string } {
+  return { type: 'epsilonkit-visual-document', html, title }
 }

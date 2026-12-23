@@ -1,9 +1,9 @@
 import { isQueuedAgentJournalSubmission } from '../../shared/agent-session/requests/agent-session-queued-submission'
 import type { AgentSessionRecord } from '../../shared/agent-session/lifecycle/agent-session-record'
 import {
-  isOrcaSessionId,
-  type OrcaSessionId
-} from '../../shared/agent-session/identity/orca-session-address'
+  isEpsilonKitSessionId,
+  type EpsilonKitSessionId
+} from '../../shared/agent-session/identity/epsilonkit-session-address'
 import { isBotGroupMemberSession } from '../../shared/bots/bot-group'
 import {
   LOCAL_EXECUTION_HOST_ID,
@@ -20,8 +20,8 @@ import {
   closeStructuredAgentSessionChild,
   isHeldInChatTab
 } from '../runtime/agent-session/lifecycle/structured-agent-session-close'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
-import { canonicalOrcaSessionId } from '../runtime/orchestration/addressing/session-lineage/canonical-orca-session-id'
+import type { EpsilonKitRuntimeService } from '../runtime/epsilonkit-runtime'
+import { canonicalEpsilonKitSessionId } from '../runtime/orchestration/addressing/session-lineage/canonical-epsilonkit-session-id'
 import {
   readAgentSessionRecordStore,
   resolveLineageRunningSession
@@ -43,14 +43,14 @@ export type BotChatCloseGuards = {
     record: Pick<AgentSessionRecord, 'createdAt' | 'lastTurn' | 'reopenedAt'>
   ) => number
   isThreadLinked: (ids: readonly string[]) => boolean
-  owesNothing: (fromIds: readonly OrcaSessionId[], matchIds: ReadonlySet<string>) => boolean
+  owesNothing: (fromIds: readonly EpsilonKitSessionId[], matchIds: ReadonlySet<string>) => boolean
 }
 
 /** Reads an unloaded chat through the reader pool so it stays unloaded: loaded after a restart, it
  *  carries the replaced runtime's fence, and the close's admission never calls it idle. */
 export async function hasQueuedRecoverableSubmission(
   host: NonNullable<ReturnType<typeof getStructuredAgentSessionHost>>,
-  sessionId: OrcaSessionId
+  sessionId: EpsilonKitSessionId
 ): Promise<boolean> {
   if (host.hasSession(sessionId)) {
     return false
@@ -123,7 +123,7 @@ type OrphanCandidateRecord = Pick<
   | 'lastTurn'
 >
 
-function readRuntimeStore(runtime: Partial<Pick<OrcaRuntimeService, 'requireStore'>>) {
+function readRuntimeStore(runtime: Partial<Pick<EpsilonKitRuntimeService, 'requireStore'>>) {
   try {
     return runtime.requireStore?.()
   } catch {
@@ -132,7 +132,7 @@ function readRuntimeStore(runtime: Partial<Pick<OrcaRuntimeService, 'requireStor
 }
 
 function isDeletedBotOrphanChat(
-  runtime: Partial<Pick<OrcaRuntimeService, 'requireStore' | 'lookAround'>>,
+  runtime: Partial<Pick<EpsilonKitRuntimeService, 'requireStore' | 'lookAround'>>,
   liveBotWorkspaceIds: ReadonlySet<string>,
   record: OrphanCandidateRecord,
   botsRoot?: string | null,
@@ -170,7 +170,7 @@ function isDeletedBotOrphanChat(
 }
 
 export function createDeletedBotOrphanSweeper(
-  runtime: OrcaRuntimeService,
+  runtime: EpsilonKitRuntimeService,
   bots: readonly { folderWorkspaceId: string }[],
   quietMs: number,
   guards: BotChatCloseGuards,
@@ -194,15 +194,15 @@ export function createDeletedBotOrphanSweeper(
     close: async (chatId: string): Promise<boolean> => {
       const host = getStructuredAgentSessionHost()
       const store = readAgentSessionRecordStore()
-      if (!host || host.deps.store.readOnly || !store || !isOrcaSessionId(chatId)) {
+      if (!host || host.deps.store.readOnly || !store || !isEpsilonKitSessionId(chatId)) {
         return false
       }
       const resolved = resolveLineageRunningSession(store, chatId)
-      if (resolved.kind !== 'here' || !isOrcaSessionId(resolved.sessionId)) {
+      if (resolved.kind !== 'here' || !isEpsilonKitSessionId(resolved.sessionId)) {
         return false
       }
       const { record, sessionId } = resolved
-      const rootId = canonicalOrcaSessionId(sessionId, store)
+      const rootId = canonicalEpsilonKitSessionId(sessionId, store)
       if (
         isBotGroupMemberSession(sessionId) ||
         isBotGroupMemberSession(rootId) ||

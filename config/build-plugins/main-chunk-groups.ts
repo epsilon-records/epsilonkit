@@ -89,7 +89,7 @@ export function createMainChunkGrouping(): MainChunkGrouping {
   const chunkNameByModuleId = new Map<string, string>()
 
   const plugin: Plugin = {
-    name: 'orca-main-chunk-groups',
+    name: 'epsilonkit-main-chunk-groups',
     buildEnd() {
       chunkNameByModuleId.clear()
       const getModuleInfo: ModuleInfoLookup = (id) => this.getModuleInfo(id)
@@ -214,7 +214,7 @@ export function createMainChunkGrouping(): MainChunkGrouping {
         nonDaemonIds,
         cliIds: reachableFor(CLI_ENTRY_SET),
         // Budgeted CLI entry: its startup modules get their own chunk, not all of CLI startup.
-        profileIndexIds: reachableFor(['orca-profiles/profile-index-store']),
+        profileIndexIds: reachableFor(['epsilonkit-profiles/profile-index-store']),
         unpackedWorkerIds: reachableFor(
           UNPACKED_MAIN_WORKER_ENTRY_NAMES.filter((name) => name !== 'daemon-entry')
         ),

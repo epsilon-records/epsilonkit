@@ -6,8 +6,8 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
-import { useOrcaTeamFeatureBlocked } from '@/lib/orca-team-policy'
-import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../../shared/orca-profiles/orca-cloud-team-policy'
+import { useEpsilonKitTeamFeatureBlocked } from '@/lib/epsilonkit-team-policy'
+import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../../shared/epsilonkit-profiles/epsilonkit-cloud-team-policy'
 import { ArtifactPublishedLinkPanel } from './ArtifactPublishedLinkPanel'
 import { getPublishedArtifactLink } from './artifact-published-link-client'
 import {
@@ -15,7 +15,7 @@ import {
   type ArtifactRequestSource,
   type PreparedArtifactRequest
 } from './artifact-publish-flow'
-import { OrcaSignInButton, OrcaSignInWaitNotice } from '../orca-profiles/OrcaSignInProgress'
+import { EpsilonKitSignInButton, EpsilonKitSignInWaitNotice } from '../epsilonkit-profiles/EpsilonKitSignInProgress'
 import { appStoreActions } from '@/store/actions'
 
 type PublishedLinkLookup = {
@@ -69,12 +69,12 @@ export function ArtifactPublishButton({
   const lookupSequence = useRef(0)
   const popoverContentRef = useRef<HTMLDivElement>(null)
   const dismissedByExternalFocusRef = useRef(false)
-  const authStatus = useAppStoreKey('orcaProfileAuthStatus')
+  const authStatus = useAppStoreKey('epsilonkitProfileAuthStatus')
   const openSettingsPage = appStoreActions.openSettingsPage
   const openSettingsTarget = appStoreActions.openSettingsTarget
   const settings = useAppStoreKey('settings')
   const signedIn = authStatus?.state === 'connected'
-  const teamBlocked = useOrcaTeamFeatureBlocked(ORCA_CLOUD_TEAM_POLICY_FLAGS.artifactSharing)
+  const teamBlocked = useEpsilonKitTeamFeatureBlocked(ORCA_CLOUD_TEAM_POLICY_FLAGS.artifactSharing)
   const sharingEnabled = !teamBlocked && settings?.artifactSharingEnabled === true
   const accountKey =
     authStatus?.state === 'connected'
@@ -259,7 +259,7 @@ export function ArtifactPublishButton({
                 <p className="text-xs font-medium">
                   {t(
                     'auto.components.artifacts.ArtifactPublishButton.accountTitle',
-                    'Orca account'
+                    'EpsilonKit account'
                   )}
                 </p>
                 <p className="text-[11px] leading-4 text-muted-foreground">
@@ -269,7 +269,7 @@ export function ArtifactPublishButton({
                   )}
                 </p>
               </div>
-              <OrcaSignInButton
+              <EpsilonKitSignInButton
                 variant="outline"
                 size="xs"
                 disabled={authStatus?.configured !== true}
@@ -280,10 +280,10 @@ export function ArtifactPublishButton({
                       'Sign in again'
                     )
                   : t('auto.components.artifacts.ArtifactPublishButton.signIn', 'Sign in')}
-              </OrcaSignInButton>
+              </EpsilonKitSignInButton>
             </div>
           ) : null}
-          {!signedIn ? <OrcaSignInWaitNotice /> : null}
+          {!signedIn ? <EpsilonKitSignInWaitNotice /> : null}
 
           {!sharingEnabled ? (
             <div className={cn('space-y-2', !signedIn && 'border-t border-border/60 pt-3')}>

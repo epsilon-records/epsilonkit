@@ -28,7 +28,7 @@ export type RuntimeAgentRowSnapshot = {
   updatedAt: number
   evidenceObservedAt?: number
   providerSession?: AgentProviderSessionMetadata
-  orcaSessionId?: string | null
+  epsilonkitSessionId?: string | null
   programStatus?: ProgramStatusFacet
 }
 
@@ -193,7 +193,7 @@ export function selectFreshAgentRowForMobileTab(args: {
     ...pickHostTurnEnd(match),
     updatedAt: match.receivedAt,
     ...(match.providerSession ? { providerSession: match.providerSession } : {}),
-    ...(match.orcaSessionId !== undefined ? { orcaSessionId: match.orcaSessionId } : {}),
+    ...(match.epsilonkitSessionId !== undefined ? { epsilonkitSessionId: match.epsilonkitSessionId } : {}),
     ...(match.programStatus ? { programStatus: match.programStatus } : {}),
     ...(match.evidenceObservedAt !== undefined
       ? { evidenceObservedAt: match.evidenceObservedAt }

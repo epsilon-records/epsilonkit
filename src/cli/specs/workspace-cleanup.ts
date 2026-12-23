@@ -2,28 +2,28 @@ import type { CommandSpec } from '../discovery/command-spec'
 import { CLI_GLOBAL_FLAGS as GLOBAL_FLAGS } from '../../shared/cli/cli-argument-boundary'
 
 const HOST_NOTE =
-  'Runs on the Orca that owns the repos: this computer by default, or a paired server with --environment or --pairing-code.'
+  'Runs on the EpsilonKit that owns the repos: this computer by default, or a paired server with --environment or --pairing-code.'
 const RULES_UNCHANGED_NOTE =
-  'Rules are changed in Orca settings or `orca workspace cleanup rules set`; this command never changes them.'
+  'Rules are changed in EpsilonKit settings or `eki workspace cleanup rules set`; this command never changes them.'
 
 export const WORKSPACE_CLEANUP_COMMAND_SPECS: CommandSpec[] = [
   {
     path: ['workspace', 'cleanup', 'rules'],
     destructive: false,
     summary: 'Read the host-wide automatic cleanup rules',
-    usage: 'orca workspace cleanup rules [--json]',
+    usage: 'eki workspace cleanup rules [--json]',
     allowedFlags: [...GLOBAL_FLAGS],
     notes: [HOST_NOTE, 'Read-only. Project-specific cleanup overrides still apply.'],
     examples: [
-      'orca workspace cleanup rules',
-      'orca workspace cleanup rules --environment server --json'
+      'eki workspace cleanup rules',
+      'eki workspace cleanup rules --environment server --json'
     ]
   },
   {
     path: ['workspace', 'cleanup', 'rules', 'set'],
     destructive: true,
     summary: 'Turn one host-wide automatic cleanup rule on or off',
-    usage: 'orca workspace cleanup rules set --rule <rule> --on|--off [--json]',
+    usage: 'eki workspace cleanup rules set --rule <rule> --on|--off [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'rule', 'on', 'off'],
     booleanFlags: ['on', 'off'],
     notes: [
@@ -34,27 +34,27 @@ export const WORKSPACE_CLEANUP_COMMAND_SPECS: CommandSpec[] = [
       'Refuses to save if the target host or its cleanup rules changed after reading them, or if a cleanup pass blocks saving. If a request is not saved or times out, read the rules again before retrying.'
     ],
     examples: [
-      'orca workspace cleanup rules set --rule bot-workspaces --off',
-      'orca workspace cleanup rules set --rule merged --on --environment server --json'
+      'eki workspace cleanup rules set --rule bot-workspaces --off',
+      'eki workspace cleanup rules set --rule merged --on --environment server --json'
     ]
   },
   {
     path: ['workspace', 'cleanup', 'preview'],
     summary: 'Show what the cleanup rules would remove now, and why the rest stay',
-    usage: 'orca workspace cleanup preview [--json]',
+    usage: 'eki workspace cleanup preview [--json]',
     allowedFlags: [...GLOBAL_FLAGS],
     notes: [
       HOST_NOTE,
       RULES_UNCHANGED_NOTE,
       'Removes nothing. Text output hides workspaces no rule watches (main workspaces, folder projects, projects with cleanup off); --json prints every row the host returned.'
     ],
-    examples: ['orca workspace cleanup preview', 'orca workspace cleanup preview --json']
+    examples: ['eki workspace cleanup preview', 'eki workspace cleanup preview --json']
   },
   {
     path: ['workspace', 'cleanup', 'run'],
     destructive: true,
     summary: 'Run the cleanup rules now and print what was removed, kept and failed',
-    usage: 'orca workspace cleanup run [--json]',
+    usage: 'eki workspace cleanup run [--json]',
     allowedFlags: [...GLOBAL_FLAGS],
     notes: [
       HOST_NOTE,
@@ -62,14 +62,14 @@ export const WORKSPACE_CLEANUP_COMMAND_SPECS: CommandSpec[] = [
       'Each workspace is checked again right before it is removed, and nothing is forced. If a run is already going, this waits for it and prints its result.',
       'With no rule on, nothing is removed.'
     ],
-    examples: ['orca workspace cleanup run', 'orca workspace cleanup run --json']
+    examples: ['eki workspace cleanup run', 'eki workspace cleanup run --json']
   },
   {
     path: ['workspace', 'cleanup', 'report'],
     summary: 'Show the last cleanup runs and when the next one is due',
-    usage: 'orca workspace cleanup report [--json]',
+    usage: 'eki workspace cleanup report [--json]',
     allowedFlags: [...GLOBAL_FLAGS],
     notes: [HOST_NOTE, RULES_UNCHANGED_NOTE],
-    examples: ['orca workspace cleanup report', 'orca workspace cleanup report --json']
+    examples: ['eki workspace cleanup report', 'eki workspace cleanup report --json']
   }
 ]

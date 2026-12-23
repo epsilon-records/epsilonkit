@@ -30,7 +30,7 @@ import { LarkHostService } from './lark-host-service'
 import { larkConversationExternalId, larkReplyAccount } from './lark-message-text'
 import { LarkStateStore } from './lark-state-store'
 
-const SECRET_STORE_SLOT = Symbol.for('orca.host.secretStore')
+const SECRET_STORE_SLOT = Symbol.for('epsilonkit.host.secretStore')
 
 describe('Feishu/Lark group topic context (real router + bridge + stubbed REST)', () => {
   const tracker: TopicHarnessTracker = { dirs: [], servers: [], services: [] }
@@ -68,7 +68,7 @@ describe('Feishu/Lark group topic context (real router + bridge + stubbed REST)'
     const threadMessages: Record<string, Record<string, unknown>[]> = { omt_alpha: [] }
     const { server, service, fake, outbox, push } = await createHarness({ threadMessages })
 
-    // Pip (another Orca app on this Mac) replies in the topic via the outbox.
+    // Pip (another EpsilonKit app on this Mac) replies in the topic via the outbox.
     await push(APP_PIP, {
       id: 'om_pip_ask',
       threadId: 'omt_alpha',
@@ -716,7 +716,7 @@ describe('Feishu/Lark group topic context (real router + bridge + stubbed REST)'
       kind: 'earlier',
       userId: 'ou_member_sam',
       name: 'Sam',
-      text: `[image img_root_shot; \`orca lark read ${rootRef} --download img_root_shot\` saves it]`
+      text: `[image img_root_shot; \`epsilonkit lark read ${rootRef} --download img_root_shot\` saves it]`
     })
     expect(ctx[1]).toEqual({
       kind: 'no_access',
@@ -730,13 +730,13 @@ describe('Feishu/Lark group topic context (real router + bridge + stubbed REST)'
     expect(longText).toContain('Long report\n')
     expect(longText).toContain('…\n\n')
     expect(longText).toContain(
-      `[image img_long_post; \`orca lark read ${longRef} --download img_long_post\` saves it]`
+      `[image img_long_post; \`epsilonkit lark read ${longRef} --download img_long_post\` saves it]`
     )
     expect(ctx[4]).toEqual({
       kind: 'earlier',
       userId: 'ou_owner_ada',
       name: 'Ada',
-      text: `[file file_diag_1: diag.pdf; \`orca lark read ${fileRef} --download file_diag_1\` saves it]`
+      text: `[file file_diag_1: diag.pdf; \`epsilonkit lark read ${fileRef} --download file_diag_1\` saves it]`
     })
     expect(
       connectorMessageShownText(connectorAskerPrompt('lark', fake.turns[0]!.asker!).text)

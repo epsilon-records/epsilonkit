@@ -40,7 +40,7 @@ type FileExplorerVirtualRowsProps = {
   /** Cached ownership for selected paths hidden by collapse or filtering. */
   dirCache?: Record<string, DirCache>
   runtimeDownloadContext?: RuntimeFileOperationArgs | null
-  canOpenInOrcaBrowser?: (filePath: string) => boolean
+  canOpenInEpsilonKitBrowser?: (filePath: string) => boolean
   onClick: (node: TreeNode, event: React.MouseEvent<HTMLButtonElement>) => void
   onDoubleClick: (node: TreeNode) => void
   onViewFile: (node: TreeNode) => void
@@ -127,7 +127,7 @@ export function FileExplorerVirtualRows(props: FileExplorerVirtualRowsProps): Re
     sourceWorkspaceId,
     dirCache,
     runtimeDownloadContext,
-    canOpenInOrcaBrowser = () => false,
+    canOpenInEpsilonKitBrowser = () => false,
     onClick,
     onDoubleClick,
     onViewFile,
@@ -247,7 +247,7 @@ export function FileExplorerVirtualRows(props: FileExplorerVirtualRowsProps): Re
               sourceWorkspaceId={sourceWorkspaceId}
               resolveDragSourceOwner={resolveSourceOwner}
               runtimeDownloadContext={runtimeDownloadContext}
-              canOpenInOrcaBrowser={canOpenInOrcaBrowser(n.path)}
+              canOpenInEpsilonKitBrowser={canOpenInEpsilonKitBrowser(n.path)}
               canCollapseFolderSubtree={canCollapseFolderSubtree}
               targetDir={rowParentDir}
               targetDepth={n.isDirectory ? n.depth + 1 : n.depth}

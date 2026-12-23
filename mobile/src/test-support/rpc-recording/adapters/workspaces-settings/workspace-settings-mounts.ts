@@ -26,7 +26,7 @@ export function workspaceSettingsMounts(
         tasksSupported: true,
         taskStateHydrated: true,
         runtimeTaskSettings: { disabledTuiAgents: ['claude'] },
-        trustedOrcaHooks: {},
+        trustedEpsilonKitHooks: {},
         workspaceDetectedAgentIds: new Set(['codex']),
         workspaceLastAutoName: '',
         ensureWorkspaceSshReady: async () => {},
@@ -95,7 +95,7 @@ export function workspaceSettingsMounts(
         setupRunPolicy: 'never',
         setupDecisionChoice: null,
         runSetup: false,
-        trustedOrcaHooks: {},
+        trustedEpsilonKitHooks: {},
         getWorktreeCreateCutoverSupport: async () => false,
         getBranchIntentSupport: async () => false,
         // Pin an older host so create remains worktree.create rather than agent.launch.

@@ -6,7 +6,7 @@ import { runNodeSmokeProcess, type SmokeTimings } from './plain-node-smoke-proce
 import {
   INHERITED_ORCA_IDENTITY_ENV_KEYS,
   INHERITED_ORCA_TEAM_ENV_KEYS
-} from '../../src/main/ipc/pty/host-env/inherited-orca-identity-env'
+} from '../../src/main/ipc/pty/host-env/inherited-epsilonkit-identity-env'
 import {
   GLIBC_TUNABLES_ENV,
   HOST_MALLOC_TUNABLES,
@@ -61,7 +61,7 @@ export async function smokeLoadDaemonEntry(
 export function createCliPreservedEnvSentinels(): Record<string, string> {
   const sentinels: Record<string, string> = {}
   for (const key of [...INHERITED_ORCA_IDENTITY_ENV_KEYS, ...INHERITED_ORCA_TEAM_ENV_KEYS]) {
-    sentinels[key] = `orca-cli-smoke-sentinel:${key}`
+    sentinels[key] = `eki-cli-smoke-sentinel:${key}`
   }
   // Exact launch value so claimHostMallocTunables would delete both keys if it ever ran on import.
   sentinels[GLIBC_TUNABLES_ENV] = HOST_MALLOC_TUNABLES

@@ -18,7 +18,7 @@ import { finishCodexHookPass, runCodexHookPassEffectsOffMain } from './codex-hoo
 import type { CodexLaunchConfigPreparation } from './codex-hook-launch-preparation'
 import { removeRealHomeCodexHookForOptOut } from '../reconciliation/codex-real-home-hook-install'
 import type { CodexHookHashes } from '../../trust/hooks/codex-hook-trust-derivation'
-import { getOrcaManagedCodexHomePath } from '../../configuration/homes/codex-home-paths'
+import { getEpsilonKitManagedCodexHomePath } from '../../configuration/homes/codex-home-paths'
 
 export async function refreshCodexRuntimeUserHooksExclusively(
   runtimeHomePath: string,
@@ -37,10 +37,10 @@ export async function removeCodexHooksExclusively(
   codexHashes: readonly CodexHookHashes[],
   getStatus: () => AgentHookInstallStatus
 ): Promise<AgentHookInstallStatus> {
-  const runtimeHomePath = getOrcaManagedCodexHomePath()
+  const runtimeHomePath = getEpsilonKitManagedCodexHomePath()
   const configPath = getConfigPath(runtimeHomePath)
   if (existsSync(configPath)) {
-    // Rebuild first to move user approvals back from slots shifted by Orca's group.
+    // Rebuild first to move user approvals back from slots shifted by EpsilonKit's group.
     await refreshCodexRuntimeUserHooksExclusively(runtimeHomePath, getStatus)
   }
   // Rebuild leaves runtime hooks untouched when system hooks are unreadable, so strip them here too.

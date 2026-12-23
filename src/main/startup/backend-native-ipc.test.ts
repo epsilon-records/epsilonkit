@@ -32,7 +32,7 @@ const {
 vi.mock('electron', () => ({
   app: {
     isPackaged: false,
-    getPath: (name: string) => join(tmpdir(), `orca-native-ipc-${name}`),
+    getPath: (name: string) => join(tmpdir(), `epsilonkit-native-ipc-${name}`),
     getAppPath: () => process.cwd(),
     getVersion: () => '1.0.0-test',
     on: vi.fn(),
@@ -91,7 +91,7 @@ vi.mock('../updater/updater-service-slot', () => ({
   applyAutomaticUpdatesSetting
 }))
 
-vi.mock('../orca-profiles/profile-ui-scope', () => ({
+vi.mock('../epsilonkit-profiles/profile-ui-scope', () => ({
   isMultiProfileUiEnabled
 }))
 
@@ -118,7 +118,7 @@ describe('registerBackendNativeIpc', () => {
   let tempRoot: string
 
   beforeEach(() => {
-    tempRoot = mkdtempSync(join(tmpdir(), 'orca-backend-native-ipc-'))
+    tempRoot = mkdtempSync(join(tmpdir(), 'epsilonkit-backend-native-ipc-'))
     ipcHandles.clear()
     ipcListeners.clear()
     browserWindows.length = 0
@@ -146,7 +146,7 @@ describe('registerBackendNativeIpc', () => {
     const userDataPath = join(tempRoot, 'user-data')
     mkdirSync(userDataPath, { recursive: true })
     writeFileSync(
-      join(userDataPath, 'orca-profile-index.json'),
+      join(userDataPath, 'epsilonkit-profile-index.json'),
       JSON.stringify({
         schemaVersion: 1,
         activeProfileId: 'work',
@@ -212,7 +212,7 @@ describe('registerBackendNativeIpc', () => {
         installed: false,
         path: null
       })
-      await expect(ipcHandles.get('orcaProfiles:list')!(fakeEvent)).resolves.toMatchObject({
+      await expect(ipcHandles.get('epsilonkitProfiles:list')!(fakeEvent)).resolves.toMatchObject({
         activeProfileId: 'work',
         profiles: [expect.objectContaining({ id: 'work', name: 'Work', kind: 'local' })],
         multiProfileUi: false

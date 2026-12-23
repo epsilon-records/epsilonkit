@@ -1,7 +1,7 @@
 import {
   WorkspaceCleanupApplyRulesParams,
   WorkspaceCleanupCodexHistoryDiskUsageParams,
-  WorkspaceCleanupDeleteOldOrcaChatsParams,
+  WorkspaceCleanupDeleteOldEpsilonKitChatsParams,
   WorkspaceCleanupPreviewParams,
   WorkspaceCleanupReleaseCodexHistoryDiskUsageParams,
   WorkspaceCleanupReportUnsavedEditorsParams,
@@ -13,8 +13,8 @@ import {
   getCodexHistoryDiskUsage,
   releaseCodexHistoryDiskUsage
 } from '../../../../codex/history/disk-usage/codex-history-disk-usage'
-import { getProfileUserDataPath } from '../../../../orca-profiles/profile-storage-paths'
-import { readOrcaChatHistoryDiskUsage } from '../../../../workspaces/cleanup/chat-history/orca-chat-history-disk-usage'
+import { getProfileUserDataPath } from '../../../../epsilonkit-profiles/profile-storage-paths'
+import { readEpsilonKitChatHistoryDiskUsage } from '../../../../workspaces/cleanup/chat-history/epsilonkit-chat-history-disk-usage'
 import { defineMethod, type RpcContext } from '../../core'
 
 // Ids come from clients, so one socket can't release another's read.
@@ -98,27 +98,27 @@ export const WORKSPACE_CLEANUP_RUNNER_METHODS = [
     handler: (params, ctx) => readCodexHistoryDiskUsage(params.consumerId, ctx)
   }),
   defineMethod({
-    name: 'workspaceCleanup.orcaChatHistoryDiskUsage',
+    name: 'workspaceCleanup.epsilonkitChatHistoryDiskUsage',
     permission: 'workspace',
     share: 'not-shared',
     params: null,
-    handler: () => readOrcaChatHistoryDiskUsage(getProfileUserDataPath())
+    handler: () => readEpsilonKitChatHistoryDiskUsage(getProfileUserDataPath())
   }),
   defineMethod({
-    name: 'workspaceCleanup.oldOrcaChats',
+    name: 'workspaceCleanup.oldEpsilonKitChats',
     permission: 'workspace',
     share: 'not-shared',
     params: null,
     handler: async (_params, { runtime }) =>
-      (await ensureWorkspaceCleanupRunner(runtime)).oldOrcaChats.preview()
+      (await ensureWorkspaceCleanupRunner(runtime)).oldEpsilonKitChats.preview()
   }),
   defineMethod({
-    name: 'workspaceCleanup.deleteOldOrcaChats',
+    name: 'workspaceCleanup.deleteOldEpsilonKitChats',
     permission: 'workspace',
     share: 'not-shared',
-    params: WorkspaceCleanupDeleteOldOrcaChatsParams,
+    params: WorkspaceCleanupDeleteOldEpsilonKitChatsParams,
     handler: async ({ previewId, replyBy }, { runtime }) =>
-      (await ensureWorkspaceCleanupRunner(runtime)).oldOrcaChats.delete(previewId, replyBy)
+      (await ensureWorkspaceCleanupRunner(runtime)).oldEpsilonKitChats.delete(previewId, replyBy)
   }),
   defineMethod({
     name: 'workspaceCleanup.releaseCodexHistoryDiskUsage',

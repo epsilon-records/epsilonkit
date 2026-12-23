@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { OrcadManagedRestartResult } from '../../../../../../shared/remote-runtime/orcad-lifecycle/orcad-managed-runtime'
+import type { EkidManagedRestartResult } from '../../../../../../shared/remote-runtime/ekid-lifecycle/ekid-managed-runtime'
 import type { SshManagedServerStatus } from '../../../../../../shared/remote-runtime/ssh/ssh-types'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { translate } from '@/i18n/i18n'
@@ -14,11 +14,11 @@ import {
   DialogHeader,
   DialogTitle
 } from '../../../ui/dialog'
-import { getManagedOrcadApi } from '../../../../runtime/hosts/installation/managed-orcad-api-availability'
+import { getManagedEkidApi } from '../../../../runtime/hosts/installation/managed-ekid-api-availability'
 
 /** Offered only when the launching SSH session proved ended. */
 export function canRestartSshHostServer(status: SshManagedServerStatus | undefined): boolean {
-  return Boolean(getManagedOrcadApi() && status?.kind === 'managed' && status.launchSessionEnded)
+  return Boolean(getManagedEkidApi() && status?.kind === 'managed' && status.launchSessionEnded)
 }
 
 /** Restart macOS managed servers to restore local-network access (#25934); main refuses running terminals and never ends them. */
@@ -34,7 +34,7 @@ export function SshHostRestartServerDialog({
   onChanged: () => void
 }): React.JSX.Element | null {
   const t = useTranslate()
-  const api = getManagedOrcadApi()
+  const api = getManagedEkidApi()
   const mountedRef = useMountedRef()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -74,7 +74,7 @@ export function SshHostRestartServerDialog({
       <DialogContent showCloseButton={!busy}>
         <DialogHeader>
           <DialogTitle>
-            {t('auto.components.settings.restartServer.title', 'Restart Orca’s server')}
+            {t('auto.components.settings.restartServer.title', 'Restart EpsilonKit’s server')}
           </DialogTitle>
           <DialogDescription>
             {t(
@@ -97,29 +97,29 @@ export function SshHostRestartServerDialog({
   )
 }
 
-function refusalText(result: Exclude<OrcadManagedRestartResult, { outcome: 'restarted' }>): string {
+function refusalText(result: Exclude<EkidManagedRestartResult, { outcome: 'restarted' }>): string {
   if (result.outcome === 'not-restarted') {
     return result.reason
   }
   if (result.liveSessions === null) {
     return translate(
       'auto.components.settings.restartServer.terminalsUnknown',
-      'Orca couldn’t confirm whether terminals are running on this host, so it didn’t restart Orca’s server.'
+      'EpsilonKit couldn’t confirm whether terminals are running on this host, so it didn’t restart EpsilonKit’s server.'
     )
   }
   if (result.liveRelays) {
     return translate(
       'auto.components.settings.restartServer.keptChatsRunning',
-      'This host still has kept chats. Close them and any running terminals, then restart Orca’s server.'
+      'This host still has kept chats. Close them and any running terminals, then restart EpsilonKit’s server.'
     )
   }
   return translate(
     'auto.components.settings.restartServer.terminalsRunning',
-    '{{count}} terminals are still running on this host. Close them, then restart Orca’s server.',
+    '{{count}} terminals are still running on this host. Close them, then restart EpsilonKit’s server.',
     {
       count: result.liveSessions,
       defaultValue_one:
-        '{{count}} terminal is still running on this host. Close it, then restart Orca’s server.'
+        '{{count}} terminal is still running on this host. Close it, then restart EpsilonKit’s server.'
     }
   )
 }

@@ -26,11 +26,11 @@ import type { GlobalSettings } from '@orca/test-host/shared/settings/global-sett
 import type { StructuredAgentSessionHost } from '@orca/test-host/main/native-chat/agent-session-wire/host/structured-agent-session-host'
 import { setStructuredAgentSessionHost } from '@orca/test-host/main/native-chat/agent-session-wire/host/structured-agent-session-registry'
 import type { RuntimeStore } from '@orca/test-host/main/runtime/construction/runtime-store-contract'
-import { OrcaRuntimeService } from '@orca/test-host/main/runtime/orca-runtime'
+import { EpsilonKitRuntimeService } from '@orca/test-host/main/runtime/epsilonkit-runtime'
 import { CLIENT_UI_METHODS } from '@orca/test-host/main/runtime/rpc/methods/client-state/client-ui'
 import { RUNTIME_CLIENT_CAPABILITY_METHODS } from '@orca/test-host/main/runtime/rpc/methods/client-events/runtime-client-capabilities'
 import { STATUS_METHODS } from '@orca/test-host/main/runtime/rpc/methods/host-management/status'
-import { OrcaRuntimeRpcServer } from '@orca/test-host/main/runtime/rpc/server/runtime-rpc'
+import { EpsilonKitRuntimeRpcServer } from '@orca/test-host/main/runtime/rpc/server/runtime-rpc'
 import {
   createBridgePortPair,
   disposeBridgePortPair
@@ -74,7 +74,7 @@ function makeBot(model: string): Bot {
 }
 
 async function startDesktop(initial: { globalModel: string; botModel: string }) {
-  const userDataPath = mkdtempSync(join(tmpdir(), 'orca-phone-option-picks-'))
+  const userDataPath = mkdtempSync(join(tmpdir(), 'epsilonkit-phone-option-picks-'))
   const previousUserDataDir = process.env.ORCA_USER_DATA_DIR
   const previousAppEnv = hasAppEnvironment() ? getAppEnvironment() : null
   process.env.ORCA_USER_DATA_DIR = userDataPath
@@ -129,9 +129,9 @@ async function startDesktop(initial: { globalModel: string; botModel: string }) 
     }
   } as unknown as StructuredAgentSessionHost)
 
-  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: OrcaRuntimeService only reads settings and bots from store during settings.mutateNativeChatSessionOptions.
-  const runtime = new OrcaRuntimeService(store as RuntimeStore)
-  const server = new OrcaRuntimeRpcServer({
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: EpsilonKitRuntimeService only reads settings and bots from store during settings.mutateNativeChatSessionOptions.
+  const runtime = new EpsilonKitRuntimeService(store as RuntimeStore)
+  const server = new EpsilonKitRuntimeRpcServer({
     runtime,
     userDataPath,
     enableWebSocket: true,

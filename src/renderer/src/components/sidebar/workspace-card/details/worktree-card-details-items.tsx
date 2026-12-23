@@ -246,12 +246,12 @@ export function WorktreeCardReferenceDetailsHover({
         }
       }}
       onEditIssue={affiliateListMode ? undefined : card.handleEditIssue}
-      onOpenGitHubIssueInOrca={canOpenGitHubIssue ? card.handleOpenGitHubIssueInOrca : undefined}
+      onOpenGitHubIssueInEpsilonKit={canOpenGitHubIssue ? card.handleOpenGitHubIssueInEpsilonKit : undefined}
       onOpenIssueInBrowser={canOpenGitHubIssue ? card.handleOpenIssueInBrowser : undefined}
-      onOpenLinearIssueInOrca={canOpenLinear ? card.handleOpenLinearIssueInOrca : undefined}
-      onOpenReviewInOrca={
+      onOpenLinearIssueInEpsilonKit={canOpenLinear ? card.handleOpenLinearIssueInEpsilonKit : undefined}
+      onOpenReviewInEpsilonKit={
         repo
-          ? (event, targetReview) => card.handleOpenReviewInOrca(event, targetReview ?? review)
+          ? (event, targetReview) => card.handleOpenReviewInEpsilonKit(event, targetReview ?? review)
           : undefined
       }
       onUnlinkReview={onUnlinkReview}
@@ -295,16 +295,16 @@ export function WorktreeCardMetaDetailsHover({
       hoverControl={card.detailsHoverControl}
       onEditIssue={affiliateListMode ? undefined : card.handleEditIssue}
       onEditComment={affiliateListMode ? undefined : card.handleEditComment}
-      onOpenGitHubIssueInOrca={
+      onOpenGitHubIssueInEpsilonKit={
         metaIssue && 'url' in metaIssue && metaIssue.url
-          ? card.handleOpenGitHubIssueInOrca
+          ? card.handleOpenGitHubIssueInEpsilonKit
           : undefined
       }
       onOpenIssueInBrowser={
         metaIssue && 'url' in metaIssue && metaIssue.url ? card.handleOpenIssueInBrowser : undefined
       }
-      onOpenLinearIssueInOrca={card.linearIssue?.url ? card.handleOpenLinearIssueInOrca : undefined}
-      onOpenReviewInOrca={repo ? card.handleOpenReviewInOrca : undefined}
+      onOpenLinearIssueInEpsilonKit={card.linearIssue?.url ? card.handleOpenLinearIssueInEpsilonKit : undefined}
+      onOpenReviewInEpsilonKit={repo ? card.handleOpenReviewInEpsilonKit : undefined}
       onOpenReviewInBrowser={metaReview?.url ? card.handleOpenReviewInBrowser : undefined}
       onOpenAutomation={affiliateListMode ? undefined : card.handleOpenAutomation}
       onOpenAutomationRun={affiliateListMode ? undefined : card.handleOpenAutomationRun}
@@ -392,9 +392,9 @@ export function WorktreeCardIdentityHover({
       onRenameWorkspaceTitle={affiliateListMode ? undefined : card.handleRenameTitle}
       onEditIssue={affiliateListMode ? undefined : card.handleEditIssue}
       onEditComment={affiliateListMode ? undefined : card.handleEditComment}
-      onOpenGitHubIssueInOrca={
+      onOpenGitHubIssueInEpsilonKit={
         hoverIssue && 'url' in hoverIssue && hoverIssue.url
-          ? card.handleOpenGitHubIssueInOrca
+          ? card.handleOpenGitHubIssueInEpsilonKit
           : undefined
       }
       onOpenIssueInBrowser={
@@ -402,8 +402,8 @@ export function WorktreeCardIdentityHover({
           ? card.handleOpenIssueInBrowser
           : undefined
       }
-      onOpenLinearIssueInOrca={card.linearIssue?.url ? card.handleOpenLinearIssueInOrca : undefined}
-      onOpenReviewInOrca={repo ? card.handleOpenReviewInOrca : undefined}
+      onOpenLinearIssueInEpsilonKit={card.linearIssue?.url ? card.handleOpenLinearIssueInEpsilonKit : undefined}
+      onOpenReviewInEpsilonKit={repo ? card.handleOpenReviewInEpsilonKit : undefined}
       onOpenReviewInBrowser={hoverReview?.url ? card.handleOpenReviewInBrowser : undefined}
       onOpenAutomation={affiliateListMode ? undefined : card.handleOpenAutomation}
       onOpenAutomationRun={affiliateListMode ? undefined : card.handleOpenAutomationRun}

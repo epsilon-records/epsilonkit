@@ -39,9 +39,9 @@ export type WorkspaceSeed = {
 }
 
 export const FIXTURE_REPO: Repo = {
-  id: 'repo-orca',
-  path: '/repo/orca',
-  displayName: 'orca',
+  id: 'repo-epsilonkit',
+  path: '/repo/epsilonkit',
+  displayName: 'epsilonkit',
   badgeColor: '#737373',
   addedAt: 0
 }
@@ -49,8 +49,8 @@ export const FIXTURE_REPO: Repo = {
 export function makeWorktree(seed: WorkspaceSeed, now: number): Worktree {
   return {
     id: seed.id,
-    repoId: 'repo-orca',
-    path: `/repo/orca/${seed.name}`,
+    repoId: 'repo-epsilonkit',
+    path: `/repo/epsilonkit/${seed.name}`,
     displayName: seed.name,
     branch: `user/${seed.name}`,
     head: 'abc123',

@@ -8,7 +8,7 @@ import {
   readCowTemplateMachineIdentity
 } from './worktree-cow-config-fingerprint'
 
-const HELPER_EXECUTABLE = 'orca-worktree-cow-clone'
+const HELPER_EXECUTABLE = 'epsilonkit-worktree-cow-clone'
 const COW_PROBE_TIMEOUT_MS = 5_000
 const COW_CLONE_TIMEOUT_MS = 180_000
 const DEVICE_PAIR_CACHE_MAX = 128
@@ -241,7 +241,7 @@ export async function cloneTreeWithCowHelper(
       return 'unsupported'
     }
     throw new Error(
-      `orca-worktree-cow-clone clone-tree failed (exit ${String(result.code)}): ${result.stderr.trim()}`
+      `epsilonkit-worktree-cow-clone clone-tree failed (exit ${String(result.code)}): ${result.stderr.trim()}`
     )
   } finally {
     if (stageDir && !published) {
@@ -301,7 +301,7 @@ export async function cloneWorktreeWithCowHelper(args: {
       return 'index-unsupported'
     }
     throw new Error(
-      `orca-worktree-cow-clone clone-worktree failed (exit ${String(result.code)}): ${result.stderr.trim()}`
+      `epsilonkit-worktree-cow-clone clone-worktree failed (exit ${String(result.code)}): ${result.stderr.trim()}`
     )
   } finally {
     releaseSlot()

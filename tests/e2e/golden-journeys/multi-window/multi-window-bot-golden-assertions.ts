@@ -106,8 +106,8 @@ export async function assertBotJourneyInvariants(args: {
   return ownership
 }
 
-/** Run `orca bot chats open <chatId> --bot <botName> --focus --json` from a terminal inside main. */
-export async function runOrcaBotChatsOpenFocusInTerminal(args: {
+/** Run `eki bot chats open <chatId> --bot <botName> --focus --json` from a terminal inside main. */
+export async function runEpsilonKitBotChatsOpenFocusInTerminal(args: {
   readonly mainPage: Page
   readonly mainPtyId: string
   readonly userDataDir: string
@@ -130,7 +130,7 @@ export async function runOrcaBotChatsOpenFocusInTerminal(args: {
   await waitForTerminalOutput(args.mainPage, args.doneMarker, 30_000, 32_000)
 }
 
-/** Verify CLI `orca bot chats open --focus` focuses the bot window for Home and the tab window for a popped-out side chat. */
+/** Verify CLI `eki bot chats open --focus` focuses the bot window for Home and the tab window for a popped-out side chat. */
 export async function verifyCliBotChatsOpenFocusRouting(args: {
   readonly app: ElectronApplication
   readonly mainPage: Page
@@ -146,7 +146,7 @@ export async function verifyCliBotChatsOpenFocusRouting(args: {
   readonly sideSessionId: string
 }): Promise<void> {
   await clearFocusSpyEvents(args.app)
-  await runOrcaBotChatsOpenFocusInTerminal({
+  await runEpsilonKitBotChatsOpenFocusInTerminal({
     mainPage: args.mainPage,
     mainPtyId: args.mainPtyId,
     userDataDir: args.userDataDir,
@@ -157,7 +157,7 @@ export async function verifyCliBotChatsOpenFocusRouting(args: {
   await expect
     .poll(() => args.botPage.evaluate(() => window.__store?.getState().activeWorktreeId ?? null), {
       timeout: 20_000,
-      message: 'CLI `orca bot chats open --focus` for Home Chat did not activate Home in bot window'
+      message: 'CLI `eki bot chats open --focus` for Home Chat did not activate Home in bot window'
     })
     .toBe(args.botHomeKey)
   const homeFocusEvents = await readFocusSpyEvents(args.app)
@@ -172,7 +172,7 @@ export async function verifyCliBotChatsOpenFocusRouting(args: {
   )
 
   await clearFocusSpyEvents(args.app)
-  await runOrcaBotChatsOpenFocusInTerminal({
+  await runEpsilonKitBotChatsOpenFocusInTerminal({
     mainPage: args.mainPage,
     mainPtyId: args.mainPtyId,
     userDataDir: args.userDataDir,
@@ -188,7 +188,7 @@ export async function verifyCliBotChatsOpenFocusRouting(args: {
         ),
       {
         timeout: 20_000,
-        message: `CLI \`orca bot chats open --focus\` did not target tab window "${args.sideTabWindowKey}"`
+        message: `CLI \`eki bot chats open --focus\` did not target tab window "${args.sideTabWindowKey}"`
       }
     )
     .toBe(true)

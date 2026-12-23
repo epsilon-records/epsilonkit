@@ -31,7 +31,7 @@ describe('automation run commit serialization performance contract', () => {
       ['100k+350', 100_000, 350]
     ]
     for (const [label, initialCount, appendCount] of appendCases) {
-      const dir = makeTempDir(`orca-auto-runs-checkpoints-${initialCount}-`)
+      const dir = makeTempDir(`epsilonkit-auto-runs-checkpoints-${initialCount}-`)
       const { db } = openProfileStateDatabase(join(dir, 'profile-state.db'), `cp-${initialCount}`)
       try {
         const seedRuns = buildRuns(initialCount, 'auto-0', 64)

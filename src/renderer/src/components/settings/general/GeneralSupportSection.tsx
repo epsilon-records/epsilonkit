@@ -34,7 +34,7 @@ export function GeneralSupportStarAction(): React.JSX.Element | null {
 
   useEffect(() => {
     let cancelled = false
-    void window.api.gh.checkOrcaStarred().then((result) => {
+    void window.api.gh.checkEpsilonKitStarred().then((result) => {
       if (cancelled) {
         return
       }
@@ -62,7 +62,7 @@ export function GeneralSupportStarAction(): React.JSX.Element | null {
       return
     }
     setStarState('starring')
-    const ok = await window.api.gh.starOrca('settings')
+    const ok = await window.api.gh.starEpsilonKit('settings')
     if (!ok) {
       if (mountedRef.current) {
         setStarState('web-fallback')
@@ -101,7 +101,7 @@ export function GeneralSupportStarAction(): React.JSX.Element | null {
       disabled={pending}
       aria-label={t(
         'auto.components.settings.GeneralSupportSection.6922c1fa2b',
-        'Star Orca on GitHub'
+        'Star EpsilonKit on GitHub'
       )}
     >
       {pending ? (

@@ -1,5 +1,5 @@
-import type { PersistedTrustedOrcaHooks } from '../../../../../shared/workspace-setup/orca-yaml-hook-types'
-import type { PairedHookTrustPairing } from '../../../runtime/repo-hooks/remote-orca-hook-trust'
+import type { PersistedTrustedEpsilonKitHooks } from '../../../../../shared/workspace-setup/epsilonkit-yaml-hook-types'
+import type { PairedHookTrustPairing } from '../../../runtime/repo-hooks/remote-epsilonkit-hook-trust'
 import type { FeatureInteractionId } from '../../../../../shared/feature-education/interactions/feature-interaction-catalog'
 import type { FeatureInteractionState } from '../../../../../shared/feature-education/interactions/feature-interactions'
 import type {
@@ -8,7 +8,7 @@ import type {
 } from '../../../../../shared/feature-education/feature-tips'
 import type { ChatUiLaunchTipVariant } from '../../../../../shared/feature-education/chat-ui-launch-tip-audience'
 import type { ContextualTourId } from '../../../../../shared/feature-education/contextual-tours/contextual-tours'
-import type { OrcaHookTrustKind } from '../../../../../shared/workspace-setup/hooks/orca-hook-trust-entries'
+import type { EpsilonKitHookTrustKind } from '../../../../../shared/workspace-setup/hooks/epsilonkit-hook-trust-entries'
 import type { SettingsNavigationTarget } from '../../../components/settings/navigation/settings-navigation-types'
 import type { ExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import type { WslMovedProject } from '../../../../../shared/wsl-move/wsl-moved-project'
@@ -94,7 +94,7 @@ export type UISliceContextual = {
     | 'worktree-palette'
     | 'workspace-cleanup'
     | 'workspace-cleanup-setup'
-    | 'delete-old-orca-chats'
+    | 'delete-old-epsilonkit-chats'
     | 'project-added'
     | 'worktree-visibility'
     | 'setup-guide'
@@ -102,7 +102,7 @@ export type UISliceContextual = {
     | 'bot-templates'
     | 'feature-tips'
     | 'new-workspace-composer'
-    | 'confirm-orca-yaml-hooks'
+    | 'confirm-epsilonkit-yaml-hooks'
     | 'diagram-viewer'
     | 'agent-session-history'
     | 'chat-account-usage'
@@ -152,24 +152,24 @@ export type UISliceContextual = {
   completeContextualTour: (id?: ContextualTourId) => void
   cancelContextualTour: (id?: ContextualTourId) => void
   markContextualToursSeen: (ids: ContextualTourId[]) => void
-  trustedOrcaHooks: PersistedTrustedOrcaHooks
-  markOrcaHookScriptConfirmed: (
+  trustedEpsilonKitHooks: PersistedTrustedEpsilonKitHooks
+  markEpsilonKitHookScriptConfirmed: (
     repoId: string,
-    kind: OrcaHookTrustKind,
+    kind: EpsilonKitHookTrustKind,
     contentHash: string,
     hostId?: ExecutionHostId,
     options?: { pairing?: PairedHookTrustPairing }
-  ) => Promise<PersistedTrustedOrcaHooks | null> | undefined
-  markOrcaHookRepoAlwaysTrusted: (
+  ) => Promise<PersistedTrustedEpsilonKitHooks | null> | undefined
+  markEpsilonKitHookRepoAlwaysTrusted: (
     repoId: string,
     hostId?: ExecutionHostId,
     options?: { pairing?: PairedHookTrustPairing }
-  ) => Promise<PersistedTrustedOrcaHooks | null> | undefined
-  clearOrcaHookTrustForRepo: (
+  ) => Promise<PersistedTrustedEpsilonKitHooks | null> | undefined
+  clearEpsilonKitHookTrustForRepo: (
     repoId: string,
     hostId?: ExecutionHostId,
     options?: { silent?: boolean; pairing?: PairedHookTrustPairing }
-  ) => Promise<PersistedTrustedOrcaHooks | null> | undefined
+  ) => Promise<PersistedTrustedEpsilonKitHooks | null> | undefined
   setupScriptPromptDismissedRepoIds: readonly string[]
   dismissSetupScriptPrompt: (repoHostIdentity: string) => void
   setupGuideSidebarDismissed: boolean

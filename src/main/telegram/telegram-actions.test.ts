@@ -1,4 +1,4 @@
-// Integration tests for `orca telegram` through real connector.act, TelegramHostService, and FakeTelegramServer.
+// Integration tests for `epsilonkit telegram` through real connector.act, TelegramHostService, and FakeTelegramServer.
 import { readFileSync } from 'node:fs'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -99,7 +99,7 @@ describe('telegram action refs', () => {
   })
 })
 
-describe('orca telegram actions via connector.act', () => {
+describe('epsilonkit telegram actions via connector.act', () => {
   const harness = createOrchestrationRpcHarness()
   let dir: string
   let fake: FakeTelegramServer
@@ -114,7 +114,7 @@ describe('orca telegram actions via connector.act', () => {
   beforeEach(async () => {
     wakingTarget = null
     unregisterActions = registerLocalChatActions(telegramChatActions)
-    dir = await mkdtemp(join(tmpdir(), 'orca-tg-actions-'))
+    dir = await mkdtemp(join(tmpdir(), 'epsilonkit-tg-actions-'))
     fake = new FakeTelegramServer()
     fake.registerBot(SCOUT_TOKEN, { id: Number(SCOUT), is_bot: true, first_name: 'Scout' })
     fake.registerBot(RELAY_TOKEN, { id: Number(RELAY), is_bot: true, first_name: 'Relay' })
@@ -484,7 +484,7 @@ describe('orca telegram actions via connector.act', () => {
     ])
     expect(await telegramChatActions.capabilities(bot, runtime)).toMatchObject({
       source: 'telegram',
-      tool: 'orca telegram',
+      tool: 'epsilonkit telegram',
       available: true,
       verbs: ['find', 'read', 'post']
     })
@@ -539,9 +539,9 @@ describe('orca telegram actions via connector.act', () => {
     expect(
       ask.kind === 'message' ? ask.context.map((c) => ('text' in c ? c.text : '')) : []
     ).toEqual([
-      `[image AQAD_100: photo-100.jpg, image/jpeg; \`orca telegram read ${ref100} --download AQAD_100\` saves it]`,
+      `[image AQAD_100: photo-100.jpg, image/jpeg; \`epsilonkit telegram read ${ref100} --download AQAD_100\` saves it]`,
       '[image: photo-101.jpg, image/jpeg]',
-      `${'C'.repeat(999)}…\n\n[file AgAD_102: big.zip, application/octet-stream; \`orca telegram read ${ref102} --download AgAD_102\` saves it]`
+      `${'C'.repeat(999)}…\n\n[file AgAD_102: big.zip, application/octet-stream; \`epsilonkit telegram read ${ref102} --download AgAD_102\` saves it]`
     ])
     const dl = await act('read', ref100, { download: 'AQAD_100', stream: true })
     expect(dl).toMatchObject({

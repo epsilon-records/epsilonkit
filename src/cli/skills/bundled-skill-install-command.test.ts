@@ -23,8 +23,8 @@ vi.mock('../../main/skills/bundled-skill-install/bundled-skill-local-host', () =
 }))
 
 const HOME = '/fixture-home'
-const PROFILE = `${HOME}/orca-profile`
-const NAME = 'orca-computer-use'
+const PROFILE = `${HOME}/epsilonkit-profile`
+const NAME = 'epsilonkit-computer-use'
 const SHARED = `${HOME}/.agents/skills/${NAME}`
 const CLAUDE = `${HOME}/.claude/skills/${NAME}`
 const BACKUP = `${HOME}/.agents/.orca-skill-backups/${NAME}-backup`
@@ -115,7 +115,7 @@ async function run(
 
   await dispatch(['skills', verb], {
     flags,
-    client: new RuntimeClient(PROFILE, undefined, null, null, 'orca'),
+    client: new RuntimeClient(PROFILE, undefined, null, null, 'epsilonkit'),
     cwd: HOME,
     json: true
   })
@@ -184,7 +184,7 @@ describe('bundled skill CLI blank skill entries', () => {
     await expect(
       dispatch(['skills', 'install'], {
         flags,
-        client: new RuntimeClient(PROFILE, undefined, null, null, 'orca'),
+        client: new RuntimeClient(PROFILE, undefined, null, null, 'epsilonkit'),
         cwd: HOME,
         json: true
       })

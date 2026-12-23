@@ -19,7 +19,7 @@ describe('skill update run IPC error detail', () => {
 
     await startSkillUpdateRun({
       target: { kind: 'local' },
-      names: ['orca'],
+      names: ['epsilonkit'],
       planDigest: 'digest',
       force: []
     })

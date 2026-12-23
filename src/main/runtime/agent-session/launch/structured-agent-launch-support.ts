@@ -31,7 +31,7 @@ import {
 import { inheritWindowsDiscoveryPath } from '../../../pty/environment/windows-app-path'
 import type { AgentSessionAccountHome } from '../../../../shared/agent-session/lifecycle/accounts/agent-session-account-home'
 import { nativeChatShellEnvironmentPolicy } from '../../../../shared/native-chat/settings/native-chat-shell-environment'
-import { getProfileUserDataPath } from '../../../orca-profiles/profile-storage-paths'
+import { getProfileUserDataPath } from '../../../epsilonkit-profiles/profile-storage-paths'
 import { structuredChatUnavailableOnPlatform } from '../../../../shared/agent-session/capabilities/structured-chat-platform-support'
 import type { AgentCliInstallationProblem } from '../../../../shared/agent-launch/catalog/agent-cli-installation-problem'
 import { isTuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent-config'
@@ -102,7 +102,7 @@ export async function structuredAgentHostAlternativeReady(
 }
 
 /** Admission's answer in the workspace `cwd` names: only a too-old or unstartable binary, a workspace
- *  `cwd` the probe cannot enter, or, where Orca installs no release, a host program that cannot serve
+ *  `cwd` the probe cannot enter, or, where EpsilonKit installs no release, a host program that cannot serve
  *  the chat keeps the terminal. A too-old release names itself, so a refusal can say which version
  *  chats need; an inaccessible `cwd` is flagged so the refusal blames the folder, not the agent. With
  *  `admitMissingCli`, a missing one is admitted: the start's cliMissing failure offers Install. */

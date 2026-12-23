@@ -23,20 +23,20 @@ import {
 import { hasReachedAppVersion } from '../../../../../src/shared/app-lifecycle/identity/app-version'
 import { isRemoteServerCurrentButOlderThanClient } from '../../../../../src/shared/remote-runtime/host-updates/remote-server-version-skew'
 import {
-  discardHostOrcaUpdate,
-  downloadHostOrcaUpdate,
-  prepareHostOrcaUpdateSheet,
-  readHostOrcaUpdateState,
-  recheckHostOrcaUpdate,
-  restartHostOrcaUpdate,
-  settleHostOrcaUpdate,
-  type HostOrcaUpdate
-} from './host-orca-update'
-import { HostOrcaUpdateSheet } from './HostOrcaUpdateSheet'
+  discardHostEpsilonKitUpdate,
+  downloadHostEpsilonKitUpdate,
+  prepareHostEpsilonKitUpdateSheet,
+  readHostEpsilonKitUpdateState,
+  recheckHostEpsilonKitUpdate,
+  restartHostEpsilonKitUpdate,
+  settleHostEpsilonKitUpdate,
+  type HostEpsilonKitUpdate
+} from './host-epsilonkit-update'
+import { HostEpsilonKitUpdateSheet } from './HostEpsilonKitUpdateSheet'
 import { HostServerUpdateFailedRow } from './HostServerUpdateFailedRow'
-import { hostOrcaUpdateKey } from './host-orca-update-transport'
-import { offeredOrcaVersion } from './host-orca-update-snapshot'
-import { useDueHostOrcaUpdateKeys, useHostOrcaUpdate } from './use-host-orca-update'
+import { hostEpsilonKitUpdateKey } from './host-epsilonkit-update-transport'
+import { offeredEpsilonKitVersion } from './host-epsilonkit-update-snapshot'
+import { useDueHostEpsilonKitUpdateKeys, useHostEpsilonKitUpdate } from './use-host-epsilonkit-update'
 import {
   environmentIdOf,
   relaysServerUpdates,
@@ -45,7 +45,7 @@ import {
 import { triggerError, triggerSelection } from '../../../platform/haptics/haptics'
 
 /** A failed update the server has since reached (updated some other way): only the offer counts. */
-function failureReached(update: HostOrcaUpdate): boolean {
+function failureReached(update: HostEpsilonKitUpdate): boolean {
   const { entry, snapshot } = update
   return (
     entry?.phase === 'failed' &&
@@ -55,8 +55,8 @@ function failureReached(update: HostOrcaUpdate): boolean {
 }
 
 /** A self-updating server has something to show: an update offered that it can install, or one under way. */
-function relayedServerUpdateDue(update: HostOrcaUpdate): boolean {
-  const offered = offeredOrcaVersion(update.snapshot)
+function relayedServerUpdateDue(update: HostEpsilonKitUpdate): boolean {
+  const offered = offeredEpsilonKitVersion(update.snapshot)
   return (
     (update.entry !== null && !failureReached(update)) ||
     (offered !== null &&
@@ -72,14 +72,14 @@ function HostServerUpdateRow(props: {
   managed: boolean
   client: RpcClient | null
   online: boolean
-  /** The Orca this computer would move an SSH-managed server to: its own. */
+  /** The EpsilonKit this computer would move an SSH-managed server to: its own. */
   computerVersion: string | null
-  /** A newer Orca the computer's own updater offers, if any. */
+  /** A newer EpsilonKit the computer's own updater offers, if any. */
   computerOffer: string | null
   computerName: string
   onOpenSheet: (key: string, name: string) => void
 }) {
-  const relayed = useHostOrcaUpdate(props.updateKey)
+  const relayed = useHostEpsilonKitUpdate(props.updateKey)
   const managed = useManagedServerUpdate(props.updateKey)
   return props.managed ? (
     <ManagedServerRow {...props} update={managed} />
@@ -94,13 +94,13 @@ function RelayedServerRow(props: {
   online: boolean
   computerVersion: string | null
   computerName: string
-  update: HostOrcaUpdate
+  update: HostEpsilonKitUpdate
   onOpenSheet: (key: string, name: string) => void
 }) {
   const t = useMobileTranslation()
   const colors = useMobileColors()
   const installed = props.update.snapshot?.appVersion ?? ''
-  const offered = offeredOrcaVersion(props.update.snapshot)
+  const offered = offeredEpsilonKitVersion(props.update.snapshot)
   const latest =
     (failureReached(props.update) ? offered : props.update.entry?.targetVersion) ?? offered ?? ''
   const entry = props.update.entry
@@ -199,7 +199,7 @@ function ManagedServerRow(props: {
       })
     }
   }
-  // The computer moves the server to its own Orca, so the versions read as Orca's; only when those
+  // The computer moves the server to its own EpsilonKit, so the versions read as EpsilonKit's; only when those
   // match (a rebuild of the same version) do the server's build ids tell the two apart.
   const appVersions =
     status?.activeAppVersion != null &&
@@ -238,7 +238,7 @@ function ManagedServerRow(props: {
           onTryAgain={() => update()}
         />
       ) : run.phase === 'idle' && managedServerBehindComputer(props.update, props.computerOffer) ? (
-        // Nothing to deploy yet: the newer Orca comes to the server through the computer's update.
+        // Nothing to deploy yet: the newer EpsilonKit comes to the server through the computer's update.
         <ListRow
           title={props.host.label}
           leading={leading}
@@ -294,16 +294,16 @@ function updateAnywayMessage(t: Translate, uncounted: true | undefined): string 
   return uncounted
     ? t(
         'host.updates.updateAnywayUncounted',
-        'Orca couldn’t count the terminals on this host. The update goes ahead only if no terminal daemon is running there, and any terminals Orca’s server runs itself will end.'
+        'EpsilonKit couldn’t count the terminals on this host. The update goes ahead only if no terminal daemon is running there, and any terminals EpsilonKit’s server runs itself will end.'
       )
     : t(
         'host.updates.updateAnywayCounted',
-        'Terminals are running on this host. They keep running through the update, and their panes reconnect when Orca’s server restarts.'
+        'Terminals are running on this host. They keep running through the update, and their panes reconnect when EpsilonKit’s server restarts.'
       )
 }
 
 /**
- * The servers this computer reaches that have an Orca update, as rows for the Updates group, and
+ * The servers this computer reaches that have an EpsilonKit update, as rows for the Updates group, and
  * the update sheet a self-updating server opens (the computer's own sheet, through its connection).
  */
 export function useHostServerUpdates(props: {
@@ -312,7 +312,7 @@ export function useHostServerUpdates(props: {
   online: boolean
   hostCapabilities: readonly string[]
   computerVersion: string | null
-  /** A newer Orca the computer's own updater offers, if any. */
+  /** A newer EpsilonKit the computer's own updater offers, if any. */
   computerOffer: string | null
   computerName: string
   showToast: (message: string) => void
@@ -337,9 +337,9 @@ export function useHostServerUpdates(props: {
   const hosts = useRelayHosts(listsServers && focused ? client : null, hostCapabilities, 'listed')
   useReadServerUpdates(hostId, listsServers ? client : null, hostCapabilities, hosts, online)
   const listed = hosts ?? []
-  const keyOf = (host: MobileRelayHost) => hostOrcaUpdateKey(hostId, host.hostId)
+  const keyOf = (host: MobileRelayHost) => hostEpsilonKitUpdateKey(hostId, host.hostId)
   const managed = (host: MobileRelayHost) => host.managedOverSsh === true && canManage
-  const relayedDue = useDueHostOrcaUpdateKeys(
+  const relayedDue = useDueHostEpsilonKitUpdateKeys(
     listed.filter((host) => !managed(host)).map(keyOf),
     relayedServerUpdateDue
   )
@@ -351,14 +351,14 @@ export function useHostServerUpdates(props: {
   const due = new Set([...relayedDue.split('\n'), ...managedDue.split('\n')].filter(Boolean))
   const dueHosts = listed.filter((host) => due.has(keyOf(host)))
   const [open, setOpen] = useState<{ key: string; name: string } | null>(null)
-  const sheetUpdate = useHostOrcaUpdate(open?.key ?? '')
+  const sheetUpdate = useHostEpsilonKitUpdate(open?.key ?? '')
   const openSheet = (key: string, name: string) => {
     // A failure the server has since moved past would hide the newer offer this row shows.
-    if (failureReached(readHostOrcaUpdateState(key))) {
-      discardHostOrcaUpdate(key)
+    if (failureReached(readHostEpsilonKitUpdateState(key))) {
+      discardHostEpsilonKitUpdate(key)
     }
     setOpen({ key, name })
-    prepareHostOrcaUpdateSheet(connections, key, name)
+    prepareHostEpsilonKitUpdateSheet(connections, key, name)
   }
   const close = () => {
     if (open && sheetUpdate.entry?.phase === 'updated') {
@@ -370,7 +370,7 @@ export function useHostServerUpdates(props: {
       )
     }
     if (open) {
-      settleHostOrcaUpdate(open.key)
+      settleHostEpsilonKitUpdate(open.key)
     }
     setOpen(null)
   }
@@ -391,7 +391,7 @@ export function useHostServerUpdates(props: {
       />
     )),
     sheet: (
-      <HostOrcaUpdateSheet
+      <HostEpsilonKitUpdateSheet
         visible={open !== null}
         hostName={open?.name ?? ''}
         update={sheetUpdate}
@@ -399,9 +399,9 @@ export function useHostServerUpdates(props: {
         clientVersion={props.computerVersion}
         clientName={props.computerName}
         onClose={close}
-        onDownload={() => open && void downloadHostOrcaUpdate(connections, open.key, open.name)}
-        onRecheck={() => open && void recheckHostOrcaUpdate(connections, open.key, open.name)}
-        onRestart={() => open && void restartHostOrcaUpdate(connections, open.key)}
+        onDownload={() => open && void downloadHostEpsilonKitUpdate(connections, open.key, open.name)}
+        onRecheck={() => open && void recheckHostEpsilonKitUpdate(connections, open.key, open.name)}
+        onRestart={() => open && void restartHostEpsilonKitUpdate(connections, open.key)}
       />
     )
   }

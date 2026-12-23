@@ -21,7 +21,7 @@ import { within } from './bot-share-own-path'
 let root: string
 
 beforeEach(async () => {
-  root = await mkdtemp(join(tmpdir(), 'orca-bot-package-test-'))
+  root = await mkdtemp(join(tmpdir(), 'epsilonkit-bot-package-test-'))
   // Inline tool headers move to the credential store on read; never the real one.
   useBotToolCredentialsRoot(join(root, 'credentials'))
 })
@@ -344,8 +344,8 @@ describe('what a bot export may read', () => {
   })
 
   it('treats a folder on another Windows drive as outside', () => {
-    expect(within('C:\\orca\\bots\\a\\skills', 'D:\\elsewhere\\skill', win32)).toBe(false)
-    expect(within('C:\\orca\\bots\\a\\skills', 'C:\\orca\\bots\\a\\skills\\x', win32)).toBe(true)
+    expect(within('C:\\epsilonkit\\bots\\a\\skills', 'D:\\elsewhere\\skill', win32)).toBe(false)
+    expect(within('C:\\epsilonkit\\bots\\a\\skills', 'C:\\epsilonkit\\bots\\a\\skills\\x', win32)).toBe(true)
   })
 
   it('never follows a directory link out of the bot home', async () => {
@@ -649,7 +649,7 @@ describe('reading a bot archive', () => {
 
 describe('the bot transport digest', () => {
   it('is the one the cloud computes for the same files', () => {
-    // What the Orca Cloud connector service computes over these files.
+    // What the EpsilonKit Cloud connector service computes over these files.
     expect(
       botPackageDigest([
         {
@@ -704,7 +704,7 @@ describe('the transport manifest', () => {
 
   it('refuses a name or purpose the landing page could not show', () => {
     for (const [displayName, description] of [
-      [`Orca${String.fromCodePoint(0x202e)} help`, ''],
+      [`EpsilonKit${String.fromCodePoint(0x202e)} help`, ''],
       [`Release${String.fromCodePoint(0x061c)} notes`, ''],
       ['Release notes', `Drafts${String.fromCodePoint(0x061c)} notes`],
       ['x'.repeat(81), ''],

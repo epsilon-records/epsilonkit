@@ -13,7 +13,7 @@ import {
   readPersistedState
 } from '../../persistence/persistence-test-harness'
 import { dropWorkspacesTheListingInvalidates } from '../../persistence/restoring-sessions/invalid-workspace-layout-purge'
-import { OrcaRuntimeService } from '../orca-runtime'
+import { EpsilonKitRuntimeService } from '../epsilonkit-runtime'
 import { committingSpawn } from '../terminal/layout/bind-first-pane.test-fixture'
 import type { RpcRequest } from '../rpc/core'
 import { RpcDispatcher } from '../rpc/dispatcher'
@@ -25,7 +25,7 @@ import { WORKTREE_CATALOG_METHODS } from '../rpc/methods/workspaces/worktree-cat
 let sandbox: string
 
 beforeEach(async () => {
-  sandbox = await realpath(await mkdtemp(join(tmpdir(), 'orca-reopen-folder-')))
+  sandbox = await realpath(await mkdtemp(join(tmpdir(), 'epsilonkit-reopen-folder-')))
 })
 
 afterEach(async () => {
@@ -47,7 +47,7 @@ it.each(['desktop', 'runtime'])(
 
     const dataFile = join(sandbox, 'profile', 'data.json')
     const store = createSqliteTestStore(Store, { dataFile })
-    const runtime = new OrcaRuntimeService(store)
+    const runtime = new EpsilonKitRuntimeService(store)
     const dispatcher = new RpcDispatcher({
       runtime,
       methods: [...REPO_METHODS, ...FILE_METHODS, ...TERMINAL_METHODS, ...WORKTREE_CATALOG_METHODS]

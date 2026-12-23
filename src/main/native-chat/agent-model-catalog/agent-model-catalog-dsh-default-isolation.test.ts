@@ -10,7 +10,7 @@ import { recordConfiguredDefault } from './agent-model-catalog-workspace'
 import { workspaceMayOverrideDefaultModel } from './agent-project-model-override'
 
 it('does not persist a DSH workspace default after its launch .env disappears', async () => {
-  const home = await mkdtemp(join(tmpdir(), 'orca-dsh-default-'))
+  const home = await mkdtemp(join(tmpdir(), 'epsilonkit-dsh-default-'))
   onTestFinished(() => rm(home, { recursive: true, force: true }))
   vi.stubEnv('HOME', home)
   vi.stubEnv('USERPROFILE', home)

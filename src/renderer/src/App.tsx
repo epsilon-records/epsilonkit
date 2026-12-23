@@ -52,8 +52,8 @@ import { PlainSshTerminalPanels } from './components/plain-ssh-terminal/PlainSsh
 import { PluginShotReplayMount } from './components/plugins/view/PluginShotReplayMount'
 import { AddToChatPointMenuHost } from './components/native-chat/selection-quotes/AddToChatPointMenuHost'
 import { installActiveWorktreeRemovalSuccessor } from './lib/workspace/activation/active-worktree-removal-successor'
-import { isManagedAuthBlocked } from '../../shared/orca-profiles/orca-managed-auth-gate'
-import { ManagedSignInGateHost } from './components/orca-profiles/ManagedSignInGateHost'
+import { isManagedAuthBlocked } from '../../shared/epsilonkit-profiles/epsilonkit-managed-auth-gate'
+import { ManagedSignInGateHost } from './components/epsilonkit-profiles/ManagedSignInGateHost'
 import { isMainWindow } from '@/lib/workspace/ownership/window-ownership-client'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
@@ -94,10 +94,10 @@ function App(): React.JSX.Element {
     (settings) => supportsLinuxTilingWindowMode && settings?.linuxTilingWindowMode === true
   )
   const managedAuthBlocked = useAppStoreKey(
-    'orcaProfileAuthStatus',
-    (orcaProfileAuthStatus) =>
-      isManagedAuthBlocked(orcaProfileAuthStatus) ||
-      (window.api.orcaProfiles?.initialManagedDevice === true && orcaProfileAuthStatus === null)
+    'epsilonkitProfileAuthStatus',
+    (epsilonkitProfileAuthStatus) =>
+      isManagedAuthBlocked(epsilonkitProfileAuthStatus) ||
+      (window.api.epsilonkitProfiles?.initialManagedDevice === true && epsilonkitProfileAuthStatus === null)
   )
   const nativeControls = useWindowControlsOverlay()
   // A native overlay was fixed at window creation; tiling's close-only chrome applies to frameless windows only.

@@ -2,10 +2,10 @@ import {
   applyStorageValue,
   watchPersistedAtoms,
   watchStorageAtoms,
-  type OrcaPersistedEntry
+  type EpsilonKitPersistedEntry
 } from './declarative-atoms'
 import { createPersistQueue } from './declarative-persist-queue'
-import type { OrcaBridge, OrcaDisposable } from './declarative-runtime-types'
+import type { EpsilonKitBridge, EpsilonKitDisposable } from './declarative-runtime-types'
 
 /**
  * `persist: 'storage'` atoms: loaded from the plugin's storage when created, written back under
@@ -13,13 +13,13 @@ import type { OrcaBridge, OrcaDisposable } from './declarative-runtime-types'
  * as they are, without a version, so the worker reads `storage.get(key)` directly.
  */
 export function createDeclarativeStorageSync(options: {
-  bridge: OrcaBridge | null
+  bridge: EpsilonKitBridge | null
   report: (error: unknown) => void
   /** Local edits that still wait to be written. */
   queue: Pick<ReturnType<typeof createPersistQueue>, 'holds' | 'drop'>
 }): {
   /** Persist entries that are not storage atoms, after writing those that are. */
-  write(entries: OrcaPersistedEntry[]): OrcaPersistedEntry[]
+  write(entries: EpsilonKitPersistedEntry[]): EpsilonKitPersistedEntry[]
   /** Resolves once atoms created so far have their stored values. */
   loaded(): Promise<void>
   dispose(): void
@@ -60,14 +60,14 @@ export function createDeclarativeStorageSync(options: {
     generation += 1
     load(key, true)
   })
-  const subscription: OrcaDisposable | undefined = storage?.onDidChange(({ key }) => {
+  const subscription: EpsilonKitDisposable | undefined = storage?.onDidChange(({ key }) => {
     generation += 1
     load(key, false)
   })
 
   return {
     write(entries) {
-      const rest: OrcaPersistedEntry[] = []
+      const rest: EpsilonKitPersistedEntry[] = []
       for (const entry of entries) {
         if (entry.scope !== 'storage') {
           rest.push(entry)
@@ -89,11 +89,11 @@ export function createDeclarativeStorageSync(options: {
   }
 }
 
-/** Persisted atoms that change: `storage` ones go to the plugin's storage, the rest to Orca. */
+/** Persisted atoms that change: `storage` ones go to the plugin's storage, the rest to EpsilonKit. */
 export function createDeclarativePersistence(options: {
-  bridge: OrcaBridge | null
+  bridge: EpsilonKitBridge | null
   report: (error: unknown) => void
-  post: (entries: OrcaPersistedEntry[]) => void
+  post: (entries: EpsilonKitPersistedEntry[]) => void
 }): { flush: () => void; loaded: () => Promise<void>; dispose: () => void } {
   const queue = createPersistQueue({
     report: options.report,

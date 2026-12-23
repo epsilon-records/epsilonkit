@@ -9,17 +9,17 @@ const DENY_WRITES_PROFILE =
   '(version 1)(allow default)(deny file-write*)(allow file-write* (literal "/dev/null"))'
 
 function runLauncherWithoutWrites(minimumSystemVersion) {
-  const home = realpathSync(mkdtempSync(join(tmpdir(), 'orca-darwin-cli-')))
+  const home = realpathSync(mkdtempSync(join(tmpdir(), 'epsilonkit-darwin-cli-')))
   onTestFinished(() => rmSync(home, { recursive: true, force: true }))
-  const contents = join(home, 'Orca.app', 'Contents')
-  const launcher = join(contents, 'Resources', 'bin', 'orca')
-  const electron = join(contents, 'MacOS', 'Orca')
-  const agentsContents = join(contents, 'Helpers', 'Orca Agents.app', 'Contents')
-  const agents = join(agentsContents, 'MacOS', 'Orca Agents')
+  const contents = join(home, 'EpsilonKit.app', 'Contents')
+  const launcher = join(contents, 'Resources', 'bin', 'epsilonkit')
+  const electron = join(contents, 'MacOS', 'EpsilonKit')
+  const agentsContents = join(contents, 'Helpers', 'EpsilonKit Agents.app', 'Contents')
+  const agents = join(agentsContents, 'MacOS', 'EpsilonKit Agents')
   for (const file of [launcher, electron, agents]) {
     mkdirSync(dirname(file), { recursive: true })
   }
-  copyFileSync('resources/darwin/bin/orca', launcher)
+  copyFileSync('resources/darwin/bin/eki', launcher)
   writeFileSync(electron, '#!/bin/sh\necho electron\n', { mode: 0o755 })
   writeFileSync(agents, '#!/bin/sh\necho agents\n', { mode: 0o755 })
   writeFileSync(

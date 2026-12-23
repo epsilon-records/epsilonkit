@@ -96,7 +96,7 @@ describe('v-next Windows pane-guarded hook command reader compatibility', () => 
       ],
       [
         'claude-hook.cmd',
-        `C:/Windows/System32/cmd.exe /d/v:off/c "(${PANE_CMD} (echo {}& exit 0)) & if exist ${devHooks}\\orca-agent-hook.exe (call ${devHooks}\\orca-agent-hook.exe claude 2>nul || exit /b 0) else (echo {})"`
+        `C:/Windows/System32/cmd.exe /d/v:off/c "(${PANE_CMD} (echo {}& exit 0)) & if exist ${devHooks}\\epsilonkit-agent-hook.exe (call ${devHooks}\\epsilonkit-agent-hook.exe claude 2>nul || exit /b 0) else (echo {})"`
       ],
       [
         'claude-hook.cmd',
@@ -195,7 +195,7 @@ describe('v-next Windows pane-guarded hook command reader compatibility', () => 
       [
         'claude-hook.cmd',
         encodePs(
-          psBody(`${pctHooks}\\orca-agent-hook.exe`, { arg: 'claude', fallback: '{}', drain: true })
+          psBody(`${pctHooks}\\epsilonkit-agent-hook.exe`, { arg: 'claude', fallback: '{}', drain: true })
         )
       ]
     ]
@@ -237,9 +237,9 @@ describe('v-next Windows pane-guarded hook command reader compatibility', () => 
       timeout: 10
     })
     for (const sr of ['C:\\Windows', 'D:\\', 'D:\\Custom Windows', 'D:\\Fenêtres']) {
-      const h = vNextNative(sr, `${spHooks}\\orca-agent-hook.exe`)
+      const h = vNextNative(sr, `${spHooks}\\epsilonkit-agent-hook.exe`)
       expect(parseWindowsNativeHookGuard(h.command, h.args)).toEqual({
-        exePath: `${spHooks}\\orca-agent-hook.exe`,
+        exePath: `${spHooks}\\epsilonkit-agent-hook.exe`,
         agent: 'claude'
       })
     }
@@ -254,7 +254,7 @@ describe('v-next Windows pane-guarded hook command reader compatibility', () => 
     const vNextClaudeCfg = {
       hooks: {
         Stop: [
-          { hooks: [vNextNative('C:\\Windows', `${spHooks}\\orca-agent-hook.exe`), userHook] }
+          { hooks: [vNextNative('C:\\Windows', `${spHooks}\\epsilonkit-agent-hook.exe`), userHook] }
         ],
         UserPromptSubmit: [{ hooks: [{ type: 'command' as const, command: cmdCases[8][1] }] }]
       },
@@ -311,7 +311,7 @@ describe('v-next Windows pane-guarded hook command reader compatibility', () => 
     const kiroV3 = {
       hooks: [
         {
-          name: 'orca-agent-status-agentSpawn',
+          name: 'epsilonkit-agent-status-agentSpawn',
           trigger: 'agentSpawn',
           action: { type: 'command', command: cmdCases[15][1] }
         },
@@ -385,7 +385,7 @@ describe('v-next Windows pane-guarded hook command reader compatibility', () => 
     ).toBe(true)
 
     expect(
-      buildWindowsNativeHookGuard(`${devHooks}\\orca-agent-hook.exe`, 'claude', {
+      buildWindowsNativeHookGuard(`${devHooks}\\epsilonkit-agent-hook.exe`, 'claude', {
         SystemRoot: 'C:\\Windows'
       })?.args
     ).not.toContain('ORCA_PANE_KEY')
@@ -439,7 +439,7 @@ describe('v-next Windows pane-guarded hook command reader compatibility', () => 
       })
     )
     const unguardedPwshNative = encodePs(
-      `try { Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force -ErrorAction SilentlyContinue } catch {}; if (Test-Path -LiteralPath '${spHooks}\\orca-agent-hook.exe' -PathType Leaf) { & '${spHooks}\\orca-agent-hook.exe' 'claude'; exit $LASTEXITCODE }; Write-Output '{}'; exit 0`
+      `try { Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force -ErrorAction SilentlyContinue } catch {}; if (Test-Path -LiteralPath '${spHooks}\\epsilonkit-agent-hook.exe' -PathType Leaf) { & '${spHooks}\\epsilonkit-agent-hook.exe' 'claude'; exit $LASTEXITCODE }; Write-Output '{}'; exit 0`
     ).replace(PS_EXE, 'C:/Tools/pwsh.exe')
     const envBeforePanePayload = `$env:ORCA_COPILOT_HOOK_EVENT = 'Stop'; ${psPane('{}')}if (Test-Path -LiteralPath '${spHooks}\\copilot-hook.cmd' -PathType Leaf) { & '${spHooks}\\copilot-hook.cmd' 'Stop'; exit $LASTEXITCODE }; Write-Output '{}'; exit 0`
     expect(mAgyStop(agyEdited)).toBe(false)
@@ -528,7 +528,7 @@ describe('v-next Windows pane-guarded hook command reader compatibility', () => 
       )
     ).toBe(false)
     const agyAltConfig = {
-      'orca-status': {
+      'epsilonkit-status': {
         PostAgent: [
           { bash: agyAltCmd, args: ['mine'] },
           { bash: agyAltCmd, Args: ['mine'] },
@@ -537,7 +537,7 @@ describe('v-next Windows pane-guarded hook command reader compatibility', () => 
       }
     }
     expect(removeInstalledConfig(agyAltConfig)).toBe(true)
-    expect(agyAltConfig['orca-status'].PostAgent).toEqual([
+    expect(agyAltConfig['epsilonkit-status'].PostAgent).toEqual([
       { bash: agyAltCmd, args: ['mine'] },
       { bash: agyAltCmd, Args: ['mine'] }
     ])
@@ -580,7 +580,7 @@ describe('v-next Windows pane-guarded hook command reader compatibility', () => 
     const kiroWithArgs = {
       hooks: [
         {
-          name: 'orca-agent-status-agentSpawn',
+          name: 'epsilonkit-agent-status-agentSpawn',
           trigger: 'agentSpawn',
           action: {
             type: 'command',
@@ -593,9 +593,9 @@ describe('v-next Windows pane-guarded hook command reader compatibility', () => 
     expect(removeManagedKiroHooks(kiroWithArgs, getKiroManagedCommandMatcher())).toEqual(
       kiroWithArgs
     )
-    const extExe = [{ command: 'C:\\Tools\\agent-hooks\\orca-agent-hook.exe', args: ['claude'] }]
+    const extExe = [{ command: 'C:\\Tools\\agent-hooks\\epsilonkit-agent-hook.exe', args: ['claude'] }]
     expect(removeManagedCommands(extExe, mClaude)).toHaveLength(1)
-    const badNat = `/d /v:off /c 2>nul ${devHooks}\\orca-agent-hook.exe claude || (echo {}& exit 0)`
+    const badNat = `/d /v:off /c 2>nul ${devHooks}\\epsilonkit-agent-hook.exe claude || (echo {}& exit 0)`
     expect(parseWindowsNativeHookGuard('X:\\Tools\\cmd.exe', badNat.split(' '))).toBeNull()
 
     // Cmd-wrapped encoded PowerShell forms (shell-neutral, quoted, argv, unquoted) and Copilot event/arg parity.

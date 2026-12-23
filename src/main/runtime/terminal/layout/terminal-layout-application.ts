@@ -1,12 +1,12 @@
 import { parsePaneKey } from '../../../../shared/workspace-layout/stable-pane-id'
 import { DESKTOP_FIT_RESIZE_SUPPRESSION_MS } from '../../../../shared/terminal/pty/pty-cell-size'
-import { OrcaRuntimeWithPickMostRecentActor } from './terminal-layout-queue'
+import { EpsilonKitRuntimeWithPickMostRecentActor } from './terminal-layout-queue'
 import type { ApplyLayoutResult, PtyLayoutState, PtyLayoutTarget } from './terminal-layout-state'
 import type { LayoutApplyReply } from '../../../../shared/workspace-layout/workspace-layout-command-types'
 import type { WindowLayoutCommand } from './runtime-layout-apply'
 import { PaneGridRecorder } from './pane-grid-recording'
 
-export abstract class OrcaRuntimeWithApplyLayout extends OrcaRuntimeWithPickMostRecentActor {
+export abstract class EpsilonKitRuntimeWithApplyLayout extends EpsilonKitRuntimeWithPickMostRecentActor {
   protected abstract suppressResizesForMs(ms: number): void
   abstract applyLayoutCommand(command: WindowLayoutCommand): Promise<LayoutApplyReply>
   private paneGrids: PaneGridRecorder | null = null
@@ -232,7 +232,7 @@ export abstract class OrcaRuntimeWithApplyLayout extends OrcaRuntimeWithPickMost
       : (stored ?? this.getDefaultMobileDisplayMode(ptyId))
   }
 
-  // Why: a headless runtime (orca serve, orcad) serves several clients at once, so a phone that
+  // Why: a headless runtime (eki serve, ekid) serves several clients at once, so a phone that
   // only views a terminal must not shrink it for all of them. Phone input fits unless Desktop
   // was explicitly pinned. Phone-mode requests always claim the size. servesHeadlessGraph is fixed for the process, so
   // a desktop host keeps fitting phones on open and no PTY's mode flips mid-session. A PTY the window

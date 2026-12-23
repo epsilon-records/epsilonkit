@@ -1,18 +1,18 @@
 import { useMemo, useState } from 'react'
 import type {
   HookCommandSourcePolicy,
-  OrcaHooks,
+  EpsilonKitHooks,
   RepoHookSettings,
   SetupAgentStartupPolicy,
   SetupRunPolicy
-} from '../../../../../../shared/workspace-setup/orca-yaml-hook-types'
+} from '../../../../../../shared/workspace-setup/epsilonkit-yaml-hook-types'
 import {
   isProjectGroupHookTrustKey,
   type WorkspaceHookOwner
 } from '../../../../../../shared/workspace-setup/hooks/workspace-hook-owner'
-import { getSetupTrustContent } from '../../../../../../shared/workspace-setup/hooks/orca-hook-setup-config'
-import { isOrcaHookRepoIdOnSeveralHosts } from '../../../../../../shared/workspace-setup/hooks/orca-hook-trust-entries'
-import { reposForPairedHookTrustHost } from '@/runtime/repo-hooks/remote-orca-hook-trust'
+import { getSetupTrustContent } from '../../../../../../shared/workspace-setup/hooks/epsilonkit-hook-setup-config'
+import { isEpsilonKitHookRepoIdOnSeveralHosts } from '../../../../../../shared/workspace-setup/hooks/epsilonkit-hook-trust-entries'
+import { reposForPairedHookTrustHost } from '@/runtime/repo-hooks/remote-epsilonkit-hook-trust'
 import { Button } from '@/components/ui/button'
 import type { Repo } from '../../../../../../shared/repository/repo-types'
 import { getRepoExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
@@ -38,7 +38,7 @@ import {
   RepositorySetupRunPolicySetting
 } from './RepositoryHookPolicySettings'
 import type { YamlHooksState } from './RepositoryHooksYamlStatus'
-import { OrcaYamlApprovalRow } from './OrcaYamlApprovalRow'
+import { EpsilonKitYamlApprovalRow } from './EpsilonKitYamlApprovalRow'
 import { RepositoryIssueCommandSetting } from './RepositoryIssueCommandSetting'
 import { useRepositoryHookSettingsDraft } from './use-repository-hook-settings-draft'
 import { useRepositoryIssueCommand } from './use-repository-issue-command'
@@ -53,7 +53,7 @@ type RepositoryHooksSectionProps = {
   showArchive?: boolean
   yamlPresentation?: HookYamlPresentation
   setupExample?: string
-  yamlHooks: OrcaHooks | null
+  yamlHooks: EpsilonKitHooks | null
   hasHooksFile: boolean
   hooksInspectionReady: boolean
   hooksInspectionError?: boolean
@@ -86,7 +86,7 @@ export function RepositoryHooksSection({
   const selectedHostId = getRepoExecutionHostId(repo)
   const isRepoIdOnSeveralHosts = useMemo(
     () =>
-      isOrcaHookRepoIdOnSeveralHosts(reposForPairedHookTrustHost(repos, selectedHostId), repo.id),
+      isEpsilonKitHookRepoIdOnSeveralHosts(reposForPairedHookTrustHost(repos, selectedHostId), repo.id),
     [repos, repo.id, selectedHostId]
   )
   const repoHostIdentity = `${selectedHostId}\0${repo.id}`
@@ -122,7 +122,7 @@ export function RepositoryHooksSection({
   const hasSharedArchiveScript = showArchive && Boolean(sharedArchiveScript?.trim())
   const hasSharedScript = hasSharedSetupTrust || hasSharedArchiveScript
   const isProjectGroupOwner = isProjectGroupHookTrustKey(repo.id)
-  const showOrcaYamlApproval = !isRepoIdOnSeveralHosts
+  const showEpsilonKitYamlApproval = !isRepoIdOnSeveralHosts
   const hasLocalScript = Boolean(
     hookSettingsDraft.scripts.setup?.trim() ||
     (showArchive && hookSettingsDraft.scripts.archive?.trim())
@@ -155,21 +155,21 @@ export function RepositoryHooksSection({
           !showArchive
             ? t(
                 'settings.groupHooks.description',
-                'Run in the shared folder when creating a workspace. Local scripts stay here. Your team shares `orca.yaml`.'
+                'Run in the shared folder when creating a workspace. Local scripts stay here. Your team shares `epsilonkit.yaml`.'
               )
             : isFolder
               ? t(
                   'components.settings.RepositoryHooksSection.folderDescription',
-                  'Run in the shared folder when creating or removing a workspace. Local scripts stay here. Your team shares `orca.yaml`.'
+                  'Run in the shared folder when creating or removing a workspace. Local scripts stay here. Your team shares `epsilonkit.yaml`.'
                 )
               : t(
                   'auto.components.settings.RepositoryHooksSection.8567127a40',
-                  'Run when creating or archiving worktrees. Local scripts stay on this computer. Your team shares `orca.yaml`.'
+                  'Run when creating or archiving worktrees. Local scripts stay on this computer. Your team shares `epsilonkit.yaml`.'
                 )
         }
       >
-        {showOrcaYamlApproval ? (
-          <OrcaYamlApprovalRow
+        {showEpsilonKitYamlApproval ? (
+          <EpsilonKitYamlApprovalRow
             repoId={repo.id}
             hostId={selectedHostId}
             hasSharedScript={hasSharedScript && !isProjectGroupOwner}
@@ -307,7 +307,7 @@ export function RepositoryHooksSection({
           title={t('auto.components.settings.RepositoryHooksSection.c9bc1bfd8f', 'Advanced')}
           description={t(
             'auto.components.settings.RepositoryHooksSection.610d90fdbd',
-            'Command source and orca.yaml details.'
+            'Command source and epsilonkit.yaml details.'
           )}
           className="py-4"
           forceVisible={forceVisible}

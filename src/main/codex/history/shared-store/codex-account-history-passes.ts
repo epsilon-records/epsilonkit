@@ -3,7 +3,7 @@ import { basename, dirname, join } from 'node:path'
 import { withSpan } from '../../../observability/tracer'
 import { normalizeRuntimePathForComparison as normalizeHome } from '../../../../shared/file-access/cross-platform-path'
 import {
-  getOrcaUserDataPath,
+  getEpsilonKitUserDataPath,
   getSystemCodexHomePath
 } from '../../configuration/homes/codex-home-paths'
 import {
@@ -40,7 +40,7 @@ const MOVE_OUTCOMES: Record<string, CodexHistoryMoveOutcome> = {
 }
 
 const INDEX_PENDING_DIR = (): string =>
-  join(getOrcaUserDataPath(), 'codex-account-history', 'index-pending')
+  join(getEpsilonKitUserDataPath(), 'codex-account-history', 'index-pending')
 
 /**
  * Host account history passes, one at a time (homes merging into one store at once would race on
@@ -69,7 +69,7 @@ export class CodexAccountHistoryPasses {
       this.censusHomes = (homes ?? []).map((home) => normalizeHome(home))
       return homes && this.censusHomes
     },
-    markerPath: () => join(getOrcaUserDataPath(), 'codex-account-history', 'move-status-sent.json')
+    markerPath: () => join(getEpsilonKitUserDataPath(), 'codex-account-history', 'move-status-sent.json')
   })
 
   /**
@@ -141,7 +141,7 @@ export class CodexAccountHistoryPasses {
     homes: () => this.listedSharedHomes,
     moveOutcome: (home) => this.moveOutcomeNow(home),
     markerPath: () =>
-      join(getOrcaUserDataPath(), 'codex-account-history', 'copies-cleanup-sent.json')
+      join(getEpsilonKitUserDataPath(), 'codex-account-history', 'copies-cleanup-sent.json')
   })
   private readonly passProgress = {
     isPaused: (): boolean => this.activePasses > 0,

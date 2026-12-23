@@ -2,10 +2,10 @@ import { app, BrowserWindow, ipcMain } from 'electron'
 import { normalizeComputerAwakeMode } from '../../shared/app-lifecycle/computer-awake-mode'
 import { getUnavailableKeybindingActionIds } from '../../shared/keybindings/keybinding-feature-gates'
 import {
-  createDefaultLocalOrcaProfile,
-  type OrcaProfileListResult
-} from '../../shared/orca-profiles/orca-profiles'
-import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../shared/orca-profiles/orca-cloud-team-policy'
+  createDefaultLocalEpsilonKitProfile,
+  type EpsilonKitProfileListResult
+} from '../../shared/epsilonkit-profiles/epsilonkit-profiles'
+import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../shared/epsilonkit-profiles/epsilonkit-cloud-team-policy'
 import { areFloatingWorkspaceShortcutsActive } from '../../shared/settings/floating-workspace-cohort'
 import { whenBrowserHubLoaded } from '../browser/hub/browser-hub-loader'
 import type { NativeSettingsProjection } from '../core-desktop/native-settings-projection'
@@ -36,7 +36,7 @@ import {
 } from '../ipc/wsl/non-windows-wsl-ipc-stubs'
 import { installFloatingWorkspaceKeybindingSync } from '../keybindings/floating-workspace-keybinding-sync'
 import { KeybindingService } from '../keybindings/keybinding-service'
-import { onTeamFeatureBlockChanged } from '../orca-profiles/cloud-auth/active-team-capabilities'
+import { onTeamFeatureBlockChanged } from '../epsilonkit-profiles/cloud-auth/active-team-capabilities'
 import { AgentAwakeService } from '../power/agent-awake-service'
 import { isKeepAwakeBlockedByTeam } from '../power/keep-awake-team-policy'
 import {
@@ -64,7 +64,7 @@ const DIRECT_NATIVE_CHANNELS = [
   'fs:unwatchWorktree',
   'agentAwake:getStatus',
   'agentAwake:needsScreenOn',
-  'orcaProfiles:list',
+  'epsilonkitProfiles:list',
   'settings:listFonts',
   ...NATIVE_MEMORY_IPC_CHANNELS
 ] as const
@@ -75,21 +75,21 @@ function removeHandlers(channels: readonly string[]): void {
   }
 }
 
-async function readOrcaProfileListResult(
+async function readEpsilonKitProfileListResult(
   profileUserDataPath?: string
-): Promise<OrcaProfileListResult> {
+): Promise<EpsilonKitProfileListResult> {
   const [
     { readFile },
     { normalizeProfileIndex },
-    { getOrcaProfileIndexPath },
+    { getEpsilonKitProfileIndexPath },
     { isMultiProfileUiEnabled }
   ] = await Promise.all([
     import('node:fs/promises'),
-    import('../orca-profiles/profile-index-schema'),
-    import('../orca-profiles/profile-storage-paths'),
-    import('../orca-profiles/profile-ui-scope')
+    import('../epsilonkit-profiles/profile-index-schema'),
+    import('../epsilonkit-profiles/profile-storage-paths'),
+    import('../epsilonkit-profiles/profile-ui-scope')
   ])
-  const indexPath = getOrcaProfileIndexPath(profileUserDataPath)
+  const indexPath = getEpsilonKitProfileIndexPath(profileUserDataPath)
   const readIndex = (file: string) =>
     readFile(file, 'utf8')
       .then((raw) => normalizeProfileIndex(JSON.parse(raw)))
@@ -97,8 +97,8 @@ async function readOrcaProfileListResult(
   const index =
     (await readIndex(indexPath)) ??
     (await readIndex(`${indexPath}.bak`)) ??
-    state.activeOrcaProfile?.index
-  const fallback = index ? null : createDefaultLocalOrcaProfile(Date.now())
+    state.activeEpsilonKitProfile?.index
+  const fallback = index ? null : createDefaultLocalEpsilonKitProfile(Date.now())
   return {
     activeProfileId: index?.activeProfileId ?? fallback!.id,
     profiles: index?.profiles ?? [fallback!],
@@ -218,7 +218,7 @@ export function registerBackendNativeIpc(options: RegisterBackendNativeIpcOption
   if (registeredWslStubs) {
     registerNonWindowsWslIpcStubs()
   }
-  ipcMain.handle('orcaProfiles:list', () => readOrcaProfileListResult(options.profileUserDataPath))
+  ipcMain.handle('epsilonkitProfiles:list', () => readEpsilonKitProfileListResult(options.profileUserDataPath))
   const disposeNativeUI = registerNativeUIHandlers()
   ipcMain.handle('settings:listFonts', async () =>
     (await import('../window/desktop-integration/system-fonts')).listSystemFontFamilies()

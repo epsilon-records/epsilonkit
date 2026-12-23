@@ -1,10 +1,10 @@
-# Orca Mobile
+# EpsilonKit Mobile
 
-React Native companion app for Orca. Monitor worktrees, view terminal output, and send commands from your phone.
+React Native companion app for EpsilonKit. Monitor worktrees, view terminal output, and send commands from your phone.
 
 Local development uses two processes:
 
-- Orca desktop/Electron from the repo root. This hosts the mobile WebSocket RPC server on port `6768`.
+- EpsilonKit desktop/Electron from the repo root. This hosts the mobile WebSocket RPC server on port `6768`.
 - Expo Metro from `mobile/`. This serves the React Native app on port `8081`.
 
 Unless a command says otherwise, run mobile app commands from the `mobile/` directory.
@@ -19,7 +19,7 @@ The Node commands `pnpm rpc:diff` and `pnpm rpc:record` use a development depend
 - Expo Go on your phone, or a development client build when native modules are needed
 - Phone and desktop on the same LAN when testing a physical phone
 
-## Start Desktop Orca
+## Start Desktop EpsilonKit
 
 From the repository root:
 
@@ -58,8 +58,8 @@ pnpm start --dev-client
 simulator or the running emulator in a few seconds. On a **MISS** it regenerates `ios/` or `android/`,
 runs `expo run:<platform>`, and caches the result. `--rebuild` forces a fresh build.
 
-Builds are cached per fingerprint in the user cache directory (`~/Library/Caches/orca-mobile/native-builds`
-on macOS, `$XDG_CACHE_HOME/orca-mobile/native-builds` on Linux, `%LOCALAPPDATA%\orca-mobile\native-builds`
+Builds are cached per fingerprint in the user cache directory (`~/Library/Caches/epsilonkit-mobile/native-builds`
+on macOS, `$XDG_CACHE_HOME/epsilonkit-mobile/native-builds` on Linux, `%LOCALAPPDATA%\epsilonkit-mobile\native-builds`
 on Windows, or `ORCA_MOBILE_NATIVE_BUILD_CACHE_DIR`), so every worktree reuses them. The newest three
 per platform are kept. `app.config.js` also registers the cache as Expo's `buildCacheProvider`, so a
 plain `pnpm ios` / `pnpm android` installs a cached build instead of compiling. Only `ensure` writes to
@@ -69,9 +69,9 @@ generated from older inputs. Expo caches iOS Simulator builds only, not physical
 `pnpm native fingerprint` prints the current hashes. On pull requests, the `Mobile native fingerprint`
 job reports in its summary whether the PR changes them, which means dev clients need a native rebuild.
 
-## Pair With Desktop Orca
+## Pair With Desktop EpsilonKit
 
-1. Open Orca desktop.
+1. Open EpsilonKit desktop.
 2. Go to Settings > Mobile.
 3. Scan the pairing QR code from the mobile app.
 4. Confirm the mobile host endpoint is `ws://<desktop-ip>:6768`.
@@ -99,10 +99,10 @@ If the phone has a stale host entry, remove it from the app and pair again.
 The phone can be inspected through the connected device tooling:
 
 ```bash
-orca snapshot --json
-orca click --element @e3 --json
-orca fill --element @e1 --value "ls" --json
-orca screenshot --json
+eki snapshot --json
+eki click --element @e3 --json
+eki fill --element @e1 --value "ls" --json
+eki screenshot --json
 ```
 
 Use `snapshot` first to find the current element refs, then click/fill those refs. After mobile file edits, Metro usually hot reloads automatically, but navigating out of and back into the session screen can be useful because it re-runs `terminal.subscribe`.
@@ -225,13 +225,13 @@ AAB and validates it with Play (`validate_only`); nothing is released.
 Play rejects a versionCode it has seen, so bump `expo.android.versionCode` for every release. The
 upload fails before anything is published when the bump is missing.
 
-The app checks who installed it at runtime (`modules/orca-play-store-presence`). Installed by the
+The app checks who installed it at runtime (`modules/epsilonkit-play-store-presence`). Installed by the
 Play Store, it shows no GitHub update card and no "Check for updates" row. Otherwise it checks
 GitHub for `android-v` releases. The retired `com.stably.orca.mobile` app checks `mobile-android-v`.
 
 ## Crash Reports
 
-The app saves a report when its JS dies (`src/diagnostics/crash`), when a screen's error boundary or a desktop-served page faults, and when native code crashes (`modules/orca-crash-capture`). The user is asked about each crash, once for one that repeats on the same build; **Send report** posts the text to `orca.dev/v1/feedback` as a `crash`, which lands in the crashes Slack channel.
+The app saves a report when its JS dies (`src/diagnostics/crash`), when a screen's error boundary or a desktop-served page faults, and when native code crashes (`modules/epsilonkit-crash-capture`). The user is asked about each crash, once for one that repeats on the same build; **Send report** posts the text to `epsilonkit.dev/v1/feedback` as a `crash`, which lands in the crashes Slack channel.
 
 Frames in a report name minified scripts. To read them, run from the repository root (the script lives in the root package, not `mobile/`):
 
@@ -240,7 +240,7 @@ pnpm mobile:symbolicate report.txt                 # downloads the maps for the 
 pnpm mobile:symbolicate report.txt --maps <dir>    # or use maps already on disk
 ```
 
-Maps are release assets: `orca-mobile-page-sourcemaps-v<desktop>.zip` on the desktop release for page crashes (the report's `Desktop version` and `Page build`), and `orca-mobile-<platform>-sourcemaps-<version>-<build>.zip` on the `android-v*` or `mobile-ios-symbols-v*` release for the app's own JS. The Android zip also holds R8's `mapping.txt` for Kotlin frames (`retrace mapping.txt`), the iOS zip the dSYMs for native frames (`atos`).
+Maps are release assets: `epsilonkit-mobile-page-sourcemaps-v<desktop>.zip` on the desktop release for page crashes (the report's `Desktop version` and `Page build`), and `epsilonkit-mobile-<platform>-sourcemaps-<version>-<build>.zip` on the `android-v*` or `mobile-ios-symbols-v*` release for the app's own JS. The Android zip also holds R8's `mapping.txt` for Kotlin frames (`retrace mapping.txt`), the iOS zip the dSYMs for native frames (`atos`).
 
 To force a crash on any build, tap the version line in **Settings → About** seven times.
 
@@ -277,7 +277,7 @@ To exercise the block screen locally: set `MIN_COMPATIBLE_DESKTOP_VERSION = 999`
 
 ## Mock Server
 
-Develop the mobile app without a running Orca desktop instance:
+Develop the mobile app without a running EpsilonKit desktop instance:
 
 ```bash
 pnpm mock-server           # starts mock WebSocket server on port 6768
@@ -296,14 +296,14 @@ Connect from the app using endpoint `ws://localhost:6768` and token `mock-device
 
 Read on every request, so behaviour can be flipped mid-session without a restart (a restart would re-key E2EE and force a re-pair). Write the mode into the file, or delete it for the default.
 
-- `MOCK_SEND_MODE_FILE` (default `orca-mock-send-mode` in the system temporary directory) — `accept` (default) accepts the send, `error` fails it with `mobile_input_floor_unavailable`, anything else reports the send as rejected.
-- `MOCK_TERMINAL_LIST_MODE_FILE` (default `orca-mock-terminal-list-mode` in the system temporary directory) — `omit` returns an empty terminal list, `other` returns a list that omits the chat handle, anything else lists it.
-- `MOCK_TERMINAL_STREAM_MODE_FILE` (default `orca-mock-terminal-stream-mode` in the system temporary directory) — `dead` answers a subscribe with `subscribed` then `end` (a gone PTY), which is what exercises the rearm bound and terminal prune; anything else streams normally.
+- `MOCK_SEND_MODE_FILE` (default `epsilonkit-mock-send-mode` in the system temporary directory) — `accept` (default) accepts the send, `error` fails it with `mobile_input_floor_unavailable`, anything else reports the send as rejected.
+- `MOCK_TERMINAL_LIST_MODE_FILE` (default `epsilonkit-mock-terminal-list-mode` in the system temporary directory) — `omit` returns an empty terminal list, `other` returns a list that omits the chat handle, anything else lists it.
+- `MOCK_TERMINAL_STREAM_MODE_FILE` (default `epsilonkit-mock-terminal-stream-mode` in the system temporary directory) — `dead` answers a subscribe with `subscribed` then `end` (a gone PTY), which is what exercises the rearm bound and terminal prune; anything else streams normally.
 
-## Connecting to Real Orca
+## Connecting to Real EpsilonKit
 
-1. Start Orca desktop with WebSocket transport enabled
-2. In Orca, go to Settings > Mobile and scan the QR code with this app
+1. Start EpsilonKit desktop with WebSocket transport enabled
+2. In EpsilonKit, go to Settings > Mobile and scan the QR code with this app
 3. The QR encodes the connection endpoint, device token, and TLS fingerprint
 
 ## Project Structure

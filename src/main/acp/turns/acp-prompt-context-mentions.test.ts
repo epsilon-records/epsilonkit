@@ -14,7 +14,7 @@ afterEach(async () => {
 })
 
 async function files(): Promise<{ dir: string; recap: string; own: string }> {
-  const dir = await mkdtemp(join(tmpdir(), 'orca-acp-mentions-'))
+  const dir = await mkdtemp(join(tmpdir(), 'epsilonkit-acp-mentions-'))
   dirs.push(dir)
   const recap = join(dir, 'recap.txt')
   const own = join(dir, 'own.txt')

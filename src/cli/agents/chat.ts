@@ -4,7 +4,7 @@ import { getPresentNonBlankStringFlag, getRequiredStringFlag } from '../argument
 import { printResult } from '../output/command-result-output'
 import { RuntimeClientError } from '../runtime/connection/types'
 import { normalizeAgentReference } from '../tab-reference/copied-tab-reference'
-import { parseOrcaSessionAddress } from '../../shared/agent-session/identity/orca-session-address'
+import { parseEpsilonKitSessionAddress } from '../../shared/agent-session/identity/epsilonkit-session-address'
 import { readInjectedAgentSessionId } from '../../shared/agent-session/lifecycle/launch/agent-session-caller-env'
 
 type ChatRenameResult = { name: string | null; applied: boolean }
@@ -25,9 +25,9 @@ export const CHAT_HANDLERS: Record<string, CommandHandler> = {
           : 'Missing required --session: this is not running inside a chat, so name the chat by its session id.'
       )
     }
-    // Accept copied chat tab IDs and the `orca_session_id:` address `orca agent list` prints.
+    // Accept copied chat tab IDs and the `epsilonkit_session_id:` address `eki agent list` prints.
     const reference = normalizeAgentReference(rawSessionId)
-    const sessionId = parseOrcaSessionAddress(reference) ?? reference
+    const sessionId = parseEpsilonKitSessionAddress(reference) ?? reference
     const result = await client
       .call<ChatRenameResult>('agentSession.rename', { sessionId, name })
       .catch((error: unknown) => {
@@ -57,7 +57,7 @@ function explainRenameRefusal(error: unknown, sessionId: string): unknown {
   ) {
     return new RuntimeClientError(
       'incompatible_runtime',
-      'This Orca host cannot rename chats from the CLI. Update Orca on that host, or check that it has chats turned on.'
+      'This EpsilonKit host cannot rename chats from the CLI. Update EpsilonKit on that host, or check that it has chats turned on.'
     )
   }
   return error

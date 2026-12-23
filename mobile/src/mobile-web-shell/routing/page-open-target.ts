@@ -19,7 +19,7 @@ export function stripOpenIntentParam(href: string): string {
     return href
   }
   try {
-    const url = new URL(href, 'orca-page://document')
+    const url = new URL(href, 'epsilonkit-page://document')
     url.searchParams.delete(BRIDGE_OPEN_INTENT_ROUTE_PARAM)
     return `${url.pathname}${url.search}${url.hash}`
   } catch {

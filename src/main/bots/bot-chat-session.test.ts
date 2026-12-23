@@ -160,7 +160,7 @@ describe('a Home Chat for each person', () => {
     if (botsRoot) {
       rmSync(botsRoot, { recursive: true, force: true })
     }
-    const root = mkdtempSync(join(tmpdir(), 'orca-bot-chat-session-'))
+    const root = mkdtempSync(join(tmpdir(), 'epsilonkit-bot-chat-session-'))
     botsRoot = root
     const botStore: BotStore = {
       getBots: () => [bot],
@@ -288,7 +288,7 @@ describe('a Home Chat for each person', () => {
       kind: 'share_resolved',
       deliveryId: `share-named:${name}`,
       expiresAt: Number.MAX_SAFE_INTEGER,
-      conversation: { source: 'orca', externalId: 'share-Alice' },
+      conversation: { source: 'epsilonkit', externalId: 'share-Alice' },
       shareId: 'share-Alice',
       botId: 'bot-1',
       email: 'alice@example.com',

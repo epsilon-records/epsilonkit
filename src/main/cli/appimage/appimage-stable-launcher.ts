@@ -21,7 +21,7 @@ import { quotePosixShellDoubleQuotedApostrophe } from '../../../shared/shell/lau
 const LAUNCHER_DIRECTORY_NAME = 'launcher'
 const LIVE_ENDPOINT_NAME = 'live'
 const INSTALLED_ENDPOINT_NAME = 'installed'
-const LAUNCHER_MARKER = '# orca-appimage-stable-launcher'
+const LAUNCHER_MARKER = '# epsilonkit-appimage-stable-launcher'
 const LAUNCHER_WAIT_SECONDS = 5
 const LAUNCHER_MAX_BYTES = 16 * 1024
 
@@ -239,7 +239,7 @@ while (( SECONDS <= deadline )); do
   fi
   sleep 0.1
 done
-printf 'Orca CLI is not ready; reopen Orca or register the CLI again.\\n' >&2
+printf 'EpsilonKit CLI is not ready; reopen EpsilonKit or register the CLI again.\\n' >&2
 exit 1
 `
 }

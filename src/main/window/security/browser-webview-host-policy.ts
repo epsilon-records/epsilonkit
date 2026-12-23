@@ -29,7 +29,7 @@ import {
   browserRouteSessionRegistry,
   browserRouteWebContentsRegistry
 } from '../../browser/routing/sessions/browser-route-session-runtime'
-import '../../../shared/orca-profiles/constants'
+import '../../../shared/epsilonkit-profiles/constants'
 import { ORCA_BROWSER_BLANK_URL } from '../../../shared/browser/browser-blank-page'
 import {
   DOC_PREVIEW_PARTITION,
@@ -61,7 +61,7 @@ import { installBrowserJavaScriptDialogs } from '../../browser/guest-lifecycle/p
 import { trackBrowserGuestNativeTheme } from '../../browser/guest-lifecycle/browser-guest-native-theme'
 import { ELECTRON_EMITTER_MAX_LISTENERS_PER_EVENT } from '../electron-emitter-listener-budget'
 
-/** orca-preview is outside normal browser URL admission; require the doc partition and a main-minted user-preview grant. */
+/** epsilonkit-preview is outside normal browser URL admission; require the doc partition and a main-minted user-preview grant. */
 function isAdmissibleDocPreviewAttach(partition: string, src: string): boolean {
   if (partition !== DOC_PREVIEW_PARTITION) {
     return false

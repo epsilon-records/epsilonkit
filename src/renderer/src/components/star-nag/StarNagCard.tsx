@@ -11,7 +11,7 @@ const LazyStarNagCardBody = lazyWithRetry(
   { reloadKey: 'star-nag-card-body' }
 )
 
-const openOrcaRepoUrl = (): Promise<void> => window.api.shell.openUrl(ORCA_REPO_URL)
+const openEpsilonKitRepoUrl = (): Promise<void> => window.api.shell.openUrl(ORCA_REPO_URL)
 
 /** Main owns visibility thresholds and GitHub checks. Keep the card until explicit action; nonterminal exits persist a cooldown. */
 export function StarNagCard(): React.JSX.Element | null {
@@ -53,7 +53,7 @@ export function StarNagCard(): React.JSX.Element | null {
         onSetMode={setMode}
         onSetBusy={setBusy}
         onSetVisible={setVisible}
-        openRepoUrl={openOrcaRepoUrl}
+        openRepoUrl={openEpsilonKitRepoUrl}
       />
     </Suspense>
   )

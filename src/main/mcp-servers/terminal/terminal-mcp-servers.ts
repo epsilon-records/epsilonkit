@@ -1,12 +1,12 @@
 // The servers a terminal pane of an agent gets from the host list, shaped for its CLI before relay
-// addresses are filled in: saved env behind `orca mcp exec` on this host, and in WSL everything that
-// needs Orca behind the guest's `orca`.
+// addresses are filled in: saved env behind `eki mcp exec` on this host, and in WSL everything that
+// needs EpsilonKit behind the guest's `eki`.
 import { createHash } from 'node:crypto'
 import { access } from 'node:fs/promises'
 import type { BotToolServer } from '../../../shared/bot-tools'
 import { mcpServerWorkspaceKeyOf } from '../../../shared/mcp-servers/mcp-servers'
 import { getAppEnvironment, hasAppEnvironment } from '../../../shared/app-lifecycle/app-environment'
-import { thisAppOrcaCliLauncher } from '../../cli/launchers/this-app-orca-cli-launcher'
+import { thisAppEpsilonKitCliLauncher } from '../../cli/launchers/this-app-eki-cli-launcher'
 import { cmdShimArgument } from '../../bots/bot-tools-claude'
 import {
   mcpServerEntriesForLaunch,
@@ -18,7 +18,7 @@ import type { SessionMcpTools } from '../session-mcp-tools'
 import {
   settleWslMountRoot,
   wslConnectServer,
-  wslGuestOrcaLauncher,
+  wslGuestEpsilonKitLauncher,
   wslSavedEnvServer
 } from './terminal-mcp-wsl-servers'
 
@@ -47,14 +47,14 @@ export function terminalMcpFingerprint(
   return createHash('sha256').update(JSON.stringify(hashed)).digest('hex')
 }
 
-/** The `orca` launcher this host's terminals run, and the user data it names its Orca by; null when
+/** The `eki` launcher this host's terminals run, and the user data it names its EpsilonKit by; null when
  *  this host has none to run (a dev serve never installs one). */
-async function orcaCliLauncher(): Promise<{ launcher: string; userDataPath: string } | null> {
+async function epsilonkitCliLauncher(): Promise<{ launcher: string; userDataPath: string } | null> {
   if (!hasAppEnvironment()) {
     return null
   }
   const userDataPath = getAppEnvironment().getPath('userData')
-  const launcher = thisAppOrcaCliLauncher(userDataPath)
+  const launcher = thisAppEpsilonKitCliLauncher(userDataPath)
   const found = launcher
     ? await access(launcher).then(
         () => true,
@@ -65,11 +65,11 @@ async function orcaCliLauncher(): Promise<{ launcher: string; userDataPath: stri
 }
 
 /**
- * A command server with saved env as `orca mcp exec <id>`: the CLI fetches the env from the running
- * Orca and execs the real command, so no saved value sits in the agent's config, argv or env.
+ * A command server with saved env as `eki mcp exec <id>`: the CLI fetches the env from the running
+ * EpsilonKit and execs the real command, so no saved value sits in the agent's config, argv or env.
  * `ORCA_USER_DATA_PATH` is named outright since agents start servers with a trimmed environment.
  */
-function throughOrcaExec(
+function throughEpsilonKitExec(
   entry: McpLaunchEntry,
   launch: { agent: string; workspaceId: string | null },
   cli: { launcher: string; userDataPath: string } | null
@@ -102,9 +102,9 @@ function throughOrcaExec(
 export type WslLaunch = { distro: string | null } | null
 
 /**
- * The servers a pane of `agent` gets, shaped for a terminal. A command server Orca runs once for
+ * The servers a pane of `agent` gets, shaped for a terminal. A command server EpsilonKit runs once for
  * every session stays as it is here: SessionMcpTools points the agent at it through the relay. In
- * WSL, every server that needs Orca goes through the guest's `orca` (terminal-mcp-wsl-servers.ts).
+ * WSL, every server that needs EpsilonKit goes through the guest's `eki` (terminal-mcp-wsl-servers.ts).
  */
 export async function terminalServers(
   agent: string,
@@ -131,15 +131,15 @@ export async function terminalServers(
     !('url' in server) && !shared(server) && Object.keys(server.env ?? {}).length > 0
   const relayed = (server: BotToolServer): boolean =>
     'url' in server ? server.credential !== undefined : shared(server)
-  const needsOrca = entries.some(({ server }) => savedEnv(server) || (wsl && relayed(server)))
-  const cli = wsl || !needsOrca ? null : await orcaCliLauncher()
+  const needsEpsilonKit = entries.some(({ server }) => savedEnv(server) || (wsl && relayed(server)))
+  const cli = wsl || !needsEpsilonKit ? null : await epsilonkitCliLauncher()
   let resolvedWslDistro = wsl?.distro ?? null
   if (wsl && entries.length > 0) {
     // Guest paths (the launcher's here, the launch files' later) follow where this distro mounts
     // Windows drives, which it reports once per start.
     resolvedWslDistro = await settleWslMountRoot(wsl.distro)
   }
-  const guest = wsl && needsOrca ? wslGuestOrcaLauncher(resolvedWslDistro) : null
+  const guest = wsl && needsEpsilonKit ? wslGuestEpsilonKitLauncher(resolvedWslDistro) : null
   const wslLaunch = { agent, workspaceId, launcher: guest }
   const bridged: BotToolServer[] = []
   const relayedDigests: [string, string][] = []
@@ -148,7 +148,7 @@ export async function terminalServers(
     const shaped = !wsl
       ? shared(server)
         ? server
-        : throughOrcaExec(entry, { agent, workspaceId }, cli)
+        : throughEpsilonKitExec(entry, { agent, workspaceId }, cli)
       : relayed(server)
         ? wslConnectServer(entry, wslLaunch)
         : savedEnv(server)
@@ -157,13 +157,13 @@ export async function terminalServers(
     if (shaped && shaped !== server) {
       bridged.push(server)
     }
-    // Only local agents hold a relay session; WSL's `orca mcp connect` bridge reconnects on its own.
+    // Only local agents hold a relay session; WSL's `eki mcp connect` bridge reconnects on its own.
     if (!wsl && shaped && relayed(server)) {
       relayedDigests.push([server.name, digestOf(server)])
     }
     return shaped ? [shaped] : []
   })
-  // In WSL a shared server is already an `orca mcp connect` entry, not a relay address.
+  // In WSL a shared server is already an `eki mcp connect` entry, not a relay address.
   return {
     folder,
     servers,

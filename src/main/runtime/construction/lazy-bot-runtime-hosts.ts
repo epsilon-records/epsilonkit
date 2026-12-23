@@ -2,7 +2,7 @@ import { isBotGroupMemberSession } from '../../../shared/bots/bot-group'
 import { holdUnverifiedGroupMail, loadedBotGroups } from '../../bots/bot-group-runtime-registry'
 import { QueuedMessageAdmissionUnavailableError } from '../../native-chat/agent-session-journal/queued-messages/queued-message-consume-error'
 import { isHostShuttingDown } from '../../startup/quit/host-shutdown-state'
-import type { OrcaRuntimeService } from '../orca-runtime'
+import type { EpsilonKitRuntimeService } from '../epsilonkit-runtime'
 import type { OrchestrationDb } from '../orchestration/db/orchestration-db'
 import type { StructuredMailOwner } from '../orchestration/mailbox/structured-pointer/structured-mailbox-pointer-host-contract'
 import { botWorkAllowed } from './bot-work-allowed'
@@ -13,7 +13,7 @@ import {
   type BotSubsystemsModule
 } from './bot-subsystems-slot'
 
-export function botHostInstaller(runtime: OrcaRuntimeService) {
+export function botHostInstaller(runtime: EpsilonKitRuntimeService) {
   return (install: (bots: BotSubsystemsModule) => void): void =>
     whenBotSubsystemsLoaded((bots) => {
       const run = () => {
@@ -27,18 +27,18 @@ export function botHostInstaller(runtime: OrcaRuntimeService) {
 }
 
 /** The database can open during construction, so check ownership when the scheduled work runs. */
-export function restoreBotGroups(runtime: OrcaRuntimeService, isCurrent: () => boolean): void {
+export function restoreBotGroups(runtime: EpsilonKitRuntimeService, isCurrent: () => boolean): void {
   whenBotSubsystemsLoaded((bots) => bots.startBotGroupsSoon(runtime, isCurrent))
 }
 
-export function localBotGroupsForOwnership(runtime: OrcaRuntimeService) {
+export function localBotGroupsForOwnership(runtime: EpsilonKitRuntimeService) {
   return loadedBotSubsystems()?.listLocalBotGroupsForOwnership(runtime) ?? []
 }
 
 const UNVERIFIED_GROUP_REQUEST = 'This group request can no longer be verified.'
 
 export function assertBotGroupQueuedMessage(
-  runtime: OrcaRuntimeService,
+  runtime: EpsilonKitRuntimeService,
   sessionId: string,
   messageId: string
 ): void {
@@ -56,7 +56,7 @@ export function assertBotGroupQueuedMessage(
 }
 
 /** Only ordinary sessions can take mail before the group owner can verify membership. */
-export function lazyBotMailOwner(runtime: OrcaRuntimeService): StructuredMailOwner {
+export function lazyBotMailOwner(runtime: EpsilonKitRuntimeService): StructuredMailOwner {
   let owner: StructuredMailOwner | undefined
   const current = () => (owner ??= loadedBotSubsystems()?.botMailOwner(runtime))
   return {
@@ -87,7 +87,7 @@ export function lazyBotMailOwner(runtime: OrcaRuntimeService): StructuredMailOwn
 }
 
 export function takeBotGroupRoomMail(
-  runtime: OrcaRuntimeService,
+  runtime: EpsilonKitRuntimeService,
   groupId: string,
   getDb: () => OrchestrationDb | null
 ): void {

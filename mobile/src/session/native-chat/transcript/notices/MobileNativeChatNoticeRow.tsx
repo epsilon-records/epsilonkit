@@ -322,8 +322,8 @@ export function MobileNativeChatNoticeRow({
       const continuation = names.continuation
       const continueOffered =
         continuation !== undefined &&
-        notice.orcaStop?.turnItemId !== undefined &&
-        notice.orcaStop.turnItemId === continuation.offeredTurnItemId
+        notice.epsilonkitStop?.turnItemId !== undefined &&
+        notice.epsilonkitStop.turnItemId === continuation.offeredTurnItemId
       const content = (
         <View style={look.tone ? styles.toneText : styles.onTextColumn}>
           {look.tone ? (

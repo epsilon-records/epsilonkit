@@ -1,19 +1,19 @@
-import type { PersistedTrustedOrcaHooks } from '../../../../src/shared/workspace-setup/orca-yaml-hook-types'
+import type { PersistedTrustedEpsilonKitHooks } from '../../../../src/shared/workspace-setup/epsilonkit-yaml-hook-types'
 import {
   canUseRepoWideTrust,
-  isOrcaHookContentApproved,
-  isOrcaHookRepoIdOnSeveralHosts,
-  type OrcaHookTrustKind,
-  withOrcaHookRepoAlwaysTrusted,
-  withOrcaHookScriptConfirmed
-} from '../../../../src/shared/workspace-setup/hooks/orca-hook-trust-entries'
-import { EMPTY_ORCA_HOOK_CONTENT_HASH } from '../../../../src/shared/hashing/orca-hook-content-hash'
+  isEpsilonKitHookContentApproved,
+  isEpsilonKitHookRepoIdOnSeveralHosts,
+  type EpsilonKitHookTrustKind,
+  withEpsilonKitHookRepoAlwaysTrusted,
+  withEpsilonKitHookScriptConfirmed
+} from '../../../../src/shared/workspace-setup/hooks/epsilonkit-hook-trust-entries'
+import { EMPTY_ORCA_HOOK_CONTENT_HASH } from '../../../../src/shared/hashing/epsilonkit-hook-content-hash'
 import type { SetupHooksCreateSource } from '../../../../src/shared/worktree/setup-hooks-create-source'
 import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
 import { translate } from '../../i18n/mobile-i18n'
-import type { OrcaHookTrustPrompt } from '../../components/hook-trust/OrcaHookTrustDrawer'
+import type { EpsilonKitHookTrustPrompt } from '../../components/hook-trust/EpsilonKitHookTrustDrawer'
 import {
-  orcaHookTrustMutationWrite,
+  epsilonkitHookTrustMutationWrite,
   taskUiStateRead,
   taskUiStateWrite
 } from '../../tasks/screen-state/mobile-task-runtime-operations'
@@ -23,7 +23,7 @@ import { repoSetupHooksRead } from './mobile-workspace-source-operations'
 function approvalsLoadFailed(): string {
   return translate(
     'tasks.workspaceTrustDrawers.loadApprovalsFailed',
-    'Could not load current orca.yaml approvals.'
+    'Could not load current epsilonkit.yaml approvals.'
   )
 }
 
@@ -33,31 +33,31 @@ export type SetupHookTrust = {
 }
 
 /** Same-id repos on several hosts keep per-version approvals; an unknown repo list can't rule that out. */
-export function usesVersionedOrcaHookTrust(
+export function usesVersionedEpsilonKitHookTrust(
   repos: readonly { id: string }[] | null,
   repoId: string
 ): boolean {
-  return !repos || isOrcaHookRepoIdOnSeveralHosts(repos, repoId)
+  return !repos || isEpsilonKitHookRepoIdOnSeveralHosts(repos, repoId)
 }
 
-export function isOrcaHookTrusted(
-  trust: PersistedTrustedOrcaHooks,
+export function isEpsilonKitHookTrusted(
+  trust: PersistedTrustedEpsilonKitHooks,
   repos: readonly { id: string }[] | null,
   repoId: string,
-  kind: OrcaHookTrustKind,
+  kind: EpsilonKitHookTrustKind,
   contentHash: string,
   _options: { sharedFolderArchive?: boolean } = {}
 ): boolean {
   return (
     (repos !== null && canUseRepoWideTrust(trust, repos, repoId)) ||
-    isOrcaHookContentApproved(trust, repoId, kind, contentHash)
+    isEpsilonKitHookContentApproved(trust, repoId, kind, contentHash)
   )
 }
 
-export function wasOrcaHookPreviouslyApproved(
-  trust: PersistedTrustedOrcaHooks,
+export function wasEpsilonKitHookPreviouslyApproved(
+  trust: PersistedTrustedEpsilonKitHooks,
   repoId: string,
-  kind: OrcaHookTrustKind
+  kind: EpsilonKitHookTrustKind
 ): boolean {
   return Boolean(trust[repoId]?.[kind]?.contentHash)
 }
@@ -85,11 +85,11 @@ export type CreateSetupApproval = { approvedSetupHash?: string }
 /** Approves a create's setup without asking, or returns a prompt with the setup of the ref it checks out. */
 export async function resolveCreateSetupApproval(args: {
   client: RpcClient
-  trust: PersistedTrustedOrcaHooks
+  trust: PersistedTrustedEpsilonKitHooks
   repos: readonly { id: string }[]
   repo: { id: string; displayName: string }
   createSource: SetupHooksCreateSource
-}): Promise<{ approved: CreateSetupApproval } | { ask: OrcaHookTrustPrompt }> {
+}): Promise<{ approved: CreateSetupApproval } | { ask: EpsilonKitHookTrustPrompt }> {
   const repoId = args.repo.id
   if (canUseRepoWideTrust(args.trust, args.repos, repoId)) {
     return { approved: {} }
@@ -110,7 +110,7 @@ export async function resolveCreateSetupApproval(args: {
         reply.setupConfig === undefined ? {} : { approvedSetupHash: EMPTY_ORCA_HOOK_CONTENT_HASH }
     }
   }
-  if (isOrcaHookContentApproved(args.trust, repoId, 'setup', setupTrust.contentHash)) {
+  if (isEpsilonKitHookContentApproved(args.trust, repoId, 'setup', setupTrust.contentHash)) {
     return { approved: { approvedSetupHash: setupTrust.contentHash } }
   }
   return {
@@ -120,8 +120,8 @@ export async function resolveCreateSetupApproval(args: {
       repoName: args.repo.displayName,
       scriptContent: setupTrust.scriptContent,
       contentHash: setupTrust.contentHash,
-      previouslyApproved: wasOrcaHookPreviouslyApproved(args.trust, repoId, 'setup'),
-      versionOnly: usesVersionedOrcaHookTrust(args.repos, repoId)
+      previouslyApproved: wasEpsilonKitHookPreviouslyApproved(args.trust, repoId, 'setup'),
+      versionOnly: usesVersionedEpsilonKitHookTrust(args.repos, repoId)
     }
   }
 }
@@ -129,17 +129,17 @@ export async function resolveCreateSetupApproval(args: {
 /** Repo trust runs any content; otherwise the host runs only the shown content. */
 export function approvedCreateSetup(
   repos: readonly { id: string }[] | null,
-  prompt: Pick<OrcaHookTrustPrompt, 'repoId' | 'contentHash'>,
+  prompt: Pick<EpsilonKitHookTrustPrompt, 'repoId' | 'contentHash'>,
   alwaysTrust: boolean
 ): CreateSetupApproval {
-  return alwaysTrust && !usesVersionedOrcaHookTrust(repos, prompt.repoId)
+  return alwaysTrust && !usesVersionedEpsilonKitHookTrust(repos, prompt.repoId)
     ? {}
     : { approvedSetupHash: prompt.contentHash }
 }
 
 type HookTrustApproval = {
   client: RpcClient
-  trust: PersistedTrustedOrcaHooks
+  trust: PersistedTrustedEpsilonKitHooks
   repos: readonly { id: string }[] | null
   repoId: string
   contentHash: string
@@ -157,14 +157,14 @@ function isMissingAtomicHookTrustMethod(
 }
 
 /** Run once stores nothing and Always trust stores repo trust; same-id repos also keep this version. */
-export async function persistOrcaHookTrustApproval(
-  args: HookTrustApproval & { kind: OrcaHookTrustKind }
-): Promise<PersistedTrustedOrcaHooks> {
-  const versionOnly = usesVersionedOrcaHookTrust(args.repos, args.repoId)
+export async function persistEpsilonKitHookTrustApproval(
+  args: HookTrustApproval & { kind: EpsilonKitHookTrustKind }
+): Promise<PersistedTrustedEpsilonKitHooks> {
+  const versionOnly = usesVersionedEpsilonKitHookTrust(args.repos, args.repoId)
   const confirmed = versionOnly
-    ? withOrcaHookScriptConfirmed(args.trust, args.repoId, args.kind, args.contentHash)
+    ? withEpsilonKitHookScriptConfirmed(args.trust, args.repoId, args.kind, args.contentHash)
     : args.trust
-  const next = args.alwaysTrust ? withOrcaHookRepoAlwaysTrusted(confirmed, args.repoId) : confirmed
+  const next = args.alwaysTrust ? withEpsilonKitHookRepoAlwaysTrusted(confirmed, args.repoId) : confirmed
   if (next === args.trust) {
     return next
   }
@@ -181,15 +181,15 @@ export async function persistOrcaHookTrustApproval(
       : []),
     ...(args.alwaysTrust ? [{ action: 'alwaysTrust' as const, repoId: args.repoId }] : [])
   ]
-  let persisted: PersistedTrustedOrcaHooks | null = null
+  let persisted: PersistedTrustedEpsilonKitHooks | null = null
   for (const mutation of mutations) {
-    const response = await orcaHookTrustMutationWrite.request(args.client, mutation)
+    const response = await epsilonkitHookTrustMutationWrite.request(args.client, mutation)
     if (!response.ok && isMissingAtomicHookTrustMethod(response.error)) {
       persisted = null
       break
     }
-    const result = orcaHookTrustMutationWrite.interpret(response)
-    persisted = newWorkspaceUiTrustSchema.parse(result)?.trustedOrcaHooks ?? next
+    const result = epsilonkitHookTrustMutationWrite.interpret(response)
+    persisted = newWorkspaceUiTrustSchema.parse(result)?.trustedEpsilonKitHooks ?? next
   }
   if (persisted !== null) {
     return persisted
@@ -212,11 +212,11 @@ export async function persistOrcaHookTrustApproval(
   }
   const rawUi = rawResult.ui
   if (
-    'trustedOrcaHooks' in rawUi &&
-    rawUi.trustedOrcaHooks !== undefined &&
-    (rawUi.trustedOrcaHooks === null ||
-      typeof rawUi.trustedOrcaHooks !== 'object' ||
-      Array.isArray(rawUi.trustedOrcaHooks))
+    'trustedEpsilonKitHooks' in rawUi &&
+    rawUi.trustedEpsilonKitHooks !== undefined &&
+    (rawUi.trustedEpsilonKitHooks === null ||
+      typeof rawUi.trustedEpsilonKitHooks !== 'object' ||
+      Array.isArray(rawUi.trustedEpsilonKitHooks))
   ) {
     throw new Error(approvalsLoadFailed())
   }
@@ -224,16 +224,16 @@ export async function persistOrcaHookTrustApproval(
   if (!parsedUi) {
     throw new Error(approvalsLoadFailed())
   }
-  const latestTrust = parsedUi.trustedOrcaHooks ?? {}
+  const latestTrust = parsedUi.trustedEpsilonKitHooks ?? {}
   const latestConfirmed = versionOnly
-    ? withOrcaHookScriptConfirmed(latestTrust, args.repoId, args.kind, args.contentHash)
+    ? withEpsilonKitHookScriptConfirmed(latestTrust, args.repoId, args.kind, args.contentHash)
     : latestTrust
   const latestNext = args.alwaysTrust
-    ? withOrcaHookRepoAlwaysTrusted(latestConfirmed, args.repoId)
+    ? withEpsilonKitHookRepoAlwaysTrusted(latestConfirmed, args.repoId)
     : latestConfirmed
   if (latestNext !== latestTrust) {
     taskUiStateWrite.interpret(
-      await taskUiStateWrite.request(args.client, { trustedOrcaHooks: latestNext })
+      await taskUiStateWrite.request(args.client, { trustedEpsilonKitHooks: latestNext })
     )
   }
   return latestNext
@@ -241,8 +241,8 @@ export async function persistOrcaHookTrustApproval(
 
 export function persistSetupHookTrustApproval(
   args: HookTrustApproval
-): Promise<PersistedTrustedOrcaHooks> {
-  return persistOrcaHookTrustApproval({ ...args, kind: 'setup' })
+): Promise<PersistedTrustedEpsilonKitHooks> {
+  return persistEpsilonKitHookTrustApproval({ ...args, kind: 'setup' })
 }
 
 // Hooks may omit setupTrust; validate the pair here while preserving other host fields.
@@ -257,7 +257,7 @@ export function normalizeSetupHookTrust(
   return { ...setupTrust, contentHash, scriptContent }
 }
 
-// New hosts send setupConfig (orca.yaml setup plus defaultTabs commands); older ones only the effective setup script.
+// New hosts send setupConfig (epsilonkit.yaml setup plus defaultTabs commands); older ones only the effective setup script.
 export function readRepoHooksSetupCommand(reply: {
   hooks?: { scripts?: { setup?: string } } | null
   setupConfig?: { command: string } | null

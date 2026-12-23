@@ -57,7 +57,7 @@ const POSIX_HOOK_JSON_STDIN_PYTHON = [
 ].join('\n')
 
 // Embed the script once to avoid oversized command lines flagged by EDR.
-const POSIX_HOOK_JSON_STDIN_PYTHON_VAR = 'orca_hook_json_stdin_py'
+const POSIX_HOOK_JSON_STDIN_PYTHON_VAR = 'epsilonkit_hook_json_stdin_py'
 export const POSIX_HOOK_JSON_STDIN_PRELUDE: readonly string[] = [
   `${POSIX_HOOK_JSON_STDIN_PYTHON_VAR}='${POSIX_HOOK_JSON_STDIN_PYTHON}'`
 ]
@@ -91,19 +91,19 @@ export const POSIX_HOOK_STDIN_EXEC: PosixHookStdinReader = {
 /** Fast cat with a POSIX watchdog killed on normal EOF; bounds stdin if a host leaves it open. */
 const POSIX_HOOK_BOUNDED_STDIN_READER = [
   'exec 2>/dev/null 3<&0',
-  'orca_cat_bin=/bin/cat',
-  '[ -x "$orca_cat_bin" ] || orca_cat_bin=$(command -p -v cat || command -v cat || printf cat)',
-  'if [ -x /bin/sleep ]; then orca_sleep_bin=/bin/sleep; elif [ -x /usr/bin/sleep ]; then orca_sleep_bin=/usr/bin/sleep; else orca_sleep_bin=$(command -p -v sleep || command -v sleep || printf sleep); fi',
-  '"$orca_cat_bin" <&3 3<&- &',
-  'orca_cat_pid=$!',
+  'epsilonkit_cat_bin=/bin/cat',
+  '[ -x "$epsilonkit_cat_bin" ] || epsilonkit_cat_bin=$(command -p -v cat || command -v cat || printf cat)',
+  'if [ -x /bin/sleep ]; then epsilonkit_sleep_bin=/bin/sleep; elif [ -x /usr/bin/sleep ]; then epsilonkit_sleep_bin=/usr/bin/sleep; else epsilonkit_sleep_bin=$(command -p -v sleep || command -v sleep || printf sleep); fi',
+  '"$epsilonkit_cat_bin" <&3 3<&- &',
+  'epsilonkit_cat_pid=$!',
   '(',
-  '  trap \'orca_sleep_pid=$!; [ -z "$orca_sleep_pid" ] || [ "$orca_sleep_pid" = "$orca_cat_pid" ] || kill "$orca_sleep_pid"; exit 0\' TERM INT',
-  `  "$orca_sleep_bin" ${POSIX_HOOK_BOUNDED_STDIN_TIMEOUT_SECONDS} </dev/null >/dev/null 3<&- &`,
-  '  wait "$!" && kill "$orca_cat_pid"',
+  '  trap \'epsilonkit_sleep_pid=$!; [ -z "$epsilonkit_sleep_pid" ] || [ "$epsilonkit_sleep_pid" = "$epsilonkit_cat_pid" ] || kill "$epsilonkit_sleep_pid"; exit 0\' TERM INT',
+  `  "$epsilonkit_sleep_bin" ${POSIX_HOOK_BOUNDED_STDIN_TIMEOUT_SECONDS} </dev/null >/dev/null 3<&- &`,
+  '  wait "$!" && kill "$epsilonkit_cat_pid"',
   ') </dev/null >/dev/null 3<&- &',
-  'orca_wd_pid=$!',
-  'wait "$orca_cat_pid"',
-  'kill "$orca_wd_pid"',
+  'epsilonkit_wd_pid=$!',
+  'wait "$epsilonkit_cat_pid"',
+  'kill "$epsilonkit_wd_pid"',
   'exec 3<&-'
 ].join('\n  ')
 
@@ -148,7 +148,7 @@ export function buildPosixHookSpoolLines(
     eventArg,
     ' "$(spool_json_escape "${ORCA_PANE_KEY:-}")" "$(spool_json_escape "${ORCA_TAB_ID:-}")" "$(spool_json_escape "${ORCA_WORKTREE_ID:-}")" "$(spool_json_escape "${ORCA_AGENT_HOOK_ENV:-}")" "$(spool_json_escape "${ORCA_AGENT_HOOK_VERSION:-}")" "$(spool_json_escape "${ORCA_AGENT_LAUNCH_TOKEN:-}")" "$(spool_json_escape "',
     source,
-    '")" "$spool_now" "$(spool_json_escape "${orca_agent_process:-}")" "$(spool_json_escape "${orca_tmux_pane:-}")" "$spool_payload"; } >> "$spool_file" 2>/dev/null || :'
+    '")" "$spool_now" "$(spool_json_escape "${epsilonkit_agent_process:-}")" "$(spool_json_escape "${epsilonkit_tmux_pane:-}")" "$spool_payload"; } >> "$spool_file" 2>/dev/null || :'
   )
   const spoolClaudeToolEvents = source === 'claude' && options?.spoolToolEvents === true
   const skipToolEventLine = eventNameVar
@@ -163,9 +163,9 @@ export function buildPosixHookSpoolLines(
     'spool_hook_event() {',
     ...(spoolClaudeToolEvents ? [] : [skipToolEventLine]),
     '  [ -n "${ORCA_AGENT_HOOK_ENDPOINT:-}" ] || return 0',
-    // Stale endpoint variables outside Orca must not accumulate unattributed spool records.
+    // Stale endpoint variables outside EpsilonKit must not accumulate unattributed spool records.
     '  [ -n "${ORCA_PANE_KEY:-}" ] || return 0',
-    // A stale variable must not create spool state for an absent Orca installation.
+    // A stale variable must not create spool state for an absent EpsilonKit installation.
     '  [ -r "$ORCA_AGENT_HOOK_ENDPOINT" ] || return 0',
     '  spool_base=${ORCA_AGENT_HOOK_ENDPOINT%/*}',
     '  spool_dir="$spool_base/spool"',
@@ -206,7 +206,7 @@ const WINDOWS_HOOK_ENVIRONMENT_VARS = [
   'ORCA_PANE_KEY'
 ] as const
 
-// Windows callers may leave stdin open outside Orca: guard first; POSIX must capture first to avoid EPIPE.
+// Windows callers may leave stdin open outside EpsilonKit: guard first; POSIX must capture first to avoid EPIPE.
 export function buildWindowsHookEnvironmentGuardLines(): string[] {
   return WINDOWS_HOOK_ENVIRONMENT_VARS.map((name) => `if "%${name}%"=="" exit /b 0`)
 }
@@ -216,7 +216,7 @@ export const WINDOWS_GIT_BASH_HOOK_ENVIRONMENT_GUARD = `if ${WINDOWS_HOOK_ENVIRO
   (name) => `[ -z "\${${name}-}" ]`
 ).join(' || ')}; then exit 0; fi`
 
-/** Check Orca context before any PowerShell ReadToEnd to avoid hanging on abandoned stdin. */
+/** Check EpsilonKit context before any PowerShell ReadToEnd to avoid hanging on abandoned stdin. */
 export const WINDOWS_POWERSHELL_HOOK_ENVIRONMENT_GUARD = `if (${WINDOWS_HOOK_ENVIRONMENT_VARS.map(
   (name) => `-not $env:${name}`
 ).join(' -or ')}) { exit 0 }`

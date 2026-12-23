@@ -14,7 +14,7 @@ export type TelegramDiagnosticsBundle = {
   generatedAt: string
   platform: string
   arch: string
-  orcaVersion: string
+  epsilonkitVersion: string
   maskedBotId: string
   pollState: TelegramPollState
   canReadAllGroupMessages: boolean | null
@@ -51,7 +51,7 @@ export function buildTelegramDiagnosticsBundle(params: {
   telegramBotId: string
   credential: TelegramBotCredential | null
   poller: TelegramPollerDiagnosticsSnapshot | null
-  orcaVersion?: string
+  epsilonkitVersion?: string
   now?: Date
 }): TelegramDiagnosticsBundle {
   const { credential, poller } = params
@@ -60,7 +60,7 @@ export function buildTelegramDiagnosticsBundle(params: {
     generatedAt: (params.now ?? new Date()).toISOString(),
     platform: process.platform,
     arch: process.arch,
-    orcaVersion: params.orcaVersion ?? process.env.npm_package_version ?? 'unknown',
+    epsilonkitVersion: params.epsilonkitVersion ?? process.env.npm_package_version ?? 'unknown',
     maskedBotId: maskTelegramBotId(params.telegramBotId),
     pollState: poller?.pollState ?? 'disconnected',
     canReadAllGroupMessages: credential?.canReadAllGroupMessages ?? null,

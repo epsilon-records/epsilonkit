@@ -31,11 +31,11 @@ export async function readPublishingServerName(
 export async function publishingHostSignInError(ctx: HandlerContext): Promise<RuntimeClientError> {
   const server = await readPublishingServerName(ctx)
   if (server == null) {
-    return new RuntimeClientError('authentication_required', 'Sign in to Orca and try again.')
+    return new RuntimeClientError('authentication_required', 'Sign in to EpsilonKit and try again.')
   }
-  return new RuntimeClientError('authentication_required', `${server} isn't signed in to Orca.`, {
+  return new RuntimeClientError('authentication_required', `${server} isn't signed in to EpsilonKit.`, {
     nextSteps: [
-      `In Orca Settings > Orca Account, select ${server} and sign in, or run \`orca auth login\` on ${server}.`
+      `In EpsilonKit Settings > EpsilonKit Account, select ${server} and sign in, or run \`eki auth login\` on ${server}.`
     ]
   })
 }

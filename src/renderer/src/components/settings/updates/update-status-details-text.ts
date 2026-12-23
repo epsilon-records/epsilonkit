@@ -49,7 +49,7 @@ export function detailsText(
       return status.state === 'not-available' && status.unsupportedSystemUpdate
         ? t(
             'macosUpdateRequirement.settingsStatus',
-            'Orca {{version}} requires macOS {{macos}} or later. This is the latest version for this Mac.',
+            'EpsilonKit {{version}} requires macOS {{macos}} or later. This is the latest version for this Mac.',
             {
               version: status.unsupportedSystemUpdate.version,
               macos: status.unsupportedSystemUpdate.minimumMacosVersion
@@ -60,7 +60,7 @@ export function detailsText(
       return status.state === 'available'
         ? t(
             'auto.components.settings.GeneralUpdateSettingsSection.externallyManagedVersionAvailable',
-            'Version {{version}} is available. Update Orca through your system package manager — Orca cannot install this release itself.',
+            'Version {{version}} is available. Update EpsilonKit through your system package manager — EpsilonKit cannot install this release itself.',
             { version: status.version }
           )
         : null

@@ -42,7 +42,7 @@ async function findLarkCandidates(
     const parsedWs = parseLarkRef(workspaceRef)
     if (!parsedWs || parsedWs.kind !== 'workspace') {
       return {
-        error: 'Pass a Feishu / Lark workspace ref from `orca bot connectors` to --workspace.'
+        error: 'Pass a Feishu / Lark workspace ref from `eki bot connectors` to --workspace.'
       }
     }
     targetApps = apps.filter((app) => app.appId === parsedWs.appId)
@@ -100,7 +100,7 @@ async function resolveTarget(
       refusal: {
         ok: false,
         refusal: 'invalid_args',
-        message: 'Pass a Feishu / Lark ref or name from `orca lark find`. Nothing sent.'
+        message: 'Pass a Feishu / Lark ref or name from `epsilonkit lark find`. Nothing sent.'
       }
     }
   }
@@ -126,7 +126,7 @@ async function resolveTarget(
       refusal: {
         ok: false,
         refusal: 'not_found',
-        message: `Nothing in Feishu / Lark matches "${rawRef.trim()}". Nothing sent. Run \`orca lark find <name>\` to list groups and known people.`
+        message: `Nothing in Feishu / Lark matches "${rawRef.trim()}". Nothing sent. Run \`epsilonkit lark find <name>\` to list groups and known people.`
       }
     }
   }
@@ -165,7 +165,7 @@ export const larkChatActions: LocalChatActions = {
     if (!larkConnectorOn()) {
       return {
         source: 'lark',
-        tool: 'orca lark',
+        tool: 'epsilonkit lark',
         actsAs: 'bot',
         available: false,
         unavailableReason: 'Feishu / Lark is turned off for this account.'
@@ -178,7 +178,7 @@ export const larkChatActions: LocalChatActions = {
       states.length > 0 && states.every((s) => s.groupMsgStatus === 'active')
     return {
       source: 'lark',
-      tool: 'orca lark',
+      tool: 'epsilonkit lark',
       actsAs: 'bot',
       available: hasClient,
       ...(!hasClient

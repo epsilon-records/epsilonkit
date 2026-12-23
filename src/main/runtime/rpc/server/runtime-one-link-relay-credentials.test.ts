@@ -96,7 +96,7 @@ describe('a desktop paired over Relay only', () => {
   it(
     'when its host revokes it: Relay forgets its credential, and the desktop stops and says so',
     async () => {
-      const userDataPath = mkdtempSync(join(tmpdir(), 'orca-relay-refused-'))
+      const userDataPath = mkdtempSync(join(tmpdir(), 'epsilonkit-relay-refused-'))
       cleanups.push(() => rmSync(userDataPath, { recursive: true, force: true }))
       let environmentId = ''
       const outcomes: unknown[] = []
@@ -142,7 +142,7 @@ describe('a desktop paired over Relay only', () => {
   )
 
   it(
-    'when Orca Cloud turns one link off: the live link is cut, and its streams and calls hear why',
+    'when EpsilonKit Cloud turns one link off: the live link is cut, and its streams and calls hear why',
     async () => {
       vi.stubEnv('ORCA_TEST_REMOTE_RUNTIME_ONE_LINK', '1')
       const host = await startHostOverRelay(cleanups, { mainOpener: true })

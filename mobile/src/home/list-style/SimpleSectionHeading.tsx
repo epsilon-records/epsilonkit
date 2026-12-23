@@ -97,7 +97,7 @@ export function SimpleSectionBlock(props: {
   )
 }
 
-// The desktop tells same-named projects apart by path ("kelvin/Developer/opensource/orca"); the phone shows the name.
+// The desktop tells same-named projects apart by path ("kelvin/Developer/opensource/epsilonkit"); the phone shows the name.
 function projectName(section: Section): string {
   const name = section.repo?.displayName
   return name && section.title.endsWith(`/${name}`) ? name : section.title

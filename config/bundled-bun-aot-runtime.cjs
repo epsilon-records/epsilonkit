@@ -6,7 +6,7 @@ const { verifyNativeBinaryFormat } = require('./scripts/native-build/native-bina
 // Relative path inside packaged resources dir shared by main runtime resolver and CLI launchers.
 const BUNDLED_BUN_AOT_RESOURCE_SEGMENTS = ['runtime', 'bun-aot']
 // Why: afterPack signs the bundled Bun AOT Mach-O with app entitlements before outer app signing.
-const BUNDLED_BUN_AOT_MAC_SIGN_IGNORE = ['/Contents/Resources/runtime/bun-aot/orca-runtime$']
+const BUNDLED_BUN_AOT_MAC_SIGN_IGNORE = ['/Contents/Resources/runtime/bun-aot/epsilonkit-runtime$']
 
 function resolveBundledBunAotCliVersion(rootPackageVersion, env = process.env) {
   const isHourly =
@@ -25,7 +25,7 @@ function resolveBundledBunAotCliVersion(rootPackageVersion, env = process.env) {
 }
 
 function bundledBunAotBinaryName(platform) {
-  return platform === 'win32' ? 'orca-runtime.exe' : 'orca-runtime'
+  return platform === 'win32' ? 'epsilonkit-runtime.exe' : 'epsilonkit-runtime'
 }
 
 function isBundledBunAotRuntimeRequired(env = process.env) {
@@ -43,7 +43,7 @@ function resolveConfiguredBundledBunAotSourcePath(platform, arch, env = process.
   const candidate = resolve(configured)
   if (existsSync(candidate) && lstatSync(candidate).isDirectory()) {
     const exe = platform === 'win32' ? '.exe' : ''
-    const archNamed = join(candidate, `orca-runtime-${platform}-${arch}${exe}`)
+    const archNamed = join(candidate, `epsilonkit-runtime-${platform}-${arch}${exe}`)
     if (existsSync(archNamed)) {
       return archNamed
     }
@@ -73,7 +73,7 @@ function assertBundledBunAotRuntimeReady(platform, arch, env = process.env) {
     if (required) {
       throw new Error(
         'ORCA_REQUIRE_BUNDLED_BUN_AOT_RUNTIME=1 but ORCA_BUNDLED_BUN_AOT_RUNTIME is unset; ' +
-          'build orca-runtime for this target first and pass its path.'
+          'build epsilonkit-runtime for this target first and pass its path.'
       )
     }
     return null
@@ -94,7 +94,7 @@ function assertBundledBunAotRuntimeReady(platform, arch, env = process.env) {
 }
 
 /**
- * Copies the verified Bun AOT binary into `resources/runtime/bun-aot/orca-runtime[.exe]`.
+ * Copies the verified Bun AOT binary into `resources/runtime/bun-aot/epsilonkit-runtime[.exe]`.
  * Returns the staged binary path, or null when bundling is not enabled for this build.
  */
 function stageBundledBunAotRuntime({ resourcesDir, platform, arch, env = process.env }) {
@@ -131,7 +131,7 @@ function buildSmokeEnv(env) {
 }
 
 function runCliVersionProbe(stagedPath, { platform, arch, env, extraEnv }) {
-  const result = spawnSync(stagedPath, ['--orca-internal-child', 'cli', '--version'], {
+  const result = spawnSync(stagedPath, ['--epsilonkit-internal-child', 'cli', '--version'], {
     encoding: 'utf8',
     timeout: 15_000,
     env: { ...buildSmokeEnv(env), ...extraEnv }

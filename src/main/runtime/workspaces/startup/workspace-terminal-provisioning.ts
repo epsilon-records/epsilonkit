@@ -2,7 +2,7 @@ import { blockedWslDistroForPath } from '../../../wsl/filesystem/wsl-unc-access-
 import type { RuntimeRemoteFetchController } from '../../repositories/runtime-remote-fetch-controller'
 import type { TerminalSplitOptions } from '../../terminal/launch/terminal-split-surface'
 import type { RuntimeTerminalSplit } from '../../../../shared/terminal/runtime/runtime-terminal-contracts'
-import { OrcaRuntimeWithActivateManagedWorktree } from './workspace-activation'
+import { EpsilonKitRuntimeWithActivateManagedWorktree } from './workspace-activation'
 import type { WorktreeTerminalProvisioningHost } from './runtime-worktree-terminal-provisioning'
 import type { WorktreeStartupReadinessHost } from './runtime-worktree-startup-readiness'
 import type { Worktree } from '../../../../shared/worktree/types'
@@ -13,7 +13,7 @@ import {
   type RuntimeNavigationTarget
 } from '../../../../shared/remote-runtime/session-graph/runtime-navigation'
 
-export abstract class OrcaRuntimeWithGetWorktreeTerminalProvisioningHost extends OrcaRuntimeWithActivateManagedWorktree {
+export abstract class EpsilonKitRuntimeWithGetWorktreeTerminalProvisioningHost extends EpsilonKitRuntimeWithActivateManagedWorktree {
   abstract applyLayoutCommand(command: WindowLayoutCommand): Promise<LayoutApplyReply>
 
   abstract splitTerminal(

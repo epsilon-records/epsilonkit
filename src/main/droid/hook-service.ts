@@ -164,11 +164,11 @@ function writeDroidConfigFiles(files: DroidConfigFiles, command: string | null):
   return next
 }
 
-// Names the hooks file when it hides an event Orca cannot add itself to.
+// Names the hooks file when it hides an event EpsilonKit cannot add itself to.
 function describeUneditableHooksFile(hooksFile: DroidHooksFile, missing: string[]): string | null {
   return !hooksFile.editable &&
     missing.some((eventName) => Object.hasOwn(hooksFile.events, eventName))
-    ? `${hooksFile.path} has comments; Orca cannot edit it`
+    ? `${hooksFile.path} has comments; EpsilonKit cannot edit it`
     : null
 }
 
@@ -281,7 +281,7 @@ export class DroidHookService {
             if (attempt === 2) {
               return droidHookError(
                 hooksFile.path,
-                `${hooksFile.path} kept changing while Orca updated it`
+                `${hooksFile.path} kept changing while EpsilonKit updated it`
               )
             }
             continue
@@ -300,7 +300,7 @@ export class DroidHookService {
             if (attempt === 2) {
               return droidHookError(
                 remoteSettingsPath,
-                `${remoteSettingsPath} kept changing while Orca updated it`
+                `${remoteSettingsPath} kept changing while EpsilonKit updated it`
               )
             }
             continue

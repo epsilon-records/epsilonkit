@@ -46,10 +46,10 @@ export default function MobilePage(): React.JSX.Element {
   const [relayMintFailure, setRelayMintFailure] = useState<MobileRelayMintFailure | null>(null)
   const [pairLoading, setPairLoading] = useState(false)
   const signedIn = useAppStoreFields(
-    ['orcaProfileAuthStatus'],
-    (state) => state.orcaProfileAuthStatus?.state === 'connected'
+    ['epsilonkitProfileAuthStatus'],
+    (state) => state.epsilonkitProfileAuthStatus?.state === 'connected'
   )
-  const refreshAuthStatus = appStoreActions.fetchOrcaProfileAuthStatus
+  const refreshAuthStatus = appStoreActions.fetchEpsilonKitProfileAuthStatus
   const [connectionMode, setConnectionMode] = useMobilePairingConnectionMode()
   const relayLocalPath = useMobilePairingRelayLocalPath()
   const [networkInterfaces, setNetworkInterfaces] = useState<PairingNetworkInterface[]>([])

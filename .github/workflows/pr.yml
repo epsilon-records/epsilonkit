@@ -30,7 +30,7 @@ env:
     /src/shared/archives/
     /src/shared/filesystem/
     /src/shared/node-runtime/
-    /src/shared/remote-runtime/orcad-distribution/
+    /src/shared/remote-runtime/ekid-distribution/
   ORCA_COMPAT_OLD_RELEASE: '1.4.304'
   ORCA_COMPAT_OLD_RELEASE_SHA512: 'GNKISpvfZtbN1Wu8F5V5NeJxEbJAypSKS/nDnoIk+0pybkJBxKDYPYJ3lVMvlZupdbzZJlciAAxTTtUmwH5J4g=='
 
@@ -56,7 +56,7 @@ jobs:
       xterm_patch_sync: ${{ steps.readiness.outputs.reused != 'true' && steps.filter.outputs.xterm_patch_sync }}
       test: ${{ steps.readiness.outputs.reused != 'true' && steps.filter.outputs.test }}
       relay_integration: ${{ steps.filter.outputs.relay_integration }}
-      orcad_browser: ${{ steps.readiness.outputs.reused != 'true' && steps.filter.outputs.orcad_browser }}
+      ekid_browser: ${{ steps.readiness.outputs.reused != 'true' && steps.filter.outputs.ekid_browser }}
       cross-version-wire: ${{ steps.readiness.outputs.reused != 'true' && steps.filter.outputs.cross-version-wire }}
       managed_hook_node18: ${{ steps.readiness.outputs.reused != 'true' && steps.filter.outputs.managed_hook_node18 }}
       package: ${{ steps.readiness.outputs.reused != 'true' && steps.filter.outputs.package }}
@@ -65,7 +65,7 @@ jobs:
       dependency_isolation: ${{ steps.readiness.outputs.reused != 'true' && steps.filter.outputs.dependency_isolation }}
       e2e_should_run: ${{ steps.e2e_filter.outputs.should_run }}
       test_files: ${{ steps.e2e_filter.outputs.test_files }}
-      e2e_build_orcad: ${{ steps.e2e_filter.outputs.build_orcad }}
+      e2e_build_ekid: ${{ steps.e2e_filter.outputs.build_ekid }}
       e2e_old_release: ${{ steps.e2e_filter.outputs.old_release }}
       e2e_old_release_sha512: ${{ steps.e2e_filter.outputs.old_release_sha512 }}
       e2e_layout_cache_oracle: ${{ steps.e2e_filter.outputs.layout_cache_oracle }}
@@ -183,8 +183,8 @@ jobs:
           # Executable routes let tests prove authorities/exclusions/sentinels without evaluating shell.
           TEST_FILES_JSON="$(printf '%s\n' "$CHANGED" | node config/scripts/workflow/source-routing/pr-e2e-source-routing.mjs "${E2E_SCOPE_ARGS[@]}")"
           echo "test_files=$TEST_FILES_JSON" >> "$GITHUB_OUTPUT"
-          BUILD_ORCAD="$(printf '%s\n' "$CHANGED" | node config/scripts/workflow/source-routing/pr-e2e-source-routing.mjs --needs-orcad "${E2E_SCOPE_ARGS[@]}")"
-          echo "build_orcad=$BUILD_ORCAD" >> "$GITHUB_OUTPUT"
+          BUILD_EKID="$(printf '%s\n' "$CHANGED" | node config/scripts/workflow/source-routing/pr-e2e-source-routing.mjs --needs-ekid "${E2E_SCOPE_ARGS[@]}")"
+          echo "build_ekid=$BUILD_EKID" >> "$GITHUB_OUTPUT"
           NEEDS_OLD_RELEASE="$(printf '%s\n' "$CHANGED" | node config/scripts/workflow/source-routing/pr-e2e-source-routing.mjs --needs-old-release "${E2E_SCOPE_ARGS[@]}")"
           if [ "$NEEDS_OLD_RELEASE" = true ]; then
             echo "old_release=$ORCA_COMPAT_OLD_RELEASE" >> "$GITHUB_OUTPUT"
@@ -639,8 +639,8 @@ jobs:
           ORCA_MAIN_BLOCKING_RATCHET_RUNTIME: bun
         run: node config/scripts/static-analysis/ratchet-runner/run-ratchets.mjs
 
-  orcad_terminal_smoke:
-    name: orcad terminal smoke
+  ekid_terminal_smoke:
+    name: ekid terminal smoke
     needs: [code_paths]
     if: needs.code_paths.outputs.static_analysis == 'true'
     # Its own runner: the ~90s bundle and boot were static analysis's tail.
@@ -656,31 +656,31 @@ jobs:
 
       - wait: full-source
 
-      - name: Decide whether the orcad terminal smoke runs
-        id: orcad-smoke-scope
+      - name: Decide whether the ekid terminal smoke runs
+        id: ekid-smoke-scope
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           # Detection failures run the smoke; renames retain the removed input path.
           DIFF_BASE="$(node config/scripts/git/pr-diff-base/git-pull-request-diff-base.mjs "$BASE_SHA")"
-          if git diff --name-only --no-renames -z "$DIFF_BASE" HEAD > "$RUNNER_TEMP/orcad-smoke-changes" &&
-            scope="$(node config/scripts/orcad-distribution/qualification/orcad-terminal-smoke-change-scope.mjs "$RUNNER_TEMP/orcad-smoke-changes")" && [ "$scope" = false ]; then
-            echo "Orcad terminal smoke inputs are unchanged."
+          if git diff --name-only --no-renames -z "$DIFF_BASE" HEAD > "$RUNNER_TEMP/ekid-smoke-changes" &&
+            scope="$(node config/scripts/ekid-distribution/qualification/ekid-terminal-smoke-change-scope.mjs "$RUNNER_TEMP/ekid-smoke-changes")" && [ "$scope" = false ]; then
+            echo "Ekid terminal smoke inputs are unchanged."
             echo 'run=false' >> "$GITHUB_OUTPUT"
           else
             echo 'run=true' >> "$GITHUB_OUTPUT"
           fi
 
-      # orcad refuses to build without the page phones load.
+      # ekid refuses to build without the page phones load.
       - uses: ./.github/actions/build-mobile-web-bundle
-        if: steps.orcad-smoke-scope.outputs.run == 'true'
+        if: steps.ekid-smoke-scope.outputs.run == 'true'
 
       # Pair import-graph electron exclusion with built-Node boot/pair/worktree/PTY smoke; graph purity alone does not prove runtime operation.
-      - name: Boot orcad and round-trip a terminal
-        if: steps.orcad-smoke-scope.outputs.run == 'true'
+      - name: Boot ekid and round-trip a terminal
+        if: steps.ekid-smoke-scope.outputs.run == 'true'
         env:
           ORCA_BACKGROUND_LAUNCH: '1'
-        run: pnpm run smoke:orcad-terminal
+        run: pnpm run smoke:ekid-terminal
 
   xterm_patch_sync:
     name: xterm patch sync
@@ -1024,7 +1024,7 @@ jobs:
         background: true
         run: |
           # Use the shell lane's bounded refresh; required tooling installation stays fatal.
-          sudo tee /etc/apt/apt.conf.d/99-orca-package-tools >/dev/null <<'APTCONF'
+          sudo tee /etc/apt/apt.conf.d/99-epsilonkit-package-tools >/dev/null <<'APTCONF'
           Acquire::http::Timeout "15";
           Acquire::https::Timeout "15";
           Acquire::Retries "1";
@@ -1110,7 +1110,7 @@ jobs:
         run: |
           if [ "$PACKAGE_PRIOR_SUCCESS" != true ]; then exit 0; fi
           node config/scripts/runtime-verification/daemon-lifecycle/run-headless-serve-shutdown-docker.mjs \
-            --appimage dist/orca-linux.AppImage --all-entrypoints
+            --appimage dist/epsilonkit-linux.AppImage --all-entrypoints
 
       # A default container reproduces the hostile AppImage launch environment.
       - wait: cli-fixture-cache
@@ -1120,18 +1120,18 @@ jobs:
         background: true
         env:
           ORCA_CLI_FIXTURE_CACHE_IMAGE: ${{ steps.cli-fixture-cache.outputs.image }}
-        run: node config/scripts/runtime-verification/desktop-transport/run-linux-cli-launch-contract-docker.mjs --appimage dist/orca-linux.AppImage
+        run: node config/scripts/runtime-verification/desktop-transport/run-linux-cli-launch-contract-docker.mjs --appimage dist/epsilonkit-linux.AppImage
 
       - name: Verify root-package marker payloads
         run: |
           set -euo pipefail
           version="$(node -p "require('./package.json').version")"
-          deb="dist/orca-ide_${version}_amd64.deb"
-          rpm="dist/orca-ide-${version}.x86_64.rpm"
+          deb="dist/epsilonkit-ide_${version}_amd64.deb"
+          rpm="dist/epsilonkit-ide-${version}.x86_64.rpm"
           test -s "$deb"
           test -s "$rpm"
-          deb_marker="$(dpkg-deb --fsys-tarfile "$deb" | tar -xOf - ./opt/Orca/resources/package-type)"
-          rpm_marker="$(rpm2cpio "$rpm" | cpio --quiet --extract --to-stdout ./opt/Orca/resources/package-type)"
+          deb_marker="$(dpkg-deb --fsys-tarfile "$deb" | tar -xOf - ./opt/EpsilonKit/resources/package-type)"
+          rpm_marker="$(rpm2cpio "$rpm" | cpio --quiet --extract --to-stdout ./opt/EpsilonKit/resources/package-type)"
           [[ "$deb_marker" == deb ]] || { echo "Expected deb marker, got: $deb_marker"; exit 1; }
           [[ "$rpm_marker" == rpm ]] || { echo "Expected rpm marker, got: $rpm_marker"; exit 1; }
           # Only the AppImage carries the pinned Node (config/scripts/desktop-distribution/linux/appimage-node-runtime.cjs).
@@ -1146,17 +1146,17 @@ jobs:
             echo "The rpm must not carry /usr/lib/.build-id links; they clash with other Electron RPMs (#53086)"; exit 1
           fi
           appimage_root="$(mktemp -d)"
-          (cd "$appimage_root" && "$GITHUB_WORKSPACE/dist/orca-linux.AppImage" --appimage-extract 'resources/node-runtime/bin/node' >/dev/null)
+          (cd "$appimage_root" && "$GITHUB_WORKSPACE/dist/epsilonkit-linux.AppImage" --appimage-extract 'resources/node-runtime/bin/node' >/dev/null)
           test -x "$appimage_root/squashfs-root/resources/node-runtime/bin/node"
           "$appimage_root/squashfs-root/resources/node-runtime/bin/node" --version
           rm -rf "$appimage_root"
-          ls -l dist/orca-linux.AppImage "$deb" "$rpm"
+          ls -l dist/epsilonkit-linux.AppImage "$deb" "$rpm"
 
       # Kept briefly so a reviewer can run this exact AppImage on a real Linux desktop.
       - uses: actions/upload-artifact@v7
         with:
-          name: orca-linux-appimage-${{ github.event.pull_request.head.sha }}
-          path: dist/orca-linux.AppImage
+          name: epsilonkit-linux-appimage-${{ github.event.pull_request.head.sha }}
+          path: dist/epsilonkit-linux.AppImage
           retention-days: 3
           compression-level: 0
 
@@ -1326,7 +1326,7 @@ jobs:
       - name: Smoke packaged Windows PTY native capability
         id: win-pty-smoke
         background: true
-        run: pnpm run smoke:windows-pty-native-capability -- --exe=dist/win-unpacked/Orca.exe
+        run: pnpm run smoke:windows-pty-native-capability -- --exe=dist/win-unpacked/EpsilonKit.exe
 
       - name: Smoke packaged CLI
         run: node config/scripts/desktop-distribution/runtime-verification/smoke-packaged-cli.mjs --app-dir=dist/win-unpacked
@@ -1347,7 +1347,7 @@ jobs:
       # workflow is queued. The head SHA is immutable and works for every PR.
       ref: ${{ github.event.pull_request.head.sha }}
       test_files: ${{ needs.code_paths.outputs.test_files }}
-      build_orcad: ${{ needs.code_paths.outputs.e2e_build_orcad == 'true' }}
+      build_ekid: ${{ needs.code_paths.outputs.e2e_build_ekid == 'true' }}
       layout_cache_oracle: ${{ needs.code_paths.outputs.e2e_layout_cache_oracle == 'true' }}
       old_release: ${{ needs.code_paths.outputs.e2e_old_release }}
       old_release_sha512: ${{ needs.code_paths.outputs.e2e_old_release_sha512 }}
@@ -1428,7 +1428,7 @@ jobs:
       - typecheck
       - preflight_generated
       - preflight_ratchets
-      - orcad_terminal_smoke
+      - ekid_terminal_smoke
       - xterm_patch_sync
       - fish_test
       - test
@@ -1453,7 +1453,7 @@ jobs:
           TYPECHECK: ${{ needs.typecheck.result }}
           PREFLIGHT_GENERATED: ${{ needs.preflight_generated.result }}
           PREFLIGHT_RATCHETS: ${{ needs.preflight_ratchets.result }}
-          ORCAD_TERMINAL_SMOKE: ${{ needs.orcad_terminal_smoke.result }}
+          EKID_TERMINAL_SMOKE: ${{ needs.ekid_terminal_smoke.result }}
           STATIC_ANALYSIS_SHOULD_RUN: ${{ needs.code_paths.outputs.static_analysis }}
           TYPECHECK_SHOULD_RUN: ${{ needs.code_paths.outputs.typecheck }}
           PREFLIGHT_SHOULD_RUN: ${{ needs.code_paths.outputs.static_analysis == 'true' || needs.code_paths.outputs.managed_hook_node18 == 'true' }}
@@ -1511,7 +1511,7 @@ jobs:
           check_job typecheck "$TYPECHECK" "$TYPECHECK_SHOULD_RUN"
           check_job preflight_generated "$PREFLIGHT_GENERATED" "$STATIC_ANALYSIS_SHOULD_RUN"
           check_job preflight_ratchets "$PREFLIGHT_RATCHETS" "$STATIC_ANALYSIS_SHOULD_RUN"
-          check_job orcad_terminal_smoke "$ORCAD_TERMINAL_SMOKE" "$STATIC_ANALYSIS_SHOULD_RUN"
+          check_job ekid_terminal_smoke "$EKID_TERMINAL_SMOKE" "$STATIC_ANALYSIS_SHOULD_RUN"
           check_job xterm_patch_sync "$XTERM_PATCH_SYNC" "$XTERM_PATCH_SYNC_SHOULD_RUN"
           check_job fish_test "$FISH_TEST" "$TEST_SHOULD_RUN"
           check_job test "$TEST" "$TEST_SHOULD_RUN"

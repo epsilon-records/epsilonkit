@@ -136,12 +136,12 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          printf '%s' "$ORCA_ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/orca-release.keystore"
+          printf '%s' "$ORCA_ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/epsilonkit-release.keystore"
 
       - name: Build Play app bundle
         env:
           ORCA_ANDROID_REQUIRE_RELEASE_SIGNING: 'true'
-          ORCA_ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/orca-release.keystore
+          ORCA_ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/epsilonkit-release.keystore
           ORCA_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ORCA_ANDROID_KEYSTORE_PASSWORD }}
           ORCA_ANDROID_KEY_ALIAS: ${{ secrets.ORCA_ANDROID_KEY_ALIAS }}
           ORCA_ANDROID_KEY_PASSWORD: ${{ secrets.ORCA_ANDROID_KEY_PASSWORD }}
@@ -155,7 +155,7 @@ jobs:
 
       - name: Remove upload keystore
         if: always()
-        run: rm -f "$RUNNER_TEMP/orca-release.keystore"
+        run: rm -f "$RUNNER_TEMP/epsilonkit-release.keystore"
 
       - name: Check native compiler cache size
         id: native-size
@@ -181,7 +181,7 @@ jobs:
       - name: Upload AAB artifact
         uses: actions/upload-artifact@v7
         with:
-          name: orca-mobile-aab
+          name: epsilonkit-mobile-aab
           path: mobile/android/app/build/outputs/bundle/release/app-release.aab
           if-no-files-found: error
 
@@ -197,15 +197,15 @@ jobs:
           # zip succeeds with a file missing; a half-filled asset would look complete.
           test -s "$map"
           test -s "$mapping"
-          zip -q -X -j "$RUNNER_TEMP/orca-mobile-android-sourcemaps-${{ steps.release.outputs.version }}-${{ steps.release.outputs.android_version_code }}.zip" "$map" "$mapping"
+          zip -q -X -j "$RUNNER_TEMP/epsilonkit-mobile-android-sourcemaps-${{ steps.release.outputs.version }}-${{ steps.release.outputs.android_version_code }}.zip" "$map" "$mapping"
 
       - name: Upload source maps artifact
         if: steps.sourcemaps.outcome == 'success'
         continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
-          name: orca-mobile-android-sourcemaps
-          path: ${{ runner.temp }}/orca-mobile-android-sourcemaps-*.zip
+          name: epsilonkit-mobile-android-sourcemaps
+          path: ${{ runner.temp }}/epsilonkit-mobile-android-sourcemaps-*.zip
           if-no-files-found: error
 
   # Its own job so a Play outage can be rerun without rebuilding. Play rejects a versionCode it has
@@ -236,7 +236,7 @@ jobs:
       - name: Download AAB artifact
         uses: actions/download-artifact@v8
         with:
-          name: orca-mobile-aab
+          name: epsilonkit-mobile-aab
           path: mobile/build/play
 
       - name: Setup Ruby and fastlane
@@ -344,7 +344,7 @@ jobs:
       - name: Upload APK artifact
         uses: actions/upload-artifact@v7
         with:
-          name: orca-mobile-apk
+          name: epsilonkit-mobile-apk
           path: |
             mobile/build/play/app-release.apk
             mobile/build/play/app-release.apk.sha256
@@ -433,13 +433,13 @@ jobs:
               fi
             fi
             if [ ! -s "$notes_file" ]; then
-              printf 'Orca Mobile Android %s\n' "$tag" > "$notes_file"
+              printf 'EpsilonKit Mobile Android %s\n' "$tag" > "$notes_file"
             fi
             write_notes_with_verification
 
             gh release create "$tag" \
               --repo "$GITHUB_REPOSITORY" \
-              --title "Orca Mobile Android $tag" \
+              --title "EpsilonKit Mobile Android $tag" \
               --prerelease \
               --latest=false \
               --notes-file "$notes_file" \
@@ -452,7 +452,7 @@ jobs:
         continue-on-error: true
         uses: actions/download-artifact@v8
         with:
-          name: orca-mobile-android-sourcemaps
+          name: epsilonkit-mobile-android-sourcemaps
           path: ${{ runner.temp }}/sourcemaps
 
       - name: Publish source maps

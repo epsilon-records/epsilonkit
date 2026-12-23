@@ -72,7 +72,7 @@ jobs:
         if: github.event_name != 'pull_request' || matrix.os != 'ubuntu-latest'
         env:
           # Job-local reuse only. Each hosted OS benefited from a different layer.
-          NODE_COMPILE_CACHE: ${{ runner.os == 'macOS' && format('{0}/orca-contracts', runner.temp) || '' }}
+          NODE_COMPILE_CACHE: ${{ runner.os == 'macOS' && format('{0}/epsilonkit-contracts', runner.temp) || '' }}
           ORCA_UNIT_MODULE_CACHE_PATH: ${{ runner.os == 'Windows' && format('{0}/vitest-temp', runner.temp) || '' }}
         run: >-
           pnpm test:perf:contracts --shard=${{ matrix.shard }}/${{ matrix.shards }}

@@ -53,7 +53,7 @@ async function installMainWindowCoreServices(
   const keybindings = state.core.keybindings
   const codexRuntimeHome = state.core.codexRuntimeHome
   const claudeRuntimeAuth = state.core.claudeRuntimeAuth
-  const orcaAccount = state.core.orcaAccount
+  const epsilonkitAccount = state.core.epsilonkitAccount
   if (
     !store ||
     !nativeSettings ||
@@ -66,7 +66,7 @@ async function installMainWindowCoreServices(
     !keybindings ||
     !codexRuntimeHome ||
     !claudeRuntimeAuth ||
-    !orcaAccount
+    !epsilonkitAccount
   ) {
     throw new Error('Main window services must be initialized before attaching')
   }
@@ -120,7 +120,7 @@ async function installMainWindowCoreServices(
         ])
       },
       onQuit: quitFromUserCommand,
-      orcaAccount,
+      epsilonkitAccount,
       rendererCheckpoint: state.core.rendererCheckpoint ?? undefined,
       getPluginService: () => state.core.pluginService,
       isPluginInitializationInFlight: () => Boolean(state.core.pendingPluginInitialization),

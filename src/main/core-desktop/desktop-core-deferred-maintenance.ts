@@ -1,5 +1,5 @@
 import type { DesktopCore } from './desktop-core'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { EpsilonKitRuntimeService } from '../runtime/epsilonkit-runtime'
 import type { Store } from '../persistence/loading-store/store'
 import { registerLazyIpcHandleGroup } from '../ipc/lazy-ipc-handle-group'
 import { memoizeSuccessfulLoad } from '../../shared/concurrency/memoize-successful-load'
@@ -15,7 +15,7 @@ const STAR_NAG_IPC_CHANNELS = [
   'star-nag:complete',
   'star-nag:disable',
   'star-nag:openWeb',
-  'star-nag:starOrca',
+  'star-nag:starEpsilonKit',
   'star-nag:forceShow',
   'star-nag:watchRecorder',
   'star-nag:agentValueMoment',
@@ -27,7 +27,7 @@ export const WORKTREE_TRASH_SWEEP_FALLBACK_MS = 15_000
 
 export function registerDeferredDesktopCoreServices(
   core: DesktopCore,
-  runtime: OrcaRuntimeService,
+  runtime: EpsilonKitRuntimeService,
   store: Store,
   isQuitting: () => boolean,
   providerMaintenanceReady: Promise<void>
@@ -79,7 +79,7 @@ export function registerDeferredDesktopCoreServices(
 }
 
 export function scheduleDeferredMaintenance(
-  runtime: OrcaRuntimeService,
+  runtime: EpsilonKitRuntimeService,
   store: Store,
   deps: {
     paths: { userData: string }
@@ -138,10 +138,10 @@ export function scheduleDeferredMaintenance(
     })
   }
   afterFirstWindow(() => {
-    void import('../orcad/artifact-slots/orcad-artifact-cache-retention')
-      .then(({ pruneDesktopOrcadArtifactCache }) => pruneDesktopOrcadArtifactCache(paths.userData))
+    void import('../ekid/artifact-slots/ekid-artifact-cache-retention')
+      .then(({ pruneDesktopEkidArtifactCache }) => pruneDesktopEkidArtifactCache(paths.userData))
       .catch((error) => {
-        console.warn('[orcad-artifacts] Failed to bound the slot cache:', error)
+        console.warn('[ekid-artifacts] Failed to bound the slot cache:', error)
       })
   })
   // The startup pass ran before browser sessions and any window existed, so `browser-cookies` paused.
@@ -174,14 +174,14 @@ export function startDeferredProviderSync(
   void providerMaintenanceReady.then(async () => {
     const [
       { startCodexStateDbBackfillRecoveryInBackground },
-      { getOrcaManagedCodexHomePath },
+      { getEpsilonKitManagedCodexHomePath },
       { startMcpAgentFileSync }
     ] = await Promise.all([
       import('../codex/history/index/codex-state-db-backfill-recovery'),
       import('../codex/configuration/homes/codex-home-paths'),
       import('../mcp-servers/agent-files/mcp-agent-file-sync')
     ])
-    startCodexStateDbBackfillRecoveryInBackground(getOrcaManagedCodexHomePath())
+    startCodexStateDbBackfillRecoveryInBackground(getEpsilonKitManagedCodexHomePath())
     registerCleanup(startMcpAgentFileSync())
   })
   if (process.platform === 'linux') {

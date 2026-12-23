@@ -28,8 +28,8 @@ import {
 
 vi.mock('../../app-server/codex-app-server-session', () => ({}))
 vi.mock('../../configuration/homes/codex-home-paths', () => ({
-  resolveOrcaManagedCodexHomePath: () => join(root, 'managed'),
-  getOrcaManagedCodexHomePath: () => join(root, 'managed'),
+  resolveEpsilonKitManagedCodexHomePath: () => join(root, 'managed'),
+  getEpsilonKitManagedCodexHomePath: () => join(root, 'managed'),
   getSystemCodexHomePath: () => join(root, 'system'),
   getCodexSessionBackfillStateDirPath: () => root
 }))

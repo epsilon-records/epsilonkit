@@ -6,7 +6,7 @@ import { translate } from '@/i18n/i18n'
 import {
   ORCA_CONTEXT_MENU_PASTE_NAME,
   ORCA_CONTEXT_MENU_PASTE_PRIORITY,
-  runOrcaContextMenuPaste
+  runEpsilonKitContextMenuPaste
 } from './monaco-context-menu-paste'
 
 let installed = false
@@ -24,7 +24,7 @@ export function installMonacoContextMenuPaste(monaco: typeof Monaco): void {
     ORCA_CONTEXT_MENU_PASTE_PRIORITY,
     ORCA_CONTEXT_MENU_PASTE_NAME,
     () =>
-      runOrcaContextMenuPaste({
+      runEpsilonKitContextMenuPaste({
         getFocusedEditor: () =>
           monaco.editor.getEditors().find((candidate) => candidate.hasTextFocus()) ?? null,
         readClipboardText: (options) => window.api.ui.readClipboardText(options),

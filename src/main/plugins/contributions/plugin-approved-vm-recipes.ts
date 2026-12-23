@@ -1,9 +1,9 @@
-import type { OrcaVmRecipe } from '../../../shared/workspace-setup/orca-yaml-hook-types'
+import type { EpsilonKitVmRecipe } from '../../../shared/workspace-setup/epsilonkit-yaml-hook-types'
 import type { PluginService } from '../plugin-service'
 
 export async function getApprovedPluginVmRecipes(
   pluginService?: PluginService
-): Promise<OrcaVmRecipe[]> {
+): Promise<EpsilonKitVmRecipe[]> {
   if (!pluginService) {
     return []
   }

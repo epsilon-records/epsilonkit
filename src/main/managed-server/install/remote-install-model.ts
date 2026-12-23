@@ -5,18 +5,18 @@ import {
   RELAY_VERSION_FILENAME
 } from '../../ssh/legacy-relay/endpoints/relay-install-artifacts'
 import {
-  orcadArtifactFilenames,
-  ORCAD_INSTALL_COMPLETE_FILENAME,
-  ORCAD_RUNTIMES_DIRNAME,
-  ORCAD_VERSION_FILENAME
-} from '../../../shared/remote-runtime/orcad-distribution/orcad-artifacts'
-import { orcadStandaloneArtifactFilenames } from '../../../shared/remote-runtime/orcad-distribution/orcad-standalone-artifacts'
+  ekidArtifactFilenames,
+  EKID_INSTALL_COMPLETE_FILENAME,
+  EKID_RUNTIMES_DIRNAME,
+  EKID_VERSION_FILENAME
+} from '../../../shared/remote-runtime/ekid-distribution/ekid-artifacts'
+import { ekidStandaloneArtifactFilenames } from '../../../shared/remote-runtime/ekid-distribution/ekid-standalone-artifacts'
 import {
   isWindowsRemoteHost,
   type RemoteHostPlatform
 } from '../../ssh/remote-host/ssh-remote-platform'
 
-type RemoteInstallModelId = 'relay' | 'orcad'
+type RemoteInstallModelId = 'relay' | 'ekid'
 
 export type RemoteInstallModel = {
   readonly id: RemoteInstallModelId
@@ -33,32 +33,32 @@ export type RemoteInstallModel = {
 export const RELAY_INSTALL_MODEL: RemoteInstallModel = {
   id: 'relay',
   dirPrefix: 'relay',
-  nativeDepsPackageName: 'orca-relay',
+  nativeDepsPackageName: 'epsilonkit-relay',
   versionFilename: RELAY_VERSION_FILENAME,
   installCompleteFilename: RELAY_INSTALL_COMPLETE_FILENAME,
   requiredArtifacts: (host) => relayArtifactFilenames(isWindowsRemoteHost(host))
 }
 
-export const ORCAD_INSTALL_MODEL: RemoteInstallModel = {
-  id: 'orcad',
-  dirPrefix: 'orcad',
-  nativeDepsPackageName: 'orca-orcad',
-  versionFilename: ORCAD_VERSION_FILENAME,
-  installCompleteFilename: ORCAD_INSTALL_COMPLETE_FILENAME,
-  // Pass the full target when known so non-compat Linux glibc slots require bin/orca-terminal-host.
+export const EKID_INSTALL_MODEL: RemoteInstallModel = {
+  id: 'ekid',
+  dirPrefix: 'ekid',
+  nativeDepsPackageName: 'epsilonkit-ekid',
+  versionFilename: EKID_VERSION_FILENAME,
+  installCompleteFilename: EKID_INSTALL_COMPLETE_FILENAME,
+  // Pass the full target when known so non-compat Linux glibc slots require bin/epsilonkit-terminal-host.
   requiredArtifacts: (host, target) =>
-    orcadArtifactFilenames(target ?? `${host.os}-${host.arch}`, [])
+    ekidArtifactFilenames(target ?? `${host.os}-${host.arch}`, [])
 }
 
-export const ORCAD_STANDALONE_INSTALL_MODEL: RemoteInstallModel = {
-  ...ORCAD_INSTALL_MODEL,
+export const EKID_STANDALONE_INSTALL_MODEL: RemoteInstallModel = {
+  ...EKID_INSTALL_MODEL,
   requiredArtifacts: (host, target) =>
-    orcadStandaloneArtifactFilenames(target ?? `${host.os}-${host.arch}`, [])
+    ekidStandaloneArtifactFilenames(target ?? `${host.os}-${host.arch}`, [])
 }
 
 export const REMOTE_INSTALL_MODELS: readonly RemoteInstallModel[] = [
   RELAY_INSTALL_MODEL,
-  ORCAD_INSTALL_MODEL
+  EKID_INSTALL_MODEL
 ]
 
 // This pattern also runs in awk ERE and PowerShell; use their shared [0-9] syntax.
@@ -95,7 +95,7 @@ export function remoteInstallListingRegexSource(model: RemoteInstallModel): stri
 }
 
 export function remoteInstallDirOwner(dirName: string): RemoteInstallDirOwner | null {
-  if (dirName === ORCAD_RUNTIMES_DIRNAME) {
+  if (dirName === EKID_RUNTIMES_DIRNAME) {
     return 'runtimes'
   }
   for (const model of REMOTE_INSTALL_MODELS) {
@@ -116,7 +116,7 @@ type RemoteInstallDirOwner = RemoteInstallModelId | 'runtimes'
 type RemoteInstallInventory = Record<RemoteInstallDirOwner | 'unknown', string[]>
 
 export function inventoryRemoteInstallDirs(dirNames: readonly string[]): RemoteInstallInventory {
-  const inventory: RemoteInstallInventory = { relay: [], orcad: [], runtimes: [], unknown: [] }
+  const inventory: RemoteInstallInventory = { relay: [], ekid: [], runtimes: [], unknown: [] }
   for (const name of dirNames) {
     const owner = remoteInstallDirOwner(name)
     if (owner) {

@@ -33,9 +33,9 @@ import {
 import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import type { NativeChatTimedRow } from '../conversation/slots/native-chat-timed-rows'
 import {
-  formatOrcaSessionAddress,
-  isOrcaSessionId
-} from '../../../../../shared/agent-session/identity/orca-session-address'
+  formatEpsilonKitSessionAddress,
+  isEpsilonKitSessionId
+} from '../../../../../shared/agent-session/identity/epsilonkit-session-address'
 import type { WorkerApprovalAnswerDecision } from '../../../../../shared/orchestration/approvals/worker-approval-payload'
 
 // The person's own Deny: the worker gets this, word for word where its agent takes a message.
@@ -358,9 +358,9 @@ function useSecondClock(active: boolean): number {
   return now
 }
 
-/** The chat's address its workers report to, when it can coordinate: an Orca session on its host. */
+/** The chat's address its workers report to, when it can coordinate: an EpsilonKit session on its host. */
 export function nativeChatWorkerApprovalParty(pane: { sessionId: string }): string | null {
-  return isOrcaSessionId(pane.sessionId) ? formatOrcaSessionAddress(pane.sessionId) : null
+  return isEpsilonKitSessionId(pane.sessionId) ? formatEpsilonKitSessionAddress(pane.sessionId) : null
 }
 
 /** A coordinator chat's closed worker prompts, each in its transcript at the time the worker

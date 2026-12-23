@@ -1,6 +1,6 @@
 import { resolveEnvironment } from '../../../../shared/remote-runtime/host-store/runtime-environment-store'
 import {
-  getOrcadSshDeployment,
+  getEkidSshDeployment,
   getPreferredPairedRuntimeConnection,
   getPreferredPairingOffer,
   isWslHostRuntimeEnvironment,
@@ -72,8 +72,8 @@ async function repairedSameServer(
     const after = await resolveEnvironment(userDataPath, before.id)
     return (
       (after.pairingRevision ?? after.createdAt) !== (before.pairingRevision ?? before.createdAt) &&
-      getOrcadSshDeployment(before) !== undefined &&
-      getOrcadSshDeployment(after) !== undefined &&
+      getEkidSshDeployment(before) !== undefined &&
+      getEkidSshDeployment(after) !== undefined &&
       getPreferredPairingOffer(after).publicKeyB64 === getPreferredPairingOffer(before).publicKeyB64
     )
   } catch {

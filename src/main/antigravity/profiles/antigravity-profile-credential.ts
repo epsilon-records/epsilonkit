@@ -3,7 +3,7 @@ import { writeCredentialFileAtomic } from '../../credentials/integration-credent
 import { isDeepStrictEqual } from 'node:util'
 import { basename, dirname, join } from 'node:path'
 import { lstatIfPresent } from '../../filesystem/merged-directory-link'
-import { openPinnedSubdirectory, readBoundedUserFile } from '../antigravity-orca-home-config-sync'
+import { openPinnedSubdirectory, readBoundedUserFile } from '../antigravity-epsilonkit-home-config-sync'
 import { parseAntigravityNativeCredential as parse } from '../native-credential-codec'
 import * as slots from '../native-credential-slot'
 import * as files from '../native-file-credentials'

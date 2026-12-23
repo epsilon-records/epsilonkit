@@ -63,10 +63,10 @@ export function bunAotRuntimeInstallPath(
   platform: NodeJS.Platform = process.platform
 ): string {
   const exeSuffix = platform === 'win32' ? '.exe' : ''
-  return join(userDataPath, 'runtime', 'bun-aot', appVersion, `orca-runtime${exeSuffix}`)
+  return join(userDataPath, 'runtime', 'bun-aot', appVersion, `epsilonkit-runtime${exeSuffix}`)
 }
 
-/** Bundled binary staged inside packaged app resources (`resources/runtime/bun-aot/orca-runtime[.exe]`). */
+/** Bundled binary staged inside packaged app resources (`resources/runtime/bun-aot/epsilonkit-runtime[.exe]`). */
 export function bunAotRuntimeBundledPath(
   resourcesPath: string | undefined,
   platform: NodeJS.Platform = process.platform
@@ -75,7 +75,7 @@ export function bunAotRuntimeBundledPath(
     return null
   }
   const exeSuffix = platform === 'win32' ? '.exe' : ''
-  return join(resourcesPath, 'runtime', 'bun-aot', `orca-runtime${exeSuffix}`)
+  return join(resourcesPath, 'runtime', 'bun-aot', `epsilonkit-runtime${exeSuffix}`)
 }
 
 export function bunAotDisabledAfterFailureMarkerPath(

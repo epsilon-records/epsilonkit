@@ -10,7 +10,7 @@ import {
 
 const postgresUrl = process.env.ORCA_CLOUD_DATABASE_TEST_URL
 const opened: CloudDatabase[] = []
-const dataDir = mkdtempSync(join(tmpdir(), 'orca-cloud-database-after-commit-'))
+const dataDir = mkdtempSync(join(tmpdir(), 'epsilonkit-cloud-database-after-commit-'))
 
 afterEach(async () => {
   await Promise.all(opened.splice(0).map((database) => database.close()))

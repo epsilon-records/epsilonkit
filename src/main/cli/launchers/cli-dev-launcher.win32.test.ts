@@ -8,7 +8,7 @@ import { buildWindowsDevLauncher, buildWindowsForwarder } from './cli-dev-launch
 
 describe.skipIf(process.platform !== 'win32')('Windows CLI batch launchers', () => {
   it('preserves percent/bang paths, delayed-expansion callers, and quoted NODE_OPTIONS without cmd injection', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'orca-win-launcher-'))
+    const root = await mkdtemp(join(tmpdir(), 'epsilonkit-win-launcher-'))
     try {
       const targetDir = join(root, '100% %USERNAME% app!USER! (a&b)')
       await mkdir(targetDir, { recursive: true })
@@ -31,13 +31,13 @@ process.exit(exitCode)
         'utf8'
       )
 
-      const devLauncher = join(targetDir, 'orca-dev.cmd')
+      const devLauncher = join(targetDir, 'eki-dev.cmd')
       await writeFile(
         devLauncher,
         buildWindowsDevLauncher(process.execPath, entry, targetDir),
         'utf8'
       )
-      const forwarder = join(root, 'orca.cmd')
+      const forwarder = join(root, 'epsilonkit.cmd')
       await writeFile(forwarder, buildWindowsForwarder(devLauncher), 'utf8')
 
       const nodeOptions = '" & echo CMD_INJECTED_MARKER & " --require="C:\\a&b\\p.js" !USER! %TEMP%'

@@ -61,10 +61,10 @@ describe('classifyRemoteChatImageUrl', () => {
     })
     expect(classifyRemoteChatImageUrl(DATA_GIF)).toBeNull()
     expect(classifyRemoteChatImageUrl('blob:https://example.invalid/1')).toBeNull()
-    expect(classifyRemoteChatImageUrl('orca-media://local/1')).toBeNull()
+    expect(classifyRemoteChatImageUrl('epsilonkit-media://local/1')).toBeNull()
     expect(
       classifyRemoteChatImageUrl(
-        'orca-jira-image://attachment/00000000-0000-0000-0000-000000000000'
+        'epsilonkit-jira-image://attachment/00000000-0000-0000-0000-000000000000'
       )
     ).toBeNull()
     expect(classifyRemoteChatImageUrl('/tmp/shot.png')).toBeNull()
@@ -120,8 +120,8 @@ describe('NativeChatMarkdown remote image gate', () => {
     }
   )
 
-  it('still renders inline data: and orca-jira-image: images directly without a gate', async () => {
-    const jiraUrl = 'orca-jira-image://attachment/00000000-0000-0000-0000-000000000001'
+  it('still renders inline data: and epsilonkit-jira-image: images directly without a gate', async () => {
+    const jiraUrl = 'epsilonkit-jira-image://attachment/00000000-0000-0000-0000-000000000001'
     const { container } = render(
       <NativeChatMarkdownImageOwnerContext value={OWNER}>
         <NativeChatMarkdown

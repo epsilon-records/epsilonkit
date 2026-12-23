@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { EpsilonKitRuntimeService } from '../../epsilonkit-runtime'
 
-class CommandStartRuntime extends OrcaRuntimeService {
+class CommandStartRuntime extends EpsilonKitRuntimeService {
   get trackedCommandStarts(): number {
     return this.commandStartedAtByPtyId.size
   }

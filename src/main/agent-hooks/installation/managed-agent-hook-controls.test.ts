@@ -26,7 +26,7 @@ import { claudeHookService } from '../../claude/hook-service'
 import { codexHookService } from '../../codex/hooks/installation/hook-service'
 import { reconcileRetainedCodexHookHomes } from '../../codex/hooks/installation/retained-codex-hook-state'
 import { createCodexRuntimeHomeLaunchPreparation } from '../../codex/configuration/homes/codex-runtime-home-launch-preparation'
-import { getDefaultSettings } from '../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../shared/epsilonkit-profiles/constants'
 import * as hashes from '../../codex/trust/hooks/codex-hook-hash-lookup'
 import { grantCodexProjectTrust } from '../../codex/trust/project-trust/codex-project-trust-transaction'
 import { runExclusivelyForCodexTrustConfig } from '../../codex/trust/toml/codex-trust-config-mutation-queue'
@@ -109,15 +109,15 @@ describe('managed hook selection', () => {
   beforeEach(() => {
     clearManagedAgentHookOutcomes()
     hashes._internals.resetForTesting()
-    testHome = mkdtempSync(join(tmpdir(), 'orca-hook-controls-v3-'))
+    testHome = mkdtempSync(join(tmpdir(), 'epsilonkit-hook-controls-v3-'))
     mockedHome.current = testHome
     vi.stubEnv('CLAUDE_CONFIG_DIR', join(testHome, '.claude'))
     vi.stubEnv('KIMI_CODE_HOME', '')
     vi.stubEnv('CODEX_HOME', join(testHome, '.codex'))
     vi.stubEnv('XDG_CONFIG_HOME', join(testHome, '.config'))
     vi.stubEnv('APPDATA', join(testHome, 'AppData', 'Roaming'))
-    vi.stubEnv('ORCA_USER_DATA_PATH', join(testHome, 'orca-user-data'))
-    vi.stubEnv('ORCA_USER_DATA_DIR', join(testHome, 'orca-user-data'))
+    vi.stubEnv('ORCA_USER_DATA_PATH', join(testHome, 'epsilonkit-user-data'))
+    vi.stubEnv('ORCA_USER_DATA_DIR', join(testHome, 'epsilonkit-user-data'))
     const binDir = join(testHome, 'bin')
     mkdirSync(binDir, { recursive: true })
     overrides = Object.fromEntries(
@@ -219,7 +219,7 @@ describe('managed hook selection', () => {
     await Promise.all([install, remove])
     const config = join(testHome, '.kimi-code', 'config.toml')
     const contents = existsSync(config) ? readFileSync(config, 'utf8') : ''
-    expect(contents).not.toContain('orca-managed-kimi-hooks')
+    expect(contents).not.toContain('epsilonkit-managed-kimi-hooks')
     await expect(
       installManagedAgentHooks(settings, {
         agents: ['kimi'],
@@ -241,7 +241,7 @@ describe('managed hook selection', () => {
       { ...admitted, agentCmdOverrides: overrides },
       { agents: ['kimi'] }
     )
-    expect(readFileSync(path, 'utf8')).toContain('orca-managed-kimi-hooks')
+    expect(readFileSync(path, 'utf8')).toContain('epsilonkit-managed-kimi-hooks')
     await applyAgentStatusHooksEnabled(
       true,
       {

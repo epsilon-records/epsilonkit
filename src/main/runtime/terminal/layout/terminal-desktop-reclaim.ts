@@ -1,11 +1,11 @@
-import { OrcaRuntimeWithMobileTookFloor } from './mobile-terminal-activity'
+import { EpsilonKitRuntimeWithMobileTookFloor } from './mobile-terminal-activity'
 
 // Finite holds must exceed legacy 300ms debounce and cannot exceed one hour.
 const MOBILE_AUTO_RESTORE_FIT_MIN_MS = 5_000
 
 const MOBILE_AUTO_RESTORE_FIT_MAX_MS = 60 * 60 * 1000
 
-export abstract class OrcaRuntimeWithReclaimTerminalForDesktop extends OrcaRuntimeWithMobileTookFloor {
+export abstract class EpsilonKitRuntimeWithReclaimTerminalForDesktop extends EpsilonKitRuntimeWithMobileTookFloor {
   private readonly desktopRestores = new Map<
     string,
     { choice: symbol | undefined; isCurrent: () => boolean; promise: Promise<boolean> }
@@ -19,7 +19,7 @@ export abstract class OrcaRuntimeWithReclaimTerminalForDesktop extends OrcaRunti
   ): void
   protected abstract notePaneGrid(ptyId: string, cols: number, rows: number): void
 
-  constructor(...args: ConstructorParameters<typeof OrcaRuntimeWithMobileTookFloor>) {
+  constructor(...args: ConstructorParameters<typeof EpsilonKitRuntimeWithMobileTookFloor>) {
     super(...args)
     this.store?.onSettingsChanged?.((updates) => {
       if (updates.mobileAutoRestoreFitMs !== undefined) {

@@ -14,7 +14,7 @@ import * as relays from '../../../../provider-relay/app-provider-relays'
 import { withTestAgentSessionDatabase } from '../../../../runtime/agent-session/records/agent-session-record-store-persistence.test-fixture'
 import { agentSessionFailureFact } from '../../../../../shared/agent-session/failures/agent-session-failure'
 import { agentSessionFailureWords } from '../../../../../shared/agent-session/failures/agent-session-failure-words'
-import { typedOnAnotherDevice } from '../../../../bots/bot-typed-in-orca'
+import { typedOnAnotherDevice } from '../../../../bots/bot-typed-in-epsilonkit'
 import {
   QUEUE_BATCH_BLOCK_COPY,
   type AgentSessionQueueBatch
@@ -83,10 +83,10 @@ function sendAll(batch: AgentSessionQueueBatch, clientMessageId = hostTestOperat
   return batchRequest(rig!, batch, clientMessageId)()
 }
 
-// The previous Orca refuses a chat holding any submission key its format-1 schema lacks.
+// The previous EpsilonKit refuses a chat holding any submission key its format-1 schema lacks.
 const PREVIOUS_ORCA_KEYS =
   'acceptedSequence clientMessageId dispatchState fence handoverRecorded origin payloadFingerprint providerItemId queuedMessageId reason resolvedAt submittedAt submittedSequence'
-async function expectPreviousOrcaOpens(id: string) {
+async function expectPreviousEpsilonKitOpens(id: string) {
   const sql = 'SELECT payload_json AS json FROM journal_submission_attempts WHERE message_id=?'
   const json = String(
     await withTestAgentSessionDatabase(rig!.root, (db) => db.prepare(sql).get(id)!.json)
@@ -563,7 +563,7 @@ it.each('ended,changed,provider changed,replacement,refused,lost,Pi settling,Pi 
       return dispatchCodexTurn(codex, input, undefined)
     })
     expect(await sendAll(batch, id)).toMatchObject({ ok: true })
-    await expectPreviousOrcaOpens(id)
+    await expectPreviousEpsilonKitOpens(id)
     const lost = scenario === 'lost'
     const outcome = lost
       ? { dispatchState: 'unknown' }

@@ -30,7 +30,7 @@ import {
   makeRepo,
   testState
 } from '../../persistence/persistence-test-harness'
-import { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import { EpsilonKitRuntimeService } from '../../runtime/epsilonkit-runtime'
 import { createBackendCoreIpcHost } from '../../backend/backend-core-ipc-host'
 import { installBackendWindowHost } from '../../backend/backend-window-host'
 import { createBackendRuntimeForwarder } from '../../ipc/runtime-client/backend-runtime-forwarding'
@@ -184,7 +184,7 @@ function attachBackend(args: {
   store.addRepo(
     makeRepo({ id: 'r1', path: testState.dir, kind: 'folder', displayName: args.titleForRepo() })
   )
-  const runtime = new OrcaRuntimeService(store)
+  const runtime = new EpsilonKitRuntimeService(store)
   const ws1 = workspaceIdentityOf(LOCAL_EXECUTION_HOST_ID, 'folder::r1')
   runtime.windowOwnership.setPorts({
     catalog: {

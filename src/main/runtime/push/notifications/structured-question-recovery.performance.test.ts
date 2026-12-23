@@ -32,7 +32,7 @@ it('indexes persisted question deliveries instead of scanning notification histo
     workspaceKind: 'folder',
     wslDistro: null
   } as const
-  const dir = mkdtempSync(join(tmpdir(), 'orca-qscan-perf-'))
+  const dir = mkdtempSync(join(tmpdir(), 'epsilonkit-qscan-perf-'))
   dirs.push(dir)
 
   const historySize = 1_000

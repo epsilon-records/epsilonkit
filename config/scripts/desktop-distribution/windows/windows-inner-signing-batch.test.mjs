@@ -139,7 +139,7 @@ describe('windows-inner-signing-batch', () => {
   })
 
   it('caches EpsilonKit.exe and uninstaller, deduplicates remaining identical PEs, and prunes stale cache entries', () => {
-    rootDir = mkdtempSync(join(tmpdir(), 'orca-win-inner-batch-'))
+    rootDir = mkdtempSync(join(tmpdir(), 'epsilonkit-win-inner-batch-'))
     const inputDir = join(rootDir, 'inner-in')
     const outputDir = join(rootDir, 'combined-inner-stage')
     const manifestPath = join(rootDir, 'inner-signing-manifest.json')
@@ -153,17 +153,17 @@ describe('windows-inner-signing-batch', () => {
       writeFileSync(fullPath, content)
     }
 
-    const x64Orca = makeSyntheticUnsignedPe('x64-orca-binary')
-    const arm64Orca = makeSyntheticUnsignedPe('arm64-orca-binary')
+    const x64EpsilonKit = makeSyntheticUnsignedPe('x64-epsilonkit-binary')
+    const arm64EpsilonKit = makeSyntheticUnsignedPe('arm64-epsilonkit-binary')
     const elevate = makeSyntheticUnsignedPe('shared-elevate-binary')
     const rgX64 = makeSyntheticUnsignedPe('shared-rg-x64', { extraTailBytes: 5 })
     const uninstaller = makeSyntheticUnsignedPe('identical-uninstaller')
 
     // Pre-populate cache with valid signed EpsilonKit.exe (x64+arm64), rg.exe, a tampered elevate.exe, and a stale unused file.
-    const x64OrcaCacheFile = `${sha256(x64Orca)}.exe`
-    const arm64OrcaCacheFile = `${sha256(arm64Orca)}.exe`
-    writeFileSync(join(cacheDir, x64OrcaCacheFile), makeSyntheticSignedPe(x64Orca))
-    writeFileSync(join(cacheDir, arm64OrcaCacheFile), makeSyntheticSignedPe(arm64Orca))
+    const x64EpsilonKitCacheFile = `${sha256(x64EpsilonKit)}.exe`
+    const arm64EpsilonKitCacheFile = `${sha256(arm64EpsilonKit)}.exe`
+    writeFileSync(join(cacheDir, x64EpsilonKitCacheFile), makeSyntheticSignedPe(x64EpsilonKit))
+    writeFileSync(join(cacheDir, arm64EpsilonKitCacheFile), makeSyntheticSignedPe(arm64EpsilonKit))
     const rgCacheFile = `${sha256(rgX64)}.exe`
     writeFileSync(join(cacheDir, rgCacheFile), makeSyntheticSignedPe(rgX64))
     const elevateCacheFile = `${sha256(elevate)}.exe`
@@ -172,19 +172,19 @@ describe('windows-inner-signing-batch', () => {
     writeFileSync(join(cacheDir, elevateCacheFile), badElevate)
     writeFileSync(join(cacheDir, 'deadbeef.dll'), 'stale')
 
-    writeStageFile('x64', 'EpsilonKit.exe', x64Orca)
+    writeStageFile('x64', 'EpsilonKit.exe', x64EpsilonKit)
     writeStageFile('x64', 'resources/elevate.exe', elevate)
     writeStageFile('x64', 'resources/ripgrep/win32-x64/rg.exe', rgX64)
-    writeStageFile('x64', 'uninstaller/orca-uninstaller.exe', uninstaller)
+    writeStageFile('x64', 'uninstaller/epsilonkit-uninstaller.exe', uninstaller)
     writeFileSync(
       join(inputDir, 'x64', 'inner-signing-list.txt'),
       'EpsilonKit.exe\r\nresources\\elevate.exe\r\nresources\\ripgrep\\win32-x64\\rg.exe\r\n'
     )
 
-    writeStageFile('arm64', 'EpsilonKit.exe', arm64Orca)
+    writeStageFile('arm64', 'EpsilonKit.exe', arm64EpsilonKit)
     writeStageFile('arm64', 'resources/elevate.exe', elevate)
     writeStageFile('arm64', 'resources/ripgrep/win32-x64/rg.exe', rgX64)
-    writeStageFile('arm64', 'uninstaller/orca-uninstaller.exe', uninstaller)
+    writeStageFile('arm64', 'uninstaller/epsilonkit-uninstaller.exe', uninstaller)
     writeFileSync(
       join(inputDir, 'arm64', 'inner-signing-list.txt'),
       'EpsilonKit.exe\r\nresources\\elevate.exe\r\nresources\\ripgrep\\win32-x64\\rg.exe\r\n'
@@ -193,8 +193,8 @@ describe('windows-inner-signing-batch', () => {
     const keys = collectInnerSigningCacheKeys({ inputDir })
     expect(keys).toEqual(
       [
-        x64OrcaCacheFile,
-        arm64OrcaCacheFile,
+        x64EpsilonKitCacheFile,
+        arm64EpsilonKitCacheFile,
         elevateCacheFile,
         rgCacheFile,
         `${sha256(uninstaller)}.exe`
@@ -222,19 +222,23 @@ describe('windows-inner-signing-batch', () => {
     )
     expect(existsSync(join(outputDir, 'x64', 'resources', 'elevate.exe'))).toBe(true)
     expect(existsSync(join(outputDir, 'arm64', 'resources', 'elevate.exe'))).toBe(false)
-    expect(existsSync(join(outputDir, 'x64', 'uninstaller', 'orca-uninstaller.exe'))).toBe(true)
-    expect(existsSync(join(outputDir, 'arm64', 'uninstaller', 'orca-uninstaller.exe'))).toBe(false)
+    expect(existsSync(join(outputDir, 'x64', 'uninstaller', 'epsilonkit-uninstaller.exe'))).toBe(
+      true
+    )
+    expect(existsSync(join(outputDir, 'arm64', 'uninstaller', 'epsilonkit-uninstaller.exe'))).toBe(
+      false
+    )
     expect(existsSync(join(cacheDir, elevateCacheFile))).toBe(false)
 
     const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))
     expect(manifest.needsSigning).toBe(true)
     expect(manifest.entries.x64['EpsilonKit.exe']).toEqual({
       source: 'cache',
-      cacheFile: x64OrcaCacheFile
+      cacheFile: x64EpsilonKitCacheFile
     })
     expect(manifest.entries.arm64['EpsilonKit.exe']).toEqual({
       source: 'cache',
-      cacheFile: arm64OrcaCacheFile
+      cacheFile: arm64EpsilonKitCacheFile
     })
     expect(manifest.entries.x64['resources/ripgrep/win32-x64/rg.exe']).toEqual({
       source: 'cache',
@@ -245,22 +249,22 @@ describe('windows-inner-signing-batch', () => {
       stagedPath: 'x64/resources/elevate.exe',
       cacheFile: elevateCacheFile
     })
-    expect(manifest.entries.arm64['uninstaller/orca-uninstaller.exe']).toEqual({
+    expect(manifest.entries.arm64['uninstaller/epsilonkit-uninstaller.exe']).toEqual({
       source: 'signed',
-      stagedPath: 'x64/uninstaller/orca-uninstaller.exe',
+      stagedPath: 'x64/uninstaller/epsilonkit-uninstaller.exe',
       cacheFile: `${sha256(uninstaller)}.exe`
     })
 
     const pruned = pruneSignedPeCache({ manifestPath, cacheDir })
     expect(pruned).toEqual({ removedFiles: 1, keptFiles: 3 })
     expect(existsSync(join(cacheDir, 'deadbeef.dll'))).toBe(false)
-    expect(existsSync(join(cacheDir, x64OrcaCacheFile))).toBe(true)
-    expect(existsSync(join(cacheDir, arm64OrcaCacheFile))).toBe(true)
+    expect(existsSync(join(cacheDir, x64EpsilonKitCacheFile))).toBe(true)
+    expect(existsSync(join(cacheDir, arm64EpsilonKitCacheFile))).toBe(true)
     expect(existsSync(join(cacheDir, rgCacheFile))).toBe(true)
   })
 
   it('skips SignPath inner signing entirely when every PE hits the verified cache', () => {
-    rootDir = mkdtempSync(join(tmpdir(), 'orca-win-inner-batch-'))
+    rootDir = mkdtempSync(join(tmpdir(), 'epsilonkit-win-inner-batch-'))
     const inputDir = join(rootDir, 'inner-in')
     const outputDir = join(rootDir, 'combined-inner-stage')
     const manifestPath = join(rootDir, 'inner-signing-manifest.json')
@@ -273,17 +277,17 @@ describe('windows-inner-signing-batch', () => {
       writeFileSync(fullPath, content)
     }
 
-    const orca = makeSyntheticUnsignedPe('x64-orca-binary-full-hit')
+    const epsilonkit = makeSyntheticUnsignedPe('x64-epsilonkit-binary-full-hit')
     const smallAddon = makeSyntheticUnsignedPe('small-node')
     const uninstaller = makeSyntheticUnsignedPe('x64-uninstaller')
 
-    writeFileSync(join(cacheDir, `${sha256(orca)}.exe`), makeSyntheticSignedPe(orca))
+    writeFileSync(join(cacheDir, `${sha256(epsilonkit)}.exe`), makeSyntheticSignedPe(epsilonkit))
     writeFileSync(join(cacheDir, `${sha256(smallAddon)}.node`), makeSyntheticSignedPe(smallAddon))
     writeFileSync(join(cacheDir, `${sha256(uninstaller)}.exe`), makeSyntheticSignedPe(uninstaller))
 
-    writeStageFile('x64', 'EpsilonKit.exe', orca)
+    writeStageFile('x64', 'EpsilonKit.exe', epsilonkit)
     writeStageFile('x64', 'resources/small.node', smallAddon)
-    writeStageFile('x64', 'uninstaller/orca-uninstaller.exe', uninstaller)
+    writeStageFile('x64', 'uninstaller/epsilonkit-uninstaller.exe', uninstaller)
     writeFileSync(
       join(inputDir, 'x64', 'inner-signing-list.txt'),
       'EpsilonKit.exe\nresources\\small.node\n'
@@ -302,17 +306,19 @@ describe('windows-inner-signing-batch', () => {
     expect(result.cachedFiles).toBe(3)
     expect(existsSync(join(outputDir, 'x64', 'EpsilonKit.exe'))).toBe(false)
     expect(existsSync(join(outputDir, 'x64', 'resources', 'small.node'))).toBe(false)
-    expect(existsSync(join(outputDir, 'x64', 'uninstaller', 'orca-uninstaller.exe'))).toBe(false)
+    expect(existsSync(join(outputDir, 'x64', 'uninstaller', 'epsilonkit-uninstaller.exe'))).toBe(
+      false
+    )
 
     const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))
     expect(manifest.needsSigning).toBe(false)
     expect(manifest.entries.x64['EpsilonKit.exe'].source).toBe('cache')
     expect(manifest.entries.x64['resources/small.node'].source).toBe('cache')
-    expect(manifest.entries.x64['uninstaller/orca-uninstaller.exe'].source).toBe('cache')
+    expect(manifest.entries.x64['uninstaller/epsilonkit-uninstaller.exe'].source).toBe('cache')
   })
 
   it('promotes the smallest cached .node binary when non-.node files need signing and all .node addons hit cache', () => {
-    rootDir = mkdtempSync(join(tmpdir(), 'orca-win-inner-batch-'))
+    rootDir = mkdtempSync(join(tmpdir(), 'epsilonkit-win-inner-batch-'))
     const inputDir = join(rootDir, 'inner-in')
     const outputDir = join(rootDir, 'combined-inner-stage')
     const manifestPath = join(rootDir, 'inner-signing-manifest.json')
@@ -325,22 +331,22 @@ describe('windows-inner-signing-batch', () => {
       writeFileSync(fullPath, content)
     }
 
-    const orca = makeSyntheticUnsignedPe('x64-orca-binary')
+    const epsilonkit = makeSyntheticUnsignedPe('x64-epsilonkit-binary')
     const helper = makeSyntheticUnsignedPe('changed-helper-exe')
     const smallAddon = makeSyntheticUnsignedPe('small-node')
     const bigAddon = makeSyntheticUnsignedPe('a-much-larger-native-node-addon-payload')
     const uninstaller = makeSyntheticUnsignedPe('x64-uninstaller')
 
-    writeFileSync(join(cacheDir, `${sha256(orca)}.exe`), makeSyntheticSignedPe(orca))
+    writeFileSync(join(cacheDir, `${sha256(epsilonkit)}.exe`), makeSyntheticSignedPe(epsilonkit))
     writeFileSync(join(cacheDir, `${sha256(smallAddon)}.node`), makeSyntheticSignedPe(smallAddon))
     writeFileSync(join(cacheDir, `${sha256(bigAddon)}.node`), makeSyntheticSignedPe(bigAddon))
     writeFileSync(join(cacheDir, `${sha256(uninstaller)}.exe`), makeSyntheticSignedPe(uninstaller))
 
-    writeStageFile('x64', 'EpsilonKit.exe', orca)
-    writeStageFile('x64', 'resources/bin/epsilonkit.exe', helper)
+    writeStageFile('x64', 'EpsilonKit.exe', epsilonkit)
+    writeStageFile('x64', 'resources/bin/eki.exe', helper)
     writeStageFile('x64', 'resources/small.node', smallAddon)
     writeStageFile('x64', 'resources/big.node', bigAddon)
-    writeStageFile('x64', 'uninstaller/orca-uninstaller.exe', uninstaller)
+    writeStageFile('x64', 'uninstaller/epsilonkit-uninstaller.exe', uninstaller)
     writeFileSync(
       join(inputDir, 'x64', 'inner-signing-list.txt'),
       'EpsilonKit.exe\nresources\\bin\\epsilonkit.exe\nresources\\small.node\nresources\\big.node\n'
@@ -376,7 +382,7 @@ describe('windows-inner-signing-batch', () => {
   })
 
   it('promotes the smallest cached .exe (never large EpsilonKit.exe) when only .node files miss cache', () => {
-    rootDir = mkdtempSync(join(tmpdir(), 'orca-win-inner-batch-'))
+    rootDir = mkdtempSync(join(tmpdir(), 'epsilonkit-win-inner-batch-'))
     const inputDir = join(rootDir, 'inner-in')
     const outputDir = join(rootDir, 'combined-inner-stage')
     const manifestPath = join(rootDir, 'inner-signing-manifest.json')
@@ -389,19 +395,22 @@ describe('windows-inner-signing-batch', () => {
       writeFileSync(fullPath, content)
     }
 
-    const hugeOrca = makeSyntheticUnsignedPe('x'.repeat(2048))
+    const hugeEpsilonKit = makeSyntheticUnsignedPe('x'.repeat(2048))
     const tinyHelper = makeSyntheticUnsignedPe('tiny')
     const changedNode = makeSyntheticUnsignedPe('new-node-addon')
     const uninstaller = makeSyntheticUnsignedPe('uninstaller-medium-size')
 
-    writeFileSync(join(cacheDir, `${sha256(hugeOrca)}.exe`), makeSyntheticSignedPe(hugeOrca))
+    writeFileSync(
+      join(cacheDir, `${sha256(hugeEpsilonKit)}.exe`),
+      makeSyntheticSignedPe(hugeEpsilonKit)
+    )
     writeFileSync(join(cacheDir, `${sha256(tinyHelper)}.exe`), makeSyntheticSignedPe(tinyHelper))
     writeFileSync(join(cacheDir, `${sha256(uninstaller)}.exe`), makeSyntheticSignedPe(uninstaller))
 
-    writeStageFile('x64', 'EpsilonKit.exe', hugeOrca)
+    writeStageFile('x64', 'EpsilonKit.exe', hugeEpsilonKit)
     writeStageFile('x64', 'resources/elevate.exe', tinyHelper)
     writeStageFile('x64', 'resources/changed.node', changedNode)
-    writeStageFile('x64', 'uninstaller/orca-uninstaller.exe', uninstaller)
+    writeStageFile('x64', 'uninstaller/epsilonkit-uninstaller.exe', uninstaller)
     writeFileSync(
       join(inputDir, 'x64', 'inner-signing-list.txt'),
       'EpsilonKit.exe\nresources\\elevate.exe\nresources\\changed.node\n'
@@ -423,7 +432,7 @@ describe('windows-inner-signing-batch', () => {
   })
 
   it('promotes a cached .exe and .node when only a .dll misses cache', () => {
-    rootDir = mkdtempSync(join(tmpdir(), 'orca-win-inner-batch-'))
+    rootDir = mkdtempSync(join(tmpdir(), 'epsilonkit-win-inner-batch-'))
     const inputDir = join(rootDir, 'inner-in')
     const outputDir = join(rootDir, 'combined-inner-stage')
     const cacheDir = join(rootDir, 'pe-cache')
@@ -433,7 +442,7 @@ describe('windows-inner-signing-batch', () => {
       'EpsilonKit.exe': makeSyntheticUnsignedPe('x'.repeat(2048)),
       'resources/elevate.exe': makeSyntheticUnsignedPe('tiny'),
       'resources/addon.node': makeSyntheticUnsignedPe('cached-node-addon'),
-      'uninstaller/orca-uninstaller.exe': makeSyntheticUnsignedPe('uninstaller-medium-size')
+      'uninstaller/epsilonkit-uninstaller.exe': makeSyntheticUnsignedPe('uninstaller-medium-size')
     }
     for (const [relPath, content] of Object.entries(files)) {
       const ext = relPath.slice(relPath.lastIndexOf('.'))
@@ -467,12 +476,12 @@ describe('windows-inner-signing-batch', () => {
   })
 
   it('rejects path traversal entries in inner-signing-list.txt', () => {
-    rootDir = mkdtempSync(join(tmpdir(), 'orca-win-inner-batch-'))
+    rootDir = mkdtempSync(join(tmpdir(), 'epsilonkit-win-inner-batch-'))
     const inputDir = join(rootDir, 'inner-in')
     mkdirSync(join(inputDir, 'x64', 'signing-stage', 'uninstaller'), { recursive: true })
-    writeFileSync(join(inputDir, 'x64', 'signing-stage', 'EpsilonKit.exe'), 'x64-orca')
+    writeFileSync(join(inputDir, 'x64', 'signing-stage', 'EpsilonKit.exe'), 'x64-epsilonkit')
     writeFileSync(
-      join(inputDir, 'x64', 'signing-stage', 'uninstaller', 'orca-uninstaller.exe'),
+      join(inputDir, 'x64', 'signing-stage', 'uninstaller', 'epsilonkit-uninstaller.exe'),
       'x64-uninstaller'
     )
     writeFileSync(
@@ -496,7 +505,7 @@ describe('windows-inner-signing-batch', () => {
     expect(() => parseArchesArg('')).toThrow(/At least one/)
     expect(() => parseArchesArg('ia32')).toThrow(/Unsupported/)
 
-    rootDir = mkdtempSync(join(tmpdir(), 'orca-win-inner-x64-only-'))
+    rootDir = mkdtempSync(join(tmpdir(), 'epsilonkit-win-inner-x64-only-'))
     const inputDir = join(rootDir, 'inner-in')
     const outputDir = join(rootDir, 'combined-inner-stage')
     const manifestPath = join(rootDir, 'inner-signing-manifest.json')
@@ -507,14 +516,14 @@ describe('windows-inner-signing-batch', () => {
     }
 
     const x64Files = {
-      'EpsilonKit.exe': makeSyntheticUnsignedPe('x64-orca'),
+      'EpsilonKit.exe': makeSyntheticUnsignedPe('x64-epsilonkit'),
       'resources/ripgrep/win32-arm64/rg.exe': makeSyntheticUnsignedPe('x64-bundled-arm64-rg'),
-      'resources/orcad-template/targets/win32-arm64/bin/orca.exe': makeSyntheticUnsignedPe(
-        'x64-bundled-arm64-orcad-cli'
+      'resources/ekid-template/targets/win32-arm64/bin/eki.exe': makeSyntheticUnsignedPe(
+        'x64-bundled-arm64-ekid-cli'
       ),
       'resources/node_modules/node-pty/build/Release/conpty_console_list.node':
         makeSyntheticUnsignedPe('x64-conpty-node'),
-      'uninstaller/orca-uninstaller.exe': makeSyntheticUnsignedPe('x64-uninstaller')
+      'uninstaller/epsilonkit-uninstaller.exe': makeSyntheticUnsignedPe('x64-uninstaller')
     }
     for (const [relPath, content] of Object.entries(x64Files)) {
       writeStageFile('x64', relPath, content)
@@ -524,7 +533,7 @@ describe('windows-inner-signing-batch', () => {
       [
         'EpsilonKit.exe',
         'resources\\ripgrep\\win32-arm64\\rg.exe',
-        'resources\\orcad-template\\targets\\win32-arm64\\bin\\orca.exe',
+        'resources\\ekid-template\\targets\\win32-arm64\\bin\\epsilonkit.exe',
         'resources\\node_modules\\node-pty\\build\\Release\\conpty_console_list.node'
       ].join('\n')
     )
@@ -547,11 +556,11 @@ describe('windows-inner-signing-batch', () => {
           outputDir,
           'x64',
           'resources',
-          'orcad-template',
+          'ekid-template',
           'targets',
           'win32-arm64',
           'bin',
-          'orca.exe'
+          'epsilonkit.exe'
         )
       )
     ).toBe(true)
@@ -565,7 +574,7 @@ describe('windows-inner-signing-batch', () => {
     const cacheDir = join(rootDir, 'pe-cache')
     mkdirSync(cacheDir, { recursive: true })
     const arm64OnlyCached = join(cacheDir, `${'f'.repeat(64)}.exe`)
-    writeFileSync(arm64OnlyCached, 'signed-arm64-orca')
+    writeFileSync(arm64OnlyCached, 'signed-arm64-epsilonkit')
     const pruned = pruneSignedPeCache({ manifestPath, cacheDir })
     expect(pruned).toEqual({ removedFiles: 0, keptFiles: 1, skipped: true })
     expect(existsSync(arm64OnlyCached)).toBe(true)

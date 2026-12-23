@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { PersistedState } from '../../../shared/orca-profiles/persisted-state-types'
+import type { PersistedState } from '../../../shared/epsilonkit-profiles/persisted-state-types'
 import type { WorkspaceSessionState } from '../../../shared/workspace-session/workspace-session-state-types'
 import { seedRecordedWslMove } from '../__fixtures__/wsl-mover/wsl-moved-chat-record-seeding'
 import { seedWslMoveCutover } from '../__fixtures__/wsl-mover/wsl-move-journal-seeding'
@@ -114,22 +114,22 @@ async function seedMovedFolderWithUnreadableJournal(): Promise<void> {
     distro: WSL_MOVER_DISTRO
   })
   cleanups.push(seeded.cleanup)
-  writeFileSync(join(seeded.userDataPath, 'orcad-migration-cutovers-wsl', 'corrupt.json'), '{')
+  writeFileSync(join(seeded.userDataPath, 'ekid-migration-cutovers-wsl', 'corrupt.json'), '{')
   loadWslMoveFence(seeded.userDataPath)
 }
 
 /** Loads `record` as the moved-chat record and a journal that is empty or unreadable. */
 async function loadRecordAndJournal(record: string, journal: 'readable' | 'unreadable') {
   vi.spyOn(console, 'warn').mockImplementation(() => {})
-  const dir = mkdtempSync(join(tmpdir(), 'orca-moved-folder-record-'))
+  const dir = mkdtempSync(join(tmpdir(), 'epsilonkit-moved-folder-record-'))
   cleanups.push(() => {
     rememberWslMovedChatRecord([])
     loadWslMoveFence(mkdtempSync(join(dir, 'empty-')))
     rmSync(dir, { recursive: true, force: true })
   })
   if (journal === 'unreadable') {
-    mkdirSync(join(dir, 'orcad-migration-cutovers-wsl'))
-    writeFileSync(join(dir, 'orcad-migration-cutovers-wsl', 'corrupt.json'), '{')
+    mkdirSync(join(dir, 'ekid-migration-cutovers-wsl'))
+    writeFileSync(join(dir, 'ekid-migration-cutovers-wsl', 'corrupt.json'), '{')
   }
   loadWslMoveFence(dir)
   writeFileSync(join(dir, WSL_MOVED_CHAT_RECORD_FILE), record)
@@ -163,7 +163,7 @@ it('keeps a WSL folder missing from a readable record while the journal is unrea
 })
 
 it("refuses to delete a mid-move folder's group, leaving its row and chats", async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'orca-mid-move-folder-'))
+  const dir = mkdtempSync(join(tmpdir(), 'epsilonkit-mid-move-folder-'))
   cleanups.push(() => {
     loadWslMoveFence(mkdtempSync(join(dir, 'empty-')))
     rmSync(dir, { recursive: true, force: true })

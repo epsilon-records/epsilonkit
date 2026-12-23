@@ -4,15 +4,15 @@ import { setAppEnvironment } from '../../../shared/app-lifecycle/app-environment
 import { ElectronAppEnvironment } from '../../host/electron-app-environment'
 import { ensureWindowsAppDataPath } from '../windows-startup/windows-app-data-path'
 
-/** The NSIS uninstaller's flag (config/nsis/orca-installer-hooks.nsh); keep the two in sync. */
-export const AGENT_HOOKS_UNINSTALL_FLAG = '--orca-uninstall-remove-agent-hooks'
+/** The NSIS uninstaller's flag (config/nsis/epsilonkit-installer-hooks.nsh); keep the two in sync. */
+export const AGENT_HOOKS_UNINSTALL_FLAG = '--epsilonkit-uninstall-remove-agent-hooks'
 
 // Uninstall must finish even if an agent's config never answers.
 const UNINSTALL_HOOK_REMOVAL_TIMEOUT_MS = 30_000
 
 type UninstallRemovalStatus = Pick<AgentHookInstallStatus, 'state' | 'detail'> & { agent: string }
 
-// OpenCode and Pi load Orca's plugin files, outside the hook registry.
+// OpenCode and Pi load EpsilonKit's plugin files, outside the hook registry.
 function pluginRemovalStatuses(
   removals: readonly { agent: string; error: string | null }[]
 ): UninstallRemovalStatus[] {

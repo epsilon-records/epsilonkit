@@ -1,9 +1,9 @@
 import { readdir } from 'node:fs/promises'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { EpsilonKitRuntimeService } from '../../epsilonkit-runtime'
 import { isHostShuttingDown } from '../../../startup/quit/host-shutdown-state'
 import { listenForPairedServerAsksIfWanted } from '../../orchestration/federation/paired-server-asks/paired-server-ask-listening'
 import { createStructuredAgentSessionLogger } from '../../../native-chat/agent-session-wire/host/structured-agent-session-logger'
-import { getProfileUserDataPath } from '../../../orca-profiles/profile-storage-paths'
+import { getProfileUserDataPath } from '../../../epsilonkit-profiles/profile-storage-paths'
 import {
   journalDatabasePath,
   journalDomainDatabasePath
@@ -14,7 +14,7 @@ import {
 } from '../../../native-chat/agent-session-journal/journal-legacy-retirement-files'
 
 type ServingRuntime = Pick<
-  OrcaRuntimeService,
+  EpsilonKitRuntimeService,
   'openAgentSessionRecordStore' | 'startPullRequestWatches'
 > &
   Parameters<typeof listenForPairedServerAsksIfWanted>[0]

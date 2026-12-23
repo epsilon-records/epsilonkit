@@ -142,7 +142,7 @@ export function taskMountAdapters(
         taskUiReady: true,
         githubProjectFieldVisibilityScope: null,
         taskResumeRef: { current: {} },
-        trustedOrcaHooks: {},
+        trustedEpsilonKitHooks: {},
         repos: []
       })
       let actions: ReturnType<typeof usePreferences>

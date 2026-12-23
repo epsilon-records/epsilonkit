@@ -9,13 +9,13 @@ import {
 } from '../../../wsl/host-lifecycle/wsl-bridge-offline'
 import type { RuntimeStore } from '../../construction/runtime-store-contract'
 import { partialRuntimeStore } from '../../construction/test-context/runtime-store-partial-fixture'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { EpsilonKitRuntimeService } from '../../epsilonkit-runtime'
 import { mergeWorktreeMetaForWrite } from '../../../persistence/loading-store/worktree-metadata/worktree-meta-write-normalization'
 import type { RuntimeWorktreeRemovalTarget } from '../catalog/runtime-worktree-selection'
 import { captureCheckoutGuardForRemovalTarget } from './runtime-worktree-removal-target'
 
 const NOTES = '\\\\wsl.localhost\\Ubuntu\\home\\me\\notes'
-const MIRRORED = '\\\\wsl.localhost\\Ubuntu\\home\\me\\orca\\workspaces\\web-feature'
+const MIRRORED = '\\\\wsl.localhost\\Ubuntu\\home\\me\\epsilonkit\\workspaces\\web-feature'
 const repo: Repo = {
   id: 'web',
   path: 'C:\\src\\web',
@@ -58,7 +58,7 @@ it('refuses before the removal target guard reads the checkout marker', async ()
 })
 
 it('refuses a forced removal of an already resolved target, as archive and cleanup pass it', async () => {
-  const runtime = new OrcaRuntimeService(
+  const runtime = new EpsilonKitRuntimeService(
     partialRuntimeStore({
       getRepos: () => [repo],
       getRepo: (id) => (id === repo.id ? repo : undefined)
@@ -77,7 +77,7 @@ const notesWorkspace: RuntimeWorktreeRemovalTarget = {
   owner: { kind: 'resolved', repo: notes, ownerCount: 1 }
 }
 const removeNotesWorkspace = (taskFolderRoot?: string) =>
-  new OrcaRuntimeService(
+  new EpsilonKitRuntimeService(
     partialRuntimeStore({
       getRepos: () => [notes],
       getRepo: (id) => (id === notes.id ? notes : undefined),

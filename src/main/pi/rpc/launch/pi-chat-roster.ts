@@ -20,7 +20,7 @@ export function preparePiChatRoster(
   }
   return writePiExtensionFile(
     join(deps.dataDirectory, 'pi-native-chat'),
-    'orca-subagents.ts',
+    'epsilonkit-subagents.ts',
     getPiChatRosterExtensionSource()
   ).catch((error) => {
     deps.logger?.warn('Pi chat starts without its subagent roster', {

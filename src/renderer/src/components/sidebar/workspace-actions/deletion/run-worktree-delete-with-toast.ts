@@ -73,7 +73,7 @@ export function runWorktreeDeleteWithToast(
       offlineDistro && !removableHere
         ? translate(
             'wslMove.offline.hostRefusal',
-            "Orca on the host computer can't open this workspace while {{distro}} is offline there. Remove it from Orca on that computer.",
+            "EpsilonKit on the host computer can't open this workspace while {{distro}} is offline there. Remove it from EpsilonKit on that computer.",
             { distro: offlineDistro }
           )
         : error
@@ -114,7 +114,7 @@ export function runWorktreeDeleteWithToast(
           nestedRemovalTarget: route ? target : undefined,
           onNestedDeleted: () => options.onForceDeleted?.(target),
           ...(offlineDistro && removableHere
-            ? { onRemoveFromOrca: () => openOfflineForget(offlineDistro) }
+            ? { onRemoveFromEpsilonKit: () => openOfflineForget(offlineDistro) }
             : {})
         })
       },

@@ -9,8 +9,8 @@ import {
   omitPairingLocalUiFields,
   type PairedUiState
 } from '../../../../../shared/remote-runtime/pairing/pairing-local-ui-fields'
-import type { PersistedUIState } from '../../../../../shared/orca-profiles/persisted-ui-state-types'
-import { isWorkspaceHostScope } from '../../../../../shared/orcad-migration/orcad-migration-client-state-value-validation'
+import type { PersistedUIState } from '../../../../../shared/epsilonkit-profiles/persisted-ui-state-types'
+import { isWorkspaceHostScope } from '../../../../../shared/ekid-migration/ekid-migration-client-state-value-validation'
 import { defineMethod, InvalidArgumentError, type RpcContext } from '../../core'
 import { isPersonCaller } from '../orchestration/access/worker-approval-access'
 import { PAIRED_DESKTOP_ONLY_HOST_SETTING_KEYS } from '../../../../../shared/settings/host-owned-settings'
@@ -29,7 +29,7 @@ import {
   FeatureInteractionIdParam,
   UiUpdate
 } from '../../../../../shared/rpc-contract/client-ui/client-ui-params'
-import { UiMutateOrcaHookTrust } from '../../../../../shared/rpc-contract/client-ui/client-ui-hook-trust-params'
+import { UiMutateEpsilonKitHookTrust } from '../../../../../shared/rpc-contract/client-ui/client-ui-hook-trust-params'
 import { UiSetWorkspaceNotificationMuted } from '../../../../../shared/rpc-contract/client-ui/client-ui-notification-mute-params'
 // Keep schema/PersistedUIState parity assertions in the typecheck graph so drift fails before reaching paired clients.
 
@@ -46,8 +46,8 @@ function uiForCaller(
 ): PairedUiState & Pick<PersistedUIState, 'hideWorkspacesFromOtherDevices'> {
   const committedState: PersistedUIState = {
     ...state,
-    trustedOrcaHooks:
-      context.runtime.getCommittedTrustedOrcaHooks?.() ?? state.trustedOrcaHooks ?? {}
+    trustedEpsilonKitHooks:
+      context.runtime.getCommittedTrustedEpsilonKitHooks?.() ?? state.trustedEpsilonKitHooks ?? {}
   }
   const ui = omitPairingLocalUiFields(committedState)
   // Presence tells the phone this host shares the filter; older hosts omit it, preserving the phone's local value.
@@ -139,13 +139,13 @@ export const CLIENT_UI_METHODS = [
     params: SettingsUpdate,
     handler: async (params, context) => {
       const { runtime, clientKind, caller, plugin } = context
-      // A person at a paired desktop app: never the orca CLI (this host's or a pairing's), a phone or a browser.
+      // A person at a paired desktop app: never the epsilonkit CLI (this host's or a pairing's), a phone or a browser.
       if (
         (PAIRED_DESKTOP_ONLY_HOST_SETTING_KEYS.some((key) => params[key] !== undefined) ||
           params.chatNaming !== undefined) &&
         !isPairedDesktopPerson(context)
       ) {
-        throw new InvalidArgumentError('Change this setting from the Orca desktop app.')
+        throw new InvalidArgumentError('Change this setting from the EpsilonKit desktop app.')
       }
       if (
         (params.automaticAccountSwitching !== undefined ||
@@ -153,15 +153,15 @@ export const CLIENT_UI_METHODS = [
           params.pausedAccounts !== undefined) &&
         (clientKind === 'mobile' || plugin || isAgentRpcCaller(caller))
       ) {
-        throw new Error('Change automatic account switching from Orca Settings on desktop.')
+        throw new Error('Change automatic account switching from EpsilonKit Settings on desktop.')
       }
       // The URL names the server that receives ORCA_GITEA_TOKEN, so only a person may repoint it.
       if (params.giteaApiBaseUrl !== undefined && (plugin || isAgentRpcCaller(caller))) {
-        throw new InvalidArgumentError('Change the Gitea server URL from Orca Settings.')
+        throw new InvalidArgumentError('Change the Gitea server URL from EpsilonKit Settings.')
       }
       // Redirecting the workspace root changes where host worktrees live, so only a person may change it.
       if (params.workspaceDir !== undefined && (plugin || isAgentRpcCaller(caller))) {
-        throw new InvalidArgumentError('Change the workspace folder from Orca Settings.')
+        throw new InvalidArgumentError('Change the workspace folder from EpsilonKit Settings.')
       }
       if (params.botsEnabled !== undefined) {
         assertTeamAllowsBots()
@@ -246,8 +246,8 @@ export const CLIENT_UI_METHODS = [
     params: UiUpdate,
     // Keep pairing-local keys in the strict schema for older clients, then strip them here instead of rejecting their whole payload.
     handler: async (params, context) => {
-      if (params.trustedOrcaHooks !== undefined && (context.plugin || !isPersonCaller(context))) {
-        throw new InvalidArgumentError('Only a person can change orca.yaml hook trust.')
+      if (params.trustedEpsilonKitHooks !== undefined && (context.plugin || !isPersonCaller(context))) {
+        throw new InvalidArgumentError('Only a person can change epsilonkit.yaml hook trust.')
       }
       const ownPhoneFilter =
         isHostOwnPhone(context) && params.hideWorkspacesFromOtherDevices !== undefined
@@ -262,22 +262,22 @@ export const CLIENT_UI_METHODS = [
         ...ownPhoneFilter
       } as Partial<PersistedUIState>
       const persisted =
-        updates.trustedOrcaHooks !== undefined
+        updates.trustedEpsilonKitHooks !== undefined
           ? await context.runtime.updateUIStateWithHookTrust(updates)
           : context.runtime.updateUIState(updates)
       return { ui: uiForCaller(persisted, context) }
     }
   }),
   defineMethod({
-    name: 'ui.mutateOrcaHookTrust',
+    name: 'ui.mutateEpsilonKitHookTrust',
     permission: 'settings-write',
     share: 'not-shared',
-    params: UiMutateOrcaHookTrust,
+    params: UiMutateEpsilonKitHookTrust,
     handler: async (params, context) => {
       if (context.plugin || !isPersonCaller(context)) {
-        throw new InvalidArgumentError('Only a person can change orca.yaml hook trust.')
+        throw new InvalidArgumentError('Only a person can change epsilonkit.yaml hook trust.')
       }
-      const persisted = await context.runtime.mutateOrcaHookTrust(params)
+      const persisted = await context.runtime.mutateEpsilonKitHookTrust(params)
       return { ui: uiForCaller(persisted, context) }
     }
   }),

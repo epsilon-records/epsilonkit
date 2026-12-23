@@ -51,7 +51,7 @@ describe('removeJsonProperties', () => {
 
   it('takes back exactly what insertJsonProperties added', () => {
     const added = [
-      ['e', { command: 'orca', args: ['mcp', 'connect'] }],
+      ['e', { command: 'epsilonkit', args: ['mcp', 'connect'] }],
       ['f', 2]
     ] as const
     // The first text's trailing comma moves; the others come back byte for byte.
@@ -66,13 +66,13 @@ describe('repeated keys', () => {
   // jsonc-parser's parse(), which reads the file back, keeps the last property by each name.
   it('inserts into and removes from the repeated table the reader uses', () => {
     const source = '{"mcpServers":{"old":{"command":"keep"}},"mcpServers":{"active":true}}'
-    const inserted = insertJsonProperties(source, ['mcpServers'], [['orca', { command: 'orca' }]])!
-    expect(parse(inserted)).toEqual({ mcpServers: { active: true, orca: { command: 'orca' } } })
-    expect(removeJsonProperties(inserted, ['mcpServers'], ['orca'])).toBe(source)
+    const inserted = insertJsonProperties(source, ['mcpServers'], [['epsilonkit', { command: 'epsilonkit' }]])!
+    expect(parse(inserted)).toEqual({ mcpServers: { active: true, epsilonkit: { command: 'epsilonkit' } } })
+    expect(removeJsonProperties(inserted, ['mcpServers'], ['epsilonkit'])).toBe(source)
   })
 
   it('removes the active property and keeps the shadowed one', () => {
-    const source = '{"mcpServers":{"bridge":{"command":"user"},"bridge":{"command":"orca"}}}'
+    const source = '{"mcpServers":{"bridge":{"command":"user"},"bridge":{"command":"epsilonkit"}}}'
     expect(removeJsonProperties(source, ['mcpServers'], ['bridge'])).toBe(
       '{"mcpServers":{"bridge":{"command":"user"}}}'
     )

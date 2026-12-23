@@ -1,7 +1,7 @@
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { getDefaultPersistedState } from '../../../shared/orca-profiles/constants'
+import { getDefaultPersistedState } from '../../../shared/epsilonkit-profiles/constants'
 import type { Repo } from '../../../shared/repository/repo-types'
 import { composeWorktreeHostIdentity } from '../../../shared/worktree/host-qualified-identity'
 import type { WorktreeMeta } from '../../../shared/worktree/meta-types'
@@ -86,7 +86,7 @@ describe('findDeletedStaleWorktreeMeta and moved WSL repos', () => {
     vi.restoreAllMocks()
   })
   // A row-less moved repo's checkout behind a drive unmapped since reads as a missing folder.
-  const missing = join(tmpdir(), `orca-gc-unmapped-${process.pid}-${Date.now()}`)
+  const missing = join(tmpdir(), `epsilonkit-gc-unmapped-${process.pid}-${Date.now()}`)
   const orphanState = (repoId: string) => {
     const state = getDefaultPersistedState('/home/test')
     state.worktreeMeta[`${repoId}::${missing}`] = idleMeta()

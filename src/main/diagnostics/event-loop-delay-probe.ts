@@ -53,7 +53,7 @@ const MAIN_STALL_SUMMARY: EventLoopStallSummaryOptions = {
 const SYNC_CALL_LABEL_CHARS = 160
 
 export type EventLoopDelayWindow = {
-  process: 'main' | 'orcad'
+  process: 'main' | 'ekid'
   pid: number
   /** Epoch ms at the end of the window, so a test can match it to its own phases. */
   t: number

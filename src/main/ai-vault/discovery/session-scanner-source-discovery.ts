@@ -11,9 +11,9 @@ import { hermesDiscoveries } from '../scanners/hermes/session-scanner-hermes-sou
 import { antigravityDiscoveries } from '../scanners/antigravity/session-scanner-antigravity-sources'
 import { cursorAcpDiscoveries } from '../scanners/cursor/session-scanner-cursor-acp-sessions'
 import {
-  orcaJournalDiscoveries,
-  prepareOrcaJournalDiscovery
-} from '../scanners/orca-journal/session-scanner-orca-journal-sources'
+  epsilonkitJournalDiscoveries,
+  prepareEpsilonKitJournalDiscovery
+} from '../scanners/epsilonkit-journal/session-scanner-epsilonkit-journal-sources'
 import { AI_VAULT_AGENT_SOURCES, type AiVaultAgentSource } from './session-scanner-agent-sources'
 import { normalizedWslHomeDirs, realDirAliases } from './session-scanner-roots'
 import { configureOpenCodeWslReaders } from '../scanners/opencode/reader-transport/session-scanner-opencode-wsl-client'
@@ -34,7 +34,7 @@ export async function discoverAiVaultSessionSources(args: {
   }
   const wslHomeDirs = normalizedWslHomeDirs(options.wslHomeDirs)
 
-  const preparedJournalPromise = prepareOrcaJournalDiscovery(options)
+  const preparedJournalPromise = prepareEpsilonKitJournalDiscovery(options)
 
   const [custom, agents, preparedJournal] = await Promise.all([
     Promise.all([
@@ -72,7 +72,7 @@ export async function discoverAiVaultSessionSources(args: {
   ])
   const native = [...custom, ...agents.flat()]
   const streamedPaths = await unlimitedIndex?.finishDiscovery()
-  const journal = await orcaJournalDiscoveries(
+  const journal = await epsilonkitJournalDiscoveries(
     options,
     limitPerAgent,
     issues,

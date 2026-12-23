@@ -9,13 +9,13 @@ type ActivationPolicyApp = {
 
 type PolicyEnv = Readonly<Record<string, string | undefined>>
 
-/** orcad's headless browser provider: a serve process on a throwaway profile that no user drives. */
-export function isOrcadSidecarLaunch(env: PolicyEnv = process.env): boolean {
+/** ekid's headless browser provider: a serve process on a throwaway profile that no user drives. */
+export function isEkidSidecarLaunch(env: PolicyEnv = process.env): boolean {
   return env.ORCA_ORCAD_SIDECAR === '1'
 }
 
 function isExplicitBackgroundLaunch(env: PolicyEnv): boolean {
-  return env.ORCA_BACKGROUND_LAUNCH === '1' || isOrcadSidecarLaunch(env)
+  return env.ORCA_BACKGROUND_LAUNCH === '1' || isEkidSidecarLaunch(env)
 }
 
 /** True when this process must not steal focus, raise windows, or activate the app. */
@@ -41,7 +41,7 @@ type ActivationPolicyOptions = {
   app?: ActivationPolicyApp
   env?: PolicyEnv
   platform?: NodeJS.Platform
-  /** `orca serve` with no desktop window open: a server, not an app to switch to or quit (#16061). */
+  /** `eki serve` with no desktop window open: a server, not an app to switch to or quit (#16061). */
   serveWithoutDesktopWindow?: boolean
   warn?: (message: string, error: unknown) => void
 }
@@ -122,7 +122,7 @@ function stopAwaitingAppActive(): void {
   electronApp.off('did-become-active', revealWindowsAwaitingAppActive)
 }
 
-/** The user is back in Orca. Origin-bar popups (plain BaseWindows) call this on focus, since only BrowserWindows raise `browser-window-focus`. */
+/** The user is back in EpsilonKit. Origin-bar popups (plain BaseWindows) call this on focus, since only BrowserWindows raise `browser-window-focus`. */
 export function revealWindowsAwaitingAppActive(): void {
   if (windowsAwaitingAppActive.size === 0) {
     return
@@ -136,12 +136,12 @@ export function revealWindowsAwaitingAppActive(): void {
   windowsAwaitingAppActive.clear()
 }
 
-/** Shows a window an agent opened without activating Orca: now if Orca is in front, else once the user returns to it. */
+/** Shows a window an agent opened without activating EpsilonKit: now if EpsilonKit is in front, else once the user returns to it. */
 export function showWhenAppActive(window: BaseWindow, env: PolicyEnv = process.env): void {
   if (window.isDestroyed() || isWindowlessLaunch(env)) {
     return
   }
-  // Any Orca window counts, including origin-bar popups (plain BaseWindows).
+  // Any EpsilonKit window counts, including origin-bar popups (plain BaseWindows).
   if (BaseWindow.getFocusedWindow()) {
     window.showInactive()
     return

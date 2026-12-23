@@ -3,10 +3,10 @@
 // or a person in the UI still wake the coordinator as before.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
-  createOrcaSessionId,
-  formatOrcaSessionAddress,
-  type OrcaSessionId
-} from '../../../../../shared/agent-session/identity/orca-session-address'
+  createEpsilonKitSessionId,
+  formatEpsilonKitSessionAddress,
+  type EpsilonKitSessionId
+} from '../../../../../shared/agent-session/identity/epsilonkit-session-address'
 import { orchestrationMailNotice } from '../../../../../shared/agent-session/journal/agent-session-message-source'
 import type { AgentJournalMessageItem } from '../../../../../shared/agent-session/journal/agent-session-journal-types'
 import type { WorkerApprovalPayload } from '../../../../../shared/orchestration/approvals/worker-approval-payload'
@@ -27,18 +27,18 @@ import { answerWorkerApproval } from '../../../rpc/methods/orchestration/worker/
 import { approvalReportId, sendWorkerReport } from '../turn-stops/worker-turn-stop-report'
 import { approvalReportId as approvalReportIdKind } from './worker-approval-report'
 
-const COORDINATOR_SESSION = createOrcaSessionId(() => '22222222-2222-4222-8222-222222222222')
-const OTHER_CHAT_SESSION = createOrcaSessionId(() => '33333333-3333-4333-8333-333333333333')
-const COORDINATOR_ADDRESS = formatOrcaSessionAddress(COORDINATOR_SESSION)
-const OTHER_CHAT_ADDRESS = formatOrcaSessionAddress(OTHER_CHAT_SESSION)
+const COORDINATOR_SESSION = createEpsilonKitSessionId(() => '22222222-2222-4222-8222-222222222222')
+const OTHER_CHAT_SESSION = createEpsilonKitSessionId(() => '33333333-3333-4333-8333-333333333333')
+const COORDINATOR_ADDRESS = formatEpsilonKitSessionAddress(COORDINATOR_SESSION)
+const OTHER_CHAT_ADDRESS = formatEpsilonKitSessionAddress(OTHER_CHAT_SESSION)
 const WORKER_HANDLE = 'term_worker_1'
 
-function sessionCaller(sessionId: OrcaSessionId): OrchestrationSessionCaller {
+function sessionCaller(sessionId: EpsilonKitSessionId): OrchestrationSessionCaller {
   return {
-    address: formatOrcaSessionAddress(sessionId),
+    address: formatEpsilonKitSessionAddress(sessionId),
     terminalHandle: null,
     paneKey: null,
-    orcaSessionId: sessionId,
+    epsilonkitSessionId: sessionId,
     sessionId,
     workspaceId: 'repo::/w'
   }
@@ -109,7 +109,7 @@ describe('worker approval close coordinator wake suppression', () => {
       objective: 'verify approval close wake behavior',
       coordinatorHandle: COORDINATOR_ADDRESS,
       coordinatorPaneKey: null,
-      coordinatorOrcaSessionId: COORDINATOR_SESSION
+      coordinatorEpsilonKitSessionId: COORDINATOR_SESSION
     })
     runId = run.id
     runMailbox = `run:${runId}`
@@ -117,7 +117,7 @@ describe('worker approval close coordinator wake suppression', () => {
     dispatchId = db.createDispatchContext({
       taskId,
       assigneeHandle: WORKER_HANDLE,
-      creator: { kind: 'session', orcaSessionId: COORDINATOR_SESSION },
+      creator: { kind: 'session', epsilonkitSessionId: COORDINATOR_SESSION },
       maxDepth: Number.MAX_SAFE_INTEGER
     }).id
     delivery = new OrchestrationStructuredMailboxPointerDelivery({
@@ -127,7 +127,7 @@ describe('worker approval close coordinator wake suppression', () => {
         handle === runMailbox ? { sessionId: COORDINATOR_SESSION, dispatchId: null } : null,
       mailboxEnded: () => false,
       unresolvedCustody: () => 'elsewhere',
-      getCliCommand: () => 'orca',
+      getCliCommand: () => 'epsilonkit',
       senderSnapshot: () => ({ name: 'worker', agent: null }),
       host: chat.host()
     })

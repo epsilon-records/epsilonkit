@@ -1,12 +1,12 @@
 import { expect, it, vi } from 'vitest'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { EpsilonKitRuntimeService } from '../../epsilonkit-runtime'
 import { partialRuntimeStore } from '../../construction/test-context/runtime-store-partial-fixture'
 
 it.each(['measurement', 'released fit', 'queued refit', 'queued release', 'legacy fit', 'hold'])(
   'keeps a newer desktop grid after a pending restore sees %s',
   async (ordering) => {
     vi.useFakeTimers()
-    const runtime = new OrcaRuntimeService(
+    const runtime = new EpsilonKitRuntimeService(
       partialRuntimeStore({ getSettings: () => ({ mobileAutoRestoreFitMs: 5000 }) })
     )
     let size = { cols: 120, rows: 40 }
@@ -81,7 +81,7 @@ it.each(['measurement', 'released fit', 'queued refit', 'queued release', 'legac
 )
 
 it('keeps a committed phone input floor over an older Restore while preserving Desktop width', async () => {
-  const runtime = new OrcaRuntimeService()
+  const runtime = new EpsilonKitRuntimeService()
   let size = { cols: 120, rows: 40 }
   runtime.setPtyController({
     write: () => true,

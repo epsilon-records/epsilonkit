@@ -5,8 +5,9 @@
   "homepage": "https://github.com/stablyai/orca",
   "author": "stablyai",
   "bin": {
-    "epsilonkit": "./config/scripts/development/launch/epsilonkit.mjs",
-    "epsilonkit-dev": "./config/scripts/development/launch/epsilonkit.mjs"
+    "eki": "./config/scripts/development/launch/eki.mjs",
+    "epsilonkit": "./config/scripts/development/launch/eki.mjs",
+    "eki-dev": "./config/scripts/development/launch/eki.mjs"
   },
   "main": "./out/main/index.js",
   "scripts": {
@@ -88,14 +89,14 @@
     "check:node-runtime-pin": "node config/scripts/node-runtime/pin-policy/check-node-runtime-pin.mjs",
     "check:test-file-runners": "node config/scripts/ci/unit-selection/check-test-file-runners.mjs",
     "check:mobile-shared-dependency-versions": "node config/scripts/package-manager/lockfile-contracts/check-mobile-shared-dependency-versions.mjs",
-    "build:orcad": "pnpm run build:packages && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/orcad-distribution/prebuilds/build-orcad-node.mjs",
-    "build:orcad:bun": "pnpm run build:packages && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/orcad-distribution/server-bundle/build-orcad-bun.mjs",
-    "build:orcad:bun-aot": "pnpm run build:packages && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/orcad-distribution/server-bundle/build-orcad-bun.mjs --aot",
+    "build:ekid": "pnpm run build:packages && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/ekid-distribution/prebuilds/build-ekid-node.mjs",
+    "build:ekid:bun": "pnpm run build:packages && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/ekid-distribution/server-bundle/build-ekid-bun.mjs",
+    "build:ekid:bun-aot": "pnpm run build:packages && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/ekid-distribution/server-bundle/build-ekid-bun.mjs --aot",
     "build:cli:bun-aot": "pnpm run build:packages && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/cli-distribution/build-cli-bun-aot.mjs",
     "build:desktop:bun-aot": "pnpm run build:packages && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/desktop-build/build-desktop-bun-aot-runtime.mjs",
-    "build:orcad-template": "pnpm run build:packages && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/orcad-distribution/template/build-orcad-template.mjs",
-    "build:orcad-prebuilds": "pnpm run build:packages && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/orcad-distribution/prebuilds/build-orcad-prebuilds.mjs",
-    "smoke:orcad-terminal": "node config/scripts/native-build/node-addons/ensure-native-runtime.mjs --runtime=node && pnpm run build:orcad && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/runtime-verification/daemon-lifecycle/runtime-serve-terminal-smoke.mjs --target orcad",
+    "build:ekid-template": "pnpm run build:packages && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/ekid-distribution/template/build-ekid-template.mjs",
+    "build:ekid-prebuilds": "pnpm run build:packages && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/ekid-distribution/prebuilds/build-ekid-prebuilds.mjs",
+    "smoke:ekid-terminal": "node config/scripts/native-build/node-addons/ensure-native-runtime.mjs --runtime=node && pnpm run build:ekid && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/runtime-verification/daemon-lifecycle/runtime-serve-terminal-smoke.mjs --target ekid",
     "smoke:serve-terminal": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/runtime-verification/daemon-lifecycle/runtime-serve-terminal-smoke.mjs",
     "check:feature-wall-assets": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/assets/feature-wall/check-feature-wall-assets.mjs",
     "generate:plugin-declarative-runtime": "node config/scripts/plugin-build/declarative-runtime/build-plugin-declarative-runtime.mjs",
@@ -128,7 +129,7 @@
     "ensure:electron-runtime": "node config/scripts/native-build/node-addons/ensure-native-runtime.mjs --runtime=electron",
     "start": "node config/scripts/workspace-package-build/build-workspace-packages.mjs && node config/scripts/native-build/node-addons/ensure-native-runtime.mjs --runtime=electron && node config/scripts/development/launch/run-electron-vite-preview.mjs",
     "setup:epsilonkit": "pnpm install --frozen-lockfile && pnpm run build:cli && pnpm run build:electron-vite && pnpm run verify:built-skills-cli",
-    "dev:epsilonkit": "node config/scripts/development/launch/epsilonkit.mjs --desktop",
+    "dev:epsilonkit": "node config/scripts/development/launch/eki.mjs --desktop",
     "dev": "node config/scripts/workspace-package-build/build-workspace-packages.mjs && node config/scripts/native-build/node-addons/ensure-native-runtime.mjs --runtime=electron && node config/scripts/development/launch/run-electron-vite-dev.mjs",
     "dev-stable-name": "node config/scripts/workspace-package-build/build-workspace-packages.mjs && node config/scripts/native-build/node-addons/ensure-native-runtime.mjs --runtime=electron && node config/scripts/development/launch/run-electron-vite-dev.mjs --stable-name",
     "dev:fresh": "node config/scripts/workspace-package-build/build-workspace-packages.mjs && node config/scripts/development/profile-seeding/dev-fresh-profile.mjs",
@@ -168,7 +169,7 @@
     "audit:translate-helpers": "node config/scripts/localization/reactive-translate/report-translate-helpers.mjs",
     "build:cli": "pnpm run build:packages && node config/scripts/cli-build/build-cli.mjs && pnpm run prepare:cli-output",
     "prepare:cli-output": "node config/scripts/cli-build/verify-cli-bin.mjs --fix-executable --fix-package-json",
-    "test:linux-cli-contract": "node config/scripts/runtime-verification/desktop-transport/run-linux-cli-launch-contract-docker.mjs --appimage dist/orca-linux.AppImage",
+    "test:linux-cli-contract": "node config/scripts/runtime-verification/desktop-transport/run-linux-cli-launch-contract-docker.mjs --appimage dist/epsilonkit-linux.AppImage",
     "test:repro:skills-cli-runtime": "pnpm run build:cli && pnpm run build:electron-vite && pnpm run verify:built-skills-cli",
     "build:electron-vite": "pnpm run build:packages && node config/scripts/desktop-build/execution/run-electron-vite-build.mjs",
     "build:electron-vite:parallel": "pnpm run build:packages && node config/scripts/development/launch/run-electron-vite-targets-in-parallel.mjs",
@@ -433,7 +434,7 @@
     "node": "24"
   },
   "packageManager": "pnpm@12.18.0+sha512.9d7882d5dc82147ecfc4e062aa34834e0ad0296710a1837a1115ae012127d36b7109e321ac1598a1dd0a65597681b1e99917e12ed0d749eae91187943363beb3",
-  "desktopName": "orca-ide.desktop",
+  "desktopName": "epsilonkit-ide.desktop",
   "reactDoctor": {
     "ignore": {
       "overrides": [

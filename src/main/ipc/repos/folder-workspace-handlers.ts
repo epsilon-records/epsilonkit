@@ -7,7 +7,7 @@ import type {
   ArchiveHookSkipped
 } from '../../../shared/worktree/removal/archive-hook-removal-gate'
 import type { FolderWorkspacePathStatusRequest } from '../../../shared/folder-workspaces/folder-workspace-path-status'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { EpsilonKitRuntimeService } from '../../runtime/epsilonkit-runtime'
 import { notifyReposChanged } from './repos-changed-notification'
 import {
   FolderWorkspaceCreateArgs,
@@ -20,7 +20,7 @@ import {
 import {
   visibleFolderWorkspace,
   visibleFolderWorkspaces
-} from '../../persistence/migrating-orcad-catalog/source/catalog/orcad-source-visibility'
+} from '../../persistence/migrating-ekid-catalog/source/catalog/ekid-source-visibility'
 import {
   isLocalWslMoveRow,
   shouldDropWslMoveProjectUpdate
@@ -29,8 +29,8 @@ import {
 export function registerFolderWorkspaceHandlers(
   mainWindow: BrowserWindow | null,
   store: Store,
-  runtime: Pick<OrcaRuntimeService, 'deleteFolderWorkspace' | 'createFolderWorkspace'> &
-    Partial<Pick<OrcaRuntimeService, 'getExistingOrchestrationDb'>>,
+  runtime: Pick<EpsilonKitRuntimeService, 'deleteFolderWorkspace' | 'createFolderWorkspace'> &
+    Partial<Pick<EpsilonKitRuntimeService, 'getExistingOrchestrationDb'>>,
   ipc: IpcHandleRegistrar
 ): void {
   ipc.handle('folderWorkspaces:list', (): FolderWorkspace[] => visibleFolderWorkspaces(store))

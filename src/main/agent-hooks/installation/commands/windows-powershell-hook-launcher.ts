@@ -113,7 +113,7 @@ const mergeReply = (cur: ReplyState, next: string | null, a: string): ReplyState
     ? next
     : false
 
-function isOrcaPowerShellTail(tail: string, agent: string, expected?: ReplyState): boolean {
+function isEpsilonKitPowerShellTail(tail: string, agent: string, expected?: ReplyState): boolean {
   let rest = tail.trim().replace(/^;\s*/, '')
   const out = rest.match(/^Write-Output\s+'((?:[^']|'')*)';\s*/i)
   let tailReply: string | null = out ? out[1].replaceAll("''", "'") : null
@@ -159,7 +159,7 @@ export function isManagedPowerShellScript(
     const norm = p1.replaceAll('\\', '/')
     if (
       p1 !== lit[2].replaceAll("''", "'") ||
-      !isOrcaPowerShellTail(lit[4], deps.agentName, reply)
+      !isEpsilonKitPowerShellTail(lit[4], deps.agentName, reply)
     ) {
       return false
     }
@@ -185,7 +185,7 @@ export function isManagedPowerShellScript(
   return (
     home !== null &&
     deps.scriptNames.has(home[1]) &&
-    isOrcaPowerShellTail(home[2], deps.agentName, reply)
+    isEpsilonKitPowerShellTail(home[2], deps.agentName, reply)
   )
 }
 

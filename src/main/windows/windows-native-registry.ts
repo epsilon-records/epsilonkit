@@ -1,5 +1,5 @@
 import { basename, dirname, isAbsolute, join, relative, sep } from 'node:path'
-import { ORCAD_WINDOWS_REGISTRY_FILENAME } from '../../shared/remote-runtime/orcad-distribution/orcad-artifacts'
+import { EKID_WINDOWS_REGISTRY_FILENAME } from '../../shared/remote-runtime/ekid-distribution/ekid-artifacts'
 import { isBunCompiledExecutable } from '../../shared/runtime/bun-compiled-executable'
 import {
   installSiblingDir,
@@ -37,14 +37,14 @@ type RawWindowsRegistryBinding = {
   getKey?: (root: number, path: string) => (WindowsNativeRegistryValue & { name: string })[] | null
 }
 
-/** The package's own wrapper, for the raw binding an orcad slot stages beside its entry. */
+/** The package's own wrapper, for the raw binding an ekid slot stages beside its entry. */
 export function wrapStagedWindowsRegistry(
   raw: RawWindowsRegistryBinding
 ): WindowsNativeRegistryModule {
   const getKey = raw.getKey
   if (typeof getKey !== 'function' || raw.contractVersion !== WINDOWS_REGISTRY_CONTRACT_VERSION) {
     // A stale binding returns null for unreadable keys, which readers would take as absent.
-    throw Object.assign(new Error(`Stale staged ${ORCAD_WINDOWS_REGISTRY_FILENAME}: rebuild it`), {
+    throw Object.assign(new Error(`Stale staged ${EKID_WINDOWS_REGISTRY_FILENAME}: rebuild it`), {
       code: 'ERR_ORCA_STALE_NATIVE_ADDON'
     })
   }
@@ -74,8 +74,8 @@ function isModuleNotFound(error: unknown): boolean {
 function loadStagedWindowsRegistry(): WindowsNativeRegistryModule | null {
   if (staged === undefined) {
     try {
-      // An orcad slot ships the binding beside its entry, and no node_modules/@orca package.
-      const path = join(installSiblingDir(__dirname), ORCAD_WINDOWS_REGISTRY_FILENAME)
+      // An ekid slot ships the binding beside its entry, and no node_modules/@epsilonkit package.
+      const path = join(installSiblingDir(__dirname), EKID_WINDOWS_REGISTRY_FILENAME)
       staged = { registry: wrapStagedWindowsRegistry(requireFromMain(path)) }
     } catch (error) {
       staged = isModuleNotFound(error) ? { registry: null } : { error }
@@ -146,13 +146,13 @@ export function loadWindowsNativeRegistry(): WindowsNativeRegistryModule {
   if (registry) {
     return registry
   }
-  // Orcad slots always ship the raw binding beside the binary; desktop Bun AOT passes
+  // Ekid slots always ship the raw binding beside the binary; desktop Bun AOT passes
   // ORCA_APP_RESOURCES_PATH so packaged @orca/windows-registry stays pinned inside the app.
   if (
     process.env.ORCA_ORCAD_SLOT_BUNDLE === '1' ||
     (isBunCompiledExecutable() && !appResourcesPathFromEnv())
   ) {
-    throw new Error(`This orcad slot is missing ${ORCAD_WINDOWS_REGISTRY_FILENAME}; reinstall it`)
+    throw new Error(`This ekid slot is missing ${EKID_WINDOWS_REGISTRY_FILENAME}; reinstall it`)
   }
   // Non-Windows installs omit this optional dependency; resolve it only when called.
   if (!packaged) {

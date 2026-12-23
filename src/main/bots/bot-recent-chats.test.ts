@@ -5,7 +5,7 @@ vi.mock('./bot-chat-tree-host', () => ({ readSharedBotChatTreeParts: vi.fn() }))
 
 import { idleHomeRow } from '../../shared/bots/bot-chat-tree-homes'
 import { buildBotChatTree } from '../../shared/bots/bot-chat-tree-model'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { EpsilonKitRuntimeService } from '../runtime/epsilonkit-runtime'
 import { readBotChats } from '../runtime/rpc/methods/bots-chats'
 import { readSharedBotChatTreeParts } from './bot-chat-tree-host'
 import { makeTestBot } from './bot.test-fixture'
@@ -70,7 +70,7 @@ describe('botRecentChatsSection', () => {
 it('keeps readable chats when worker status is missing and distinguishes recovery', async () => {
   const bot = makeTestBot()
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: chat and tree reads are stubbed at the runtime boundary.
-  const runtime = { bots: { list: () => [bot] } } as unknown as OrcaRuntimeService
+  const runtime = { bots: { list: () => [bot] } } as unknown as EpsilonKitRuntimeService
   const row = { ...chat('Updated'), lastAsked: null, home: true, closed: false }
   const read = () => {
     vi.mocked(readBotChats).mockResolvedValueOnce([row])

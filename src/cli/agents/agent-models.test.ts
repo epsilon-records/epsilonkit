@@ -51,7 +51,7 @@ function createClient(
   installedAgents: string[] = LISTING_AGENT_IDS,
   disabledTuiAgents: string[] = ['disabled-agent']
 ) {
-  const client = new RuntimeClient('/tmp/orca-unused', 1_000, null, null)
+  const client = new RuntimeClient('/tmp/epsilonkit-unused', 1_000, null, null)
   const call = vi.spyOn(client, 'call').mockImplementation(async (method, params) => {
     if (method === 'preflight.installedAgents') {
       return {
@@ -95,7 +95,7 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-describe('orca agent models without --agent', () => {
+describe('eki agent models without --agent', () => {
   it('lists models across every enabled installed agent that supports discovery, grouped by agent', async () => {
     const { client, call } = createClient({
       'alpha-agent': {

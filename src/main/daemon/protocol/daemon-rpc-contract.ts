@@ -53,14 +53,14 @@ export type CreateOrAttachRequest = {
     startupNotice?: string
     startupCommandDelivery?: StartupCommandDelivery
     launchAgent?: TuiAgent
-    /** Canonical agent-command classification from main so `orca-terminal-host` enforces exact root-cwd parity. */
+    /** Canonical agent-command classification from main so `epsilonkit-terminal-host` enforces exact root-cwd parity. */
     isRecognizedAgentLaunch?: boolean
     /** Rejects an absent session instead of interpreting mount uncertainty as create permission. */
     attachOnly?: boolean
     /** Preserve the selected shell instead of defaulting to the daemon’s platform fallback. */
     shellOverride?: string
     terminalShellArgs?: string[]
-    /** Orca-generated wrapper startup args for plain shells hosted by `orca-terminal-host`. */
+    /** EpsilonKit-generated wrapper startup args for plain shells hosted by `epsilonkit-terminal-host`. */
     shellStartupArgs?: string[]
     /** Preferred WSL distro for generic `wsl.exe` launches. */
     terminalWindowsWslDistro?: string | null
@@ -195,7 +195,7 @@ export type TerminalBufferActionRequest = {
   }
 }
 
-// Viewers live above the daemon on orcad; focus loss is gated by focusLossReportSupport (v56, some
+// Viewers live above the daemon on ekid; focus loss is gated by focusLossReportSupport (v56, some
 // v55), a repaint request by REPAINT_REQUEST_PROTOCOL_VERSION.
 export type SessionNoticeRequest = {
   id: string

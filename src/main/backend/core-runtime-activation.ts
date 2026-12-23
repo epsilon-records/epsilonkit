@@ -1,58 +1,58 @@
 import type { BackendCoreHost } from './core-runtime'
-import type { OrcadHandle } from '../orcad/serve-startup/orcad-start-contract'
+import type { EkidHandle } from '../ekid/serve-startup/ekid-start-contract'
 import type { BackendCoreProfileShutdown } from './core-profile-shutdown'
 import { prepareBackendDaemon } from './core-daemon-startup'
 import { prepareWorktreeRemovalsForStore } from '../workspaces/removal/worktree-removal-records-load'
 import { worktreeRemovalLifetime } from '../workspaces/removal/worktree-removal-lifetime'
 import { getAppEnvironment } from '../../shared/app-lifecycle/app-environment'
 import {
-  describeOrcadBindExposure,
-  resolveOrcadBindHost
-} from '../../shared/remote-runtime/orcad-lifecycle/orcad-bind-address'
+  describeEkidBindExposure,
+  resolveEkidBindHost
+} from '../../shared/remote-runtime/ekid-lifecycle/ekid-bind-address'
 import {
-  startOrcadAgentSessionRecordStoreOpen,
-  stopOrcadStructuredAgentSessions
-} from '../orcad/host-lifecycle/orcad-lifecycle'
+  startEkidAgentSessionRecordStoreOpen,
+  stopEkidStructuredAgentSessions
+} from '../ekid/host-lifecycle/ekid-lifecycle'
 import type { BackendServiceCleanup } from './service-composition'
 import { closeRemoteServerUpdater } from '../runtime/hosts/management/remote-server-updater'
-import { bindOrcadStopTerminalAdmission } from '../orcad/host-lifecycle/managed-stop/orcad-stop-terminal-admission'
-import { beginOrcadIdleExit } from '../orcad/host-lifecycle/idle-exit/orcad-managed-idle-exit-host'
+import { bindEkidStopTerminalAdmission } from '../ekid/host-lifecycle/managed-stop/ekid-stop-terminal-admission'
+import { beginEkidIdleExit } from '../ekid/host-lifecycle/idle-exit/ekid-managed-idle-exit-host'
 import {
-  orcadSchedulersKeepHostBusy,
-  startOrcadSchedulers
-} from '../orcad/host-runtime/orcad-schedulers'
+  ekidSchedulersKeepHostBusy,
+  startEkidSchedulers
+} from '../ekid/host-runtime/ekid-schedulers'
 import {
   changedAiVaultSearchSettings,
   type AiVaultSearchSettings
 } from '../../shared/ai-vault/search/ai-vault-search-settings'
-import { adoptWslHostLoginEnvironmentLogged } from '../orcad/host-runtime/orcad-wsl-host-login-environment'
-import { createOrcadStartupTimingForHost } from '../orcad/diagnostics/orcad-startup-timing'
-import { restoreOrcadTerminalAuthority } from '../orcad/host-runtime/orcad-restored-terminal-authority'
-import { installOrcadFeatureReadiness } from '../runtime/rpc/startup/orcad-readiness'
+import { adoptWslHostLoginEnvironmentLogged } from '../ekid/host-runtime/ekid-wsl-host-login-environment'
+import { createEkidStartupTimingForHost } from '../ekid/diagnostics/ekid-startup-timing'
+import { restoreEkidTerminalAuthority } from '../ekid/host-runtime/ekid-restored-terminal-authority'
+import { installEkidFeatureReadiness } from '../runtime/rpc/startup/ekid-readiness'
 import { isAgentStatusHooksEnabled } from '../../shared/agent-hook-listener/configuration/agent-status-hooks-setting'
 import {
-  commitOrcadCandidateWithHealth,
-  orcadCandidateUncommitted
-} from '../orcad/host-lifecycle/orcad-supervisor-channel'
-import { installOrcadConnectorHost } from '../orcad/orcad-orca-account'
+  commitEkidCandidateWithHealth,
+  ekidCandidateUncommitted
+} from '../ekid/host-lifecycle/ekid-supervisor-channel'
+import { installEkidConnectorHost } from '../ekid/ekid-epsilonkit-account'
 import {
-  attachOrcadRuntimeServices,
-  installOrcadDaemonProviderRelayRoute,
-  maintainOrcadOrchestrationDbAtQuit,
-  publishOrcadRuntimeGraph,
-  registerOrcadRuntimeShutdownSteps,
-  repairOrcadDuplicatePtyPanes,
-  startOrcadHostSearchAndModels,
-  startOrcadManagedRuntimeReleases
-} from '../orcad/host-runtime/orcad-runtime-attachments'
+  attachEkidRuntimeServices,
+  installEkidDaemonProviderRelayRoute,
+  maintainEkidOrchestrationDbAtQuit,
+  publishEkidRuntimeGraph,
+  registerEkidRuntimeShutdownSteps,
+  repairEkidDuplicatePtyPanes,
+  startEkidHostSearchAndModels,
+  startEkidManagedRuntimeReleases
+} from '../ekid/host-runtime/ekid-runtime-attachments'
 
 export async function activateBackendRuntime(
   host: BackendCoreHost,
   registerCleanup: (cleanup: BackendServiceCleanup) => void,
   profileShutdown: BackendCoreProfileShutdown,
   setObservabilityCleanup: (close: () => Promise<void>) => void
-): Promise<Pick<OrcadHandle, 'readiness'>> {
-  const { time: timed, report } = createOrcadStartupTimingForHost(host.onProgress)
+): Promise<Pick<EkidHandle, 'readiness'>> {
+  const { time: timed, report } = createEkidStartupTimingForHost(host.onProgress)
   // Overlap login-shell probing with imports and store startup.
   const loginEnvironment = adoptWslHostLoginEnvironmentLogged()
   const { ready: daemonStartup } = await prepareBackendDaemon(
@@ -60,29 +60,29 @@ export async function activateBackendRuntime(
     timed,
     registerCleanup
   )
-  const { attachSharedRuntimeHostPorts, bindSharedRuntimeAgentHooks, createSharedOrcaRuntime } =
+  const { attachSharedRuntimeHostPorts, bindSharedRuntimeAgentHooks, createSharedEpsilonKitRuntime } =
     await import('./shared-runtime-construction')
-  const { createOrcadRuntimeRpcServer } = await import('../orcad/host-runtime/orcad-runtime-rpc')
+  const { createEkidRuntimeRpcServer } = await import('../ekid/host-runtime/ekid-runtime-rpc')
   const { registerHeadlessPtyRuntime } = await import('../ipc/pty/register-headless-runtime')
   const { getLocalPtyProvider } = await import('../ipc/pty/provider/registry')
-  const { installOrcadObservability } = await import('../orcad/diagnostics/orcad-observability')
-  setObservabilityCleanup(installOrcadObservability())
+  const { installEkidObservability } = await import('../ekid/diagnostics/ekid-observability')
+  setObservabilityCleanup(installEkidObservability())
   const { ServeReadinessPublisher } = await import('../server/serve-readiness')
   const { servePublishMode } = await import('../server/serve-pairing-readiness')
-  const { buildOrcadServeReadiness } = await import('../orcad/serve-startup/orcad-serve-readiness')
-  const { createOrcadProfileStateStartup } =
-    await import('../orcad/profile-state/orcad-profile-state-startup')
+  const { buildEkidServeReadiness } = await import('../ekid/serve-startup/ekid-serve-readiness')
+  const { createEkidProfileStateStartup } =
+    await import('../ekid/profile-state/ekid-profile-state-startup')
   const { daemonOwnsFreshPersistentPtys, getDaemonProvider } =
     await import('../daemon/providers/lifecycle/daemon-provider-state')
   const { resolveDaemonSessionScrollbackRows } =
     await import('../daemon/sessions/daemon-session-scrollback-window')
-  const { collectOrcadHealth } = await import('../orcad/diagnostics/orcad-health')
+  const { collectEkidHealth } = await import('../ekid/diagnostics/ekid-health')
   const { agentHookServer } = await import('../agent-hooks/server/agent-hook-server')
   await import('../agent-hooks/installation/managed-agent-hook-controls')
   const { installHookStatusSessionTabsRepublish } =
     await import('../agent-hooks/runtime/hook-status-session-tabs-republish')
-  const { startOrcadAgentHookServer, startOrcadManagedAgentHooks, stopOrcadAgentListeners } =
-    await import('../orcad/host-runtime/orcad-managed-agent-hooks')
+  const { startEkidAgentHookServer, startEkidManagedAgentHooks, stopEkidAgentListeners } =
+    await import('../ekid/host-runtime/ekid-managed-agent-hooks')
   const { AgentStatusObservedPaneIdentities, AgentStatusObservedPaneIdentityCapture } =
     await import('../runtime/terminal/identity/agent-status-observed-pane-identity')
 
@@ -97,54 +97,54 @@ export async function activateBackendRuntime(
   // commit while one still reads would rebuild its history caches on this thread.
   let returnFreePagesAtStop: (() => Promise<void>) | undefined
   registerCleanup(({ failed }) => (failed ? undefined : returnFreePagesAtStop?.()))
-  registerCleanup(() => stopOrcadAgentListeners(agentHookServer))
+  registerCleanup(() => stopEkidAgentListeners(agentHookServer))
   registerCleanup(() => uninstallHookStatusRepublish())
   registerCleanup(() => uninstallObservedStatusIdentity())
   registerCleanup(profileShutdown.finalize)
-  registerCleanup(stopOrcadStructuredAgentSessions)
+  registerCleanup(stopEkidStructuredAgentSessions)
   registerCleanup(() => disposeWatcherProcessAndWait())
   // An update's download, staging and collection must not outlive the host that started them.
   registerCleanup(closeRemoteServerUpdater)
-  const { startOrcadDesktopPushService } = await import('../orcad/host-runtime/orcad-desktop-push')
+  const { startEkidDesktopPushService } = await import('../ekid/host-runtime/ekid-desktop-push')
 
   const runtimeUserDataPath = getAppEnvironment().getPath('userData')
   const { startEventLoopDelayProbe } = await import('../diagnostics/event-loop-delay-probe')
-  startEventLoopDelayProbe('orcad', runtimeUserDataPath)
+  startEventLoopDelayProbe('ekid', runtimeUserDataPath)
   await timed('cli-launcher', () => host.prepareCliLauncher()).catch((error: unknown) => {
-    console.warn('[orcad] Could not prepare the profile CLI launcher', error)
+    console.warn('[ekid] Could not prepare the profile CLI launcher', error)
   })
-  const idleExitStartup = beginOrcadIdleExit(runtimeUserDataPath)
-  const { applyOrcadSessionScannerIdleTimeout } =
-    await import('../orcad/host-runtime/orcad-session-scanner-idle')
-  await applyOrcadSessionScannerIdleTimeout()
+  const idleExitStartup = beginEkidIdleExit(runtimeUserDataPath)
+  const { applyEkidSessionScannerIdleTimeout } =
+    await import('../ekid/host-runtime/ekid-session-scanner-idle')
+  await applyEkidSessionScannerIdleTimeout()
   // Initialize sealing before Store load unseals protected settings.
   await timed('secret-store', () => host.prepareSecrets(runtimeUserDataPath))
   const { store: profileStore, authority: profileStateAuthority } = await timed('profile', () =>
-    createOrcadProfileStateStartup(runtimeUserDataPath)
+    createEkidProfileStateStartup(runtimeUserDataPath)
   )
   profileShutdown.store = profileStore
   await host.prepareFirstRunEducation?.(profileStore)
-  installOrcadDaemonProviderRelayRoute(daemonStartup, profileStore)
-  const { installOrcadUsageService } = await import('../orcad/host-runtime/orcad-usage-service')
-  const usageClients = installOrcadUsageService(profileStore, runtimeUserDataPath, registerCleanup)
+  installEkidDaemonProviderRelayRoute(daemonStartup, profileStore)
+  const { installEkidUsageService } = await import('../ekid/host-runtime/ekid-usage-service')
+  const usageClients = installEkidUsageService(profileStore, runtimeUserDataPath, registerCleanup)
   registerCleanup(() => worktreeRemovalLifetime.close())
   await timed('worktree-removals', () => prepareWorktreeRemovalsForStore(profileStore))
   const observedPaneIdentities = new AgentStatusObservedPaneIdentities()
   const observedStatusCapture = new AgentStatusObservedPaneIdentityCapture(observedPaneIdentities)
   uninstallObservedStatusIdentity = observedStatusCapture.subscribe(agentHookServer)
-  const { startOrcadStats } = await import('../orcad/host-runtime/orcad-stats')
-  const stats = startOrcadStats(runtimeUserDataPath, agentHookServer, registerCleanup, profileStore)
-  await startOrcadAgentHookServer(agentHookServer, {
+  const { startEkidStats } = await import('../ekid/host-runtime/ekid-stats')
+  const stats = startEkidStats(runtimeUserDataPath, agentHookServer, registerCleanup, profileStore)
+  await startEkidAgentHookServer(agentHookServer, {
     env: host.agentHookEnv ?? 'production',
     userDataPath: runtimeUserDataPath,
     endpointNamespace: host.agentHookEndpointNamespace,
     statusHooksEnabled: isAgentStatusHooksEnabled(profileStore.getSettings()),
-    holdIngress: orcadCandidateUncommitted()
+    holdIngress: ekidCandidateUncommitted()
   })
 
   // Reconcile, daemon and runtime all consume this environment.
   await timed('login-env-wait', () => loginEnvironment)
-  const managedAgentHooks = startOrcadManagedAgentHooks(
+  const managedAgentHooks = startEkidManagedAgentHooks(
     profileStore,
     (enabled) => agentHookServer.setStatusHooksEnabled(enabled),
     registerCleanup
@@ -154,23 +154,23 @@ export async function activateBackendRuntime(
   const { installLegacyJournalRetirementRelay } =
     await import('../native-chat/agent-session-journal/journal-legacy-retirement-relay')
   registerCleanup(installLegacyJournalRetirementRelay())
-  const chatJournal = await startOrcadAgentSessionRecordStoreOpen(profileStore)
+  const chatJournal = await startEkidAgentSessionRecordStoreOpen(profileStore)
 
   // Install the daemon provider before PTY handlers can route their first call.
   await daemonStartup
 
   // Runtime constructor callbacks use this index only after it is installed.
   let sessionSearch: { apply(settings: AiVaultSearchSettings): void; dispose(): void } | null = null
-  const { orcadCodexAccountHomes } =
-    await import('../orcad/account-launch/orcad-codex-account-homes')
+  const { ekidCodexAccountHomes } =
+    await import('../ekid/account-launch/ekid-codex-account-homes')
   const getSettings = () => profileStore.getSettings()
-  const codexAccountHomes = orcadCodexAccountHomes(getSettings, registerCleanup)
+  const codexAccountHomes = ekidCodexAccountHomes(getSettings, registerCleanup)
 
   // Gates open where each phase finishes today; RPC starts after all of them.
-  const featureReadiness = installOrcadFeatureReadiness()
-  const { createOrcadAccountServices } =
-    await import('../orcad/account-launch/orcad-account-services')
-  const accountLaunch = createOrcadAccountServices({
+  const featureReadiness = installEkidFeatureReadiness()
+  const { createEkidAccountServices } =
+    await import('../ekid/account-launch/ekid-account-services')
+  const accountLaunch = createEkidAccountServices({
     store: profileStore,
     setClaudeStatusLineListener: (listener) =>
       agentHookServer.setClaudeStatusLineListener(listener),
@@ -179,14 +179,14 @@ export async function activateBackendRuntime(
   })
   const { loadAgentSessionClaimSigner } =
     await import('../runtime/agent-session/ownership/agent-session-claim-identity')
-  const { createOrcadPairedEnvironmentOptions } =
-    await import('../orcad/host-runtime/orcad-paired-environment-options')
-  const pairedEnvironments = createOrcadPairedEnvironmentOptions()
+  const { createEkidPairedEnvironmentOptions } =
+    await import('../ekid/host-runtime/ekid-paired-environment-options')
+  const pairedEnvironments = createEkidPairedEnvironmentOptions()
   // A headless host runs its connectors and automations from startup.
   await (await import('../runtime/construction/bot-subsystems-slot')).loadBotSubsystems()
   const getAdditionalCodexHomePaths = (): readonly string[] =>
     codexAccountHomes.listSessionHomes().concat(accountLaunch?.listCodexSessionHomes() ?? [])
-  const { runtime } = createSharedOrcaRuntime({
+  const { runtime } = createSharedEpsilonKitRuntime({
     store: profileStore,
     stats,
     agentSessionClaimSigner: loadAgentSessionClaimSigner(runtimeUserDataPath, runtimeUserDataPath),
@@ -211,10 +211,10 @@ export async function activateBackendRuntime(
       }
     }
   })
-  bindOrcadStopTerminalAdmission(runtime.terminalUpdateAdmission)
+  bindEkidStopTerminalAdmission(runtime.terminalUpdateAdmission)
   profileShutdown.paneGrids = profileShutdown.paintLedger = runtime
   runtime.beginStructuredAgentSessionStartupOpen(chatJournal.maintenanceAfter, chatJournal.open)
-  const relay = await attachOrcadRuntimeServices({
+  const relay = await attachEkidRuntimeServices({
     runtime,
     store: profileStore,
     userDataPath: runtimeUserDataPath,
@@ -222,13 +222,13 @@ export async function activateBackendRuntime(
     attachAccounts: () => accountLaunch?.attachToRuntime(runtime)
   })
   // Restore prior desktop-pushed account selection before automations or CLI launches.
-  const { restoreOrcadHostAccountLaunchEnv } =
-    await import('../orcad/account-launch/orcad-host-account-launch-env-store')
-  restoreOrcadHostAccountLaunchEnv(runtime, runtimeUserDataPath)
+  const { restoreEkidHostAccountLaunchEnv } =
+    await import('../ekid/account-launch/ekid-host-account-launch-env-store')
+  restoreEkidHostAccountLaunchEnv(runtime, runtimeUserDataPath)
   featureReadiness.open('accounts')
-  sessionSearch = await startOrcadHostSearchAndModels(profileStore, runtimeUserDataPath)
+  sessionSearch = await startEkidHostSearchAndModels(profileStore, runtimeUserDataPath)
   featureReadiness.open('sessionSearch')
-  await repairOrcadDuplicatePtyPanes(profileStore, runtime)
+  await repairEkidDuplicatePtyPanes(profileStore, runtime)
 
   // Status changes must republish session.tabs to paired clients.
   const getRuntime = () => runtime
@@ -253,12 +253,12 @@ export async function activateBackendRuntime(
   // Recover browser/orchestration authority before clients attach to the runtime graph.
   attachSharedRuntimeHostPorts(runtime, {})
 
-  await restoreOrcadTerminalAuthority(runtime, timed, featureReadiness)
+  await restoreEkidTerminalAuthority(runtime, timed, featureReadiness)
   runtime.agentTransitions.seedRestoredRows()
   void runtime.sidebarFacts?.reconcileSortStampTiers(getLocalPtyProvider())
 
-  registerOrcadRuntimeShutdownSteps(runtime, profileStore, registerCleanup)
-  returnFreePagesAtStop = () => maintainOrcadOrchestrationDbAtQuit(runtime)
+  registerEkidRuntimeShutdownSteps(runtime, profileStore, registerCleanup)
+  returnFreePagesAtStop = () => maintainEkidOrchestrationDbAtQuit(runtime)
   // Recovery establishes terminal/dispatch identities before fencing observations; replay startup statuses into the resume recorder too.
   const hooks = bindSharedRuntimeAgentHooks(
     runtime,
@@ -267,21 +267,21 @@ export async function activateBackendRuntime(
     observedStatusCapture
   )
   registerCleanup(hooks)
-  await publishOrcadRuntimeGraph(runtime)
+  await publishEkidRuntimeGraph(runtime)
 
-  const connector = await installOrcadConnectorHost(runtime, profileStore, registerCleanup)
+  const connector = await installEkidConnectorHost(runtime, profileStore, registerCleanup)
 
-  const bindHost = resolveOrcadBindHost(host.options.bind)
-  const rpc = createOrcadRuntimeRpcServer(runtime, runtimeUserDataPath, host.options, bindHost)
+  const bindHost = resolveEkidBindHost(host.options.bind)
+  const rpc = createEkidRuntimeRpcServer(runtime, runtimeUserDataPath, host.options, bindHost)
   pairedEnvironments.bindRpc(rpc)
   runtime.setAgentSenderPeerKey(() => rpc.getE2EEPublicKey())
   // Stop RPC before cleanup can tear down writers and runtime state.
   registerCleanup(() => rpc.stop())
   await timed('rpc', () => rpc.start())
   // Nothing below may reach a client until a candidate's supervisor has durably committed it.
-  const collectHealth = await commitOrcadCandidateWithHealth(
+  const collectHealth = await commitEkidCandidateWithHealth(
     () =>
-      collectOrcadHealth(
+      collectEkidHealth(
         getAppEnvironment().getVersion(),
         profileStateAuthority,
         idleExitStartup.previousIdleStop
@@ -307,13 +307,13 @@ export async function activateBackendRuntime(
     .catch((error) => {
       console.warn('[worktrees] Failed to sweep leftover worktree directories:', error)
     })
-  const { automations } = startOrcadSchedulers(runtime, profileStore, usageClients, registerCleanup)
+  const { automations } = startEkidSchedulers(runtime, profileStore, usageClients, registerCleanup)
   connector.connect()
   relay.start(rpc)
-  startOrcadDesktopPushService(runtime, rpc)
-  console.error(`[orcad] ${describeOrcadBindExposure(bindHost)}`)
+  startEkidDesktopPushService(runtime, rpc)
+  console.error(`[ekid] ${describeEkidBindExposure(bindHost)}`)
 
-  const readiness = await buildOrcadServeReadiness({
+  const readiness = await buildEkidServeReadiness({
     options: host.options,
     runtimeId: runtime.getRuntimeId(),
     rpc,
@@ -323,15 +323,15 @@ export async function activateBackendRuntime(
   await new ServeReadinessPublisher().publish(readiness, servePublishMode(host.options))
   // Background chat-journal maintenance, CI-line watches and runtime release reclaim start once this host is serving.
   chatJournal.serving(runtime)
-  await startOrcadManagedRuntimeReleases(runtime)
+  await startEkidManagedRuntimeReleases(runtime)
   report()
   managedAgentHooks.readinessPublished()
 
   await idleExitStartup.start({
     rpc,
     agentStates: () => agentHookServer.getStatusSnapshot(),
-    hasStagedMigration: () => profileStore.hasStagedOrcadMigrationCatalog(),
-    automationsBusy: () => orcadSchedulersKeepHostBusy(runtime, profileStore),
+    hasStagedMigration: () => profileStore.hasStagedEkidMigrationCatalog(),
+    automationsBusy: () => ekidSchedulersKeepHostBusy(runtime, profileStore),
     emulatorsBusy: async () =>
       (await runtime.getEmulatorBridge()?.hasLiveManagedSessions()) ?? false,
     registerCleanup

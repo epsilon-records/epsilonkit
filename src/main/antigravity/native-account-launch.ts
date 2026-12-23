@@ -297,7 +297,7 @@ export async function prepareAntigravityAccountForSpawnOptions(args: {
   return antigravityTerminalAccountNotice(prepared)
 }
 
-// The last agy Orca started on a previous account may have written its login back as it ran.
+// The last agy EpsilonKit started on a previous account may have written its login back as it ran.
 AGY_HOST_SELECTION.onOldLoginsGone(() => {
   void prepareAntigravityAccountForLaunch({
     launchAgent: 'antigravity',

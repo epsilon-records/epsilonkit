@@ -1,4 +1,4 @@
-// The CLI version each model on Orca's list needs, read from Orca's repo at most hourly.
+// The CLI version each model on EpsilonKit's list needs, read from EpsilonKit's repo at most hourly.
 
 import { z } from 'zod'
 import { lazyZodSchema } from '../../shared/schema/lazy-zod-schema'

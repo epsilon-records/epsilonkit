@@ -27,7 +27,7 @@ import { getPosixManagedCommand as getCopilotPosixManagedCommand } from '../../.
 import { quotePosixShell } from '../../../../shared/shell/launch/shell-argument-quoting'
 import { quoteStartupArg } from '../../../../shared/agent-launch/startup/tui-agent-startup-shell'
 
-describe('createManagedCommandMatcher ownership across Orca hook builders', () => {
+describe('createManagedCommandMatcher ownership across EpsilonKit hook builders', () => {
   it('matches Codex POSIX and Windows hook commands and keeps real-home planning idempotent', () => {
     const matchesCodex = createManagedCommandMatcher('codex-hook.sh')
     const posixCommand = buildCodexHookCommand(
@@ -58,7 +58,7 @@ describe('createManagedCommandMatcher ownership across Orca hook builders', () =
       hooks: installed,
       sourcePath: '/Users/dev/.codex/hooks.json',
       material: { events: CODEX_EVENTS, command: posixCommand },
-      isOrcaCommand: matchesCodex,
+      isEpsilonKitCommand: matchesCodex,
       convertOlderForms: false
     })
     expect(settled.kind).toBe('settle')
@@ -79,7 +79,7 @@ describe('createManagedCommandMatcher ownership across Orca hook builders', () =
       hooks: duplicated,
       sourcePath: '/Users/dev/.codex/hooks.json',
       material: { events: CODEX_EVENTS, command: posixCommand },
-      isOrcaCommand: matchesCodex,
+      isEpsilonKitCommand: matchesCodex,
       convertOlderForms: false
     })
     expect(pruned.kind).toBe('prune')
@@ -161,7 +161,7 @@ describe('createManagedCommandMatcher ownership across Orca hook builders', () =
         wrapPosixHookCommand(
           '/Users/dev/.orca/agent-hooks/kiro-hook.sh',
           {},
-          { exitOutsideOrca: true }
+          { exitOutsideEpsilonKit: true }
         )
       )
     ).toBe(true)
@@ -201,7 +201,7 @@ describe('createManagedCommandMatcher ownership across Orca hook builders', () =
     ).toBe(true)
   })
 
-  it('rejects composite or user-modified commands referencing Orca hook scripts', () => {
+  it('rejects composite or user-modified commands referencing EpsilonKit hook scripts', () => {
     const matchesCodex = createManagedCommandMatcher('codex-hook.sh')
     const matchesCursor = createManagedCommandMatcher('cursor-hook.sh')
     const matchesCopilot = createManagedCommandMatcher('copilot-hook.sh')

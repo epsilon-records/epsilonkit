@@ -14,8 +14,8 @@ import {
 import { getSshTargetRegistryStore } from '../../ssh/targets/ssh-target-registry'
 import {
   allowsDirectSshRelay,
-  getManagedOrcadFenceEnvironmentId
-} from '../../../shared/remote-runtime/ssh/managed-orcad-ssh-owner'
+  getManagedEkidFenceEnvironmentId
+} from '../../../shared/remote-runtime/ssh/managed-ekid-ssh-owner'
 import { noteRuntimeEnvironmentConnectRequested } from '../runtime-environments/pairing/runtime-environment-pairing-refusal-registry'
 import {
   decideHostServer,
@@ -42,8 +42,8 @@ import {
   isLegacyRelayBridgeRunning,
   startLegacyRelayBridge
 } from '../../ssh/legacy-relay/bridge/legacy-relay-bridge-loaded'
-import { hasPendingInitialOrcadMigrationForTarget } from '../../persistence/migrating-orcad-catalog/cutover-journals/orcad-migration-cutover-journal'
-import { appUserDataPath } from '../../persistence/migrating-orcad-catalog/source/catalog/orcad-source-visibility'
+import { hasPendingInitialEkidMigrationForTarget } from '../../persistence/migrating-ekid-catalog/cutover-journals/ekid-migration-cutover-journal'
+import { appUserDataPath } from '../../persistence/migrating-ekid-catalog/source/catalog/ekid-source-visibility'
 import {
   getSshHostServerStatus,
   isSshHostKeptForBridgedTerminals
@@ -93,7 +93,7 @@ export async function connectTarget(
   }
   clearSshCredentialDeclined(targetId)
   // Only explicit user connects may lift the re-pair and crash-loop caps.
-  const managedEnvironmentId = getManagedOrcadFenceEnvironmentId(
+  const managedEnvironmentId = getManagedEkidFenceEnvironmentId(
     getSshTargetRegistryStore()?.getTarget(targetId)
   )
   if (managedEnvironmentId) {
@@ -205,13 +205,13 @@ async function doConnect(
   if (automatic && (await isManagedServerRemovalHeld(target))) {
     throw createSshUserDisconnectedError(target.label)
   }
-  // Managed-orcad and provisioning hosts own connectivity through their runtime tunnel; only bridged leases or interrupted migrations may auto-dial SSH (#71865).
+  // Managed-ekid and provisioning hosts own connectivity through their runtime tunnel; only bridged leases or interrupted migrations may auto-dial SSH (#71865).
   if (
     automatic &&
     !quiet &&
     !allowsDirectSshRelay(target) &&
     !hasLegacyRelayBridgedLeases(targetId) &&
-    !hasPendingInitialOrcadMigrationForTarget(appUserDataPath(), targetId)
+    !hasPendingInitialEkidMigrationForTarget(appUserDataPath(), targetId)
   ) {
     throw createSshUserDisconnectedError(target.label)
   }

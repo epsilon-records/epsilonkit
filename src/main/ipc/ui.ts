@@ -21,7 +21,7 @@ import { appWindowList } from '../window/window-list/app-window-list-coordinator
 import type { WindowListUIStore } from '../window/window-list/window-list-metadata'
 import { scheduleRebuildAppMenu } from '../menu/app-menu-rebuild-scheduler'
 import type { Store } from '../persistence/loading-store/store'
-import type { PersistedUIState } from '../../shared/orca-profiles/persisted-ui-state-types'
+import type { PersistedUIState } from '../../shared/epsilonkit-profiles/persisted-ui-state-types'
 import { isFeatureInteractionId } from '../../shared/feature-education/interactions/feature-interactions'
 import { isWslMoveWindowWriteHeld } from '../persistence/moving-wsl-projects/quiescence/wsl-move-window-write-hold'
 import {
@@ -32,10 +32,10 @@ import { registerLazyIpcHandleGroup } from './lazy-ipc-handle-group'
 import { consumePendingNativePaste } from '../window/editing/app-menu-paste-request'
 import { activityMarkRegistryFor } from '../runtime/client/activity-marks/activity-mark-registry'
 import {
-  onCommittedStoreTrustedOrcaHooks,
+  onCommittedStoreTrustedEpsilonKitHooks,
   updateStoreUIWithHookTrust,
-  withCommittedStoreTrustedOrcaHooks
-} from '../runtime/client/mutate-trusted-orca-hooks'
+  withCommittedStoreTrustedEpsilonKitHooks
+} from '../runtime/client/mutate-trusted-epsilonkit-hooks'
 import type { ActivityMarkPatch } from '../../shared/agent-status/activity-marks/activity-mark-patch'
 
 const UI_JIRA_FILTER_IPC_CHANNELS = [
@@ -74,10 +74,10 @@ export function registerUIHandlers(
   options?: { windowUIStore?: SecondaryWindowUIStore }
 ): void {
   const windowUIStore = options?.windowUIStore ?? appWindowList.ui
-  let lastBroadcastUI: PersistedUIState = withCommittedStoreTrustedOrcaHooks(store, store.getUI())
+  let lastBroadcastUI: PersistedUIState = withCommittedStoreTrustedEpsilonKitHooks(store, store.getUI())
 
   const broadcastUI = (rawUI: PersistedUIState): void => {
-    const ui = withCommittedStoreTrustedOrcaHooks(store, rawUI)
+    const ui = withCommittedStoreTrustedEpsilonKitHooks(store, rawUI)
     const previousUI = lastBroadcastUI
     lastBroadcastUI = ui
     // No window reads the phone's folder copy, and each send makes a window rebuild its repo state.
@@ -110,14 +110,14 @@ export function registerUIHandlers(
     }
   }
   store.onUIChanged(broadcastUI)
-  onCommittedStoreTrustedOrcaHooks(store, broadcastUI)
+  onCommittedStoreTrustedEpsilonKitHooks(store, broadcastUI)
 
   registerLazyIpcHandleGroup(UI_JIRA_FILTER_IPC_CHANNELS, async (ipc) => {
     const { registerUiJiraFilterHandlers } = await import('./ui-jira-filters-ipc')
     registerUiJiraFilterHandlers(store, ipc)
   })
   ipcMain.handle('ui:get', (event) => {
-    const sharedUI = withCommittedStoreTrustedOrcaHooks(store, store.getUI())
+    const sharedUI = withCommittedStoreTrustedEpsilonKitHooks(store, store.getUI())
     const senderWindow = windowOfSender(event.sender)
     if (senderWindow && senderWindow.windowKey !== MAIN_WINDOW_KEY) {
       const windowUI = windowUIStore.seed(
@@ -155,7 +155,7 @@ export function registerUIHandlers(
           }
         }
         if (Object.keys(shared).length > 0) {
-          if (shared.trustedOrcaHooks !== undefined) {
+          if (shared.trustedEpsilonKitHooks !== undefined) {
             await updateStoreUIWithHookTrust(store, shared)
           } else {
             store.updateUI(shared)
@@ -163,7 +163,7 @@ export function registerUIHandlers(
         }
         return
       }
-      if (args.trustedOrcaHooks !== undefined) {
+      if (args.trustedEpsilonKitHooks !== undefined) {
         await updateStoreUIWithHookTrust(store, args)
       } else {
         store.updateUI(args)

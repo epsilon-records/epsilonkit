@@ -31,7 +31,7 @@ export type ServeUpdateHandoffState =
     }
 
 export type ServeSupervisorMessage = {
-  type: 'orca:serve-ready'
+  type: 'epsilonkit:serve-ready'
   version: string
   runtimeId: string
 }
@@ -69,7 +69,7 @@ export function parseServeSupervisorMessage(value: unknown): ServeSupervisorMess
   }
   const message = value as Record<string, unknown>
   if (
-    message.type !== 'orca:serve-ready' ||
+    message.type !== 'epsilonkit:serve-ready' ||
     typeof message.version !== 'string' ||
     message.version.length === 0 ||
     typeof message.runtimeId !== 'string' ||

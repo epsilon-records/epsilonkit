@@ -61,7 +61,7 @@ function matchesRendererProfile(profileId: string | null): boolean {
 }
 
 export function useOnboardingSettingsGate(settings: GlobalSettings | null) {
-  const profileId = useAppStoreKey('activeOrcaProfileId')
+  const profileId = useAppStoreKey('activeEpsilonKitProfileId')
   const settingsAvailable = settings !== null
   const telemetry = settings?.telemetry
   const hydratedTreatment =
@@ -81,7 +81,7 @@ export function useOnboardingSettingsGate(settings: GlobalSettings | null) {
     const current = useAppStore.getState()
     return (
       !isTreatment ||
-      (current.settings !== null && matchesRendererProfile(current.activeOrcaProfileId))
+      (current.settings !== null && matchesRendererProfile(current.activeEpsilonKitProfileId))
     )
   }, [isTreatment])
   return { waitingForSettings: isTreatment && !settingsAvailable, canNavigate }

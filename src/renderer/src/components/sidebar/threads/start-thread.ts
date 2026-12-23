@@ -25,12 +25,12 @@ export type ThreadDestination = { id: string; hostId: ExecutionHostId } | null
 
 export function createThreadOwnerChangeCheck(hostId: ExecutionHostId) {
   const host = parseRoutableExecutionHostId(hostId)
-  const profile = useAppStore.getState().activeOrcaProfileId
+  const profile = useAppStore.getState().activeEpsilonKitProfileId
   const registration = () =>
     host?.kind === 'runtime' ? getRuntimeEnvironmentRegistration(host.environmentId) : undefined
   const owner = registration()
   return () =>
-    !host || owner !== registration() || useAppStore.getState().activeOrcaProfileId !== profile
+    !host || owner !== registration() || useAppStore.getState().activeEpsilonKitProfileId !== profile
 }
 
 export async function startThread(

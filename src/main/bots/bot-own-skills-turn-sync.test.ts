@@ -91,7 +91,7 @@ describe('mid-chat own-skill copy sync on Windows Antigravity', () => {
     watchControl.failAttach = false
     watchControl.lastWatcher = null
     previousEnv = getAppEnvironment()
-    root = await mkdtemp(join(tmpdir(), 'orca-bot-own-skills-turn-sync-'))
+    root = await mkdtemp(join(tmpdir(), 'epsilonkit-bot-own-skills-turn-sync-'))
     const userData = join(root, 'userData')
     await mkdir(userData, { recursive: true })
     setAppEnvironment({ ...previousEnv, getPath: () => userData, getAppPath: () => userData })

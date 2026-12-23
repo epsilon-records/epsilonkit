@@ -9,7 +9,7 @@ import {
   type HostProcessEntryKind,
   withLiveHostProcessToken
 } from './host-process-token'
-import { stripInheritedOrcaIdentityEnv } from './inherited-orca-identity-env'
+import { stripInheritedEpsilonKitIdentityEnv } from './inherited-epsilonkit-identity-env'
 
 export type { HostProcessBootstrap, HostProcessEntryKind }
 
@@ -22,9 +22,9 @@ export function withHostProcessBootstrap<T>(
   return withLiveHostProcessToken(entry, env, bootstrap)
 }
 
-export function dropInheritedOrcaIdentityEnv(host: HostProcessBootstrap): void {
+export function dropInheritedEpsilonKitIdentityEnv(host: HostProcessBootstrap): void {
   assertLiveHostProcessBootstrap(host)
-  const stripped = stripInheritedOrcaIdentityEnv(host.env)
+  const stripped = stripInheritedEpsilonKitIdentityEnv(host.env)
   for (const key of Object.keys(host.env)) {
     if (!Object.hasOwn(stripped, key)) {
       delete host.env[key]

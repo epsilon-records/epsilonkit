@@ -24,7 +24,7 @@ export type MainHttpClient = {
     url: string,
     init?: MainHttpFetchInit
   ): Promise<Response>
-  /** Desktop only: fetch using an isolated partition with Orca's proxy + proxy-login policy applied. */
+  /** Desktop only: fetch using an isolated partition with EpsilonKit's proxy + proxy-login policy applied. */
   fetchFromPartition?(
     partition: string,
     url: string,
@@ -87,7 +87,7 @@ export function requirePartitionSession(partition: string, providerLabel: string
   const client = getMainHttpClient()
   if (!client.partitionSession) {
     throw new Error(
-      `${providerLabel} usage from a session cookie needs the Orca desktop app and is not available on this server`
+      `${providerLabel} usage from a session cookie needs the EpsilonKit desktop app and is not available on this server`
     )
   }
   return client.partitionSession(partition)

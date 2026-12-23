@@ -50,25 +50,25 @@ const movedAside = result({
   }
 })
 const putBack = result({
-  'orca-cli': {
-    path: `${SKILLS}/orca-cli`,
+  'eki-cli': {
+    path: `${SKILLS}/eki-cli`,
     kind: 'keep',
     status: 'failed',
     error: 'EXDEV',
     currentConfirmed: true,
     backupRefusal: {
-      path: '/Users/sam/.gemini/skills/orca-cli',
+      path: '/Users/sam/.gemini/skills/eki-cli',
       source: 'in-place',
       onlyNotice: true
     }
   }
 })
 const backups = result({
-  'orca-plan': {
-    path: `${SKILLS}/orca-plan`,
+  'epsilonkit-plan': {
+    path: `${SKILLS}/epsilonkit-plan`,
     kind: 'keep',
     status: 'done',
-    backupPath: `${BACKUPS}/orca-plan-2026-11-24T10-00-00-000Z-1`
+    backupPath: `${BACKUPS}/epsilonkit-plan-2026-11-24T10-00-00-000Z-1`
   },
   orchestration: {
     path: `${SKILLS}/orchestration`,

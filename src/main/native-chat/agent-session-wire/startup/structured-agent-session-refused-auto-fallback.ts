@@ -53,7 +53,7 @@ export async function recordPermissionFallbackNotice(
   }
   try {
     await session.journal.appendItem(
-      { provider: 'orca', clientMessageId },
+      { provider: 'epsilonkit', clientMessageId },
       {
         kind: 'status',
         text,

@@ -23,7 +23,7 @@ vi.mock('../../command-runner/host-routing/local-git-runtime-route', async (impo
 let root: string
 
 beforeEach(() => {
-  root = mkdtempSync(join(tmpdir(), 'orca-dubious-ownership-'))
+  root = mkdtempSync(join(tmpdir(), 'epsilonkit-dubious-ownership-'))
   execFileSync('git', ['init', '--quiet'], { cwd: root })
   // Real Git reports dubious ownership without a second OS user.
   vi.stubEnv('GIT_TEST_ASSUME_DIFFERENT_OWNER', '1')
@@ -93,7 +93,7 @@ it('keeps the .git marker fallback when the folder Git runs in WSL', async () =>
 it('registers the long name when Git fails on a Windows 8.3 short path', async () => {
   vi.mocked(localGitRuntimeDistro).mockReturnValue('Ubuntu')
   // A symlink stands in for the short name; both resolve through realpath.
-  const shortPath = join(mkdtempSync(join(tmpdir(), 'orca-short-name-')), 'ORCA~1')
+  const shortPath = join(mkdtempSync(join(tmpdir(), 'epsilonkit-short-name-')), 'EPSILONKIT~1')
   symlinkSync(root, shortPath, 'junction')
   const platform = Object.getOwnPropertyDescriptor(process, 'platform')!
   Object.defineProperty(process, 'platform', { configurable: true, value: 'win32' })

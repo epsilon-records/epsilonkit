@@ -1,4 +1,4 @@
-// Turns the frames of an Orca Mobile crash report into source files and lines.
+// Turns the frames of an EpsilonKit Mobile crash report into source files and lines.
 // Usage: pnpm mobile:symbolicate <report.txt> [--maps <directory>]
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync } from 'node:fs'
 import { homedir } from 'node:os'
@@ -7,7 +7,7 @@ import { TraceMap, originalPositionFor } from '@jridgewell/trace-mapping'
 import { runProcessSync } from '@orca/process-host'
 import { isDirectInvocation } from '../tool-invocation/script-entry-detection.mjs'
 
-const REPO = 'stablyai/orca'
+const REPO = 'stablyai/epsilonkit'
 // "- error_stack: at fn (script:1:2)" opens a stack; "at fn (script:1:2)" lines continue it.
 const FRAME = /^(\s*(?:- (\w+): )?at )(.*?) \(([^()\s]+):(\d+):(\d+)\)\s*$/
 // A version becomes a release tag and a directory name; nothing else may.
@@ -28,7 +28,7 @@ export function mapsReleaseFor(report) {
       return null
     }
     const tag = `v${desktopVersion}`
-    return { tag, asset: `orca-mobile-page-sourcemaps-${tag}.zip` }
+    return { tag, asset: `epsilonkit-mobile-page-sourcemaps-${tag}.zip` }
   }
   // "0.0.40 (212)": the version names the release, the build the asset.
   const app = /^(\S+) \((\S+)\)$/.exec(field(report, 'App version') ?? '')
@@ -42,7 +42,7 @@ export function mapsReleaseFor(report) {
     return null
   }
   const tag = platform === 'ios' ? `mobile-ios-symbols-v${app[1]}` : `android-v${app[1]}`
-  return { tag, asset: `orca-mobile-${platform}-sourcemaps-${app[1]}-${app[2]}.zip` }
+  return { tag, asset: `epsilonkit-mobile-${platform}-sourcemaps-${app[1]}-${app[2]}.zip` }
 }
 
 function run(program, args) {
@@ -56,7 +56,7 @@ function downloadMaps({ tag, asset }) {
   const directory = join(
     homedir(),
     '.cache',
-    'orca-mobile-sourcemaps',
+    'epsilonkit-mobile-sourcemaps',
     asset.slice(0, -'.zip'.length)
   )
   if (!existsSync(directory)) {

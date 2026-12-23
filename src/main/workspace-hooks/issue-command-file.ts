@@ -1,4 +1,4 @@
-// .orca/issue-command is local; orca.yaml supplies the tracked project default.
+// .orca/issue-command is local; epsilonkit.yaml supplies the tracked project default.
 import { readFileSync, existsSync, mkdirSync, writeFileSync, rmSync } from 'node:fs'
 import { lstat, readFile, realpath, writeFile } from 'node:fs/promises'
 import { isAbsolute, join, relative, sep } from 'node:path'
@@ -65,7 +65,7 @@ async function hasIssueCommandSymlink(repoPath: string): Promise<boolean> {
 }
 
 /** A submodule or nested repo at .orca commits the file in an index the outer ls-files never lists. */
-async function isOrcaDirNestedRepo(repoPath: string): Promise<boolean> {
+async function isEpsilonKitDirNestedRepo(repoPath: string): Promise<boolean> {
   try {
     await lstat(join(repoPath, ORCA_DIR, '.git'))
     return true
@@ -190,7 +190,7 @@ function gitWslDistro(gitOptions: IssueCommandGitOptions): string | undefined {
   }
 }
 
-/** Empty content removes the local override so the shared orca.yaml command applies. */
+/** Empty content removes the local override so the shared epsilonkit.yaml command applies. */
 export async function writeIssueCommand(
   repoPath: string,
   content: string,
@@ -205,12 +205,12 @@ export async function writeIssueCommand(
       return
     }
 
-    const orcaDir = join(repoPath, ORCA_DIR)
-    if (!existsSync(orcaDir)) {
-      mkdirSync(orcaDir, { recursive: true })
+    const epsilonkitDir = join(repoPath, ORCA_DIR)
+    if (!existsSync(epsilonkitDir)) {
+      mkdirSync(epsilonkitDir, { recursive: true })
     }
     if (!(await isIssueCommandIgnoredByGit(repoPath, options))) {
-      ensureOrcaDirIgnored(repoPath)
+      ensureEpsilonKitDirIgnored(repoPath)
     }
     // A partial in-place write would leave a truncated override; swap a complete temp file in instead.
     const written = await replaceLocalFileBytesIfUnchanged(
@@ -234,13 +234,13 @@ async function isIssueCommandUntracked(
   // Never auto-trust a symlinked .orca dir or issue-command file: a tracked symlink fools git ls-files.
   if (
     (await hasIssueCommandSymlink(repoPath)) ||
-    (await isOrcaDirNestedRepo(repoPath)) ||
+    (await isEpsilonKitDirNestedRepo(repoPath)) ||
     !(await isContainedWithinRepo(repoPath, getIssueCommandFilePath(repoPath)))
   ) {
     return false
   }
   try {
-    // icase: macOS/Windows check a committed `.Orca/issue-command` out as this very file.
+    // icase: macOS/Windows check a committed `.EpsilonKit/issue-command` out as this very file.
     const { stdout } = await gitExecFileAsync(
       ['ls-files', '-z', '--', `:(icase,literal)${ORCA_DIR}/${ISSUE_COMMAND_FILENAME}`],
       gitOptionsForWorktree(repoPath, typeof options === 'function' ? options() : options)
@@ -272,7 +272,7 @@ async function isIssueCommandIgnoredByGit(
   }
 }
 
-function ensureOrcaDirIgnored(repoPath: string): void {
+function ensureEpsilonKitDirIgnored(repoPath: string): void {
   const gitignorePath = join(repoPath, '.gitignore')
   try {
     if (existsSync(gitignorePath)) {

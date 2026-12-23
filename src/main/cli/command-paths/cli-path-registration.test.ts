@@ -17,7 +17,7 @@ import { CliInstaller } from '../cli-installer'
 
 describe('Windows CLI PATH registration with quoted entries', () => {
   it('recognizes, avoids duplicating, and removes quoted user PATH entries', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'orca-cli-path-'))
+    const root = mkdtempSync(join(tmpdir(), 'eki-cli-path-'))
     try {
       const localAppData = join(root, 'John Smith', 'Local')
       const resourcesPath = join(localAppData, 'Programs', 'EpsilonKit', 'resources')
@@ -66,24 +66,24 @@ describe('Windows CLI PATH registration with quoted entries', () => {
 })
 
 it.skipIf(process.platform === 'win32')(
-  'isolates the macOS fallback command from Orca',
+  'isolates the macOS fallback command from EpsilonKit',
   async () => {
     const root = mkdtempSync(join(tmpdir(), 'epsilonkit-mac-'))
     try {
       const contents = join(root, 'EpsilonKit.app', 'Contents')
       const resourcesPath = join(contents, 'Resources')
       const bin = join(root, '.local', 'bin')
-      const launcher = join(resourcesPath, 'bin', 'orca')
+      const launcher = join(resourcesPath, 'bin', 'epsilonkit')
       const execPath = join(contents, 'MacOS', 'EpsilonKit')
       for (const dir of [bin, join(resourcesPath, 'bin'), join(contents, 'MacOS')]) {
         mkdirSync(dir, { recursive: true })
       }
-      copyFileSync('resources/darwin/bin/orca', launcher)
+      copyFileSync('resources/darwin/bin/eki', launcher)
       chmodSync(launcher, 0o755)
       writeFileSync(execPath, '#!/bin/sh\ntest -z "$ORCA_SESSION_ID" && echo "$2"\n', {
         mode: 0o755
       })
-      const foreign = join(bin, 'orca')
+      const foreign = join(bin, 'epsilonkit')
       writeFileSync(foreign, '#!/bin/sh\nexit 1\n', { mode: 0o755 })
       const installer = new CliInstaller({
         platform: 'darwin',
@@ -125,7 +125,7 @@ it.skipIf(process.platform === 'win32')(
 
 describe.skipIf(process.platform !== 'linux')('Linux packaged CLI ownership', () => {
   it.each([true, false])(
-    'keeps package and Orca links intact (package link present: %s)',
+    'keeps package and EpsilonKit links intact (package link present: %s)',
     async (managed) => {
       const home = mkdtempSync(join(tmpdir(), 'epsilonkit-package-'))
       try {
@@ -135,16 +135,16 @@ describe.skipIf(process.platform !== 'linux')('Linux packaged CLI ownership', ()
         for (const dir of [bin, local, join(resourcesPath, 'bin')]) {
           mkdirSync(dir, { recursive: true })
         }
-        const launcher = join(resourcesPath, 'bin/epsilonkit')
+        const launcher = join(resourcesPath, 'bin/eki')
         writeFileSync(launcher, '#!/bin/sh\n', { mode: 0o755 })
         const system = join(bin, 'epsilonkit')
         if (managed) {
           symlinkSync(launcher, system)
         }
-        const orca = join(local, 'orca')
-        const ide = join(local, 'orca-ide')
-        symlinkSync('/opt/Orca/resources/bin/orca', orca)
-        symlinkSync('/opt/Orca/resources/bin/orca-ide', ide)
+        const epsilonkit = join(local, 'epsilonkit')
+        const ide = join(local, 'epsilonkit-ide')
+        symlinkSync('/opt/EpsilonKit/resources/bin/eki', epsilonkit)
+        symlinkSync('/opt/EpsilonKit/resources/bin/eki-ide', ide)
         const installer = new CliInstaller({
           platform: 'linux',
           isPackaged: true,
@@ -167,8 +167,8 @@ describe.skipIf(process.platform !== 'linux')('Linux packaged CLI ownership', ()
         })
         expect(readlinkSync(commandPath)).toBe(launcher)
         expect((await installer.remove()).state).toBe(managed ? 'installed' : 'not_installed')
-        expect(readlinkSync(orca)).toBe('/opt/Orca/resources/bin/orca')
-        expect(readlinkSync(ide)).toBe('/opt/Orca/resources/bin/orca-ide')
+        expect(readlinkSync(epsilonkit)).toBe('/opt/EpsilonKit/resources/bin/eki')
+        expect(readlinkSync(ide)).toBe('/opt/EpsilonKit/resources/bin/eki-ide')
       } finally {
         removeTreeSync(home)
       }

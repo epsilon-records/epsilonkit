@@ -1,4 +1,4 @@
-import type { ApnsEnvironment } from '@orca-cloud/push-contract/device-registration-messages'
+import type { ApnsEnvironment } from '@epsilonkit-cloud/push-contract/device-registration-messages'
 import { ApnsAuthenticationToken } from './apns-authentication-token.js'
 import type { ApnsTransport } from './apns-http2-transport.js'
 import type { ApnsCredentials } from '../../config.js'
@@ -38,7 +38,7 @@ export function apnsBody(delivery: PushDelivery): string {
             ...(delivery.sound === false ? {} : { sound: 'default' }),
             'thread-id': delivery.hostFingerprint
           },
-    orca: delivery.orca
+    epsilonkit: delivery.orca
   })
 }
 

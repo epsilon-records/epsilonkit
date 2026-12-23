@@ -31,11 +31,11 @@ async function supportsSelectedNames(
   )
 }
 
-/** `unsupported`: the host answered its status and predates the capability ("Update Orca on
+/** `unsupported`: the host answered its status and predates the capability ("Update EpsilonKit on
  *  the server"). A failed probe is not this; it rejects like any other error. */
 export type BundledSkillPlanResult =
   | { kind: 'plan'; plan: BundledSkillPlan }
-  /** `connect-host`: an SSH host no Orca server serves yet; never planned on this machine. */
+  /** `connect-host`: an SSH host no EpsilonKit server serves yet; never planned on this machine. */
   | { kind: 'unsupported'; reason: BundledSkillUnsupportedReason }
 
 export type BundledSkillUnsupportedReason = 'update-server' | 'connect-host'
@@ -75,7 +75,7 @@ export async function planBundledSkillsOnTarget(
   }
   const plan = await callRuntimeRpc<BundledSkillPlan>(
     pairing.target,
-    'skills.planBundledOrca',
+    'skills.planBundledEpsilonKit',
     request,
     { timeoutMs: BUNDLED_SKILL_PLAN_TIMEOUT_MS }
   )
@@ -101,11 +101,11 @@ export async function executeBundledSkillsOnTarget(
   }
   const pairing = captureRuntimeTargetPairing(target)
   if (!(await supportsSelectedNames(target.environmentId, request.names))) {
-    throw new Error('Update Orca on the server to install renamed Orca skills.')
+    throw new Error('Update EpsilonKit on the server to install renamed EpsilonKit skills.')
   }
   return callRuntimeRpc<BundledSkillInstallResult>(
     pairing.target,
-    'skills.executeBundledOrca',
+    'skills.executeBundledEpsilonKit',
     { planDigest, request },
     { timeoutMs: BUNDLED_SKILL_EXECUTE_TIMEOUT_MS, beforeSend }
   )
@@ -137,7 +137,7 @@ export async function autoUpdateBundledSkillsOnTarget(
   }
   return callRuntimeRpc<BundledSkillInstallResult>(
     { kind: 'environment', environmentId: target.environmentId },
-    'skills.autoUpdateBundledOrca',
+    'skills.autoUpdateBundledEpsilonKit',
     request,
     {
       timeoutMs: BUNDLED_SKILL_EXECUTE_TIMEOUT_MS,

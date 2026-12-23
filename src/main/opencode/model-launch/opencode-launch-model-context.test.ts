@@ -19,7 +19,7 @@ vi.mock('../../provider-process/provider-process-supervisor', async (importOrigi
 
 describe.skipIf(process.platform === 'win32')('probeOpenCodeLaunchModelContext', () => {
   it('re-polls /api/agent past an empty background-load reply until the primary agent appears', async () => {
-    const directory = mkdtempSync(join(tmpdir(), 'orca-opencode-probe-'))
+    const directory = mkdtempSync(join(tmpdir(), 'epsilonkit-opencode-probe-'))
     let requests = 0
     const server = createServer((_req, res) => {
       const data = ++requests > 1 ? [{ id: 'build', mode: 'primary' }] : []

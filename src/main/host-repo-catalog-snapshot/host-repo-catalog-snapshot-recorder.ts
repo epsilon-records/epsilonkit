@@ -10,7 +10,7 @@ import {
 import type { RuntimeRpcResponse } from '../../shared/remote-runtime/rpc/runtime-rpc-envelope'
 import {
   isWslHostRuntimeEnvironment,
-  type OrcadDeploymentLink
+  type EkidDeploymentLink
 } from '../../shared/remote-runtime/host-catalog/runtime-environments'
 
 export type HostRepoCatalogSnapshotStore = {
@@ -18,7 +18,7 @@ export type HostRepoCatalogSnapshotStore = {
   setHostRepoCatalogSnapshot(environmentId: string, snapshot: HostRepoCatalogSnapshot | null): void
 }
 
-type SavedEnvironment = { id: string; orcadDeployment?: OrcadDeploymentLink | null }
+type SavedEnvironment = { id: string; ekidDeployment?: EkidDeploymentLink | null }
 
 // An unchanged answer refreshes its stamp at most this often, so catalog polls don't each save.
 const ANSWER_STAMP_REFRESH_MS = 24 * 60 * 60 * 1000
@@ -42,7 +42,7 @@ export function recordHostRepoCatalogAnswer(
   const stamp = (previous: HostCatalogAnswerStamp | undefined, sameList: boolean) => {
     const next = {
       runtimeId: response._meta.runtimeId,
-      distroId: environment.orcadDeployment.distroId ?? null,
+      distroId: environment.ekidDeployment.distroId ?? null,
       at: now().toISOString()
     }
     const fresh =

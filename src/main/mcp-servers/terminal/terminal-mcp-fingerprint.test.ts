@@ -24,7 +24,7 @@ beforeEach(() => {
     decryptString: (cipher) => cipher.toString('utf8'),
     describeProtectionGap: () => null
   })
-  const launcher = join(root, 'orca')
+  const launcher = join(root, 'epsilonkit')
   writeFileSync(launcher, '#!/bin/sh\n')
   setAppEnvironment({
     getPath: () => root,

@@ -3,15 +3,15 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { formatBotConnectors } from '../../../../shared/bots/bot-connectors-view'
-import { ORCA_CLOUD_LARK_CONNECTOR_FLAG } from '../../../../shared/orca-profiles/orca-cloud-capabilities'
-import { createDefaultLocalOrcaProfile } from '../../../../shared/orca-profiles/orca-profiles'
+import { ORCA_CLOUD_LARK_CONNECTOR_FLAG } from '../../../../shared/epsilonkit-profiles/epsilonkit-cloud-capabilities'
+import { createDefaultLocalEpsilonKitProfile } from '../../../../shared/epsilonkit-profiles/epsilonkit-profiles'
 import { ConnectorCloud } from '../../../connector-cloud/connector-cloud'
 import { hostNeedsConnector } from '../../../connector-cloud/connector-connection-need'
 import type { ConnectorMachine } from '../../../connector-cloud/connector-machine'
 import {
   initializeActiveTeamProfile,
   observeActiveTeamSession
-} from '../../../orca-profiles/cloud-auth/active-team-capabilities'
+} from '../../../epsilonkit-profiles/cloud-auth/active-team-capabilities'
 import type { RpcContext } from '../core'
 import { BOT_CONNECTORS_METHOD } from './bots-connectors'
 import { registerLocalChatActions } from '../../../local-connectors/chat-actions'
@@ -46,7 +46,7 @@ async function connectorsText(
   const bots = [
     { name: 'Ada', folderWorkspaceId: 'ada', slack: null, linear: null, github: linked ? {} : null }
   ]
-  const userDataPath = mkdtempSync(join(tmpdir(), 'orca-bot-connectors-'))
+  const userDataPath = mkdtempSync(join(tmpdir(), 'epsilonkit-bot-connectors-'))
   onTestFinished(() => rmSync(userDataPath, { recursive: true, force: true }))
   const machine = {
     wantsConnection: () => hostNeedsConnector(bots, []),
@@ -88,31 +88,31 @@ afterEach(() => {
   vi.useRealTimers()
 })
 
-describe('orca bot connectors', () => {
+describe('eki bot connectors', () => {
   it.each([
     {
       state: 'a signed-in host with no linked bots',
       account: 'owner',
       linked: false,
-      note: 'No bot on this host is connected to Slack, Linear, or GitHub yet. Run `orca bot connectors --offer <slack|linear|github>` to link one.'
+      note: 'No bot on this host is connected to Slack, Linear, or GitHub yet. Run `eki bot connectors --offer <slack|linear|github>` to link one.'
     },
     {
       state: 'a signed-out host',
       account: null,
       linked: false,
-      note: "This computer isn't signed in to Orca Cloud: sign in to Orca Cloud on this computer, then try again."
+      note: "This computer isn't signed in to EpsilonKit Cloud: sign in to EpsilonKit Cloud on this computer, then try again."
     },
     {
       state: 'a linked bot waiting for a connection',
       account: 'owner',
       linked: true,
-      note: "Orca isn't connected to Orca Cloud: sign in to Orca Cloud and connect a bot to Slack, Linear or GitHub, then try again."
+      note: "EpsilonKit isn't connected to EpsilonKit Cloud: sign in to EpsilonKit Cloud and connect a bot to Slack, Linear or GitHub, then try again."
     }
   ])('explains missing workspace refs on $state', async ({ account, linked, note }) => {
     expect((await connectorsText(false, account, linked)).split('\n').at(-1)).toBe(note)
   })
 
-  it('names the computer gh is signed out on, unless it is the one with Orca open', async () => {
+  it('names the computer gh is signed out on, unless it is the one with EpsilonKit open', async () => {
     expect(await gitHubLine(true)).toBe(
       'GitHub: `gh`, as your owner. gh is signed out on m4-air. Ask your owner to run `gh auth login` on m4-air.'
     )
@@ -130,17 +130,17 @@ describe('orca bot connectors', () => {
       stderr: ''
     })
     expect(await gitHubLine(false)).toBe(
-      "GitHub: `gh`, as your owner. Orca couldn't read gh's sign-in on this computer; `gh auth status` shows it."
+      "GitHub: `gh`, as your owner. EpsilonKit couldn't read gh's sign-in on this computer; `gh auth status` shows it."
     )
   })
 
-  it('merges local chat apps and workspaces even when Orca Cloud is signed out', async () => {
+  it('merges local chat apps and workspaces even when EpsilonKit Cloud is signed out', async () => {
     const unregister = registerLocalChatActions({
       source: 'lark',
       places: async () => [{ source: 'lark', ref: 'lark:cli_1:workspace', label: 'Acme Corp' }],
       capabilities: async () => ({
         source: 'lark',
-        tool: 'orca lark',
+        tool: 'epsilonkit lark',
         actsAs: 'bot',
         available: true,
         verbs: ['find', 'read', 'post'],
@@ -159,7 +159,7 @@ describe('orca bot connectors', () => {
       github: null,
       larkApps: [{ appId: 'cli_1', region: 'feishu' as const, tenantName: 'Acme Corp' }]
     }
-    const userDataPath = mkdtempSync(join(tmpdir(), 'orca-bot-connectors-local-'))
+    const userDataPath = mkdtempSync(join(tmpdir(), 'epsilonkit-bot-connectors-local-'))
     onTestFinished(() => rmSync(userDataPath, { recursive: true, force: true }))
     const machine = {
       wantsConnection: () => false,
@@ -200,9 +200,9 @@ describe('orca bot connectors', () => {
 
     const view = await BOT_CONNECTORS_METHOD.handler({ callerSessionId: 'chat-1' }, context)
     const text = formatBotConnectors(view)
-    expect(text).toContain('Feishu / Lark: `orca lark`, as Scout. Connected.')
+    expect(text).toContain('Feishu / Lark: `epsilonkit lark`, as Scout. Connected.')
     expect(text).toContain('Actions: find, read, post · read: group read needs permission')
-    expect(text).toContain('iMessage: `orca bot post --to owner`, as your owner. Signed in.')
+    expect(text).toContain('iMessage: `eki bot post --to owner`, as your owner. Signed in.')
     expect(text).toContain('Other chat places (not for automations):')
     expect(text).toContain('lark:cli_1:workspace  lark: Acme Corp')
     expect(text).toContain('imessage:gen_1:workspace  imessage: Owner DM')
@@ -218,9 +218,9 @@ describe('orca bot connectors', () => {
       email: 'off@example.test',
       linkedAt: 1
     }
-    const profile = { ...createDefaultLocalOrcaProfile(1), cloud: identity }
-    initializeActiveTeamProfile('/orca', profile)
-    observeActiveTeamSession('/orca', profile.id, {
+    const profile = { ...createDefaultLocalEpsilonKitProfile(1), cloud: identity }
+    initializeActiveTeamProfile('/epsilonkit', profile)
+    observeActiveTeamSession('/epsilonkit', profile.id, {
       accessToken: 'tok',
       refreshToken: 'ref',
       expiresAt: 2,
@@ -230,7 +230,7 @@ describe('orca bot connectors', () => {
     const prevTg = process.env.ORCA_TELEGRAM_CONNECTOR
     process.env.ORCA_TELEGRAM_CONNECTOR = '0'
     onTestFinished(() => {
-      observeActiveTeamSession('/orca', profile.id, undefined)
+      observeActiveTeamSession('/epsilonkit', profile.id, undefined)
       if (prevTg === undefined) {
         delete process.env.ORCA_TELEGRAM_CONNECTOR
       } else {
@@ -248,7 +248,7 @@ describe('orca bot connectors', () => {
       larkApps: [{ appId: 'cli_1', region: 'feishu' as const, tenantName: 'Acme Corp' }],
       telegramBots: [{ telegramBotId: '8192', botUsername: 'scout_bot' }]
     }
-    const userDataPath = mkdtempSync(join(tmpdir(), 'orca-bot-connectors-off-'))
+    const userDataPath = mkdtempSync(join(tmpdir(), 'epsilonkit-bot-connectors-off-'))
     onTestFinished(() => rmSync(userDataPath, { recursive: true, force: true }))
     const machine = {
       wantsConnection: () => false,
@@ -283,10 +283,10 @@ describe('orca bot connectors', () => {
       await BOT_CONNECTORS_METHOD.handler({ callerSessionId: 'chat-1' }, context)
     )
     expect(text).toContain(
-      'Feishu / Lark: `orca bot reply`, as Scout. Not connected. Feishu / Lark is turned off for this account.'
+      'Feishu / Lark: `eki bot reply`, as Scout. Not connected. Feishu / Lark is turned off for this account.'
     )
     expect(text).toContain(
-      'Telegram: `orca bot reply`, as Scout. Not connected. Telegram is turned off on this host.'
+      'Telegram: `eki bot reply`, as Scout. Not connected. Telegram is turned off on this host.'
     )
     expect(text).toContain('Other chat places (not for automations):')
     expect(text).toContain('lark:cli_1:workspace  lark: Acme Corp')

@@ -31,7 +31,7 @@ minimumReleaseAgeExclude:
   - '@tsrs/linux-x64-musl@7.1.0'
   - '@tsrs/win32-arm64@7.1.0'
   - '@tsrs/win32-x64@7.1.0'
-  # Official Bun 1.5.0 release (AOT compiler + runtime parity with desktop orca-runtime).
+  # Official Bun 1.5.0 release (AOT compiler + runtime parity with desktop epsilonkit-runtime).
   - 'bun@1.5.0'
   - '@oven/bun-darwin-aarch64@1.5.0'
   - '@oven/bun-darwin-x64@1.5.0'
@@ -51,7 +51,7 @@ shamefullyHoist: true
 # allowlisted entries.
 pnpmfile: config/pnpmfile.cjs
 
-# Orca resolves the user’s Claude CLI via pathToClaudeCodeExecutable; exclude SDK’s ~95 MB/platform
+# EpsilonKit resolves the user’s Claude CLI via pathToClaudeCodeExecutable; exclude SDK’s ~95 MB/platform
 # bundled CLIs so that override stays mandatory.
 ignoredOptionalDependencies:
   - '@anthropic-ai/claude-agent-sdk-darwin-arm64'

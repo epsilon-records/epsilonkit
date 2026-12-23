@@ -23,15 +23,15 @@ afterEach(() => {
 })
 
 it('keeps serve windows main-owned even with backend ownership requested', () => {
-  expect(sharedPreloadWindowArguments()).toContain('--orca-desktop-core-owner=backend')
+  expect(sharedPreloadWindowArguments()).toContain('--epsilonkit-desktop-core-owner=backend')
   mainProcessState.isServeMode = true
-  expect(sharedPreloadWindowArguments()).not.toContain('--orca-desktop-core-owner=backend')
+  expect(sharedPreloadWindowArguments()).not.toContain('--epsilonkit-desktop-core-owner=backend')
 })
 
 it('passes the Bun AOT active preload argument only when the session booted on Bun AOT', () => {
   vi.stubEnv(ORCA_DISABLE_BUN_AOT_RUNTIME_ENV, '')
   vi.stubEnv(ORCA_DESKTOP_BUN_AOT_RUNTIME_ENV, '')
   expect(sharedPreloadWindowArguments()).not.toContain(BUN_AOT_RUNTIME_ACTIVE_ARGUMENT)
-  setInstalledBunAotRuntimePath('/opt/orca/orca-runtime')
+  setInstalledBunAotRuntimePath('/opt/epsilonkit/epsilonkit-runtime')
   expect(sharedPreloadWindowArguments()).toContain(BUN_AOT_RUNTIME_ACTIVE_ARGUMENT)
 })

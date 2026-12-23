@@ -490,9 +490,9 @@ describe('desktop Store guard when backend owns core', () => {
         await import('../../persistence/profile-state/startup/profile-state-startup-authority')
       await expect(
         createProfileStateStoreForStartup({
-          userDataPath: '/tmp/orca-unused-guard-test',
-          dataFile: '/tmp/orca-unused-guard-test/data.json',
-          databaseFile: '/tmp/orca-unused-guard-test/profile-state.db',
+          userDataPath: '/tmp/epsilonkit-unused-guard-test',
+          dataFile: '/tmp/epsilonkit-unused-guard-test/data.json',
+          databaseFile: '/tmp/epsilonkit-unused-guard-test/profile-state.db',
           profileId: 'default',
           runtime: 'desktop',
           storageAuthority: 'desktop'

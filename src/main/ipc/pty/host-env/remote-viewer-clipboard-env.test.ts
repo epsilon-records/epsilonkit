@@ -172,7 +172,7 @@ describe('host-local remote viewer clipboard env (#74772)', () => {
   })
 
   it('detects persisted paired remote clients asynchronously before DeviceRegistry loads and adopts external revocations', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-paired-clip-74772-'))
+    const dir = mkdtempSync(join(tmpdir(), 'epsilonkit-paired-clip-74772-'))
     try {
       expect(await hasPersistedPairedRemoteClients(dir)).toBe(false)
 
@@ -220,7 +220,7 @@ describe('host-local remote viewer clipboard env (#74772)', () => {
         shellPath: '/bin/bash',
         inheritedEnv: {}
       })
-      const dir = mkdtempSync(join(tmpdir(), 'orca-codex-clip-74772-'))
+      const dir = mkdtempSync(join(tmpdir(), 'epsilonkit-codex-clip-74772-'))
       try {
         const fakeCodex = join(dir, 'codex')
         writeFileSync(

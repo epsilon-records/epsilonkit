@@ -42,7 +42,7 @@ describe('launchWatcherChild Rust sidecar fallback latch', () => {
     spawnMock.mockReset()
     forkMock.mockReset()
     resetRustSidecarStateForTest()
-    process.env.ORCA_SIDECAR_BIN = '/fake/orca-sidecar'
+    process.env.ORCA_SIDECAR_BIN = '/fake/epsilonkit-sidecar'
     delete process.env.ORCA_USE_RUST_WATCHER
   })
 

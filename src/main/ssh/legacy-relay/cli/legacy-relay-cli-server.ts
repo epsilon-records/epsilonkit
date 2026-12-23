@@ -1,5 +1,5 @@
 /**
- * Serves the `orca orchestration` commands a relay-era terminal still runs, on this desktop's
+ * Serves the `eki orchestration` commands a relay-era terminal still runs, on this desktop's
  * runtime, where that terminal's Dispatch and Run records live.
  * COMPAT(legacy-relay-bridge): revisit 2027-01-15.
  *
@@ -10,7 +10,7 @@
 import { createHash, randomUUID } from 'node:crypto'
 import { ORCHESTRATION_CONTRACT_VERSION } from '../../../../shared/orchestration/orchestration-runtime-capabilities'
 import { DESKTOP_BROWSER_BRIDGE_SETTING_LABEL } from '../../../../shared/browser/client-hosting/desktop-browser-bridge-protocol'
-import type { OrcaRuntimeService } from '../../../runtime/orca-runtime'
+import type { EpsilonKitRuntimeService } from '../../../runtime/epsilonkit-runtime'
 import type { RpcResponse } from '../../../runtime/rpc/core'
 import {
   assertLegacyRelayCliScope,
@@ -52,21 +52,21 @@ const COMMANDS: ReadonlySet<string> = new Set(
 )
 
 export const LEGACY_RELAY_CLI_CONTROL_OFF =
-  'This terminal was started by an older version of Orca. Its orca orchestration commands reach ' +
+  'This terminal was started by an older version of EpsilonKit. Its eki orchestration commands reach ' +
   `this desktop only when "${DESKTOP_BROWSER_BRIDGE_SETTING_LABEL}" is on for this host in ` +
   'Settings > SSH. Otherwise, run them in a new terminal on this host.'
 
 export const LEGACY_RELAY_CLI_UNSUPPORTED =
-  'This terminal was started by an older version of Orca, so only orca orchestration check, ' +
-  'inbox, send, ask and reply work in it. Run other orca commands in a new terminal on this host.'
+  'This terminal was started by an older version of EpsilonKit, so only eki orchestration check, ' +
+  'inbox, send, ask and reply work in it. Run other epsilonkit commands in a new terminal on this host.'
 
 const LEGACY_RELAY_CLI_HELP =
-  'This terminal was started by an older version of Orca. It runs orca orchestration check, ' +
-  'inbox, send, ask and reply; open a new terminal on this host for full orca help.'
+  'This terminal was started by an older version of EpsilonKit. It runs eki orchestration check, ' +
+  'inbox, send, ask and reply; open a new terminal on this host for full eki help.'
 
 type LegacyRelayCliServerDeps = {
   targetId: string
-  runtime: () => OrcaRuntimeService | null
+  runtime: () => EpsilonKitRuntimeService | null
   /** The per-host switch, read on every call so turning it off applies to the next command. */
   remoteCliControl: () => boolean
   livePane: (paneKey: string) => LegacyRelayLivePane | null
@@ -103,7 +103,7 @@ function buildCall(
           types: flag('types'),
           format: has('format') ? true : undefined,
           inject: has('inject') ? true : undefined,
-          compatibilityCliCommand: 'orca',
+          compatibilityCliCommand: 'epsilonkit',
           run: flag('run'),
           ack: flag('ack'),
           wait: has('wait') ? true : undefined,
@@ -142,7 +142,7 @@ function buildCall(
           resume: flag('resume'),
           options: flag('options'),
           timeoutMs: cappedWait(numberFlag(flags, 'timeout-ms')),
-          compatibilityCliCommand: 'orca'
+          compatibilityCliCommand: 'epsilonkit'
         }
       }
     case 'orchestration reply':
@@ -168,7 +168,7 @@ function callerFingerprint(targetId: string, env: Record<string, string>): strin
 }
 
 type Invocation = {
-  runtime: OrcaRuntimeService
+  runtime: EpsilonKitRuntimeService
   caller: LegacyRelayCliCaller
   env: Record<string, string>
   fingerprint: string

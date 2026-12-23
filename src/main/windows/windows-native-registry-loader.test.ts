@@ -81,7 +81,7 @@ describe('loading the Windows registry binding', () => {
     expect(packageCalls()).toHaveLength(0)
   })
 
-  it('fails closed in an orcad slot missing its binding, never searching parent node_modules', async () => {
+  it('fails closed in an ekid slot missing its binding, never searching parent node_modules', async () => {
     vi.stubEnv('ORCA_ORCAD_SLOT_BUNDLE', '1')
     requireAnswers(() => {
       throw codeError('MODULE_NOT_FOUND')
@@ -91,7 +91,7 @@ describe('loading the Windows registry binding', () => {
     expect(packageCalls()).toHaveLength(0)
   })
 
-  it('fails closed in a standalone Bun orcad, whose main exe has no bundle define', async () => {
+  it('fails closed in a standalone Bun ekid, whose main exe has no bundle define', async () => {
     bun.compiled = true
     requireAnswers(() => {
       throw codeError('MODULE_NOT_FOUND')

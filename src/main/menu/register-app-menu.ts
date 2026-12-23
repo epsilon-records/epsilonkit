@@ -103,7 +103,7 @@ function buildAndApplyMenu(options: RegisterAppMenuOptions): void {
   }
 
   const featureTourItem: Electron.MenuItemConstructorOptions = {
-    label: translateMain('menu.exploreOrca', 'Explore EpsilonKit'),
+    label: translateMain('menu.exploreEpsilonKit', 'Explore EpsilonKit'),
     click: (_menuItem, window) => onOpenFeatureTour(window)
   }
 
@@ -159,7 +159,7 @@ function buildAndApplyMenu(options: RegisterAppMenuOptions): void {
         label: translateMain('menu.paste', 'Paste'),
         accelerator: 'CmdOrCtrl+V',
         click: () => {
-          // Electron paste cannot resolve ownership among Orca terminal/chat surfaces.
+          // Electron paste cannot resolve ownership among EpsilonKit terminal/chat surfaces.
           const focusedWindow = BrowserWindow.getFocusedWindow()
           if (focusedWindow) {
             // Focused DevTools must own paste over the renderer's last-focused terminal (#16285).

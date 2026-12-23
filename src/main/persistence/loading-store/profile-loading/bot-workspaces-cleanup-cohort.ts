@@ -1,4 +1,4 @@
-import type { PersistedState } from '../../../../shared/orca-profiles/persisted-state-types'
+import type { PersistedState } from '../../../../shared/epsilonkit-profiles/persisted-state-types'
 import { normalizeWorkspaceCleanupRules } from '../../../../shared/workspace-cleanup/workspace-cleanup-policy'
 import type { StoreRuntimeState } from '../store-runtime-state'
 import { isTelemetryOnlyProfile } from './new-profile-cohort-seeds'

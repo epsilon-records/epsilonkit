@@ -1,22 +1,22 @@
 import { BOT_ITEM_MAIL_SENDER } from '../../bots/bot-item-mail-sender'
 
-export const AUTOMATION_RUN_OWNER_NOTICE_SENDER = 'orca:automations'
-export const BOT_SIDE_CHAT_NOTICE_SENDER = 'orca:side-chat'
+export const AUTOMATION_RUN_OWNER_NOTICE_SENDER = 'epsilonkit:automations'
+export const BOT_SIDE_CHAT_NOTICE_SENDER = 'epsilonkit:side-chat'
 
-/** Orca's own sender for a chat worker's background-task wake: not the coordinator, and no new work. */
-export const BACKGROUND_WAKE_SENDER = 'orca:background-tasks'
+/** EpsilonKit's own sender for a chat worker's background-task wake: not the coordinator, and no new work. */
+export const BACKGROUND_WAKE_SENDER = 'epsilonkit:background-tasks'
 
-/** A background job's exit wake: Orca's sender, or the `orca-bg-wake` helper's name for it. */
+/** A background job's exit wake: EpsilonKit's sender, or the `epsilonkit-bg-wake` helper's name for it. */
 export function isBackgroundWakeSender(from: string | undefined): boolean {
-  return from === BACKGROUND_WAKE_SENDER || from === 'orca-bg-wake'
+  return from === BACKGROUND_WAKE_SENDER || from === 'epsilonkit-bg-wake'
 }
 
-/** The name a send is stored under: both names of a background-task wake become Orca's one sender. */
+/** The name a send is stored under: both names of a background-task wake become EpsilonKit's one sender. */
 export function storedSenderName(from: string | undefined): string | undefined {
   return isBackgroundWakeSender(from) ? BACKGROUND_WAKE_SENDER : from
 }
 
-/** Whether mail from this sender gets a `[Reply: ...]` line: Orca's own system senders take no reply. */
+/** Whether mail from this sender gets a `[Reply: ...]` line: EpsilonKit's own system senders take no reply. */
 export function offersReplyHint(from: string | undefined): boolean {
   return (
     from !== BOT_ITEM_MAIL_SENDER &&

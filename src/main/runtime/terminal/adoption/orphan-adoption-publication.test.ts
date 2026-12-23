@@ -3,8 +3,8 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, expect, it } from 'vitest'
 
-import { OrcaRuntimeService } from '../../orca-runtime'
-import { getDefaultWorkspaceSession } from '../../../../shared/orca-profiles/constants'
+import { EpsilonKitRuntimeService } from '../../epsilonkit-runtime'
+import { getDefaultWorkspaceSession } from '../../../../shared/epsilonkit-profiles/constants'
 import type { WorkspaceSessionState } from '../../../../shared/workspace-session/workspace-session-state-types'
 import {
   partialRuntimeStore,
@@ -23,7 +23,7 @@ let folder: string
 afterEach(() => rmSync(folder, { recursive: true, force: true }))
 
 it('lists a saved pane whose live terminal no publisher shows once a client adopts it', async () => {
-  folder = mkdtempSync(join(tmpdir(), 'orca-orphan-adoption-'))
+  folder = mkdtempSync(join(tmpdir(), 'epsilonkit-orphan-adoption-'))
   const session: WorkspaceSessionState = {
     ...getDefaultWorkspaceSession(),
     tabsByWorktree: {
@@ -51,7 +51,7 @@ it('lists a saved pane whose live terminal no publisher shows once a client adop
     terminalPtyIncarnationsByPaneKey: { [`${TAB}:${LEAF}`]: INCARNATION }
   }
   const workspace = storeFolderWorkspace({ id: 'ws', projectGroupId: 'group', folderPath: folder })
-  const runtime = new OrcaRuntimeService(
+  const runtime = new EpsilonKitRuntimeService(
     withDurableRuntimeStore(
       partialRuntimeStore({
         getFolderWorkspaces: () => [workspace],

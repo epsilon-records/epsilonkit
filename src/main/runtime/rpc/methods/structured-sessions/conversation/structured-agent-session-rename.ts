@@ -20,7 +20,7 @@ export const STRUCTURED_AGENT_SESSION_RENAME_METHODS = [
     params: RenameParams,
     handler: async (params, ctx) => {
       const named = await requireRenameStructuredHost(ctx, params.sessionId)
-      // `orca agent list` prints a chat's /clear root; name the session running it now.
+      // `eki agent list` prints a chat's /clear root; name the session running it now.
       const store = readAgentSessionRecordStore()
       const sessionId =
         (store && lineageLiveSession(store, params.sessionId)?.sessionId) ?? params.sessionId

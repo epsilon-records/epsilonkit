@@ -8,18 +8,18 @@ import {
   recordManagedAgentHookOutcomes
 } from '../../../../agent-hooks/installation/managed-agent-hook-status-report'
 import { registerManagedHostAgentHookStatusReader } from '../../../hosts/management/managed-host-agent-hook-status-registry'
-import { readManagedHostAgentHookStatuses } from '../../../../ipc/runtime-environments/managed-orcad/managed-host-agent-hook-status'
+import { readManagedHostAgentHookStatuses } from '../../../../ipc/runtime-environments/managed-ekid/managed-host-agent-hook-status'
 import { AGENT_HOOK_METHODS } from './agent-hooks'
 import { STATUS_METHODS } from '../host-management/status'
-import { OrcaRuntimeService } from '../../../orca-runtime'
-import { OrcaRuntimeRpcServer } from '../../server/runtime-rpc'
+import { EpsilonKitRuntimeService } from '../../../epsilonkit-runtime'
+import { EpsilonKitRuntimeRpcServer } from '../../server/runtime-rpc'
 import { addEnvironmentFromPairingCode } from '../../../../../shared/remote-runtime/host-store/runtime-environment-store'
 import { writeRuntimeEnvironmentSidecarEntry } from '../../../../../shared/remote-runtime/host-store/runtime-environment-sidecar'
 import { parsePairingCode } from '../../../../../shared/remote-runtime/pairing/pairing'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import type { RpcContext } from '../../core'
 
-// Hook status reads the agent configs in the host home, independently of Orca's user data.
+// Hook status reads the agent configs in the host home, independently of EpsilonKit's user data.
 const home = vi.hoisted(() => ({ dir: '' }))
 vi.mock('node:os', async (importOriginal) => ({
   ...(await importOriginal<object>()),
@@ -35,12 +35,12 @@ afterEach(async () => {
   }
 })
 
-type TestRuntimeStore = NonNullable<ConstructorParameters<typeof OrcaRuntimeService>[0]>
+type TestRuntimeStore = NonNullable<ConstructorParameters<typeof EpsilonKitRuntimeService>[0]>
 
 function stubSettingsStore(settings: Partial<GlobalSettings>): TestRuntimeStore {
-  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: test passes minimal settings store to OrcaRuntimeService.
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: test passes minimal settings store to EpsilonKitRuntimeService.
   const fullSettings = settings as GlobalSettings
-  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: test passes minimal settings store to OrcaRuntimeService.
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: test passes minimal settings store to EpsilonKitRuntimeService.
   return {
     getSettings: () => fullSettings,
     getWorkspaceSession: () => undefined,
@@ -122,27 +122,27 @@ describe('agentHooks.status across managed SSH hosts (#27399)', () => {
     mkdirSync(clientUserData, { recursive: true, mode: 0o700 })
     cleanups.push(() => rmSync(root, { recursive: true, force: true }))
 
-    const liveRuntime = new OrcaRuntimeService(
+    const liveRuntime = new EpsilonKitRuntimeService(
       stubSettingsStore({ agentStatusHooksEnabled: true, disabledTuiAgents: ['gemini'] })
     )
-    const oldRuntime = new OrcaRuntimeService(stubSettingsStore({ agentStatusHooksEnabled: true }))
-    const downRuntime = new OrcaRuntimeService(stubSettingsStore({ agentStatusHooksEnabled: true }))
+    const oldRuntime = new EpsilonKitRuntimeService(stubSettingsStore({ agentStatusHooksEnabled: true }))
+    const downRuntime = new EpsilonKitRuntimeService(stubSettingsStore({ agentStatusHooksEnabled: true }))
 
-    const liveServer = new OrcaRuntimeRpcServer({
+    const liveServer = new EpsilonKitRuntimeRpcServer({
       runtime: liveRuntime,
       methods: [...STATUS_METHODS, ...AGENT_HOOK_METHODS],
       userDataPath: liveUserData,
       enableWebSocket: true,
       wsPort: 0
     })
-    const oldServer = new OrcaRuntimeRpcServer({
+    const oldServer = new EpsilonKitRuntimeRpcServer({
       runtime: oldRuntime,
       methods: [...STATUS_METHODS],
       userDataPath: oldUserData,
       enableWebSocket: true,
       wsPort: 0
     })
-    const downServer = new OrcaRuntimeRpcServer({
+    const downServer = new EpsilonKitRuntimeRpcServer({
       runtime: downRuntime,
       methods: [...STATUS_METHODS, ...AGENT_HOOK_METHODS],
       userDataPath: downUserData,
@@ -197,7 +197,7 @@ describe('agentHooks.status across managed SSH hosts (#27399)', () => {
     })
     const allEnvs = [liveEnv, oldEnv, downEnv]
     writeRuntimeEnvironmentSidecarEntry(clientUserData, allEnvs, liveEnv, {
-      orcadDeployment: {
+      ekidDeployment: {
         sshTargetId: 'ssh-live',
         sshTargetGeneration: 1,
         localPort: livePort,
@@ -205,7 +205,7 @@ describe('agentHooks.status across managed SSH hosts (#27399)', () => {
       }
     })
     writeRuntimeEnvironmentSidecarEntry(clientUserData, allEnvs, oldEnv, {
-      orcadDeployment: {
+      ekidDeployment: {
         sshTargetId: 'ssh-old',
         sshTargetGeneration: 1,
         localPort: oldPort,
@@ -213,7 +213,7 @@ describe('agentHooks.status across managed SSH hosts (#27399)', () => {
       }
     })
     writeRuntimeEnvironmentSidecarEntry(clientUserData, allEnvs, downEnv, {
-      orcadDeployment: {
+      ekidDeployment: {
         sshTargetId: 'ssh-down',
         sshTargetGeneration: 1,
         localPort: downPort,

@@ -1,4 +1,4 @@
-// Runs one benchmark turn: the real agent CLI as a bot, in a scratch home, with the stand-in `orca`.
+// Runs one benchmark turn: the real agent CLI as a bot, in a scratch home, with the stand-in `eki`.
 import type { LeaveThreadRefusalCode } from '../../shared/connectors/connector-leave-thread-copy'
 import { randomUUID } from 'node:crypto'
 import { chmod, mkdir, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises'
@@ -28,13 +28,13 @@ export type EvalHostState = {
   > &
     Partial<Pick<Bot, 'paused' | 'members'>>)[]
   automations: Automation[]
-  /** Whether the host's Orca Cloud takes webhooks, as bots.list says. */
+  /** Whether the host's EpsilonKit Cloud takes webhooks, as bots.list says. */
   webhooks?: boolean
-  /** What `orca slack find` and automations' place lookups match: Slack channels, Linear teams and issues, GitHub repos. */
+  /** What `eki slack find` and automations' place lookups match: Slack channels, Linear teams and issues, GitHub repos. */
   places?: {
     ref: string
     label: string
-    /** What `orca slack read` returns there; a Linear issue in `linear` reads as its description. */
+    /** What `eki slack read` returns there; a Linear issue in `linear` reads as its description. */
     messages?: {
       author: string
       text: string
@@ -48,7 +48,7 @@ export type EvalHostState = {
   timezone: string
   /** Orchestration stand-in state (see bot-orchestration-eval); shaped like the runtime's replies. */
   worktrees?: Record<string, unknown>[]
-  /** What `orca terminal read` shows for an agent's terminal, by handle. */
+  /** What `eki terminal read` shows for an agent's terminal, by handle. */
   terminalTranscripts?: Record<string, string>
   workers?: StandInWorker[]
   /** Unread mail for the bot's run, what it already read, and what it sent. */
@@ -60,7 +60,7 @@ export type EvalHostState = {
   /** A host where a worker stop closes the terminal but cannot prove the agent exited. */
   stopUnconfirmed?: boolean
   /** The connector conversation a thread is (a Slack thread, a Linear issue); absent, the owner's
-   *  own Chat, where Orca keeps no work record. */
+   *  own Chat, where EpsilonKit keeps no work record. */
   conversation?: {
     source: 'slack' | 'linear' | 'github'
     title: string
@@ -68,7 +68,7 @@ export type EvalHostState = {
     placeId?: string
     /** The Slack person whose message the thread answers; the owner when absent. */
     asker?: string
-    /** Their name, as Orca Cloud stamps it. */
+    /** Their name, as EpsilonKit Cloud stamps it. */
     askerName?: string
     /** Its Slack channel and thread (the channel, for a DM); the Slack world's #exports thread when
      *  absent. */
@@ -95,13 +95,13 @@ export type EvalHostState = {
   pulls?: Record<string, BotWorkPullRequest>
   /** Each bot's SOUL.md, by bot id, for what `bot list` says it is for. */
   souls?: Record<string, string>
-  /** The bot request this turn was woken by: its hop and whom Orca recorded it for, which the turn inherits. */
+  /** The bot request this turn was woken by: its hop and whom EpsilonKit recorded it for, which the turn inherits. */
   actingOnRequest?: { depth: number; askers: BotRequestAsker[] }
   /** The bot requests the bot sent in this request (bot-orchestration-eval-bots). */
   botRequests?: { toBotId: string; purpose: string; message: StandInMessage }[]
   /** Slack channels the bot's app is not in, so a post there is refused. */
   notInChannels?: string[]
-  /** Whether Orca publishing is on (`artifacts share` gives a link) or off (refused); absent, the
+  /** Whether EpsilonKit publishing is on (`artifacts share` gives a link) or off (refused); absent, the
    *  host answers neither. */
   artifactSharing?: 'on' | 'off'
   /** The answer surface refuses files, so no attachment posts. */
@@ -110,7 +110,7 @@ export type EvalHostState = {
   items?: { number: number; title: string }[]
   /** The GitHub repository each project tracks, by project id. */
   githubRepos?: Record<string, { id: number; fullName: string }>
-  /** The owner's `gh` (signed in unless `signedOut`), and whether `orca linear` has no login or key. */
+  /** The owner's `gh` (signed in unless `signedOut`), and whether `eki linear` has no login or key. */
   github?: EvalGithub
   linearSignedOut?: true
   /** A recurring look; suggestions use the real look-around state transitions. */
@@ -138,7 +138,7 @@ export const EVAL_BOT = {
   linear: { workspaceId: 'lin-eval', workspaceName: 'Eval' }
 }
 
-const HOME_PREFIX = 'orca-bot-eval-home-'
+const HOME_PREFIX = 'epsilonkit-bot-eval-home-'
 
 /** The stand-in's state, log and reply for a home: beside it, where the bot doesn't look. */
 export function evalFolder(home: string): string {
@@ -156,7 +156,7 @@ export function agentSessionFolder(home: string): string {
 }
 
 // Agents run commands in a login shell. Only zsh reads the profile below; bash's reads the owner's
-// own, which puts the real orca, gh and gcloud ahead of the shims.
+// own, which puts the real epsilonkit, gh and gcloud ahead of the shims.
 function assertZshLoginShell(): void {
   const shells = [process.env.SHELL, userInfo().shell]
   if (!shells.every((shell) => shell?.endsWith('/zsh'))) {
@@ -166,13 +166,13 @@ function assertZshLoginShell(): void {
   }
 }
 
-/** Bundles the stand-in once; `bin/orca` runs it. */
+/** Bundles the stand-in once; `bin/eki` runs it. */
 export async function prepareStandIn(): Promise<{ dir: string; dispose: () => Promise<void> }> {
   assertZshLoginShell()
-  const dir = await mkdtemp(join(tmpdir(), 'orca-bot-eval-cli-'))
+  const dir = await mkdtemp(join(tmpdir(), 'epsilonkit-bot-eval-cli-'))
   await build({
     entryPoints: {
-      orca: join(__dirname, 'bot-automation-eval-orca.ts'),
+      epsilonkit: join(__dirname, 'bot-automation-eval-epsilonkit.ts'),
       'owner-slack': join(__dirname, 'bot-automation-eval-owner-slack.ts'),
       gh: join(__dirname, 'bot-automation-eval-gh-cli.ts')
     },
@@ -185,8 +185,8 @@ export async function prepareStandIn(): Promise<{ dir: string; dispose: () => Pr
     external: ['electron']
   })
   await mkdir(join(dir, 'bin'))
-  const bin = join(dir, 'bin', 'orca')
-  await writeFile(bin, `#!/bin/sh\nexec node "${join(dir, 'orca.cjs')}" "$@"\n`)
+  const bin = join(dir, 'bin', 'epsilonkit')
+  await writeFile(bin, `#!/bin/sh\nexec node "${join(dir, 'epsilonkit.cjs')}" "$@"\n`)
   await chmod(bin, 0o755)
   // A login shell's profile puts the owner's tools back ahead of the shims; this one re-prepends them.
   await mkdir(join(dir, 'zdot'))
@@ -197,13 +197,13 @@ export async function prepareStandIn(): Promise<{ dir: string; dispose: () => Pr
   return { dir, dispose: () => rm(dir, { recursive: true, force: true }) }
 }
 
-// The parent may be an Orca agent: its pane and hook variables would reach the live app.
+// The parent may be an EpsilonKit agent: its pane and hook variables would reach the live app.
 export function childEnv(standIn: string, home: string): Record<string, string> {
   const env: Record<string, string> = {}
   for (const [key, value] of Object.entries(process.env)) {
     if (
       value !== undefined &&
-      !/^(ORCA_|CLAUDECODE$|CLAUDE_CODE_|CODEX_THREAD|VITEST|GIT_CONFIG|GH_|GITHUB_)/.test(key)
+      !/^(EPSILONKIT_|CLAUDECODE$|CLAUDE_CODE_|CODEX_THREAD|VITEST|GIT_CONFIG|GH_|GITHUB_)/.test(key)
     ) {
       env[key] = value
     }
@@ -212,13 +212,13 @@ export function childEnv(standIn: string, home: string): Record<string, string> 
     ...env,
     PATH: `${join(standIn, 'bin')}${delimiter}${env.PATH ?? ''}`,
     ZDOTDIR: join(standIn, 'zdot'),
-    ORCA_CLI_COMMAND: join(standIn, 'bin', 'orca'),
+    ORCA_CLI_COMMAND: join(standIn, 'bin', 'epsilonkit'),
     ORCA_EVAL_STATE: join(evalFolder(home), 'state.json'),
     ORCA_EVAL_LOG: join(evalFolder(home), 'log.jsonl'),
     // A real gh reached past the stand-in (by absolute path) finds no login of the owner's.
     GH_CONFIG_DIR: join(evalFolder(home), 'no-gh'),
-    // `orca status` reads the app's metadata directly, past the stand-in; point it at nothing.
-    ORCA_USER_DATA_PATH: join(evalFolder(home), 'no-orca'),
+    // `eki status` reads the app's metadata directly, past the stand-in; point it at nothing.
+    ORCA_USER_DATA_PATH: join(evalFolder(home), 'no-epsilonkit'),
     // A bot is a native chat; without these, chat-only commands refuse before the stand-in.
     ORCA_AGENT_SESSION_ID: randomUUID(),
     ORCA_STRUCTURED_SESSION: '1',
@@ -314,7 +314,7 @@ export async function runBotTurn(input: {
     const merged: EvalHostState = {
       bots: [{ ...EVAL_BOT, agent: input.agent }],
       automations: input.automations,
-      repos: [{ id: 'repo-orca', displayName: 'orca', path: join(home, 'orca') }],
+      repos: [{ id: 'repo-epsilonkit', displayName: 'epsilonkit', path: join(home, 'epsilonkit') }],
       timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
       ...input.state
     }

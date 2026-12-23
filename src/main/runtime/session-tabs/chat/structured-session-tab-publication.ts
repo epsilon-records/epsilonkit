@@ -2,7 +2,7 @@ import {
   normalizeMobileSessionTabSelection,
   selectMobileSessionTab
 } from '../layout/mobile-session-tab-selection'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { EpsilonKitRuntimeService } from '../../epsilonkit-runtime'
 import type { RuntimeMobileSessionAgentTab } from '../../../../shared/remote-runtime/session-graph/runtime-mobile-session-tab-contracts'
 import type { RuntimeMobileSessionTabsSnapshot } from '../../../../shared/remote-runtime/session-graph/runtime-session-contracts'
 import { defaultAgentChatLabel } from '../../../../shared/agent-session/conversation-naming/agent-session-chat-label'
@@ -141,12 +141,12 @@ export type StructuredSessionRawPublicationInput = Pick<
 
 export function projectStructuredSessionTab(
   runtime: Pick<
-    OrcaRuntimeService,
+    EpsilonKitRuntimeService,
     'mobileSessionTabsByWorktree' | 'storeMobileSessionSnapshot' | 'reopenClosedMobileSessionTab'
   > &
     Partial<
       Pick<
-        OrcaRuntimeService,
+        EpsilonKitRuntimeService,
         | 'resolveLocalStructuredSessionSnapshotWorktreeId'
         | 'hydrateHeadlessMobileSessionTabsFromWorkspaceSession'
       >

@@ -50,7 +50,7 @@ async function updateCandidate(
   const { source } = entry
   switch (source.kind) {
     case 'bundled':
-      return { status: 'pinned', reason: 'It is bundled with Orca and updates with Orca.' }
+      return { status: 'pinned', reason: 'It is bundled with EpsilonKit and updates with EpsilonKit.' }
     case 'marketplace':
       return catalogUpdateCandidate(host, deps.catalogs, entry, settleDroppedCatalog)
     case 'local-path':
@@ -102,11 +102,11 @@ export async function updatePluginFromCli(
   if (!entry) {
     throw new PluginCliError(
       PLUGIN_NOT_FOUND_CODE,
-      `${pluginKey} is not installed on this Orca host.`,
+      `${pluginKey} is not installed on this EpsilonKit host.`,
       {
         pluginKey,
         nextSteps: [
-          '`orca plugin list` shows installed plugins; development folders update when their files change.'
+          '`eki plugin list` shows installed plugins; development folders update when their files change.'
         ]
       }
     )
@@ -121,7 +121,7 @@ export async function updatePluginFromCli(
           {
             pluginKey,
             nextSteps: [
-              `Install ${next.pluginKey} with \`orca plugin install\`, or restore the source's plugin id to keep updating ${pluginKey}.`
+              `Install ${next.pluginKey} with \`eki plugin install\`, or restore the source's plugin id to keep updating ${pluginKey}.`
             ]
           }
         )
@@ -217,7 +217,7 @@ export function updateAllApprovalError(result: PluginCliUpdateAllResult): Plugin
       'Each update below grows access or comes from a different repository. Confirm with your user first.',
       ...result.approvals.map(
         (request) =>
-          `To approve ${request.pluginKey}, run: orca plugin update ${request.pluginKey} ${request.approveFlag}`
+          `To approve ${request.pluginKey}, run: eki plugin update ${request.pluginKey} ${request.approveFlag}`
       )
     ]
   })

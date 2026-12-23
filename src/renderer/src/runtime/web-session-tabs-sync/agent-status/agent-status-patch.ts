@@ -158,7 +158,7 @@ export function buildMirroredAgentStatusPatch(
     const accepted =
       nextEntry === entry
         ? entry
-        : withHostOrcaSessionId(
+        : withHostEpsilonKitSessionId(
             {
               ...withHostProgramStatus(nextEntry, entry.programStatus),
               ...(entry.launchAttested !== undefined
@@ -306,13 +306,13 @@ function withHostProgramStatus(
 
 /** Only the host names its agents: for the same conversation its stamp wins, including no stamp
  *  (a settled miss clearing a pending null); the client never mints or keeps one across keys. */
-function withHostOrcaSessionId(next: AgentStatusEntry, host: AgentStatusEntry): AgentStatusEntry {
+function withHostEpsilonKitSessionId(next: AgentStatusEntry, host: AgentStatusEntry): AgentStatusEntry {
   if (
     !host.providerSession ||
     !agentProviderSessionsEqual(host.agentType, host.providerSession, next.providerSession)
   ) {
     return next
   }
-  const { orcaSessionId: _client, ...rest } = next
-  return host.orcaSessionId !== undefined ? { ...rest, orcaSessionId: host.orcaSessionId } : rest
+  const { epsilonkitSessionId: _client, ...rest } = next
+  return host.epsilonkitSessionId !== undefined ? { ...rest, epsilonkitSessionId: host.epsilonkitSessionId } : rest
 }

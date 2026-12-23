@@ -140,7 +140,7 @@ export const ORCA_ISSUE_FIELDS = `
 `
 
 export const PROJECTS_QUERY = `
-  query OrcaLinearProjects(
+  query EpsilonKitLinearProjects(
     $first: Int
     $after: String
     $filter: ProjectFilter
@@ -160,7 +160,7 @@ export const PROJECTS_QUERY = `
 `
 
 export const SEARCH_PROJECTS_QUERY = `
-  query OrcaLinearProjectSearch(
+  query EpsilonKitLinearProjectSearch(
     $term: String!
     $first: Int
     $after: String
@@ -179,7 +179,7 @@ export const SEARCH_PROJECTS_QUERY = `
 `
 
 export const PROJECT_QUERY = `
-  query OrcaLinearProject($id: String!) {
+  query EpsilonKitLinearProject($id: String!) {
     project(id: $id) {
       ${ORCA_PROJECT_DETAIL_FIELDS}
     }
@@ -187,7 +187,7 @@ export const PROJECT_QUERY = `
 `
 
 export const CREATE_PROJECT_MUTATION = `
-  mutation OrcaLinearProjectCreate($input: ProjectCreateInput!) {
+  mutation EpsilonKitLinearProjectCreate($input: ProjectCreateInput!) {
     projectCreate(input: $input) {
       success
       project {
@@ -198,7 +198,7 @@ export const CREATE_PROJECT_MUTATION = `
 `
 
 export const PROJECT_ISSUES_QUERY = `
-  query OrcaLinearProjectIssues(
+  query EpsilonKitLinearProjectIssues(
     $id: String!,
     $first: Int,
     $after: String,
@@ -219,7 +219,7 @@ export const PROJECT_ISSUES_QUERY = `
 `
 
 export const PROJECT_TEAMS_QUERY = `
-  query OrcaLinearProjectTeams($id: String!, $first: Int, $after: String) {
+  query EpsilonKitLinearProjectTeams($id: String!, $first: Int, $after: String) {
     project(id: $id) {
       teams(first: $first, after: $after) {
         nodes {

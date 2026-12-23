@@ -55,7 +55,7 @@ async function finishDownload({ prepareNow }: { prepareNow: boolean }): Promise<
   const announced = once(updater, 'update-downloaded')
   void updater.updateDownloaded(
     { url: new URL('https://example.invalid/Orca.zip'), info: { size: 1 } },
-    { downloadedFile: 'Orca.zip' }
+    { downloadedFile: 'EpsilonKit.zip' }
   )
   await announced
 }

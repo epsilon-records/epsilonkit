@@ -18,11 +18,11 @@ url = "https://example.invalid"
 const merge = (
   runtime: string,
   system: string,
-  realPaths = { system: '/system/.codex', runtime: '/orca/home' }
+  realPaths = { system: '/system/.codex', runtime: '/epsilonkit/home' }
 ): string =>
   mergeSystemCodexConfigIntoRuntime(runtime, system, {
     system: { path: '/system/.codex', realPath: realPaths.system },
-    runtime: { path: '/orca/home', realPath: realPaths.runtime }
+    runtime: { path: '/epsilonkit/home', realPath: realPaths.runtime }
   })
 
 it('keeps runtime-owned tables, including home-keyed hook trust, inside comment-delimited blocks', () => {
@@ -40,7 +40,7 @@ matcher = "Bash"
 type = "command"
 command = "true"
 
-[hooks.state."/orca/home/config.toml:pre_tool_use:0:0"]
+[hooks.state."/epsilonkit/home/config.toml:pre_tool_use:0:0"]
 enabled = true
 trusted_hash = "example"
 
@@ -48,7 +48,7 @@ trusted_hash = "example"
 url = "https://example.invalid"
 # example block ends
 `
-  expect(merge(`model = "old"\n${block('/orca/home')}`, system)).toBe(expected)
+  expect(merge(`model = "old"\n${block('/epsilonkit/home')}`, system)).toBe(expected)
   expect(merge(expected, system)).toBe(expected)
   // Earlier releases moved these tables, with the opening marker, past the closing marker.
   const reordered = `model = "old"
@@ -63,7 +63,7 @@ url = "https://example.invalid"
 [projects."/example"]
 trust_level = "trusted"
 # example block begins
-[hooks.state."/orca/home/config.toml:pre_tool_use:0:0"]
+[hooks.state."/epsilonkit/home/config.toml:pre_tool_use:0:0"]
 enabled = true
 trusted_hash = "example"
 `
@@ -71,7 +71,7 @@ trusted_hash = "example"
   // A marker removed from ~/.codex must not survive in the managed copy.
   const withoutMarker = merge(expected, `model = "new"\n${block('/system/.codex', '')}`)
   expect(withoutMarker).not.toContain('# example block begins')
-  expect(withoutMarker).toContain('[hooks.state."/orca/home/config.toml:pre_tool_use:0:0"]')
+  expect(withoutMarker).toContain('[hooks.state."/epsilonkit/home/config.toml:pre_tool_use:0:0"]')
 })
 
 it('does not replace a case-drifted WSL entry with revoked runtime trust', () => {
@@ -116,13 +116,13 @@ trusted_hash = "slash"
 })
 
 it("matches hook trust keyed by either home's resolved real path without touching the filesystem", () => {
-  const realPaths = { system: '/dotfiles/codex', runtime: '/data/orca/home' }
+  const realPaths = { system: '/dotfiles/codex', runtime: '/data/epsilonkit/home' }
   const merged = merge(
     `model = "old"\n${block(realPaths.runtime)}`,
     `model = "new"\n${block(realPaths.system)}`,
     realPaths
   )
-  expect(merged).toContain('[hooks.state."/data/orca/home/config.toml:pre_tool_use:0:0"]')
+  expect(merged).toContain('[hooks.state."/data/epsilonkit/home/config.toml:pre_tool_use:0:0"]')
   expect(merged).not.toContain('/dotfiles/codex')
   expect(merged.indexOf('[hooks.state.')).toBeLessThan(merged.indexOf('# example block ends'))
 })

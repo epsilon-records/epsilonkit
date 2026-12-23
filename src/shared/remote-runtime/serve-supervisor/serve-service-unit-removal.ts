@@ -4,7 +4,7 @@ import { runProcess } from '@orca/process-host'
 import { SERVE_LAUNCHD_LABEL_PREFIX } from './serve-bundle-coordination'
 import { resolveSystemdServeUnitDirectory } from './systemd-serve-unit-directory'
 
-/** One `orca serve service install` unit; profiles other than the default carry a hash suffix. */
+/** One `eki serve service install` unit; profiles other than the default carry a hash suffix. */
 export type InstalledServeServiceUnit = {
   manager: 'launchd' | 'systemd'
   name: string
@@ -61,7 +61,7 @@ export async function listInstalledServeServiceUnits(
       options.runtimeDir ?? process.env.XDG_RUNTIME_DIR,
       options.run ?? runServeServiceManager
     )
-    return (await listNames(dir, (file) => /^orca-serve(-[0-9a-f]{8})?\.service$/.test(file))).map(
+    return (await listNames(dir, (file) => /^epsilonkit-serve(-[0-9a-f]{8})?\.service$/.test(file))).map(
       (file): InstalledServeServiceUnit => ({
         manager: 'systemd',
         name: file,

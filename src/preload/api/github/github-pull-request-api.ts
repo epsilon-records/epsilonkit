@@ -220,8 +220,8 @@ export type GithubPullRequestApi = {
       sourceContext?: TaskSourceContext | null
     }
   ) => Promise<GitHubCommentResult>
-  checkOrcaStarred: () => Promise<boolean | null>
-  starOrca: (source: AppStarSource) => Promise<boolean>
+  checkEpsilonKitStarred: () => Promise<boolean | null>
+  starEpsilonKit: (source: AppStarSource) => Promise<boolean>
   /** Quota-exempt; cached for 30s unless force is true. */
   rateLimit: (args?: { force?: boolean }) => Promise<GetRateLimitResult>
   /** Detects missing scopes and shell tokens shadowing keyring credentials. */

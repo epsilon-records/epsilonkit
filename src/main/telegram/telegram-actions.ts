@@ -47,7 +47,7 @@ function listDestinations(
   }
   const ws = workspaceRef ? parseTelegramRef(workspaceRef) : undefined
   if (workspaceRef && ws?.kind !== 'workspace') {
-    return 'Pass a Telegram workspace ref from `orca bot connectors` to --workspace.'
+    return 'Pass a Telegram workspace ref from `eki bot connectors` to --workspace.'
   }
   const scoped =
     ws?.kind === 'workspace' ? links.filter((tb) => tb.telegramBotId === ws.telegramBotId) : links
@@ -174,7 +174,7 @@ function resolveTarget(
   if (!trimmed) {
     return fail(
       'invalid_args',
-      'Pass a Telegram ref, owner, @username, or name from `orca telegram find`. Nothing sent.'
+      'Pass a Telegram ref, owner, @username, or name from `epsilonkit telegram find`. Nothing sent.'
     )
   }
   const lowered = trimmed.toLowerCase()
@@ -190,7 +190,7 @@ function resolveTarget(
     if (!parsed || parsed.kind === 'workspace') {
       return fail(
         'invalid_args',
-        `${shown} isn't a Telegram chat or message ref. Use a ref from \`orca telegram find\` or \`post\`. Nothing sent.`
+        `${shown} isn't a Telegram chat or message ref. Use a ref from \`epsilonkit telegram find\` or \`post\`. Nothing sent.`
       )
     }
     entry = entries.find((e) => e.botId === parsed.telegramBotId && e.chatId === parsed.chatId)
@@ -215,7 +215,7 @@ function resolveTarget(
   if (!entry) {
     return fail(
       'refused',
-      `This bot may not post to ${shown} in Telegram: it isn't the owner or on its Who can ask list. Nothing sent. Run \`orca telegram find\` to list reachable people and chats.`
+      `This bot may not post to ${shown} in Telegram: it isn't the owner or on its Who can ask list. Nothing sent. Run \`epsilonkit telegram find\` to list reachable people and chats.`
     )
   }
   if (!entry.seen) {
@@ -246,7 +246,7 @@ export const telegramChatActions: LocalChatActions = {
     if (!bots.length) {
       return null
     }
-    const base = { source: 'telegram' as const, tool: 'orca telegram', actsAs: 'bot' as const }
+    const base = { source: 'telegram' as const, tool: 'epsilonkit telegram', actsAs: 'bot' as const }
     if (!telegramConnectorOn()) {
       return {
         ...base,

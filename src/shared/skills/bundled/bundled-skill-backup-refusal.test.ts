@@ -9,7 +9,7 @@ import type { BundledSkillOpOutcome } from './bundled-skill-plan'
 
 const SKILLS = '/home/u/.agents/skills'
 const op = (fields: Partial<BundledSkillOpOutcome>): BundledSkillOpOutcome => ({
-  path: `${SKILLS}/orca`,
+  path: `${SKILLS}/epsilonkit`,
   kind: 'update',
   status: 'failed',
   error: 'EXDEV',
@@ -19,21 +19,21 @@ const op = (fields: Partial<BundledSkillOpOutcome>): BundledSkillOpOutcome => ({
 describe('bundled skill backup refusal notices', () => {
   it('offers a moved-aside copy again unless the host marks this result its only notice', () => {
     const beside = bundledSkillOpRefusalNotice(
-      'orca',
+      'epsilonkit',
       op({
         contentApplied: true,
         backupRefusal: { path: `${SKILLS}/.orca.orca-old-1`, source: 'moved-aside' }
       })
     )
     expect(beside).toEqual({
-      skill: 'orca',
+      skill: 'epsilonkit',
       path: `${SKILLS}/.orca.orca-old-1`,
       source: 'moved-aside',
       contentApplied: true,
       offeredAgain: true
     })
     const formerRoot = bundledSkillOpRefusalNotice(
-      'orca',
+      'epsilonkit',
       op({
         contentApplied: true,
         backupRefusal: {
@@ -47,11 +47,11 @@ describe('bundled skill backup refusal notices', () => {
   })
 
   it('never infers a refusal from a generic EXDEV', () => {
-    expect(bundledSkillOpRefusalNotice('orca', op({}))).toBeNull()
+    expect(bundledSkillOpRefusalNotice('epsilonkit', op({}))).toBeNull()
     expect(
       bundledSkillRefusalNotices({
         scope: 'global',
-        skills: [{ name: 'orca', status: 'ran', ops: [op({})] }]
+        skills: [{ name: 'epsilonkit', status: 'ran', ops: [op({})] }]
       })
     ).toEqual([])
   })
@@ -64,7 +64,7 @@ describe('bundled skill backup refusal notices', () => {
     expect(bundledSkillOpBackupPaths(op({}))).toEqual([])
   })
 
-  // Notices say "Orca updated the skill" only from this; a refused or rechecked op published nothing.
+  // Notices say "EpsilonKit updated the skill" only from this; a refused or rechecked op published nothing.
   it('counts an op as published only when it put new content at its path', () => {
     expect(
       bundledSkillOpPublished(

@@ -63,7 +63,7 @@ describe.skipIf(process.platform !== 'darwin' && process.platform !== 'linux')(
 
     it('stops a tool that left the CLI session, and nothing it cannot prove is the chat’s', async () => {
       dir = await mkdtemp(join(tmpdir(), 'provider-exec-tree-'))
-      const binary = join(dir, 'orca-provider-exec')
+      const binary = join(dir, 'epsilonkit-provider-exec')
       execFileSync(process.platform === 'darwin' ? 'clang' : 'cc', [
         '-std=c11',
         '-O2',
@@ -89,7 +89,7 @@ describe.skipIf(process.platform !== 'darwin' && process.platform !== 'linux')(
           cli
         ],
         {
-          // Orca opened from the Dock runs as an app job; its own tools must still be reaped.
+          // EpsilonKit opened from the Dock runs as an app job; its own tools must still be reaped.
           env: {
             ...process.env,
             ELECTRON_RUN_AS_NODE: '1',
@@ -130,7 +130,7 @@ describe.skipIf(process.platform !== 'darwin' && process.platform !== 'linux')(
       'closes inherited descriptors above fd 7 in subreaper, watcher, and CLI leader on Linux',
       async () => {
         dir = await mkdtemp(join(tmpdir(), 'provider-exec-fds-'))
-        const binary = join(dir, 'orca-provider-exec')
+        const binary = join(dir, 'epsilonkit-provider-exec')
         execFileSync('cc', ['-std=c11', '-O2', SOURCE, '-o', binary])
         const leakedPath = join(dir, 'profile-lock.db')
         writeFileSync(leakedPath, 'lock')

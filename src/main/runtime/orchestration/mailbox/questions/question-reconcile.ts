@@ -8,9 +8,9 @@ import {
   selectOrchestrationPointerSequence
 } from '../terminal-pointer/mailbox-pointer-eligibility'
 import { runLifecycleWriteTransaction } from '../../db/lifecycle-write-transaction-runner'
-import { ORCA_SESSION_ADDRESS_PREFIX } from '../../../../../shared/agent-session/identity/orca-session-address-prefix'
+import { ORCA_SESSION_ADDRESS_PREFIX } from '../../../../../shared/agent-session/identity/epsilonkit-session-address-prefix'
 import { mailTakerKey, sessionMailTaker } from '../../db/messages/mail-taker'
-import { currentRunCoordinatorOrcaSessionId } from '../../db/runs/run-coordinator-orca-session'
+import { currentRunCoordinatorEpsilonKitSessionId } from '../../db/runs/run-coordinator-epsilonkit-session'
 
 /** What a decision reads about a party (a taker key, or a linked worker's), read fresh by the caller. */
 export type QuestionPartyFacts = {
@@ -45,7 +45,7 @@ export type QuestionNoticeWriter = (
 ) => 'told' | 'unverified' | 'sending' | 'held'
 
 // Takers that never run again: a caller with no agent behind it, or a drop.
-const NEVER_RUNS = /^(shell|reply|orca|dropped:.*)$/
+const NEVER_RUNS = /^(shell|reply|epsilonkit|dropped:.*)$/
 
 const RESERVED_WAKE_TYPES = new Set(['heartbeat'])
 
@@ -143,7 +143,7 @@ function mailboxChatParty(db: OrchestrationDb, toHandle: string): string | null 
   }
   if (toHandle.startsWith('run:')) {
     const run = db.getRun(toHandle.slice('run:'.length))
-    const sessionId = run ? currentRunCoordinatorOrcaSessionId(run) : null
+    const sessionId = run ? currentRunCoordinatorEpsilonKitSessionId(run) : null
     return sessionId ? mailTakerKey(sessionMailTaker(sessionId)) : null
   }
   return null

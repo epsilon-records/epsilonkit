@@ -23,7 +23,7 @@ import type { ClaudeJournalSnapshot } from '../../claude/subagents/claude-subage
 import type { JournalInputReader } from './journal-input-reads'
 import type { HostUsageLimitCut } from '../agent-session-wire/recovery/structured-agent-session-usage-limit-chain'
 import type { JournalStatusState } from './journal-status-state'
-import type { NativeChatOrcaStopCut } from '../../../shared/native-chat/transcript/continuation/native-chat-orca-stop-cut'
+import type { NativeChatEpsilonKitStopCut } from '../../../shared/native-chat/transcript/continuation/native-chat-epsilonkit-stop-cut'
 import type { AgentJournalTurnScope } from '../../../shared/agent-session/journal/agent-session-journal-turn-scope'
 import type {
   JournalStatusIndicatorRead,
@@ -136,7 +136,7 @@ export type AgentSessionJournalReads = {
     maxRows: number,
     options?: { signal?: AbortSignal }
   ): Promise<{ bounded: boolean; cut: HostUsageLimitCut | null }>
-  orcaStopCut(): Promise<NativeChatOrcaStopCut | null>
+  epsilonkitStopCut(): Promise<NativeChatEpsilonKitStopCut | null>
   contextFloor(): Promise<AgentJournalCursor | null>
   cursor(): Promise<AgentJournalCursor>
   physicalCursor(signal?: AbortSignal): Promise<AgentJournalCursor>

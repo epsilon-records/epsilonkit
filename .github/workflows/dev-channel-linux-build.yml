@@ -31,8 +31,8 @@ on:
         description: Restore this run's shared dev JavaScript instead of rebuilding it
         type: string
         default: ''
-      orcad_template:
-        description: Ship the orcad-template artifact the calling run built
+      ekid_template:
+        description: Ship the ekid-template artifact the calling run built
         required: false
         type: boolean
         default: false
@@ -68,7 +68,7 @@ concurrency:
 
 jobs:
   build-linux:
-    if: github.repository == 'stablyai/orca'
+    if: github.repository == 'stablyai/epsilonkit'
     # Use mac workflows’ same environment for cross-repo App secrets.
     environment: adhoc-mac-build
     strategy:
@@ -80,7 +80,7 @@ jobs:
           - os: ubuntu-24.04
             arch: x64
             platform: linux-x64
-            appimage_name: orca-linux.AppImage
+            appimage_name: epsilonkit-linux.AppImage
             manifest_name: latest-linux.yml
             deb_arch: amd64
             rpm_arch: x86_64
@@ -88,7 +88,7 @@ jobs:
           - os: ubuntu-24.04-arm
             arch: arm64
             platform: linux-arm64
-            appimage_name: orca-linux-arm64.AppImage
+            appimage_name: epsilonkit-linux-arm64.AppImage
             manifest_name: latest-linux-arm64.yml
             deb_arch: arm64
             rpm_arch: aarch64
@@ -161,11 +161,11 @@ jobs:
             git -C "$scratch" fetch -q --filter=tree:0 "$REPO_URL" "${refs[@]}"
           fi
           if ! git -C "$scratch" rev-parse --verify --quiet "$REQUESTED_SHA^{commit}" >/dev/null; then
-            echo "::error::Commit $REQUESTED_SHA is not in stablyai/orca."
+            echo "::error::Commit $REQUESTED_SHA is not in stablyai/epsilonkit."
             exit 1
           fi
           if [[ -z "$(git -C "$scratch" for-each-ref --contains "$REQUESTED_SHA" refs/heads refs/tags | head -1)" ]]; then
-            echo "::error::Commit $REQUESTED_SHA is not reachable from any branch or tag of stablyai/orca; refusing to build it."
+            echo "::error::Commit $REQUESTED_SHA is not reachable from any branch or tag of stablyai/epsilonkit; refusing to build it."
             exit 1
           fi
           echo "Vetted $CHANNEL $TAG ($LINUX_ARCH) at $REQUESTED_SHA"
@@ -193,7 +193,7 @@ jobs:
           set -euo pipefail
           upper="$(printf '%s' "$CHANNEL" | tr '[:lower:]' '[:upper:]')"
           echo "ORCA_LINUX_${upper}=1" >>"$GITHUB_ENV"
-          echo "ORCA_${upper}_BUILD_VERSION=${VERSION}" >>"$GITHUB_ENV"
+          echo "EPSILONKIT_${upper}_BUILD_VERSION=${VERSION}" >>"$GITHUB_ENV"
           if [[ "$LINUX_ARM64_RELEASE" == '1' ]]; then
             echo "ORCA_LINUX_ARM64_RELEASE=1" >>"$GITHUB_ENV"
           fi
@@ -228,7 +228,7 @@ jobs:
         continue-on-error: true
         shell: bash
         run: |
-          for helper in orca-terminal-host orca-sidecar; do
+          for helper in epsilonkit-terminal-host epsilonkit-sidecar; do
             script="config/scripts/native-build/build-$helper.mjs"
             if [[ -f "$script" ]]; then node "$script"; fi
           done
@@ -325,8 +325,8 @@ jobs:
           ORCA_DIAGNOSTICS_TOKEN_URL: https://orca.dev/diagnostics/token
 
       # Inline so refs predating the wait can still use the trusted dispatch workflow.
-      - name: Wait for the qualified orcad template
-        if: inputs.stage_only && inputs.orcad_template
+      - name: Wait for the qualified ekid template
+        if: inputs.stage_only && inputs.ekid_template
         uses: actions/github-script@v8
         with:
           script: |
@@ -335,27 +335,27 @@ jobs:
               const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRun, {
                 ...context.repo, run_id: context.runId, filter: 'latest', per_page: 100
               })
-              const lanes = jobs.filter(job => job.name.startsWith('orcad-template / '))
+              const lanes = jobs.filter(job => job.name.startsWith('ekid-template / '))
               const failed = lanes.find(job => job.status === 'completed' &&
                 ['failure', 'cancelled', 'timed_out', 'action_required', 'startup_failure'].includes(job.conclusion))
               if (failed) throw new Error(`Template qualification failed: ${failed.name}`)
               const artifacts = await github.paginate(github.rest.actions.listWorkflowRunArtifacts, {
                 ...context.repo, run_id: context.runId, per_page: 100
               })
-              const ready = artifacts.some(artifact => artifact.name === 'orcad-template' && !artifact.expired)
+              const ready = artifacts.some(artifact => artifact.name === 'ekid-template' && !artifact.expired)
               const completed = lanes.length > 0 && lanes.every(job => job.status === 'completed')
               if (ready && (process.env.WAIT_FOR_TEMPLATE_COMPLETION !== '1' || completed)) return
               await new Promise(resolve => setTimeout(resolve, 15_000))
             }
-            throw new Error('Timed out waiting for the qualified orcad template')
+            throw new Error('Timed out waiting for the qualified ekid template')
 
       # After the app build so nothing that cleans out/ can drop it; electron-builder ships it.
-      - name: Download the orcad deployment template
-        if: inputs.orcad_template
+      - name: Download the ekid deployment template
+        if: inputs.ekid_template
         uses: actions/download-artifact@v8
         with:
-          name: orcad-template
-          path: out/orcad-template
+          name: ekid-template
+          path: out/ekid-template
 
       - wait: bun-aot
 
@@ -363,7 +363,7 @@ jobs:
         if: ${{ hashFiles('config/bundled-bun-aot-runtime.cjs') != '' }}
         shell: bash
         env:
-          BUN_AOT_BIN: .build/bun-aot-runtime/orca-runtime-linux-${{ matrix.arch }}
+          BUN_AOT_BIN: .build/bun-aot-runtime/epsilonkit-runtime-linux-${{ matrix.arch }}
         run: |
           set -euo pipefail
           if [[ ! -f "$BUN_AOT_BIN" ]]; then
@@ -383,8 +383,8 @@ jobs:
           ORCA_BUILD_COMMIT: ${{ inputs.ref }}
           ORCA_REUSE_PREPARED_NATIVE_RUNTIME: '1'
           XZ_DEFAULTS: --threads=4 --block-size=64MiB
-          ORCA_REQUIRE_ORCAD_TEMPLATE: ${{ inputs.orcad_template && '1' || '' }}
-          ORCA_BUNDLED_BUN_AOT_RUNTIME: ${{ hashFiles('config/bundled-bun-aot-runtime.cjs') != '' && format('.build/bun-aot-runtime/orca-runtime-linux-{0}', matrix.arch) || '' }}
+          ORCA_REQUIRE_ORCAD_TEMPLATE: ${{ inputs.ekid_template && '1' || '' }}
+          ORCA_BUNDLED_BUN_AOT_RUNTIME: ${{ hashFiles('config/bundled-bun-aot-runtime.cjs') != '' && format('.build/bun-aot-runtime/epsilonkit-runtime-linux-{0}', matrix.arch) || '' }}
           ORCA_REQUIRE_BUNDLED_BUN_AOT_RUNTIME: ${{ hashFiles('config/bundled-bun-aot-runtime.cjs') != '' && '1' || '' }}
 
       # Mint the one-hour write token after read-only setup/build.
@@ -396,7 +396,7 @@ jobs:
           app-id: ${{ secrets.HOURLY_RELEASE_APP_ID }}
           private-key: ${{ secrets.HOURLY_RELEASE_APP_PRIVATE_KEY }}
           owner: stablyai
-          repositories: orca-${{ inputs.channel }}
+          repositories: epsilonkit-${{ inputs.channel }}
 
       # Require existing release: publish:always would recreate a discarded mac draft as an untitled Linux-only release.
       - name: Confirm the target release still exists
@@ -406,8 +406,8 @@ jobs:
           GH_TOKEN: ${{ steps.app_token.outputs.token }}
         run: |
           set -euo pipefail
-          if ! gh release view "$TAG" --repo "stablyai/orca-$CHANNEL" --json tagName >/dev/null 2>&1; then
-            echo "::error::Release $TAG no longer exists in stablyai/orca-$CHANNEL; the mac leg most likely failed and discarded it. Not creating a Linux-only release."
+          if ! gh release view "$TAG" --repo "stablyai/epsilonkit-$CHANNEL" --json tagName >/dev/null 2>&1; then
+            echo "::error::Release $TAG no longer exists in stablyai/epsilonkit-$CHANNEL; the mac leg most likely failed and discarded it. Not creating a Linux-only release."
             exit 1
           fi
 
@@ -425,8 +425,8 @@ jobs:
           ORCA_REUSE_PREPARED_NATIVE_RUNTIME: '1'
           XZ_DEFAULTS: --threads=4 --block-size=64MiB
           # beforePack and afterPack fail the package when the template is absent.
-          ORCA_REQUIRE_ORCAD_TEMPLATE: ${{ inputs.orcad_template && '1' || '' }}
-          ORCA_BUNDLED_BUN_AOT_RUNTIME: ${{ hashFiles('config/bundled-bun-aot-runtime.cjs') != '' && format('.build/bun-aot-runtime/orca-runtime-linux-{0}', matrix.arch) || '' }}
+          ORCA_REQUIRE_ORCAD_TEMPLATE: ${{ inputs.ekid_template && '1' || '' }}
+          ORCA_BUNDLED_BUN_AOT_RUNTIME: ${{ hashFiles('config/bundled-bun-aot-runtime.cjs') != '' && format('.build/bun-aot-runtime/epsilonkit-runtime-linux-{0}', matrix.arch) || '' }}
           ORCA_REQUIRE_BUNDLED_BUN_AOT_RUNTIME: ${{ hashFiles('config/bundled-bun-aot-runtime.cjs') != '' && '1' || '' }}
           # Allow upload beyond publisher’s 2h release-age guard; slow mac notarization/Linux build can otherwise silently drop every asset.
           EP_GH_IGNORE_TIME: 'true'
@@ -439,14 +439,14 @@ jobs:
           GH_TOKEN: ${{ steps.app_token.outputs.token }}
         run: |
           set -euo pipefail
-          assets="$(gh release view "$TAG" --repo "stablyai/orca-$CHANNEL" --json assets --jq '.assets[].name')"
+          assets="$(gh release view "$TAG" --repo "stablyai/epsilonkit-$CHANNEL" --json assets --jq '.assets[].name')"
           echo "Assets on $TAG:"
           echo "$assets"
           for required in \
             "$LINUX_MANIFEST" \
             "$LINUX_APPIMAGE" \
-            "orca-ide_${VERSION}_${LINUX_DEB_ARCH}.deb" \
-            "orca-ide-${VERSION}.${LINUX_RPM_ARCH}.rpm"; do
+            "epsilonkit-ide_${VERSION}_${LINUX_DEB_ARCH}.deb" \
+            "epsilonkit-ide-${VERSION}.${LINUX_RPM_ARCH}.rpm"; do
             if ! grep -qx "$required" <<<"$assets"; then
               echo "::error::$TAG is missing $required; Linux ($LINUX_ARCH) could not install this build."
               exit 1
@@ -463,9 +463,9 @@ jobs:
         run: |
           set -euo pipefail
           shopt -s nullglob
-          assets=(.build/bun-aot-runtime/orca-runtime-*)
+          assets=(.build/bun-aot-runtime/epsilonkit-runtime-*)
           if (( ${#assets[@]} > 0 )); then
-            gh release upload "$TAG" "${assets[@]}" --repo "stablyai/orca-$CHANNEL" --clobber
+            gh release upload "$TAG" "${assets[@]}" --repo "stablyai/epsilonkit-$CHANNEL" --clobber
           fi
 
       - name: Validate staged Linux artifacts
@@ -476,8 +476,8 @@ jobs:
           for required in \
             "$LINUX_MANIFEST" \
             "$LINUX_APPIMAGE" \
-            "orca-ide_${VERSION}_${LINUX_DEB_ARCH}.deb" \
-            "orca-ide-${VERSION}.${LINUX_RPM_ARCH}.rpm"; do
+            "epsilonkit-ide_${VERSION}_${LINUX_DEB_ARCH}.deb" \
+            "epsilonkit-ide-${VERSION}.${LINUX_RPM_ARCH}.rpm"; do
             if [[ ! -s "dist/$required" ]]; then
               echo "::error::Missing or empty staged Linux ($LINUX_ARCH) artifact: $required"
               exit 1
@@ -490,7 +490,7 @@ jobs:
         run: |
           set -euo pipefail
           shopt -s nullglob
-          assets=(.build/bun-aot-runtime/orca-runtime-*)
+          assets=(.build/bun-aot-runtime/epsilonkit-runtime-*)
           if (( ${#assets[@]} > 0 )); then
             cp "${assets[@]}" dist/
           fi
@@ -503,9 +503,9 @@ jobs:
           path: |
             dist/${{ matrix.manifest_name }}
             dist/${{ matrix.appimage_name }}
-            dist/orca-ide_${{ inputs.version }}_${{ matrix.deb_arch }}.deb
-            dist/orca-ide-${{ inputs.version }}.${{ matrix.rpm_arch }}.rpm
-            dist/orca-runtime-*
+            dist/epsilonkit-ide_${{ inputs.version }}_${{ matrix.deb_arch }}.deb
+            dist/epsilonkit-ide-${{ inputs.version }}.${{ matrix.rpm_arch }}.rpm
+            dist/epsilonkit-runtime-*
           if-no-files-found: error
           retention-days: 3
           compression-level: 0

@@ -8,7 +8,7 @@ import { buildLocalShellReadyWrapperFiles } from '../../providers/local-pty/loca
 import { getWslFishInitCommand } from '../../../shared/shell/wsl/wsl-login-shell-command'
 
 // oxlint-disable-next-line no-control-regex -- OSC markers are delimited by ESC and BEL bytes
-const EXIT_MARKER = /\x1b\]777;orca-shell-exit:(\d+)\x07/g
+const EXIT_MARKER = /\x1b\]777;epsilonkit-shell-exit:(\d+)\x07/g
 const has = (shell: string): boolean =>
   process.platform !== 'win32' && spawnSync(shell, ['--version']).status === 0
 
@@ -16,8 +16,8 @@ let root = ''
 let home = ''
 
 beforeAll(() => {
-  root = mkdtempSync(join(tmpdir(), 'orca-exit-hooks-'))
-  home = mkdtempSync(join(tmpdir(), 'orca-exit-home-'))
+  root = mkdtempSync(join(tmpdir(), 'epsilonkit-exit-hooks-'))
+  home = mkdtempSync(join(tmpdir(), 'epsilonkit-exit-home-'))
   for (const [path, content] of buildLocalShellReadyWrapperFiles(root)) {
     mkdirSync(dirname(path), { recursive: true })
     writeFileSync(path, content)

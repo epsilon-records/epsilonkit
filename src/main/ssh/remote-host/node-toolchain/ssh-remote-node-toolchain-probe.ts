@@ -56,7 +56,7 @@ function linesAfterMarker(output: string, marker: string): string[] | null {
     return null
   }
   const rest = lines.slice(markerIndex + 1)
-  const next = rest.findIndex((line) => line.startsWith('__ORCA_'))
+  const next = rest.findIndex((line) => line.startsWith('__EPSILONKIT_'))
   return next === -1 ? rest : rest.slice(0, next)
 }
 

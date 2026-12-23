@@ -126,7 +126,7 @@ async function openAntigravityRpcHarness(options: HarnessOptions) {
     AGY_HOST_SELECTION.note({ selectedAccountId: null, accounts: [] })
   }
 
-  const appDataDir = await mkdtemp(join(tmpdir(), 'orca-agy-auth-busy-'))
+  const appDataDir = await mkdtemp(join(tmpdir(), 'epsilonkit-agy-auth-busy-'))
   disposals.push(() => rm(appDataDir, { recursive: true, force: true }))
 
   const spec = {
@@ -467,7 +467,7 @@ describe('Antigravity key and auth changes let busy chats finish', () => {
     expect(
       afterSwitch.ok &&
         afterSwitch.page.items.some(
-          (item) => item.body.kind === 'status' && item.body.providerFrame?.provider === 'orca'
+          (item) => item.body.kind === 'status' && item.body.providerFrame?.provider === 'epsilonkit'
         )
     ).toBe(false)
 

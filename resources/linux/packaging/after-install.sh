@@ -4,13 +4,13 @@
 # because electron-builder sanitizes productName.
 set -e
 
-link="/usr/bin/epsilonkit"
+link="/usr/bin/eki"
 
 is_owned_link() {
   [ -L "$link" ] || return 1
   local link_target candidate candidate_target
   link_target="$(readlink -f -- "$link" 2>/dev/null || true)"
-  for candidate in /opt/EpsilonKit/resources/bin/epsilonkit /opt/epsilonkit-ide/resources/bin/epsilonkit /opt/epsilonkit/resources/bin/epsilonkit; do
+  for candidate in /opt/EpsilonKit/resources/bin/eki /opt/epsilonkit-ide/resources/bin/eki /opt/epsilonkit/resources/bin/eki; do
     candidate_target="$(readlink -f -- "$candidate" 2>/dev/null || true)"
     if [ -n "$candidate_target" ] && [ "$link_target" = "$candidate_target" ]; then
       return 0
@@ -42,11 +42,11 @@ for dir in /opt/EpsilonKit /opt/epsilonkit-ide /opt/epsilonkit; do
       chmod 4755 "$sandbox" || true
     fi
 
-    shim="$dir/resources/bin/epsilonkit"
+    shim="$dir/resources/bin/eki"
     if [ -d "$dir/resources" ] && [ ! -L "$dir/resources" ] &&
       [ -d "$dir/resources/bin" ] && [ ! -L "$dir/resources/bin" ] &&
       [ -f "$shim" ] && [ ! -L "$shim" ] && [ -x "$shim" ]; then
-      # Only manage our own symlink; never clobber an unrelated /usr/bin/epsilonkit.
+      # Only manage our own symlink; never clobber an unrelated /usr/bin/eki.
       if { [ ! -e "$link" ] && [ ! -L "$link" ]; } || is_owned_link; then
         ln -sfn -- "$shim" "$link"
       fi

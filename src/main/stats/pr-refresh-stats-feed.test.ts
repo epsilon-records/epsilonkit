@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import type { BackendServiceCleanup } from '../backend/service-composition'
 import { runHostedPRRead } from '../github/pull-requests/refresh/pr-refresh-coordinator'
-import { startOrcadStats } from '../orcad/host-runtime/orcad-stats'
+import { startEkidStats } from '../ekid/host-runtime/ekid-stats'
 
 describe('headless PR refresh stats feed', () => {
   const dirs: string[] = []
@@ -20,7 +20,7 @@ describe('headless PR refresh stats feed', () => {
   })
 
   it('counts registered background PR discoveries once per URL on headless hosts and unsubscribes on cleanup', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-orcad-stats-'))
+    const dir = mkdtempSync(join(tmpdir(), 'epsilonkit-ekid-stats-'))
     dirs.push(dir)
     const repos = [
       {
@@ -31,7 +31,7 @@ describe('headless PR refresh stats feed', () => {
         addedAt: 1
       }
     ]
-    const stats = startOrcadStats(
+    const stats = startEkidStats(
       dir,
       {
         subscribeEnrichedStatus: () => () => {},

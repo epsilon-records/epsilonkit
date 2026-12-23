@@ -39,14 +39,14 @@ it.each([
 
 it('blocks an Agent Teams lead from writing a chat-owned Claude session but allows a fork', async () => {
   installOwnership({ provider: 'claude' })
-  const command = `env FOO=1 orca-ide claude-teams --resume ${PROVIDER_SESSION}`
+  const command = `env FOO=1 eki claude-teams --resume ${PROVIDER_SESSION}`
   const ensure = async () => undefined
   await expect(assertLegacyAiVaultResumeCommandAllowed(command, ensure)).rejects.toThrow(
     'agent_session_conflict'
   )
   await assertLegacyAiVaultResumeCommandAllowed(`${command} --fork-session`, ensure)
   await assertLegacyAiVaultResumeCommandAllowed(
-    'orca-ide claude-teams --append-system-prompt --continue',
+    'eki claude-teams --append-system-prompt --continue',
     ensure
   )
   await expect(
@@ -58,7 +58,7 @@ it('blocks an Agent Teams lead from writing a chat-owned Claude session but allo
 })
 
 it('allows targetless claude --continue in unrelated workspaces while blocking matching dirs and bucket collisions', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'orca-claude-continue-scope-'))
+  const root = mkdtempSync(join(tmpdir(), 'epsilonkit-claude-continue-scope-'))
   try {
     const dirA = join(root, 'ws_a')
     const dirACollide = join(root, 'ws-a')
@@ -85,7 +85,7 @@ it('allows targetless claude --continue in unrelated workspaces while blocking m
     await assertLegacyAiVaultResumeCommandAllowed('claude --continue', ensure, scopeB)
     await assertLegacyAiVaultResumeCommandAllowed('claude -c "fix tests"', ensure, scopeB)
     await assertLegacyAiVaultResumeCommandAllowed(
-      'env FOO=1 orca-ide claude-teams --continue',
+      'env FOO=1 eki claude-teams --continue',
       ensure,
       scopeB
     )
@@ -137,7 +137,7 @@ it('allows targetless claude --continue in unrelated workspaces while blocking m
 it.skipIf(process.platform === 'win32')(
   'blocks targetless claude --continue through symlink aliases including POSIX backslashes',
   async () => {
-    const root = mkdtempSync(join(tmpdir(), 'orca-claude-continue-symlink-'))
+    const root = mkdtempSync(join(tmpdir(), 'epsilonkit-claude-continue-symlink-'))
     try {
       const dirA = join(root, 'ws_a')
       const linkA = join(root, 'link-a')
@@ -171,7 +171,7 @@ it.skipIf(process.platform === 'win32')(
 )
 
 it('fails closed when cwd-changing launchers, flags, unknown scope, or non-Claude providers are used', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'orca-claude-continue-guard-'))
+  const root = mkdtempSync(join(tmpdir(), 'epsilonkit-claude-continue-guard-'))
   try {
     const dirA = join(root, 'ws-a')
     const dirB = join(root, 'ws-b')
@@ -180,7 +180,7 @@ it('fails closed when cwd-changing launchers, flags, unknown scope, or non-Claud
 
     installOwnership({
       provider: 'claude',
-      workspaceId: '__orca_floating__',
+      workspaceId: '__epsilonkit_floating__',
       launchDirectory: dirA
     })
     const ensure = async () => undefined

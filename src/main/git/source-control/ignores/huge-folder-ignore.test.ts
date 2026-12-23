@@ -8,7 +8,7 @@ import { appendFolderToGitignore, findKnownHugeFolderPathsToIgnore } from './hug
 const tempRoots: string[] = []
 
 async function createRepo(gitignore: string): Promise<string> {
-  const repo = await mkdtemp(path.join(tmpdir(), 'orca-huge-folder-ignore-'))
+  const repo = await mkdtemp(path.join(tmpdir(), 'epsilonkit-huge-folder-ignore-'))
   tempRoots.push(repo)
   execFileSync('git', ['init', '-q'], { cwd: repo })
   await mkdir(path.join(repo, 'node_modules'))

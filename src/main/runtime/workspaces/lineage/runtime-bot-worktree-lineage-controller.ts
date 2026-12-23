@@ -1,6 +1,6 @@
 import { structuredWorkerProcessIncarnation } from '../../orchestration/terminal-authority/structured-sessions/structured-worker-incarnation'
 import { readActingSessionWorkspaceKey } from '../../rpc/orchestration/callers/orchestration-session-caller'
-import { createChatOrcaSessionIdResolver } from '../../orchestration/addressing/session-lineage/canonical-orca-session-id'
+import { createChatEpsilonKitSessionIdResolver } from '../../orchestration/addressing/session-lineage/canonical-epsilonkit-session-id'
 import {
   clearedInto,
   readAgentSessionRecordStore
@@ -17,7 +17,7 @@ import {
   groupHomeMemberBot
 } from '../../../bots/bot-group-runtime-registry'
 import { getStructuredAgentSessionHost } from '../../../native-chat/agent-session-wire/host/structured-agent-session-registry'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { EpsilonKitRuntimeService } from '../../epsilonkit-runtime'
 import {
   botCreatedLineage,
   resolveBotCaller,
@@ -68,7 +68,7 @@ function resolveVisibleOriginChatSessionId(
   sessionId: string,
   getDb: LineageDeps['getDb']
 ): string | undefined {
-  const rootOf = createChatOrcaSessionIdResolver()
+  const rootOf = createChatEpsilonKitSessionIdResolver()
   let current = rootOf(sessionId)
   const db = getDb()
   if (!db) {
@@ -79,12 +79,12 @@ function resolveVisibleOriginChatSessionId(
   const isStarter = (sessions: readonly string[], panes: readonly string[]): boolean => {
     const rows = db.db
       .prepare(
-        `SELECT assignee_orca_session_id FROM dispatch_contexts
-         WHERE creator_orca_session_id IN (SELECT value FROM json_each(?1))
+        `SELECT assignee_epsilonkit_session_id FROM dispatch_contexts
+         WHERE creator_epsilonkit_session_id IN (SELECT value FROM json_each(?1))
             OR creator_pane_key IN (SELECT value FROM json_each(?2))
          UNION ALL
-         SELECT NULL AS assignee_orca_session_id FROM remote_dispatches
-         WHERE creator_orca_session_id IN (SELECT value FROM json_each(?1))
+         SELECT NULL AS assignee_epsilonkit_session_id FROM remote_dispatches
+         WHERE creator_epsilonkit_session_id IN (SELECT value FROM json_each(?1))
             OR creator_pane_key IN (SELECT value FROM json_each(?2))`
       )
       .all(JSON.stringify(sessions), JSON.stringify(panes))
@@ -92,9 +92,9 @@ function resolveVisibleOriginChatSessionId(
       (row) =>
         typeof row === 'object' &&
         row !== null &&
-        (!('assignee_orca_session_id' in row) ||
-          typeof row.assignee_orca_session_id !== 'string' ||
-          !isChatDeleted(row.assignee_orca_session_id))
+        (!('assignee_epsilonkit_session_id' in row) ||
+          typeof row.assignee_epsilonkit_session_id !== 'string' ||
+          !isChatDeleted(row.assignee_epsilonkit_session_id))
     )
   }
   const seen = new Set<string>([current])
@@ -106,8 +106,8 @@ function resolveVisibleOriginChatSessionId(
       const panes = sessions.map(chatPaneKey)
       // Later assignments do not change which chat started a structured worker.
       row = db.db
-        .prepare(`SELECT creator_orca_session_id, creator_pane_key FROM dispatch_contexts
-           WHERE assignee_orca_session_id = ? AND process_incarnation = ?
+        .prepare(`SELECT creator_epsilonkit_session_id, creator_pane_key FROM dispatch_contexts
+           WHERE assignee_epsilonkit_session_id = ? AND process_incarnation = ?
            ORDER BY rowid LIMIT 1`)
         .get(current, structuredWorkerProcessIncarnation(current))
       if (!row) {
@@ -116,8 +116,8 @@ function resolveVisibleOriginChatSessionId(
         }
         row = db.db
           .prepare(
-            `SELECT creator_orca_session_id, creator_pane_key FROM dispatch_contexts
-           WHERE assignee_orca_session_id IN (SELECT value FROM json_each(?1))
+            `SELECT creator_epsilonkit_session_id, creator_pane_key FROM dispatch_contexts
+           WHERE assignee_epsilonkit_session_id IN (SELECT value FROM json_each(?1))
               OR assignee_pane_key IN (SELECT value FROM json_each(?2))
            ORDER BY rowid DESC LIMIT 1`
           )
@@ -129,7 +129,7 @@ function resolveVisibleOriginChatSessionId(
     } else {
       row = db.db
         .prepare(
-          `SELECT creator_orca_session_id, creator_pane_key FROM dispatch_contexts
+          `SELECT creator_epsilonkit_session_id, creator_pane_key FROM dispatch_contexts
            WHERE assignee_pane_key = ?
            ORDER BY rowid DESC LIMIT 1`
         )
@@ -139,10 +139,10 @@ function resolveVisibleOriginChatSessionId(
       }
     }
     const creatorSession =
-      'creator_orca_session_id' in row &&
-      typeof row.creator_orca_session_id === 'string' &&
-      row.creator_orca_session_id.length > 0
-        ? row.creator_orca_session_id
+      'creator_epsilonkit_session_id' in row &&
+      typeof row.creator_epsilonkit_session_id === 'string' &&
+      row.creator_epsilonkit_session_id.length > 0
+        ? row.creator_epsilonkit_session_id
         : null
     const creatorPane =
       'creator_pane_key' in row &&
@@ -183,13 +183,13 @@ export class BotWorktreeLineageController extends RuntimeWorktreeLineageControll
       ...deps,
       readBotWorkspacePlace: (id, host) =>
         readHostBotWorkspacePlace(deps.getStore(), id, host, () =>
-          // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: forRuntime is called only on OrcaRuntimeService.
-          loadedBotGroupHomeFolderIds(runtime as unknown as OrcaRuntimeService)
+          // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: forRuntime is called only on EpsilonKitRuntimeService.
+          loadedBotGroupHomeFolderIds(runtime as unknown as EpsilonKitRuntimeService)
         ),
       getSessionWorkspaceKey: (id) => readActingSessionWorkspaceKey(runtime, id, 'worktree.create'),
       groupHomeMemberBot: (key, sessionId) =>
-        // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: forRuntime is called only on OrcaRuntimeService.
-        groupHomeMemberBot(runtime as unknown as OrcaRuntimeService, key, sessionId),
+        // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: forRuntime is called only on EpsilonKitRuntimeService.
+        groupHomeMemberBot(runtime as unknown as EpsilonKitRuntimeService, key, sessionId),
       resolveOriginChatSessionId: (sessionId) =>
         resolveVisibleOriginChatSessionId(sessionId, deps.getDb)
     })

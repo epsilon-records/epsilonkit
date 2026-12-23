@@ -1,12 +1,12 @@
 import { ArrowRight, BookOpen } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { useOrcaProfileAuthStatusRefresh } from '@/components/orca-profiles/use-orca-profile-auth-status-refresh'
+import { useEpsilonKitProfileAuthStatusRefresh } from '@/components/epsilonkit-profiles/use-epsilonkit-profile-auth-status-refresh'
 import { useTranslate } from '@/i18n/use-translate'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { SettingsSwitchRow } from '../../form-controls/SettingsFormControls'
 import { SettingsGroup } from '../../section-layout/SettingsGroup'
-import { OrcaSignInButton, OrcaSignInWaitNotice } from '../../../orca-profiles/OrcaSignInProgress'
+import { EpsilonKitSignInButton, EpsilonKitSignInWaitNotice } from '../../../epsilonkit-profiles/EpsilonKitSignInProgress'
 import type { SettingsHostScope } from '../../host-scope/settings-host-scope'
 import {
   getHostSettingUnsupportedNote,
@@ -29,7 +29,7 @@ export function ShareSkillsSettingsPane({
   const openSkillsSharedLinks = appStoreActions.openSkillsSharedLinks
   const settings = useAppStoreKey('settings')
   const updateSettings = appStoreActions.updateSettings
-  const authStatus = useAppStoreKey('orcaProfileAuthStatus')
+  const authStatus = useAppStoreKey('epsilonkitProfileAuthStatus')
   const signedIn = authStatus?.state === 'connected'
   const isWebClient = isWebClientLocation()
   const hostLabel = usePickedSettingsHostName() ?? getLocalExecutionHostLabel()
@@ -67,7 +67,7 @@ export function ShareSkillsSettingsPane({
     if (agentSharing.state === 'unsupported') {
       return t(
         'settings.shareSkills.hostUnsupported',
-        '{{host}} needs a newer Orca to share skills. Update Orca on {{host}}.',
+        '{{host}} needs a newer EpsilonKit to share skills. Update EpsilonKit on {{host}}.',
         {
           host: hostLabel
         }
@@ -82,7 +82,7 @@ export function ShareSkillsSettingsPane({
     )
   }
 
-  useOrcaProfileAuthStatusRefresh()
+  useEpsilonKitProfileAuthStatusRefresh()
 
   const steps: HowToStep[] = [
     {
@@ -131,7 +131,7 @@ export function ShareSkillsSettingsPane({
         <SettingsSwitchRow
           label={t(
             'auto.components.settings.shareSkills.allowAgentPublishing',
-            'Allow agents and the Orca CLI to publish skill links'
+            'Allow agents and the EpsilonKit CLI to publish skill links'
           )}
           description={agentSharingDescription()}
           checked={agentSharingEnabled}
@@ -166,22 +166,22 @@ export function ShareSkillsSettingsPane({
                 {isWebClient
                   ? t(
                       'auto.components.settings.shareSkills.signInWebDescription',
-                      'Publishing and link management are available in the Orca desktop app.'
+                      'Publishing and link management are available in the EpsilonKit desktop app.'
                     )
                   : t(
                       'auto.components.settings.shareSkills.signInDescription',
-                      'Use your Orca account to publish bundles and manage their links. Recipients do not need an account.'
+                      'Use your EpsilonKit account to publish bundles and manage their links. Recipients do not need an account.'
                     )}
               </p>
             </div>
             {!isWebClient ? (
-              <OrcaSignInButton size="sm" disabled={authStatus?.configured !== true}>
+              <EpsilonKitSignInButton size="sm" disabled={authStatus?.configured !== true}>
                 {authStatus?.state === 'reconnect-required'
                   ? t('auto.components.settings.shareSkills.signInAgain', 'Sign in again')
-                  : t('auto.components.settings.shareSkills.signIn', 'Sign in to Orca')}
-              </OrcaSignInButton>
+                  : t('auto.components.settings.shareSkills.signIn', 'Sign in to EpsilonKit')}
+              </EpsilonKitSignInButton>
             ) : null}
-            {!isWebClient ? <OrcaSignInWaitNotice className="basis-full" /> : null}
+            {!isWebClient ? <EpsilonKitSignInWaitNotice className="basis-full" /> : null}
           </section>
         ) : null}
 

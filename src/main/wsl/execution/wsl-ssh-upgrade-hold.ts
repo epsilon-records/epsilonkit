@@ -4,7 +4,7 @@ import { spawnProcess } from '@orca/process-host'
 import { windowsSystem32Binary } from '@orca/process-host/windows-system-binary'
 import { buildPosixStdoutFence } from '../../../shared/shell/launch/posix-stdout-fence'
 import { buildWslExecArgs } from '../../../shared/shell/wsl/wsl-login-shell-command'
-import type { OrcadRemoteContext } from '../../managed-server/install/orcad-remote-context'
+import type { EkidRemoteContext } from '../../managed-server/install/ekid-remote-context'
 import { execCommand } from '../../ssh/remote-exec/remote-exec-command'
 import {
   listConfirmedRunningWslDistros,
@@ -32,20 +32,20 @@ export function isLoopbackSshHost(host: string): boolean {
 
 /** Best effort: only the caller's abort fails the update; any other hold failure falls back to no hold. */
 export async function holdWslForSshUpgrade(
-  context: OrcadRemoteContext,
+  context: EkidRemoteContext,
   signal?: AbortSignal
 ): Promise<WslSshUpgradeHold | null> {
   try {
     return await tryHoldWslForSshUpgrade(context, signal)
   } catch (error) {
     signal?.throwIfAborted()
-    console.warn('[wsl] could not keep WSL running for the Orca server update', error)
+    console.warn('[wsl] could not keep WSL running for the EpsilonKit server update', error)
     return null
   }
 }
 
 async function tryHoldWslForSshUpgrade(
-  { target, connection, host }: OrcadRemoteContext,
+  { target, connection, host }: EkidRemoteContext,
   signal?: AbortSignal
 ): Promise<WslSshUpgradeHold | null> {
   if (
@@ -106,7 +106,7 @@ export async function startWslSshUpgradeHold(
     '/bin/sh',
     '-c',
     HOLD_SCRIPT,
-    'orca-ssh-upgrade',
+    'epsilonkit-ssh-upgrade',
     boot,
     namespace
   ])
@@ -154,7 +154,7 @@ export function waitForWslSshUpgradeHold(
     if (acknowledged && !released) {
       // The SSH update may still be healthy; only the caller's signal (user cancel) aborts it.
       console.warn(
-        '[wsl] keep-alive for the Orca server update exited early; continuing without it'
+        '[wsl] keep-alive for the EpsilonKit server update exited early; continuing without it'
       )
     }
     release()

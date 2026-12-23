@@ -36,7 +36,7 @@ import { resolveWslDistroName } from './terminal-mcp-wsl-servers'
 
 /** One terminal launch, with the servers it gets already shaped for a terminal. */
 export type TerminalMcpLaunch = {
-  /** Relayed ones carry `RELAY_AUTHORIZATION`; command servers with saved env run through `orca mcp exec`. */
+  /** Relayed ones carry `RELAY_AUTHORIZATION`; command servers with saved env run through `eki mcp exec`. */
   servers: readonly BotToolServer[]
   /** The relay token, when one of `servers` goes through the relay. */
   token: string | null
@@ -50,7 +50,7 @@ export type TerminalMcpLaunch = {
   /** Set when the agent runs in a WSL distro (null: the default one). */
   wsl?: {
     distro: string | null
-    /** Its servers that run the guest's `orca`, which reaches Windows over interop. */
+    /** Its servers that run the guest's `epsilonkit`, which reaches Windows over interop. */
     interop?: ReadonlySet<string>
   }
 }

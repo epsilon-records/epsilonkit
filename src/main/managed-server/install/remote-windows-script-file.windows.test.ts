@@ -26,7 +26,7 @@ afterEach(() => {
 })
 
 function stage(): string {
-  const directory = mkdtempSync(join(tmpdir(), 'orca script file '))
+  const directory = mkdtempSync(join(tmpdir(), 'epsilonkit script file '))
   directories.push(directory)
   return directory
 }
@@ -38,7 +38,7 @@ async function run(command: string): Promise<{ code: number | null; lines: strin
 }
 
 async function runScriptFile(directory: string, script: string): ReturnType<typeof run> {
-  const scriptPath = join(directory, 'orca-script-test.txt')
+  const scriptPath = join(directory, 'epsilonkit-script-test.txt')
   writeFileSync(scriptPath, script)
   const result = await run(powerShellScriptFileCommand(scriptPath))
   expect(existsSync(scriptPath)).toBe(false)

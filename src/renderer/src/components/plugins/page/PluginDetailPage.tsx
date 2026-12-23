@@ -8,7 +8,7 @@ import { useIntlLocale, useTranslate, type Translate } from '@/i18n/use-translat
 import { pluginOfficialLabel } from '../presentation/plugin-official-label'
 import { Button } from '../../ui/button'
 import {
-  needsNewerOrca,
+  needsNewerEpsilonKit,
   pluginEntryManagingTeams,
   type PluginListEntry
 } from '../list/plugin-list-entries'
@@ -44,7 +44,7 @@ import { PluginAccessBadge } from './PluginAccessBadge'
 type PluginDetailPageProps = {
   entry: PluginListEntry
   busy: boolean
-  orcaVersion: string | null
+  epsilonkitVersion: string | null
   logsState: PluginLogsState | undefined
   handlers: InstalledRowHandlers
   fetchPreview: (listing: NonNullable<PluginListEntry['listing']>) => Promise<PluginPagePreview>
@@ -69,7 +69,7 @@ type PluginDetailPageProps = {
 function sourceLabel(entry: PluginListEntry, t: Translate = translate): string | null {
   const source = entry.installed?.source
   if (entry.installed?.bundled || source?.kind === 'bundled') {
-    return t('auto.components.settings.PluginDetailPage.bundled', 'Bundled with Orca')
+    return t('auto.components.settings.PluginDetailPage.bundled', 'Bundled with EpsilonKit')
   }
   if (source?.kind === 'local-path') {
     return t('auto.components.settings.PluginDetailPage.localFolder', 'Local folder')
@@ -85,7 +85,7 @@ function sourceLabel(entry: PluginListEntry, t: Translate = translate): string |
 export function PluginDetailPage({
   entry: currentEntry,
   busy,
-  orcaVersion,
+  epsilonkitVersion,
   logsState,
   handlers,
   fetchPreview,
@@ -109,7 +109,7 @@ export function PluginDetailPage({
   })
   const { entry, plugin, listing, preview, stale } = model
   const palettes = usePluginArtPalettes(entry.pluginKey, listing?.release?.themePreview)
-  const tooNew = needsNewerOrca(entry.minimumOrca, orcaVersion) !== null
+  const tooNew = needsNewerEpsilonKit(entry.minimumEpsilonKit, epsilonkitVersion) !== null
   // Why: a fetched manifest names the plugin exactly; older catalogs only give its key.
   const name = entry.nameShowsPublisher
     ? entry.name
@@ -197,7 +197,7 @@ export function PluginDetailPage({
         tone="destructive"
         title={t(
           'auto.components.settings.PluginDetailPage.invalidTitle',
-          'Orca can’t load this plugin'
+          'EpsilonKit can’t load this plugin'
         )}
         body={typeof controls.description === 'string' ? controls.description : ''}
       />
@@ -238,17 +238,17 @@ export function PluginDetailPage({
       <Alert
         tone="warning"
         title={t(
-          'auto.components.settings.PluginDetailPage.needsOrcaTitle',
-          'Needs Orca {{value0}} or later',
+          'auto.components.settings.PluginDetailPage.needsEpsilonKitTitle',
+          'Needs EpsilonKit {{value0}} or later',
           {
-            value0: entry.minimumOrca ?? ''
+            value0: entry.minimumEpsilonKit ?? ''
           }
         )}
         body={t(
-          'auto.components.settings.PluginDetailPage.needsOrcaBody',
-          'You have Orca {{value0}}.',
+          'auto.components.settings.PluginDetailPage.needsEpsilonKitBody',
+          'You have EpsilonKit {{value0}}.',
           {
-            value0: orcaVersion ?? ''
+            value0: epsilonkitVersion ?? ''
           }
         )}
       />

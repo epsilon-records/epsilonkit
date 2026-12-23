@@ -1,9 +1,9 @@
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { EpsilonKitRuntimeService } from '../../../epsilonkit-runtime'
 import type { StructuredSessionSurfaceRuntime } from '../../../agent-session/lifecycle/structured-agent-session-close'
 
 export type WorkerTerminalReleaseRuntime = StructuredSessionSurfaceRuntime &
   Pick<
-    OrcaRuntimeService,
+    EpsilonKitRuntimeService,
     | 'forgetStructuredSessionMail'
     | 'resolveOrchestrationWorkerServer'
     | 'callOrchestrationWorkerServer'
@@ -31,7 +31,7 @@ export type WorkerTerminalReleaseRuntime = StructuredSessionSurfaceRuntime &
   // Lower runtime layers declare neither; without them a release closes its chat.
   Partial<
     Pick<
-      OrcaRuntimeService,
+      EpsilonKitRuntimeService,
       'sleepWorkspaces' | 'bots' | 'listMobileSessionTabs' | 'savedTabsForWorktree'
     >
   >

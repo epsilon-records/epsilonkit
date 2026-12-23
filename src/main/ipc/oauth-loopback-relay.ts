@@ -14,8 +14,8 @@ import {
   serveHeldLoopbackCallback,
   type HeldLoopbackReturn,
   type LoopbackBindHost
-} from '../orca-profiles/cloud-auth/loopback-callback'
-import { orcaCallbackReceivedPage } from '../orca-profiles/cloud-auth/profile-cloud-callback-page'
+} from '../epsilonkit-profiles/cloud-auth/loopback-callback'
+import { epsilonkitCallbackReceivedPage } from '../epsilonkit-profiles/cloud-auth/profile-cloud-callback-page'
 import {
   oauthLoopbackHoldPendingHtml,
   oauthLoopbackOutcomeHtml,
@@ -176,7 +176,7 @@ export function createOauthLoopbackRelay(holdMs = HOLD_MS) {
       signal: controller.signal,
       errors: RELAY_ERRORS,
       hold: {
-        received: orcaCallbackReceivedPage(),
+        received: epsilonkitCallbackReceivedPage(),
         pending: oauthLoopbackHoldPendingHtml(),
         ms: holdMs
       },

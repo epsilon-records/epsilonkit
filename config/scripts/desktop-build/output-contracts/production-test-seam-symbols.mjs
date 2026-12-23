@@ -1,5 +1,5 @@
 // Test-only layout-owner and E2E seam symbols that must never appear in shipped production JS
-// (out/main, out/preload, out/renderer, and the orcad server bundle).
+// (out/main, out/preload, out/renderer, and the ekid server bundle).
 // Whenever you add a new test-only seam, oracle, observer, or E2E hook, add its identifier and
 // a distinctive string literal or global property name here so CI proves it stays folded out.
 //
@@ -33,7 +33,7 @@ export const PRODUCTION_TEST_SEAM_SYMBOLS = [
   // Renderer cache oracle gate, globals, openFiles/unshown checks, and frame-apply observer
   // (renderer-open-files-oracle-harness.ts, renderer-layout-cache-oracle-harness.ts,
   //  workspace-layout-frame-apply-observer.ts)
-  '__orcaLayoutCacheOracleErrors',
+  '__epsilonkitLayoutCacheOracleErrors',
   'isRendererLayoutCacheOracleEnabled',
   'failRendererLayoutCacheOracle',
   'verifyOpenFilesLazyScan',

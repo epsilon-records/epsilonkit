@@ -37,7 +37,7 @@ function BundledCliSkillSetupPanel(): React.JSX.Element {
       title={t('auto.components.feature.tips.CliSkillSetupPanel.title', 'Skill setup')}
       description={t(
         'auto.components.feature.tips.CliSkillSetupPanel.description',
-        'Install the Orca CLI and orchestration skills for your agents.'
+        'Install the EpsilonKit CLI and orchestration skills for your agents.'
       )}
       skillNames={CLI_TIP_SKILL_NAMES}
       installed={installed}
@@ -51,7 +51,7 @@ function BundledCliSkillSetupPanel(): React.JSX.Element {
 
 export function CliSkillSetupPanel(): React.JSX.Element {
   const runtime = useActiveProjectSkillRuntime()
-  // COMPAT(wsl-bridge): removed when WSL runs as an orcad host.
+  // COMPAT(wsl-bridge): removed when WSL runs as an ekid host.
   return runtime.agentRuntime?.runtime === 'wsl' ? (
     <CliSkillSetupTerminal />
   ) : (

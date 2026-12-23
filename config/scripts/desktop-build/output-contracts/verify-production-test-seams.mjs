@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Guard that verifies shipped production JS (out/main, out/preload, out/renderer, and the orcad
+// Guard that verifies shipped production JS (out/main, out/preload, out/renderer, and the ekid
 // server bundle) contains none of the test-only seam symbols from production-test-seam-symbols.mjs.
 
 import { execFileSync } from 'node:child_process'
@@ -131,12 +131,12 @@ function runNodeScript(root, scriptRelativePath, env = process.env) {
   })
 }
 
-function verifyAllTargets(root, orcadPath) {
+function verifyAllTargets(root, ekidPath) {
   const targets = [
     { path: join(root, 'out', 'main'), label: 'out/main' },
     { path: join(root, 'out', 'preload'), label: 'out/preload', checkPreloadFold: true },
     { path: join(root, 'out', 'renderer'), label: 'out/renderer' },
-    { path: orcadPath, label: 'orcad server bundle' }
+    { path: ekidPath, label: 'ekid server bundle' }
   ]
   const failures = []
   for (const target of targets) {
@@ -170,11 +170,11 @@ async function buildAndVerifyAll(root) {
     cleanEnv
   )
 
-  const tempOrcadDir = mkdtempSync(join(tmpdir(), 'orca-prod-seams-orcad-'))
+  const tempEkidDir = mkdtempSync(join(tmpdir(), 'epsilonkit-prod-seams-ekid-'))
   try {
-    const orcadOutfile = join(tempOrcadDir, 'orcad.js')
-    const orcadBuildModule = pathToFileURL(
-      join(root, 'config/scripts/orcad-distribution/server-bundle/orcad-entry-build.mjs')
+    const ekidOutfile = join(tempEkidDir, 'ekid.js')
+    const ekidBuildModule = pathToFileURL(
+      join(root, 'config/scripts/ekid-distribution/server-bundle/ekid-entry-build.mjs')
     ).href
     execFileSync(
       process.execPath,
@@ -182,13 +182,13 @@ async function buildAndVerifyAll(root) {
         '--disable-warning=MODULE_TYPELESS_PACKAGE_JSON',
         '--input-type=module',
         '-e',
-        `const { buildOrcadEntry } = await import(${JSON.stringify(orcadBuildModule)}); await buildOrcadEntry(${JSON.stringify(orcadOutfile)});`
+        `const { buildEkidEntry } = await import(${JSON.stringify(ekidBuildModule)}); await buildEkidEntry(${JSON.stringify(ekidOutfile)});`
       ],
       { cwd: root, stdio: 'inherit', env: cleanEnv }
     )
-    verifyAllTargets(root, orcadOutfile)
+    verifyAllTargets(root, ekidOutfile)
   } finally {
-    rmSync(tempOrcadDir, { recursive: true, force: true })
+    rmSync(tempEkidDir, { recursive: true, force: true })
   }
 }
 
@@ -204,8 +204,8 @@ async function main() {
     await buildAndVerifyAll(root)
     return
   }
-  const orcadPath = argumentValue(argv, '--orcad') ?? join(root, 'out', 'orcad', 'orcad.js')
-  verifyAllTargets(root, resolve(root, orcadPath))
+  const ekidPath = argumentValue(argv, '--ekid') ?? join(root, 'out', 'ekid', 'ekid.js')
+  verifyAllTargets(root, resolve(root, ekidPath))
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {

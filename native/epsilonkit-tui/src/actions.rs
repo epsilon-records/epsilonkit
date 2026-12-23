@@ -92,7 +92,7 @@ impl App {
                 }
                 let id = &data["outcome"]["sessionId"];
                 self.chats.push(
-                    json!({"orcaSessionId":id,"kind":"chat","agent":self.provider,"title":title}),
+                    json!({"epsilonkitSessionId":id,"kind":"chat","agent":self.provider,"title":title}),
                 );
                 self.index = self.chats.len() - 1;
                 self.request("read")

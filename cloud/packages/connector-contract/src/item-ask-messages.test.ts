@@ -205,7 +205,7 @@ describe('item-ask contract', () => {
       cycle: 10,
       revision: 4,
       conversation: slackConversation,
-      reason: 'continue_in_orca'
+      reason: 'continue_in_epsilonkit'
     }
     expect(ConnectorItemAskSyncRequestSchema.safeParse(terminalBase).success).toBe(true)
     expect(

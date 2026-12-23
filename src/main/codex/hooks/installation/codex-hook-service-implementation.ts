@@ -4,7 +4,7 @@ import type { AgentHookInstallStatus } from '../../../../shared/agent-hook-liste
 import { dedupeInFlightRun } from '../../../runtime/concurrency/in-flight-run-dedupe'
 import { refreshManagedScriptIfPresent } from '../../../agent-hooks/installation/scripts/managed-hook-script-refresh'
 import { writeManagedScript } from '../../../agent-hooks/installation/scripts/managed-hook-script-write'
-import { getOrcaManagedCodexHomePath } from '../../configuration/homes/codex-home-paths'
+import { getEpsilonKitManagedCodexHomePath } from '../../configuration/homes/codex-home-paths'
 import { getManagedScriptPath } from '../definitions/codex-hook-definition'
 import {
   refreshCodexRuntimeUserHooksExclusively,
@@ -231,7 +231,7 @@ export class CodexHookService {
 
   // Managed accounts pass their own CODEX_HOME; plain terminal launches skip waiting for Codex's answer.
   async install(
-    runtimeHomePath: string = getOrcaManagedCodexHomePath(),
+    runtimeHomePath: string = getEpsilonKitManagedCodexHomePath(),
     launchesCodex = true,
     isHooksEnabled: () => boolean = () => true
   ): Promise<AgentHookInstallStatus> {
@@ -247,7 +247,7 @@ export class CodexHookService {
     configPreparation?: CodexLaunchConfigPreparation
   ): Promise<AgentHookInstallStatus> {
     return this.localLaunchPreparation.installForLaunchPrep(
-      runtimeHomePath ?? getOrcaManagedCodexHomePath(),
+      runtimeHomePath ?? getEpsilonKitManagedCodexHomePath(),
       launchesCodex,
       isHooksEnabled,
       configPreparation
@@ -261,7 +261,7 @@ export class CodexHookService {
     configPreparation?: CodexLaunchConfigPreparation
   ): Promise<AgentHookInstallStatus> {
     return this.localLaunchPreparation.refreshRuntimeUserHooksForLaunchPrep(
-      runtimeHomePath ?? getOrcaManagedCodexHomePath(),
+      runtimeHomePath ?? getEpsilonKitManagedCodexHomePath(),
       (home) => this.getStatus(home),
       configPreparation
     )
@@ -276,7 +276,7 @@ export class CodexHookService {
   }
 
   refreshRuntimeUserHooks(
-    runtimeHomePath: string = getOrcaManagedCodexHomePath()
+    runtimeHomePath: string = getEpsilonKitManagedCodexHomePath()
   ): Promise<AgentHookInstallStatus> {
     this.localLaunchPreparation.clear()
     return runExclusivelyForRuntimeAndSystemTrustConfig(runtimeHomePath, () =>
@@ -302,7 +302,7 @@ export class CodexHookService {
   }
 
   private removeSharedHooks(): Promise<AgentHookInstallStatus> {
-    return runExclusivelyForRuntimeAndSystemTrustConfig(getOrcaManagedCodexHomePath(), () =>
+    return runExclusivelyForRuntimeAndSystemTrustConfig(getEpsilonKitManagedCodexHomePath(), () =>
       this.removeExclusively()
     )
   }

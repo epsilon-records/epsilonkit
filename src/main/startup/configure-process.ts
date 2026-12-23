@@ -5,9 +5,9 @@ import { quitProcess } from './quit/process-quit-request'
 import { existsSync, mkdirSync } from 'node:fs'
 import { AGENT_HOOK_CONSENT_ACTIVE } from '../../shared/agent-hook-listener/configuration/agent-hook-consent'
 import {
-  captureOrcaRootTraceAtEntry,
-  desktopOrcaEntryTraceInput
-} from '../agent-hooks/installation/orca-root-trace'
+  captureEpsilonKitRootTraceAtEntry,
+  desktopEpsilonKitEntryTraceInput
+} from '../agent-hooks/installation/epsilonkit-root-trace'
 import { homedir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { getVersionManagerBinPaths } from '../codex-cli/command'
@@ -229,12 +229,12 @@ export function configureDevUserDataPath(isDev: boolean): void {
   }
   const overrideUserDataPath = process.env.ORCA_DEV_USER_DATA_PATH
   if (overrideUserDataPath) {
-    // Why: run-electron-vite-dev.mjs resolves a per-worktree (or shared epsilonkit-dev) profile here; repros also pass isolated ones.
+    // Why: run-electron-vite-dev.mjs resolves a per-worktree (or shared eki-dev) profile here; repros also pass isolated ones.
     app.setPath('userData', overrideUserDataPath)
     return
   }
-  // Why: launches that bypass the dev runner still need a dev-only path, or they overwrite the packaged app's runtime pointer under userData and break the orca CLI.
-  app.setPath('userData', join(app.getPath('appData'), 'epsilonkit-dev'))
+  // Why: launches that bypass the dev runner still need a dev-only path, or they overwrite the packaged app's runtime pointer under userData and break the epsilonkit CLI.
+  app.setPath('userData', join(app.getPath('appData'), 'eki-dev'))
 }
 
 function areSameE2EHomePath(left: string, right: string): boolean {
@@ -245,11 +245,11 @@ function areSameE2EHomePath(left: string, right: string): boolean {
     : normalizedLeft === normalizedRight
 }
 
-export function configureOrcaUserDataPathEnv(): void {
+export function configureEpsilonKitUserDataPathEnv(): void {
   const userDataPath = app.getPath('userData')
   const isServeMode = process.argv.includes('--serve')
   if (AGENT_HOOK_CONSENT_ACTIVE && !isServeMode) {
-    captureOrcaRootTraceAtEntry(...desktopOrcaEntryTraceInput(app, userDataPath))
+    captureEpsilonKitRootTraceAtEntry(...desktopEpsilonKitEntryTraceInput(app, userDataPath))
   }
   // Validate final userData before instance locking; preflight catches refusals and exits serve.
   const serveProfileRefusal = checkServeUserDataPath({
@@ -261,13 +261,13 @@ export function configureOrcaUserDataPathEnv(): void {
   }
   // Canonicalize stale inherited profile overrides before CLI modules derive runtime-home paths.
   process.env.ORCA_USER_DATA_PATH = userDataPath
-  // An Orca launched from another Orca terminal must own its CLI children.
+  // An EpsilonKit launched from another EpsilonKit terminal must own its CLI children.
   stampRuntimeSourceEnv(process.env, null)
 }
 
 export function shouldInstallManagedHooks(isDev: boolean): boolean {
   void isDev
-  // Codex hooks now target Orca-owned homes; retain installation until every agent has its own seam.
+  // Codex hooks now target EpsilonKit-owned homes; retain installation until every agent has its own seam.
   return true
 }
 

@@ -7,7 +7,7 @@ import {
 import type { RuntimeRequestSelection } from '../../shared/remote-runtime/rpc/runtime-rpc-envelope'
 import { BOT_CREATE_HANDLERS } from './bot-create'
 
-/** `orca bot create --offer --agent …` against a host advertising `capabilities`; what it sent, if anything. */
+/** `eki bot create --offer --agent …` against a host advertising `capabilities`; what it sent, if anything. */
 async function offerOn(
   capabilities: string[],
   agent?: string,
@@ -48,7 +48,7 @@ beforeEach(() => {
   vi.spyOn(process.stdout, 'write').mockImplementation(() => true)
 })
 
-describe('orca bot create --offer --on', () => {
+describe('eki bot create --offer --on', () => {
   it('sends the selector to the proposing runtime only after capability negotiation', async () => {
     const { sent, failure } = await offerOn(['bots.create-offer-destination.v1'], undefined, [
       ['on', 'Saved server']
@@ -91,7 +91,7 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-describe('orca bot create --offer --agent', () => {
+describe('eki bot create --offer --agent', () => {
   it('sends the agent to a host that keeps it on the card', async () => {
     const { sent, failure } = await offerOn([BOTS_CREATE_OFFER_AGENT_RUNTIME_CAPABILITY], 'claude')
     expect(failure).toBeNull()
@@ -114,7 +114,7 @@ describe('orca bot create --offer --agent', () => {
   })
 })
 
-describe('orca bot create --offer --model and --effort', () => {
+describe('eki bot create --offer --model and --effort', () => {
   it('sends the launch only when the proposing host can keep it', async () => {
     const flags: [string, string][] = [
       ['model', 'gpt-5.4'],

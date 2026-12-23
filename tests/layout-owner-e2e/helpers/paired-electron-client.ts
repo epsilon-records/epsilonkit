@@ -11,7 +11,7 @@ import {
 
 import type { ContextualTourId } from '../../../src/shared/feature-education/contextual-tours/contextual-tours'
 import { getE2ECompletedOnboardingProfile } from './e2e-completed-onboarding-profile'
-import { getOrcaElectronLaunchArgs } from './electron-launch-args'
+import { getEpsilonKitElectronLaunchArgs } from './electron-launch-args'
 import { installMainStartedPaneSpawnOracle } from './main-started-pane-spawn-oracle'
 import { runWithOracleCleanCheck, watchPageForLayoutCacheOracle } from './layout-cache-oracle-e2e'
 import { cleanupE2EDaemons, closeElectronAppForE2E } from './electron-process-shutdown'
@@ -20,7 +20,7 @@ import {
   createElectronHomeIsolation
 } from './electron-home-isolation'
 import { retryTransientMainEvaluate } from './electron-main-evaluate-retry'
-import { forwardElectronProcessLogs } from './orca-app'
+import { forwardElectronProcessLogs } from './epsilonkit-app'
 import {
   replaceRuntimePairingInPlace,
   type SameIdPairingReplacement
@@ -58,7 +58,7 @@ export type PairedWebClient = {
   dispose: () => Promise<void>
 }
 
-const DIRECT_SSH_PROBE_CANARY_TARGET_ID = '__orca_e2e_direct_ssh_probe_canary__'
+const DIRECT_SSH_PROBE_CANARY_TARGET_ID = '__epsilonkit_e2e_direct_ssh_probe_canary__'
 
 function readDirectSshAttemptTargetIds(probePath: string): string[] {
   try {
@@ -184,7 +184,7 @@ export async function launchPairedElectronClient(
 ): Promise<PairedElectronClient> {
   const reusedProfile = options.reuseUserDataDir !== undefined
   const userDataDir =
-    options.reuseUserDataDir ?? mkdtempSync(path.join(os.tmpdir(), 'orca-e2e-paired-desktop-'))
+    options.reuseUserDataDir ?? mkdtempSync(path.join(os.tmpdir(), 'epsilonkit-e2e-paired-desktop-'))
   const directSshProbePath = path.join(userDataDir, 'forbidden-local-ssh-connects.jsonl')
   if (!reusedProfile) {
     const completed = getE2ECompletedOnboardingProfile()
@@ -196,7 +196,7 @@ export async function launchPairedElectronClient(
       ...completed,
       ui: { ...completed.ui, contextualToursSeenIds: seenContextualTourIds }
     }
-    writeFileSync(path.join(userDataDir, 'orca-data.json'), `${JSON.stringify(profile, null, 2)}\n`)
+    writeFileSync(path.join(userDataDir, 'epsilonkit-data.json'), `${JSON.stringify(profile, null, 2)}\n`)
   }
   const { ELECTRON_RUN_AS_NODE: _unused, ...cleanEnv } = process.env
   void _unused
@@ -212,7 +212,7 @@ export async function launchPairedElectronClient(
     mkdirSync(recordVideoDir, { recursive: true })
   }
   const app = await electron.launch({
-    args: getOrcaElectronLaunchArgs(mainPath, false),
+    args: getEpsilonKitElectronLaunchArgs(mainPath, false),
     ...(recordVideoDir
       ? { recordVideo: { dir: recordVideoDir, size: { width: 1920, height: 1080 } } }
       : {}),

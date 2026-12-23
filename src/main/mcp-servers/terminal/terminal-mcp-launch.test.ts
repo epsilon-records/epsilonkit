@@ -34,7 +34,7 @@ let isolatedClaudeDir = ''
 beforeEach(() => {
   const userData = tempDir('mcp-terminal-user-data-')
   isolatedClaudeDir = tempDir('mcp-terminal-claude-')
-  launcher = join(tempDir('mcp-terminal-cli-'), 'orca')
+  launcher = join(tempDir('mcp-terminal-cli-'), 'epsilonkit')
   writeFileSync(launcher, '#!/bin/sh\n')
   setAppEnvironment({
     getPath: () => userData,
@@ -131,12 +131,12 @@ const launch = (agent: TuiAgent, command: string): TerminalMcpLaunchInput => ({
 describe('the host list in an agent terminal', () => {
   it('gives an Agent Teams lead the config after the args its claude-teams subcommand forwards to claude', async () => {
     const hostFolder = await hostList()
-    const input = launch('claude-agent-teams', 'orca claude-teams --foo')
+    const input = launch('claude-agent-teams', 'eki claude-teams --foo')
     const { command, pane } = await withTerminalMcpServers(input, { relay, hostFolder })
 
     const parsed = tokenizeStartupCommand(command!, 'posix')
     const tokens = parsed.ok ? parsed.tokens : []
-    expect(tokens.slice(0, 2)).toEqual(['orca', 'claude-teams'])
+    expect(tokens.slice(0, 2)).toEqual(['epsilonkit', 'claude-teams'])
     expect(tokens[2]).toBe('--foo')
     expect(tokens[3]).toMatch(/^--mcp-config=/)
     expect(command).not.toContain(TOKEN)
@@ -216,7 +216,7 @@ describe('the host list in an agent terminal', () => {
     expect(JSON.stringify(input.env)).not.toContain('hunter2')
   })
 
-  it('gives a Codex terminal the secret-env server through orca mcp exec, never its value', async () => {
+  it('gives a Codex terminal the secret-env server through eki mcp exec, never its value', async () => {
     const folder = tempDir('mcp-host-list-')
     await changeBotToolEntries(folder, () => [
       {
@@ -405,7 +405,7 @@ describe('the host list in an agent terminal', () => {
     }
   })
 
-  it('clears stale Claude needs-auth cache only for Orca-delivered servers, keeping shadowed and unrelated ones', async () => {
+  it('clears stale Claude needs-auth cache only for EpsilonKit-delivered servers, keeping shadowed and unrelated ones', async () => {
     const hostFolder = await hostList()
     const claudeDir = tempDir('claude-cache-')
     writeFileSync(

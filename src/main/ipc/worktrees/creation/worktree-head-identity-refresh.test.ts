@@ -48,7 +48,7 @@ async function addLinkedWorktree(commonDir: string, name: string, branch: string
 }
 
 it('re-lists exactly once when a cached branch stops resolving, even if another pass evicted it first', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'orca-head-refresh-'))
+  const root = await mkdtemp(join(tmpdir(), 'epsilonkit-head-refresh-'))
   tempDirs.push(root)
   const commonDir = join(root, 'repo', '.git')
   await mkdir(commonDir, { recursive: true })
@@ -96,7 +96,7 @@ it('re-lists exactly once when a cached branch stops resolving, even if another 
 })
 
 it('publishes a commit in a core.worktree checkout under that checkout, not the common dir parent (#30726)', async () => {
-  const root = await realpath(await mkdtemp(join(tmpdir(), 'orca-head-core-worktree-')))
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'epsilonkit-head-core-worktree-')))
   tempDirs.push(root)
   const vault = initSeparatedDotGitRepo(root)
 

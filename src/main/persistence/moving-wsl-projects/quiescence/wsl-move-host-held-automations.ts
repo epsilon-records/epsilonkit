@@ -31,7 +31,7 @@ function registeredWslHostDistros(userDataPath: UserDataPath): WslHostDistros {
       listEnvironments(userDataPath())
         .filter((environment) => !isGatedOffWslHost(environment))
         .filter(isWslHostRuntimeEnvironment)
-        .map((environment) => environment.orcadDeployment.distro.toLowerCase())
+        .map((environment) => environment.ekidDeployment.distro.toLowerCase())
     )
   } catch {
     return new Set()

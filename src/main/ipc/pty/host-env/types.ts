@@ -14,8 +14,8 @@ export type BuildPtyHostEnvOptions = {
   userDataPath: string
   selectedCodexHomePath: string | null
   skipCodexHomeEnv?: boolean
-  /** Real-home routing strips only inherited Orca-owned Codex overrides, preserving user CODEX_HOME. */
-  stripInheritedOrcaCodexHome?: boolean
+  /** Real-home routing strips only inherited EpsilonKit-owned Codex overrides, preserving user CODEX_HOME. */
+  stripInheritedEpsilonKitCodexHome?: boolean
   /** Explicit launch command selects Pi/OMP extension targets; never infer agent identity from directories on disk. */
   launchCommand?: string
   /** Trusted agent identity for wrapped commands that cannot be recognized from text. */
@@ -31,12 +31,12 @@ export type BuildPtyHostEnvOptions = {
   /** CLIs found on this host's PATH; a plain shell installs only these agents' plugins. */
   agentsOnPath?: ReadonlySet<TuiAgent>
   claudeSubagentNavigationEnabled?: boolean
-  /** True when Claude managed settings (`disableSideloadFlags: true`) refuse Orca plugin dirs. */
+  /** True when Claude managed settings (`disableSideloadFlags: true`) refuse EpsilonKit plugin dirs. */
   claudeSideloadRefused?: boolean
   /** Per-agent opt-out; disabled agents must not receive managed extensions. */
   disabledTuiAgents?: Iterable<unknown> | null
   networkProxySettings?: NetworkProxySettings
-  /** Headless paired runtimes hand browser launches to the client-hosted Orca browser. */
+  /** Headless paired runtimes hand browser launches to the client-hosted EpsilonKit browser. */
   routeBrowserOpensToClient?: boolean
   /** True when this host has authenticated paired remote clients that may later attach to local terminals (#74772). */
   hasPairedRemoteClients?: boolean

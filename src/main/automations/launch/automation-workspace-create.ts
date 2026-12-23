@@ -6,11 +6,11 @@ import type { AutomationRun } from '../../../shared/automations/history/automati
 import { buildAutomationWorkspaceProvenance } from '../../../shared/automations/ownership/automation-workspace-provenance'
 import type { Repo } from '../../../shared/repository/repo-types'
 import { isFolderRepo } from '../../../shared/repository/repo-kind'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { EpsilonKitRuntimeService } from '../../runtime/epsilonkit-runtime'
 import { foldLatinAccents } from '../../../shared/text/latin-accent-folding'
 
 type HeadlessAutomationRunForWorkspace = Pick<AutomationRun, 'id' | 'title' | 'scheduledFor'>
-type RuntimeCreateManagedWorktreeArgs = Parameters<OrcaRuntimeService['createManagedWorktree']>[0]
+type RuntimeCreateManagedWorktreeArgs = Parameters<EpsilonKitRuntimeService['createManagedWorktree']>[0]
 
 // A letter the ASCII slug drops (other scripts), so two automations could get the same card title.
 const LETTER_DROPPED_FROM_SLUG = /(?![A-Za-z])\p{L}/u

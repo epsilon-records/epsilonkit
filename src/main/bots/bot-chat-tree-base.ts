@@ -16,9 +16,9 @@ import {
   CONNECTOR_SOURCE_NAMES,
   type ExternalConversationLink
 } from '../../shared/connectors/external-conversation-link'
-import { isOrcaSessionId } from '../../shared/agent-session/identity/orca-session-address'
+import { isEpsilonKitSessionId } from '../../shared/agent-session/identity/epsilonkit-session-address'
 import { folderWorkspaceKey } from '../../shared/workspace/identity/workspace-scope'
-import { createCanonicalOrcaSessionResolver } from '../runtime/orchestration/addressing/session-lineage/canonical-orca-session-id'
+import { createCanonicalEpsilonKitSessionResolver } from '../runtime/orchestration/addressing/session-lineage/canonical-epsilonkit-session-id'
 import {
   resolveLineageRunningSession,
   type AgentSessionRecordReader,
@@ -219,8 +219,8 @@ export function buildBotChatBase(
   inputs: BotChatInputs,
   records: readonly AgentSessionConversationView[]
 ): BotChatBaseBuild {
-  const root = store ? createCanonicalOrcaSessionResolver(store) : (id: string) => id
-  const rootOf = (id: string): string => (isOrcaSessionId(id) ? root(id) : id)
+  const root = store ? createCanonicalEpsilonKitSessionResolver(store) : (id: string) => id
+  const rootOf = (id: string): string => (isEpsilonKitSessionId(id) ? root(id) : id)
   const homeRoots = botHomeRoots(inputs.bot, rootOf)
   const originBySessionId = new Map<
     string,
@@ -262,7 +262,7 @@ export function buildBotChatBase(
     const parties = readSessionParties(
       ctx.db,
       rows.flatMap(({ row, running }) =>
-        running.kind === 'here' && isOrcaSessionId(running.sessionId) ? [row.id] : []
+        running.kind === 'here' && isEpsilonKitSessionId(running.sessionId) ? [row.id] : []
       )
     )
     for (const { record, row, running } of rows) {
@@ -303,7 +303,7 @@ export function buildBotChatBase(
     return runChat && terminalChats.has(runChat) ? runChat : null
   }
   const placement = new BotDispatchPlacement(chatOfSession, chatOfPaneKey, {
-    orcaSessionIds: creators,
+    epsilonkitSessionIds: creators,
     paneKeys: [
       ...sessionByPaneKey.keys(),
       ...inputs.runs.flatMap((run) => (run.terminalPaneKey ? [run.terminalPaneKey] : []))

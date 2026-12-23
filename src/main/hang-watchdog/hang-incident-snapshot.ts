@@ -60,8 +60,8 @@ export async function readMacPressure(
     return null
   }
   const worker = spawnWorkerThread(entryPath, {
-    name: 'orca-hang-pressure',
-    workerData: 'orca-hang-pressure',
+    name: 'epsilonkit-hang-pressure',
+    workerData: 'epsilonkit-hang-pressure',
     env: SHARE_ENV,
     resourceLimits
   })

@@ -7,7 +7,7 @@ type ScopedBreakdownSession = {
 export function countScopedBreakdownSessions(
   rows: ReadonlyMap<string, { sessions: number }>,
   kind: 'model' | 'project',
-  scope: 'orca' | 'all',
+  scope: 'epsilonkit' | 'all',
   sessions: readonly ScopedBreakdownSession[]
 ): void {
   for (const session of sessions) {

@@ -65,7 +65,7 @@ function chat(
   family?: 'chain' | 'card' | 'answered' | 'unsettled' | 'handover'
 ): Database {
   const chained = family === 'chain'
-  const directory = mkdtempSync(join(tmpdir(), 'orca-operation-window-'))
+  const directory = mkdtempSync(join(tmpdir(), 'epsilonkit-operation-window-'))
   directories.push(directory)
   // These contracts count SQL work. Avoid flushing each schema change to disk for every chat.
   const db = new Database(':memory:')
@@ -194,7 +194,7 @@ function chat(
       target,
       {
         kind: 'item',
-        identity: { provider: 'orca', clientMessageId: `note-${message}` },
+        identity: { provider: 'epsilonkit', clientMessageId: `note-${message}` },
         body: { kind: 'message', role: 'assistant', blocks: [{ type: 'text', text: 'note' }] },
         options: { turnScope: { kind: 'thread' }, fence: 1 }
       },
@@ -207,7 +207,7 @@ function chat(
       target,
       {
         kind: 'item',
-        identity: { provider: 'orca', clientMessageId: `call-${call}` },
+        identity: { provider: 'epsilonkit', clientMessageId: `call-${call}` },
         body: {
           kind: 'tool-call',
           name: 'shell',

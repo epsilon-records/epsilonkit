@@ -1,7 +1,7 @@
 import {
-  runsOrcaOrchestrationWait,
-  runsOrcaOrchestrationWorkerStart
-} from '../../cli/orca-cli-invocations'
+  runsEpsilonKitOrchestrationWait,
+  runsEpsilonKitOrchestrationWorkerStart
+} from '../../cli/eki-cli-invocations'
 import type { AgentChildWorkRecord } from './agent-status-child-work'
 import { isLiveChildWork } from './agent-status-child-work-liveness'
 
@@ -31,15 +31,15 @@ export function summarizeLiveBackgroundWork(
     }
     if (
       r.kind !== 'agent' &&
-      (runsOrcaOrchestrationWorkerStart(r.operation?.input) ||
-        runsOrcaOrchestrationWorkerStart(r.description))
+      (runsEpsilonKitOrchestrationWorkerStart(r.operation?.input) ||
+        runsEpsilonKitOrchestrationWorkerStart(r.description))
     ) {
       continue
     }
     blocking = true
     if (
       r.kind === 'agent' ||
-      (!runsOrcaOrchestrationWait(r.operation?.input) && !runsOrcaOrchestrationWait(r.description))
+      (!runsEpsilonKitOrchestrationWait(r.operation?.input) && !runsEpsilonKitOrchestrationWait(r.description))
     ) {
       count += 1
     }

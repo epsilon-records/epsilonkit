@@ -46,7 +46,7 @@ const tick = async () => {
 afterEach(() => setStructuredAgentSessionHost(null))
 
 it('orders Slack cards behind live work, ChatTurns settlement, outbox delivery, 400 refusal, other accounts, and missing host', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'orca-slack-order-e2e-'))
+  const dir = mkdtempSync(join(tmpdir(), 'epsilonkit-slack-order-e2e-'))
   const db = new Database(join(dir, 'journal.db'))
   ensureJournalConnectorRepliesSchema(db)
   const store = BotItemsStore.open(join(dir, 'bot-items.sqlite'), { slackIntentsEnabled: true })

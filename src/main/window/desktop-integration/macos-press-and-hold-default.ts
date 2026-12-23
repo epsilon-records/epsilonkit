@@ -50,7 +50,7 @@ export type PressAndHoldHost = {
 }
 
 // Unpackaged Electron apps share com.github.Electron; do not change that domain.
-export function isOrcaPreferencesDomain(domain: string): boolean {
+export function isEpsilonKitPreferencesDomain(domain: string): boolean {
   return domain === ORCA_BUNDLE_ID || domain.startsWith(`${ORCA_BUNDLE_ID}.`)
 }
 
@@ -151,7 +151,7 @@ export function ensureMacPressAndHoldDefault(host: PressAndHoldHost): PressAndHo
   }
 
   const domain = host.resolveBundleIdentifier()
-  if (!domain || !isOrcaPreferencesDomain(domain)) {
+  if (!domain || !isEpsilonKitPreferencesDomain(domain)) {
     return record('foreign-bundle', domain)
   }
 

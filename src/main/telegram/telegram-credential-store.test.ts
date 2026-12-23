@@ -12,8 +12,8 @@ import {
 import { TelegramHostService } from './telegram-host-service'
 import { defaultTelegramStatePath } from './telegram-state-store'
 
-const APP_ENV_SLOT = Symbol.for('orca.host.appEnvironment')
-const SECRET_STORE_SLOT = Symbol.for('orca.host.secretStore')
+const APP_ENV_SLOT = Symbol.for('epsilonkit.host.appEnvironment')
+const SECRET_STORE_SLOT = Symbol.for('epsilonkit.host.secretStore')
 const FAKE_TOKEN_SCOUT = ['100001001', `TEST_ONLY_scout_${'a'.repeat(20)}`].join(':')
 const FAKE_TOKEN_PIP = ['100002002', `TEST_ONLY_pip_${'b'.repeat(22)}`].join(':')
 
@@ -177,9 +177,9 @@ describe('TelegramCredentialStore', () => {
   })
 
   it('keeps standard-profile Telegram credential and state paths under ~/.orca/telegram', () => {
-    const fakeAppData = join(tmpdir(), 'orca-app-data-standard-telegram')
+    const fakeAppData = join(tmpdir(), 'epsilonkit-app-data-standard-telegram')
     setAppEnvironment({
-      getPath: (name) => (name === 'appData' ? fakeAppData : join(fakeAppData, 'Orca')),
+      getPath: (name) => (name === 'appData' ? fakeAppData : join(fakeAppData, 'EpsilonKit')),
       getAppPath: () => fakeAppData,
       getVersion: () => '0.0.0-test',
       isPackaged: () => false,
@@ -189,8 +189,8 @@ describe('TelegramCredentialStore', () => {
     })
 
     for (const userDataPath of [
-      join(fakeAppData, 'Orca'),
-      join(fakeAppData, 'orca-dev'),
+      join(fakeAppData, 'EpsilonKit'),
+      join(fakeAppData, 'eki-dev'),
       join(homedir(), '.orca')
     ]) {
       expect(defaultTelegramCredentialStorePath(userDataPath)).toBe(

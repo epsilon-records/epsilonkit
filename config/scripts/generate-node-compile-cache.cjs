@@ -84,14 +84,14 @@ function resolvePackagedExecutablePath({ appOutDir, platform, productFilename, e
   if (platform === 'win32') {
     return join(appOutDir, `${executableName || productFilename}.exe`)
   }
-  return join(appOutDir, executableName || 'orca-ide')
+  return join(appOutDir, executableName || 'epsilonkit-ide')
 }
 
 function createGenerationEnv(scratchDir, parentEnv = process.env) {
   const env = {}
   for (const [key, value] of Object.entries(parentEnv)) {
     const upper = key.toUpperCase()
-    if (upper.startsWith('ORCA_') || SCRUBBED_ENV_KEYS.has(upper)) {
+    if (upper.startsWith('EPSILONKIT_') || SCRUBBED_ENV_KEYS.has(upper)) {
       continue
     }
     env[key] = value
@@ -152,7 +152,7 @@ function removeCompileCacheDir(cacheDir) {
   rmSync(cacheDir, { recursive: true, force: true })
 }
 
-// Wait for exiting Chromium child processes to release Orca.exe on Windows before resEdit rewrites PE resources.
+// Wait for exiting Chromium child processes to release EpsilonKit.exe on Windows before resEdit rewrites PE resources.
 async function waitForExecutableWritable(executablePath, timeoutMs = WIN_UNLOCK_TIMEOUT_MS) {
   const deadline = Date.now() + timeoutMs
   while (true) {
@@ -419,7 +419,7 @@ async function generateNodeCompileCache({
   }
 
   removeCompileCacheDir(cacheDir)
-  const scratchDir = mkdtempSync(join(tmpdir(), 'orca-compile-cache-'))
+  const scratchDir = mkdtempSync(join(tmpdir(), 'epsilonkit-compile-cache-'))
   const userDataDir = join(scratchDir, 'user-data')
   mkdirSync(userDataDir, { recursive: true })
   const env = createGenerationEnv(scratchDir)

@@ -6,7 +6,7 @@ import { isDeepStrictEqual } from 'node:util'
 import type { AntigravityAccountSummary } from '../../../shared/agent-accounts/antigravity/antigravity-account-types'
 import { profileCredential, publishProfileCredential } from './antigravity-profile-credential'
 import { lstatIfPresent } from '../../filesystem/merged-directory-link'
-import { scrubAgyOrcaHomeEnvironment } from '../antigravity-agy-orca-home-environment'
+import { scrubAgyEpsilonKitHomeEnvironment } from '../antigravity-agy-epsilonkit-home-environment'
 import { antigravityUserHome } from '../antigravity-chat-user-skills'
 import type { AgyLoginFailureInfo as Failure } from '../antigravity-sign-in-failure'
 import {
@@ -54,7 +54,7 @@ export function runProfileLogin(
   const target = paths.antigravityProfileDir(userDataDir, id)
   return paths.withAntigravityProfileLock(target, async () => {
     const env = { ...launch.env }
-    scrubAgyOrcaHomeEnvironment(env, {})
+    scrubAgyEpsilonKitHomeEnvironment(env, {})
     for (const key of Object.keys(env)) {
       if (/^(AGY_|GEMINI_|ANTIGRAVITY_)/i.test(key)) {
         delete env[key]

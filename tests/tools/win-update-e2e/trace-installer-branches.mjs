@@ -2,10 +2,10 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 const hooks = fileURLToPath(
-  new URL('../../../config/nsis/orca-installer-hooks.nsh', import.meta.url)
+  new URL('../../../config/nsis/epsilonkit-installer-hooks.nsh', import.meta.url)
 )
 const processCheck = fileURLToPath(
-  new URL('../../../config/nsis/orca-process-check.nsh', import.meta.url)
+  new URL('../../../config/nsis/epsilonkit-process-check.nsh', import.meta.url)
 )
 
 // CI-only patch: the installer and its embedded uninstaller share these macros.

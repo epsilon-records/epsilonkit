@@ -1,4 +1,4 @@
-// Host lifecycle coordinator for Feishu/Lark: runs on Desktop and paired orca serve / orcad.
+// Host lifecycle coordinator for Feishu/Lark: runs on Desktop and paired eki serve / ekid.
 import { join } from 'node:path'
 import { createLocalReplyBinding } from '../local-connectors/disconnect-replies'
 import { listLarkAppStates } from './lark-app-runtime-states'
@@ -67,7 +67,7 @@ export class LarkHostService {
       stateStore: this.stateStore,
       getClient: (appId) => this.clients.get(appId) ?? null,
       listConnectedAppIds: () => [...this.clients.keys()],
-      getBotNameForApp: (appId) => localBotName(appId) ?? 'Orca',
+      getBotNameForApp: (appId) => localBotName(appId) ?? 'EpsilonKit',
       resolveLocalBotName: localBotName,
       resolveActorName: (appId, openId) =>
         resolveLarkActorName(appId, openId, {

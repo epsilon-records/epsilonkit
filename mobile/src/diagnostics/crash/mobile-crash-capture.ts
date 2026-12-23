@@ -1,7 +1,7 @@
 import Constants from 'expo-constants'
 import { File, Paths } from 'expo-file-system'
 import { Platform } from 'react-native'
-import { OrcaCrashCapture } from '../../../modules/orca-crash-capture/src'
+import { EpsilonKitCrashCapture } from '../../../modules/epsilonkit-crash-capture/src'
 import { randomV4Uuid } from '../../platform/random-v4-uuid'
 import { postMobileFeedback, type MobileFeedbackPostResult } from '../mobile-feedback-post'
 import { crashErrorName, crashMessageLine, crashRouteLabel } from './crash-message-line'
@@ -221,7 +221,7 @@ function isSavedJsFatal(entry: Record<string, unknown>, build: string | undefine
  */
 export function importNativeCrashes(): void {
   try {
-    const entries: unknown = JSON.parse(OrcaCrashCapture?.pendingNativeCrashes() ?? '[]')
+    const entries: unknown = JSON.parse(EpsilonKitCrashCapture?.pendingNativeCrashes() ?? '[]')
     if (!Array.isArray(entries)) {
       return
     }
@@ -253,7 +253,7 @@ export function importNativeCrashes(): void {
           }
         })
       }
-      OrcaCrashCapture?.acknowledgeNativeCrashes(ack)
+      EpsilonKitCrashCapture?.acknowledgeNativeCrashes(ack)
     }
   } catch (failure) {
     console.warn('[crash-report] could not read native crashes', failure)

@@ -27,7 +27,7 @@ import {
 } from '../images/native-chat-markdown-image-owner'
 
 export type NativeChatAttachmentPreviewMenuAction = {
-  id: 'orca-browser' | 'system-browser' | 'editor'
+  id: 'epsilonkit-browser' | 'system-browser' | 'editor'
   label: string
   onSelect: () => void
 }
@@ -72,9 +72,9 @@ function buildPreviewMenuActions({
       fileLinkContext.runtimeEnvironmentId
     )
     if (shouldOpenTerminalFileWithSystemDefault(fileContext)) {
-      const orcaLabel = t(
-        'components.native-chat.textAttachmentPreview.openInOrcaBrowser',
-        'Open in Orca browser'
+      const epsilonkitLabel = t(
+        'components.native-chat.textAttachmentPreview.openInEpsilonKitBrowser',
+        'Open in EpsilonKit browser'
       )
       const systemLabel = t(
         'components.native-chat.textAttachmentPreview.openInSystemBrowser',
@@ -85,8 +85,8 @@ function buildPreviewMenuActions({
           continue
         }
         actions.push({
-          id: entry.external ? 'system-browser' : 'orca-browser',
-          label: entry.external ? systemLabel : orcaLabel,
+          id: entry.external ? 'system-browser' : 'epsilonkit-browser',
+          label: entry.external ? systemLabel : epsilonkitLabel,
           onSelect: () => {
             void entry.run()
             onOpened()
@@ -96,7 +96,7 @@ function buildPreviewMenuActions({
     } else {
       // Remote HTML keeps nativeChatLinkActions' own labels and order as returned.
       actions.push({
-        id: 'orca-browser',
+        id: 'epsilonkit-browser',
         label: linkActions.primary.label,
         onSelect: () => {
           void linkActions.primary.run()

@@ -5,10 +5,10 @@ import {
   assertLegacyAiVaultResumeCommandAllowed,
   type ResumeCommandScopeInput
 } from '../../../ai-vault/structured-sessions/structured-session-ownership'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { EpsilonKitRuntimeService } from '../../epsilonkit-runtime'
 
 export function assertTerminalStartAllowed(
-  runtime: Pick<OrcaRuntimeService, 'ensureStructuredAgentSessionHost'>,
+  runtime: Pick<EpsilonKitRuntimeService, 'ensureStructuredAgentSessionHost'>,
   command: string | readonly string[],
   saved?: { launchAgent?: string; resumeProviderSession?: unknown },
   scope?: ResumeCommandScopeInput

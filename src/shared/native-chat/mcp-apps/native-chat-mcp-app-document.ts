@@ -2,9 +2,9 @@
 
 import type { McpAppCsp } from './native-chat-mcp-app'
 
-export const MCP_APP_DOCUMENT_HANDSHAKE = 'orca-mcp-app-document'
+export const MCP_APP_DOCUMENT_HANDSHAKE = 'epsilonkit-mcp-app-document'
 
-/** Only declared origins; never Orca's own, and no nested frames, which the host frame guard blocks. */
+/** Only declared origins; never EpsilonKit's own, and no nested frames, which the host frame guard blocks. */
 export function mcpAppContentSecurityPolicy(csp: McpAppCsp | undefined): string {
   const resources = csp?.resourceDomains?.join(' ') ?? ''
   const listOr = (domains: string[] | undefined, fallback: string): string =>
@@ -49,7 +49,7 @@ function noteInteraction(event){
   interaction=inputOrigin+inputClock();
 }
 ["pointerdown","click","keydown"].forEach(function(type){window.addEventListener(type,noteInteraction,true);});
-var check=new Event("orca-mcp-app-document-check"),confirmed=false;
+var check=new Event("epsilonkit-mcp-app-document-check"),confirmed=false;
 var checkDocument=document.dispatchEvent.bind(document);
 document.addEventListener(check.type,function(event){if(event===check)confirmed=true;},true);
 document.currentScript.remove();
@@ -67,7 +67,7 @@ port.onmessage=function(event){
     window.dispatchEvent(new MessageEvent("message",{data:data.message,origin:data.origin,source:host}));
   }
 };
-host.postMessage({orca:${JSON.stringify(MCP_APP_DOCUMENT_HANDSHAKE)},proof:${JSON.stringify(proof)}},"*",[channel.port2]);
+host.postMessage({epsilonkit:${JSON.stringify(MCP_APP_DOCUMENT_HANDSHAKE)},proof:${JSON.stringify(proof)}},"*",[channel.port2]);
 })();</script>`
 }
 

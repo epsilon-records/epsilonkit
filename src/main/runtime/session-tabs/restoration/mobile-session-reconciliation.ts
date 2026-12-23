@@ -15,8 +15,8 @@ import {
   mobileSnapshotIdentityUnchanged
 } from '../publication/mobile-session-snapshot-equality'
 import * as syncTracker from './mobile-session-sync-tracker'
-import type { OrcaRuntimeWithMergePreservedHeadlessMobileSessionTabs as MergePreservedHeadlessMobileSessionTabsMethods } from './mobile-session-preservation'
-import { OrcaRuntimeWithWriteOrchestrationPointerPty } from '../../orchestration/terminal-authority/write-orchestration-pointer-pty'
+import type { EpsilonKitRuntimeWithMergePreservedHeadlessMobileSessionTabs as MergePreservedHeadlessMobileSessionTabsMethods } from './mobile-session-preservation'
+import { EpsilonKitRuntimeWithWriteOrchestrationPointerPty } from '../../orchestration/terminal-authority/write-orchestration-pointer-pty'
 import type {
   RuntimeMobileSessionTabsPublication,
   RuntimeMobileSessionTabsSnapshot
@@ -27,7 +27,7 @@ import { getMobileSessionSnapshotTabIdentityKeys } from '../../session-lifecycle
 import { absorbHeadlessStructuredAliasSnapshots } from './mobile-session-structured-alias-merge'
 import type { MainSessionTabRows } from '../layout/main-session-tab-rows'
 
-export abstract class OrcaRuntimeWithSyncMobileSessionTabs extends OrcaRuntimeWithWriteOrchestrationPointerPty {
+export abstract class EpsilonKitRuntimeWithSyncMobileSessionTabs extends EpsilonKitRuntimeWithWriteOrchestrationPointerPty {
   private readonly nonMainSnapshotKeys = new NonMainSnapshotKeyCache()
 
   storeMobileSessionSnapshot(

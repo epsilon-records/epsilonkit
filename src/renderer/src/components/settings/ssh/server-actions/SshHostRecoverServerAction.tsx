@@ -1,12 +1,12 @@
 import { Loader2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import type { OrcadManagedStaleLockReclaimResult } from '../../../../../../shared/remote-runtime/orcad-lifecycle/orcad-managed-runtime'
+import type { EkidManagedStaleLockReclaimResult } from '../../../../../../shared/remote-runtime/ekid-lifecycle/ekid-managed-runtime'
 import {
-  ORCAD_RECLAIM_STALE_LOCK_FLAG,
-  type OrcadStaleLockEvidence
-} from '../../../../../../shared/remote-runtime/orcad-lifecycle/orcad-stale-lock-reclaim'
+  EKID_RECLAIM_STALE_LOCK_FLAG,
+  type EkidStaleLockEvidence
+} from '../../../../../../shared/remote-runtime/ekid-lifecycle/ekid-stale-lock-reclaim'
 import type { SshManagedServerStatus } from '../../../../../../shared/remote-runtime/ssh/ssh-types'
-import type { ManagedOrcadPreloadApi } from '../../../../../../preload/api/runtime/managed-orcad-api'
+import type { ManagedEkidPreloadApi } from '../../../../../../preload/api/runtime/managed-ekid-api'
 import { quotePosixShellUnlessPlain } from '../../../../../../shared/shell/launch/shell-argument-quoting'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { formatUiRelativeTime } from '@/i18n/relative-time-format'
@@ -29,15 +29,15 @@ import {
   DialogWarning
 } from '../../../ui/dialog-parts'
 import { Label } from '../../../ui/label'
-import { getManagedOrcadApi } from '../../../../runtime/hosts/installation/managed-orcad-api-availability'
+import { getManagedEkidApi } from '../../../../runtime/hosts/installation/managed-ekid-api-availability'
 
 /** Offered only when the slot's own refusal named the command, so that build supports it. */
 export function canRecoverSshHostServer(status: SshManagedServerStatus | undefined): boolean {
   return Boolean(
-    getManagedOrcadApi() &&
+    getManagedEkidApi() &&
     status?.kind === 'managed' &&
     status.serving?.state === 'unverifiable' &&
-    status.serving.detail.includes(ORCAD_RECLAIM_STALE_LOCK_FLAG)
+    status.serving.detail.includes(EKID_RECLAIM_STALE_LOCK_FLAG)
   )
 }
 
@@ -46,7 +46,7 @@ export function staleLockReclaimCommandFrom(detail: string): string | null {
   return (
     detail
       .match(/`([^`]*)`/g)
-      ?.find((quoted) => quoted.includes(ORCAD_RECLAIM_STALE_LOCK_FLAG))
+      ?.find((quoted) => quoted.includes(EKID_RECLAIM_STALE_LOCK_FLAG))
       ?.slice(1, -1) ?? null
   )
 }
@@ -63,7 +63,7 @@ export function SshHostRecoverServerDialog({
   onOpenChange: (open: boolean) => void
   onChanged: () => void
 }): React.JSX.Element | null {
-  const api = getManagedOrcadApi()
+  const api = getManagedEkidApi()
   if (!api || !open) {
     return null
   }
@@ -83,7 +83,7 @@ function OpenRecoverServerDialog({
   onOpenChange,
   onChanged
 }: {
-  api: ManagedOrcadPreloadApi
+  api: ManagedEkidPreloadApi
   status: SshManagedServerStatus | undefined
   onOpenChange: (open: boolean) => void
   onChanged: () => void
@@ -96,7 +96,7 @@ function OpenRecoverServerDialog({
       : null
   )
   const mountedRef = useMountedRef()
-  const [check, setCheck] = useState<OrcadManagedStaleLockReclaimResult | null>(null)
+  const [check, setCheck] = useState<EkidManagedStaleLockReclaimResult | null>(null)
   const [confirmed, setConfirmed] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -170,7 +170,7 @@ function OpenRecoverServerDialog({
           <DialogDescription>
             {t(
               'components.settings.recoverServer.summary',
-              'An earlier run left a lock, so Orca’s server can’t start.'
+              'An earlier run left a lock, so EpsilonKit’s server can’t start.'
             )}
           </DialogDescription>
         </DialogHeader>
@@ -192,7 +192,7 @@ function OpenRecoverServerDialog({
             <Label htmlFor="ssh-host-recover-server-confirm" variant="dialog">
               {t(
                 'components.settings.recoverServer.confirmCheckHomeFolder',
-                'No other machine sharing this home folder is running Orca'
+                'No other machine sharing this home folder is running EpsilonKit'
               )}
             </Label>
           </div>
@@ -234,7 +234,7 @@ function OpenRecoverServerDialog({
   )
 }
 
-function EligibleLock({ evidence }: { evidence: OrcadStaleLockEvidence }): React.JSX.Element {
+function EligibleLock({ evidence }: { evidence: EkidStaleLockEvidence }): React.JSX.Element {
   const t = useTranslate()
   return (
     <DialogDisclosure label={t('components.settings.recoverServer.details', 'Details')}>
@@ -243,7 +243,7 @@ function EligibleLock({ evidence }: { evidence: OrcadStaleLockEvidence }): React
   )
 }
 
-function LockEvidence({ evidence }: { evidence: OrcadStaleLockEvidence }): React.JSX.Element {
+function LockEvidence({ evidence }: { evidence: EkidStaleLockEvidence }): React.JSX.Element {
   const t = useTranslate()
   const intlLocale = useIntlLocale()
   return (
@@ -266,7 +266,7 @@ function CheckOutcome({
   check,
   detail
 }: {
-  check: OrcadManagedStaleLockReclaimResult
+  check: EkidManagedStaleLockReclaimResult
   detail: string
 }): React.JSX.Element {
   const t = useTranslate()
@@ -276,7 +276,7 @@ function CheckOutcome({
         <p className="text-[13px]">
           {t(
             'auto.components.settings.recoverServer.reclaimedNotStarted',
-            'The lock was cleared, but Orca’s server did not start.'
+            'The lock was cleared, but EpsilonKit’s server did not start.'
           )}
         </p>
         {check.notRestarted ? <DialogError>{check.notRestarted}</DialogError> : null}
@@ -288,7 +288,7 @@ function CheckOutcome({
       <p className="text-[13px] text-muted-foreground">
         {t(
           'auto.components.settings.recoverServer.none',
-          'There is no lock to clear any more. Reconnect to start this host’s Orca server.'
+          'There is no lock to clear any more. Reconnect to start this host’s EpsilonKit server.'
         )}
       </p>
     )
@@ -357,7 +357,7 @@ function ManualLockDelete({ lockPath }: { lockPath: string | undefined }): React
       <DialogWarning>
         {t(
           'auto.components.settings.recoverServer.manualDeleteWarning',
-          'Only do this if no other machine sharing this home runs Orca for this profile.'
+          'Only do this if no other machine sharing this home runs EpsilonKit for this profile.'
         )}
       </DialogWarning>
     </div>

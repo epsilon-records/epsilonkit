@@ -41,7 +41,7 @@ fn command(a: &[String]) -> Result<Value> {
         } else {
             &s.phase
         };
-        let list = json!({"orcaSessionId":id,"kind":"chat","agent":"codex","title":"EpsilonKit","state":status});
+        let list = json!({"epsilonkitSessionId":id,"kind":"chat","agent":"codex","title":"EpsilonKit","state":status});
         match (op, action) {
             ("health", _) => Ok(json!({"version":1,"phase":s.phase})),
             ("snapshot", _) => Ok(serde_json::to_value(s)?),

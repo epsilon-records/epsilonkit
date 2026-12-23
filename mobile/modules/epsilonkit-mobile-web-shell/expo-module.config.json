@@ -1,0 +1,9 @@
+{
+  "platforms": ["ios", "android"],
+  "ios": {
+    "modules": ["EpsilonKitMobileWebShellModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.epsilonkitmobilewebshell.EpsilonKitMobileWebShellModule"]
+  }
+}

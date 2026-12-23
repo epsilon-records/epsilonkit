@@ -47,7 +47,7 @@ describe('probeMacosFullDiskAccess', () => {
   )
 
   it('requires at least one readable byte from the TCC database', async () => {
-    const homeDirectory = await mkdtemp(join(tmpdir(), 'orca-fda-probe-'))
+    const homeDirectory = await mkdtemp(join(tmpdir(), 'epsilonkit-fda-probe-'))
     try {
       const tccDir = join(homeDirectory, 'Library', 'Application Support', 'com.apple.TCC')
       const tccDbPath = join(tccDir, 'TCC.db')

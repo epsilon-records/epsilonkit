@@ -21,11 +21,11 @@ function createLazyManagedServerActions(
   const load = (): Promise<ManagedServerActions> => {
     if (!cached) {
       cached = Promise.all([
-        import('./managed-orcad/managed-orcad-actions'),
-        import('./managed-orcad/runtime-environment-managed-tunnel')
+        import('./managed-ekid/managed-ekid-actions'),
+        import('./managed-ekid/runtime-environment-managed-tunnel')
       ])
-        .then(([{ createManagedOrcadActions }, { clearManagedServerNotes }]) =>
-          createManagedOrcadActions({
+        .then(([{ createManagedEkidActions }, { clearManagedServerNotes }]) =>
+          createManagedEkidActions({
             getUserDataPath: options.getUserDataPath,
             getActiveEnvironmentId: () => options.store.getSettings().activeRuntimeEnvironmentId,
             invalidateTransport: options.invalidateTransport,
@@ -101,70 +101,70 @@ export function registerLazyRuntimeEnvironmentHandlers(
   )
 
   registerLazyIpcHandleGroup(
-    ['runtimeEnvironments:deployOrcad', 'runtimeEnvironments:getOrcadStatus'],
+    ['runtimeEnvironments:deployEkid', 'runtimeEnvironments:getEkidStatus'],
     async (ipc) => {
-      const { registerOrcadRuntimeLifecycleHandlers } =
-        await import('./managed-orcad/orcad-runtime-lifecycle-handlers')
-      registerOrcadRuntimeLifecycleHandlers({ getUserDataPath }, ipc)
+      const { registerEkidRuntimeLifecycleHandlers } =
+        await import('./managed-ekid/ekid-runtime-lifecycle-handlers')
+      registerEkidRuntimeLifecycleHandlers({ getUserDataPath }, ipc)
     }
   )
 
   registerLazyIpcHandleGroup(
     [
-      'runtimeEnvironments:convertSshHostToManagedOrcad',
-      'runtimeEnvironments:listPendingOrcadMigrations'
+      'runtimeEnvironments:convertSshHostToManagedEkid',
+      'runtimeEnvironments:listPendingEkidMigrations'
     ],
     async (ipc) => {
-      const { registerOrcadRuntimeConversionHandlers } =
-        await import('./managed-orcad/orcad-runtime-conversion-handlers')
-      registerOrcadRuntimeConversionHandlers(getUserDataPath, ipc)
+      const { registerEkidRuntimeConversionHandlers } =
+        await import('./managed-ekid/ekid-runtime-conversion-handlers')
+      registerEkidRuntimeConversionHandlers(getUserDataPath, ipc)
     }
   )
 
   registerLazyIpcHandleGroup(
     [
-      'runtimeEnvironments:previewOrcadDeltaMove',
-      'runtimeEnvironments:moveOrcadDelta',
-      'runtimeEnvironments:keepOrcadServerVersion'
+      'runtimeEnvironments:previewEkidDeltaMove',
+      'runtimeEnvironments:moveEkidDelta',
+      'runtimeEnvironments:keepEkidServerVersion'
     ],
     async (ipc) => {
-      const { registerOrcadDeltaMoveHandlers } =
-        await import('./managed-orcad/orcad-delta-move-handlers')
-      registerOrcadDeltaMoveHandlers(getUserDataPath, ipc)
+      const { registerEkidDeltaMoveHandlers } =
+        await import('./managed-ekid/ekid-delta-move-handlers')
+      registerEkidDeltaMoveHandlers(getUserDataPath, ipc)
     }
   )
 
-  registerLazyIpcHandleGroup(['runtimeEnvironments:allowOrcadMoveLeavingBehind'], async (ipc) => {
-    const { registerOrcadLeaveBehindHandlers } =
-      await import('./managed-orcad/orcad-leave-behind-handlers')
-    registerOrcadLeaveBehindHandlers(ipc)
+  registerLazyIpcHandleGroup(['runtimeEnvironments:allowEkidMoveLeavingBehind'], async (ipc) => {
+    const { registerEkidLeaveBehindHandlers } =
+      await import('./managed-ekid/ekid-leave-behind-handlers')
+    registerEkidLeaveBehindHandlers(ipc)
   })
 
   // CLI runtime RPC uses managedServer actions even before any desktop maintenance IPC fires.
   registerManagedServerActions(createLazyManagedServerActions(options))
   registerManagedHostAgentHookStatusReader(async () => {
     const { readManagedHostAgentHookStatuses } =
-      await import('./managed-orcad/managed-host-agent-hook-status')
+      await import('./managed-ekid/managed-host-agent-hook-status')
     return readManagedHostAgentHookStatuses(getUserDataPath)
   })
   registerLazyIpcHandleGroup(
     [
-      'runtimeEnvironments:updateOrcad',
-      'runtimeEnvironments:rollbackOrcad',
-      'runtimeEnvironments:recoverOrcad',
-      'runtimeEnvironments:restartOrcad',
-      'runtimeEnvironments:reclaimOrcadStaleLock',
-      'runtimeEnvironments:stopOrcad',
-      'runtimeEnvironments:cancelOrcadStop',
-      'runtimeEnvironments:forgetOrcad'
+      'runtimeEnvironments:updateEkid',
+      'runtimeEnvironments:rollbackEkid',
+      'runtimeEnvironments:recoverEkid',
+      'runtimeEnvironments:restartEkid',
+      'runtimeEnvironments:reclaimEkidStaleLock',
+      'runtimeEnvironments:stopEkid',
+      'runtimeEnvironments:cancelEkidStop',
+      'runtimeEnvironments:forgetEkid'
     ],
     async (ipc) => {
-      const [{ registerOrcadRuntimeMaintenanceHandlers }, { clearManagedServerNotes }] =
+      const [{ registerEkidRuntimeMaintenanceHandlers }, { clearManagedServerNotes }] =
         await Promise.all([
-          import('./managed-orcad/orcad-runtime-maintenance-handlers'),
-          import('./managed-orcad/runtime-environment-managed-tunnel')
+          import('./managed-ekid/ekid-runtime-maintenance-handlers'),
+          import('./managed-ekid/runtime-environment-managed-tunnel')
         ])
-      registerOrcadRuntimeMaintenanceHandlers(
+      registerEkidRuntimeMaintenanceHandlers(
         {
           getUserDataPath,
           getActiveEnvironmentId: () => store.getSettings().activeRuntimeEnvironmentId,

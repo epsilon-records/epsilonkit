@@ -93,7 +93,7 @@ export const terminalLaunchId = (daemonScope: string): string =>
 
 /** No dashes: systemd reads `a-b.slice` as a child of `a.slice`, and this one must be top-level. */
 export function terminalSliceName(launchId: string): string {
-  return `orca_ptys_${launchId}.slice`
+  return `epsilonkit_ptys_${launchId}.slice`
 }
 
 export function findSystemFirstExecutable(name: string, path: string | undefined): string | null {

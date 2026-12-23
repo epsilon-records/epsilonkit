@@ -10,27 +10,27 @@ const MiB = 1024 * 1024
 const HOST_36_GB = 36 * GiB
 
 const typicalOwnerSplit = {
-  orca: { memory: Math.round(1.92 * GiB) },
+  epsilonkit: { memory: Math.round(1.92 * GiB) },
   browsers: { memory: Math.round(4 * GiB) },
   agents: { memory: Math.round(13.54 * GiB) },
   yourProcesses: { memory: Math.round(30.1 * MiB) }
 }
 
 const lightOwnerSplit = {
-  orca: { memory: Math.round(1.1 * GiB) },
+  epsilonkit: { memory: Math.round(1.1 * GiB) },
   agents: { memory: Math.round(420 * MiB) },
   yourProcesses: { memory: 0 }
 }
 
 const overRamOwnerSplit = {
-  orca: { memory: 8 * GiB },
+  epsilonkit: { memory: 8 * GiB },
   agents: { memory: 29 * GiB },
   yourProcesses: { memory: 3 * GiB }
 }
 
 const longLabelOverrides: Record<string, string> = {
   'resourceManager.memory': 'Speicherauslastung',
-  'resourceManager.owner.orca': 'Orca-App',
+  'resourceManager.owner.orca': 'EpsilonKit-App',
   'resourceManager.owner.browser': 'Browser-Tabs',
   'resourceManager.owner.agents': 'KI-Agenten',
   'resourceManager.owner.otherTerminals': 'Weitere Terminalprozesse'
@@ -145,10 +145,10 @@ const typicalPopoverSnapshot: MemorySnapshot = {
   },
   worktrees: [
     {
-      worktreeId: 'ws-orca',
-      worktreeName: 'orca',
-      repoId: 'repo-orca',
-      repoName: 'orca',
+      worktreeId: 'ws-epsilonkit',
+      worktreeName: 'epsilonkit',
+      repoId: 'repo-epsilonkit',
+      repoName: 'epsilonkit',
       cpu: 0,
       memory: typicalOwnerSplit.yourProcesses.memory,
       sessions: [

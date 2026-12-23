@@ -1,9 +1,9 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { getDefaultUIState } from '../../../../shared/orca-profiles/constants'
-import type { OrcaProfileAuthStatus } from '../../../../shared/orca-profiles/orca-profiles'
-import type { PersistedUIState } from '../../../../shared/orca-profiles/persisted-ui-state-types'
+import { getDefaultUIState } from '../../../../shared/epsilonkit-profiles/constants'
+import type { EpsilonKitProfileAuthStatus } from '../../../../shared/epsilonkit-profiles/epsilonkit-profiles'
+import type { PersistedUIState } from '../../../../shared/epsilonkit-profiles/persisted-ui-state-types'
 import { useAppStore } from '../../store/index'
 import { UnexpectedSignoutCard } from './UnexpectedSignoutCard'
 
@@ -16,7 +16,7 @@ const SAMPLE_CLOUD = {
   linkedAt: 1_700_000_000_000
 }
 
-function reconnectStatus(unexpectedSignoutEventId?: string): OrcaProfileAuthStatus {
+function reconnectStatus(unexpectedSignoutEventId?: string): EpsilonKitProfileAuthStatus {
   return {
     activeProfileId: 'local-default',
     configured: true,
@@ -29,7 +29,7 @@ function reconnectStatus(unexpectedSignoutEventId?: string): OrcaProfileAuthStat
   }
 }
 
-const CONNECTED_STATUS: OrcaProfileAuthStatus = {
+const CONNECTED_STATUS: EpsilonKitProfileAuthStatus = {
   activeProfileId: 'local-default',
   configured: true,
   state: 'connected',
@@ -37,7 +37,7 @@ const CONNECTED_STATUS: OrcaProfileAuthStatus = {
   cloud: SAMPLE_CLOUD
 }
 
-const EXPLICIT_SIGNED_OUT_STATUS: OrcaProfileAuthStatus = {
+const EXPLICIT_SIGNED_OUT_STATUS: EpsilonKitProfileAuthStatus = {
   activeProfileId: 'local-default',
   configured: true,
   state: 'local',
@@ -61,7 +61,7 @@ async function flushMicrotasks(): Promise<void> {
 
 function createHarness(initialUI: Partial<PersistedUIState> = {}) {
   let persistedUI: PersistedUIState = { ...getDefaultUIState(), ...initialUI }
-  let currentAuthStatus: OrcaProfileAuthStatus = CONNECTED_STATUS
+  let currentAuthStatus: EpsilonKitProfileAuthStatus = CONNECTED_STATUS
 
   const uiSet = vi.fn(async (patch: Partial<PersistedUIState>) => {
     persistedUI = { ...persistedUI, ...patch }
@@ -70,10 +70,10 @@ function createHarness(initialUI: Partial<PersistedUIState> = {}) {
 
   Reflect.set(window, 'api', {
     ui: { set: uiSet },
-    orcaProfiles: { authStatus }
+    epsilonkitProfiles: { authStatus }
   })
 
-  const launch = (status: OrcaProfileAuthStatus): ReturnType<typeof render> => {
+  const launch = (status: EpsilonKitProfileAuthStatus): ReturnType<typeof render> => {
     cleanup()
     currentAuthStatus = status
     useAppStore.setState(initial, true)
@@ -83,10 +83,10 @@ function createHarness(initialUI: Partial<PersistedUIState> = {}) {
     return render(<UnexpectedSignoutCard />)
   }
 
-  const pushAuthStatus = async (status: OrcaProfileAuthStatus): Promise<void> => {
+  const pushAuthStatus = async (status: EpsilonKitProfileAuthStatus): Promise<void> => {
     currentAuthStatus = status
     await act(async () => {
-      await useAppStore.getState().fetchOrcaProfileAuthStatus()
+      await useAppStore.getState().fetchEpsilonKitProfileAuthStatus()
     })
   }
 

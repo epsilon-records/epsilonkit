@@ -7,8 +7,8 @@ import type {
 } from '../../execution-host/execution-host-health'
 import {
   pickerExecutionHosts,
-  type ManagedOrcadDeploymentSummary
-} from '../../execution-host/managed-orcad-execution-host'
+  type ManagedEkidDeploymentSummary
+} from '../../execution-host/managed-ekid-execution-host'
 import type { RuntimeCompatVerdict } from '../protocol/protocol-compat'
 import type { RuntimeEnvironmentSource } from './runtime-environments'
 import {
@@ -24,7 +24,7 @@ export type PairedServerHostInputs = {
     id: string
     name?: string | null
     source?: RuntimeEnvironmentSource
-    orcadDeployment?: ManagedOrcadDeploymentSummary | null
+    ekidDeployment?: ManagedEkidDeploymentSummary | null
     pairedDeviceId?: string
     installationId?: string
   }[]

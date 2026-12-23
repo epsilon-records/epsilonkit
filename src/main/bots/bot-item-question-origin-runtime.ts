@@ -1,5 +1,5 @@
 // Runtime wiring for Slack item-ask durable draining, answer admission, and legacy press handling.
-import { orcaCloudNeedsSignIn } from '../../shared/bots/host-orca-sign-in'
+import { epsilonkitCloudNeedsSignIn } from '../../shared/bots/host-epsilonkit-sign-in'
 import type { ConnectorActionResponse } from '../../shared/connector-action-contract'
 import { ConnectorItemAskSyncResponse } from '../../shared/connector-item-ask-contract'
 import { CONNECTOR_PATHS } from '../../shared/connectors/connector-cloud-paths'
@@ -11,8 +11,8 @@ import { SIGNED_OUT, type ConnectorResult } from '../connector-cloud/connector-c
 import type { ConnectorReplyBody } from '../connector-cloud/connector-replies'
 import { findLinkForSession } from '../external-conversations/external-conversation-links'
 import { getStructuredAgentSessionHost } from '../native-chat/agent-session-wire/host/structured-agent-session-registry'
-import { writeStructuredAgentSessionOrcaNote } from '../native-chat/agent-session-wire/structured-agent-session-orca-note'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import { writeStructuredAgentSessionEpsilonKitNote } from '../native-chat/agent-session-wire/structured-agent-session-epsilonkit-note'
+import type { EpsilonKitRuntimeService } from '../runtime/epsilonkit-runtime'
 import { botChatMailReach, botChatTakingMail } from '../runtime/rpc/methods/bots-chats'
 import { requireStructuredHost } from './bot-chat-session'
 import { resolveBotItemRuntimeHostId } from './bot-item-answer-format'
@@ -41,7 +41,7 @@ export type BotItemOriginRuntimeDeps = {
 }
 
 export function runtimeBotItemQuestionOrigin(
-  runtime: OrcaRuntimeService
+  runtime: EpsilonKitRuntimeService
 ): BotItemOriginRuntimeDeps {
   return {
     enabled: () => runtime.requireStore().getSettings().experimentalSlackQuestionCards === true,
@@ -67,11 +67,11 @@ export function runtimeBotItemQuestionOrigin(
         : null
     },
     reply: (body, proceed) => runtime.getConnectorCloud()?.reply(body, proceed) ?? null,
-    signedOut: () => orcaCloudNeedsSignIn(runtime.getConnectorCloud()?.status()),
+    signedOut: () => epsilonkitCloudNeedsSignIn(runtime.getConnectorCloud()?.status()),
     note: async (botId, chatId, noteId, text) => {
       const bot = runtime.bots.list().find((entry) => entry.id === botId)
       if (bot) {
-        await writeStructuredAgentSessionOrcaNote(
+        await writeStructuredAgentSessionEpsilonKitNote(
           await requireStructuredHost(runtime),
           await botMailSession(runtime, bot, chatId),
           noteId,
@@ -84,7 +84,7 @@ export function runtimeBotItemQuestionOrigin(
 
 /** Host-side pending-reply gate for `BotItemSlackDrain`: live work, settling turns, outbox, and journal. */
 export function runtimeSlackDrainReplyPending(
-  runtime: Pick<OrcaRuntimeService, 'getExternalConversationSeam' | 'getConnectorCloud'>
+  runtime: Pick<EpsilonKitRuntimeService, 'getExternalConversationSeam' | 'getConnectorCloud'>
 ): (
   link: Pick<OriginThread, 'source' | 'externalId'> & { sessionId?: string; paneKey?: string }
 ) => Promise<boolean> {
@@ -118,7 +118,7 @@ export function runtimeSlackDrainReplyPending(
 }
 
 /** Durable host-side drain wired to this runtime's bots store, live links, and connector cloud. */
-export function runtimeBotItemSlackDrain(runtime: OrcaRuntimeService): BotItemSlackDrain {
+export function runtimeBotItemSlackDrain(runtime: EpsilonKitRuntimeService): BotItemSlackDrain {
   const origin = runtimeBotItemQuestionOrigin(runtime)
   return new BotItemSlackDrain({
     enabled: () => runtime.requireStore().getSettings().experimentalSlackQuestionCards === true,
@@ -155,7 +155,7 @@ export function runtimeBotItemSlackDrain(runtime: OrcaRuntimeService): BotItemSl
 
 /** Installs the durable Slack item-ask drain on `runtime`, watches its toggle, and starts recovery. */
 export function installRuntimeBotItemSlackDrain(
-  runtime: OrcaRuntimeService,
+  runtime: EpsilonKitRuntimeService,
   store: {
     getSettings: () => { experimentalSlackQuestionCards?: boolean }
     onSettingsChanged?: (

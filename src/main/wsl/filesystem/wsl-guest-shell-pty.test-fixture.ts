@@ -10,7 +10,7 @@ import { buildLocalShellReadyWrapperFiles } from '../../providers/local-pty/loca
 import { getWslFishInitCommand } from '../../../shared/shell/wsl/wsl-login-shell-command'
 
 // oxlint-disable-next-line no-control-regex -- OSC markers are delimited by ESC and BEL bytes
-export const EXIT_MARKER = /\x1b\]777;orca-shell-exit:(\d+)\x07/g
+export const EXIT_MARKER = /\x1b\]777;epsilonkit-shell-exit:(\d+)\x07/g
 // Shell startup on a loaded CI host; each step below waits on output or exit, never on a clock.
 export const SHELL_TEST_TIMEOUT_MS = 20_000
 
@@ -22,8 +22,8 @@ export const dirs = { root: '', home: '' }
 /** Writes the pane's startup files and a scratch home for the calling test file. */
 export function setUpGuestShellDirs(): void {
   beforeAll(() => {
-    dirs.root = mkdtempSync(join(tmpdir(), 'orca-exit-shells-'))
-    dirs.home = mkdtempSync(join(tmpdir(), 'orca-exit-shells-home-'))
+    dirs.root = mkdtempSync(join(tmpdir(), 'epsilonkit-exit-shells-'))
+    dirs.home = mkdtempSync(join(tmpdir(), 'epsilonkit-exit-shells-home-'))
     for (const [path, content] of buildLocalShellReadyWrapperFiles(dirs.root)) {
       mkdirSync(dirname(path), { recursive: true })
       writeFileSync(path, content)

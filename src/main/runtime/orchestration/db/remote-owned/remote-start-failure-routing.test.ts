@@ -5,7 +5,7 @@ import '../messages/mailbox-routing-page'
 import '../dispatch-row-writer'
 import '../attempt-outcome-projection'
 import type { DispatchCreator } from '../dispatch-depth'
-import { isOrcaSessionId } from '../../../../../shared/agent-session/identity/orca-session-address'
+import { isEpsilonKitSessionId } from '../../../../../shared/agent-session/identity/epsilonkit-session-address'
 import type { MessageRow } from '../orchestration-records'
 import type { OrchestrationWorkerServer } from '../../federation/environment-transport'
 import { importRemoteOwnedItem } from './remote-owned-import'
@@ -41,13 +41,13 @@ const THREAD_TURN: DispatchCreator = {
 }
 const ORCA_TURN: DispatchCreator = { kind: 'terminal', handle: COORDINATOR }
 const BOT_SESSION = '7d3c1e52-9a4b-4f0e-8c21-5b6a7f8e9d01'
-if (!isOrcaSessionId(BOT_SESSION)) {
-  throw new Error('fixture needs an Orca session id')
+if (!isEpsilonKitSessionId(BOT_SESSION)) {
+  throw new Error('fixture needs an EpsilonKit session id')
 }
 /** A bot's chat: a session coordinator, woken by its thread. */
 const BOT_THREAD_TURN: DispatchCreator = {
   kind: 'session',
-  orcaSessionId: BOT_SESSION,
+  epsilonkitSessionId: BOT_SESSION,
   turnSource: 'connector'
 }
 
@@ -57,7 +57,7 @@ function createRun(db: OrchestrationDb, creator?: DispatchCreator) {
     objective: 'o',
     coordinatorHandle: creator?.kind === 'session' ? null : COORDINATOR,
     coordinatorPaneKey: null,
-    ...(creator?.kind === 'session' ? { coordinatorOrcaSessionId: creator.orcaSessionId } : {})
+    ...(creator?.kind === 'session' ? { coordinatorEpsilonKitSessionId: creator.epsilonkitSessionId } : {})
   })
 }
 
@@ -125,10 +125,10 @@ function openTerminal(db: OrchestrationDb, dispatchId: string, bound: boolean): 
   }
 }
 
-/** Where the worker's terminal runs, relative to the Orca that starts it. */
+/** Where the worker's terminal runs, relative to the EpsilonKit that starts it. */
 type Host = 'this-computer' | 'ssh'
 
-/** The real report each failure's edge sends, on whichever Orca runs the worker: a start that fails
+/** The real report each failure's edge sends, on whichever EpsilonKit runs the worker: a start that fails
  *  outright has no terminal; a never-ready one in a terminal binds it before reporting; a blocked one
  *  reports from its still-unbound terminal. */
 function fail(db: OrchestrationDb, dispatchId: string, failure: Failure, host: Host): void {
@@ -185,7 +185,7 @@ function failLocally(creator: DispatchCreator, failure: Failure, host: Host = 't
   return answersThread(db, run.id)
 }
 
-/** This Orca's Run placed on a paired server, and that server, with the real start records and queue. */
+/** This EpsilonKit's Run placed on a paired server, and that server, with the real start records and queue. */
 function pairedRun(coordinator?: DispatchCreator) {
   const home = newDb()
   const server = newDb()
@@ -220,7 +220,7 @@ function pairedRun(coordinator?: DispatchCreator) {
         startOptions: {}
       }).dispatch.id
     },
-    /** The server's answer to this Orca's start under `requestKey` names the Dispatch it began. */
+    /** The server's answer to this EpsilonKit's start under `requestKey` names the Dispatch it began. */
     receive(dispatchId: string, requestKey = KEY) {
       recordRemoteStart(home, {
         conversationId: link.conversation_id,
@@ -233,7 +233,7 @@ function pairedRun(coordinator?: DispatchCreator) {
     fail(dispatchId: string, failure: Failure, host: Host = 'this-computer') {
       fail(server, dispatchId, failure, host)
     },
-    /** Orca's never-ready report as a server without the start-outcome id writes it. */
+    /** EpsilonKit's never-ready report as a server without the start-outcome id writes it. */
     olderServerNeverReady(dispatchId: string) {
       server.insertMessage({
         id: presenceReportId(dispatchId, 1),
@@ -248,7 +248,7 @@ function pairedRun(coordinator?: DispatchCreator) {
         senderDispatchId: dispatchId
       })
     },
-    /** A running worker's own mail there, dressed as Orca's never-ready report. */
+    /** A running worker's own mail there, dressed as EpsilonKit's never-ready report. */
     forgeNeverReady(dispatchId: string) {
       openTerminal(server, dispatchId, true)
       server.insertMessage({
@@ -284,7 +284,7 @@ function pairedRun(coordinator?: DispatchCreator) {
         })
       }
     },
-    /** Who this Orca's record of the attempt says started it. */
+    /** Who this EpsilonKit's record of the attempt says started it. */
     creatorOf(dispatchId: string) {
       const record = getRemoteDispatch(home, dispatchId)
       return [record?.creator_handle, record?.creator_turn_source]
@@ -309,22 +309,22 @@ function failOnServer(creator: DispatchCreator, failure: Failure, host: Host = '
 describe("a paired server's start outcome reaches its asker as a local one does", () => {
   const cases = FAILURES.flatMap((failure) =>
     (['this-computer', 'ssh'] as const).flatMap((host) =>
-      (['thread', 'orca', 'bot-thread'] as const).map((asked) => [failure, host, asked] as const)
+      (['thread', 'epsilonkit', 'bot-thread'] as const).map((asked) => [failure, host, asked] as const)
     )
   )
 
   it.each(cases)('%s on %s, asked in %s: remote equals local', (failure, host, asked) => {
-    const creator = { thread: THREAD_TURN, orca: ORCA_TURN, 'bot-thread': BOT_THREAD_TURN }[asked]
+    const creator = { thread: THREAD_TURN, epsilonkit: ORCA_TURN, 'bot-thread': BOT_THREAD_TURN }[asked]
     expect(failOnServer(creator, failure, host)).toEqual(failLocally(creator, failure, host))
   })
 
-  it("keeps an SSH worker's start outcome in Orca, as local does", () => {
+  it("keeps an SSH worker's start outcome in EpsilonKit, as local does", () => {
     for (const failure of ['start-failed', 'never-ready-in-terminal'] as const) {
       expect(failLocally(THREAD_TURN, failure, 'ssh').toThread).toBe(false)
     }
   })
 
-  it('answers in the thread for failed and never-ready starts, and keeps an unbound one in Orca', () => {
+  it('answers in the thread for failed and never-ready starts, and keeps an unbound one in EpsilonKit', () => {
     expect(FAILURES.map((failure) => failLocally(THREAD_TURN, failure).toThread)).toEqual([
       true,
       true,
@@ -334,7 +334,7 @@ describe("a paired server's start outcome reaches its asker as a local one does"
     ])
   })
 
-  it("keeps the outcome in Orca when the start's answer never reached this Orca", () => {
+  it("keeps the outcome in EpsilonKit when the start's answer never reached this EpsilonKit", () => {
     const run = pairedRun()
     run.reserve(THREAD_TURN)
     const dispatchId = run.start()
@@ -355,7 +355,7 @@ describe("a paired server's start outcome reaches its asker as a local one does"
     expect(run.judge().toThread).toBe(true)
   })
 
-  it("keeps a running worker's report dressed as Orca's in Orca", () => {
+  it("keeps a running worker's report dressed as EpsilonKit's in EpsilonKit", () => {
     const run = pairedRun()
     run.reserve(THREAD_TURN)
     const dispatchId = run.start()
@@ -365,7 +365,7 @@ describe("a paired server's start outcome reaches its asker as a local one does"
     expect(run.judge(sentBy(WORKER_TERMINAL)).toThread).toBe(false)
   })
 
-  it("keeps a server's report without the start-outcome id in Orca", () => {
+  it("keeps a server's report without the start-outcome id in EpsilonKit", () => {
     const run = pairedRun()
     run.reserve(THREAD_TURN)
     const dispatchId = run.start()
@@ -375,7 +375,7 @@ describe("a paired server's start outcome reaches its asker as a local one does"
     expect(run.judge().toThread).toBe(false)
   })
 
-  it('stays in Orca when someone other than the coordinator asked from a thread', () => {
+  it('stays in EpsilonKit when someone other than the coordinator asked from a thread', () => {
     const other: DispatchCreator = {
       kind: 'terminal',
       handle: 'term_other',
@@ -408,7 +408,7 @@ describe('the asker a paired-server attempt reports for', () => {
   it('proves no one when another asker retries a start marked never sent', () => {
     const run = pairedRun()
     run.reserve(ORCA_TURN)
-    // A send this Orca marked never sent may still have reached the server (an overlapping call).
+    // A send this EpsilonKit marked never sent may still have reached the server (an overlapping call).
     run.neverSent()
     run.reserve(THREAD_TURN)
     const dispatchId = run.start()
@@ -514,7 +514,7 @@ describe('the asker a paired-server attempt reports for', () => {
     expect(run.judge(sentBy(`dispatch:${second}`)).toThread).toBe(true)
   })
 
-  it('keeps a cross-creator paired retry and a retry of an unproven attempt in Orca', () => {
+  it('keeps a cross-creator paired retry and a retry of an unproven attempt in EpsilonKit', () => {
     const otherCreator: DispatchCreator = { kind: 'terminal', handle: 'term_other' }
     const crossRun = pairedRun()
     crossRun.reserve(THREAD_TURN)

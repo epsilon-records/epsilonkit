@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { normalizeSourceControlAiSettings } from '../../../../../shared/source-control/ai/settings/source-control-ai-settings'
 import { setSourceControlActionDefault } from '../../../../../shared/source-control/ai/recipes/source-control-ai-actions'
-import { getDefaultVoiceSettings } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultVoiceSettings } from '../../../../../shared/epsilonkit-profiles/constants'
 import { planVoiceCleanupAgentChange } from './voice-cleanup-agent-change'
 
 function setup({

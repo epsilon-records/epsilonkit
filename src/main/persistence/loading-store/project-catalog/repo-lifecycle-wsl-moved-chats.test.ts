@@ -81,10 +81,10 @@ async function setUp(options: { unreadableJournal?: boolean } = {}) {
   cleanups.push(seeded.cleanup)
   if (options.unreadableJournal) {
     vi.spyOn(console, 'warn').mockImplementation(() => {})
-    writeFileSync(join(seeded.userDataPath, 'orcad-migration-cutovers-wsl', 'corrupt.json'), '{')
+    writeFileSync(join(seeded.userDataPath, 'ekid-migration-cutovers-wsl', 'corrupt.json'), '{')
     loadWslMoveFence(seeded.userDataPath)
   }
-  const dir = mkdtempSync(join(tmpdir(), 'orca-moved-chat-removal-'))
+  const dir = mkdtempSync(join(tmpdir(), 'epsilonkit-moved-chat-removal-'))
   cleanups.push(() => rmSync(dir, { recursive: true, force: true }))
   cleanups.push(closeTrackedTopologyStores)
   return dir
@@ -118,7 +118,7 @@ it("keeps a moved project's chats through the load sweep while the moved-chat re
   // A fresh process knows no recorded project until it reads the record, and this one is corrupt.
   rememberWslMovedChatRecord([])
   vi.spyOn(console, 'warn').mockImplementation(() => {})
-  const recordDir = mkdtempSync(join(tmpdir(), 'orca-unreadable-moved-record-'))
+  const recordDir = mkdtempSync(join(tmpdir(), 'epsilonkit-unreadable-moved-record-'))
   cleanups.push(() => rmSync(recordDir, { recursive: true, force: true }))
   writeFileSync(join(recordDir, WSL_MOVED_CHAT_RECORD_FILE), '{')
   await loadWslMovedChatRecord(recordDir)

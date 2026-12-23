@@ -6,10 +6,10 @@ import type { Automation } from '../../shared/automations/automation-definition'
 import type { Bot } from '../../shared/bot-types'
 import type { AgentSessionExecutionLocation } from '../../shared/agent-session/lifecycle/agent-session-record'
 import {
-  formatOrcaSessionAddress,
-  type OrcaSessionId
-} from '../../shared/agent-session/identity/orca-session-address'
-import { testOrcaSessionId } from '../../shared/agent-session/identity/orca-session-address-test-fixture'
+  formatEpsilonKitSessionAddress,
+  type EpsilonKitSessionId
+} from '../../shared/agent-session/identity/epsilonkit-session-address'
+import { testEpsilonKitSessionId } from '../../shared/agent-session/identity/epsilonkit-session-address-test-fixture'
 import { agentSessionConversationView } from '../../shared/agent-session/lifecycle/leases/agent-session-conversation-view'
 import { LOCAL_EXECUTION_HOST_ID } from '../../shared/execution-host/execution-host'
 import { folderWorkspaceKey } from '../../shared/workspace/identity/workspace-scope'
@@ -25,15 +25,15 @@ import {
   hostTestOperationId
 } from '../native-chat/agent-session-wire/host/testing/structured-agent-session-host-test-data.test-fixture'
 import { eventually } from '../native-chat/agent-session-wire/host/testing/structured-agent-session-queued-message-rig-provider.test-fixture'
-import { deleteOrcaChat } from '../native-chat/chat-deletion/orca-chat-delete'
+import { deleteEpsilonKitChat } from '../native-chat/chat-deletion/epsilonkit-chat-delete'
 import { agentSessionRecordFixture } from '../native-chat/testing/agent-session-record-test-fixture'
 import { closeStructuredAgentSessionChild } from '../runtime/agent-session/lifecycle/structured-agent-session-close'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { EpsilonKitRuntimeService } from '../runtime/epsilonkit-runtime'
 import { OrchestrationDb } from '../runtime/orchestration/db/orchestration-db'
 import { CrewRelevance } from '../runtime/orchestration/crew/crew-changes'
 import { admitCrewWake } from '../runtime/orchestration/crew/crew-wake-admission'
-import { callerMailProvenance } from '../runtime/orchestration/db/messages/message-orca-provenance'
-import { currentRunCoordinatorOrcaSessionId } from '../runtime/orchestration/db/runs/run-coordinator-orca-session'
+import { callerMailProvenance } from '../runtime/orchestration/db/messages/message-epsilonkit-provenance'
+import { currentRunCoordinatorEpsilonKitSessionId } from '../runtime/orchestration/db/runs/run-coordinator-epsilonkit-session'
 import { dispatchReportMailbox } from '../runtime/orchestration/workers/reports/dispatch-report-mailbox'
 import { botChatSessions, type BotChatHost } from './bot-chat-session'
 import { closeReplacedBotChat, handOverReplacedBotChatRuns } from './bot-chat-replacement'
@@ -48,10 +48,10 @@ import {
 import { BotItemsStore } from './bot-items-store'
 import type { BotItemsRemote } from './bot-items-ops'
 
-const HOME = testOrcaSessionId('7b0c4c55-1f7e-4c55-9d43-1b1a8c3c1200')
-const SIDE = testOrcaSessionId('7b0c4c55-1f7e-4c55-9d43-1b1a8c3c1201')
-const IDLE_SIDE = testOrcaSessionId('7b0c4c55-1f7e-4c55-9d43-1b1a8c3c1202')
-const OTHER_CHAT = testOrcaSessionId('7b0c4c55-1f7e-4c55-9d43-1b1a8c3c1203')
+const HOME = testEpsilonKitSessionId('7b0c4c55-1f7e-4c55-9d43-1b1a8c3c1200')
+const SIDE = testEpsilonKitSessionId('7b0c4c55-1f7e-4c55-9d43-1b1a8c3c1201')
+const IDLE_SIDE = testEpsilonKitSessionId('7b0c4c55-1f7e-4c55-9d43-1b1a8c3c1202')
+const OTHER_CHAT = testEpsilonKitSessionId('7b0c4c55-1f7e-4c55-9d43-1b1a8c3c1203')
 const HOME_FOLDER_ID = 'fw-bot-1200'
 const makeBot = (chatSessionId: string = HOME, agent: 'codex' | 'claude' = 'codex'): Bot => ({
   id: 'bot-1200',
@@ -74,7 +74,7 @@ const makeBot = (chatSessionId: string = HOME, agent: 'codex' | 'claude' = 'code
 })
 // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: narrow test stubs exercised by these invariants.
 const asStub = <T>(stub: unknown) => stub as T
-const asRuntime = (stub: unknown) => asStub<OrcaRuntimeService>(stub)
+const asRuntime = (stub: unknown) => asStub<EpsilonKitRuntimeService>(stub)
 const asRuntimeStore = (stub: unknown) => asStub<RuntimeStore>(stub)
 const botRecord = (sessionId: string, conversationName?: string) =>
   agentSessionConversationView(
@@ -97,7 +97,7 @@ function messagesFor(db: OrchestrationDb, sessionId: string) {
   return asStub<MsgRow[]>(
     db.db
       .prepare('SELECT * FROM messages WHERE to_handle = ? ORDER BY sequence ASC')
-      .all(`orca_session_id:${sessionId}`)
+      .all(`epsilonkit_session_id:${sessionId}`)
   )
 }
 const botLoc = (
@@ -120,7 +120,7 @@ const makeAuto = (id: string, botId: string, sessionId: string, name = id): Auto
   })
 const attachRig = (
   host: StructuredAgentSessionHost,
-  sessionId: OrcaSessionId,
+  sessionId: EpsilonKitSessionId,
   threadId: string,
   location: AgentSessionExecutionLocation
 ) =>
@@ -140,18 +140,18 @@ const attachRig = (
 const createCoordRun = (
   db: OrchestrationDb,
   objective: string,
-  coordinatorOrcaSessionId: OrcaSessionId
+  coordinatorEpsilonKitSessionId: EpsilonKitSessionId
 ) =>
   db.createRun({
     objective,
     coordinatorHandle: null,
     coordinatorPaneKey: null,
-    coordinatorOrcaSessionId
+    coordinatorEpsilonKitSessionId
   })
 const addDispatchedRun = (
   db: OrchestrationDb,
   objective: string,
-  sessionId: OrcaSessionId,
+  sessionId: EpsilonKitSessionId,
   assigneeHandle: string,
   taskTitle?: string
 ) => {
@@ -216,8 +216,8 @@ describe('bot side-chat close, delete, and replace handover to Home Chat', () =>
     rig = db = itemsStore = tmpDir = undefined
   })
 
-  async function setupDeleteRig(sessionId: OrcaSessionId, homeThread: string) {
-    tmpDir = mkdtempSync(join(tmpdir(), 'orca-side-chat-'))
+  async function setupDeleteRig(sessionId: EpsilonKitSessionId, homeThread: string) {
+    tmpDir = mkdtempSync(join(tmpdir(), 'epsilonkit-side-chat-'))
     const d = (db = new OrchestrationDb(join(tmpDir, 'orchestration.db')))
     const store = (itemsStore = BotItemsStore.open(join(tmpDir, 'bot-items.sqlite')))
     const botLocation = botLoc()
@@ -289,20 +289,20 @@ describe('bot side-chat close, delete, and replace handover to Home Chat', () =>
     })
     // Refused delete commit must leave Runs, automations, and Home Chat untouched.
     vi.spyOn(r.store, 'forgetChat').mockRejectedValueOnce(new Error('journal write failed'))
-    expect(await deleteOrcaChat(runtime, SIDE)).toEqual({
+    expect(await deleteEpsilonKitChat(runtime, SIDE)).toEqual({
       outcome: 'refused',
       reason: 'unavailable'
     })
     expect([
       Boolean(r.store.getRecord(SIDE)),
-      currentRunCoordinatorOrcaSessionId(d.getRun(run.id)!),
+      currentRunCoordinatorEpsilonKitSessionId(d.getRun(run.id)!),
       updatedAutos.length,
       messagesFor(d, HOME).length,
       notified.length
     ]).toEqual([true, SIDE, 0, 0, 0])
     // Retrying delete commits and hands everything over to Home Chat once.
-    expect(await deleteOrcaChat(runtime, SIDE)).toEqual({ outcome: 'deleted' })
-    expect(currentRunCoordinatorOrcaSessionId(d.getRun(run.id)!)).toBe(HOME)
+    expect(await deleteEpsilonKitChat(runtime, SIDE)).toEqual({ outcome: 'deleted' })
+    expect(currentRunCoordinatorEpsilonKitSessionId(d.getRun(run.id)!)).toBe(HOME)
     expect(d.getMessageById(report.id)).toMatchObject({ read: 0, delivered_at: null })
     expect(updatedAutos).toEqual([
       {
@@ -320,11 +320,11 @@ describe('bot side-chat close, delete, and replace handover to Home Chat', () =>
       notice?.body?.includes(`dispatch:${dispatch.id}`),
       notice?.body?.includes('Watch PR #42')
     ]).toEqual([BOT_SIDE_CHAT_NOTICE_SENDER, 'status', true, true, true, true])
-    expect(notified).toEqual([[formatOrcaSessionAddress(HOME), 'status']])
+    expect(notified).toEqual([[formatEpsilonKitSessionAddress(HOME), 'status']])
   })
 
   it('posts a close notice for an open chat-address peer question with no Runs or items, and stays silent once it is answered', async () => {
-    tmpDir = mkdtempSync(join(tmpdir(), 'orca-side-chat-questions-'))
+    tmpDir = mkdtempSync(join(tmpdir(), 'epsilonkit-side-chat-questions-'))
     const d = (db = new OrchestrationDb(join(tmpDir, 'orchestration.db')))
     const bot = makeBot(HOME)
     setStructuredAgentSessionHost(makeFakeHost(new Map([[SIDE, botRecord(SIDE)]])))
@@ -337,8 +337,8 @@ describe('bot side-chat close, delete, and replace handover to Home Chat', () =>
       record: '{}',
       message: {
         id: 'msg_open_q_1',
-        from: formatOrcaSessionAddress(SIDE),
-        to: formatOrcaSessionAddress(OTHER_CHAT),
+        from: formatEpsilonKitSessionAddress(SIDE),
+        to: formatEpsilonKitSessionAddress(OTHER_CHAT),
         subject: 'Need a decision',
         type: 'question',
         priority: 'normal'
@@ -383,8 +383,8 @@ describe('bot side-chat close, delete, and replace handover to Home Chat', () =>
     const runtime = asRuntime(baseRt)
 
     expect([
-      await deleteOrcaChat(runtime, IDLE_SIDE),
-      currentRunCoordinatorOrcaSessionId(d.getRun(finishedRun.id)!),
+      await deleteEpsilonKitChat(runtime, IDLE_SIDE),
+      currentRunCoordinatorEpsilonKitSessionId(d.getRun(finishedRun.id)!),
       messagesFor(d, HOME).length,
       notified.length
     ]).toEqual([{ outcome: 'deleted' }, null, 0, 0])
@@ -393,8 +393,8 @@ describe('bot side-chat close, delete, and replace handover to Home Chat', () =>
     ).toMatchObject({ ok: true })
     const userRun = createCoordRun(d, 'user work', OTHER_CHAT)
     expect([
-      await deleteOrcaChat(runtime, OTHER_CHAT),
-      currentRunCoordinatorOrcaSessionId(d.getRun(userRun.id)!)
+      await deleteEpsilonKitChat(runtime, OTHER_CHAT),
+      currentRunCoordinatorEpsilonKitSessionId(d.getRun(userRun.id)!)
     ]).toEqual([{ outcome: 'deleted' }, null])
     const { run: activeRun } = addDispatchedRun(d, 'notice error run', SIDE, 'term_active')
     const auto = makeAuto('auto-keep', bot.id, SIDE, 'Keep Wait')
@@ -411,12 +411,12 @@ describe('bot side-chat close, delete, and replace handover to Home Chat', () =>
       bot,
       { sessionIds: [SIDE], chatId: SIDE, reason: 'deleted', targetSessionId: HOME }
     )
-    expect([res, currentRunCoordinatorOrcaSessionId(d.getRun(activeRun.id)!), retargeted]).toEqual([
+    expect([res, currentRunCoordinatorEpsilonKitSessionId(d.getRun(activeRun.id)!), retargeted]).toEqual([
       { handedOver: true, targetSessionId: HOME, notified: false },
       HOME,
       ['auto-keep']
     ])
-    const fallbackSide = testOrcaSessionId('7b0c4c55-1f7e-4c55-9d43-1b1a8c3c1204')
+    const fallbackSide = testEpsilonKitSessionId('7b0c4c55-1f7e-4c55-9d43-1b1a8c3c1204')
     expect(await attachRig(r.host, fallbackSide, 'thread-fallback', botLocation)).toMatchObject({
       ok: true
     })
@@ -429,23 +429,23 @@ describe('bot side-chat close, delete, and replace handover to Home Chat', () =>
         .mockRejectedValueOnce(new Error('home host unavailable'))
     })
     expect([
-      await deleteOrcaChat(failingHomeRt, fallbackSide),
-      currentRunCoordinatorOrcaSessionId(d.getRun(fbRun.id)!)
+      await deleteEpsilonKitChat(failingHomeRt, fallbackSide),
+      currentRunCoordinatorEpsilonKitSessionId(d.getRun(fbRun.id)!)
     ]).toEqual([{ outcome: 'deleted' }, HOME])
-    const suppressedSide = testOrcaSessionId('7b0c4c55-1f7e-4c55-9d43-1b1a8c3c1205')
+    const suppressedSide = testEpsilonKitSessionId('7b0c4c55-1f7e-4c55-9d43-1b1a8c3c1205')
     expect(await attachRig(r.host, suppressedSide, 'thread-suppressed', botLocation)).toMatchObject(
       { ok: true }
     )
     const { run: supDelRun } = addDispatchedRun(d, 'suppressed delete', suppressedSide, 'term_sd')
     expect([
-      await withoutBotHandover(bot.id, () => deleteOrcaChat(runtime, suppressedSide)),
-      currentRunCoordinatorOrcaSessionId(d.getRun(supDelRun.id)!),
+      await withoutBotHandover(bot.id, () => deleteEpsilonKitChat(runtime, suppressedSide)),
+      currentRunCoordinatorEpsilonKitSessionId(d.getRun(supDelRun.id)!),
       messagesFor(d, HOME).some((m) => m.payload?.includes(fallbackSide))
     ]).toEqual([{ outcome: 'deleted' }, null, true])
   })
 
   it('hands over Runs on direct side-chat close and Home /new replacement, flushes/rolls back durable Home save, suppresses during bot delete, and blocks sender spoofing', async () => {
-    tmpDir = mkdtempSync(join(tmpdir(), 'orca-side-chat-close-replace-'))
+    tmpDir = mkdtempSync(join(tmpdir(), 'epsilonkit-side-chat-close-replace-'))
     db = new OrchestrationDb(join(tmpDir, 'orchestration.db'))
     const bot = makeBot(HOME, 'claude')
     const records = new Map<string, ReturnType<typeof agentSessionConversationView>>([
@@ -497,7 +497,7 @@ describe('bot side-chat close, delete, and replace handover to Home Chat', () =>
     expect(await closeStructuredAgentSessionChild(SIDE, { runtime })).toMatchObject({
       stopped: true
     })
-    expect(currentRunCoordinatorOrcaSessionId(db.getRun(sideRun.id)!)).toBe(HOME)
+    expect(currentRunCoordinatorEpsilonKitSessionId(db.getRun(sideRun.id)!)).toBe(HOME)
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: test host satisfies BotChatHost methods used here.
     const chatHost = host as unknown as BotChatHost
     const sessions = botChatSessions({
@@ -517,7 +517,7 @@ describe('bot side-chat close, delete, and replace handover to Home Chat', () =>
     const nextHome = await sessions.reset(bot.id, 'owner')
     expect([
       flushCalls,
-      currentRunCoordinatorOrcaSessionId(db.getRun(sideRun.id)!),
+      currentRunCoordinatorEpsilonKitSessionId(db.getRun(sideRun.id)!),
       messagesFor(db, nextHome).length
     ]).toEqual([1, nextHome, 1])
     const failFlush = vi
@@ -542,20 +542,20 @@ describe('bot side-chat close, delete, and replace handover to Home Chat', () =>
     )
     expect([
       suppressedResult.handedOver,
-      currentRunCoordinatorOrcaSessionId(db.getRun(suppressedRun.id)!)
+      currentRunCoordinatorEpsilonKitSessionId(db.getRun(suppressedRun.id)!)
     ]).toEqual([false, IDLE_SIDE])
     await withoutBotHandover(bot.id, () =>
       handOverReplacedBotChatRuns(runtime, currentBot, IDLE_SIDE, nextHome)
     )
-    expect(currentRunCoordinatorOrcaSessionId(db.getRun(suppressedRun.id)!)).toBeNull()
+    expect(currentRunCoordinatorEpsilonKitSessionId(db.getRun(suppressedRun.id)!)).toBeNull()
     expect(() => callerMailProvenance({ from: BOT_SIDE_CHAT_NOTICE_SENDER })).toThrow(
-      /Orca's own sender/
+      /EpsilonKit's own sender/
     )
     expect(
       callerMailProvenance({
         from: BOT_SIDE_CHAT_NOTICE_SENDER,
         payload: '{}',
-        orcaAuthored: 'side-chat-notice'
+        epsilonkitAuthored: 'side-chat-notice'
       })
     ).toBe('{}')
     itemsStore = BotItemsStore.open(join(tmpDir, 'bot-items.sqlite'))
@@ -605,7 +605,7 @@ describe('bot side-chat close, delete, and replace handover to Home Chat', () =>
         message: {
           id: 'msg_open_req_1',
           from: `run:${reqRun.id}`,
-          to: formatOrcaSessionAddress(OTHER_CHAT),
+          to: formatEpsilonKitSessionAddress(OTHER_CHAT),
           subject: 'Review',
           body: 'Check',
           type: 'question',
@@ -638,7 +638,7 @@ describe('bot side-chat close, delete, and replace handover to Home Chat', () =>
       res1.notified,
       res2.notified,
       ...batch,
-      currentRunCoordinatorOrcaSessionId(db.getRun(reqRun.id)!),
+      currentRunCoordinatorEpsilonKitSessionId(db.getRun(reqRun.id)!),
       openReq
     ]).toEqual([true, nextHome, true, false, 1, 2, nextHome, undefined])
     const finishedRun = createCoordRun(db, 'done', IDLE_SIDE)
@@ -655,8 +655,8 @@ describe('bot side-chat close, delete, and replace handover to Home Chat', () =>
       stale: noop
     }
     const [unrelated, related] = [new CrewRelevance(), new CrewRelevance()]
-    unrelated.addSelf({ orcaSessionId: OTHER_CHAT }, ['run:unrelated-run'], undefined)
-    related.addSelf({ orcaSessionId: IDLE_SIDE }, [`run:${finishedRun.id}`], undefined)
+    unrelated.addSelf({ epsilonkitSessionId: OTHER_CHAT }, ['run:unrelated-run'], undefined)
+    related.addSelf({ epsilonkitSessionId: IDLE_SIDE }, [`run:${finishedRun.id}`], undefined)
     const openSpy = vi.fn(() => db!)
     const coldRes = await handOverBotChatToHome(
       asRuntime({
@@ -670,7 +670,7 @@ describe('bot side-chat close, delete, and replace handover to Home Chat', () =>
       idleOpts
     )
     expect([
-      currentRunCoordinatorOrcaSessionId(db.getRun(finishedRun.id)!),
+      currentRunCoordinatorEpsilonKitSessionId(db.getRun(finishedRun.id)!),
       wakes.length,
       admitCrewWake(wakes[0]!, unrelated, skips),
       admitCrewWake(wakes[0]!, related, skips),

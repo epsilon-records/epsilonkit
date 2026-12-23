@@ -81,7 +81,7 @@ export function collectWslProjects(
     if (host.kind === 'local') {
       countLocalProject(
         classifyLocalWslProject(
-          { ...row, orcadRetained: folder.orcadRetained },
+          { ...row, ekidRetained: folder.ekidRetained },
           { folderWorkspaceId: folder.id },
           resolveLocalLaunchScopeRuntime(store, {
             id: folder.id,

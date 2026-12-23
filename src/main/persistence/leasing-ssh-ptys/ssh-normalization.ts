@@ -11,7 +11,7 @@ import {
   SSH_REMOTE_RUNTIMES
 } from '../../../shared/remote-runtime/ssh/ssh-types'
 import { normalizeSshPendingPtyKill } from '../../../shared/remote-runtime/ssh/ssh-pending-pty-kill'
-import { getLegacyManagedOrcadOwnerEnvironmentId } from '../../../shared/remote-runtime/ssh/managed-orcad-ssh-owner'
+import { getLegacyManagedEkidOwnerEnvironmentId } from '../../../shared/remote-runtime/ssh/managed-ekid-ssh-owner'
 import { lazyZodSchema } from '../../../shared/schema/lazy-zod-schema'
 
 export type LegacySshTarget = SshTarget & {
@@ -77,7 +77,7 @@ export function normalizeSshTarget(t: SshTarget): SshTarget {
     normalizeManagedServerMoveOffered(
       normalizeAppVersionNote(
         normalizeAppVersionNote(
-          migrateLegacyManagedOrcadOwner(normalized),
+          migrateLegacyManagedEkidOwner(normalized),
           'managedServerUnavailable'
         ),
         'managedServerUpdateFailure'
@@ -86,15 +86,15 @@ export function normalizeSshTarget(t: SshTarget): SshTarget {
   )
 }
 
-/** Move legacy owner fences to orcadFence so downgraded builds still show and reach the host. */
-function migrateLegacyManagedOrcadOwner(target: SshTarget): SshTarget {
-  const environmentId = getLegacyManagedOrcadOwnerEnvironmentId(target.owner)
+/** Move legacy owner fences to ekidFence so downgraded builds still show and reach the host. */
+function migrateLegacyManagedEkidOwner(target: SshTarget): SshTarget {
+  const environmentId = getLegacyManagedEkidOwnerEnvironmentId(target.owner)
   if (!environmentId) {
-    return normalizeOrcadFence(target)
+    return normalizeEkidFence(target)
   }
   const { owner: _legacyOwner, ...rest } = target
-  const fenced = normalizeOrcadFence(rest)
-  return fenced.orcadFence ? fenced : { ...fenced, orcadFence: { environmentId } }
+  const fenced = normalizeEkidFence(rest)
+  return fenced.ekidFence ? fenced : { ...fenced, ekidFence: { environmentId } }
 }
 
 // Preserve unknown note fields from independently updated peers.
@@ -141,24 +141,24 @@ function normalizeManagedServerLeaveBehind(target: SshTarget): SshTarget {
   return rest
 }
 
-function normalizeOrcadFence(target: SshTarget): SshTarget {
-  if (target.orcadFence === undefined) {
+function normalizeEkidFence(target: SshTarget): SshTarget {
+  if (target.ekidFence === undefined) {
     return target
   }
-  const fence = noteFields(target.orcadFence)
+  const fence = noteFields(target.ekidFence)
   const environmentId = fence?.environmentId
   if (fence && typeof environmentId === 'string' && environmentId.length > 0) {
     const { sourceChangedAt, ...unknownAndId } = fence
     return {
       ...target,
-      orcadFence: {
+      ekidFence: {
         ...unknownAndId,
         environmentId,
         ...(typeof sourceChangedAt === 'string' ? { sourceChangedAt } : {})
       }
     }
   }
-  const { orcadFence: _malformed, ...rest } = target
+  const { ekidFence: _malformed, ...rest } = target
   return rest
 }
 
@@ -174,7 +174,7 @@ const SshRemoteRuntimeResolutionSchema = lazyZodSchema(() =>
         .regex(/^\d+\.\d+$/)
         .nullable(),
       runtimeSha256: z.string().regex(/^[0-9a-f]{64}$/),
-      orcaMajor: z.number().int().nonnegative()
+      epsilonkitMajor: z.number().int().nonnegative()
     })
     .strict()
 )

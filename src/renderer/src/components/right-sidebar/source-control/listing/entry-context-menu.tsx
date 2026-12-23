@@ -83,7 +83,7 @@ export function SourceControlEntryContextMenu({
     void window.api.ui.writeClipboardText(relativePath)
   }, [relativePath])
 
-  const handleRevealInOrcaExplorer = useCallback(() => {
+  const handleRevealInEpsilonKitExplorer = useCallback(() => {
     if (!absolutePath) {
       return
     }
@@ -102,7 +102,7 @@ export function SourceControlEntryContextMenu({
   )
   const handleOpenPage = useCallback(() => {
     if (absolutePath) {
-      fileOpenActions().openInOrcaBrowser(currentWorktreeId, absolutePath)
+      fileOpenActions().openInEpsilonKitBrowser(currentWorktreeId, absolutePath)
     }
   }, [absolutePath, currentWorktreeId, fileOpenActions])
   const handleOpenMarkdownPreview = useCallback(() => {
@@ -178,7 +178,7 @@ export function SourceControlEntryContextMenu({
           {revealBlocked ? <LocalOnlyMenuHint /> : null}
         </ContextMenuItem>
         <ContextMenuSeparator />
-        <ContextMenuItem onSelect={handleRevealInOrcaExplorer} disabled={!absolutePath}>
+        <ContextMenuItem onSelect={handleRevealInEpsilonKitExplorer} disabled={!absolutePath}>
           <FolderOpen className="size-3.5" />
           {t('auto.components.right.sidebar.SourceControl.cc05b2d088', 'Open in File Explorer')}
         </ContextMenuItem>
@@ -209,8 +209,8 @@ function OpenPageMenuItem({
   }
   return (
     <ContextMenuItem onSelect={onSelect}>
-      <ChangedFileOpenIcon target="orca-browser" className="size-3.5" />
-      {changedFileOpenLabel('orca-browser', t)}
+      <ChangedFileOpenIcon target="epsilonkit-browser" className="size-3.5" />
+      {changedFileOpenLabel('epsilonkit-browser', t)}
     </ContextMenuItem>
   )
 }

@@ -93,7 +93,7 @@ describe('PerServerJsonFile write durability', () => {
 
   beforeEach(() => {
     fsMock.resetToActual()
-    dir = mkdtempSync(join(tmpdir(), 'orca-per-server-json-'))
+    dir = mkdtempSync(join(tmpdir(), 'epsilonkit-per-server-json-'))
   })
 
   afterEach(() => {

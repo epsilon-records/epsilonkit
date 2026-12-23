@@ -21,7 +21,7 @@ import {
 } from './workspace-snapshot-prune-index'
 import { withRefusedRepoRowsKept } from './workspace-cleanup-refused-repo-rows'
 
-const SNAPSHOT_FILE_NAME = 'orca-workspace-cleanup-scan.json'
+const SNAPSHOT_FILE_NAME = 'epsilonkit-workspace-cleanup-scan.json'
 const SNAPSHOT_VERSION = 3
 
 export type WorkspaceCleanupScanSnapshotPruneTarget = WorkspaceSnapshotPruneTarget

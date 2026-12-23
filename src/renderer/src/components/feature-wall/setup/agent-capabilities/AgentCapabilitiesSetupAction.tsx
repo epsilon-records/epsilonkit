@@ -12,8 +12,8 @@ import { Check, Download, Loader2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
-import { useOrcaTeamFeatureBlocked } from '@/lib/orca-team-policy'
-import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../../../../shared/orca-profiles/orca-cloud-team-policy'
+import { useEpsilonKitTeamFeatureBlocked } from '@/lib/epsilonkit-team-policy'
+import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../../../../shared/epsilonkit-profiles/epsilonkit-cloud-team-policy'
 import { ComputerUseAccessButton } from './ComputerUseAccessButton'
 import { AgentCapabilityStatus } from './AgentCapabilityStatusBadges'
 import {
@@ -65,8 +65,8 @@ function AgentCapabilitiesSetupForRuntime(
   }
 ): React.JSX.Element {
   const { onBrowserUseSkillInstalledChange, onOrchestrationSkillInstalledChange } = props
-  const computerUseBlocked = useOrcaTeamFeatureBlocked(ORCA_CLOUD_TEAM_POLICY_FLAGS.computerUse)
-  const browserUseBlocked = useOrcaTeamFeatureBlocked(ORCA_CLOUD_TEAM_POLICY_FLAGS.browserUse)
+  const computerUseBlocked = useEpsilonKitTeamFeatureBlocked(ORCA_CLOUD_TEAM_POLICY_FLAGS.computerUse)
+  const browserUseBlocked = useEpsilonKitTeamFeatureBlocked(ORCA_CLOUD_TEAM_POLICY_FLAGS.browserUse)
   const { readiness, installStatus } = useAgentCapabilitySetupStatus(
     computerUseBlocked,
     browserUseBlocked
@@ -156,7 +156,7 @@ function AgentCapabilitiesSetupForRuntime(
           { description: firstWarning.message }
         )
       }
-      // COMPAT(wsl-bridge): removed when WSL runs as an orcad host.
+      // COMPAT(wsl-bridge): removed when WSL runs as an ekid host.
       if (legacyWsl) {
         const command = await copyWslCapabilitySkillCommand(
           result.skillNames,
@@ -208,7 +208,7 @@ function AgentCapabilitiesSetupForRuntime(
 
   return (
     <div className="space-y-5">
-      {/* COMPAT(wsl-bridge): removed when WSL runs as an orcad host. */}
+      {/* COMPAT(wsl-bridge): removed when WSL runs as an ekid host. */}
       {wslSetup ? (
         <FeatureSetupInlineTerminal
           command={wslSetup.command}
@@ -312,8 +312,8 @@ function AgentCapabilitySetupControls(props: {
               {props.setupBusyLabel ??
                 (buttonAction?.kind === 'replace'
                   ? t(
-                      'auto.components.settings.AgentSkillSetupPanel.replaceWithOrcaCopy',
-                      'Replace with Orca’s'
+                      'auto.components.settings.AgentSkillSetupPanel.replaceWithEpsilonKitCopy',
+                      'Replace with EpsilonKit’s'
                     )
                   : buttonAction?.kind === 'run' && buttonAction.changes
                     ? bundledSkillSetupActionLabel(buttonAction.changes, t)

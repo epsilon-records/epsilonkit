@@ -3,7 +3,7 @@ import { antigravityChatSignIn } from './antigravity-chat-account'
 import { assertAntigravityChatAuthPublished } from './antigravity-chat-auth-publication'
 
 /** Whether new chats run on agy's own home and login: only the Google account method. Every other
- *  choice, a malformed one, or one still being saved runs on Orca's home, whose settings.json
+ *  choice, a malformed one, or one still being saved runs on EpsilonKit's home, whose settings.json
  *  names the method agy then uses. */
 export function savedChatAuthMethod(value: unknown): string | null {
   try {
@@ -39,29 +39,29 @@ export function savedChatAuthOverridesAgyHost(
   return method === 'gemini-api-key' || method === 'agent-platform'
 }
 
-let lastRunsInOrcaHome = false
-let agyOrcaHomeRevision = 0
-const agyOrcaHomeListeners = new Set<() => void>()
+let lastRunsInEpsilonKitHome = false
+let agyEpsilonKitHomeRevision = 0
+const agyEpsilonKitHomeListeners = new Set<() => void>()
 
-export const lastAntigravityChatRunsInOrcaHome = (): boolean => lastRunsInOrcaHome
+export const lastAntigravityChatRunsInEpsilonKitHome = (): boolean => lastRunsInEpsilonKitHome
 
-/** Where new chats run on this host for the saved method: agy's own home (true) or Orca's. */
+/** Where new chats run on this host for the saved method: agy's own home (true) or EpsilonKit's. */
 export function antigravityChatRunsOnAgyHome(savedAuth: unknown): boolean {
   const personal = savedChatAuthIsPersonal(savedAuth)
-  lastRunsInOrcaHome = !personal
+  lastRunsInEpsilonKitHome = !personal
   return personal
 }
 
-export const antigravityAgyOrcaHomeRevision = (): number => agyOrcaHomeRevision
+export const antigravityAgyEpsilonKitHomeRevision = (): number => agyEpsilonKitHomeRevision
 
-export function onAntigravityAgyOrcaHomeChanged(listener: () => void): () => void {
-  agyOrcaHomeListeners.add(listener)
-  return () => agyOrcaHomeListeners.delete(listener)
+export function onAntigravityAgyEpsilonKitHomeChanged(listener: () => void): () => void {
+  agyEpsilonKitHomeListeners.add(listener)
+  return () => agyEpsilonKitHomeListeners.delete(listener)
 }
 
 export function onAntigravityChatApiKeyChanged(): void {
-  agyOrcaHomeRevision += 1
-  agyOrcaHomeListeners.forEach((listener) => listener())
+  agyEpsilonKitHomeRevision += 1
+  agyEpsilonKitHomeListeners.forEach((listener) => listener())
 }
 
 const chatAuthChangeListeners = new Set<() => void>()

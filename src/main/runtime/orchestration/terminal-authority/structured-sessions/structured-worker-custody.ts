@@ -3,8 +3,8 @@
 
 import type { AgentSessionConversationView } from '../../../../../shared/agent-session/lifecycle/leases/agent-session-conversation-view'
 import { buildOrchestrationTaskDisplayMetadata } from '../../../../../shared/orchestration/orchestration-task-display'
-import { isOrcaSessionId } from '../../../../../shared/agent-session/identity/orca-session-address'
-import { canonicalOrcaSessionId } from '../../addressing/session-lineage/canonical-orca-session-id'
+import { isEpsilonKitSessionId } from '../../../../../shared/agent-session/identity/epsilonkit-session-address'
+import { canonicalEpsilonKitSessionId } from '../../addressing/session-lineage/canonical-epsilonkit-session-id'
 import type { RunningStructuredSession } from '../../addressing/session-lineage/structured-session-lineage'
 import type { OrchestrationDb } from '../../db/orchestration-db'
 import type { WorkerDispatchState } from '../../db/orchestration-records'
@@ -183,13 +183,13 @@ export function structuredChatHasActiveDispatch(
   if (!db || db.isClosed) {
     return false
   }
-  const rootSessionId = isOrcaSessionId(sessionId) ? canonicalOrcaSessionId(sessionId) : sessionId
+  const rootSessionId = isEpsilonKitSessionId(sessionId) ? canonicalEpsilonKitSessionId(sessionId) : sessionId
   try {
     return (
       db.db
         .prepare(
           `SELECT 1 FROM dispatch_contexts
-            WHERE assignee_orca_session_id = ? AND status IN ('pending', 'dispatched') LIMIT 1`
+            WHERE assignee_epsilonkit_session_id = ? AND status IN ('pending', 'dispatched') LIMIT 1`
         )
         .get(rootSessionId) !== undefined
     )
@@ -274,8 +274,8 @@ function workerIncarnationForRecord(
   if (!hostScope) {
     return null
   }
-  const sessionId = isOrcaSessionId(record.sessionId)
-    ? canonicalOrcaSessionId(record.sessionId)
+  const sessionId = isEpsilonKitSessionId(record.sessionId)
+    ? canonicalEpsilonKitSessionId(record.sessionId)
     : record.sessionId
   return {
     sessionId,

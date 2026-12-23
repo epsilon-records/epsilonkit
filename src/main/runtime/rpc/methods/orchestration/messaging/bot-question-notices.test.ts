@@ -8,7 +8,7 @@ import '../../../../orchestration/db/messages/mailbox-routing-page'
 import { sessionMailTaker } from '../../../../orchestration/db/messages/mail-taker'
 import type { QuestionReconciler } from '../../../../orchestration/mailbox/questions/question-reconciler'
 import { startRestingQuestionReconciler } from '../../../../orchestration/mailbox/questions/question-reconciler.test-fixture'
-import { testOrcaSessionId } from '../../../../../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { testEpsilonKitSessionId } from '../../../../../../shared/agent-session/identity/epsilonkit-session-address-test-fixture'
 import {
   chatTurnRunning,
   type ChatStateReader
@@ -17,8 +17,8 @@ import type { StructuredAgentSessionStatusState } from '../../../../../native-ch
 import type { BotRequestRecord } from '../../../../../bots/bot-request-view'
 import { botQuestionNotices } from './bot-question-notices'
 
-const BRAVO_SESSION = testOrcaSessionId('00000000-0000-4000-8000-000000000301')
-const BRAVO_MAILBOX = `orca_session_id:${BRAVO_SESSION}`
+const BRAVO_SESSION = testEpsilonKitSessionId('00000000-0000-4000-8000-000000000301')
+const BRAVO_MAILBOX = `epsilonkit_session_id:${BRAVO_SESSION}`
 
 const running = (pendingPromptIds: string[] = []): StructuredAgentSessionStatusState => ({
   summary: { status: pendingPromptIds.length > 0 ? 'attention' : 'working', latestPrompt: 'q' },
@@ -56,7 +56,7 @@ class Harness {
     objective: 'ask',
     coordinatorHandle: null,
     coordinatorPaneKey: null,
-    coordinatorOrcaSessionId: testOrcaSessionId('00000000-0000-4000-8000-000000000302')
+    coordinatorEpsilonKitSessionId: testEpsilonKitSessionId('00000000-0000-4000-8000-000000000302')
   }).id
   reconciler: QuestionReconciler
   stop: () => void
@@ -168,7 +168,7 @@ describe('bot question notices', () => {
 
     await harness.observe(running(['approval-1']))
     expect(harness.askerBodies()).toEqual([
-      `Bravo's chat is waiting for its owner to approve or answer something, so Bravo hasn't finished your question ${questionId} ("Review draft") yet. Bravo continues once they respond there, and Orca tells you if it ends without answering, so don't redo it. If it can't wait, decide without it and tell Bravo so it doesn't also do it.`
+      `Bravo's chat is waiting for its owner to approve or answer something, so Bravo hasn't finished your question ${questionId} ("Review draft") yet. Bravo continues once they respond there, and EpsilonKit tells you if it ends without answering, so don't redo it. If it can't wait, decide without it and tell Bravo so it doesn't also do it.`
     ])
     // Still open: no outcome, and the sender's question is not settled by this notice.
     expect(harness.db.getBotRequestOutcome(questionId)).toBeNull()
@@ -246,7 +246,7 @@ describe('bot question notices', () => {
     expect(harness.db.recordBotAnswer(first, mailbox)?.supersededNotice).toBeUndefined()
     expect(notice(first)?.read).toBe(1)
     expect(notice(second)?.read).toBe(0)
-    harness.db.markAsRead([notice(second)!.id], { kind: 'orca' })
+    harness.db.markAsRead([notice(second)!.id], { kind: 'epsilonkit' })
     expect(harness.db.recordBotAnswer(second, mailbox)?.supersededNotice).toBe(true)
   })
 })

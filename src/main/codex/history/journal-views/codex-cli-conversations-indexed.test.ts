@@ -22,7 +22,7 @@ const THREAD = '00000000-0000-7000-8000-000000000001'
 const LEAF = '00000000-0000-7000-8000-000000000002'
 
 it('imports the state-indexed rollout segment, falling back to the thread-named rollout', async () => {
-  const home = await mkdtemp(join(tmpdir(), 'orca-codex-indexed-rollout-'))
+  const home = await mkdtemp(join(tmpdir(), 'epsilonkit-codex-indexed-rollout-'))
   const store = join(home, 'sessions')
   try {
     vi.stubEnv('HOME', join(home, 'user'))

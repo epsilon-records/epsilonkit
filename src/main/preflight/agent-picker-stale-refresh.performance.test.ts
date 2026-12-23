@@ -169,7 +169,7 @@ describe('passive stale local agent inventory revalidation', () => {
     async () => {
       Object.defineProperty(process, 'platform', { value: 'linux' })
       process.env.SHELL = '/bin/bash'
-      const tempRoot = await mkdtemp(path.join(tmpdir(), 'orca-agent-reval-'))
+      const tempRoot = await mkdtemp(path.join(tmpdir(), 'epsilonkit-agent-reval-'))
       const tempBin = path.join(tempRoot, 'bin')
       const tempHome = path.join(tempRoot, 'home')
       const tempLocalBin = path.join(tempHome, '.local', 'bin')
@@ -297,7 +297,7 @@ describe('passive stale local agent inventory revalidation', () => {
     async () => {
       Object.defineProperty(process, 'platform', { value: 'linux' })
       process.env.SHELL = '/bin/bash'
-      const tempRoot = await mkdtemp(path.join(tmpdir(), 'orca-agent-reval-fail-'))
+      const tempRoot = await mkdtemp(path.join(tmpdir(), 'epsilonkit-agent-reval-fail-'))
       process.env.PATH = tempRoot
       process.env.HOME = tempRoot
 
@@ -322,7 +322,7 @@ describe('passive stale local agent inventory revalidation', () => {
 
   it('triggers 0 Windows registry PATH refreshes and 0 reg.exe spawns across 10 passive reopens while healing after WM_SETTINGCHANGE and explicit Refresh', async () => {
     Object.defineProperty(process, 'platform', { value: 'win32' })
-    const tempRoot = await mkdtemp(path.join(tmpdir(), 'orca-win-reval-'))
+    const tempRoot = await mkdtemp(path.join(tmpdir(), 'epsilonkit-win-reval-'))
     const tempWinBin = path.join(tempRoot, 'reg-bin')
     const tempNewWinBin = path.join(tempRoot, 'reg-bin-new')
     const tempHome = path.join(tempRoot, 'home')

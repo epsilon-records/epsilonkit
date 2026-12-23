@@ -26,7 +26,7 @@ function tempDir(prefix: string): string {
 
 describe('MobileNotificationDismissalStore.reconcile', () => {
   it('reconciles both raw and redacted notification ids against dismissed deliveries', async () => {
-    const store = new MobileNotificationDismissalStore(tempDir('orca-dismissal-store-'))
+    const store = new MobileNotificationDismissalStore(tempDir('epsilonkit-dismissal-store-'))
     const rawId = 'agent:repo-1%3A%3A%2FUsers%2Falice%2Fsecret-repo:pane-1:1767225600000'
     const redactedId = redactedMobilePushNotificationId(rawId)
     const otherRedactedId = redactedMobilePushNotificationId('agent:other:pane-2:1')
@@ -73,13 +73,13 @@ describe('MobileNotificationDismissalStore question index', () => {
   const base = {
     type: 'notification',
     source: 'agent-task-complete',
-    title: 'Orca',
+    title: 'EpsilonKit',
     body: ''
   } as const
 
   it('stays consistent across dismiss, re-notify, hydration recovery, expiry, and capacity eviction', async () => {
     vi.useFakeTimers({ toFake: ['Date'], now: 1_000_000 })
-    const dir = tempDir('orca-dismissal-store-index-')
+    const dir = tempDir('epsilonkit-dismissal-store-index-')
     const s1q1 = agentSessionQuestionAttentionKey(scope, 's1', 'q1')
     const s1q2 = agentSessionQuestionAttentionKey(scope, 's1', 'q2')
     const s2q1 = agentSessionQuestionAttentionKey(scope, 's2', 'q1')
@@ -138,7 +138,7 @@ describe('MobileNotificationDismissalStore question index', () => {
     await recovered.close()
 
     // Overflow at DISMISSAL_LIMIT evicts the oldest question first and drops arriving questions when full of non-questions.
-    const fullDir = tempDir('orca-dismissal-store-full-')
+    const fullDir = tempDir('epsilonkit-dismissal-store-full-')
     const now = Date.now()
     const cache = new KeyedJsonRowCache(join(fullDir, 'mobile-notification-dismissals.db'), {
       schemaVersion: 1,

@@ -174,7 +174,7 @@ export function QuickCommandEditorForm({
                 <HostUpdateNotice
                   variant="row"
                   feature={t(
-                    'session.quickCommandEditorForm.longerPromptsNeedNewerOrca',
+                    'session.quickCommandEditorForm.longerPromptsNeedNewerEpsilonKit',
                     'Too long for this computer. Longer prompts need a newer version.'
                   )}
                 />

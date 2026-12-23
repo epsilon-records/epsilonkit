@@ -36,7 +36,7 @@ describe('AntigravityHookService Windows runtime path', () => {
   // #52542: resolving the path verifies the relocated daemon host, so skip it when nothing is installed.
   it('does not resolve the runtime path when no managed script is installed', async () => {
     const service = new AntigravityHookService()
-    const provider = vi.fn(async () => 'C:\\relocated\\Orca.exe')
+    const provider = vi.fn(async () => 'C:\\relocated\\EpsilonKit.exe')
     service.setWindowsRuntimePathProvider(provider)
 
     await service.refreshManagedScripts()
@@ -52,7 +52,7 @@ describe('AntigravityHookService Windows runtime path', () => {
       '@echo off\r\nif /I "%ORCA_ANTIGRAVITY_EVENT%"=="PreToolUse" (\r\n  echo {"decision":"ask"}\r\n)\r\n'
     )
     const service = new AntigravityHookService()
-    const provider = vi.fn(async () => 'C:\\relocated\\Orca.exe')
+    const provider = vi.fn(async () => 'C:\\relocated\\EpsilonKit.exe')
     service.setWindowsRuntimePathProvider(provider)
 
     await service.refreshManagedScripts()
@@ -63,23 +63,23 @@ describe('AntigravityHookService Windows runtime path', () => {
   })
 
   it('keeps current Windows core scripts untouched without resolving runtime path when lookup is disabled', async () => {
-    const relocatedPath = 'C:\\relocated\\100%\\Orca.exe'
+    const relocatedPath = 'C:\\relocated\\100%\\EpsilonKit.exe'
     const currentCore = getManagedScript('local', relocatedPath)
     const currentTui = getAntigravityTuiStateScript('local', relocatedPath)
     mkdirSync(join(home.dir, '.orca', 'agent-hooks'), { recursive: true })
     writeFileSync(scriptPath(), currentCore)
     writeFileSync(tuiStateScriptPath(), currentTui)
     const service = new AntigravityHookService()
-    const provider = vi.fn(async () => 'C:\\other\\Orca.exe')
+    const provider = vi.fn(async () => 'C:\\other\\EpsilonKit.exe')
     service.setWindowsRuntimePathProvider(provider)
 
     await service.refreshManagedScripts({ resolveWindowsRuntimePath: false })
 
     expect(readFileSync(scriptPath(), 'utf8')).toContain(
-      'set "ORCA_AGENT_HOOK_NODE=C:\\relocated\\100%%\\Orca.exe"'
+      'set "ORCA_AGENT_HOOK_NODE=C:\\relocated\\100%%\\EpsilonKit.exe"'
     )
     expect(readFileSync(tuiStateScriptPath(), 'utf8')).toContain(
-      'set "ORCA_AGENT_HOOK_NODE=C:\\relocated\\100%%\\Orca.exe"'
+      'set "ORCA_AGENT_HOOK_NODE=C:\\relocated\\100%%\\EpsilonKit.exe"'
     )
     expect(provider).not.toHaveBeenCalled()
   })
@@ -91,7 +91,7 @@ describe('AntigravityHookService Windows runtime path', () => {
       '@echo off\r\nif /I "%ORCA_ANTIGRAVITY_EVENT%"=="PreToolUse" (\r\n  echo {"decision":"ask"}\r\n)\r\n'
     )
     const service = new AntigravityHookService()
-    const provider = vi.fn(async () => 'C:\\relocated\\Orca.exe')
+    const provider = vi.fn(async () => 'C:\\relocated\\EpsilonKit.exe')
     service.setWindowsRuntimePathProvider(provider)
 
     await service.refreshManagedScripts({ resolveWindowsRuntimePath: false })
@@ -108,12 +108,12 @@ describe('AntigravityHookService Windows runtime path', () => {
     mkdirSync(join(home.dir, '.orca', 'agent-hooks'), { recursive: true })
     writeFileSync(scriptPath(), '@echo off\r\n')
     const service = new AntigravityHookService()
-    service.setWindowsRuntimePathProvider(async () => 'C:\\relocated\\Orca.exe')
+    service.setWindowsRuntimePathProvider(async () => 'C:\\relocated\\EpsilonKit.exe')
 
     await service.refreshManagedScripts()
 
     expect(readFileSync(scriptPath(), 'utf8')).toContain(
-      'set "ORCA_AGENT_HOOK_NODE=C:\\relocated\\Orca.exe"'
+      'set "ORCA_AGENT_HOOK_NODE=C:\\relocated\\EpsilonKit.exe"'
     )
   })
 
@@ -123,7 +123,7 @@ describe('AntigravityHookService Windows runtime path', () => {
     let enabled = true
     service.setWindowsRuntimePathProvider(async () => {
       enabled = false
-      return 'C:\\relocated\\Orca.exe'
+      return 'C:\\relocated\\EpsilonKit.exe'
     })
 
     await service.install({ shouldContinue: () => enabled })
@@ -133,7 +133,7 @@ describe('AntigravityHookService Windows runtime path', () => {
 
   it('writes hooks.json when hooks stay enabled', async () => {
     const service = new AntigravityHookService()
-    service.setWindowsRuntimePathProvider(async () => 'C:\\relocated\\Orca.exe')
+    service.setWindowsRuntimePathProvider(async () => 'C:\\relocated\\EpsilonKit.exe')
 
     await service.install({ shouldContinue: () => true })
 

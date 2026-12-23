@@ -40,7 +40,7 @@ vi.mock(
   async (original) => ({
     ...(await original<object>()),
     resolveEnvironment: vi.fn(async (_userDataPath: string, environmentId: string) => ({
-      orcadDeployment: { kind: 'wsl', distro: environmentId.replace(/^env-/, '') }
+      ekidDeployment: { kind: 'wsl', distro: environmentId.replace(/^env-/, '') }
     }))
   })
 )
@@ -115,7 +115,7 @@ function hostPort(distro: string, options: { enabled?: boolean; ready?: number }
   return { connector, port }
 }
 
-it('re-reads a list cached since a stop, so a call reaches a distro started outside Orca', async () => {
+it('re-reads a list cached since a stop, so a call reaches a distro started outside EpsilonKit', async () => {
   noteWslDistroMayHaveStopped('Ubuntu')
   const { connector, port } = hostPort('Ubuntu')
   await connector.reachability('Ubuntu')
@@ -152,7 +152,7 @@ it('reads on focus only while a stop awaits a start, never for a switched-off pa
   }
   expect(runningReads).toBe(before)
   const verify = vi.fn()
-  deferUntilWslDistroRunning('Alpine', 'wsl-orcad-liveness:alpine', verify)
+  deferUntilWslDistroRunning('Alpine', 'wsl-ekid-liveness:alpine', verify)
   running = ['Alpine']
   clock += WSL_STOPPED_DISTRO_RECHECK_MS
   app.focus()
@@ -231,7 +231,7 @@ async function launchDeferredHosts(
   return { connector, focus, remove }
 }
 
-it('connects a launch-deferred host on focus once its distro was started outside Orca', async () => {
+it('connects a launch-deferred host on focus once its distro was started outside EpsilonKit', async () => {
   const { connector, focus } = await launchDeferredHosts(['Fedora'])
   expect(connector.connect).not.toHaveBeenCalled()
   const before = runningReads

@@ -1,7 +1,7 @@
 // Grok's, Cursor's and Droid's terminal CLIs read MCP servers only from their own file, so once the
-// user allows it per agent, Orca keeps one `orca mcp connect` entry per server there (on for that
+// user allows it per agent, EpsilonKit keeps one `eki mcp connect` entry per server there (on for that
 // agent), and takes them back out when the server goes, is turned off for the agent, or the consent
-// is withdrawn. Entries another Orca or the user owns are never touched.
+// is withdrawn. Entries another EpsilonKit or the user owns are never touched.
 import { mkdir } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -11,7 +11,7 @@ import {
   isCrashBlankedFileContent
 } from '../../../shared/file-content/blank-file-content'
 import { MCP_FILE_AGENTS, type McpFileAgent } from '../../../shared/mcp-servers/mcp-servers'
-import { thisAppOrcaCliLauncher } from '../../cli/launchers/this-app-orca-cli-launcher'
+import { thisAppEpsilonKitCliLauncher } from '../../cli/launchers/this-app-eki-cli-launcher'
 import {
   createAgentConfig,
   readAgentConfigBackupText,
@@ -45,9 +45,9 @@ import {
   isEmptyMcpAgentFile,
   mcpAgentFileServerNames,
   mcpAgentFileValue,
-  otherOrcasServerNames,
-  withOrcaEntries,
-  withoutOrcaEntries,
+  otherEpsilonKitsServerNames,
+  withEpsilonKitEntries,
+  withoutEpsilonKitEntries,
   type McpAgentFileEdit
 } from './mcp-agent-file-text'
 
@@ -70,7 +70,7 @@ export async function syncMcpAgentFiles(deps: McpAgentFileSyncDeps): Promise<voi
   const agentFiles = agentFilesOf(file)
   for (const agent of MCP_FILE_AGENTS) {
     if (agentFiles[agent] && deps.launcher === null) {
-      deps.log(`[mcp-servers] Orca's CLI wasn't found, so ${agent}'s MCP file is left as it is`)
+      deps.log(`[mcp-servers] EpsilonKit's CLI wasn't found, so ${agent}'s MCP file is left as it is`)
       continue
     }
     const { launcher, userDataPath, context } = deps
@@ -106,7 +106,7 @@ async function syncAgentFile(
     format: location.format,
     markers: mcpAgentFileMarkers(deps.userDataPath)
   }
-  // A file Orca wrote where GROK_HOME (or the others) used to point loses its entries too.
+  // A file EpsilonKit wrote where GROK_HOME (or the others) used to point loses its entries too.
   const { files } = await deps.ledger.read()
   const retired = Object.entries(files)
     .filter(([path, record]) => record.agent === agent && path !== location.path)
@@ -134,7 +134,7 @@ async function syncFile(
   deps.log(`[mcp-servers] ${path} kept changing; it syncs again on the next change`)
 }
 
-/** Unrecorded files already proven to have no orphaned entries for this Orca this run. */
+/** Unrecorded files already proven to have no orphaned entries for this EpsilonKit this run. */
 const checkedUnrecordedClean = new Set<string>()
 const MAX_CHECKED_CLEAN = 64
 
@@ -154,7 +154,7 @@ function editBase(
   if (current === null || !isBlankFileContent(current)) {
     return current
   }
-  // A crash can leave a file holding only NULs (#18766): Orca's last write keeps the user's text
+  // A crash can leave a file holding only NULs (#18766): EpsilonKit's last write keeps the user's text
   // in its `before`; without one it is as if there were no file (empty text for TOML).
   if (current.includes('\0')) {
     return lastWritten ?? (edit.format === 'toml' ? '' : null)
@@ -205,19 +205,19 @@ async function syncFileOnce(
     return true
   }
   if (base !== null && mcpAgentFileServerNames(edit, base) === null) {
-    deps.log(`[mcp-servers] ${path} doesn't parse, so Orca leaves it as it is`)
+    deps.log(`[mcp-servers] ${path} doesn't parse, so EpsilonKit leaves it as it is`)
     return true
   }
   const entryValues = (entries: ReadonlyMap<string, McpAgentFileEntry>) =>
     [...entries].map(([name, entry]) => [name, mcpAgentFileValue(edit.agent, entry)] as const)
-  // Untouched since Orca's last write, the file goes back to exactly what it was; edited since,
-  // only Orca's own entries come out and the user's edits stay.
+  // Untouched since EpsilonKit's last write, the file goes back to exactly what it was; edited since,
+  // only EpsilonKit's own entries come out and the user's edits stay.
   const before =
     record && base === record.written
       ? record.before
       : base === null
         ? null
-        : withoutOrcaEntries(
+        : withoutEpsilonKitEntries(
             edit,
             base,
             record?.entries ?? {},
@@ -227,28 +227,28 @@ async function syncFileOnce(
           )
   const created = base === null || (record?.created ?? false)
   const taken = before === null ? new Set<string>() : mcpAgentFileServerNames(edit, before)
-  // A name the user (or another Orca) already uses stays theirs, and so does a server name the user
-  // keeps in the agent itself: that server runs from there, not twice. Another Orca's bridge entry
-  // under the bare name (an older build) doesn't count as the user's; a copy of this Orca's own entry
+  // A name the user (or another EpsilonKit) already uses stays theirs, and so does a server name the user
+  // keeps in the agent itself: that server runs from there, not twice. Another EpsilonKit's bridge entry
+  // under the bare name (an older build) doesn't count as the user's; a copy of this EpsilonKit's own entry
   // the user renamed does.
-  const orcaNames =
-    before === null ? new Set<string>() : otherOrcasServerNames(edit, before, deps.userDataPath)
+  const epsilonkitNames =
+    before === null ? new Set<string>() : otherEpsilonKitsServerNames(edit, before, deps.userDataPath)
   const adding = new Map(
     [...wanted].filter(([name, entry]) => {
       const serverName = mcpHostServerNameOfEntry(name, entry.env, deps.userDataPath) ?? name
-      return !taken?.has(name) && !(taken?.has(serverName) && !orcaNames.has(serverName))
+      return !taken?.has(name) && !(taken?.has(serverName) && !epsilonkitNames.has(serverName))
     })
   )
-  const added = adding.size > 0 ? withOrcaEntries(edit, before, adding) : before
+  const added = adding.size > 0 ? withEpsilonKitEntries(edit, before, adding) : before
   if (taken === null || (added !== null && mcpAgentFileServerNames(edit, added) === null)) {
-    deps.log(`[mcp-servers] Orca's entries wouldn't fit ${path}, so it's left as it is`)
+    deps.log(`[mcp-servers] EpsilonKit's entries wouldn't fit ${path}, so it's left as it is`)
     return true
   }
   if (adding.size > 0 && added === null) {
-    deps.log(`[mcp-servers] ${path} has no object to hold Orca's entries, so it's left as it is`)
+    deps.log(`[mcp-servers] ${path} has no object to hold EpsilonKit's entries, so it's left as it is`)
     return true
   }
-  // A file Orca made goes once nothing of the user's is in it.
+  // A file EpsilonKit made goes once nothing of the user's is in it.
   const next =
     added !== null && adding.size === 0 && created && isEmptyMcpAgentFile(edit, added)
       ? null
@@ -263,7 +263,7 @@ async function syncFileOnce(
   const pendingCleanup =
     record && adding.size === 0 && hasIncompleteMcpAgentBlock(edit, next, deps.userDataPath)
   if (pendingCleanup) {
-    deps.log(`[mcp-servers] An incomplete Orca block remains in ${path}, so cleanup will retry`)
+    deps.log(`[mcp-servers] An incomplete EpsilonKit block remains in ${path}, so cleanup will retry`)
   }
   await deps.ledger.set(
     path,
@@ -304,8 +304,8 @@ async function publish(
 export function startMcpAgentFileSync(): () => void {
   const folder = mcpHostListFolder()
   const userDataPath = getAppEnvironment().getPath('userData')
-  // Once: this run of Orca's launcher doesn't move.
-  const launcher = thisAppOrcaCliLauncher(userDataPath)
+  // Once: this run of EpsilonKit's launcher doesn't move.
+  const launcher = thisAppEpsilonKitCliLauncher(userDataPath)
   const deps = (): McpAgentFileSyncDeps => ({
     folder,
     userDataPath,

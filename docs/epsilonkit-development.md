@@ -37,20 +37,20 @@ desktop is open. The temporary profile is removed after the check.
 From another terminal in the checkout, run the following command.
 
 ```sh
-config/scripts/development/launch/epsilonkit.mjs status --json
+config/scripts/development/launch/eki.mjs status --json
 ```
 
 Check that `result.app.running` is true and `result.runtime.state` is `ready`.
-The package exposes the launcher as `epsilonkit` and `epsilonkit-dev`.
+The package exposes the launcher as `eki` and `eki-dev`.
 
 ## Profile isolation
 
 The launcher defaults to a private home at `~/.epsilonkit`. Set `EPSILONKIT_HOME`
 to a dedicated absolute path for another instance and use the same value for its CLI.
-The desktop profile lives under `.config/epsilonkit-dev` within that home.
+The desktop profile lives under `.config/eki-dev` within that home.
 Child processes see this home too, so sign-ins and shell settings may differ.
 The launcher preserves `ORCA_BACKGROUND_LAUNCH=1` for unattended runs. It discards
-other inherited Orca variables and sets the internal compatibility
+other inherited EpsilonKit variables and sets the internal compatibility
 variables for its own profile. This separates defaults and does not sandbox file access.
 
 Use this entry point for coexistence testing. Direct Electron launches, the upstream

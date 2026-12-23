@@ -1,5 +1,5 @@
 import 'smol-toml'
-import '../../orca-profiles/constants'
+import '../../epsilonkit-profiles/constants'
 import '../../source-control/ai/settings/source-control-ai-recipe-save'
 import '../../source-control/ai/source-control-ai-operation-policy'
 import '../../source-control/ai/recipes/source-control-action-launch-preferences'
@@ -48,7 +48,7 @@ const isWindows = process.platform === 'win32'
 it.skipIf(!isWindows)(
   'runs npm Codex past a policy-blocked shim with its args, stdin and exit code',
   async () => {
-    const root = await mkdtemp(join(tmpdir(), 'orca npm codex '))
+    const root = await mkdtemp(join(tmpdir(), 'epsilonkit npm codex '))
     try {
       const bin = join(root, 'node_modules', '@openai', 'codex', 'bin')
       await mkdir(bin, { recursive: true })
@@ -77,7 +77,7 @@ it.skipIf(!isWindows)(
         cwd: root,
         env: {
           ...Object.fromEntries(
-            Object.entries(process.env).filter(([k]) => !k.startsWith('ORCA_'))
+            Object.entries(process.env).filter(([k]) => !k.startsWith('EPSILONKIT_'))
           ),
           ORCA_PANE_KEY: 'pane'
         }
@@ -109,10 +109,10 @@ const POWERSHELLS = [
 ]
 
 describe.each(POWERSHELLS)(
-  '__OrcaEscapeNativeArgs under $name',
+  '__EpsilonKitEscapeNativeArgs under $name',
   ({ powershell, prelude, available }) => {
     it.skipIf(!available)('delivers embedded quotes and backslashes exactly', async () => {
-      const root = await mkdtemp(join(tmpdir(), 'orca-ps-native-args-'))
+      const root = await mkdtemp(join(tmpdir(), 'epsilonkit-ps-native-args-'))
       try {
         for (const value of [
           'say "hi" to "bob"',
@@ -139,7 +139,7 @@ describe.each(POWERSHELLS)(
             powershell,
             (native) =>
               `${prelude}\n${getPowerShellEscapeNativeArgsFunction()}\n` +
-              `function agent { $a = @(__OrcaEscapeNativeArgs 'node.exe' $args); ${native} @a }\n` +
+              `function agent { $a = @(__EpsilonKitEscapeNativeArgs 'node.exe' $args); ${native} @a }\n` +
               `agent ${quotePowerShellLiteral(value)}`
           )
           expect(argv).toEqual([value])

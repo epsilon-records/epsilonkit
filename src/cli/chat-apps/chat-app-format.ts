@@ -1,4 +1,4 @@
-// Shared output formatting for per-app chat CLI commands (`orca slack`, `orca lark`, ...).
+// Shared output formatting for per-app chat CLI commands (`eki slack`, `epsilonkit lark`, ...).
 import type { CoreChatVerb } from '../../shared/connectors/chat-app-registry'
 import { inlineUntrusted, untrustedContent } from '../../shared/quoted-text-fence'
 import { formatFileSize } from '../../shared/text/format-bytes'
@@ -65,7 +65,7 @@ export function formatCoreActionResult(
           ),
           ...(message.files ?? []).map(
             (file) =>
-              `[Orca: file ${file.id}: ${authorName(file.name)}${file.type ? `, ${file.type}` : ''}${file.size === undefined ? '' : `, ${formatFileSize(file.size)}`}; --download ${file.id} saves it]`
+              `[EpsilonKit: file ${file.id}: ${authorName(file.name)}${file.type ? `, ${file.type}` : ''}${file.size === undefined ? '' : `, ${formatFileSize(file.size)}`}; --download ${file.id} saves it]`
           )
         ].join('\n')
       )

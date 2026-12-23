@@ -1,4 +1,4 @@
-import { getDefaultSettings } from '../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../shared/epsilonkit-profiles/constants'
 import type { Tab } from '../../../../shared/workspace-layout/tab-groups/tab-types'
 import { expect, it, vi } from 'vitest'
 import { restoreChatHome } from './restore-chat-home'

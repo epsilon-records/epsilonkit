@@ -1,4 +1,4 @@
-/** Route eligible SSH hosts through their paired orcad connection to this desktop's browser bridge. */
+/** Route eligible SSH hosts through their paired ekid connection to this desktop's browser bridge. */
 import { createHash, randomUUID } from 'node:crypto'
 import path from 'node:path'
 import { app, webContents, type BrowserWindow } from 'electron'
@@ -13,17 +13,17 @@ import '../../../shared/remote-runtime/requests/remote-runtime-request-socket'
 import { subscribePreparedRemoteRuntimeTransport } from '../runtime-environments/shared-host-folder-scope'
 import { resolveEnvironment } from '../../../shared/remote-runtime/host-store/runtime-environment-store'
 import {
-  getOrcadSshDeployment,
+  getEkidSshDeployment,
   getPreferredPairedRuntimeConnection
 } from '../../../shared/remote-runtime/host-catalog/runtime-environments'
-import { getManagedOrcadFenceEnvironmentId } from '../../../shared/remote-runtime/ssh/managed-orcad-ssh-owner'
+import { getManagedEkidFenceEnvironmentId } from '../../../shared/remote-runtime/ssh/managed-ekid-ssh-owner'
 import { isRemoteCliControlAllowed } from '../../../shared/remote-runtime/ssh/ssh-remote-cli-control'
 import { getLoadedBrowserHub, loadBrowserHub } from '../../browser/hub/browser-hub-loader'
 import {
   DesktopBrowserBridgeManager,
   type DesktopBrowserBridgeCandidate
 } from '../../browser/desktop-browser-bridge/desktop-browser-bridge-manager'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { EpsilonKitRuntimeService } from '../../runtime/epsilonkit-runtime'
 import type { RpcDispatcher } from '../../runtime/rpc/dispatcher'
 import { getSshTargetRegistryStore } from '../../ssh/targets/ssh-target-registry'
 import type { SshConnectionManager } from '../../ssh/connection/ssh-connection-manager'
@@ -40,8 +40,8 @@ import {
 } from './desktop-browser-bridge-host-control'
 import { persistedStore } from '../ssh/ssh-ipc-context'
 import { isTeamBrowserUseBlocked } from '../../browser/browser-team-policy'
-import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../shared/orca-profiles/orca-cloud-team-policy'
-import { onTeamFeatureBlockChanged } from '../../orca-profiles/cloud-auth/active-team-capabilities'
+import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../shared/epsilonkit-profiles/epsilonkit-cloud-team-policy'
+import { onTeamFeatureBlockChanged } from '../../epsilonkit-profiles/cloud-auth/active-team-capabilities'
 import {
   clearDesktopBrowserBridgeUnroutedStatusCache,
   isSshTargetBrowsingRouted,
@@ -63,7 +63,7 @@ function hostFilesFor(candidate: DesktopBrowserBridgeCandidate): DesktopBrowserB
   if (!files) {
     const scope = createHash('sha256').update(candidate.environmentId).digest('hex').slice(0, 16)
     files = new DesktopBrowserBridgeHostFiles({
-      stagingRoot: path.join(app.getPath('temp'), 'orca-desktop-browser-bridge-files', scope),
+      stagingRoot: path.join(app.getPath('temp'), 'epsilonkit-desktop-browser-bridge-files', scope),
       hostLabel: () => hostLabelByEnvironmentId.get(environmentId) ?? candidate.hostLabel
     })
     hostFilesByEnvironmentId.set(candidate.environmentId, files)
@@ -97,9 +97,9 @@ export async function listDesktopBrowserBridgeCandidates(
     return []
   }
   const candidates: DesktopBrowserBridgeCandidate[] = []
-  // Why: a managed host's eligibility follows its orcad claim, not whether it is listed in SSH
+  // Why: a managed host's eligibility follows its ekid claim, not whether it is listed in SSH
   // settings; environment recipes connect runtime-owned targets that are claimed the same way.
-  for (const target of getSshTargetRegistryStore()?.getOrcadRuntimeClaims().listTargets() ?? []) {
+  for (const target of getSshTargetRegistryStore()?.getEkidRuntimeClaims().listTargets() ?? []) {
     if (!isRemoteCliControlAllowed(target) || isDesktopBrowserBridgeHostStopped(target.id)) {
       continue
     }
@@ -107,7 +107,7 @@ export async function listDesktopBrowserBridgeCandidates(
       continue
     }
     // Only managed hosts qualify even when the global switch defaults on.
-    const environmentId = getManagedOrcadFenceEnvironmentId(target)
+    const environmentId = getManagedEkidFenceEnvironmentId(target)
     if (!environmentId || isRuntimeEnvironmentManuallyDisconnected(environmentId)) {
       continue
     }
@@ -117,7 +117,7 @@ export async function listDesktopBrowserBridgeCandidates(
     }
     try {
       const environment = await resolveEnvironment(userDataPath, environmentId)
-      if (getOrcadSshDeployment(environment)?.sshTargetId !== target.id) {
+      if (getEkidSshDeployment(environment)?.sshTargetId !== target.id) {
         continue
       }
     } catch {
@@ -130,7 +130,7 @@ export async function listDesktopBrowserBridgeCandidates(
 
 export function installDesktopBrowserBridge(options: {
   userDataPath: string
-  runtime: OrcaRuntimeService
+  runtime: EpsilonKitRuntimeService
   getMainWindow: () => BrowserWindow | null
   getConnectionManager: () => Pick<SshConnectionManager, 'getState'> | null
 }): void {
@@ -161,9 +161,9 @@ export function installDesktopBrowserBridge(options: {
       return (status.result.capabilities ?? []).includes(DESKTOP_BROWSER_BRIDGE_RUNTIME_CAPABILITY)
     },
     subscribe: (environmentId) => async (callbacks) => {
-      const { ensureOrcadManagedTunnel } =
-        await import('../../managed-server/lifecycle/orcad-managed-tunnel')
-      await ensureOrcadManagedTunnel(userDataPath, environmentId)
+      const { ensureEkidManagedTunnel } =
+        await import('../../managed-server/lifecycle/ekid-managed-tunnel')
+      await ensureEkidManagedTunnel(userDataPath, environmentId)
       const connection = getPreferredPairedRuntimeConnection(
         await resolveEnvironment(userDataPath, environmentId)
       )

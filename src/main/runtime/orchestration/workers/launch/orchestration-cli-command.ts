@@ -1,6 +1,6 @@
 import type { RuntimePtyWorktreeRecord } from '../../../terminal/records/runtime-terminal-state-records'
 import { isStructuredWorkerHandle } from '../../../../../shared/orchestration/workers/structured-worker-handle'
-import { parseOrcaSessionAddress } from '../../../../../shared/agent-session/identity/orca-session-address'
+import { parseEpsilonKitSessionAddress } from '../../../../../shared/agent-session/identity/epsilonkit-session-address'
 import type { ProjectExecutionRuntimeResolution } from '../../../../../shared/execution-host/project-execution-runtime'
 import { isWslUncPath } from '../../../../../shared/file-access/wsl-paths'
 import { splitWorktreeIdForFilesystem } from '../../../../../shared/worktree/id'
@@ -8,7 +8,7 @@ import {
   getAppEnvironment,
   hasAppEnvironment
 } from '../../../../../shared/app-lifecycle/app-environment'
-import { skipsLinuxOrcaCliRename } from '../../../../../shared/cli/orca-cli-command-name'
+import { skipsLinuxEpsilonKitCliRename } from '../../../../../shared/cli/eki-cli-command-name'
 import type { OrchestrationDb } from '../../db/orchestration-db'
 import type { TerminalAgent } from '../../../../../shared/agent-status/identity/terminal-agent'
 import {
@@ -17,19 +17,19 @@ import {
   structuredWorkerSession
 } from '../../terminal-authority/structured-sessions/structured-worker-authority'
 
-export type OrchestrationCliCommand = 'orca' | 'orca-dev' | 'orca-ide'
+export type OrchestrationCliCommand = 'epsilonkit' | 'eki-dev' | 'epsilonkit-ide'
 
-/** Dev builds run the CLI as `orca-dev`; a packaged app, or a process with no app, must not advertise it. */
+/** Dev builds run the CLI as `eki-dev`; a packaged app, or a process with no app, must not advertise it. */
 export function runtimeOrchestrationCliCommand(): OrchestrationCliCommand | undefined {
-  return hasAppEnvironment() && !getAppEnvironment().isPackaged() ? 'orca-dev' : undefined
+  return hasAppEnvironment() && !getAppEnvironment().isPackaged() ? 'eki-dev' : undefined
 }
 
 function nativeHostOrchestrationCliCommand(
   hostPlatform: NodeJS.Platform = process.platform,
-  skipLinuxRename: boolean = skipsLinuxOrcaCliRename(false)
-): 'orca' | 'orca-ide' {
-  // GNOME's screen reader installs `/usr/bin/orca` on Linux desktops; headless Linux servers keep `orca`.
-  return hostPlatform === 'linux' && !skipLinuxRename ? 'orca-ide' : 'orca'
+  skipLinuxRename: boolean = skipsLinuxEpsilonKitCliRename(false)
+): 'epsilonkit' | 'epsilonkit-ide' {
+  // GNOME's screen reader installs `/usr/bin/eki` on Linux desktops; headless Linux servers keep `eki`.
+  return hostPlatform === 'linux' && !skipLinuxRename ? 'epsilonkit-ide' : 'epsilonkit'
 }
 
 /** What a local, non-WSL terminal is told to run; a structured session is always one. */
@@ -54,13 +54,13 @@ export function resolveTerminalOrchestrationCliCommand(args: {
   skipLinuxRename?: boolean
 }): OrchestrationCliCommand {
   if (args.connectionId) {
-    return 'orca'
+    return 'epsilonkit'
   }
   if (args.runtimeCliCommand) {
     return args.runtimeCliCommand
   }
   if (args.isWsl === true) {
-    return 'orca-ide'
+    return 'epsilonkit-ide'
   }
   const hostCliCommand = nativeHostOrchestrationCliCommand(args.hostPlatform, args.skipLinuxRename)
   if (args.isWsl !== null && args.isWsl !== undefined) {
@@ -68,11 +68,11 @@ export function resolveTerminalOrchestrationCliCommand(args: {
   }
   const projectRuntime = args.getProjectRuntime?.()
   if (projectRuntime?.status === 'resolved' && projectRuntime.runtime.kind === 'wsl') {
-    return 'orca-ide'
+    return 'epsilonkit-ide'
   }
 
   const worktreePath = splitWorktreeIdForFilesystem(args.worktreeId)?.worktreePath
-  return worktreePath && isWslUncPath(worktreePath) ? 'orca-ide' : hostCliCommand
+  return worktreePath && isWslUncPath(worktreePath) ? 'epsilonkit-ide' : hostCliCommand
 }
 
 export type OrchestrationCliTarget = {
@@ -133,7 +133,7 @@ export function resolveStructuredSessionAgent(
   db: OrchestrationDb | null | undefined
 ): string | null {
   try {
-    const sessionId = parseOrcaSessionAddress(handle)
+    const sessionId = parseEpsilonKitSessionAddress(handle)
     if (sessionId) {
       const running = structuredWorkerSession({ sessionId })
       return running.kind !== 'unverifiable'
@@ -167,7 +167,7 @@ export function resolveRuntimeTerminalOrchestrationCliTarget(
   }
 ): OrchestrationCliTarget {
   // A structured session runs in this process: it is told what the structured mail lane types.
-  if (isStructuredWorkerHandle(handle) || parseOrcaSessionAddress(handle)) {
+  if (isStructuredWorkerHandle(handle) || parseEpsilonKitSessionAddress(handle)) {
     const agent = source.getStructuredAgent
       ? source.getStructuredAgent(handle)
       : resolveStructuredSessionAgent(handle, source.orchestrationDb)
@@ -200,13 +200,13 @@ export function resolveRuntimeTerminalOrchestrationCliTarget(
   const terminalAgent = pty.foregroundAgent ?? pty.launchAgent ?? pty.launchCommandAgent
   return {
     cliCommand,
-    // Native means this host, not SSH or WSL; dev builds name every pane orca-dev, so WSL is resolved without it.
+    // Native means this host, not SSH or WSL; dev builds name every pane eki-dev, so WSL is resolved without it.
     runsOnNativeWindows:
       process.platform === 'win32' &&
       !pty.connectionId &&
-      (cliCommand === 'orca-dev'
+      (cliCommand === 'eki-dev'
         ? resolveTerminalOrchestrationCliCommand(terminal)
-        : cliCommand) === 'orca',
+        : cliCommand) === 'epsilonkit',
     ...(terminalAgent
       ? { agent: terminalAgent, runsInAntigravity: terminalAgent === 'antigravity' }
       : {})

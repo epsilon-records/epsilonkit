@@ -3,7 +3,7 @@ import {
   type ExecutionHostId
 } from '../../shared/execution-host/execution-host'
 import { readCallerPaneKey } from '../../shared/agent-hook-listener/transport/agent-hook-scrub-safe-env'
-import { ORCA_SESSION_ADDRESS_PREFIX } from '../../shared/agent-session/identity/orca-session-address-prefix'
+import { ORCA_SESSION_ADDRESS_PREFIX } from '../../shared/agent-session/identity/epsilonkit-session-address-prefix'
 import { ORCHESTRATION_SESSION_CALLER_ERROR_CODES } from '../../shared/orchestration/orchestration-session-caller-codes'
 import type { OrchestrationPartyLocationResult } from '../../shared/orchestration/orchestration-caller-status'
 import type {
@@ -83,7 +83,7 @@ export async function findCallerInRemovalTarget(
   target: RemovalTarget,
   env: NodeJS.ProcessEnv = process.env
 ): Promise<CallerInRemovalTarget | undefined> {
-  // Another environment or another Orca profile never owns this terminal or session.
+  // Another environment or another EpsilonKit profile never owns this terminal or session.
   if (
     client.isRemote ||
     (client.userDataPath && isLaunchedByAnotherRuntime(env, client.userDataPath))
@@ -113,12 +113,12 @@ export function callerStopUnsupportedError(
       : `the agent session running it (${caller.address})`
   return new RuntimeClientError(
     'caller_in_target_workspace_unsupported',
-    `orca worktree rm would stop ${what} before it could report anything: it belongs to ${target}, and the Orca that owns that workspace is too old to answer first. Nothing was removed.`,
+    `eki worktree rm would stop ${what} before it could report anything: it belongs to ${target}, and the EpsilonKit that owns that workspace is too old to answer first. Nothing was removed.`,
     {
       ...(caller.kind === 'terminal'
         ? { callerTerminal: caller.handle }
         : { callerSession: caller.address }),
-      nextSteps: ['Update Orca, or run the same command from another workspace.']
+      nextSteps: ['Update EpsilonKit, or run the same command from another workspace.']
     }
   )
 }

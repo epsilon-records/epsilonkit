@@ -46,7 +46,7 @@ export async function readAgentConversation(
   const limit = request.limit ?? AGENT_READ_DEFAULT_LIMIT
   return resolved.kind === 'chat'
     ? readChat(ctx, resolved, limit)
-    : readTerminalTranscript(ctx, resolved.orcaSessionId, limit)
+    : readTerminalTranscript(ctx, resolved.epsilonkitSessionId, limit)
 }
 
 async function readChat(
@@ -54,27 +54,27 @@ async function readChat(
   resolved: Extract<ResolvedAgentConversation, { kind: 'chat' }>,
   limit: number
 ): Promise<AgentReadResult> {
-  const { record, store, orcaSessionId } = resolved
+  const { record, store, epsilonkitSessionId } = resolved
   requireStructuredAgentAudience(ctx, record.provider)
   // The session that continues the conversation now: a /clear root reads its current chat.
   const running = resolveLineageRunningSession(store, record.sessionId)
   if (running.kind === 'other-host') {
     throw new AgentConversationRefusal(
       CODES.unavailable,
-      `Agent ${orcaSessionId} runs on another host. Read it there, or add \`--environment <host>\`.`
+      `Agent ${epsilonkitSessionId} runs on another host. Read it there, or add \`--environment <host>\`.`
     )
   }
   if (running.kind === 'unverifiable') {
     throw new AgentConversationRefusal(
       CODES.unavailable,
-      `Orca can't verify agent ${orcaSessionId}'s current conversation after /clear. Open the agent in Orca and try reading it again.`
+      `EpsilonKit can't verify agent ${epsilonkitSessionId}'s current conversation after /clear. Open the agent in EpsilonKit and try reading it again.`
     )
   }
   const sessionId = running.sessionId
   const host = await requireInstalledStructuredHost(ctx, sessionId)
   const page = await host.reads.agentReadPage(sessionId, limit)
   return {
-    orcaSessionId,
+    epsilonkitSessionId,
     kind: 'chat',
     agent: record.provider,
     source: 'chat',
@@ -86,14 +86,14 @@ async function readChat(
 
 async function readTerminalTranscript(
   ctx: RpcContext,
-  orcaSessionId: string,
+  epsilonkitSessionId: string,
   limit: number
 ): Promise<AgentReadResult> {
   const locate = (
     known?: TerminalAgentTranscriptSource
   ): Promise<TerminalAgentTranscriptSource | ReverseLookupUnavailable | null | undefined> =>
     agentHookServer.terminalAgentTranscriptSource(
-      orcaSessionId,
+      epsilonkitSessionId,
       () => ctx.runtime.readLocalSleepingAgentSessions(),
       known
     )
@@ -101,21 +101,21 @@ async function readTerminalTranscript(
   if (source === undefined) {
     throw new AgentConversationRefusal(
       CODES.unavailable,
-      `Orca can't look up where agent ${orcaSessionId}'s transcript is right now. Try again in a moment.`
+      `EpsilonKit can't look up where agent ${epsilonkitSessionId}'s transcript is right now. Try again in a moment.`
     )
   }
   if (isReverseLookupUnavailable(source)) {
     throw new AgentConversationRefusal(
       CODES.unavailable,
-      `Orca can't look up agent ${orcaSessionId}'s saved transcript with this identity file in the current version. Open it with the newer Orca version that wrote the file, or read an agent that's open now from \`orca agent list\`.`
+      `EpsilonKit can't look up agent ${epsilonkitSessionId}'s saved transcript with this identity file in the current version. Open it with the newer EpsilonKit version that wrote the file, or read an agent that's open now from \`eki agent list\`.`
     )
   }
   if (source === null || !canReadWorkerTranscript(source.key.agent)) {
     throw new AgentConversationRefusal(
       CODES.noTranscript,
       source === null
-        ? `Orca has no transcript location for agent ${orcaSessionId} right now.`
-        : `Orca can't read ${source.key.agent} transcripts, so agent ${orcaSessionId} has nothing to read here.`
+        ? `EpsilonKit has no transcript location for agent ${epsilonkitSessionId} right now.`
+        : `EpsilonKit can't read ${source.key.agent} transcripts, so agent ${epsilonkitSessionId} has nothing to read here.`
     )
   }
   const { key, providerSession } = source
@@ -127,7 +127,7 @@ async function readTerminalTranscript(
     // A saved guest path with no distro names no file this host can open.
     throw new AgentConversationRefusal(
       CODES.noTranscript,
-      `Orca can't read ${tuiAgentDisplayName(key.agent) ?? key.agent} agent ${orcaSessionId}'s transcript because its saved location doesn't identify which WSL distro holds it. Run \`orca agent show ${orcaSessionId}\` to find any open terminal for this agent and view it there.`
+      `EpsilonKit can't read ${tuiAgentDisplayName(key.agent) ?? key.agent} agent ${epsilonkitSessionId}'s transcript because its saved location doesn't identify which WSL distro holds it. Run \`eki agent show ${epsilonkitSessionId}\` to find any open terminal for this agent and view it there.`
     )
   }
   const transcript = await readWorkerTranscript({
@@ -141,7 +141,7 @@ async function readTerminalTranscript(
   if (!transcript.ok) {
     throw new AgentConversationRefusal(
       CODES.noTranscript,
-      `Orca couldn't read agent ${orcaSessionId}'s transcript (${transcript.reason.replaceAll('_', ' ')}).`
+      `EpsilonKit couldn't read agent ${epsilonkitSessionId}'s transcript (${transcript.reason.replaceAll('_', ' ')}).`
     )
   }
   // What vouched for the file may have ended, or the conversation moved to another file, meanwhile.
@@ -155,13 +155,13 @@ async function readTerminalTranscript(
   ) {
     throw new AgentConversationRefusal(
       CODES.unavailable,
-      `Agent ${orcaSessionId}'s transcript changed while Orca was reading it. Read it again.`
+      `Agent ${epsilonkitSessionId}'s transcript changed while EpsilonKit was reading it. Read it again.`
     )
   }
   const entries = transcriptEntries(transcript.messages)
   const state = transcriptTurnState(transcript.turn, transcript.messages, entries)
   return {
-    orcaSessionId,
+    epsilonkitSessionId,
     kind: 'terminal',
     agent: key.agent,
     source: 'transcript',

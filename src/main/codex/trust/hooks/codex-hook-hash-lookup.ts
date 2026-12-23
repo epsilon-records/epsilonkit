@@ -1,5 +1,5 @@
 import { withTimeout } from '../../../../shared/concurrency/promise-timeout-fallback'
-import { ORCAD_WSL_HOST_ENV } from '../../../../shared/remote-runtime/serve-supervisor/orcad-server-launch-env'
+import { EKID_WSL_HOST_ENV } from '../../../../shared/remote-runtime/serve-supervisor/ekid-server-launch-env'
 import { dedupeInFlightRun } from '../../../runtime/concurrency/in-flight-run-dedupe'
 import {
   resolveCodexCommand,
@@ -78,7 +78,7 @@ export async function lookupCodexHookAnswer(
     const answer = zeroWait
       ? readMemoizedCodexHookAnswerSync(codexPath, command, fingerprint)
       : await readMemoizedCodexHookAnswer(codexPath, command, fingerprint)
-    return answer ?? { kind: 'pending', failure: 'Orca has not asked Codex yet' }
+    return answer ?? { kind: 'pending', failure: 'EpsilonKit has not asked Codex yet' }
   }
   return dedupeInFlightRun(derivations, fingerprint, () =>
     askCodexForHookHashes(codexPath, command, fingerprint)
@@ -140,8 +140,8 @@ export async function resolveCodexHookAnswer(
 }
 
 function resolveCodexCommandForHookLookup(): Promise<string> {
-  // Keep orcad's cached Windows-copy verdict when native WSL discovery misses.
-  return process.env[ORCAD_WSL_HOST_ENV] === '1'
+  // Keep ekid's cached Windows-copy verdict when native WSL discovery misses.
+  return process.env[EKID_WSL_HOST_ENV] === '1'
     ? Promise.resolve(resolveCodexCommand())
     : resolveCodexCommandAsync({ skipWindowsAppExecutionAliases: true })
 }
@@ -204,7 +204,7 @@ export const CODEX_ANSWER_AWAITED: CodexHookAnswer = {
 function codexNotFound(codexPath: string): CodexHookAnswer {
   return {
     kind: 'pending',
-    failure: `Orca could not find Codex at ${codexPath}`,
+    failure: `EpsilonKit could not find Codex at ${codexPath}`,
     codexMissing: true
   }
 }
@@ -218,7 +218,7 @@ export function resolveCodexHookAnswerForLaunch(waitMs: number): Promise<CodexHo
   )
 }
 
-/** Include all remembered versions to recognize Orca's earlier approvals. */
+/** Include all remembered versions to recognize EpsilonKit's earlier approvals. */
 export function readEveryKnownCodexHookHashes(): CodexHookHashes[] {
   return [...readAnsweredCodexHookHashes(), ...readEveryMemoizedCodexHookHashes()]
 }

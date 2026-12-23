@@ -23,7 +23,7 @@ vi.mock('@orca/process-host', async (importOriginal) => ({
 it.skipIf(process.platform === 'win32').each([73, PROTOCOL_VERSION])(
   'pins an endpointless v%i launchd job at preview and blocks finish after a replacement',
   async (protocol) => {
-    const root = await mkdtemp(join(tmpdir(), 'orca-retired-'))
+    const root = await mkdtemp(join(tmpdir(), 'epsilonkit-retired-'))
     const dir = daemonRuntimeDirFor(root)
     const label = macDaemonJobLabel(root, protocol, 'primary-ho')
     const pid = 2_000_000_000
@@ -79,7 +79,7 @@ it.skipIf(process.platform === 'win32').each([73, PROTOCOL_VERSION])(
 it.skipIf(process.platform === 'win32')(
   'checks and releases every stopped registration beyond the live recovery limit',
   async () => {
-    const root = await mkdtemp(join(tmpdir(), 'orca-stopped-'))
+    const root = await mkdtemp(join(tmpdir(), 'epsilonkit-stopped-'))
     const platform = Object.getOwnPropertyDescriptor(process, 'platform')!
     const labels = new Set(
       Array.from({ length: 33 }, (_, index) => macDaemonJobLabel(root, index + 1))

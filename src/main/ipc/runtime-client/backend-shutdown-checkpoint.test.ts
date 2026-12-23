@@ -119,7 +119,7 @@ describe('createBackendShutdownCheckpointService', () => {
 
   it('resolves durable ok:false cleanly on backend disconnect and timeout', async () => {
     const disconnected = createBackendShutdownCheckpointService({
-      callRuntimeControl: () => Promise.reject(new Error('Orca backend disconnected'))
+      callRuntimeControl: () => Promise.reject(new Error('EpsilonKit backend disconnected'))
     })
     const disconnectStage = disconnected.stage(emptyCapture, 'main')
     expect(disconnectStage.staged).toEqual({ ok: true })

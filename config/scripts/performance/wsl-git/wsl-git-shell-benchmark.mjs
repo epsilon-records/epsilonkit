@@ -237,7 +237,7 @@ async function main() {
           '/bin/sh',
           '-c',
           'printf "benchmark\\n" > "$1"',
-          'orca-wsl-git-shell-benchmark',
+          'epsilonkit-wsl-git-shell-benchmark',
           fixturePath
         ])
       )
@@ -274,7 +274,7 @@ async function main() {
         '/bin/sh',
         '-c',
         'set -C; printf "benchmark\\n" > "$1"',
-        'orca-wsl-git-shell-benchmark',
+        'epsilonkit-wsl-git-shell-benchmark',
         fixturePath
       ]),
       { allowFailure: true }

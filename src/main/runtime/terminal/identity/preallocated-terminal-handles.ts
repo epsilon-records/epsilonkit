@@ -1,5 +1,5 @@
-import type { OrcaRuntimeWithBindPtyIncarnationHandle } from './terminal-handle-bindings'
-import type { OrcaRuntimeWithInvalidateAllHandlesForPty } from '../lifecycle/pty-handle-invalidation'
+import type { EpsilonKitRuntimeWithBindPtyIncarnationHandle } from './terminal-handle-bindings'
+import type { EpsilonKitRuntimeWithInvalidateAllHandlesForPty } from '../lifecycle/pty-handle-invalidation'
 import { randomUUID } from 'node:crypto'
 import type { PtyIncarnationId } from '../../../../shared/terminal/pty/lifecycle/pty-incarnation'
 import { sleptCursorCount } from '../recovery/slept-agent-terminal-read'
@@ -8,25 +8,25 @@ export abstract class RuntimePreallocatedTerminalHandles extends RuntimeMobileSe
   protected abstract deliverPendingMessagesForPty(ptyId: string): void
 
   protected abstract invalidatePtyIncarnationHandle(
-    ...args: Parameters<OrcaRuntimeWithBindPtyIncarnationHandle['invalidatePtyIncarnationHandle']>
-  ): ReturnType<OrcaRuntimeWithBindPtyIncarnationHandle['invalidatePtyIncarnationHandle']>
+    ...args: Parameters<EpsilonKitRuntimeWithBindPtyIncarnationHandle['invalidatePtyIncarnationHandle']>
+  ): ReturnType<EpsilonKitRuntimeWithBindPtyIncarnationHandle['invalidatePtyIncarnationHandle']>
 
   protected abstract invalidateAllHandlesForPty(
-    ...args: Parameters<OrcaRuntimeWithInvalidateAllHandlesForPty['invalidateAllHandlesForPty']>
-  ): ReturnType<OrcaRuntimeWithInvalidateAllHandlesForPty['invalidateAllHandlesForPty']>
+    ...args: Parameters<EpsilonKitRuntimeWithInvalidateAllHandlesForPty['invalidateAllHandlesForPty']>
+  ): ReturnType<EpsilonKitRuntimeWithInvalidateAllHandlesForPty['invalidateAllHandlesForPty']>
 
   protected abstract isTerminalHandleAdoptionBlocked(
     ...args: Parameters<
-      OrcaRuntimeWithInvalidateAllHandlesForPty['isTerminalHandleAdoptionBlocked']
+      EpsilonKitRuntimeWithInvalidateAllHandlesForPty['isTerminalHandleAdoptionBlocked']
     >
-  ): ReturnType<OrcaRuntimeWithInvalidateAllHandlesForPty['isTerminalHandleAdoptionBlocked']>
+  ): ReturnType<EpsilonKitRuntimeWithInvalidateAllHandlesForPty['isTerminalHandleAdoptionBlocked']>
 
   protected abstract replaceSyntheticTerminalHandlesForRestoredPty(
     ...args: Parameters<
-      OrcaRuntimeWithInvalidateAllHandlesForPty['replaceSyntheticTerminalHandlesForRestoredPty']
+      EpsilonKitRuntimeWithInvalidateAllHandlesForPty['replaceSyntheticTerminalHandlesForRestoredPty']
     >
   ): ReturnType<
-    OrcaRuntimeWithInvalidateAllHandlesForPty['replaceSyntheticTerminalHandlesForRestoredPty']
+    EpsilonKitRuntimeWithInvalidateAllHandlesForPty['replaceSyntheticTerminalHandlesForRestoredPty']
   >
 
   // Allocate before spawn so ORCA_TERMINAL_HANDLE lets agents self-identify; lazy RPC allocation reuses it.

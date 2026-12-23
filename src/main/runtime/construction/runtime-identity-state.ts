@@ -79,7 +79,7 @@ import { AttachedWindowPublishers } from '../session-graph/attached-window-publi
 
 export type ClientHostedPageObservation = MobileSessionTabSubscription | symbol
 
-export abstract class OrcaRuntimeWithRuntimeId extends RuntimeBotConstructionHooks {
+export abstract class EpsilonKitRuntimeWithRuntimeId extends RuntimeBotConstructionHooks {
   protected getLeafKey(tabId: string, leafId: string): string {
     return `${tabId}::${leafId}`
   }
@@ -263,7 +263,7 @@ export abstract class OrcaRuntimeWithRuntimeId extends RuntimeBotConstructionHoo
   protected pendingMobileSessionPtyAggregateInventoryRefresh: Promise<PtyControllerInventory | null> | null =
     null
 
-  /** Rank launch authority first, then foreground evidence for agents Orca did not launch. */
+  /** Rank launch authority first, then foreground evidence for agents EpsilonKit did not launch. */
   getPaneTerminalAgent(ptyId: string | null | undefined): TerminalAgent | null {
     const pty = ptyId ? this.ptysById.get(ptyId) : undefined
     return pty?.launchAgent ?? pty?.foregroundAgent ?? pty?.launchCommandAgent ?? null

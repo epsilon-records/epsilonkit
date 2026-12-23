@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { resolveDivergedTwinsNextStep } from './use-panel-model'
-import { orcaRebaseMarkerFromResult } from '../sync/orca-rebase-marker'
+import { epsilonkitRebaseMarkerFromResult } from '../sync/epsilonkit-rebase-marker'
 import type { GitUpstreamStatus } from '../../../../../../shared/git/status/git-status-types'
 
 const twins: GitUpstreamStatus = {
@@ -16,17 +16,17 @@ const twins: GitUpstreamStatus = {
 const base = {
   conflictOperation: 'unknown' as const,
   remoteStatus: twins,
-  orcaRebase: orcaRebaseMarkerFromResult('topic', { integratedUpstreamOid: 'u1', headOid: 'h1' }),
+  epsilonkitRebase: epsilonkitRebaseMarkerFromResult('topic', { integratedUpstreamOid: 'u1', headOid: 'h1' }),
   branchName: 'topic',
   pushTarget: undefined,
   statusHead: 'h1',
-  orcaRebaseApplies: true
+  epsilonkitRebaseApplies: true
 }
 const step = (args: Parameters<typeof resolveDivergedTwinsNextStep>[0]) =>
   resolveDivergedTwinsNextStep(args).nextStep
 
 describe('resolveDivergedTwinsNextStep', () => {
-  it('keeps Pull primary after Orca rebased when Push goes to another remote', () => {
+  it('keeps Pull primary after EpsilonKit rebased when Push goes to another remote', () => {
     expect(step(base)).toBe('force_push')
     expect(
       step({
@@ -42,7 +42,7 @@ describe('resolveDivergedTwinsNextStep', () => {
     ).toBe('pull')
   })
 
-  it('keeps Force Push after Orca rebased under pull.ff=only but drops the Pull step', () => {
+  it('keeps Force Push after EpsilonKit rebased under pull.ff=only but drops the Pull step', () => {
     const ffOnly = { ...twins, pullFastForwardOnly: true }
     expect(step({ ...base, remoteStatus: ffOnly })).toBe('force_push')
     expect(

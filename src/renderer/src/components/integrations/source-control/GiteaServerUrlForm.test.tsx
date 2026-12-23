@@ -6,7 +6,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { useAppStore } from '@/store'
 import { GiteaServerUrlForm } from './GiteaServerUrlForm'
-import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../shared/epsilonkit-profiles/constants'
 
 const mocks = vi.hoisted(() => ({
   callRuntimeRpc: vi.fn(),
@@ -25,7 +25,7 @@ vi.mock('@/components/settings/host-scope/host-settings-read', () => ({
 describe('GiteaServerUrlForm (STA-21664, STA-21666)', () => {
   const originalUpdateSettingsOrThrow = useAppStore.getState().updateSettingsOrThrow
   const originalSettings = useAppStore.getState().settings
-  const baseSettings = getDefaultSettings('/home/orca')
+  const baseSettings = getDefaultSettings('/home/epsilonkit')
 
   beforeEach(() => {
     mocks.callRuntimeRpc.mockReset()
@@ -158,7 +158,7 @@ describe('GiteaServerUrlForm (STA-21664, STA-21666)', () => {
       />
     )
 
-    await waitFor(() => expect(screen.getByText(/Update Orca on this host/i)).toBeTruthy())
+    await waitFor(() => expect(screen.getByText(/Update EpsilonKit on this host/i)).toBeTruthy())
     expect(screen.getByLabelText<HTMLInputElement>('Gitea server URL').disabled).toBe(true)
     expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Save' }).disabled).toBe(true)
   })

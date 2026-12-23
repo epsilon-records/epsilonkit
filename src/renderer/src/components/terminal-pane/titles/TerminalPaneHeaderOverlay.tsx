@@ -182,7 +182,7 @@ export default function TerminalPaneHeaderOverlay({
           left: overlayRect.left,
           top: overlayRect.top,
           width: overlayRect.width,
-          ['--orca-pane-title-bg' as string]: chatHeader?.titleBg
+          ['--epsilonkit-pane-title-bg' as string]: chatHeader?.titleBg
         }}
       >
         {isEditing ? (
@@ -394,7 +394,7 @@ export default function TerminalPaneHeaderOverlay({
       data-pane-title-surface={titleUsesLightSurface ? 'light' : 'dark'}
       style={{
         display: terminalContentVisible ? undefined : 'none',
-        ['--orca-pane-title-bg' as string]: paneTitleBackground,
+        ['--epsilonkit-pane-title-bg' as string]: paneTitleBackground,
         ...hiddenStartupStyle
       }}
     >

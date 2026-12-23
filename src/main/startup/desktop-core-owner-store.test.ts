@@ -20,7 +20,7 @@ import {
 const tempDirs: string[] = []
 
 function makeUserDataDir(): string {
-  const dir = mkdtempSync(join(tmpdir(), 'orca-desktop-core-owner-'))
+  const dir = mkdtempSync(join(tmpdir(), 'epsilonkit-desktop-core-owner-'))
   tempDirs.push(dir)
   return dir
 }

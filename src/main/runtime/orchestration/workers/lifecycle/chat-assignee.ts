@@ -1,9 +1,9 @@
 import type { SessionPartyReader } from '../../addressing/session-party-reader'
 import type { AgentSessionConversationView } from '../../../../../shared/agent-session/lifecycle/leases/agent-session-conversation-view'
-import { parseOrcaSessionAddress } from '../../../../../shared/agent-session/identity/orca-session-address'
-import { ORCA_SESSION_ADDRESS_PREFIX } from '../../../../../shared/agent-session/identity/orca-session-address-prefix'
+import { parseEpsilonKitSessionAddress } from '../../../../../shared/agent-session/identity/epsilonkit-session-address'
+import { ORCA_SESSION_ADDRESS_PREFIX } from '../../../../../shared/agent-session/identity/epsilonkit-session-address-prefix'
 
-import type { OrcaSessionId } from '../../../../../shared/agent-session/identity/orca-session-address'
+import type { EpsilonKitSessionId } from '../../../../../shared/agent-session/identity/epsilonkit-session-address'
 import type { OrchestrationDb } from '../../db/orchestration-db'
 import { DISPATCH_CONTEXT_COLUMN_LIST } from '../../db/row-column-lists'
 import type { DispatchContextRow } from '../../db/orchestration-records'
@@ -22,8 +22,8 @@ import {
 /** The chat a Dispatch assignee handle names; null for a terminal or a structured worker. */
 export function chatAssigneeSessionId(
   assigneeHandle: string | null | undefined
-): OrcaSessionId | null {
-  return assigneeHandle ? parseOrcaSessionAddress(assigneeHandle) : null
+): EpsilonKitSessionId | null {
+  return assigneeHandle ? parseEpsilonKitSessionAddress(assigneeHandle) : null
 }
 
 export type ChatAssigneeObservation =
@@ -34,7 +34,7 @@ export type ChatAssigneeObservation =
 
 /** Idle chats remain live; only closed chats exited, while missing or remote records are unverifiable. */
 export function observeChatAssignee(
-  sessionId: OrcaSessionId,
+  sessionId: EpsilonKitSessionId,
   db: SessionPartyReader | null | undefined,
   store: AgentSessionRecordReader | null = readAgentSessionRecordStore()
 ): ChatAssigneeObservation {
@@ -74,11 +74,11 @@ export function observeChatAssignee(
   }
 }
 
-/** A worker whose chat closed: its mailbox handle and, for a worker Orca started, its pane. */
+/** A worker whose chat closed: its mailbox handle and, for a worker EpsilonKit started, its pane. */
 export type ClosedChatWorker = { handle: string; paneKey: string | null }
 
 /** Workers whose chat is this hidden session, once its exit is proven: chat assignees with an unsettled
- *  Dispatch, and the worker Orca started in it. Other closes may roll back; a /clear successor keeps the work. */
+ *  Dispatch, and the worker EpsilonKit started in it. Other closes may roll back; a /clear successor keeps the work. */
 export function closedChatWorkersForSession(
   hiddenSessionId: string,
   db: OrchestrationDb,

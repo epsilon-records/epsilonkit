@@ -132,7 +132,7 @@ PROMPT_COMMAND=(__status_a __status_b)
     expectLifecycle(output)
   })
 
-  itWithBash('keeps a scalar ending in an odd backslash isolated from Orca hooks', () => {
+  itWithBash('keeps a scalar ending in an odd backslash isolated from EpsilonKit hooks', () => {
     const profile = String.raw`PROMPT_COMMAND='printf "PROMPT_BACKSLASH:<%s>\n" safe \'
 `
     const output = runInteractiveBash(profile, tempHome)
@@ -141,7 +141,7 @@ PROMPT_COMMAND=(__status_a __status_b)
     expect(output.split('PROMPT_BACKSLASH:<\\>')).toHaveLength(
       bashPreservesOddTerminalBackslash ? 4 : 1
     )
-    expect(output).not.toContain('PROMPT_BACKSLASH:<__orca_')
+    expect(output).not.toContain('PROMPT_BACKSLASH:<__epsilonkit_')
     expectLifecycle(output)
   })
 
@@ -174,9 +174,9 @@ PROMPT_COMMAND='printf "PROMPT_REMATCH:<%s>\\n" "\${BASH_REMATCH[1]-unset}"'
     const output = runInteractiveBash(profile, tempHome)
 
     expect(output.split('PROMPT_DEBUG:<printf "PROMPT_HOOK\\n">')).toHaveLength(4)
-    expect(output).not.toContain('PROMPT_DEBUG:<(( __orca_exit_code == 0 ))>')
-    expect(output).not.toContain('PROMPT_DEBUG:<__orca_restore_prompt_status')
-    expect(output).not.toContain('PROMPT_DEBUG:<eval "$__orca_prompt_part">')
+    expect(output).not.toContain('PROMPT_DEBUG:<(( __epsilonkit_exit_code == 0 ))>')
+    expect(output).not.toContain('PROMPT_DEBUG:<__epsilonkit_restore_prompt_status')
+    expect(output).not.toContain('PROMPT_DEBUG:<eval "$__epsilonkit_prompt_part">')
     expectLifecycle(output)
   })
 
@@ -198,9 +198,9 @@ PROMPT_COMMAND='printf "PROMPT_REMATCH:<%s>\\n" "\${BASH_REMATCH[1]-unset}"'
       '\x1b]133;A\x07',
       '\x1b]133;C\x07'
     ])
-    expect(output).not.toContain('PROMPT_DEBUG:<__orca_prompt_status=')
-    expect(output).not.toContain('PROMPT_DEBUG:<__orca_prompt_had_functrace="">')
-    expect(output).not.toContain('PROMPT_DEBUG:<__orca_outer_debug_trap_spec=')
+    expect(output).not.toContain('PROMPT_DEBUG:<__epsilonkit_prompt_status=')
+    expect(output).not.toContain('PROMPT_DEBUG:<__epsilonkit_prompt_had_functrace="">')
+    expect(output).not.toContain('PROMPT_DEBUG:<__epsilonkit_outer_debug_trap_spec=')
   })
 
   itWithBash('forwards a DEBUG trap replaced after startup', () => {
@@ -233,7 +233,7 @@ PROMPT_COMMAND='printf "PROMPT_REMATCH:<%s>\\n" "\${BASH_REMATCH[1]-unset}"'
     ['daemon', getDaemonBashShellReadyRcfileContent],
     ['local PTY', getBashShellReadyRcfileContent]
   ])('starts each command once, after its prompt, under functrace (%s)', (_name, getRcfile) => {
-    // Why: functrace runs DEBUG in Orca's trap helpers and in prompt $(...) subshells.
+    // Why: functrace runs DEBUG in EpsilonKit's trap helpers and in prompt $(...) subshells.
     const profile = ['set -T', "PS0='$(:)'", "PS1='$(:)ORCA_PS1> '"].join('\n')
     const input = "trap ':' DEBUG\nfalse\nexit 0\n"
     const output = runInteractiveBash(profile, tempHome, input, getRcfile())
@@ -255,12 +255,12 @@ PROMPT_COMMAND='printf "PROMPT_REMATCH:<%s>\\n" "\${BASH_REMATCH[1]-unset}"'
     expectLifecycle(output)
   })
 
-  itWithBash('does not recurse when a user trap installs Orca preexec', () => {
+  itWithBash('does not recurse when a user trap installs EpsilonKit preexec', () => {
     const profile = [
       // Why: recursion then fails fast with a nesting error instead of exhausting the stack.
       'FUNCNEST=100',
-      // Why: wait for Orca's preexec to exist; earlier, every rcfile command runs the system command-not-found handler.
-      `trap 'declare -F __orca_osc133_preexec >/dev/null && trap '\\''__orca_osc133_preexec'\\'' DEBUG 2>/dev/null; printf "PRIVATE_TRAP\\n"' DEBUG`,
+      // Why: wait for EpsilonKit's preexec to exist; earlier, every rcfile command runs the system command-not-found handler.
+      `trap 'declare -F __epsilonkit_osc133_preexec >/dev/null && trap '\\''__epsilonkit_osc133_preexec'\\'' DEBUG 2>/dev/null; printf "PRIVATE_TRAP\\n"' DEBUG`,
       'PROMPT_COMMAND=\'printf "HOOK_PRIVATE\\n"\''
     ].join('\n')
     const output = runInteractiveBash(profile, tempHome)
@@ -282,11 +282,11 @@ PROMPT_COMMAND='printf "PROMPT_REMATCH:<%s>\\n" "\${BASH_REMATCH[1]-unset}"'
     const output = runInteractiveBash(
       profile,
       tempHome,
-      'echo __orca_osc133_probe\nfalse\nexit 0\n'
+      'echo __epsilonkit_osc133_probe\nfalse\nexit 0\n'
     )
     const commands = [...output.matchAll(/PROMPT_PREEXEC:<([^>]+)>/g)].map((match) => match[1])
 
-    expect(commands).toEqual(['echo __orca_osc133_probe', 'false', 'exit 0'])
+    expect(commands).toEqual(['echo __epsilonkit_osc133_probe', 'false', 'exit 0'])
     expectLifecycle(output)
   })
 
@@ -405,7 +405,7 @@ PROMPT_COMMAND='printf "PROMPT_REMATCH:<%s>\\n" "\${BASH_REMATCH[1]-unset}"'
     }
   )
 
-  // Why: under function tracing Orca's chained DEBUG trap would fire preexec during prompt hooks.
+  // Why: under function tracing EpsilonKit's chained DEBUG trap would fire preexec during prompt hooks.
   itWithBash.each(['__bp_enable_subshells=1', 'set -o functrace', 'shopt -s extdebug'])(
     'leaves the bash-preexec install to the first prompt after `%s`',
     (tracing) => {
@@ -462,9 +462,9 @@ PROMPT_COMMAND='printf "PROMPT_REMATCH:<%s>\\n" "\${BASH_REMATCH[1]-unset}"'
   )
 
   itWithBash.each([
-    ['status capture', '__orca_prompt_status=$?'],
-    ['trap capture', '__orca_outer_debug_trap_spec="$(trap -p DEBUG)"'],
-    ['trap re-arm', 'trap "__orca_osc133_preexec" DEBUG']
+    ['status capture', '__epsilonkit_prompt_status=$?'],
+    ['trap capture', '__epsilonkit_outer_debug_trap_spec="$(trap -p DEBUG)"'],
+    ['trap re-arm', 'trap "__epsilonkit_osc133_preexec" DEBUG']
   ])('does not suppress lifecycle for an exact foreground %s', (_name, command) => {
     const output = runInteractiveBash('', tempHome, `${command}\nfalse\nexit 0\n`)
 

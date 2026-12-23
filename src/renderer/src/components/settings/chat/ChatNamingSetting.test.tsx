@@ -2,7 +2,7 @@
 
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../shared/epsilonkit-profiles/constants'
 import { LOCAL_SETTINGS_HOST_SCOPE } from '../host-scope/settings-host-scope'
 import { ChatNamingSetting } from './ChatNamingSetting'
 
@@ -11,7 +11,7 @@ const { mockState, rpcCallMock } = vi.hoisted(() => {
     settingsSearchQuery: '',
     runtimeEnvironments: [
       { id: 'ssh-berlin', name: 'Berlin SSH' },
-      { id: 'wsl-ubuntu', name: 'Ubuntu', orcadDeployment: { kind: 'wsl', distro: 'Ubuntu' } }
+      { id: 'wsl-ubuntu', name: 'Ubuntu', ekidDeployment: { kind: 'wsl', distro: 'Ubuntu' } }
     ]
   }
   return { mockState, rpcCallMock: vi.fn() }
@@ -184,7 +184,7 @@ describe('ChatNamingSetting host scope', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Advanced' }))
     await waitFor(() => {
       expect(
-        screen.getAllByText('Update Orca on Berlin SSH to change this setting there.').length
+        screen.getAllByText('Update EpsilonKit on Berlin SSH to change this setting there.').length
       ).toBeGreaterThanOrEqual(2)
     })
     expect(screen.queryByTestId('chat-name-recipe')).toBeNull()

@@ -137,7 +137,7 @@ export function createMcpAppHost(options: McpAppHostOptions): McpAppHost {
         sentContext = options.hostContext()
         respond(id, {
           protocolVersion: MCP_APP_PROTOCOL_VERSION,
-          hostInfo: { name: 'orca', version: options.appVersion },
+          hostInfo: { name: 'epsilonkit', version: options.appVersion },
           hostCapabilities: {
             openLinks: {},
             serverTools: {},
@@ -307,7 +307,7 @@ export function createMcpAppHost(options: McpAppHostOptions): McpAppHost {
           finish()
           return
         }
-        const id = `orca-host-${nextHostRequest++}`
+        const id = `epsilonkit-host-${nextHostRequest++}`
         hostRequests.set(id, finish)
         timer = setTimeout(() => {
           hostRequests.delete(id)

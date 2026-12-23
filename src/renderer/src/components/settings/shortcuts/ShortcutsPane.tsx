@@ -33,7 +33,7 @@ export function ShortcutsPane(): React.JSX.Element {
   const searchQuery = useAppStoreKey('settingsSearchQuery')
   const terminalShortcutPolicy = useAppStoreKey(
     'settings',
-    (settings) => settings?.terminalShortcutPolicy ?? 'orca-first'
+    (settings) => settings?.terminalShortcutPolicy ?? 'epsilonkit-first'
   )
   const updateSettings = appStoreActions.updateSettings
   const disableKeybindingAction = appStoreActions.disableKeybindingAction

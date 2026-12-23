@@ -12,7 +12,7 @@ import { readPiSessionBranch } from './rpc-session-file-tail'
 import { completedPiHistory, piHistoryEntryIdentity } from './rpc-history-import'
 
 it('imports terminal turns after adoption and leaves unfinished prompts pending on disk', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'orca-pi-history-'))
+  const root = await mkdtemp(join(tmpdir(), 'epsilonkit-pi-history-'))
   const journals = createTrackedJournalOpener({ legacyInputs: true })
   const sessionFile = join(root, 'pi.jsonl')
   const sessionId = 'pi-adopted'

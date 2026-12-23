@@ -16,8 +16,8 @@ vi.mock('@react-native-async-storage/async-storage', () => ({
 
 import { parsePairingCode } from '@orca/test-host/shared/remote-runtime/pairing/pairing'
 import { MOBILE_BRIDGE_MAX_REPLY_BYTES } from '@orca/test-host/shared/mobile-bridge/mobile-bridge-frame-bytes'
-import { OrcaRuntimeService } from '@orca/test-host/main/runtime/orca-runtime'
-import { OrcaRuntimeRpcServer } from '@orca/test-host/main/runtime/rpc/server/runtime-rpc'
+import { EpsilonKitRuntimeService } from '@orca/test-host/main/runtime/epsilonkit-runtime'
+import { EpsilonKitRuntimeRpcServer } from '@orca/test-host/main/runtime/rpc/server/runtime-rpc'
 import { STATUS_METHODS } from '@orca/test-host/main/runtime/rpc/methods/host-management/status'
 import { RUNTIME_CLIENT_CAPABILITY_METHODS } from '@orca/test-host/main/runtime/rpc/methods/client-events/runtime-client-capabilities'
 import { WORKTREE_CATALOG_METHODS } from '@orca/test-host/main/runtime/rpc/methods/workspaces/worktree-catalog-methods'
@@ -79,15 +79,15 @@ function inventedRows(count: number): Record<string, unknown>[] {
 }
 
 async function startDesktop(list: { rows: Record<string, unknown>[] }) {
-  const userDataPath = mkdtempSync(join(tmpdir(), 'orca-phone-page-catalog-'))
-  const runtime = new OrcaRuntimeService()
+  const userDataPath = mkdtempSync(join(tmpdir(), 'epsilonkit-phone-page-catalog-'))
+  const runtime = new EpsilonKitRuntimeService()
   vi.spyOn(runtime, 'getWorktreePs').mockImplementation(async (limit = 200) => ({
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: rows are opaque to every hop under test; only their size and ids matter here.
     worktrees: list.rows.slice(0, limit) as never,
     totalCount: list.rows.length,
     truncated: list.rows.length > limit
   }))
-  const server = new OrcaRuntimeRpcServer({
+  const server = new EpsilonKitRuntimeRpcServer({
     runtime,
     userDataPath,
     enableWebSocket: true,

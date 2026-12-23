@@ -14,45 +14,45 @@ it('strips inline comments after closing tags and preserves regexes after less-t
 
 it('limits JS comment stripping to HTML script elements and ignores script tags inside script text', () => {
   const htmlWithUrl =
-    "<div></div>https://example.com<script>orca.host.call('shell.openExternal')</script>"
+    "<div></div>https://example.com<script>epsilonkit.host.call('shell.openExternal')</script>"
   expect(stripScriptComments(htmlWithUrl, true)).toBe(htmlWithUrl)
 
   const htmlWithQuotedTag =
-    '<script>s="<script "</script><script>/* orca.host.call(\'shell.fake\') */ready()</script>'
+    '<script>s="<script "</script><script>/* epsilonkit.host.call(\'shell.fake\') */ready()</script>'
   expect(stripScriptComments(htmlWithQuotedTag, true)).toBe(
     '<script>s="<script "</script><script> ready()</script>'
   )
 
   const htmlWithAttrScript =
-    '<div data-example="<script>">"//</div><script>orca.host.call(\'workspace.nonexistent\')</script>'
+    '<div data-example="<script>">"//</div><script>epsilonkit.host.call(\'workspace.nonexistent\')</script>'
   expect(stripScriptComments(htmlWithAttrScript, true)).toBe(htmlWithAttrScript)
 
   const htmlWithCommentInScript =
-    "<!--<script>orca.host.call('shell.fake')</script>--><script>s=\"<!--\";orca.host.call('shell.openExternal')</script>"
+    "<!--<script>epsilonkit.host.call('shell.fake')</script>--><script>s=\"<!--\";epsilonkit.host.call('shell.openExternal')</script>"
   expect(stripScriptComments(htmlWithCommentInScript, true)).toBe(
-    ' <script>s="<!--";orca.host.call(\'shell.openExternal\')</script>'
+    ' <script>s="<!--";epsilonkit.host.call(\'shell.openExternal\')</script>'
   )
 })
 
 it('blanks HTML style bodies without letting style raw text swallow or corrupt scripts', () => {
   const leadingStyle =
-    "<style>/* orca.host.call('workspace.obsolete') */ body { color: red; }</style>" +
-    "<script>/* orca.host.call('workspace.commented') */orca.host.call('shell.openExternal')</script>"
+    "<style>/* epsilonkit.host.call('workspace.obsolete') */ body { color: red; }</style>" +
+    "<script>/* epsilonkit.host.call('workspace.commented') */epsilonkit.host.call('shell.openExternal')</script>"
   expect(stripScriptComments(leadingStyle, true)).toBe(
-    "<style> </style><script> orca.host.call('shell.openExternal')</script>"
+    "<style> </style><script> epsilonkit.host.call('shell.openExternal')</script>"
   )
 
   const styleRawText =
-    '<head><STYLE data-x="a>b">/* <!-- <script> */ .a::after { content: "orca.host.call(\'workspace.obsolete\')"; }</STYLE ></head>' +
-    "<styled-box>keep</styled-box><script>s='<style>/* </style> */';orca.host.call('workspace.real')</script>"
+    '<head><STYLE data-x="a>b">/* <!-- <script> */ .a::after { content: "epsilonkit.host.call(\'workspace.obsolete\')"; }</STYLE ></head>' +
+    "<styled-box>keep</styled-box><script>s='<style>/* </style> */';epsilonkit.host.call('workspace.real')</script>"
   expect(stripScriptComments(styleRawText, true)).toBe(
     '<head><STYLE data-x="a>b"> </STYLE ></head>' +
-      "<styled-box>keep</styled-box><script>s='<style>/* </style> */';orca.host.call('workspace.real')</script>"
+      "<styled-box>keep</styled-box><script>s='<style>/* </style> */';epsilonkit.host.call('workspace.real')</script>"
   )
 
-  expect(stripScriptComments("<style>/* orca.host.call('workspace.obsolete') */", true)).toBe(
+  expect(stripScriptComments("<style>/* epsilonkit.host.call('workspace.obsolete') */", true)).toBe(
     '<style> '
   )
-  const svgSelfClosingStyle = "<svg><style/></svg><script>orca.host.call('workspace.live')</script>"
+  const svgSelfClosingStyle = "<svg><style/></svg><script>epsilonkit.host.call('workspace.live')</script>"
   expect(stripScriptComments(svgSelfClosingStyle, true)).toBe(svgSelfClosingStyle)
 })

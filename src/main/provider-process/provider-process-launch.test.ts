@@ -6,30 +6,30 @@ describe('resolveProviderChildEnv', () => {
     vi.restoreAllMocks()
   })
 
-  // zsh honors exported ARGV0, so agent tool shells ran host commands as `orca-ide` (#49649).
+  // zsh honors exported ARGV0, so agent tool shells ran host commands as `epsilonkit-ide` (#49649).
   it('keeps the AppImage runtime out of Linux provider children', () => {
     vi.spyOn(process, 'platform', 'get').mockReturnValue('linux')
     const env = resolveProviderChildEnv(
       {
         env: {
-          PATH: '/home/u/.config/orca/linux-orca-cli-shim:/tmp/.mount_orcaX/usr/bin:/usr/bin',
-          ORCA_CLI_COMMAND: '/home/u/.config/orca/linux-orca-cli-shim/orca'
+          PATH: '/home/u/.config/orca/linux-eki-cli-shim:/tmp/.mount_epsilonkitX/usr/bin:/usr/bin',
+          ORCA_CLI_COMMAND: '/home/u/.config/orca/linux-eki-cli-shim/epsilonkit'
         }
       },
       {
-        APPIMAGE: '/home/u/Orca.AppImage',
-        APPDIR: '/tmp/.mount_orcaX',
-        ARGV0: 'orca-ide',
+        APPIMAGE: '/home/u/EpsilonKit.AppImage',
+        APPDIR: '/tmp/.mount_epsilonkitX',
+        ARGV0: 'epsilonkit-ide',
         OWD: '/home/u',
-        LD_LIBRARY_PATH: '/tmp/.mount_orcaX/usr/lib',
+        LD_LIBRARY_PATH: '/tmp/.mount_epsilonkitX/usr/lib',
         PATH: '/usr/bin',
         HOME: '/home/u'
       }
     )
 
     expect(env).toEqual({
-      PATH: '/home/u/.config/orca/linux-orca-cli-shim:/usr/bin',
-      ORCA_CLI_COMMAND: '/home/u/.config/orca/linux-orca-cli-shim/orca',
+      PATH: '/home/u/.config/orca/linux-eki-cli-shim:/usr/bin',
+      ORCA_CLI_COMMAND: '/home/u/.config/orca/linux-eki-cli-shim/epsilonkit',
       HOME: '/home/u'
     })
   })
@@ -39,7 +39,7 @@ describe('resolveProviderChildEnv', () => {
     const env = resolveProviderChildEnv(
       {
         env: {
-          Path: 'C:\\Users\\u\\AppData\\Roaming\\Orca\\cli;C:\\Windows\\System32',
+          Path: 'C:\\Users\\u\\AppData\\Roaming\\EpsilonKit\\cli;C:\\Windows\\System32',
           AGY_CLI_DISABLE_AUTO_UPDATE: 'true'
         },
         envToDelete: ['ORCA_PANE_KEY', 'agy_cli_disable_auto_update']
@@ -47,13 +47,13 @@ describe('resolveProviderChildEnv', () => {
       {
         PATH: 'C:\\minimal\\bin',
         SYSTEMROOT: 'C:\\Windows',
-        orca_pane_key: 'stale',
+        epsilonkit_pane_key: 'stale',
         agy_cli_disable_auto_update: 'false'
       }
     )
 
     expect(env).toEqual({
-      Path: 'C:\\Users\\u\\AppData\\Roaming\\Orca\\cli;C:\\Windows\\System32',
+      Path: 'C:\\Users\\u\\AppData\\Roaming\\EpsilonKit\\cli;C:\\Windows\\System32',
       SYSTEMROOT: 'C:\\Windows',
       AGY_CLI_DISABLE_AUTO_UPDATE: 'true'
     })

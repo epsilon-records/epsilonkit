@@ -9,7 +9,7 @@ import { isRootLikePath } from '../providers/working-directory/path-safety'
 
 // Folder names predate the generic probe naming; keep them so existing dirs are reused.
 const HIDDEN_PROBE_CWD_DIR = 'rate-limit-pty-cwd'
-const WSL_HIDDEN_PROBE_CWD_DIR = 'orca-rate-limit-pty-cwd'
+const WSL_HIDDEN_PROBE_CWD_DIR = 'epsilonkit-rate-limit-pty-cwd'
 // Concurrent probes whose spawn failed right before a sibling recreated the folder still retry once.
 const CONCURRENT_RECOVERY_WINDOW_MS = 5_000
 
@@ -31,7 +31,7 @@ function resolveUserDataRoot(userDataPath?: string | null): string {
   if (root && !isRootLikePath(root)) {
     return root
   }
-  return join(tmpdir(), 'orca-rate-limit-pty')
+  return join(tmpdir(), 'epsilonkit-rate-limit-pty')
 }
 
 function targetHiddenProbeCwd(options?: { userDataPath?: string | null }): string {
@@ -206,8 +206,8 @@ export async function withHiddenProbeCwdRecovery<T>(
 
 export function getHiddenProbeWslCwdSetupCommands(): string[] {
   return [
-    `orca_rate_limit_cwd="\${TMPDIR:-/tmp}/${WSL_HIDDEN_PROBE_CWD_DIR}"`,
-    'mkdir -p "$orca_rate_limit_cwd"',
-    'cd "$orca_rate_limit_cwd"'
+    `epsilonkit_rate_limit_cwd="\${TMPDIR:-/tmp}/${WSL_HIDDEN_PROBE_CWD_DIR}"`,
+    'mkdir -p "$epsilonkit_rate_limit_cwd"',
+    'cd "$epsilonkit_rate_limit_cwd"'
   ]
 }

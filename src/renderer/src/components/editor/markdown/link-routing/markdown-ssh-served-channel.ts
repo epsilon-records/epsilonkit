@@ -1,8 +1,8 @@
 import { translate } from '@/i18n/i18n'
 import {
-  getManagedOrcadSshTargetId,
-  type ManagedOrcadEnvironmentSummary
-} from '../../../../../../shared/execution-host/managed-orcad-execution-host'
+  getManagedEkidSshTargetId,
+  type ManagedEkidEnvironmentSummary
+} from '../../../../../../shared/execution-host/managed-ekid-execution-host'
 import {
   toRuntimeExecutionHostId,
   type ExecutionHostId
@@ -24,7 +24,7 @@ export type ServedSshRuntimeChannelState = Omit<
   WorktreeRuntimeOwnerState,
   'runtimeEnvironments' | 'repos' | 'worktreesByRepo' | 'projectGroups' | 'folderWorkspaces'
 > & {
-  runtimeEnvironments?: readonly ManagedOrcadEnvironmentSummary[]
+  runtimeEnvironments?: readonly ManagedEkidEnvironmentSummary[]
   repos: readonly Pick<Repo, 'id' | 'connectionId' | 'executionHostId'>[]
   worktreesByRepo: Record<
     string,
@@ -59,7 +59,7 @@ type AnchorSearch = {
 export function sshFileChannelUnavailableMessage(): string {
   return translate(
     'auto.components.editor.MarkdownPreview.sshChannelUnavailable',
-    'This device cannot open files on that SSH host without a connected Orca server.'
+    'This device cannot open files on that SSH host without a connected EpsilonKit server.'
   )
 }
 
@@ -88,7 +88,7 @@ function recordAnchorCandidate(
   }
 }
 
-/** Resolve the managed Orca server serving an SSH host and a local workspace anchor on it; null if unserved. */
+/** Resolve the managed EpsilonKit server serving an SSH host and a local workspace anchor on it; null if unserved. */
 export function resolveServedSshRuntimeChannel(
   state: ServedSshRuntimeChannelState | undefined,
   connectionId: string,
@@ -100,7 +100,7 @@ export function resolveServedSshRuntimeChannel(
     return null
   }
   const server = state.runtimeEnvironments?.find(
-    (environment) => getManagedOrcadSshTargetId(environment) === connectionId
+    (environment) => getManagedEkidSshTargetId(environment) === connectionId
   )
   const runtimeEnvironmentId = server?.id.trim() || null
   if (!runtimeEnvironmentId) {

@@ -82,7 +82,7 @@ export function isClaudeProjectBucketInScope(
 }
 
 /** The encoded path below one scope prefix (`''` for the scope's own bucket), or null when the bucket is outside it.
- * An encoded separator boundary keeps orca from matching its sibling orcadyne; a root (`-`, `C--`) keeps its separator. */
+ * An encoded separator boundary keeps epsilonkit from matching its sibling ekidyne; a root (`-`, `C--`) keeps its separator. */
 export function claudeProjectBucketNameBelowScope(
   projectDirName: string,
   scopePrefix: string

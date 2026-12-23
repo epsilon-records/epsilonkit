@@ -164,7 +164,7 @@ export function getManagedScript(target: 'local' | 'posix' = 'local'): string {
       'setlocal DisableDelayedExpansion',
       // Cursor permission hooks reject empty or invalid stdout (#15462).
       `if defined ${CURSOR_HOOK_RESPONSE_ENV} (echo %${CURSOR_HOOK_RESPONSE_ENV}%) else (echo {})`,
-      // Refresh endpoints for PTYs that survived an Orca restart.
+      // Refresh endpoints for PTYs that survived an EpsilonKit restart.
       WINDOWS_HOOK_ENDPOINT_LOAD_COMMAND,
       ...buildWindowsHookEnvironmentGuardLines(),
       ...buildWindowsGrokReplayGuardLines(),
@@ -185,7 +185,7 @@ export function getManagedScript(target: 'local' | 'posix' = 'local'): string {
     ...buildPosixHookPayloadCapture(),
     ...buildPosixGrokReplayGuardLines(),
     ...buildPosixHookSpoolLines('cursor'),
-    // Refresh endpoints for PTYs that survived an Orca restart.
+    // Refresh endpoints for PTYs that survived an EpsilonKit restart.
     'if [ -n "$ORCA_AGENT_HOOK_ENDPOINT" ] && [ -r "$ORCA_AGENT_HOOK_ENDPOINT" ]; then',
     '  . "$ORCA_AGENT_HOOK_ENDPOINT" 2>/dev/null || :',
     'fi',

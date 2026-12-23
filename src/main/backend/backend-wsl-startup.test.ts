@@ -49,29 +49,29 @@ vi.mock('../persistence/profile-state/startup/profile-state-startup-authority', 
     return { store: {}, backend: 'sqlite', classification: 'established', migrated: false }
   }
 }))
-vi.mock('../orca-profiles/profile-index-store', () => ({
-  ensureActiveOrcaProfile: () => ({ profile: { id: 'p1' }, dataFile: 'd', stateDatabaseFile: 's' })
+vi.mock('../epsilonkit-profiles/profile-index-store', () => ({
+  ensureActiveEpsilonKitProfile: () => ({ profile: { id: 'p1' }, dataFile: 'd', stateDatabaseFile: 's' })
 }))
-vi.mock('../orca-profiles/cloud-auth/initialize-team-capabilities', () => ({
+vi.mock('../epsilonkit-profiles/cloud-auth/initialize-team-capabilities', () => ({
   initializeTeamCapabilities: async () => undefined
 }))
-vi.mock('../orca-profiles/profile-storage-paths', () => ({
-  initOrcaProfilePaths: () => {},
+vi.mock('../epsilonkit-profiles/profile-storage-paths', () => ({
+  initEpsilonKitProfilePaths: () => {},
   getProfileUserDataPath: () => '/profiles'
 }))
 vi.mock('../ssh/host-keys/ssh-host-key-store', () => ({ initSshHostKeyStoreFile: () => {} }))
-vi.mock('../managed-server/activation/orcad-held-fence-tokens', () => ({
-  initOrcadHeldFenceTokenFile: () => {}
+vi.mock('../managed-server/activation/ekid-held-fence-tokens', () => ({
+  initEkidHeldFenceTokenFile: () => {}
 }))
-vi.mock('../orcad/profile-state/orcad-profile-state-telemetry', () => ({
-  emitOrcadProfileStateAuthoritySelected: () => {}
+vi.mock('../ekid/profile-state/ekid-profile-state-telemetry', () => ({
+  emitEkidProfileStateAuthoritySelected: () => {}
 }))
-vi.mock('../orcad/orcad-served-profile', () => ({ recordOrcadServedProfile: () => {} }))
+vi.mock('../ekid/ekid-served-profile', () => ({ recordEkidServedProfile: () => {} }))
 
 import {
-  createOrcadProfileStateStartup,
+  createEkidProfileStateStartup,
   setDesktopCoreWslStartup
-} from '../orcad/profile-state/orcad-profile-state-startup'
+} from '../ekid/profile-state/ekid-profile-state-startup'
 import { createBackendWslStartup } from './backend-wsl-startup'
 
 const progress = (stage: string): void => {
@@ -90,7 +90,7 @@ beforeEach(() => {
 describe("the desktop backend core's WSL startup", () => {
   it("runs main's steps once each, in main's order around the store load", async () => {
     backendCore()
-    await createOrcadProfileStateStartup('/user-data')
+    await createEkidProfileStateStartup('/user-data')
     // Each step re-arms the supervisor's no-progress kill before it starts.
     expect(steps).toEqual([
       'progress:wsl-drive-unc-conversion',
@@ -104,18 +104,18 @@ describe("the desktop backend core's WSL startup", () => {
       'progress:wsl-move-startup',
       'move-startup'
     ])
-    // An orcad core is not the desktop's: it runs none of them, but still reads the moved-chat
+    // An ekid core is not the desktop's: it runs none of them, but still reads the moved-chat
     // record, or its load sweeps could never run.
     steps.length = 0
     setDesktopCoreWslStartup(undefined)
-    await createOrcadProfileStateStartup('/user-data')
+    await createEkidProfileStateStartup('/user-data')
     expect(steps).toEqual(['drive-answers', 'fence', 'store', 'classify'])
   })
 
   it("follows main's gates: serve-only skips conversions, a closed gate skips the move startup", async () => {
     backendCore()
     gate.open = false
-    await createOrcadProfileStateStartup('/user-data')
+    await createEkidProfileStateStartup('/user-data')
     expect(steps.filter((step) => !step.startsWith('progress:'))).toEqual([
       'drive-answers',
       'fence',
@@ -125,7 +125,7 @@ describe("the desktop backend core's WSL startup", () => {
     ])
     steps.length = 0
     gate.serving = false
-    await createOrcadProfileStateStartup('/user-data')
+    await createEkidProfileStateStartup('/user-data')
     expect(steps.filter((step) => !step.startsWith('progress:'))).toEqual([
       'drive-answers',
       'fence',

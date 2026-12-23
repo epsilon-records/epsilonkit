@@ -109,7 +109,7 @@ export function buildNativeChatRailItems(
       // Exclude withdrawn sends.
       if (
         message.role !== 'user' ||
-        message.orcaNotice !== undefined ||
+        message.epsilonkitNotice !== undefined ||
         message.from !== undefined ||
         message.stoppedBeforeStart === true
       ) {

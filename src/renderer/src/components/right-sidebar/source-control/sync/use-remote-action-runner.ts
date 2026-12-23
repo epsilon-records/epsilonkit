@@ -14,7 +14,7 @@ import type { SourceControlStoreActions } from '../listing/use-store-actions'
 import type { SourceControlWorktreeContext } from '../listing/use-worktree-context'
 import type { SourceControlWorktreeOperationState } from '../panel/use-worktree-operation-state'
 import { refreshSourceControlAfterRemoteAction, resolveRemoteActionError } from './remote-refresh'
-import { orcaRebaseMarkerFromResult } from './orca-rebase-marker'
+import { epsilonkitRebaseMarkerFromResult } from './epsilonkit-rebase-marker'
 import type { SourceControlStatusRefresh } from './use-status-refresh'
 import { runWithFinally } from '@/lib/run-with-finally'
 
@@ -117,9 +117,9 @@ export function useSourceControlRemoteActionRunner({
       const failureBranchName = targetIsActiveWorktree ? branchName || null : null
       // A push or pull that lands reconciles with the remote, so the post-rebase Pull hiding retires.
       // A rejected one leaves the divergence the rebase made, so the marker stays.
-      const retireOrcaRebaseMarker = (): void => {
+      const retireEpsilonKitRebaseMarker = (): void => {
         if (targetIsActiveWorktree) {
-          operationStore.setState({ orcaRebase: null })
+          operationStore.setState({ epsilonkitRebase: null })
         }
       }
       return runWithFinally(
@@ -134,7 +134,7 @@ export function useSourceControlRemoteActionRunner({
                 target.pushTarget,
                 { runtimeTarget: target.target }
               )
-              retireOrcaRebaseMarker()
+              retireEpsilonKitRebaseMarker()
               return { status: 'ok' }
             }
             if (kind === 'push' || kind === 'force_push') {
@@ -150,7 +150,7 @@ export function useSourceControlRemoteActionRunner({
                   runtimeTarget: target.target
                 }
               )
-              retireOrcaRebaseMarker()
+              retireEpsilonKitRebaseMarker()
               return { status: 'ok' }
             }
             if (kind === 'pull') {
@@ -161,7 +161,7 @@ export function useSourceControlRemoteActionRunner({
                 target.pushTarget,
                 { runtimeTarget: target.target }
               )
-              retireOrcaRebaseMarker()
+              retireEpsilonKitRebaseMarker()
               return { status: 'ok' }
             }
             if (kind === 'fast_forward') {
@@ -172,7 +172,7 @@ export function useSourceControlRemoteActionRunner({
                 target.pushTarget,
                 { runtimeTarget: target.target }
               )
-              retireOrcaRebaseMarker()
+              retireEpsilonKitRebaseMarker()
               return { status: 'ok', autostashConflict: result.autostashConflict === true }
             }
             if (kind === 'fetch') {
@@ -187,7 +187,7 @@ export function useSourceControlRemoteActionRunner({
             }
             if (kind === 'rebase') {
               // A new rebase replaces any earlier marker, whether or not it completes.
-              retireOrcaRebaseMarker()
+              retireEpsilonKitRebaseMarker()
               const baseRef = options?.baseRef ?? effectiveBaseRef
               if (!baseRef) {
                 return { status: 'skipped' }
@@ -204,7 +204,7 @@ export function useSourceControlRemoteActionRunner({
               // The store is the active worktree's; another target's rebase must not touch its marker.
               if (targetIsActiveWorktree) {
                 operationStore.setState({
-                  orcaRebase: orcaRebaseMarkerFromResult(branchName, result)
+                  epsilonkitRebase: epsilonkitRebaseMarkerFromResult(branchName, result)
                 })
               }
               return { status: 'ok' }
@@ -218,7 +218,7 @@ export function useSourceControlRemoteActionRunner({
                 runtimeTarget: target.target
               }
             )
-            retireOrcaRebaseMarker()
+            retireEpsilonKitRebaseMarker()
             if (operationStore.getState().remoteActionSequence === sequence) {
               operationStore.setState({ remoteActionError: null })
             }

@@ -292,10 +292,10 @@ describe('SshConnection system SSH askpass integration', () => {
   it.skipIf(process.platform === 'win32' || !findSystemSsh())(
     'authenticates real OpenSSH probe and follow-up exec without ControlMaster, and fails closed on cancel',
     async () => {
-      const dir = makeTempDir('orca-askpass-real-ssh-')
+      const dir = makeTempDir('epsilonkit-askpass-real-ssh-')
       const hostKeyPath = join(dir, 'host_key')
       const clientKeyPath = join(dir, 'client_key')
-      const secret = 'orca-pin-44129'
+      const secret = 'epsilonkit-pin-44129'
       execFileSync('ssh-keygen', ['-t', 'ed25519', '-N', '', '-f', hostKeyPath, '-q'])
       execFileSync('ssh-keygen', ['-t', 'ed25519', '-N', secret, '-f', clientKeyPath, '-q'])
       const clientPub = ssh2.utils.parseKey(readFileSync(`${clientKeyPath}.pub`))
@@ -331,7 +331,7 @@ describe('SshConnection system SSH askpass integration', () => {
               if (info.command.includes('FOLLOWUP-OK')) {
                 stream.write('FOLLOWUP-OK\n')
               } else {
-                stream.write('ORCA-SYSTEM-SSH-OK\n')
+                stream.write('EPSILONKIT-SYSTEM-SSH-OK\n')
               }
               stream.exit(0)
               stream.end()
@@ -451,7 +451,7 @@ describe('SshConnection system SSH askpass integration', () => {
   it.skipIf(process.platform === 'win32')(
     'answers OpenSSH FIDO2 verify-required PIN and handles presence notice during system SSH probe',
     async () => {
-      const dir = makeTempDir('orca-askpass-fido2-stub-')
+      const dir = makeTempDir('epsilonkit-askpass-fido2-stub-')
       const stubSsh = join(dir, 'fake-fido2-ssh.sh')
       writeFileSync(
         stubSsh,
@@ -468,7 +468,7 @@ describe('SshConnection system SSH askpass integration', () => {
           '  exit 255',
           'fi',
           'SSH_ASKPASS_PROMPT=none "$SSH_ASKPASS" "Confirm user presence for key ED25519-SK SHA256:abc" >/dev/null || exit 255',
-          'echo "ORCA-SYSTEM-SSH-OK"',
+          'echo "EPSILONKIT-SYSTEM-SSH-OK"',
           'exit 0',
           ''
         ].join('\n'),

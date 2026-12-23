@@ -27,7 +27,7 @@ describe('macOS staged handover guards', () => {
       isMacLaunchdIncumbentIdentity(
         {
           providerSpawn: true,
-          spawnerExecPath: '/Applications/Orca.app/Contents/MacOS/Orca'
+          spawnerExecPath: '/Applications/EpsilonKit.app/Contents/MacOS/EpsilonKit'
         },
         userDataPath
       )
@@ -37,7 +37,7 @@ describe('macOS staged handover guards', () => {
       isMacLaunchdIncumbentIdentity(
         {
           spawnerExecPath:
-            '/Users/alice/Library/Application Support/Orca/daemon-host/macos/terminal-host-abc/app.noindex/orca agents.app/Contents/MacOS/orca agents'
+            '/Users/alice/Library/Application Support/Orca/daemon-host/macos/terminal-host-abc/app.noindex/epsilonkit agents.app/Contents/MacOS/epsilonkit agents'
         },
         userDataPath
       )
@@ -53,7 +53,7 @@ describe('macOS staged handover guards', () => {
 
     expect(
       isMacLaunchdIncumbentIdentity(
-        { spawnerExecPath: '/Applications/Orca.app/Contents/MacOS/Orca' },
+        { spawnerExecPath: '/Applications/EpsilonKit.app/Contents/MacOS/EpsilonKit' },
         userDataPath
       )
     ).toBe(false)
@@ -61,7 +61,7 @@ describe('macOS staged handover guards', () => {
       isMacLaunchdIncumbentIdentity(
         {
           providerSpawn: false,
-          spawnerExecPath: '/Users/alice/Applications/Orca.app/Contents/MacOS/Orca'
+          spawnerExecPath: '/Users/alice/Applications/EpsilonKit.app/Contents/MacOS/EpsilonKit'
         },
         userDataPath
       )

@@ -6,7 +6,7 @@ import {
   desktopAppResourcesPathEnv,
   resolveDesktopBunAotRuntimePath
 } from '../../../shared/runtime/desktop-bun-aot-runtime'
-import { buildOrcaInternalChildArgs } from '../../../shared/runtime/orcad-internal-child'
+import { buildEpsilonKitInternalChildArgs } from '../../../shared/runtime/ekid-internal-child'
 import {
   recordBunAotStartupFailure,
   registerBunAotStartupChild,
@@ -96,7 +96,7 @@ export function spawnAiVaultServiceProcess(
         try {
           return spawn(
             internalRuntimeExec,
-            buildOrcaInternalChildArgs('session-scanner-service-entry'),
+            buildEpsilonKitInternalChildArgs('session-scanner-service-entry'),
             {
               cwd: dirname(internalRuntimeExec),
               stdio: ['ignore', 'ignore', 'pipe', 'ipc'],

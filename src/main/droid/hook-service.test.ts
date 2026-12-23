@@ -49,7 +49,7 @@ describe('Droid managed hooks', () => {
   let settingsPath: string
 
   beforeEach(() => {
-    home = mkdtempSync(join(tmpdir(), 'orca-droid-hooks-'))
+    home = mkdtempSync(join(tmpdir(), 'epsilonkit-droid-hooks-'))
     factoryDir = join(home, '.factory')
     hooksPath = join(factoryDir, 'hooks.json')
     settingsPath = join(factoryDir, 'settings.json')
@@ -72,10 +72,10 @@ describe('Droid managed hooks', () => {
   it.each(['local', 'remote'] as const)(
     'adds %s managed hooks to hooks.json only for events it defines',
     async (target) => {
-      const staleOrca = {
+      const staleEpsilonKit = {
         hooks: [{ type: 'command', command: '/old/.orca/agent-hooks/droid-hook.sh' }]
       }
-      const settingsHooks = { Stop: [...USER_STOP, staleOrca], PreToolUse: USER_GUARD }
+      const settingsHooks = { Stop: [...USER_STOP, staleEpsilonKit], PreToolUse: USER_GUARD }
       writeFileSync(settingsPath, JSON.stringify({ model: 'x', hooks: settingsHooks }))
       const hooksFile = { Stop: USER_STOP, showHookOutput: false }
       writeFileSync(hooksPath, JSON.stringify(hooksFile))
@@ -94,7 +94,7 @@ describe('Droid managed hooks', () => {
         Stop: [USER_STOP[0], {}],
         PreToolUse: [USER_GUARD[0], {}]
       })
-      // Uninstall must disclose hooks.json while it carries Orca's entries.
+      // Uninstall must disclose hooks.json while it carries EpsilonKit's entries.
       expect(droidHookService.getStatus()).toMatchObject({
         state: 'installed',
         additionalConfigPaths: [hooksPath]
@@ -136,7 +136,7 @@ describe('Droid managed hooks', () => {
       text: '{ // audit\n "Stop": [] }',
       state: 'partial',
       detail: (path: string): string | null =>
-        `Managed hook missing for events: Stop; ${path} has comments; Orca cannot edit it`
+        `Managed hook missing for events: Stop; ${path} has comments; EpsilonKit cannot edit it`
     },
     { name: 'malformed', text: '{ "Stop": [', state: 'installed', detail: () => null }
   ])('installs settings.json hooks beside a $name hooks.json', async ({ text, state, detail }) => {
@@ -153,7 +153,7 @@ describe('Droid managed hooks', () => {
     expect(readJson(settingsPath)).toEqual({ hooks: { Stop: USER_STOP } })
   })
 
-  // Droid rejects a hooks.json whose event is not an array, so Orca must not repair it into use.
+  // Droid rejects a hooks.json whose event is not an array, so EpsilonKit must not repair it into use.
   it('leaves a non-array hooks.json event alone', () => {
     writeFileSync(settingsPath, '{}')
     writeFileSync(hooksPath, JSON.stringify({ Stop: null }))
@@ -222,19 +222,19 @@ describe('Droid managed hooks', () => {
     expect(managedEvents(effectiveHooks(legacyPath))).toEqual(EVENTS)
   })
 
-  // STA-17696: installing and removing Orca hooks must preserve unrelated and composite user commands.
+  // STA-17696: installing and removing EpsilonKit hooks must preserve unrelated and composite user commands.
   it.each(['hooks.json', 'hooks/hooks.json'] as const)(
-    'preserves composite and user-maintained commands referencing the Orca hook in %s',
+    'preserves composite and user-maintained commands referencing the EpsilonKit hook in %s',
     async (relativeHooksFile) => {
       const targetHooksPath = join(factoryDir, relativeHooksFile)
       mkdirSync(join(factoryDir, 'hooks'), { recursive: true })
       const scriptPath = join(home, '.orca', 'agent-hooks', 'droid-hook.sh')
-      const wrappedOrca = wrapPosixHookCommand(scriptPath)
+      const wrappedEpsilonKit = wrapPosixHookCommand(scriptPath)
       const compositeHooks = [
         {
           hooks: [
             { type: 'command', command: `my-pre-hook && ${scriptPath}` },
-            { type: 'command', command: `${wrappedOrca} && notify-send done` },
+            { type: 'command', command: `${wrappedEpsilonKit} && notify-send done` },
             { type: 'command', command: `python3 wrapper.py ${scriptPath}` },
             { type: 'command', command: 'python3', args: ['wrapper.py', scriptPath] },
             { type: 'command', command: `${scriptPath}.custom` },
@@ -255,7 +255,7 @@ describe('Droid managed hooks', () => {
     }
   )
 
-  it('recognizes Orca-owned command forms while rejecting composite user commands', () => {
+  it('recognizes EpsilonKit-owned command forms while rejecting composite user commands', () => {
     const matches = createManagedCommandMatcher('droid-hook.sh')
     const posix = '/home/u/.orca/agent-hooks/droid-hook.sh'
     const winCmd = 'C:\\Users\\Zoë & Co\\.orca\\agent-hooks\\droid-hook.cmd'
@@ -265,15 +265,15 @@ describe('Droid managed hooks', () => {
     expect(matches(wrapPosixHookCommand(posix))).toBe(true)
     expect(matches(wrapRuntimeHomeHookCommand('droid-hook'))).toBe(true)
     expect(matches(wrapWindowsHookCommand(winCmd))).toBe(true)
-    expect(matches('C:/Users/u/.orca/agent-hooks/orca-agent-hook.exe droid')).toBe(true)
+    expect(matches('C:/Users/u/.orca/agent-hooks/epsilonkit-agent-hook.exe droid')).toBe(true)
 
     expect(matches(`my-hook && ${posix}`)).toBe(false)
     expect(matches(`${wrapPosixHookCommand(posix)}; my-hook`)).toBe(false)
     expect(matches(`tee /tmp/log | /bin/sh '${posix}'`)).toBe(false)
     expect(matches(`${wrapWindowsHookCommand(winCmd)} && my-hook`)).toBe(false)
-    expect(matches('C:/Users/u/.orca/agent-hooks/orca-agent-hook.exe droid && my-hook')).toBe(false)
+    expect(matches('C:/Users/u/.orca/agent-hooks/epsilonkit-agent-hook.exe droid && my-hook')).toBe(false)
     expect(matches(`${posix}.custom`)).toBe(false)
-    // A quoted `]` in the profile path must not hide Orca's own wrapper.
+    // A quoted `]` in the profile path must not hide EpsilonKit's own wrapper.
     expect(matches(wrapPosixHookCommand('/home/Dev [QA]/.orca/agent-hooks/droid-hook.sh'))).toBe(
       true
     )
@@ -286,7 +286,7 @@ describe('Droid managed hooks', () => {
         `if [ -f '${posix}' ]; then /bin/sh '${posix}'; else printf '%s\\n'\n'my-hook'; :; fi`
       )
     ).toBe(false)
-    // A user condition around the Orca script is the user's wrapper, not Orca's.
+    // A user condition around the EpsilonKit script is the user's wrapper, not EpsilonKit's.
     expect(matches(`if [ "$(date +%u)" -lt 6 ]; then /bin/sh '${posix}'; fi`)).toBe(false)
     expect(matches(`sh\n${posix}`)).toBe(false)
     const encoded = wrapWindowsHookCommand(winCmd).match(/-EncodedCommand\s+(\S+)/)![1]
@@ -302,7 +302,7 @@ describe('Droid managed hooks', () => {
     let injected = false
     const racingSftp = localDiskSftp({
       onBeforeWrite: (path) => {
-        // Simulate a user saving a new hook in hooks.json right before Orca publishes its temp file.
+        // Simulate a user saving a new hook in hooks.json right before EpsilonKit publishes its temp file.
         if (!injected && path.startsWith(`${factoryDir}/.`)) {
           injected = true
           writeFileSync(
@@ -346,7 +346,7 @@ describe('Droid managed hooks', () => {
 
     expect(status).toMatchObject({
       state: 'partial',
-      detail: `Managed hook missing for events: Stop; ${hooksPath} has comments; Orca cannot edit it`
+      detail: `Managed hook missing for events: Stop; ${hooksPath} has comments; EpsilonKit cannot edit it`
     })
     expect(readFileSync(hooksPath, 'utf-8')).toBe(userJsonc)
   })
@@ -375,7 +375,7 @@ describe('Droid managed hooks', () => {
     expect(status).toMatchObject({
       state: 'error',
       configPath: hooksPath,
-      detail: `${hooksPath} kept changing while Orca updated it`
+      detail: `${hooksPath} kept changing while EpsilonKit updated it`
     })
     expect(readJson(hooksPath)).toEqual({
       Stop: [{ hooks: [{ type: 'command', command: `user-rev-${revision}` }] }]

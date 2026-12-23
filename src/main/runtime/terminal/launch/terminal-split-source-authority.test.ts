@@ -1,16 +1,16 @@
 import { describe, expect, it, vi } from 'vitest'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { EpsilonKitRuntimeService } from '../../epsilonkit-runtime'
 import type * as ShimEnv from './claude-agent-teams-shim-env'
 
 vi.mock('./claude-agent-teams-shim-env', async (importOriginal) => ({
   ...(await importOriginal<typeof ShimEnv>()),
   ensureClaudeAgentTeamsShimDir: async () => '/shim',
-  resolveClaudeAgentTeamsShimBin: () => '/bin/orca'
+  resolveClaudeAgentTeamsShimBin: () => '/bin/eki'
 }))
 
 describe('Claude Agent Teams leader auth', () => {
   it('tells the CLI to drop the inherited OAuth token for a saved account', async () => {
-    const runtime = new OrcaRuntimeService(null, undefined, {
+    const runtime = new EpsilonKitRuntimeService(null, undefined, {
       prepareClaudeAuth: async () => ({
         configDir: '/homes/b',
         provenance: 'profile:b',

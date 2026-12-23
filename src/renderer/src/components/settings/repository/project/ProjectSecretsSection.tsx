@@ -6,7 +6,7 @@ import type {
   ProjectConfig,
   ProjectUpdateArgs
 } from '../../../../../../shared/project/project-types'
-import type { OrcaHooks } from '../../../../../../shared/workspace-setup/orca-yaml-hook-types'
+import type { EpsilonKitHooks } from '../../../../../../shared/workspace-setup/epsilonkit-yaml-hook-types'
 import { useAppStore } from '@/store/index'
 import { openSystemHttpLink } from '@/lib/browser/navigation/http-link-routing'
 import { useTranslate } from '@/i18n/use-translate'
@@ -31,7 +31,7 @@ const SECRETS_DOCS_URL = 'https://orca.dev/docs/model/secrets-and-environment'
 
 type ProjectSecretsSectionProps = {
   project: Project | null
-  yamlHooks: OrcaHooks | null
+  yamlHooks: EpsilonKitHooks | null
   updateProject?: (
     projectId: string,
     updates: ProjectUpdateArgs['updates']
@@ -257,7 +257,7 @@ export function ProjectSecretsSection({
             <div data-settings-row="" className="py-6 text-center text-xs text-muted-foreground">
               {t(
                 'settings.project.secrets.hostUnsupported',
-                'Update Orca on {{host}} to manage secrets there.',
+                'Update EpsilonKit on {{host}} to manage secrets there.',
                 { host: state.activeHostLabel }
               )}
             </div>
@@ -298,7 +298,7 @@ export function ProjectSecretsSection({
               <div data-settings-row="" className="py-2.5 text-xs text-muted-foreground">
                 {t(
                   'settings.project.secrets.hostUnsupported',
-                  'Update Orca on {{host}} to manage secrets there.',
+                  'Update EpsilonKit on {{host}} to manage secrets there.',
                   { host: state.activeHostLabel }
                 )}
               </div>

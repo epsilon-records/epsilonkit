@@ -6,7 +6,7 @@ import {
 } from '../../shared/window-ownership/window-claims'
 import { installBotWindowTitleNeedsYouSync } from './bot-window-title-needs-you'
 import { mainI18n, translateMain } from '../i18n/main-i18n'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { EpsilonKitRuntimeService } from '../runtime/epsilonkit-runtime'
 import { mainProcessState } from '../startup/main-process-state'
 import { appWindowByKey, fullAppWindows, onAppWindowsChanged } from './app-window-registry'
 import { ownerOfTab } from './app-window-routing'
@@ -142,7 +142,7 @@ export function installWindowTitleCoordinator(source: WindowTitleSource): {
   }
 }
 
-export function installWindowTitleStatusSync(runtime: OrcaRuntimeService): { dispose(): void } {
+export function installWindowTitleStatusSync(runtime: EpsilonKitRuntimeService): { dispose(): void } {
   const core = installWindowTitleCoordinator(runtime.windowOwnership)
   const { coordinator } = core
 

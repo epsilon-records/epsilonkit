@@ -37,23 +37,23 @@ export function newFolderSetupRunnerPath(
 const RUNNER_GITIGNORE = `${RUNNER_DIR_PREFIX}*\n.gitignore\n`
 
 /** A folder may itself be a Git checkout; keep its runners out of `git status` without editing its files. */
-export async function ignoreFolderSetupRunners(orcaDirFsPath: string): Promise<void> {
-  await writeFile(join(orcaDirFsPath, '.gitignore'), RUNNER_GITIGNORE, {
+export async function ignoreFolderSetupRunners(epsilonkitDirFsPath: string): Promise<void> {
+  await writeFile(join(epsilonkitDirFsPath, '.gitignore'), RUNNER_GITIGNORE, {
     flag: 'wx'
   }).catch(() => undefined)
 }
 
 const RUNNER_FILE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(sh|cmd)$/
 
-/** Drops the runners and ignore file Orca wrote in a Task Folder root's `.orca/`, leaving anything else. */
-export async function removeTaskFolderSetupRunners(orcaDir: string): Promise<void> {
-  const entries = await readdir(orcaDir, { withFileTypes: true }).catch(() => [])
+/** Drops the runners and ignore file EpsilonKit wrote in a Task Folder root's `.orca/`, leaving anything else. */
+export async function removeTaskFolderSetupRunners(epsilonkitDir: string): Promise<void> {
+  const entries = await readdir(epsilonkitDir, { withFileTypes: true }).catch(() => [])
   for (const entry of entries) {
     if (!entry.isDirectory() || !entry.name.startsWith(RUNNER_DIR_PREFIX)) {
       continue
     }
     // Never recursive: if .orca/ is swapped mid-cleanup, only runner-named files can go.
-    const runnerDir = join(orcaDir, entry.name)
+    const runnerDir = join(epsilonkitDir, entry.name)
     const runners = await readdir(runnerDir, { withFileTypes: true }).catch(() => [])
     for (const runner of runners) {
       if (runner.isFile() && RUNNER_FILE.test(runner.name)) {
@@ -62,7 +62,7 @@ export async function removeTaskFolderSetupRunners(orcaDir: string): Promise<voi
     }
     await rmdir(runnerDir).catch(() => undefined)
   }
-  const gitignore = join(orcaDir, '.gitignore')
+  const gitignore = join(epsilonkitDir, '.gitignore')
   const ignoreStat = await lstat(gitignore).catch(() => null)
   const ignoreText = ignoreStat?.isFile()
     ? await readFile(gitignore, 'utf-8').catch(() => null)

@@ -88,13 +88,13 @@ describe('pruneBunAotRuntimes', () => {
     ]) {
       await mkdir(dir, { recursive: true })
     }
-    await writeFile(join(oldDeadDir, 'orca-runtime'), 'old-dead')
-    await writeFile(join(oldTerminalPinnedDir, 'orca-runtime'), 'old-terminal-pinned')
-    await writeFile(join(oldRelayPinnedDir, 'orca-runtime'), 'old-relay-pinned')
-    await writeFile(join(activeDir, 'orca-runtime'), 'active')
-    await writeFile(join(activeDir, 'orca-runtime.download.tmp'), 'partial')
-    await writeFile(join(olderStagedDir, 'orca-runtime'), 'older-staged')
-    await writeFile(join(newestStagedDir, 'orca-runtime'), 'newest-staged')
+    await writeFile(join(oldDeadDir, 'epsilonkit-runtime'), 'old-dead')
+    await writeFile(join(oldTerminalPinnedDir, 'epsilonkit-runtime'), 'old-terminal-pinned')
+    await writeFile(join(oldRelayPinnedDir, 'epsilonkit-runtime'), 'old-relay-pinned')
+    await writeFile(join(activeDir, 'epsilonkit-runtime'), 'active')
+    await writeFile(join(activeDir, 'epsilonkit-runtime.download.tmp'), 'partial')
+    await writeFile(join(olderStagedDir, 'epsilonkit-runtime'), 'older-staged')
+    await writeFile(join(newestStagedDir, 'epsilonkit-runtime'), 'newest-staged')
     await writeFile(
       join(daemonDir, 'daemon-v74.pid'),
       JSON.stringify({ pid: 424242, appVersion: '1.4.302' })
@@ -113,12 +113,12 @@ describe('pruneBunAotRuntimes', () => {
     })
 
     expect(await exists(oldDeadDir)).toBe(false)
-    expect(await exists(join(oldTerminalPinnedDir, 'orca-runtime'))).toBe(true)
-    expect(await exists(join(oldRelayPinnedDir, 'orca-runtime'))).toBe(true)
-    expect(await exists(join(activeDir, 'orca-runtime'))).toBe(true)
-    expect(await exists(join(activeDir, 'orca-runtime.download.tmp'))).toBe(false)
+    expect(await exists(join(oldTerminalPinnedDir, 'epsilonkit-runtime'))).toBe(true)
+    expect(await exists(join(oldRelayPinnedDir, 'epsilonkit-runtime'))).toBe(true)
+    expect(await exists(join(activeDir, 'epsilonkit-runtime'))).toBe(true)
+    expect(await exists(join(activeDir, 'epsilonkit-runtime.download.tmp'))).toBe(false)
     expect(await exists(olderStagedDir)).toBe(false)
-    expect(await exists(join(newestStagedDir, 'orca-runtime'))).toBe(true)
+    expect(await exists(join(newestStagedDir, 'epsilonkit-runtime'))).toBe(true)
 
     // Opting out preserves live daemon/relay pinned versions, then reclaims root once both exit.
     await pruneBunAotRuntimes({
@@ -127,7 +127,7 @@ describe('pruneBunAotRuntimes', () => {
       isPidAlive: (pid) => pid === 434343
     })
     expect(await exists(oldTerminalPinnedDir)).toBe(false)
-    expect(await exists(join(oldRelayPinnedDir, 'orca-runtime'))).toBe(true)
+    expect(await exists(join(oldRelayPinnedDir, 'epsilonkit-runtime'))).toBe(true)
     expect(await exists(activeDir)).toBe(false)
 
     await pruneBunAotRuntimes({
@@ -248,7 +248,7 @@ describe('Bun AOT bundled resolution and failure circuit breaker', () => {
     await mkdir(dirname(markerPath), { recursive: true })
     await mkdir(staleDir, { recursive: true })
     await writeFile(markerPath, 'daemon_launch_failed\n')
-    await writeFile(join(staleDir, 'orca-runtime'), 'stale')
+    await writeFile(join(staleDir, 'epsilonkit-runtime'), 'stale')
 
     // Booting with Bun disabled skips failure-marker disk I/O while pruning still preserves the marker.
     const pausedBoot = await initializeInstalledBunAotRuntime({

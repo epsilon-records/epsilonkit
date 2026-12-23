@@ -65,7 +65,7 @@ describe('dev-launcher-shutdown', () => {
   it.skipIf(process.platform === 'win32')(
     'reaps a real detached process group and grandchild on SIGHUP',
     async () => {
-      const dir = mkdtempSync(path.join(tmpdir(), 'orca-dev-sighup-test-'))
+      const dir = mkdtempSync(path.join(tmpdir(), 'eki-dev-sighup-test-'))
       const pidFile = path.join(dir, 'grandchild.pid')
       let grandchildPid = 0
       const childScript = `

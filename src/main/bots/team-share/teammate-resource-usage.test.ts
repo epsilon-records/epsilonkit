@@ -158,7 +158,7 @@ it('groups a teammateâ€™s terminal and chat under their name, leaving the ownerâ
   expect(ptyIdOfKillTarget(handle)).toBe(mates.ptyId)
   expect(() => ptyIdOfKillTarget('teammate-terminal:0')).toThrow()
 
-  // `orca diagnostics memory` reads the paired reply: the teammate's usage is in it and its total.
+  // `eki diagnostics memory` reads the paired reply: the teammate's usage is in it and its total.
   const reply = toPairedMemoryReply(after)
   const replyBefore = toPairedMemoryReply(before)
   expect(reply.teammates).toEqual(after.teammates)
@@ -277,7 +277,7 @@ it('counts surviving teammate terminals after a host restart without changing th
     survivingMatePtyId
   )
 
-  // Diagnostics (`orca diagnostics memory`) also includes the surviving teammate terminal.
+  // Diagnostics (`eki diagnostics memory`) also includes the surviving teammate terminal.
   const replyAfter = toPairedMemoryReply(afterSnapshot)
   const replyBefore = toPairedMemoryReply(beforeSnapshot)
   expect(replyAfter.teammates).toEqual(afterSnapshot.teammates)

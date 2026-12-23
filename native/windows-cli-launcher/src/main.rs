@@ -1,4 +1,4 @@
-//! Launches the Orca CLI by running the packaged Electron binary as Node.
+//! Launches the EpsilonKit CLI by running the packaged Electron binary as Node.
 //!
 //! Why a native binary rather than the `.cmd` alone: `cmd.exe` reparses `%*` and
 //! executes or truncates embedded newlines, so orchestration message bodies
@@ -10,8 +10,8 @@
 //! child process is the shape antivirus MSIL heuristics are trained on, and it
 //! was flagged as exactly that across several vendors (#23383).
 //!
-//! On a Windows server host, orcad copies this binary into its profile and
-//! writes `orca-launcher.cfg` beside it; that file selects the server mode.
+//! On a Windows server host, ekid copies this binary into its profile and
+//! writes `epsilonkit-launcher.cfg` beside it; that file selects the server mode.
 
 use std::env;
 use std::ffi::{OsStr, OsString};
@@ -19,7 +19,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::{exit, Command};
 
-const SERVER_CONFIG_FILENAME: &str = "orca-launcher.cfg";
+const SERVER_CONFIG_FILENAME: &str = "epsilonkit-launcher.cfg";
 
 #[cfg(windows)]
 mod administrator_status;
@@ -29,7 +29,7 @@ fn main() {
     administrator_status::run_if_requested();
     let launcher = match env::current_exe() {
         Ok(path) => path,
-        Err(error) => fail(&format!("Unable to start the Orca CLI: {error}")),
+        Err(error) => fail(&format!("Unable to start the EpsilonKit CLI: {error}")),
     };
     if let Some(config) = launcher
         .parent()
@@ -67,7 +67,7 @@ fn main() {
         .join("index.js");
     if !cli_path.is_file() {
         fail(&format!(
-            "Unable to locate the Orca CLI entrypoint at \"{}\"",
+            "Unable to locate the EpsilonKit CLI entrypoint at \"{}\"",
             cli_path.display()
         ));
     }
@@ -94,7 +94,7 @@ fn main() {
         env::set_var("ORCA_APP_RESOURCES_PATH", resources_directory);
         run_cli_with_prefix(
             &bun_aot_path,
-            &[OsString::from("--orca-internal-child")],
+            &[OsString::from("--epsilonkit-internal-child")],
             Path::new("cli"),
         );
     }
@@ -171,7 +171,7 @@ fn resolve_desktop_bun_aot_runtime(resources_directory: &Path) -> Option<PathBuf
     let bundled_runtime = resources_directory
         .join("runtime")
         .join("bun-aot")
-        .join("orca-runtime.exe");
+        .join("epsilonkit-runtime.exe");
     let has_bundled = bundled_runtime.is_file();
     for root in roots {
         let aot_dir = root.join(&version);
@@ -181,7 +181,7 @@ fn resolve_desktop_bun_aot_runtime(resources_directory: &Path) -> Option<PathBuf
         if has_bundled {
             return Some(bundled_runtime);
         }
-        let runtime = aot_dir.join("orca-runtime.exe");
+        let runtime = aot_dir.join("epsilonkit-runtime.exe");
         if runtime.is_file() {
             return Some(runtime);
         }
@@ -194,7 +194,7 @@ fn resolve_desktop_bun_aot_runtime(resources_directory: &Path) -> Option<PathBuf
 fn run_server_cli(config_path: &Path) -> ! {
     let config = fs::read_to_string(config_path).unwrap_or_else(|error| {
         fail(&format!(
-            "Unable to read the Orca CLI configuration at \"{}\": {error}",
+            "Unable to read the EpsilonKit CLI configuration at \"{}\": {error}",
             config_path.display()
         ))
     });
@@ -204,13 +204,13 @@ fn run_server_cli(config_path: &Path) -> ! {
     let runtime_kind = optional_config_value(&config, "runtime");
     if !node_path.is_file() {
         fail(&format!(
-            "Unable to locate \"{}\"; reconnect to the Orca server to refresh the CLI",
+            "Unable to locate \"{}\"; reconnect to the EpsilonKit server to refresh the CLI",
             node_path.display()
         ));
     }
     if runtime_kind != Some("bun-aot") && !cli_path.is_file() {
         fail(&format!(
-            "Unable to locate \"{}\"; reconnect to the Orca server to refresh the CLI",
+            "Unable to locate \"{}\"; reconnect to the EpsilonKit server to refresh the CLI",
             cli_path.display()
         ));
     }
@@ -220,8 +220,8 @@ fn run_server_cli(config_path: &Path) -> ! {
         "NODE_OPTIONS",
         "NODE_REPL_EXTERNAL_MODULE",
         "ELECTRON_RUN_AS_NODE",
-        // A server started by the desktop's `orca serve` inherits this marker, which would make
-        // orchestration demand a bare `orca` resume command.
+        // A server started by the desktop's `eki serve` inherits this marker, which would make
+        // orchestration demand a bare `eki` resume command.
         "ORCA_WINDOWS_PACKAGED_CLI_LAUNCHER",
     ] {
         env::remove_var(name);
@@ -230,7 +230,7 @@ fn run_server_cli(config_path: &Path) -> ! {
         env::remove_var("BUN_BE_BUN");
         run_cli_with_prefix(
             &node_path,
-            &[OsString::from("--orca-internal-child")],
+            &[OsString::from("--epsilonkit-internal-child")],
             Path::new("cli"),
         )
     } else if runtime_kind == Some("bun-compiled") {
@@ -274,7 +274,7 @@ fn optional_config_value<'a>(config: &'a str, key: &str) -> Option<&'a str> {
 fn config_value<'a>(config: &'a str, key: &str, config_path: &Path) -> &'a str {
     optional_config_value(config, key).unwrap_or_else(|| {
         fail(&format!(
-            "The Orca CLI configuration at \"{}\" has no {key}",
+            "The EpsilonKit CLI configuration at \"{}\" has no {key}",
             config_path.display()
         ))
     })
@@ -295,7 +295,7 @@ fn run_cli_with_prefix(program: &Path, prefix_args: &[OsString], cli_path: &Path
 
     match command.status() {
         Ok(status) => exit(status.code().unwrap_or(1)),
-        Err(error) => fail(&format!("Unable to start the Orca CLI: {error}")),
+        Err(error) => fail(&format!("Unable to start the EpsilonKit CLI: {error}")),
     }
 }
 

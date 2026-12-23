@@ -63,7 +63,7 @@ export const MobileRelayCredentialBundleSchema = z
 export type MobileRelayCredentialBundle = z.infer<typeof MobileRelayCredentialBundleSchema>
 
 function credentialKey(hostId: string): string {
-  return `orca.mobile-relay.credentials.${hostId}`
+  return `epsilonkit.mobile-relay.credentials.${hostId}`
 }
 
 export function promotePairingJournalCredential(args: {
@@ -149,6 +149,6 @@ export async function deleteMobileRelayCredentialBundle(hostId: string): Promise
 
 function requireNativeSecretStore(): void {
   if (Platform.OS === 'web') {
-    throw new Error('Orca Relay credentials require a native secret store')
+    throw new Error('EpsilonKit Relay credentials require a native secret store')
   }
 }

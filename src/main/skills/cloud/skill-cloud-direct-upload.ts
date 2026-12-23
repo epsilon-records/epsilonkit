@@ -57,7 +57,7 @@ export async function uploadSkillPackageToSignedPolicy(input: {
   if (!archive.isFile() || archive.size !== input.expectedBytes) {
     throw new Error('skill-cloud-upload-source-changed')
   }
-  const boundary = `orca-skill-${randomBytes(18).toString('hex')}`
+  const boundary = `epsilonkit-skill-${randomBytes(18).toString('hex')}`
   const fields = Object.entries(input.policy.fields).map(([name, value]) =>
     fieldBytes(boundary, name, value)
   )

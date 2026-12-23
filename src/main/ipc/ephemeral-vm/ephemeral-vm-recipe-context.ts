@@ -1,7 +1,7 @@
 import type { Store } from '../../persistence/loading-store/store'
 import { loadHooksAsync } from '../../workspace-hooks/hooks'
 import { mapWithConcurrency } from '../../../shared/concurrency/map-with-concurrency'
-import type { OrcaHooks, OrcaVmRecipe } from '../../../shared/workspace-setup/orca-yaml-hook-types'
+import type { EpsilonKitHooks, EpsilonKitVmRecipe } from '../../../shared/workspace-setup/epsilonkit-yaml-hook-types'
 import type { EphemeralVmRecipeDoctorResult } from '../../../shared/remote-runtime/ephemeral-vm-recipes/ephemeral-vm-recipes'
 import { listEphemeralVmRuntimes } from '../../../shared/remote-runtime/ephemeral-vm-store/ephemeral-vm-runtime-store'
 import type { EphemeralVmRuntimeRecord } from '../../../shared/remote-runtime/ephemeral-vm-store/ephemeral-vm-runtimes'
@@ -15,8 +15,8 @@ import {
 export type EphemeralVmRecipeListResult = {
   status: 'ok' | 'error'
   repoPath: string | null
-  recipes: OrcaVmRecipe[]
-  diagnostics: OrcaHooks['environmentRecipeDiagnostics']
+  recipes: EpsilonKitVmRecipe[]
+  diagnostics: EpsilonKitHooks['environmentRecipeDiagnostics']
   message?: string
   messageCode?: string
   messageParams?: Record<string, string | number>
@@ -26,8 +26,8 @@ export type EphemeralVmRecipeCatalogEntry = {
   repoId: string
   repoName: string
   repoPath: string
-  recipes: OrcaVmRecipe[]
-  diagnostics: OrcaHooks['environmentRecipeDiagnostics']
+  recipes: EpsilonKitVmRecipe[]
+  diagnostics: EpsilonKitHooks['environmentRecipeDiagnostics']
 }
 
 export type RecipeRepoResult =
@@ -44,7 +44,7 @@ const RECIPE_CATALOG_READ_CONCURRENCY = 8
 export async function listRecipes(
   store: Store,
   repoId: string,
-  pluginRecipes: readonly OrcaVmRecipe[] = []
+  pluginRecipes: readonly EpsilonKitVmRecipe[] = []
 ): Promise<EphemeralVmRecipeListResult> {
   const repo = store.getRepo(repoId)
   if (!repo || isFolderRepo(repo)) {
@@ -64,7 +64,7 @@ export async function listRecipes(
 
 export async function listRecipeCatalog(
   store: Store,
-  pluginRecipes: readonly OrcaVmRecipe[] = []
+  pluginRecipes: readonly EpsilonKitVmRecipe[] = []
 ): Promise<EphemeralVmRecipeCatalogEntry[]> {
   const localGitRepos = store
     .getRepos()
@@ -101,7 +101,7 @@ export function getRecipeRepo(store: Store, repoId: string): RecipeRepoResult {
 function currentRecipeOptions({
   timeoutSeconds,
   passEnv
-}: OrcaVmRecipe): Pick<OrcaVmRecipe, 'timeoutSeconds' | 'passEnv'> {
+}: EpsilonKitVmRecipe): Pick<EpsilonKitVmRecipe, 'timeoutSeconds' | 'passEnv'> {
   return {
     ...(timeoutSeconds ? { timeoutSeconds } : {}),
     ...(passEnv ? { passEnv } : {})
@@ -115,7 +115,7 @@ export async function getRuntimeRecipeContext(
 ): Promise<{
   runtime: EphemeralVmRuntimeRecord
   repoPath: string
-  recipe: OrcaVmRecipe
+  recipe: EpsilonKitVmRecipe
 }> {
   const runtime = listEphemeralVmRuntimes(userDataPath).find((entry) => entry.id === runtimeId)
   if (!runtime) {
@@ -124,7 +124,7 @@ export async function getRuntimeRecipeContext(
   const repo = runtime.repoId ? getRecipeRepo(store, runtime.repoId) : null
   if (!repo?.ok) {
     // Why: a re-added or removed repo must not strand the VM; the snapshot plus recorded checkout
-    // path are everything destroy needs (stablyai/orca#17293). Only trust the path while it still
+    // path are everything destroy needs (stablyai/epsilonkit#17293). Only trust the path while it still
     // holds the same recipe, so a different checkout later placed there can't run its scripts.
     const fallback = runtime.recipe && runtime.repoPath ? runtime.recipe : null
     if (fallback && runtime.repoPath) {
@@ -161,8 +161,8 @@ export async function getRuntimeRecipeContext(
 export async function resolveRecipeForRepo(
   repoPath: string,
   recipeId: string,
-  pluginRecipes: readonly OrcaVmRecipe[] = []
-): Promise<OrcaVmRecipe | null> {
+  pluginRecipes: readonly EpsilonKitVmRecipe[] = []
+): Promise<EpsilonKitVmRecipe | null> {
   return (
     combineEphemeralVmRecipes(
       (await loadHooksAsync(repoPath))?.environmentRecipes ?? [],
@@ -174,9 +174,9 @@ export async function resolveRecipeForRepo(
 /** Project-owned recipes are authoritative for their repository and shadow
  * same-id global plugin recipes without disabling the rest of the pack. */
 export function combineEphemeralVmRecipes(
-  repoRecipes: readonly OrcaVmRecipe[],
-  pluginRecipes: readonly OrcaVmRecipe[]
-): OrcaVmRecipe[] {
+  repoRecipes: readonly EpsilonKitVmRecipe[],
+  pluginRecipes: readonly EpsilonKitVmRecipe[]
+): EpsilonKitVmRecipe[] {
   const repoIds = new Set(repoRecipes.map((recipe) => recipe.id))
   return [...repoRecipes, ...pluginRecipes.filter((recipe) => !repoIds.has(recipe.id))]
 }

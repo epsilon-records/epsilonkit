@@ -3,9 +3,9 @@ import { sliceAtCodeUnitLimit } from '../../shared/text/surrogate-safe-text-slic
 import type { Automation } from '../../shared/automations/automation-definition'
 import { BOT_ADDRESS_PREFIX, botAddressArgument } from '../../shared/bot-roster'
 import {
-  formatOrcaSessionAddress,
-  type OrcaSessionId
-} from '../../shared/agent-session/identity/orca-session-address'
+  formatEpsilonKitSessionAddress,
+  type EpsilonKitSessionId
+} from '../../shared/agent-session/identity/epsilonkit-session-address'
 import { scopedCrewChange } from '../runtime/orchestration/crew/crew-changes'
 import type { OrchestrationDb } from '../runtime/orchestration/db/orchestration-db'
 
@@ -45,12 +45,12 @@ export const clipTitle = (s: string | null | undefined, max = 80) => {
 export function unbindFinishedRuns(
   db: OrchestrationDb,
   ids: readonly string[],
-  from: readonly OrcaSessionId[]
+  from: readonly EpsilonKitSessionId[]
 ): void {
   if (!ids.length || !from.length) {
     return
   }
-  const sql = `UPDATE runs SET coordinator_handle = NULL, coordinator_pane_key = NULL, coordinator_orca_session_id = NULL, coordinator_orca_session_id_generation = NULL, consumer_generation = consumer_generation + 1, updated_at = datetime('now') WHERE id ${J} AND coordinator_orca_session_id ${J} RETURNING id`
+  const sql = `UPDATE runs SET coordinator_handle = NULL, coordinator_pane_key = NULL, coordinator_epsilonkit_session_id = NULL, coordinator_epsilonkit_session_id_generation = NULL, consumer_generation = consumer_generation + 1, updated_at = datetime('now') WHERE id ${J} AND coordinator_epsilonkit_session_id ${J} RETURNING id`
   let changed: string[] = []
   db.db.exec('BEGIN IMMEDIATE')
   try {
@@ -100,12 +100,12 @@ const OPEN_QUESTION_SQL = `SELECT br.message_id AS id, br.to_bot_id AS toBotId, 
 /** Open peer questions/handoffs sent from the chat's own address; Run-sent ones follow the Run. */
 export function readSideChatOpenQuestions(
   db: OrchestrationDb | null,
-  fromIds: readonly OrcaSessionId[]
+  fromIds: readonly EpsilonKitSessionId[]
 ): SideChatOpenQuestion[] {
   if (!db) {
     return []
   }
-  const handles = fromIds.map((id) => formatOrcaSessionAddress(id))
+  const handles = fromIds.map((id) => formatEpsilonKitSessionAddress(id))
   return db.db
     .prepare(OPEN_QUESTION_SQL)
     .all(JSON.stringify(handles))
@@ -134,13 +134,13 @@ export function sideChatOwesNoRunsOrAutomations(
   db: OrchestrationDb | null,
   automations: readonly Automation[],
   botId: string,
-  fromIds: readonly OrcaSessionId[],
+  fromIds: readonly EpsilonKitSessionId[],
   matchIds: ReadonlySet<string>
 ): boolean {
   if (db) {
     const directStmt = db.db.prepare(DIRECT_CHAT_DEBT_SQL)
     for (const id of fromIds) {
-      if (directStmt.get(formatOrcaSessionAddress(id))) {
+      if (directStmt.get(formatEpsilonKitSessionAddress(id))) {
         return false
       }
     }
@@ -153,7 +153,7 @@ export function sideChatOwesNoRunsOrAutomations(
 
 export function readSideChatRuns(
   db: OrchestrationDb | null,
-  from: readonly OrcaSessionId[],
+  from: readonly EpsilonKitSessionId[],
   includeWorkers = true
 ): SideChatRuns {
   if (!db) {
@@ -161,9 +161,9 @@ export function readSideChatRuns(
   }
   const bound = [
     ...new Set(
-      from.flatMap((orcaSessionId) =>
+      from.flatMap((epsilonkitSessionId) =>
         db
-          .runsBoundToCoordinator({ orcaSessionId, paneKey: null, terminalHandle: null })
+          .runsBoundToCoordinator({ epsilonkitSessionId, paneKey: null, terminalHandle: null })
           .map((r) => r.id)
       )
     )

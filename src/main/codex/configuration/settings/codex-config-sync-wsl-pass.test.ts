@@ -23,14 +23,14 @@ vi.mock('node:os', async (importOriginal) => {
 
 import { runCodexConfigSyncWslPass } from './codex-config-sync-wsl-pass'
 
-const MARKER = '# orca: tab edit kept from before the update'
+const MARKER = '# epsilonkit: tab edit kept from before the update'
 
 describe.skipIf(process.platform === 'win32')('WSL Codex settings sync inside the distro', () => {
   let systemHome: string
   let runtimeHome: string
 
   beforeEach(() => {
-    home.path = realpathSync(mkdtempSync(join(tmpdir(), 'orca-wsl-sync-')))
+    home.path = realpathSync(mkdtempSync(join(tmpdir(), 'epsilonkit-wsl-sync-')))
     systemHome = join(home.path, '.codex')
     runtimeHome = join(home.path, '.local/share/orca/codex-accounts/acct/home')
     mkdirSync(systemHome, { recursive: true })
@@ -155,7 +155,7 @@ describe.skipIf(process.platform === 'win32')('WSL Codex settings sync inside th
   })
 
   it('syncs a home whose account store was moved off $HOME through a link', () => {
-    const elsewhere = realpathSync(mkdtempSync(join(tmpdir(), 'orca-wsl-store-')))
+    const elsewhere = realpathSync(mkdtempSync(join(tmpdir(), 'epsilonkit-wsl-store-')))
     try {
       rmSync(join(home.path, '.local/share/orca/codex-accounts'), { recursive: true })
       symlinkSync(elsewhere, join(home.path, '.local/share/orca/codex-accounts'))

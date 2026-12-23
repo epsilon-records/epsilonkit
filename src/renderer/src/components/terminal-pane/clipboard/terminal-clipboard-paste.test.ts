@@ -13,11 +13,11 @@ describe('pasteTerminalClipboard', () => {
         paste: pasteFiles,
         toPaneShellPath: (path) => path
       },
-      saveClipboardImageAsTempFile: async () => '/tmp/orca-paste.png',
+      saveClipboardImageAsTempFile: async () => '/tmp/epsilonkit-paste.png',
       pasteText
     })
     expect(result).toEqual({ status: 'pasted', kind: 'image-path' })
     expect(pasteFiles).not.toHaveBeenCalled()
-    expect(pasteText).toHaveBeenCalledWith('/tmp/orca-paste.png', expect.anything())
+    expect(pasteText).toHaveBeenCalledWith('/tmp/epsilonkit-paste.png', expect.anything())
   })
 })

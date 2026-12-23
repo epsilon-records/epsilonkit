@@ -35,7 +35,7 @@ describe('wsl login shell command helpers', () => {
   it.skipIf(process.platform === 'win32')(
     'resolves env-node launchers from the current login-shell PATH on every run',
     () => {
-      const root = mkdtempSync(join(tmpdir(), 'orca-wsl-login-codex-'))
+      const root = mkdtempSync(join(tmpdir(), 'epsilonkit-wsl-login-codex-'))
       const tools = join(root, 'tools')
       const loginBin = join(root, 'login')
       const v1Bin = join(root, 'nvm-v1')
@@ -93,7 +93,7 @@ describe('wsl login shell command helpers', () => {
     }
 
     // Fence interactive rc/motd stdout before comparing command output byte-for-byte.
-    const captured = buildWslCapturedLoginShellCommand('orca_value=ok; printf "<%s>" "$orca_value"')
+    const captured = buildWslCapturedLoginShellCommand('epsilonkit_value=ok; printf "<%s>" "$epsilonkit_value"')
 
     expect(
       captured.readStdout(
@@ -158,13 +158,13 @@ describe('wsl login shell command helpers', () => {
 describe('in-guest wrapper root resolution', () => {
   it('resolves the published root ahead of the legacy path under a real shell', () => {
     const script = buildWslInteractiveLoginShellCommand()
-    const prologue = script.split('_orca_wsl_shell_name=')[0] as string
+    const prologue = script.split('_epsilonkit_wsl_shell_name=')[0] as string
     const probe = [
       'ORCA_SHELL_READY_ROOT=/mnt/c/ud/shell-wrappers/deadbeefdeadbeef/shell-ready',
       'ORCA_USER_DATA_PATH=/mnt/c/ud',
       'export ORCA_SHELL_READY_ROOT ORCA_USER_DATA_PATH',
       prologue,
-      'printf "%s" "$_orca_shell_ready_root"'
+      'printf "%s" "$_epsilonkit_shell_ready_root"'
     ].join('\n')
     const result = spawnSync('sh', ['-c', probe], { encoding: 'utf8' })
     expect(result.status).toBe(0)
@@ -173,7 +173,7 @@ describe('in-guest wrapper root resolution', () => {
 })
 
 describe('guest ready marker for a held startup command', () => {
-  const MARKER = '\x1b]777;orca-shell-ready\x07'
+  const MARKER = '\x1b]777;epsilonkit-shell-ready\x07'
 
   /** Runs the guest script with a stub login shell that reports how it was exec'd. */
   function runGuestScript(opts: {
@@ -181,7 +181,7 @@ describe('guest ready marker for a held startup command', () => {
     features?: string
     wrapperRoot?: 'zsh' | 'bash' | 'none'
   }): { stdout: string; status: number | null } {
-    const root = mkdtempSync(join(tmpdir(), 'orca-wsl-ready-'))
+    const root = mkdtempSync(join(tmpdir(), 'epsilonkit-wsl-ready-'))
     try {
       const bin = join(root, 'bin')
       const wrappers = join(root, 'wrappers')
@@ -263,7 +263,7 @@ describe('guest ready marker for a held startup command', () => {
       const fish = runGuestScript({ shellName: 'fish', features: 'ready', wrapperRoot: 'zsh' })
       expect(fish.stdout.startsWith(MARKER)).toBe(false)
       expect(fish.stdout).toContain('EXEC features=unset args=-l -C')
-      expect(fish.stdout).toMatch(/printf "\\033\]777;orca-shell-ready\\007"\n+$/)
+      expect(fish.stdout).toMatch(/printf "\\033\]777;epsilonkit-shell-ready\\007"\n+$/)
     }
   )
 
@@ -272,7 +272,7 @@ describe('guest ready marker for a held startup command', () => {
     () => {
       for (const shellName of ['dash', 'zsh', 'fish']) {
         const run = runGuestScript({ shellName, wrapperRoot: 'none' })
-        expect(run.stdout).not.toContain('orca-shell-ready')
+        expect(run.stdout).not.toContain('epsilonkit-shell-ready')
       }
     }
   )

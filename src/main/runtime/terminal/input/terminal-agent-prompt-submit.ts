@@ -9,13 +9,13 @@ import type {
   RuntimeTerminalSend
 } from '../../../../shared/terminal/runtime/runtime-terminal-send-contract'
 import type { AgentTransitionDetector } from '../../../agent-hooks/observations/agent-transition-detector'
-import { OrcaRuntimeWithWriteTerminalAgentPrompt } from './terminal-agent-prompt'
+import { EpsilonKitRuntimeWithWriteTerminalAgentPrompt } from './terminal-agent-prompt'
 import {
   AgentPromptPermissionReturnedError,
   waitWhileAgentPromptBlocked
 } from './agent-prompt-permission-hold'
 
-export abstract class OrcaRuntimeWithSubmitTerminalAgentPrompt extends OrcaRuntimeWithWriteTerminalAgentPrompt {
+export abstract class EpsilonKitRuntimeWithSubmitTerminalAgentPrompt extends EpsilonKitRuntimeWithWriteTerminalAgentPrompt {
   private readonly agentPromptSubmissionQueues = new Map<string, PrioritySemaphore>()
 
   abstract readonly agentTransitions: Pick<AgentTransitionDetector, 'subscribe'>

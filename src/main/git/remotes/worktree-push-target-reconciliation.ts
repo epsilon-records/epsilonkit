@@ -14,11 +14,11 @@ import {
   type WorktreePushTargetStore
 } from './worktree-push-target-cleanup'
 
-// Orca-shaped names only narrow candidates; provenance must independently prove ownership.
+// EpsilonKit-shaped names only narrow candidates; provenance must independently prove ownership.
 const ORCA_PR_REMOTE_NAME_PATTERN =
   /^pr-(?:head|[a-z0-9](?:[a-z0-9._-]*[a-z0-9])?)(?:-[0-9]{1,2})?$/
 
-export function isOrcaGeneratedPrRemoteName(name: string): boolean {
+export function isEpsilonKitGeneratedPrRemoteName(name: string): boolean {
   return ORCA_PR_REMOTE_NAME_PATTERN.test(name)
 }
 
@@ -35,7 +35,7 @@ async function listPrRemoteCandidates(
     return []
   }
   return [...parseGitRemoteFetchUrls(stdout)]
-    .filter(([name]) => isOrcaGeneratedPrRemoteName(name))
+    .filter(([name]) => isEpsilonKitGeneratedPrRemoteName(name))
     .map(([name, url]) => ({ name, url }))
 }
 
@@ -145,7 +145,7 @@ export async function reconcileOrphanedPrRemotes(
   store: WorktreePushTargetStore,
   gitOptions: { wslDistro?: string } = {}
 ): Promise<void> {
-  // Without Orca-created fork remote provenance for this repo, nothing can be reclaimed; skip Git scans.
+  // Without EpsilonKit-created fork remote provenance for this repo, nothing can be reclaimed; skip Git scans.
   if (!shouldReconcileNow(repoId) || !hasRepoRemoteCreatedPushTarget(store, repoId)) {
     return
   }

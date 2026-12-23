@@ -29,7 +29,7 @@ afterEach(async () => {
 })
 
 async function fixture() {
-  const root = await mkdtemp(join(tmpdir(), 'orca-generated-reclaim-'))
+  const root = await mkdtemp(join(tmpdir(), 'epsilonkit-generated-reclaim-'))
   roots.push(root)
   const repoRoot = join(root, 'main')
   const sibling = join(root, 'sibling')
@@ -365,7 +365,7 @@ it('prunes stale tsrs version caches and reclaims idle typecheck caches without 
 })
 
 it('keeps external Bun caches behind a linked worktree cache directory', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'orca-cache-boundary-'))
+  const root = await mkdtemp(join(tmpdir(), 'epsilonkit-cache-boundary-'))
   roots.push(root)
   const worktree = join(root, 'worktree')
   const external = join(root, 'external')

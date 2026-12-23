@@ -1,7 +1,7 @@
-import type { OrcaHooks } from '../../../../shared/workspace-setup/orca-yaml-hook-types'
+import type { EpsilonKitHooks } from '../../../../shared/workspace-setup/epsilonkit-yaml-hook-types'
 
 /** The environment recipe commands a vmRecipe trust approval covers. */
-export function getVmRecipeTrustContent(yamlHooks: OrcaHooks | null): string {
+export function getVmRecipeTrustContent(yamlHooks: EpsilonKitHooks | null): string {
   return (yamlHooks?.environmentRecipes ?? [])
     .map((recipe) =>
       [

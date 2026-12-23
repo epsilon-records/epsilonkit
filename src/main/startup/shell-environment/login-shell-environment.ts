@@ -15,7 +15,7 @@ import {
 } from './hydrate-shell-path'
 import { shellProbeDetached } from './shell-path-probe'
 import {
-  keepOrcaPathEntries,
+  keepEpsilonKitPathEntries,
   bindShellProbeLifetime,
   spawnShellProbe
 } from './shell-probe-lifetime'
@@ -260,7 +260,7 @@ export function captureLoginShellEnvironment(
         fromFallbackShell = !environment
         return {
           status: 'captured',
-          env: fromLaunchPath ? keepOrcaPathEntries(captured, env) : captured
+          env: fromLaunchPath ? keepEpsilonKitPathEntries(captured, env) : captured
         }
       })
       .catch(() => {

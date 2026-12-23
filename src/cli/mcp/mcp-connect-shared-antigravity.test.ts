@@ -117,7 +117,7 @@ function waitForJsonLines(
   })
 }
 
-describe('shared Antigravity orca mcp connect boundary', () => {
+describe('shared Antigravity eki mcp connect boundary', () => {
   afterEach(() => {
     vi.unstubAllEnvs()
     process.exitCode = undefined
@@ -140,7 +140,7 @@ describe('shared Antigravity orca mcp connect boundary', () => {
       const configure = vi.fn()
       try {
         const run = runCliMain(
-          ['mcp', 'connect', 'srv-orca-hub', '--agent', 'antigravity'],
+          ['mcp', 'connect', 'srv-epsilonkit-hub', '--agent', 'antigravity'],
           process.cwd(),
           configure
         )
@@ -178,7 +178,7 @@ describe('shared Antigravity orca mcp connect boundary', () => {
           result: {
             protocolVersion: '2025-11-25',
             capabilities: { tools: {} },
-            serverInfo: { name: 'orca' }
+            serverInfo: { name: 'epsilonkit' }
           }
         })
         expect(replies[1]).toEqual({ jsonrpc: '2.0', id: 2, result: { tools: [] } })

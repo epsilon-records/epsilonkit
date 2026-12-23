@@ -15,14 +15,14 @@ import { defineFixture } from '../../../component-fixtures/component-fixture'
 function manifest(version: string, extensions: string[][]): PluginManifest {
   return pluginManifestSchema.parse({
     manifestVersion: 2,
-    id: 'orca-excalidraw',
+    id: 'epsilonkit-excalidraw',
     publisher: 'stablyai',
     name: 'Excalidraw',
     version,
     execution: 'sandboxed-ui',
     description: 'Draw and edit .excalidraw diagrams.',
     license: 'MIT',
-    engines: { orca: '>=1.4.248' },
+    engines: { epsilonkit: '>=1.4.248' },
     capabilities: [],
     contributes: {
       customEditors: extensions.map((ext, index) => ({
@@ -62,7 +62,7 @@ function hoverSetup(): void {
     manifest('2.1.0', [['.excalidraw', '.excalidraw.json']])
   window.api.plugins.previewMarketplaceUpdate = async () => ({
     marketplaceSourceId: 'official',
-    marketplaceName: 'Orca Plugins',
+    marketplaceName: 'EpsilonKit Plugins',
     marketplaceOwner: 'stablyai',
     marketplaceCommit: 'c',
     pluginKey: installed.pluginKey,

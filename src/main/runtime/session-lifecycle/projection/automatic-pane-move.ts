@@ -7,7 +7,7 @@ import type {
   AutomaticSwitchTerminalPane
 } from '../../../providers/accounts/automatic-switch-adapter'
 import type { RuntimePtyWorktreeRecord } from '../../terminal/records/runtime-terminal-state-records'
-import type { OrcaRuntimeWithRestartAgentPaneInPlace } from './restart-agent-pane-in-place'
+import type { EpsilonKitRuntimeWithRestartAgentPaneInPlace } from './restart-agent-pane-in-place'
 import { AutomaticPaneHolderStore } from './automatic-pane-holders'
 
 export type AutomaticPaneMoveDeps = {
@@ -16,8 +16,8 @@ export type AutomaticPaneMoveDeps = {
   phaseOf: (paneKey: string) => AgentPhase
   restartRefusalBeforeStop: (pty: RuntimePtyWorktreeRecord) => string | null
   restartAgentPaneInPlace: (
-    ...args: Required<Parameters<OrcaRuntimeWithRestartAgentPaneInPlace['restartAgentPaneInPlace']>>
-  ) => ReturnType<OrcaRuntimeWithRestartAgentPaneInPlace['restartAgentPaneInPlace']>
+    ...args: Required<Parameters<EpsilonKitRuntimeWithRestartAgentPaneInPlace['restartAgentPaneInPlace']>>
+  ) => ReturnType<EpsilonKitRuntimeWithRestartAgentPaneInPlace['restartAgentPaneInPlace']>
 }
 
 export type AutomaticPaneMoveResult =

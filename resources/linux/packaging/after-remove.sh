@@ -1,5 +1,5 @@
 #!/bin/bash
-# Remove only our install-owned symlink; preserve any unrelated /usr/bin/epsilonkit.
+# Remove only our install-owned symlink; preserve any unrelated /usr/bin/eki.
 set -e
 
 # RPM passes an instance count; dpkg passes the package lifecycle action.
@@ -8,12 +8,12 @@ case "${1-}" in
   *) exit 0 ;;
 esac
 
-link="/usr/bin/epsilonkit"
+link="/usr/bin/eki"
 
 if [ -L "$link" ]; then
   target="$(readlink "$link" || true)"
   case "$target" in
-    /opt/EpsilonKit/resources/bin/epsilonkit|/opt/epsilonkit-ide/resources/bin/epsilonkit|/opt/epsilonkit/resources/bin/epsilonkit)
+    /opt/EpsilonKit/resources/bin/eki|/opt/epsilonkit-ide/resources/bin/eki|/opt/epsilonkit/resources/bin/eki)
       rm -f "$link"
       ;;
   esac

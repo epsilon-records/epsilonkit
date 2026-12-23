@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { stripInheritedAgentSessionEnv } from './parent-agent-session-env'
 
 describe('stripInheritedAgentSessionEnv host credential boundary', () => {
-  it('strips inherited Orca host integration tokens on POSIX and Windows (case-insensitively)', () => {
+  it('strips inherited EpsilonKit host integration tokens on POSIX and Windows (case-insensitively)', () => {
     const posixEnv: NodeJS.ProcessEnv = {
       PATH: '/usr/bin',
       ORCA_AZURE_DEVOPS_API_BASE_URL: 'https://tfs.example',
@@ -21,12 +21,12 @@ describe('stripInheritedAgentSessionEnv host credential boundary', () => {
 
     const winEnv: NodeJS.ProcessEnv = {
       PATH: 'C:\\Windows',
-      orca_azure_devops_token: 'secret-1',
-      Orca_Azure_Devops_Pat: 'secret-2',
+      epsilonkit_azure_devops_token: 'secret-1',
+      EpsilonKit_Azure_Devops_Pat: 'secret-2',
       ORCA_AZURE_DEVOPS_ACCESS_TOKEN: 'secret-3',
-      Orca_Gitea_Token: 'secret-4',
-      orca_bitbucket_access_token: 'secret-5',
-      orca_bitbucket_api_token: 'secret-6'
+      EpsilonKit_Gitea_Token: 'secret-4',
+      epsilonkit_bitbucket_access_token: 'secret-5',
+      epsilonkit_bitbucket_api_token: 'secret-6'
     }
     stripInheritedAgentSessionEnv(winEnv, { platform: 'win32' })
     expect(winEnv).toEqual({ PATH: 'C:\\Windows' })

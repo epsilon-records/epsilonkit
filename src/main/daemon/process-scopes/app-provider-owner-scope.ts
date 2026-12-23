@@ -17,7 +17,7 @@ const STANDALONE_SCOPE_PROBE_TIMEOUT_MS = 1_500
 let probeSequence = 0
 
 /** Top-level and unbound: an agent the app launched must not stop when the daemon does. */
-export const APP_PROVIDER_SLICE = 'orca_agents.slice'
+export const APP_PROVIDER_SLICE = 'epsilonkit_agents.slice'
 
 export type ProviderOwnerScopeRuntime = Pick<
   TerminalScopeRuntime,
@@ -168,7 +168,7 @@ export type StandaloneAppProviderScopeDeps = Omit<
 }
 
 /**
- * Resolves the unbound app-side provider scope without waiting for `orcad` to launch,
+ * Resolves the unbound app-side provider scope without waiting for `ekid` to launch,
  * verifying via an async transient scope probe that the user manager accepts scopes.
  */
 export async function resolveStandaloneAppProviderOwnerScope(
@@ -220,7 +220,7 @@ export async function resolveStandaloneAppProviderOwnerScope(
     '--collect',
     ...(noExpandEnvironment ? ['--expand-environment=no'] : []),
     `--slice=${APP_PROVIDER_SLICE}`,
-    `--unit=orca_provider_probe_${pid}_${++probeSequence}.scope`,
+    `--unit=epsilonkit_provider_probe_${pid}_${++probeSequence}.scope`,
     '--',
     trueBinary
   ]

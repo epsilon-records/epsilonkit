@@ -22,7 +22,7 @@ export async function buildPtyIpcSpawnOptions(
     isDaemonHostSpawn: ctx.isDaemonHostSpawn,
     connectionId: args.connectionId,
     skipCodexHomeEnv: ctx.skipCodexHomeEnv,
-    stripInheritedOrcaCodexHome: ctx.stripInheritedOrcaCodexHome,
+    stripInheritedEpsilonKitCodexHome: ctx.stripInheritedEpsilonKitCodexHome,
     codexResumeHomeSelected: ctx.codexResumeHomeSelected,
     settings
   })

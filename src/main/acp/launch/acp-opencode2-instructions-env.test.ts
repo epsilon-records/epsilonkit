@@ -16,7 +16,7 @@ import { acpLaunchSpecFor } from './acp-launch-registry'
 import { resolveAcpLaunchInvocation } from './acp-structured-launch-resolution'
 
 const PREAMBLE =
-  'You are ReproBot.\n\n## Tools\n- orca\n\n## SOUL.md\nBe direct.\n\n## Rules\n- Stay focused.'
+  'You are ReproBot.\n\n## Tools\n- epsilonkit\n\n## SOUL.md\nBe direct.\n\n## Rules\n- Stay focused.'
 
 const FAKE_RELAY_CLIENT_IDENTITY: Pick<DaemonClient, 'getDaemonIdentity'> = {
   getDaemonIdentity: () => ({
@@ -73,7 +73,7 @@ describe('opencode2 ACP launch OPENCODE_CONFIG_DIR delivery', () => {
   let botHome: string
 
   beforeAll(async () => {
-    root = await mkdtemp(join(tmpdir(), 'orca-opencode2-env-'))
+    root = await mkdtemp(join(tmpdir(), 'epsilonkit-opencode2-env-'))
     dataDirectory = join(root, 'user-data')
     botHome = join(root, 'bot-home')
     await mkdir(dataDirectory, { recursive: true })

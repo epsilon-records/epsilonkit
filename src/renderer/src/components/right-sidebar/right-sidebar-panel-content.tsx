@@ -36,7 +36,7 @@ function ExplorerPanel({
     setMounted(true)
     if (returnFocus.current) {
       returnFocus.current = false
-      document.querySelector<HTMLElement>('[data-orca-explorer-shell]')?.focus()
+      document.querySelector<HTMLElement>('[data-epsilonkit-explorer-shell]')?.focus()
     }
   }, [])
   const linkedFolder = useAppStoreFields(

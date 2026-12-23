@@ -1,4 +1,4 @@
-// `orca lark`: Feishu / Lark registration on the shared chat-app CLI engine (local host delivery).
+// `epsilonkit lark`: Feishu / Lark registration on the shared chat-app CLI engine (local host delivery).
 import { createChatAppHandlers } from '../chat-apps/chat-app-cli'
 import type { CommandHandler } from '../dispatch/dispatch'
 

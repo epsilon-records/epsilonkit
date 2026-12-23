@@ -1,5 +1,5 @@
-// `orca bot connectors`: per service, the tool a bot uses, who it acts as, whether it is signed in on
-// this computer, and whether Orca Cloud wakes it there; with the workspaces it is in, as refs.
+// `eki bot connectors`: per service, the tool a bot uses, who it acts as, whether it is signed in on
+// this computer, and whether EpsilonKit Cloud wakes it there; with the workspaces it is in, as refs.
 import { botLinearWorkspaces, botSlackApps, type Bot } from '../bot-types'
 import {
   CONNECTOR_SOURCE_NAMES,
@@ -36,7 +36,7 @@ export type BotConnectorService = {
   connectionUnknown?: true
   /** The one line to tell the owner when it isn't signed in. */
   gap?: string
-  /** Connected to Orca Cloud or local host, which wakes the bot there. */
+  /** Connected to EpsilonKit Cloud or local host, which wakes the bot there. */
   wakes: boolean
   /** A link the owner opens to approve what the bot's app newly needs. */
   approveUrl?: string
@@ -59,7 +59,7 @@ export type BotConnectorsView = {
   workspacesNote?: string
 }
 
-/** The GitHub line while gh is signed out: on a headless Orca server, by its name (orcaSignInServer). */
+/** The GitHub line while gh is signed out: on a headless EpsilonKit server, by its name (epsilonkitSignInServer). */
 export function ghSignedOutGap(server: string | null): string {
   return server
     ? `gh is signed out on ${server}. Ask your owner to run \`gh auth login\` on ${server}.`
@@ -67,7 +67,7 @@ export function ghSignedOutGap(server: string | null): string {
 }
 export const GH_MISSING = 'Install the GitHub CLI (gh) on this computer, then run `gh auth login`.'
 export const GH_UNREAD =
-  "Orca couldn't read gh's sign-in on this computer; `gh auth status` shows it."
+  "EpsilonKit couldn't read gh's sign-in on this computer; `gh auth status` shows it."
 export const LINEAR_NO_KEY =
   'Connect Linear to your bot, or add a Linear API key in Settings › Integrations.'
 
@@ -76,7 +76,7 @@ export const LINEAR_NO_KEY =
 // googleApp: whether this computer has a Google app (client) to sign in with.
 // googleDefault: this computer's default as the host reads it: an account, none, or unreadable.
 // gh: absent when gh's sign-in couldn't be read (a timeout, a locked keyring), so it isn't called signed out.
-// server: this host's name when it is a headless Orca server; null on a computer with Orca's window.
+// server: this host's name when it is a headless EpsilonKit server; null on a computer with EpsilonKit's window.
 export type LocalChatConnectorState = {
   source: 'lark' | 'telegram' | 'imessage'
   tool: string
@@ -99,7 +99,7 @@ export type LocalSignIns = {
   localChat?: readonly LocalChatConnectorState[]
 }
 
-const OFFER_GOOGLE = '`orca bot connectors --offer google`'
+const OFFER_GOOGLE = '`eki bot connectors --offer google`'
 const GOOGLE_HOST_GAPS: Record<Exclude<GoogleHostConnect, 'connected'>, string> = {
   'no-app': `Google isn't set up on this computer; ${OFFER_GOOGLE} asks your owner to set it up.`,
   'signed-out': `Nobody is signed in to Google on this computer; ${OFFER_GOOGLE} asks your owner to sign in.`,
@@ -159,7 +159,7 @@ function googleService(
   ].join('; ')
   return {
     source: 'google',
-    tool: 'orca gmail|calendar|contacts',
+    tool: 'eki gmail|calendar|contacts',
     actsAs: 'owner',
     signedIn: gap === undefined,
     ...(gap ? { gap } : {}),
@@ -168,13 +168,13 @@ function googleService(
   }
 }
 
-const SLACK_NO_APP = 'Run `orca bot connectors --offer slack` to show your owner a Connect card.'
+const SLACK_NO_APP = 'Run `eki bot connectors --offer slack` to show your owner a Connect card.'
 const SLACK_NOT_INSTALLED =
-  "Your Slack app isn't installed. Ask your owner to finish its setup, or remove it, under Slack on your page in Orca."
+  "Your Slack app isn't installed. Ask your owner to finish its setup, or remove it, under Slack on your page in EpsilonKit."
 
 export type CloudSourceVerb = { status: string; reason?: string }
 
-/** What Orca Cloud says a bot can act through; Slack is listed once its app is installed. */
+/** What EpsilonKit Cloud says a bot can act through; Slack is listed once its app is installed. */
 export type CloudSource = {
   source: string
   approveUrl?: string
@@ -182,7 +182,7 @@ export type CloudSource = {
 }
 
 /**
- * Each service's row, from the bot's links and what this computer is signed in to. `cloud`: Orca
+ * Each service's row, from the bot's links and what this computer is signed in to. `cloud`: EpsilonKit
  * Cloud's sources, when it answered; a local app record alone does not confirm an install.
  */
 export function botConnectorServices(
@@ -221,7 +221,7 @@ export function botConnectorServices(
     },
     {
       source: 'linear',
-      tool: 'orca linear',
+      tool: 'eki linear',
       actsAs: 'owner',
       signedIn: local.linear,
       ...(local.linear ? {} : { gap: LINEAR_NO_KEY }),
@@ -229,7 +229,7 @@ export function botConnectorServices(
     },
     {
       source: 'slack',
-      tool: 'orca slack',
+      tool: 'eki slack',
       actsAs: 'bot',
       signedIn: slack,
       ...(slackUnknown ? { connectionUnknown: true as const } : {}),
@@ -279,8 +279,8 @@ function serviceLines(service: BotConnectorService, botName: string): string[] {
     service.source !== 'github' && service.source !== 'linear'
       ? null
       : service.wakes
-        ? `  Connected: Orca wakes ${botName} on @mentions and watched events here.`
-        : `  Not connected for wakes: \`orca bot connectors --offer ${service.source}\` to be @mentioned or to watch.`
+        ? `  Connected: EpsilonKit wakes ${botName} on @mentions and watched events here.`
+        : `  Not connected for wakes: \`eki bot connectors --offer ${service.source}\` to be @mentioned or to watch.`
   return [
     `${name}: \`${service.tool}\`, ${as}. ${state}`,
     ...(service.detail ? [`  ${service.detail}`] : []),

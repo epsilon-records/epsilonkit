@@ -1,5 +1,5 @@
 import type { Repo } from '../../../shared/repository/repo-types'
-import type { OrcaHooks } from '../../../shared/workspace-setup/orca-yaml-hook-types'
+import type { EpsilonKitHooks } from '../../../shared/workspace-setup/epsilonkit-yaml-hook-types'
 import type { WorkspaceHookOwner } from '../../../shared/workspace-setup/hooks/workspace-hook-owner'
 import type { SetupHooksCreateSource } from '../../../shared/worktree/setup-hooks-create-source'
 import type { RuntimeRepoSelector } from '../workspaces/catalog/runtime-repo-selector'
@@ -153,7 +153,7 @@ type LazyRepositoryHooksCommandsDeps<TRepo extends WorkspaceHookOwner> = {
   readCreateSourceHooks: (
     repo: TRepo,
     source: SetupHooksCreateSource
-  ) => Promise<{ hooks: OrcaHooks | null } | undefined>
+  ) => Promise<{ hooks: EpsilonKitHooks | null } | undefined>
 }
 
 export class LazyRuntimeRepositoryHooksCommands<

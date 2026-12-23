@@ -8,7 +8,7 @@ import { getGiteaAuthStatus } from './client'
 import { normalizeGiteaApiBaseUrlSetting } from '../../shared/source-control/gitea-settings'
 import { reconcileSourceControlSettingsUpdate } from '../persistence/applying-settings/source-control-settings'
 import type { GlobalSettings } from '../../shared/settings/global-settings-types'
-import { getDefaultSettings } from '../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../shared/epsilonkit-profiles/constants'
 
 describe('Gitea auth config and settings validation (STA-21665, STA-21666)', () => {
   afterEach(() => {
@@ -72,7 +72,7 @@ describe('Gitea auth config and settings validation (STA-21665, STA-21666)', () 
     const updates: Partial<GlobalSettings> = {}
     // A renderer or older client can send any JSON value, whatever the declared type says.
     Reflect.set(updates, 'giteaApiBaseUrl', 123)
-    reconcileSourceControlSettingsUpdate(getDefaultSettings('/home/orca'), updates)
+    reconcileSourceControlSettingsUpdate(getDefaultSettings('/home/epsilonkit'), updates)
     expect(updates.giteaApiBaseUrl).toBeNull()
   })
 })

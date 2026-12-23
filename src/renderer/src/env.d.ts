@@ -26,7 +26,7 @@ declare module 'monaco-editor/esm/vs/basic-languages/swift/swift.js' {
   export const language: languages.IMonarchLanguage
 }
 
-// Monaco contributions lack public types; declare only Orca’s paste-override surface.
+// Monaco contributions lack public types; declare only EpsilonKit’s paste-override surface.
 declare module 'monaco-editor/esm/vs/editor/contrib/clipboard/browser/clipboard.js' {
   type PasteImplementation = () => boolean | Promise<unknown>
   export const PasteAction:
@@ -164,7 +164,7 @@ declare global {
     /** E2E builds only: whether a paired server's layout frames, not the mirror, draw the workspace. */
     __isFrameDrawnServerWorkspaceE2E?: (environmentId: string, worktreeId: string) => boolean
     /** E2E/test builds only: layout cache oracle errors recorded in this window. */
-    __orcaLayoutCacheOracleErrors?: string[]
+    __epsilonkitLayoutCacheOracleErrors?: string[]
     /** Chromium Local Font Access; not yet in TypeScript's DOM lib. */
     queryLocalFonts?: () => Promise<{ family: string }[]>
   }

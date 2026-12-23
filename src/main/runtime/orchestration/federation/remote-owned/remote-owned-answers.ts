@@ -1,4 +1,4 @@
-import { ORCA_SESSION_ADDRESS_PREFIX } from '../../../../../shared/agent-session/identity/orca-session-address-prefix'
+import { ORCA_SESSION_ADDRESS_PREFIX } from '../../../../../shared/agent-session/identity/epsilonkit-session-address-prefix'
 import { z } from 'zod'
 import type { OrchestrationMethodAccessDeclaration } from '../../../rpc/methods/orchestration/access/orchestration-method-access'
 import { lazyZodSchema } from '../../../../../shared/schema/lazy-zod-schema'
@@ -63,7 +63,7 @@ export function failedStartOutcome(
   }
 }
 
-/** This Orca's caller, Run, server and local question fields mean nothing there: the server names the caller itself. */
+/** This EpsilonKit's caller, Run, server and local question fields mean nothing there: the server names the caller itself. */
 export function paramsForServer(
   access: OrchestrationMethodAccessDeclaration,
   values: Record<string, unknown>
@@ -105,7 +105,7 @@ const BEFORE_AUTHENTICATED: ReadonlySet<RemoteRuntimePairingStage> = new Set([
   'access-grant'
 ])
 
-/** Only the handshake leaves before the server authenticates this Orca, so a call that failed sooner never reached it. */
+/** Only the handshake leaves before the server authenticates this EpsilonKit, so a call that failed sooner never reached it. */
 export function failedBeforeSending(error: unknown): boolean {
   return (
     error instanceof UnsentRequestError ||
@@ -123,11 +123,11 @@ export function errorData(error: unknown): Record<string, unknown> | undefined {
     : undefined
 }
 
-/** What the server's answer says that this Orca says otherwise. */
+/** What the server's answer says that this EpsilonKit says otherwise. */
 export type ServerTerms = {
   server: string
   forward?: RemoteForwardKey
-  /** The link the call went under: the server's Run for it is this Orca's Run here. */
+  /** The link the call went under: the server's Run for it is this EpsilonKit's Run here. */
   link?: { peer_run_id: string | null; run_id: string }
 }
 

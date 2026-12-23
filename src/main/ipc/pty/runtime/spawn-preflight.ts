@@ -198,7 +198,7 @@ export async function prepareRuntimePtySpawn(
   ctx.selectedCodexHomePath = hostEnv.selectedCodexHomePath
   ctx.codexResumeHomeSelected = hostEnv.codexResumeHomeSelected
   ctx.skipCodexHomeEnv = hostEnv.skipCodexHomeEnv
-  ctx.stripInheritedOrcaCodexHome = hostEnv.stripInheritedOrcaCodexHome
+  ctx.stripInheritedEpsilonKitCodexHome = hostEnv.stripInheritedEpsilonKitCodexHome
   ctx.validateCodexResumeDispatch = hostEnv.validateCodexResumeDispatch
 
   return null

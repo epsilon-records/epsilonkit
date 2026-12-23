@@ -21,7 +21,7 @@ export function nativeAgentLookupOptions(
   if (process.platform === 'win32') {
     return { pathEnv: readWindowsDiscoveryPath(env, 'win32') ?? env.PATH ?? env.Path ?? null }
   }
-  // Match native chats' install discovery from the agent's cwd, not Orca's.
+  // Match native chats' install discovery from the agent's cwd, not EpsilonKit's.
   const cwd = (input.useCwdForNative ? input.cwd : undefined) ?? process.cwd()
   return { pathEnv: pathEnvRelativeTo(env.PATH, cwd), homePath: env.HOME }
 }
@@ -31,7 +31,7 @@ export function spawnSupervisedAgent(
   input: SourceControlAgentSpawnInput,
   spawnEnv: NodeJS.ProcessEnv
 ): SpawnedSourceControlAgentProcess {
-  // On a WSL-host orcad, a missing CLI must fail rather than run a Windows shim found via PATH.
+  // On a WSL-host ekid, a missing CLI must fail rather than run a Windows shim found via PATH.
   const env = guestNativeSpawnEnv(spawnEnv)
   const cwd = input.useCwdForNative ? input.cwd : undefined
   const binary = input.binary.includes('/')

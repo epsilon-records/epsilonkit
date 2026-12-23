@@ -4,7 +4,7 @@ import type {
   ProviderRelaySpawnSpec
 } from '../protocol/daemon-provider-relay-protocol'
 
-const PROVIDER_OWNER_EXECUTABLE = 'orca-provider-exec'
+const PROVIDER_OWNER_EXECUTABLE = 'epsilonkit-provider-exec'
 
 const launchString = (value: unknown): value is string =>
   typeof value === 'string' && !value.includes('\0')

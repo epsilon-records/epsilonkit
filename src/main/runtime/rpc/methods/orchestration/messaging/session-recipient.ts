@@ -1,18 +1,18 @@
-/** Address any host-local chat by Orca session id, including /clear ancestors.
+/** Address any host-local chat by EpsilonKit session id, including /clear ancestors.
  * Unbound mail belongs to the root mailbox and points at the live session. Released leases may restart; closed/foreign/unknown chats refuse before storage. */
 
-import { ORCA_SESSION_ADDRESS_PREFIX } from '../../../../../../shared/agent-session/identity/orca-session-address-prefix'
+import { ORCA_SESSION_ADDRESS_PREFIX } from '../../../../../../shared/agent-session/identity/epsilonkit-session-address-prefix'
 import {
-  formatOrcaSessionAddress,
-  isOrcaSessionId,
-  parseOrcaSessionAddress,
-  type OrcaSessionAddress,
-  type OrcaSessionId
-} from '../../../../../../shared/agent-session/identity/orca-session-address'
+  formatEpsilonKitSessionAddress,
+  isEpsilonKitSessionId,
+  parseEpsilonKitSessionAddress,
+  type EpsilonKitSessionAddress,
+  type EpsilonKitSessionId
+} from '../../../../../../shared/agent-session/identity/epsilonkit-session-address'
 // The caller codes, reused: each names the same fact about a session, whichever side of the mail it is on.
 import { ORCHESTRATION_SESSION_CALLER_ERROR_CODES as CODES } from '../../../../../../shared/orchestration/orchestration-session-caller-codes'
 import {
-  lookupOrcaAgentSession,
+  lookupEpsilonKitAgentSession,
   structuredSessionMailReach,
   structuredSessionMailReachWith,
   type StructuredSessionMailReach,
@@ -24,11 +24,11 @@ import {
 } from '../../../../orchestration/addressing/session-lineage/structured-session-lineage'
 import type { AgentSessionConversationView } from '../../../../../../shared/agent-session/lifecycle/leases/agent-session-conversation-view'
 import type { OrchestrationDb } from '../../../../orchestration/db/orchestration-db'
-import { canonicalOrcaSessionId } from '../../../../orchestration/addressing/session-lineage/canonical-orca-session-id'
+import { canonicalEpsilonKitSessionId } from '../../../../orchestration/addressing/session-lineage/canonical-epsilonkit-session-id'
 import { agentHookServer } from '../../../../../agent-hooks/server/agent-hook-server'
 
 /** `address` is the named session's own spelling; the mailbox mail lands in is its identity address. */
-export type SessionRecipient = { sessionId: OrcaSessionId; address: OrcaSessionAddress }
+export type SessionRecipient = { sessionId: EpsilonKitSessionId; address: EpsilonKitSessionAddress }
 
 /** Why a known chat takes no mail, as a picker words it: closed, run elsewhere, or not checkable. */
 export type SessionRecipientUnreachable = 'ended' | 'other-host' | 'unverifiable'
@@ -42,7 +42,7 @@ export type SessionRecipientRefusal = {
 
 /** Whether a recipient may name a session, so the caller can install the session host first. */
 export function mayNameSession(recipient: string): boolean {
-  return recipient.startsWith(ORCA_SESSION_ADDRESS_PREFIX) || isOrcaSessionId(recipient)
+  return recipient.startsWith(ORCA_SESSION_ADDRESS_PREFIX) || isEpsilonKitSessionId(recipient)
 }
 
 /** A recipient that names one of this host's terminal agents, and where it runs now. */
@@ -59,12 +59,12 @@ export async function resolveTerminalAgentRecipient(
   recipient: string
 ): Promise<TerminalAgentRecipient> {
   const sessionId = recipient.startsWith(ORCA_SESSION_ADDRESS_PREFIX)
-    ? parseOrcaSessionAddress(recipient)
-    : isOrcaSessionId(recipient)
+    ? parseEpsilonKitSessionAddress(recipient)
+    : isEpsilonKitSessionId(recipient)
       ? recipient
       : null
   const store = sessionId ? readAgentSessionRecordStore() : null
-  if (!sessionId || (store && lookupOrcaAgentSession(store, sessionId).kind !== 'unknown')) {
+  if (!sessionId || (store && lookupEpsilonKitAgentSession(store, sessionId).kind !== 'unknown')) {
     return null
   }
   const places = await agentHookServer.terminalAgentPlaces(sessionId)
@@ -95,18 +95,18 @@ export function readSessionRecipient(
   terminalRecipient: TerminalAgentRecipient
 ): SessionRecipient | SessionRecipientRefusal | null {
   if (recipient.startsWith(ORCA_SESSION_ADDRESS_PREFIX)) {
-    const sessionId = parseOrcaSessionAddress(recipient)
+    const sessionId = parseEpsilonKitSessionAddress(recipient)
     return sessionId
-      ? { sessionId, address: formatOrcaSessionAddress(sessionId) }
+      ? { sessionId, address: formatEpsilonKitSessionAddress(sessionId) }
       : {
           code: CODES.unknown,
-          message: `${recipient} does not name an Orca session ID. No message was sent.`
+          message: `${recipient} does not name an EpsilonKit session ID. No message was sent.`
         }
   }
-  const sessionId = isOrcaSessionId(recipient) ? recipient : null
-  const found = sessionId && store ? lookupOrcaAgentSession(store, sessionId) : null
+  const sessionId = isEpsilonKitSessionId(recipient) ? recipient : null
+  const found = sessionId && store ? lookupEpsilonKitAgentSession(store, sessionId) : null
   if (found?.kind === 'provider-id') {
-    return providerIdRefusal(recipient, found.orcaSessionId, store)
+    return providerIdRefusal(recipient, found.epsilonkitSessionId, store)
   }
   if (sessionId && found?.kind !== 'found') {
     const terminal = terminalAgentRefusal(sessionId, terminalRecipient)
@@ -115,7 +115,7 @@ export function readSessionRecipient(
     }
   }
   return sessionId && found?.kind === 'found'
-    ? { sessionId, address: formatOrcaSessionAddress(sessionId) }
+    ? { sessionId, address: formatEpsilonKitSessionAddress(sessionId) }
     : null
 }
 
@@ -168,18 +168,18 @@ function refuseUnreachableSessionRecipient(
   if (!store) {
     return {
       code: CODES.unknown,
-      message: `Agent session ${sessionId} cannot be verified: this Orca is not running its agent-session host. ${noEffect}`,
+      message: `Agent session ${sessionId} cannot be verified: this EpsilonKit is not running its agent-session host. ${noEffect}`,
       unreachable: 'unverifiable'
     }
   }
-  const found = lookupOrcaAgentSession(store, sessionId)
+  const found = lookupEpsilonKitAgentSession(store, sessionId)
   if (found.kind === 'provider-id') {
-    return providerIdRefusal(sessionId, found.orcaSessionId, store, noEffect)
+    return providerIdRefusal(sessionId, found.epsilonkitSessionId, store, noEffect)
   }
   if (found.kind === 'unknown') {
     return {
       code: CODES.unknown,
-      message: `No Orca agent session ${sessionId} exists on this host. ${noEffect}`,
+      message: `No EpsilonKit agent session ${sessionId} exists on this host. ${noEffect}`,
       unreachable: 'unverifiable'
     }
   }
@@ -213,24 +213,24 @@ function refuseUnreachableSessionRecipient(
 
 function providerIdRefusal(
   id: string,
-  orcaSessionId: string,
+  epsilonkitSessionId: string,
   store: AgentSessionRecordReader | null,
   noEffect = 'No message was sent.'
 ): SessionRecipientRefusal {
-  // The conversation's Orca session ID, which a `/clear`ed session keeps; not the live session's.
-  const root = isOrcaSessionId(orcaSessionId)
-    ? canonicalOrcaSessionId(orcaSessionId, store)
-    : orcaSessionId
+  // The conversation's EpsilonKit session ID, which a `/clear`ed session keeps; not the live session's.
+  const root = isEpsilonKitSessionId(epsilonkitSessionId)
+    ? canonicalEpsilonKitSessionId(epsilonkitSessionId, store)
+    : epsilonkitSessionId
   const address = `${ORCA_SESSION_ADDRESS_PREFIX}${root}`
   return {
     code: CODES.providerId,
-    message: `${id} is the provider's own session id, which changes on /clear. This session's Orca session ID is ${address}; address it by that instead. ${noEffect}`
+    message: `${id} is the provider's own session id, which changes on /clear. This session's EpsilonKit session ID is ${address}; address it by that instead. ${noEffect}`
   }
 }
 
-/** Terminal agents have Orca ids, but mail reaches them only through their terminal for now. */
+/** Terminal agents have EpsilonKit ids, but mail reaches them only through their terminal for now. */
 function terminalAgentRefusal(
-  sessionId: OrcaSessionId,
+  sessionId: EpsilonKitSessionId,
   terminalRecipient: TerminalAgentRecipient,
   noEffect = 'No message was sent.'
 ): SessionRecipientRefusal | null {

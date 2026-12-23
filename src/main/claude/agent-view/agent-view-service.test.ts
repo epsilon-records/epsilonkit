@@ -19,7 +19,7 @@ const sibling: Settings = {
 
 let service: ClaudeAgentViewService
 beforeEach(() => {
-  root = mkdtempSync(join(tmpdir(), 'orca-view-'))
+  root = mkdtempSync(join(tmpdir(), 'epsilonkit-view-'))
   vi.stubEnv('HOME', root)
   vi.stubEnv('USERPROFILE', root)
   vi.stubEnv('CLAUDE_CONFIG_DIR', root)
@@ -42,9 +42,9 @@ afterEach(() => {
 })
 
 it('leaves navigation untouched until Claude is selected and reconciles once on release', async () => {
-  const marker = join(root, 'orca-agent-view.json')
+  const marker = join(root, 'epsilonkit-agent-view.json')
   const pending = JSON.stringify({
-    owner: 'stablyai/orca/claude-agent-view',
+    owner: 'stablyai/epsilonkit/claude-agent-view',
     cleanupPending: true,
     setup: 'pending'
   })

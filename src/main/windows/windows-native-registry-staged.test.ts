@@ -13,7 +13,7 @@ const packageWrapper: { REQUIRED_CONTRACT_VERSION: number; HK: { CU: number; LM:
     resolve(import.meta.dirname, '../../../native/windows-registry/index.js')
   )
 
-describe("orcad's staged registry binding", () => {
+describe("ekid's staged registry binding", () => {
   it('reads keys as the package wrapper does, by value name', () => {
     const getKey = vi.fn(() => [{ name: 'Path', type: 1, value: 'C:\\bin' }])
     const registry = wrapStagedWindowsRegistry({
@@ -42,21 +42,21 @@ describe("orcad's staged registry binding", () => {
 
 describe("the desktop app's registry package", () => {
   // Launched through a junction: resourcesPath is the link, the resolver returns the real path.
-  const real = join('/', 'real', 'Orca', 'resources')
+  const real = join('/', 'real', 'EpsilonKit', 'resources')
   const roots = windowsRegistryAppRoots(
     join(real, 'app.asar', 'out', 'main', 'chunks'),
-    join('/', 'link', 'Orca', 'resources')
+    join('/', 'link', 'EpsilonKit', 'resources')
   )
 
   it('loads from the real resources dir when the app was launched through a link', () => {
-    const resolved = join(real, 'app.asar.unpacked', 'node_modules', '@orca', 'windows-registry')
+    const resolved = join(real, 'app.asar.unpacked', 'node_modules', '@epsilonkit', 'windows-registry')
     expect(trustedWindowsRegistryPackagePath(join(resolved, 'index.js'), roots)).toBe(
       join(resolved, 'index.js')
     )
   })
 
   it('still refuses a package planted outside the app', () => {
-    const planted = join('/', 'node_modules', '@orca', 'windows-registry', 'index.js')
+    const planted = join('/', 'node_modules', '@epsilonkit', 'windows-registry', 'index.js')
     expect(() => trustedWindowsRegistryPackagePath(planted, roots)).toThrow(/outside the app/)
   })
 })

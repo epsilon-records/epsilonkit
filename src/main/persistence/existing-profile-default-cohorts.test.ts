@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { nativeChatMarksNewMessages } from '../../shared/native-chat/settings/native-chat-appearance-settings'
 import { nativeChatQueueFollowUps } from '../../shared/native-chat/input/composer/native-chat-follow-up-behavior'
-import { isOrcaChatHistoryNoticeEligible } from '../../shared/perf-notices/perf-notice-settings'
+import { isEpsilonKitChatHistoryNoticeEligible } from '../../shared/perf-notices/perf-notice-settings'
 import { installFakeAppEnvironment } from '../../../config/scripts/test-runtime/environment/vitest-host-ports-setup'
 import {
   closeTestStores,
@@ -16,7 +16,7 @@ import {
   writeDataFile,
   writePersistedStateJson
 } from './persistence-test-harness'
-import { profileStateDatabaseFile } from '../../shared/orca-profiles/profile-state-storage-paths'
+import { profileStateDatabaseFile } from '../../shared/epsilonkit-profiles/profile-state-storage-paths'
 import { openProfileStateDatabase } from './profile-state/database/profile-state-database'
 import { readProfileStateRevision } from './profile-state/database/profile-state-revision'
 import { writeProfileStateDomains } from './profile-state/documents/profile-state-domain-writes'
@@ -25,8 +25,8 @@ import {
   updateAgentHookSettingsFromProfileState,
   updateAgentHookSettingsInProfileState
 } from './profile-state/offline-access/profile-state-offline-settings'
-import { initializeNewOrcaProfileState } from '../orca-profiles/storage/new-profile-state'
-import { getOrcaProfileDataFile } from '../orca-profiles/profile-storage-paths'
+import { initializeNewEpsilonKitProfileState } from '../epsilonkit-profiles/storage/new-profile-state'
+import { getEpsilonKitProfileDataFile } from '../epsilonkit-profiles/profile-storage-paths'
 import { Store } from './loading-store/store'
 
 vi.mock('electron', () => ({
@@ -36,7 +36,7 @@ vi.mock('electron', () => ({
 
 describe('existing-profile default cohorts', () => {
   beforeEach(() => {
-    testState.dir = mkdtempSync(join(tmpdir(), 'orca-default-cohorts-'))
+    testState.dir = mkdtempSync(join(tmpdir(), 'epsilonkit-default-cohorts-'))
     installFakeAppEnvironment({ getPath: () => testState.dir })
   })
 
@@ -100,8 +100,8 @@ describe('existing-profile default cohorts', () => {
   })
 
   it('starts App rail and Activity Center on for a profile created before its first load, through that load', async () => {
-    await initializeNewOrcaProfileState('persistence-test', undefined, testState.dir)
-    const createdFile = getOrcaProfileDataFile('persistence-test', testState.dir)
+    await initializeNewEpsilonKitProfileState('persistence-test', undefined, testState.dir)
+    const createdFile = getEpsilonKitProfileDataFile('persistence-test', testState.dir)
     expect(readPersistedState(createdFile).settings).toMatchObject({
       experimentalAppRail: true,
       experimentalActivityCenter: true
@@ -260,27 +260,27 @@ describe('existing-profile default cohorts', () => {
     })
   })
 
-  it('deletes Orca chats with their workspace only for new profiles or an earlier opt-in', async () => {
-    expect(createStore().getSettings().deleteOrcaChatsWithWorkspace).toBe(true)
+  it('deletes EpsilonKit chats with their workspace only for new profiles or an earlier opt-in', async () => {
+    expect(createStore().getSettings().deleteEpsilonKitChatsWithWorkspace).toBe(true)
     await closeTestStores()
 
-    await initializeNewOrcaProfileState('created', undefined, testState.dir)
+    await initializeNewEpsilonKitProfileState('created', undefined, testState.dir)
     expect(
-      readPersistedState(getOrcaProfileDataFile('created', testState.dir), 'created').settings
-        .deleteOrcaChatsWithWorkspace
+      readPersistedState(getEpsilonKitProfileDataFile('created', testState.dir), 'created').settings
+        .deleteEpsilonKitChatsWithWorkspace
     ).toBe(true)
 
     writeDataFile(legacyProfile({ theme: 'dark' }))
     const existing = createStore()
-    expect(existing.getSettings().deleteOrcaChatsWithWorkspace).toBe(false)
+    expect(existing.getSettings().deleteEpsilonKitChatsWithWorkspace).toBe(false)
     await existing.flushAsync()
     await closeTestStores()
-    expect(createStore().getSettings().deleteOrcaChatsWithWorkspace).toBe(false)
+    expect(createStore().getSettings().deleteEpsilonKitChatsWithWorkspace).toBe(false)
     await closeTestStores()
 
     writeDataFile(legacyProfile({ deleteChatHistoryWithWorkspace: true }))
     const optedIn = createStore().getSettings()
-    expect(optedIn.deleteOrcaChatsWithWorkspace).toBe(true)
+    expect(optedIn.deleteEpsilonKitChatsWithWorkspace).toBe(true)
     expect(optedIn.deleteAgentTranscriptsWithWorkspace).toBe(true)
   })
 
@@ -289,24 +289,24 @@ describe('existing-profile default cohorts', () => {
     expect(store.getSettings().deleteAgentTranscriptsWithWorkspace).toBe(false)
     store.updateSettings({ deleteAgentTranscriptsWithWorkspace: true })
     expect(store.getSettings().deleteChatHistoryWithWorkspace).toBe(true)
-    store.updateSettings({ deleteOrcaChatsWithWorkspace: false })
+    store.updateSettings({ deleteEpsilonKitChatsWithWorkspace: false })
     expect(store.getSettings().deleteChatHistoryWithWorkspace).toBe(false)
     // An older client writes only the combined switch: it sets both parts.
     store.updateSettings({ deleteChatHistoryWithWorkspace: true })
-    expect(store.getSettings().deleteOrcaChatsWithWorkspace).toBe(true)
+    expect(store.getSettings().deleteEpsilonKitChatsWithWorkspace).toBe(true)
     expect(store.getSettings().deleteAgentTranscriptsWithWorkspace).toBe(true)
     await closeTestStores()
 
     // An older build that turned the combined switch off in between decides both parts.
     writeDataFile(
       legacyProfile({
-        deleteOrcaChatsWithWorkspace: true,
+        deleteEpsilonKitChatsWithWorkspace: true,
         deleteAgentTranscriptsWithWorkspace: true,
         deleteChatHistoryWithWorkspace: false
       })
     )
     const downgraded = createStore().getSettings()
-    expect(downgraded.deleteOrcaChatsWithWorkspace).toBe(false)
+    expect(downgraded.deleteEpsilonKitChatsWithWorkspace).toBe(false)
     expect(downgraded.deleteAgentTranscriptsWithWorkspace).toBe(false)
   })
 
@@ -363,8 +363,8 @@ describe('existing-profile default cohorts', () => {
   ] as const)(
     'starts a profile created with %s on the new cards without notices',
     async (_, telemetry) => {
-      await initializeNewOrcaProfileState('persistence-test', telemetry, testState.dir)
-      const createdFile = getOrcaProfileDataFile('persistence-test', testState.dir)
+      await initializeNewEpsilonKitProfileState('persistence-test', telemetry, testState.dir)
+      const createdFile = getEpsilonKitProfileDataFile('persistence-test', testState.dir)
       expect(readPersistedState(createdFile).chatUiLaunchTipAudience).toEqual(
         excludedNewProfileAudience
       )
@@ -762,9 +762,9 @@ describe('existing-profile default cohorts', () => {
   })
 
   it('starts New messages off for profiles created before their first load', async () => {
-    await initializeNewOrcaProfileState('created', undefined, testState.dir)
+    await initializeNewEpsilonKitProfileState('created', undefined, testState.dir)
     expect(
-      readPersistedState(getOrcaProfileDataFile('created', testState.dir), 'created').settings
+      readPersistedState(getEpsilonKitProfileDataFile('created', testState.dir), 'created').settings
         .nativeChatMarkNewMessages
     ).toBe(false)
 
@@ -838,46 +838,46 @@ describe('existing-profile default cohorts', () => {
   })
 
   it('gates the large chat history tip to existing profiles whose deletion switch is off', async () => {
-    // New profile: deleteOrcaChatsWithWorkspace starts on and tip cohort is frozen off even if later disabled.
+    // New profile: deleteEpsilonKitChatsWithWorkspace starts on and tip cohort is frozen off even if later disabled.
     const fresh = createStore()
     expect(fresh.getSettings()).toMatchObject({
-      deleteOrcaChatsWithWorkspace: true,
-      orcaChatHistoryNoticeEligible: false
+      deleteEpsilonKitChatsWithWorkspace: true,
+      epsilonkitChatHistoryNoticeEligible: false
     })
-    expect(isOrcaChatHistoryNoticeEligible(fresh.getSettings())).toBe(false)
-    fresh.updateSettings({ deleteOrcaChatsWithWorkspace: false })
-    expect(isOrcaChatHistoryNoticeEligible(fresh.getSettings())).toBe(false)
+    expect(isEpsilonKitChatHistoryNoticeEligible(fresh.getSettings())).toBe(false)
+    fresh.updateSettings({ deleteEpsilonKitChatsWithWorkspace: false })
+    expect(isEpsilonKitChatHistoryNoticeEligible(fresh.getSettings())).toBe(false)
     await fresh.flushAsync()
     await closeTestStores()
 
     // Existing profile with setting off: eligible for the tip.
     rmSync(testState.dir, { recursive: true, force: true })
-    testState.dir = mkdtempSync(join(tmpdir(), 'orca-default-cohorts-'))
+    testState.dir = mkdtempSync(join(tmpdir(), 'epsilonkit-default-cohorts-'))
     writePersistedStateJson(dataFile(), JSON.stringify(legacyProfile({ theme: 'dark' })))
     const existingOff = createStore()
     expect(existingOff.getSettings()).toMatchObject({
-      deleteOrcaChatsWithWorkspace: false,
-      orcaChatHistoryNoticeEligible: true
+      deleteEpsilonKitChatsWithWorkspace: false,
+      epsilonkitChatHistoryNoticeEligible: true
     })
-    expect(isOrcaChatHistoryNoticeEligible(existingOff.getSettings())).toBe(true)
+    expect(isEpsilonKitChatHistoryNoticeEligible(existingOff.getSettings())).toBe(true)
     // Turning the setting on immediately suppresses the tip.
-    existingOff.updateSettings({ deleteOrcaChatsWithWorkspace: true })
-    expect(isOrcaChatHistoryNoticeEligible(existingOff.getSettings())).toBe(false)
+    existingOff.updateSettings({ deleteEpsilonKitChatsWithWorkspace: true })
+    expect(isEpsilonKitChatHistoryNoticeEligible(existingOff.getSettings())).toBe(false)
     await existingOff.flushAsync()
     await closeTestStores()
 
     // Existing profile with combined setting already on: never eligible.
     rmSync(testState.dir, { recursive: true, force: true })
-    testState.dir = mkdtempSync(join(tmpdir(), 'orca-default-cohorts-'))
+    testState.dir = mkdtempSync(join(tmpdir(), 'epsilonkit-default-cohorts-'))
     writePersistedStateJson(
       dataFile(),
       JSON.stringify(legacyProfile({ deleteChatHistoryWithWorkspace: true }))
     )
     const existingOn = createStore()
     expect(existingOn.getSettings()).toMatchObject({
-      deleteOrcaChatsWithWorkspace: true,
-      orcaChatHistoryNoticeEligible: true
+      deleteEpsilonKitChatsWithWorkspace: true,
+      epsilonkitChatHistoryNoticeEligible: true
     })
-    expect(isOrcaChatHistoryNoticeEligible(existingOn.getSettings())).toBe(false)
+    expect(isEpsilonKitChatHistoryNoticeEligible(existingOn.getSettings())).toBe(false)
   })
 })

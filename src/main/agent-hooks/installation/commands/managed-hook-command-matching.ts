@@ -24,8 +24,8 @@ export type ManagedCommandPredicate = ((command: string | undefined) => boolean)
   readonly execForm?: (nativeExecutableArgs: readonly string[]) => boolean
 }
 
-// Match only commands whose ownership by Orca is established, so user-maintained or composite
-// commands that merely reference an Orca hook are never removed.
+// Match only commands whose ownership by EpsilonKit is established, so user-maintained or composite
+// commands that merely reference an EpsilonKit hook are never removed.
 export function createManagedCommandMatcher(scriptFileName: string): ManagedCommandPredicate {
   const scriptStem = scriptFileName.replace(/\.(?:cmd|ps1|sh)$/, '')
   // Sweep every platform suffix after a platform switch.
@@ -173,7 +173,7 @@ function directDefinitionKeyIsManaged(
   if (typeof value !== 'string') {
     return false
   }
-  // Orca never writes sibling `args` on top-level definitions; preserve any definition that carries them.
+  // EpsilonKit never writes sibling `args` on top-level definitions; preserve any definition that carries them.
   if (hasNonEmptySiblingArgs(definition)) {
     return false
   }

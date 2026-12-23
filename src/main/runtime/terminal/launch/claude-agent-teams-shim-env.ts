@@ -12,7 +12,7 @@ import {
   getAppEnvironment,
   hasAppEnvironment
 } from '../../../../shared/app-lifecycle/app-environment'
-import { getOrcaCliCommandNameForPlatform } from '../../../../shared/cli/orca-cli-command-name'
+import { getEpsilonKitCliCommandNameForPlatform } from '../../../../shared/cli/eki-cli-command-name'
 import { getBundledLauncherPath } from '../../../cli/packaged-assets/bundled-cli-launcher-path'
 import { resolvePathEnvKey } from '../../../pty/environment/windows-path-segment-merge'
 
@@ -96,8 +96,8 @@ export function resolveClaudeAgentTeamsShimBin(
     return override
   }
   return (
-    findExecutableOnPath(process.platform === 'win32' ? 'orca-dev.cmd' : 'orca-dev', pathValue) ??
-    findExecutableOnPath(getOrcaCliCommandNameForPlatform(process.platform), pathValue)
+    findExecutableOnPath(process.platform === 'win32' ? 'eki-dev.cmd' : 'eki-dev', pathValue) ??
+    findExecutableOnPath(getEpsilonKitCliCommandNameForPlatform(process.platform), pathValue)
   )
 }
 
@@ -131,20 +131,20 @@ function isExecutableFile(candidate: string): boolean {
   }
 }
 
-// Require an absolute CLI: cmd.exe and POSIX dot/empty PATH entries can execute a cwd-planted orca with the team token.
+// Require an absolute CLI: cmd.exe and POSIX dot/empty PATH entries can execute a cwd-planted epsilonkit with the team token.
 function unixShimScript(): string {
   return [
     '#!/usr/bin/env sh',
     'set -eu',
-    'orca_bin=${ORCA_AGENT_TEAMS_SHIM_BIN:-}',
-    'case $orca_bin in',
+    'epsilonkit_bin=${ORCA_AGENT_TEAMS_SHIM_BIN:-}',
+    'case $epsilonkit_bin in',
     '  /*|[A-Za-z]:[\\\\/]*) ;;',
     '  *)',
-    '    echo "orca agent-teams tmux shim: ORCA_AGENT_TEAMS_SHIM_BIN must be an absolute path" >&2',
+    '    echo "eki agent-teams tmux shim: ORCA_AGENT_TEAMS_SHIM_BIN must be an absolute path" >&2',
     '    exit 127',
     '    ;;',
     'esac',
-    'exec "$orca_bin" agent-teams-tmux "$@"',
+    'exec "$epsilonkit_bin" agent-teams-tmux "$@"',
     ''
   ].join('\n')
 }
@@ -163,7 +163,7 @@ export function windowsClaudeAgentTeamsShimScript(): string {
     '"%ORCA_SHIM_BIN%" agent-teams-tmux %*',
     'exit /b %ERRORLEVEL%',
     ':unqualified',
-    'echo orca agent-teams tmux shim: ORCA_AGENT_TEAMS_SHIM_BIN must be an absolute path 1>&2',
+    'echo eki agent-teams tmux shim: ORCA_AGENT_TEAMS_SHIM_BIN must be an absolute path 1>&2',
     'exit /b 127',
     ''
   ].join('\r\n')

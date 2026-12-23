@@ -1,41 +1,41 @@
-/** Stop terminals by handle, then managed-decommission orcad/daemon. Claim stopped only with zero-session census, exact serving-orcad identity and retired daemon evidence. */
+/** Stop terminals by handle, then managed-decommission ekid/daemon. Claim stopped only with zero-session census, exact serving-ekid identity and retired daemon evidence. */
 import { z } from 'zod'
 import { lazyZodSchema } from '../../../shared/schema/lazy-zod-schema'
 import { errorMessage } from '../../../shared/errors/error-message'
-import type { OrcadDecommissionResult } from '../../../shared/remote-runtime/orcad-lifecycle/orcad-decommission'
-import { ORCAD_MANAGED_REMOTE_PORT } from '../../../shared/remote-runtime/orcad-lifecycle/orcad-managed-runtime'
-import type { OrcadTerminalCensus } from '../../../shared/remote-runtime/orcad-lifecycle/orcad-terminal-census'
+import type { EkidDecommissionResult } from '../../../shared/remote-runtime/ekid-lifecycle/ekid-decommission'
+import { EKID_MANAGED_REMOTE_PORT } from '../../../shared/remote-runtime/ekid-lifecycle/ekid-managed-runtime'
+import type { EkidTerminalCensus } from '../../../shared/remote-runtime/ekid-lifecycle/ekid-terminal-census'
 import type { RuntimeTerminalListResult } from '../../../shared/terminal/runtime/runtime-terminal-contracts'
 import { wslHostServerStopReason } from '../../../shared/remote-runtime/wsl-hosts/wsl-host-failure-copy'
 import type { WslHostServerStop } from '../../../shared/remote-runtime/wsl-hosts/wsl-host-types'
-import type { OrcadHostTransport } from '../../managed-server/install/orcad-host-transport'
-import { readRemoteOrcadManagedStopTarget } from '../../managed-server/lifecycle/orcad-managed-remote-stop'
-import { managedOrcadSlot } from '../../managed-server/lifecycle/orcad-managed-runtime-context'
-import { resolveOrcadRemoteContext } from '../../managed-server/install/orcad-remote-context'
-import { decommissionRemoteOrcad } from '../../managed-server/install/orcad-remote-decommission'
-import type { WslOrcadHostTarget } from '../orcad/wsl-orcad-host-target'
+import type { EkidHostTransport } from '../../managed-server/install/ekid-host-transport'
+import { readRemoteEkidManagedStopTarget } from '../../managed-server/lifecycle/ekid-managed-remote-stop'
+import { managedEkidSlot } from '../../managed-server/lifecycle/ekid-managed-runtime-context'
+import { resolveEkidRemoteContext } from '../../managed-server/install/ekid-remote-context'
+import { decommissionRemoteEkid } from '../../managed-server/install/ekid-remote-decommission'
+import type { WslEkidHostTarget } from '../ekid/wsl-ekid-host-target'
 import { readWslHostPeerDesktops, type WslHostPeerDesktops } from './wsl-host-peer-desktops'
 
 const CENSUS_ATTEMPTS = 20
 const CENSUS_INTERVAL_MS = 250
 
-/** A terminal Orca asked to close but that may still run, named so the user can find it. */
+/** A terminal EpsilonKit asked to close but that may still run, named so the user can find it. */
 export type WslHostTerminalLeftover = { handle: string; worktreeId: string; reason: string }
 
 export type WslHostServerStopSteps = {
   /** Which other desktops share this server; throws when it can't say. */
   peerDesktops: () => Promise<WslHostPeerDesktops>
-  /** Closes every terminal orcad runs; returns the ones that refused instead of stopping. */
+  /** Closes every terminal ekid runs; returns the ones that refused instead of stopping. */
   endTerminals: () => Promise<WslHostTerminalLeftover[]>
-  census: () => Promise<OrcadTerminalCensus>
-  /** The runtime id of the orcad the bridge is serving; read before the bridge closes. */
+  census: () => Promise<EkidTerminalCensus>
+  /** The runtime id of the ekid the bridge is serving; read before the bridge closes. */
   servingRuntimeId: () => Promise<string | null>
   /** After the bridge closed: liveness must not see this exit as a crash to recover. */
   closeBridge: () => Promise<void>
   decommission: (
-    census: OrcadTerminalCensus,
+    census: EkidTerminalCensus,
     servingRuntimeId: string | null
-  ) => Promise<OrcadDecommissionResult>
+  ) => Promise<EkidDecommissionResult>
   sleep?: (ms: number) => Promise<void>
   /** A census that already waits on its own needs no retries; default 20, 250 ms apart. */
   censusAttempts?: number
@@ -52,7 +52,7 @@ export async function stopWslHostServer(steps: WslHostServerStopSteps): Promise<
   const problems: string[] = []
   // Anything proven still running makes the stop `live`; only doubt leaves it `unverifiable`.
   let provenLive = false
-  // Another Orca using this server keeps it: only this desktop lets go (R39).
+  // Another EpsilonKit using this server keeps it: only this desktop lets go (R39).
   let peers: WslHostPeerDesktops
   try {
     peers = await steps.peerDesktops()
@@ -70,14 +70,14 @@ export async function stopWslHostServer(steps: WslHostServerStopSteps): Promise<
   }
   if (peers.kind === 'unsupported') {
     console.warn(
-      '[wsl-hosts] This WSL host’s server predates the shared-host check; removing it ends its terminals for every Orca using it.'
+      '[wsl-hosts] This WSL host’s server predates the shared-host check; removing it ends its terminals for every EpsilonKit using it.'
     )
   }
   let leftovers: WslHostTerminalLeftover[] = []
   try {
     leftovers = await steps.endTerminals()
   } catch (error) {
-    problems.push(`Orca couldn’t list the host’s terminals: ${errorMessage(error)}`)
+    problems.push(`EpsilonKit couldn’t list the host’s terminals: ${errorMessage(error)}`)
   }
   // PTY close is not shell-exit proof; wait for zero-session census.
   let census = await steps.census()
@@ -106,10 +106,10 @@ export async function stopWslHostServer(steps: WslHostServerStopSteps): Promise<
   const result = await steps.decommission(census, servingRuntimeId)
   if (result.outcome === 'refused') {
     provenLive ||= result.verdict === 'live'
-    problems.push(`Orca’s server kept running: ${result.reason}`)
+    problems.push(`EpsilonKit’s server kept running: ${result.reason}`)
   } else if (result.retirement !== 'retired') {
     provenLive ||= result.retirement === 'live'
-    problems.push('Orca’s server stopped, but its terminal daemon is still running.')
+    problems.push('EpsilonKit’s server stopped, but its terminal daemon is still running.')
   }
   return problems.length === 0
     ? { stopped: true }
@@ -124,7 +124,7 @@ export async function stopWslHostServer(steps: WslHostServerStopSteps): Promise<
 export type WslHostRuntimeAccess = {
   isReady?: (environmentId: string) => boolean | Promise<boolean>
   call: (environmentId: string, method: string, params: unknown) => Promise<unknown>
-  census: (environmentId: string) => Promise<OrcadTerminalCensus>
+  census: (environmentId: string) => Promise<EkidTerminalCensus>
 }
 
 // Only what removal reads from each live terminal.
@@ -139,7 +139,7 @@ const TerminalHandlesSchema = lazyZodSchema(
 
 const RuntimeIdSchema = lazyZodSchema(() => z.object({ runtimeId: z.string().min(1) }))
 
-/** Closing terminals, counting what is left and naming the serving orcad, all through its RPC. */
+/** Closing terminals, counting what is left and naming the serving ekid, all through its RPC. */
 export function wslHostRuntimeStopSteps(
   access: WslHostRuntimeAccess,
   environmentId: string
@@ -168,28 +168,28 @@ export function wslHostRuntimeStopSteps(
   }
 }
 
-/** After bridge close, decommission via wsl.exe only if recorded active orcad matches the previously serving runtime; re-add may have adopted another instance. */
-export function decommissionWslHostOrcad(
-  target: WslOrcadHostTarget,
-  transport: OrcadHostTransport
+/** After bridge close, decommission via wsl.exe only if recorded active ekid matches the previously serving runtime; re-add may have adopted another instance. */
+export function decommissionWslHostEkid(
+  target: WslEkidHostTarget,
+  transport: EkidHostTransport
 ): WslHostServerStopSteps['decommission'] {
   return async (census, servingRuntimeId) => {
-    const context = await resolveOrcadRemoteContext(target, transport)
-    const slot = managedOrcadSlot(context, ORCAD_MANAGED_REMOTE_PORT)
+    const context = await resolveEkidRemoteContext(target, transport)
+    const slot = managedEkidSlot(context, EKID_MANAGED_REMOTE_PORT)
     const active = context.activationRecord.active
     if (active) {
-      const stopTarget = await readRemoteOrcadManagedStopTarget(slot, active)
+      const stopTarget = await readRemoteEkidManagedStopTarget(slot, active)
       const recordedRuntimeId = stopTarget.state === 'ready' ? stopTarget.context.runtimeId : null
       if (!servingRuntimeId || recordedRuntimeId !== servingRuntimeId) {
         return {
           outcome: 'refused',
           verdict: 'unverifiable',
-          code: 'orcad_wsl_host_serving_instance_unproven',
+          code: 'ekid_wsl_host_serving_instance_unproven',
           reason:
-            'the orcad this computer was connected to is not the one the distro records as active, so Orca could not prove it stopped.'
+            'the ekid this computer was connected to is not the one the distro records as active, so EpsilonKit could not prove it stopped.'
         }
       }
     }
-    return decommissionRemoteOrcad({ ...slot, record: context.activationRecord, census })
+    return decommissionRemoteEkid({ ...slot, record: context.activationRecord, census })
   }
 }

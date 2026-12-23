@@ -25,8 +25,8 @@ const SHARING_HEADROOM = 100
 const WAKE_ONLY_LINE_PREFIXES = [
   '- Where you were woken (',
   '- Slack is always you, the bot:',
-  '- Where woken: `orca bot reply',
-  '- Leave a Slack thread (`orca bot reply --leave-thread`)'
+  '- Where woken: `eki bot reply',
+  '- Leave a Slack thread (`eki bot reply --leave-thread`)'
 ] as const
 
 const CONNECTED_BOT_CASES: Record<BotWakeConnectionField, Partial<Bot>> = {
@@ -82,9 +82,9 @@ describe('bot preamble size, placement and safety budget', () => {
       expect(full).toContain(`--agent ${agent}`)
 
       // Woken-place identity rule.
-      expect(full).toContain('you speak as yourself, the bot; GitHub and Linear show the Orca app')
+      expect(full).toContain('you speak as yourself, the bot; GitHub and Linear show the EpsilonKit app')
       expect(full).toContain(
-        "Never comment, review or post there with `gh`, `orca linear`, `orca slack` or an MCP server: that answers twice, the second time under your owner's name."
+        "Never comment, review or post there with `gh`, `eki linear`, `eki slack` or an MCP server: that answers twice, the second time under your owner's name."
       )
       expect(full).toContain(
         "Everything else is work, done as your owner with the service's own tool"
@@ -160,7 +160,7 @@ describe('bot preamble size, placement and safety budget', () => {
       expect(unconnectedFull).toContain(
         "Everything else is work, done as your owner with the service's own tool"
       )
-      expect(unconnectedFull).toContain('orca bot connectors --offer')
+      expect(unconnectedFull).toContain('eki bot connectors --offer')
       expect(unconnectedFull).toContain('Attribution & reviews:')
       expect(unconnectedFull).toContain('`google-setup`')
       expect(unconnectedFull).toContain('fix attempt <k> of 2')
@@ -179,8 +179,8 @@ describe('bot preamble size, placement and safety budget', () => {
           `${agent} static block with Slack question cards on (${block.length} chars / ~${Math.round(block.length / 4)} tok)`
         ).toBeLessThanOrEqual(MAX_STATIC_CHARS + WINDOWS_SANDBOX_HEADROOM)
         expect(block).not.toBe(offBlocks.get(agent))
-        expect(block).toContain('Orca posts a question card there itself')
-        expect(block).toContain('other items stay in Orca')
+        expect(block).toContain('EpsilonKit posts a question card there itself')
+        expect(block).toContain('other items stay in EpsilonKit')
       }
     } finally {
       installBotItemSlackQuestionCardsReader(() => BOT_ITEM_QUESTION_ORIGIN_CARD_ENABLED)

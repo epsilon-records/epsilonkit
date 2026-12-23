@@ -1,6 +1,6 @@
-/** Name children by stable Orca session id; provider ids rotate on clear. Reject cross-host claims; retain worker handles for non-orchestration surfaces.
+/** Name children by stable EpsilonKit session id; provider ids rotate on clear. Reject cross-host claims; retain worker handles for non-orchestration surfaces.
  * Pin the CLI by absolute launcher and user-data path because login shells can reorder PATH; older CLIs refuse the structured marker.
- * Reuse the PTY CLI-path rule: Linux installs as orca-ide to avoid GNOME Orca (#7904). Never fall back to bare or inherited launchers.
+ * Reuse the PTY CLI-path rule: Linux installs as epsilonkit-ide to avoid GNOME EpsilonKit (#7904). Never fall back to bare or inherited launchers.
  * Empty remote selectors to mask the parent env; explicit flags still work, and login profiles can re-export selectors.
  * Omit pane identity: hooks and mobile status assume a live PTY leaf. Resolve worker identity at every spawn, including recovery and clear. */
 
@@ -23,9 +23,9 @@ import { withCliRuntimeOnPathAsync } from '../../../../shared/shell/command-reso
 import type { StructuredAgentSessionLogger } from '../../../native-chat/agent-session-wire/host/structured-agent-session-logger'
 import { isValidEnvironmentVariableName } from '../../../../shared/shell/launch/environment-overlay'
 import { withSelectedCodexHomeForOtherAgent } from './structured-chat-codex-home-env'
-import { prependOrcaCliDirToChildPath } from '../../../cli/launchers/orca-cli-child-path'
+import { prependEpsilonKitCliDirToChildPath } from '../../../cli/launchers/eki-cli-child-path'
 import { AGENT_HOOK_RUNTIME_ENV_KEYS } from '../../../ipc/pty/host-env/spawn-env-keys'
-import { REMOTE_RUNTIME_SELECTOR_ENV_KEYS } from '../../../ipc/pty/host-env/inherited-orca-identity-env'
+import { REMOTE_RUNTIME_SELECTOR_ENV_KEYS } from '../../../ipc/pty/host-env/inherited-epsilonkit-identity-env'
 import {
   LEGACY_NATIVE_CHAT_VISUALS_DIR_ENV,
   NATIVE_CHAT_SCRATCH_DIR_ENV
@@ -61,7 +61,7 @@ export function sealStructuredSessionChild(input: {
   inheritedEnvToDelete: readonly string[]
   cliRuntimeCommand?: string
 }): SealedStructuredSessionChild {
-  // Why: pair before naming the child so this app's CLI dir stays ahead of a runtime dir holding another `orca`.
+  // Why: pair before naming the child so this app's CLI dir stays ahead of a runtime dir holding another `eki`.
   const paired = input.cliRuntimeCommand
     ? withCliRuntimeOnPath(input.cliRuntimeCommand, input.env, { platform: process.platform })
     : input.env
@@ -124,7 +124,7 @@ function applyThisAppCli(env: Record<string, string>): Record<string, string> {
     set[key] = ''
   }
   Object.assign(env, set)
-  const launcher = prependOrcaCliDirToChildPath(env, {
+  const launcher = prependEpsilonKitCliDirToChildPath(env, {
     isPackaged,
     userDataPath,
     resourcesPath: process.resourcesPath ?? null
@@ -141,7 +141,7 @@ function applyThisAppCli(env: Record<string, string>): Record<string, string> {
 }
 
 /** A sealed child's environment without its caller identity; the structured marker stays, so
- *  Orca's CLI refuses to guess a caller rather than name another chat. */
+ *  EpsilonKit's CLI refuses to guess a caller rather than name another chat. */
 export function withoutCallerIdentity(
   env: Readonly<Record<string, string>>,
   envToDelete: readonly string[]

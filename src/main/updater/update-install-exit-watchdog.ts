@@ -11,7 +11,7 @@ import { getCanonicalUserDataPath } from '../persistence/loading-store/user-data
 // Why: the AppImage relaunch helper (config/patches/electron-updater@6.8.12.patch) waits at most ~30 s for this process to exit, so stay well under that.
 export const UPDATE_INSTALL_EXIT_TIMEOUT_MS = 20_000
 // Windows' installer terminates install-folder processes after ORCA_UPDATE_EXIT_GRACE_MS (22 s,
-// config/nsis/orca-process-check.nsh); exit on our own first rather than be killed mid-write.
+// config/nsis/epsilonkit-process-check.nsh); exit on our own first rather than be killed mid-write.
 export const WINDOWS_UPDATE_INSTALL_EXIT_TIMEOUT_MS = 8_000
 
 export function updateInstallExitTimeoutMs(platform: NodeJS.Platform = process.platform): number {
@@ -26,7 +26,7 @@ export function armUpdateInstallExitWatchdog(timeoutMs = updateInstallExitTimeou
   if (exitTimer) {
     return
   }
-  // The install is committed, so CLI callers in surviving terminals should wait, not reopen Orca.
+  // The install is committed, so CLI callers in surviving terminals should wait, not reopen EpsilonKit.
   const userDataPath = restartMarkerUserDataPath()
   if (userDataPath) {
     void writeRuntimeRestartMarker(userDataPath, 'update')

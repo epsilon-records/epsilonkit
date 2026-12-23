@@ -105,7 +105,7 @@ export function createWorkspaceTabCloseCommands({
               if (
                 current.settings?.experimentalThreadsView &&
                 isListedThreadChat(
-                  current.activeOrcaProfileId,
+                  current.activeEpsilonKitProfileId,
                   chat,
                   structuredAgentSessionOwnerForTab(current, chat)
                 )

@@ -6,11 +6,11 @@ import type { LinearIssue } from '../../../../../../shared/linear/issue-types'
 export const referenceRepo: Repo = {
   id: 'repo',
   path: '/repo',
-  displayName: 'Orca',
+  displayName: 'EpsilonKit',
   badgeColor: '',
   addedAt: 1,
   gitRemoteIdentity: {
-    canonicalKey: 'github.com/acme/orca',
+    canonicalKey: 'github.com/acme/epsilonkit',
     remoteName: 'origin',
     remoteUrl: 'https://github.com/acme/orca.git'
   }

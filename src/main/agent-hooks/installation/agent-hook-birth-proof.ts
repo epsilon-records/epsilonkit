@@ -9,7 +9,7 @@ import type {
   LocalAgentHookFootprint,
   LocalAgentHookFootprintOptions
 } from './local-agent-hook-footprint'
-import { orcaRootTraceAtEntry, type OrcaRootTrace } from './orca-root-trace'
+import { epsilonkitRootTraceAtEntry, type EpsilonKitRootTrace } from './epsilonkit-root-trace'
 
 const FOOTPRINT_WAIT_MS = 2_000
 
@@ -49,7 +49,7 @@ export type BirthProofAdoptOptions = { signal: AbortSignal; timeoutMs: number }
 export type BirthProofOptions = {
   active?: boolean
   isServeMode?: boolean
-  rootTrace?: OrcaRootTrace
+  rootTrace?: EpsilonKitRootTrace
   waitMs?: number
   adoptLoginShellHomes?: (options: BirthProofAdoptOptions) => Promise<boolean>
   readFootprint?: (options: LocalAgentHookFootprintOptions) => Promise<LocalAgentHookFootprint>
@@ -108,7 +108,7 @@ export function startAgentHookBirthProof(
     !(options.active ?? AGENT_HOOK_CONSENT_ACTIVE) ||
     (options.isServeMode ?? process.argv.includes('--serve')) ||
     !store.profileBornThisLoad ||
-    (options.rootTrace ?? orcaRootTraceAtEntry()) !== 'absent'
+    (options.rootTrace ?? epsilonkitRootTraceAtEntry()) !== 'absent'
   ) {
     return null
   }

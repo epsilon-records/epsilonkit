@@ -4,9 +4,9 @@ import {
 } from '../../../../../../shared/workspace-setup/hooks/workspace-hook-owner'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import {
-  approvedOrcaHookContentHashes,
-  isOrcaHookRepoTrusted
-} from '../../../../../../shared/workspace-setup/hooks/orca-hook-trust-entries'
+  approvedEpsilonKitHookContentHashes,
+  isEpsilonKitHookRepoTrusted
+} from '../../../../../../shared/workspace-setup/hooks/epsilonkit-hook-trust-entries'
 import type { AppState } from '@/store/types'
 import {
   getRepoExecutionHostId,
@@ -17,7 +17,7 @@ import type { SetupDecision } from '../../../../../../shared/worktree/create-typ
 import type { ApprovedSetupHashes } from '../../../../../../shared/worktree/creation/approved-setup-hashes'
 import { ensureHooksApproved } from '../../../../runtime/repo-hooks/ensure-hooks-confirmed'
 import { settleComposerSubmit } from '../composer-submit-cancellation'
-import type { OrcaHooks } from '../../../../../../shared/workspace-setup/orca-yaml-hook-types'
+import type { EpsilonKitHooks } from '../../../../../../shared/workspace-setup/epsilonkit-yaml-hook-types'
 import type { SetupHooksCreateSource } from '../../../../../../shared/worktree/setup-hooks-create-source'
 
 export async function confirmWorkspaceSetupDecision<T extends SetupDecision | undefined>(
@@ -29,7 +29,7 @@ export async function confirmWorkspaceSetupDecision<T extends SetupDecision | un
   signal?: AbortSignal,
   createSource?: SetupHooksCreateSource,
   context: 'workspace' | 'vm' = 'workspace',
-  preinspectedHooks?: OrcaHooks | null
+  preinspectedHooks?: EpsilonKitHooks | null
 ): Promise<
   | ({ setupDecision: T | 'skip' | 'run'; trustDecision?: 'run' | 'skip' } & ApprovedSetupHashes)
   | 'cancelled'
@@ -65,10 +65,10 @@ export async function confirmWorkspaceSetupDecision<T extends SetupDecision | un
     (!ownerHostId || ownerHostId === 'local') &&
     state.repos.some((repo) => repo.id === repoId && getRepoExecutionHostId(repo) === 'local') &&
     (trust.value.projectSetupApproved ||
-      isOrcaHookRepoTrusted(state.trustedOrcaHooks, state.repos, repoId))
+      isEpsilonKitHookRepoTrusted(state.trustedEpsilonKitHooks, state.repos, repoId))
   ) {
     // Send no approval. The bundled host checks committed trust against the created workspace.
-    const hashes = approvedOrcaHookContentHashes(state.trustedOrcaHooks, repoId, 'setup')
+    const hashes = approvedEpsilonKitHookContentHashes(state.trustedEpsilonKitHooks, repoId, 'setup')
     // Leave issue commands to their own inspection and consent check.
     return { setupDecision: hashes.length ? decision : 'skip' }
   }

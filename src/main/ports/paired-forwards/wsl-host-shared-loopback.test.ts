@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import type { OrcadDeploymentLink } from '../../../shared/remote-runtime/host-catalog/runtime-environment-schemas'
+import type { EkidDeploymentLink } from '../../../shared/remote-runtime/host-catalog/runtime-environment-schemas'
 import { wslHostSharesLoopback } from './wsl-host-shared-loopback'
 
-type Environment = { orcadDeployment?: OrcadDeploymentLink }
+type Environment = { ekidDeployment?: EkidDeploymentLink }
 
 const wslHost: Environment = {
-  orcadDeployment: { kind: 'wsl', distro: 'Ubuntu', localPort: 1, remotePort: 2 }
+  ekidDeployment: { kind: 'wsl', distro: 'Ubuntu', localPort: 1, remotePort: 2 }
 }
 const sshHost: Environment = {
-  orcadDeployment: { sshTargetId: 'ssh-1', sshTargetGeneration: 1, localPort: 1, remotePort: 2 }
+  ekidDeployment: { sshTargetId: 'ssh-1', sshTargetGeneration: 1, localPort: 1, remotePort: 2 }
 }
 
 function shares(

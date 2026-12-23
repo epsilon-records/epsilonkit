@@ -3,35 +3,35 @@
 import PackageDescription
 
 let package = Package(
-    name: "OrcaComputerUseMacOS",
+    name: "EpsilonKitComputerUseMacOS",
     platforms: [
         // Keep equal to MACOS_DEPLOYMENT_TARGET, the helper's LSMinimumSystemVersion (#20418).
         .macOS("13.4")
     ],
     products: [
         .library(
-            name: "OrcaComputerUseMacOSCore",
-            targets: ["OrcaComputerUseMacOSCore"]
+            name: "EpsilonKitComputerUseMacOSCore",
+            targets: ["EpsilonKitComputerUseMacOSCore"]
         ),
         .executable(
-            name: "orca-computer-use-macos",
-            targets: ["OrcaComputerUseMacOS"]
+            name: "epsilonkit-computer-use-macos",
+            targets: ["EpsilonKitComputerUseMacOS"]
         )
     ],
     targets: [
         .target(
-            name: "OrcaComputerUseMacOSCore",
-            path: "Sources/OrcaComputerUseMacOSCore"
+            name: "EpsilonKitComputerUseMacOSCore",
+            path: "Sources/EpsilonKitComputerUseMacOSCore"
         ),
         .executableTarget(
-            name: "OrcaComputerUseMacOS",
-            dependencies: ["OrcaComputerUseMacOSCore"],
-            path: "Sources/OrcaComputerUseMacOS"
+            name: "EpsilonKitComputerUseMacOS",
+            dependencies: ["EpsilonKitComputerUseMacOSCore"],
+            path: "Sources/EpsilonKitComputerUseMacOS"
         ),
         .testTarget(
-            name: "OrcaComputerUseMacOSTests",
-            dependencies: ["OrcaComputerUseMacOSCore"],
-            path: "Tests/OrcaComputerUseMacOSTests"
+            name: "EpsilonKitComputerUseMacOSTests",
+            dependencies: ["EpsilonKitComputerUseMacOSCore"],
+            path: "Tests/EpsilonKitComputerUseMacOSTests"
         )
     ]
 )

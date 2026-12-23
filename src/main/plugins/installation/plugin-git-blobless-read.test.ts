@@ -24,7 +24,7 @@ let root: string
 let objects: { small: string; large: string }
 const savedEnv = new Map<string, string | undefined>()
 
-/** Serves a local repository over `ssh://orca.test/catalog.git`; the variant picks the protocol. */
+/** Serves a local repository over `ssh://epsilonkit.test/catalog.git`; the variant picks the protocol. */
 function serveOverSsh(variant: 'ssh' | 'simple'): void {
   const node = process.execPath.replaceAll('\\', '/')
   process.env.GIT_SSH_COMMAND = `"${node}" "${SHIM.replaceAll('\\', '/')}"`
@@ -34,7 +34,7 @@ function serveOverSsh(variant: 'ssh' | 'simple'): void {
 }
 
 const BLOBLESS_INPUT = {
-  url: 'ssh://git@orca.test/catalog.git',
+  url: 'ssh://git@epsilonkit.test/catalog.git',
   ref: '',
   maxDownloadBytes: 64 * 1024 * 1024,
   blobless: true
@@ -108,7 +108,7 @@ describe('blobless plugin Git reads', () => {
     for (const key of ENV_KEYS) {
       savedEnv.set(key, process.env[key])
     }
-    root = await mkdtemp(join(tmpdir(), 'orca-blobless-read-'))
+    root = await mkdtemp(join(tmpdir(), 'epsilonkit-blobless-read-'))
     const server = join(root, 'server')
     const git = (...args: string[]): string =>
       execFileSync('git', ['-C', server, ...args], { encoding: 'utf8' }).trim()
@@ -268,7 +268,7 @@ describe('blobless plugin Git reads', () => {
     expect(await pluginGitUrlResolvesToHttps(url)).toBe(true)
 
     process.env.GIT_CONFIG_COUNT = '1'
-    process.env.GIT_CONFIG_KEY_0 = 'url.ssh://git@orca.test/.insteadOf'
+    process.env.GIT_CONFIG_KEY_0 = 'url.ssh://git@epsilonkit.test/.insteadOf'
     process.env.GIT_CONFIG_VALUE_0 = 'https://orca.test/'
 
     expect(await pluginGitUrlResolvesToHttps(url)).toBe(false)

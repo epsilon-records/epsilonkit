@@ -11,11 +11,11 @@ import { TAKEN } from './bot-turn-rules.test-fixture'
 const OLD_LAYOUT_RULES_BLOCK = [
   '## Tools',
   '',
-  '- List projects with `orca repo list`.',
+  '- List projects with `eki repo list`.',
   '',
   '## Rules',
   '',
-  '- When Orca notes a worker for this conversation, send follow-ups on that work to it.'
+  '- When EpsilonKit notes a worker for this conversation, send follow-ups on that work to it.'
 ].join('\n')
 
 describe('bot turn rules update across preamble layouts', () => {
@@ -92,10 +92,10 @@ describe('bot turn rules update across preamble layouts', () => {
       memFs
     )
     const hiddenNeedles = [
-      "Where you were woken (the GitHub issue or pull request, Linear issue or Slack thread Orca's note names)",
-      'Slack is always you, the bot: `orca slack`',
-      'Where woken: `orca bot reply --text',
-      'Leave a Slack thread (`orca bot reply --leave-thread`)'
+      "Where you were woken (the GitHub issue or pull request, Linear issue or Slack thread EpsilonKit's note names)",
+      'Slack is always you, the bot: `eki slack`',
+      'Where woken: `eki bot reply --text',
+      'Leave a Slack thread (`eki bot reply --leave-thread`)'
     ]
     for (const needle of hiddenNeedles) {
       expect(preamble).not.toContain(needle)
@@ -116,7 +116,7 @@ describe('bot turn rules update across preamble layouts', () => {
 
     const update = await turnContext.plan(sessionId, msg, launchedKey)
     expect(update).not.toBeNull()
-    expect(update?.text).toContain('[Orca rules update:')
+    expect(update?.text).toContain('[EpsilonKit rules update:')
     for (const needle of hiddenNeedles) {
       expect(update?.text).toContain(needle)
     }

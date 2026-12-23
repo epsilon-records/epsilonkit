@@ -12,7 +12,7 @@ import {
   isUnconfirmedSshCommandTermination
 } from '../../remote-exec/remote-exec-command'
 import { isWindowsRemoteHost, type RemoteHostPlatform } from '../../remote-host/ssh-remote-platform'
-import { filesystemTypeIsLocalDisk } from '../../../orcad/instance-lock/orcad-data-root-locality'
+import { filesystemTypeIsLocalDisk } from '../../../ekid/instance-lock/ekid-data-root-locality'
 
 type RelayEndpointVerdict = 'live' | 'unverifiable' | 'exited'
 
@@ -39,8 +39,8 @@ export type RelayEndpointIncumbent = {
   holdersEnumerable: boolean
 }
 
-const PROBE_BEGIN = 'ORCA-INCUMBENT-BEGIN'
-const PROBE_END = 'ORCA-INCUMBENT-END'
+const PROBE_BEGIN = 'EPSILONKIT-INCUMBENT-BEGIN'
+const PROBE_END = 'EPSILONKIT-INCUMBENT-END'
 const CONNECT_PROBE_TIMEOUT_MS = 1000
 
 // Use ES5 for host-provided Node runtimes.

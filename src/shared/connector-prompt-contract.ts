@@ -3,10 +3,10 @@ import { lazyZodSchema } from './schema/lazy-zod-schema'
 import type { PendingPrompt } from './agent-status/contracts/agent-pending-prompt'
 
 /** Who raised a bot link's prompt, sent only to a cloud that lists prompts.audience. 'conversation':
- *  the turn its conversation asked for; 'orca': anything else, which that cloud masks in a shared
- *  place. wokenBy: with 'orca', who woke the turn. open: the chat, and its item, an Orca link opens. */
+ *  the turn its conversation asked for; 'epsilonkit': anything else, which that cloud masks in a shared
+ *  place. wokenBy: with 'epsilonkit', who woke the turn. open: the chat, and its item, an EpsilonKit link opens. */
 export type ConnectorPromptAudience = {
-  raisedBy?: 'conversation' | 'orca'
+  raisedBy?: 'conversation' | 'epsilonkit'
   wokenBy?: string
   open?: { sessionId: string; itemId?: string }
 }

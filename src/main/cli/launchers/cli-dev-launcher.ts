@@ -46,8 +46,8 @@ export async function ensureDevLauncher(args: {
     mode: args.platform === 'win32' ? undefined : 0o755
   })
   if (args.commandName === DEV_COMMAND_NAME && args.platform !== 'win32') {
-    const aliasPath = join(dirname(launcherPath), 'orca')
-    // Why: dev PTYs prepend this dir to PATH, so keep a local `orca` alias with its own pinned ORCA_CLI_COMMAND.
+    const aliasPath = join(dirname(launcherPath), 'epsilonkit')
+    // Why: dev PTYs prepend this dir to PATH, so keep a local `eki` alias with its own pinned ORCA_CLI_COMMAND.
     const aliasContent = buildUnixCliLauncher(
       args.execPath,
       args.cliEntryPath,
@@ -75,7 +75,7 @@ export function buildUnixCliLauncher(
 set -eu
 export ORCA_USER_DATA_PATH=${quotePosixShellDoubleQuotedApostrophe(userDataPath)}
 unset BUN_BE_BUN BUN_OPTIONS NODE_OPTIONS NODE_REPL_EXTERNAL_MODULE ELECTRON_RUN_AS_NODE
-exec ${quotePosixShellDoubleQuotedApostrophe(execPathValue)} --orca-internal-child cli "$@"
+exec ${quotePosixShellDoubleQuotedApostrophe(execPathValue)} --epsilonkit-internal-child cli "$@"
 `
   }
   if (runtime === 'node' || runtime === 'bun-compiled') {
@@ -157,7 +157,7 @@ export function extractManagedUnixLauncherTarget(content: string): string | null
     return null
   }
 
-  // Why: only Orca's compiled CLI entrypoints count as managed; arbitrary Electron-launching scripts stay conflicts.
+  // Why: only EpsilonKit's compiled CLI entrypoints count as managed; arbitrary Electron-launching scripts stay conflicts.
   return /(?:^|[/\\])(?:out|app\.asar\.unpacked[/\\]out)[/\\]cli[/\\]index\.js$/.test(cliPath)
     ? cliPath
     : null

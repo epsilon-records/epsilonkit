@@ -1,12 +1,12 @@
 import { createDispatchCreatorEvaluation } from './dispatch-creator-evaluation'
 import { requireOrchestrationAdmission } from '../addressing/orchestration-admission'
-import { canonicalOrcaSessionId } from '../addressing/session-lineage/canonical-orca-session-id'
+import { canonicalEpsilonKitSessionId } from '../addressing/session-lineage/canonical-epsilonkit-session-id'
 
 import type { OrchestrationDb } from './orchestration-db'
 import {
-  isOrcaSessionId,
-  type OrcaSessionId
-} from '../../../../shared/agent-session/identity/orca-session-address'
+  isEpsilonKitSessionId,
+  type EpsilonKitSessionId
+} from '../../../../shared/agent-session/identity/epsilonkit-session-address'
 import type { DispatchContextRow, RemoteDispatchAttachmentRow } from './orchestration-records'
 import { potentiallyLiveRemoteAttachmentSql } from './federation/remote-attachment-liveness'
 import {
@@ -25,15 +25,15 @@ export type DispatchCreator = (
       paneKey?: string
       /** Remote attachment matching requires the exact incarnation; local rows do not. */
       processIncarnation?: string
-      /** A structured worker's bare Orca session id, recorded beside its handle. */
-      orcaSessionId?: OrcaSessionId | null
+      /** A structured worker's bare EpsilonKit session id, recorded beside its handle. */
+      epsilonkitSessionId?: EpsilonKitSessionId | null
       turnSource?: DispatchCreatorTurnSource
       answerDeliveryId?: string
     }
-  /** A structured session with no terminal handle, identified by its Orca session id alone. */
+  /** A structured session with no terminal handle, identified by its EpsilonKit session id alone. */
   | {
       kind: 'session'
-      orcaSessionId: OrcaSessionId
+      epsilonkitSessionId: EpsilonKitSessionId
       turnSource?: DispatchCreatorTurnSource
       answerDeliveryId?: string
     }
@@ -46,7 +46,7 @@ export type DispatchCreator = (
 export function recordedCreatorIdentity(creator: DispatchCreator): {
   creatorHandle: string | null
   creatorPaneKey: string | null
-  creatorOrcaSessionId: OrcaSessionId | null
+  creatorEpsilonKitSessionId: EpsilonKitSessionId | null
   creatorTurnSource: DispatchCreatorTurnSource | null
   creatorAnswerDeliveryId: string | null
   creatorStarter: string | null
@@ -56,7 +56,7 @@ export function recordedCreatorIdentity(creator: DispatchCreator): {
     return {
       creatorHandle: null,
       creatorPaneKey: null,
-      creatorOrcaSessionId: null,
+      creatorEpsilonKitSessionId: null,
       creatorTurnSource: null,
       creatorAnswerDeliveryId: null,
       creatorStarter
@@ -68,7 +68,7 @@ export function recordedCreatorIdentity(creator: DispatchCreator): {
     return {
       creatorHandle: null,
       creatorPaneKey: null,
-      creatorOrcaSessionId: creator.orcaSessionId,
+      creatorEpsilonKitSessionId: creator.epsilonkitSessionId,
       creatorTurnSource,
       creatorAnswerDeliveryId,
       creatorStarter
@@ -77,7 +77,7 @@ export function recordedCreatorIdentity(creator: DispatchCreator): {
   return {
     creatorHandle: creator.handle,
     creatorPaneKey: creator.paneKey ?? null,
-    creatorOrcaSessionId: creator.orcaSessionId ?? null,
+    creatorEpsilonKitSessionId: creator.epsilonkitSessionId ?? null,
     creatorTurnSource,
     creatorAnswerDeliveryId,
     creatorStarter
@@ -88,22 +88,22 @@ export type RecordedCreatorIdentity = ReturnType<typeof recordedCreatorIdentity>
 
 export type CreatorTurnSourcePredecessor = {
   creator_handle: string | null
-  creator_orca_session_id: string | null
+  creator_epsilonkit_session_id: string | null
   creator_turn_source: DispatchCreatorTurnSource | null
   creator_answer_delivery_id?: string | null
 }
 
 function sameCreatorParty(
-  creator: Pick<RecordedCreatorIdentity, 'creatorHandle' | 'creatorOrcaSessionId'>,
-  predecessor: Pick<CreatorTurnSourcePredecessor, 'creator_handle' | 'creator_orca_session_id'>
+  creator: Pick<RecordedCreatorIdentity, 'creatorHandle' | 'creatorEpsilonKitSessionId'>,
+  predecessor: Pick<CreatorTurnSourcePredecessor, 'creator_handle' | 'creator_epsilonkit_session_id'>
 ): boolean {
-  if (creator.creatorOrcaSessionId && predecessor.creator_orca_session_id) {
-    if (!isOrcaSessionId(predecessor.creator_orca_session_id)) {
+  if (creator.creatorEpsilonKitSessionId && predecessor.creator_epsilonkit_session_id) {
+    if (!isEpsilonKitSessionId(predecessor.creator_epsilonkit_session_id)) {
       return false
     }
     return (
-      canonicalOrcaSessionId(creator.creatorOrcaSessionId) ===
-      canonicalOrcaSessionId(predecessor.creator_orca_session_id)
+      canonicalEpsilonKitSessionId(creator.creatorEpsilonKitSessionId) ===
+      canonicalEpsilonKitSessionId(predecessor.creator_epsilonkit_session_id)
     )
   }
   return Boolean(creator.creatorHandle && creator.creatorHandle === predecessor.creator_handle)
@@ -140,10 +140,10 @@ function findActiveDispatchForCreator(
   const row = this.db
     .prepare(
       `SELECT ${DISPATCH_CONTEXT_COLUMN_LIST} FROM dispatch_contexts
-       WHERE assignee_orca_session_id = ? AND status IN ('pending', 'dispatched')
+       WHERE assignee_epsilonkit_session_id = ? AND status IN ('pending', 'dispatched')
        ORDER BY rowid DESC LIMIT 1`
     )
-    .get(creator.orcaSessionId)
+    .get(creator.epsilonkitSessionId)
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: The schema-pinned complete Dispatch projection returns one Dispatch row or undefined; the adapter exposes unknown.
   return row as DispatchContextRow | undefined
 }

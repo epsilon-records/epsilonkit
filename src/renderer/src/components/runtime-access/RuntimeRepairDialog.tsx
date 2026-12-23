@@ -140,7 +140,7 @@ function RuntimeRepairForm({
         <DialogDescription>
           {t(
             'auto.components.settings.RuntimeRepairDialog.descriptionShareComputer',
-            '{{name}} no longer accepts this computer. On {{name}}, open Settings → Remote Orca Servers → Share this computer, create a link for another Orca, then paste it here.',
+            '{{name}} no longer accepts this computer. On {{name}}, open Settings → Remote EpsilonKit Servers → Share this computer, create a link for another EpsilonKit, then paste it here.',
             { name }
           )}
         </DialogDescription>
@@ -180,7 +180,7 @@ function RuntimeRepairForm({
         <p id="runtime-repair-access-link-help" className="text-xs text-muted-foreground">
           {t(
             'auto.components.settings.RuntimeRepairDialog.accessLinkHelp',
-            'On a server with no screen, run `orca pair` there to get a link.'
+            'On a server with no screen, run `epsilonkit pair` there to get a link.'
           )}
         </p>
       </div>

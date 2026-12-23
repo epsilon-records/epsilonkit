@@ -60,9 +60,9 @@ export function getManagedScript(
       ...(skipExternal ? buildWindowsClaudeVSCodeHookGuardLines() : []),
       // CLAUDE_CODE_SUBPROCESS_ENV_SCRUB drops ORCA_PANE_KEY; restore it before any guard reads it.
       ...buildWindowsScrubSafeEnvRestoreLines(),
-      // Refresh endpoint coordinates for PTYs surviving an Orca restart.
+      // Refresh endpoint coordinates for PTYs surviving an EpsilonKit restart.
       WINDOWS_HOOK_ENDPOINT_LOAD_COMMAND,
-      // Outside an Orca pane the caller may abandon stdin; exit before owning it (#11549).
+      // Outside an EpsilonKit pane the caller may abandon stdin; exit before owning it (#11549).
       ...buildWindowsHookEnvironmentGuardLines(),
       WINDOWS_CLAUDE_BACKGROUND_JOB_GUARD,
       ...(skipExternal
@@ -88,7 +88,7 @@ export function getManagedScript(
     // CLAUDE_CODE_SUBPROCESS_ENV_SCRUB drops ORCA_PANE_KEY; restore it before any guard or spool reads it.
     ...buildPosixScrubSafeEnvRestoreLines(),
     ...buildPosixHookPayloadCapture('exit', POSIX_HOOK_STDIN_EXEC),
-    // A VS Code extension session can inherit the launching Orca pane's hook credentials.
+    // A VS Code extension session can inherit the launching EpsilonKit pane's hook credentials.
     ...(skipExternal ? buildPosixClaudeVSCodeHookGuardLines() : []),
     ...(decides ? buildPosixClaudeDecisionModeLines() : []),
     ...(skipExternal
@@ -121,7 +121,7 @@ export function getManagedScript(
     ...(decides
       ? wrapPosixClaudeDecisionPost(
           buildPosixAgentHookPostCommand(source, {
-            decisionHeaderVar: 'orca_hook_decides',
+            decisionHeaderVar: 'epsilonkit_hook_decides',
             cachedMetadata: true
           })
         )

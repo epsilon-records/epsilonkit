@@ -174,7 +174,7 @@ export class CodexAccountService {
     this.pendingLoginUrlListeners.add(listener)
   }
 
-  /** The desktop supplies a WSL link opener; orcad leaves it unset. */
+  /** The desktop supplies a WSL link opener; ekid leaves it unset. */
   setWslLoginUrlOpener(opener: ((url: string) => void) | null): void {
     this.openWslLoginUrl = opener
   }

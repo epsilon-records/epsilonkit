@@ -1,4 +1,4 @@
-import { withOrcaClaudeChatEntrypoint } from '../../../../shared/agent-launch/startup/claude-chat-entrypoint'
+import { withEpsilonKitClaudeChatEntrypoint } from '../../../../shared/agent-launch/startup/claude-chat-entrypoint'
 import { waitForPromiseWithSignal } from '../../../../shared/concurrency/abort-signal-reason'
 import {
   assertStructuredAgentResolutionCurrent,
@@ -42,13 +42,13 @@ export type ClaudeEnvDeps = {
   }) => Promise<StructuredAgentCommand> | StructuredAgentCommand
   /** Refresh once after command lookup misses; absent disables retry. */
   refreshEnvironmentAfterMiss?: (askedAt: number) => Promise<void>
-  /** Cwd used to resolve relative PATH entries; defaults to Orca's cwd. */
+  /** Cwd used to resolve relative PATH entries; defaults to EpsilonKit's cwd. */
   resolveWorkingDirectory?: () => Promise<string> | string
   resolveEnv?: () =>
     | Promise<Record<string, string> | undefined>
     | Record<string, string>
     | undefined
-  /** Inherited environment before auth policy; defaults to Orca's process environment. */
+  /** Inherited environment before auth policy; defaults to EpsilonKit's process environment. */
   resolveInheritedEnv?: () => Promise<Record<string, string>>
 }
 
@@ -135,7 +135,7 @@ export async function claudeChildEnvAsync(
 
 // Version probes need the launch runtime and PATH, without auth credentials.
 export function claudeProbeEnv(sources: ClaudeChildEnvSources): Record<string, string> {
-  return withOrcaClaudeChatEntrypoint(
+  return withEpsilonKitClaudeChatEntrypoint(
     applyClaudeEnvPatch(
       claudeChildEnv(sources),
       {},
@@ -149,7 +149,7 @@ export function claudeProbeEnv(sources: ClaudeChildEnvSources): Record<string, s
 export async function claudeProbeEnvAsync(
   sources: ClaudeChildEnvSources
 ): Promise<Record<string, string>> {
-  return withOrcaClaudeChatEntrypoint(
+  return withEpsilonKitClaudeChatEntrypoint(
     applyClaudeEnvPatch(
       await claudeChildEnvAsync(sources),
       {},

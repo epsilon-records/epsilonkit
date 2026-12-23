@@ -129,7 +129,7 @@ export function BrowserToolbarFitWidthItem({
   )
 }
 
-const MATCH_ORCA_VALUE = 'orca'
+const MATCH_ORCA_VALUE = 'epsilonkit'
 
 export function BrowserToolbarAppearanceSub({
   browserPageId,
@@ -157,8 +157,8 @@ export function BrowserToolbarAppearanceSub({
           >
             <DropdownMenuRadioItem value={MATCH_ORCA_VALUE}>
               {t(
-                'auto.components.browser.pane.BrowserToolbarMenu.appearanceMatchOrca',
-                'Match Orca'
+                'auto.components.browser.pane.BrowserToolbarMenu.appearanceMatchEpsilonKit',
+                'Match EpsilonKit'
               )}
             </DropdownMenuRadioItem>
             <DropdownMenuSeparator />

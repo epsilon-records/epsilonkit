@@ -7,4 +7,4 @@ runs:
     - uses: ./.github/actions/prepare-windows-package-rust
     - uses: ./.github/actions/desktop-rust-cache
     - shell: bash
-      run: node config/scripts/native-build/build-orca-sidecar.mjs
+      run: node config/scripts/native-build/build-epsilonkit-sidecar.mjs

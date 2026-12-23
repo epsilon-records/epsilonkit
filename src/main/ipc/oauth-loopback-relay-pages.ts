@@ -1,9 +1,9 @@
 import type { OauthLoopbackOutcome } from '../../shared/oauth-loopback-ipc'
 import { translateMain } from '../i18n/main-i18n'
-import { orcaCallbackOutcome } from '../orca-profiles/cloud-auth/profile-cloud-callback-page'
+import { epsilonkitCallbackOutcome } from '../epsilonkit-profiles/cloud-auth/profile-cloud-callback-page'
 
 export const oauthLoopbackOutcomeHtml = ({ ok, heading, line }: OauthLoopbackOutcome): string =>
-  orcaCallbackOutcome({
+  epsilonkitCallbackOutcome({
     ok,
     heading:
       heading ??
@@ -14,21 +14,21 @@ export const oauthLoopbackOutcomeHtml = ({ ok, heading, line }: OauthLoopbackOut
       line ??
       (ok
         ? translateMain(
-            'auth.callback.closeTabReturnOrca',
-            'You can close this tab and return to Orca.'
+            'auth.callback.closeTabReturnEpsilonKit',
+            'You can close this tab and return to EpsilonKit.'
           )
-        : translateMain('auth.callback.returnAndTryAgain', 'Return to Orca and try again.'))
+        : translateMain('auth.callback.returnAndTryAgain', 'Return to EpsilonKit and try again.'))
   })
 
 export const oauthLoopbackHoldPendingHtml = (): string =>
-  orcaCallbackOutcome({
+  epsilonkitCallbackOutcome({
     ok: null,
-    heading: translateMain('auth.callback.finishingInOrca', 'Finishing in Orca'),
+    heading: translateMain('auth.callback.finishingInEpsilonKit', 'Finishing in EpsilonKit'),
     line: translateMain(
-      'auth.callback.checkInOrca',
-      'Return to Orca to check whether sign-in completed.'
+      'auth.callback.checkInEpsilonKit',
+      'Return to EpsilonKit to check whether sign-in completed.'
     )
   })
 
 export const oauthLoopbackStrayMessage = (): string =>
-  translateMain('auth.callback.nothingToFinish', 'Nothing to finish here. Return to Orca.')
+  translateMain('auth.callback.nothingToFinish', 'Nothing to finish here. Return to EpsilonKit.')

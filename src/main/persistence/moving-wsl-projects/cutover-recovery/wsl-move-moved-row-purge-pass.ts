@@ -76,7 +76,7 @@ async function purgeWslMovedRows({
   flushTimeoutMs,
   now
 }: WslMovedRowPurgePassOptions): Promise<WslMoveRowRef[]> {
-  if (![...store.getRepos(), ...store.getFolderWorkspaces()].some((row) => row.orcadRetained)) {
+  if (![...store.getRepos(), ...store.getFolderWorkspaces()].some((row) => row.ekidRetained)) {
     noteWslMovedRowPurgeOutcome('nothing_retained')
     return []
   }
@@ -143,7 +143,7 @@ export async function wslMovedRowPurgeHosts(
     if (!snapshot || !isWslHostRuntimeEnvironment(environment)) {
       return []
     }
-    const { distro, distroId } = environment.orcadDeployment
+    const { distro, distroId } = environment.ekidDeployment
     return distroId && isCurrentDistro(distro, distroId)
       ? [{ environmentId: environment.id, distro, distroId, snapshot }]
       : []

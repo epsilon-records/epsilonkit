@@ -90,7 +90,7 @@ function makeWorktree(id: string, overrides: Partial<Worktree> = {}): Worktree {
   return {
     worktreeId: id,
     repoId: 'repo-1',
-    repo: 'orca',
+    repo: 'epsilonkit',
     branch: `feat/${id}`,
     displayName: `Workspace ${id}`,
     path: `/tmp/${id}`,
@@ -167,7 +167,7 @@ describe('SimpleWorkspaceRow clock perf contract', () => {
       freshPressable()
         .findAll((node) => String(node.type) === 'Text')
         .map((node) => node.children.join(''))
-    expect(freshPressable().props.accessibilityLabel).toBe('Workspace fresh, orca, just now')
+    expect(freshPressable().props.accessibilityLabel).toBe('Workspace fresh, epsilonkit, just now')
     expect(freshTexts()).toContain('just now')
 
     // Advance two 30 s ticks (60 s total): 0 SimpleWorkspaceRow bodies re-render.
@@ -181,7 +181,7 @@ describe('SimpleWorkspaceRow clock perf contract', () => {
     })
     expect(workspaceActivityAtSpy.mock.calls.length - initialActivityReads).toBe(0)
     // Yet the fresh row's spoken and visible age both updated to 1m.
-    expect(freshPressable().props.accessibilityLabel).toBe('Workspace fresh, orca, 1m')
+    expect(freshPressable().props.accessibilityLabel).toBe('Workspace fresh, epsilonkit, 1m')
     expect(freshTexts()).toContain('1m')
 
     // Hiding the tab releases the shared 30 s clock completely.
@@ -197,7 +197,7 @@ describe('SimpleWorkspaceRow clock perf contract', () => {
       renderer!.update(renderList(true))
     })
     expect(workspaceActivityAtSpy.mock.calls.length - initialActivityReads).toBe(0)
-    expect(freshPressable().props.accessibilityLabel).toBe('Workspace fresh, orca, 3m')
+    expect(freshPressable().props.accessibilityLabel).toBe('Workspace fresh, epsilonkit, 3m')
     expect(freshTexts()).toContain('3m')
     expect(vi.getTimerCount()).toBe(1)
 
@@ -230,7 +230,7 @@ describe('useInactiveFolds clock perf contract', () => {
     const sections: Section[] = [
       {
         key: 'repo-1',
-        title: 'orca',
+        title: 'epsilonkit',
         data: [
           makeItem('active-1', { isActive: true, lastActivityAt: BASE_NOW }),
           makeItem('soon-parent', { lastActivityAt: BASE_NOW - INACTIVE_AFTER_MS - HOUR_MS }),
@@ -307,7 +307,7 @@ describe('useInactiveFolds clock perf contract', () => {
     const pendingSections: Section[] = [
       {
         key: 'repo-2',
-        title: 'orca',
+        title: 'epsilonkit',
         data: [
           makeItem('active-2', { isActive: true, lastActivityAt: BASE_NOW }),
           makeItem('fresh-foldable', { lastActivityAt: BASE_NOW })

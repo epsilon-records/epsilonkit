@@ -9,7 +9,7 @@ import {
   registerTerminalPreviewHandlers,
   type PreviewHandler
 } from '../ipc/terminal-views/terminal-preview'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { EpsilonKitRuntimeService } from '../runtime/epsilonkit-runtime'
 
 type PreviewSender = {
   id: number
@@ -23,7 +23,7 @@ export class BackendTerminalPreview {
   private readonly senders = new Map<number, { sender: PreviewSender }>()
   private readonly handlers = new Map<string, PreviewHandler<PreviewSender>>()
 
-  constructor(runtime: OrcaRuntimeService) {
+  constructor(runtime: EpsilonKitRuntimeService) {
     registerTerminalPreviewHandlers<PreviewSender>(
       runtime,
       {

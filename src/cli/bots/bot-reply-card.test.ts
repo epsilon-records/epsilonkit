@@ -37,7 +37,7 @@ const VALID_CARD = {
 
 const tempDirs: string[] = []
 async function makeTempDir(): Promise<string> {
-  const dir = await mkdtemp(join(tmpdir(), 'orca-card-test-'))
+  const dir = await mkdtemp(join(tmpdir(), 'epsilonkit-card-test-'))
   tempDirs.push(dir)
   return dir
 }
@@ -53,7 +53,7 @@ afterEach(async () => {
   }
 })
 
-describe('orca bot reply --card-file', () => {
+describe('eki bot reply --card-file', () => {
   it('returns undefined when --card-file is absent', async () => {
     expect(await readReplyCard(flags({ text: 'hello' }), process.cwd())).toBeUndefined()
   })

@@ -21,7 +21,7 @@ export type RunMailboxAudienceCache = {
   typedScannedThrough: Map<MessageType, number>
   hasTypedAhead: boolean
   conversation: AudienceBucket
-  orca: AudienceBucket
+  epsilonkit: AudienceBucket
   pendingRoutedIds: Set<string>
 }
 
@@ -47,7 +47,7 @@ function createEmptyCache(mailboxHandle: string, generationKey: string): RunMail
     typedScannedThrough: new Map(),
     hasTypedAhead: false,
     conversation: createEmptyBucket(),
-    orca: createEmptyBucket(),
+    epsilonkit: createEmptyBucket(),
     pendingRoutedIds: new Set()
   }
 }

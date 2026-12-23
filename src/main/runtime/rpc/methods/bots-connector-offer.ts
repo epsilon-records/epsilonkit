@@ -1,4 +1,4 @@
-// `orca bot connectors --offer`: a bot that needs Slack, Linear, GitHub or Google asks Orca to put a
+// `eki bot connectors --offer`: a bot that needs Slack, Linear, GitHub or Google asks EpsilonKit to put a
 // Connect card in its chat, instead of telling its owner where to click.
 import { noWindowAnswersGoogleCards } from '../../../google/google-card-reach'
 import { randomUUID } from 'node:crypto'
@@ -17,9 +17,9 @@ import { botOfSession } from '../../../bots/bot-session-tabs'
 import { LOOK_AROUND_REFUSAL } from '../../../bots/bot-look-around-policy'
 import { refuseBotGroupRoomCard } from '../../../bots/bot-group-session-access'
 import { getStructuredAgentSessionHost } from '../../../native-chat/agent-session-wire/host/structured-agent-session-registry'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { EpsilonKitRuntimeService } from '../../epsilonkit-runtime'
 import { defineMethod, InvalidArgumentError } from '../core'
-import { orcaSignInServer } from '../../../bots/orca-sign-in-server'
+import { epsilonkitSignInServer } from '../../../bots/epsilonkit-sign-in-server'
 import {
   connectorOfferThreadNote,
   type ConnectorOfferCardKind
@@ -30,7 +30,7 @@ import { CONNECTOR_OFFER_NO_DIRECTIONS } from '../../../../shared/bots/connector
 
 /** The bot whose own chat on this host asks; never one a paired device or a Look around names. */
 function offeringBot(
-  runtime: OrcaRuntimeService,
+  runtime: EpsilonKitRuntimeService,
   callerSessionId: string,
   pairedDeviceId: string | undefined
 ): Bot {
@@ -50,19 +50,19 @@ export async function postConnectorOffer(
   callerSessionId: string,
   bot: Pick<Bot, 'name'>,
   offer: ConnectorOffer,
-  runtime: Pick<OrcaRuntimeService, 'servesWithoutWindow'>
+  runtime: Pick<EpsilonKitRuntimeService, 'servesWithoutWindow'>
 ): Promise<boolean> {
   refuseBotGroupRoomCard(callerSessionId)
   const host = getStructuredAgentSessionHost()
   // Null for a session this host doesn't run.
   const destination = await host?.captureAgentStartDestination(callerSessionId)
   if (!host || !destination) {
-    throw new InvalidArgumentError('Run this from your chat in Orca.')
+    throw new InvalidArgumentError('Run this from your chat in EpsilonKit.')
   }
   return host.appendAgentStart(
     destination,
     {
-      body: connectorOfferBody(offer, bot.name, orcaSignInServer(runtime)),
+      body: connectorOfferBody(offer, bot.name, epsilonkitSignInServer(runtime)),
       messageId: `connector-offer:${randomUUID()}`
     },
     Date.now()
@@ -70,15 +70,15 @@ export async function postConnectorOffer(
 }
 
 export const CONNECTOR_OFFER_NOT_SHOWN =
-  'No card was shown: this chat changed while Orca was adding it. Run the same command again.'
+  'No card was shown: this chat changed while EpsilonKit was adding it. Run the same command again.'
 
 /**
  * Posts the card and answers for it: when its chat answers a Slack, Linear or GitHub thread, the
- * answer says the card is only in Orca and gives the line that sends the owner to it.
+ * answer says the card is only in EpsilonKit and gives the line that sends the owner to it.
  */
 export async function offerConnectorCard(
   runtime: Pick<
-    OrcaRuntimeService,
+    EpsilonKitRuntimeService,
     | 'servesWithoutWindow'
     | 'requireStore'
     | 'getExternalConversationSeam'
@@ -105,10 +105,10 @@ export async function offerConnectorCard(
   }
 }
 
-/** The bot's thread this turn answers, as its workers' reports go there; null for a turn in Orca. */
+/** The bot's thread this turn answers, as its workers' reports go there; null for a turn in EpsilonKit. */
 function answeredThread(
   runtime: Pick<
-    OrcaRuntimeService,
+    EpsilonKitRuntimeService,
     'requireStore' | 'getExternalConversationSeam' | 'ensureStructuredAgentSessionHost'
   >,
   sessionId: string,
@@ -142,7 +142,7 @@ export const BOT_CONNECTOR_OFFER_METHOD = defineMethod({
       bot,
       source,
       runtime.getConnectorCloud()?.status(),
-      orcaSignInServer(runtime)
+      epsilonkitSignInServer(runtime)
     )
     if (signIn) {
       if (signIn.offered) {

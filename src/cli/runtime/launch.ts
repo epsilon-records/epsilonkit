@@ -26,22 +26,22 @@ import {
   getExecutableAppArgs,
   resolveAppChildCwd,
   resolveAppRoot,
-  resolveForegroundOrcaExecutable,
+  resolveForegroundEpsilonKitExecutable,
   appLaunchEnv
-} from './orca-app-executable'
+} from './epsilonkit-app-executable'
 import {
   SERVE_RUNTIME_ELECTRON,
   SERVE_RUNTIME_ENV,
   type ServeRuntimeSelection
-} from '../../shared/remote-runtime/serve-supervisor/orcad-local-serve-selection'
+} from '../../shared/remote-runtime/serve-supervisor/ekid-local-serve-selection'
 import {
-  loadSupervisedOrcadUpdate,
-  serveSelectedOrcadRuntime
-} from './serve/startup/serve-orcad-launch'
+  loadSupervisedEkidUpdate,
+  serveSelectedEkidRuntime
+} from './serve/startup/serve-ekid-launch'
 import {
   serveOptionArgs,
-  type ServeOrcaAppArgs
-} from '../../shared/remote-runtime/serve-supervisor/orcad-serve-argv'
+  type ServeEpsilonKitAppArgs
+} from '../../shared/remote-runtime/serve-supervisor/ekid-serve-argv'
 import { waitForRecipeJson } from './serve/startup/serve-recipe-json'
 import {
   preflightElectronServe,
@@ -69,14 +69,14 @@ import {
 
 const STARTUP_ABORT_MS = 30_000
 
-export function launchOrcaApp(): void {
+export function launchEpsilonKitApp(): void {
   const overrideCommand = process.env.ORCA_OPEN_COMMAND
   if (typeof overrideCommand === 'string' && overrideCommand.trim().length > 0) {
     spawnDetached(overrideCommand, [], { shell: true })
     return
   }
 
-  // Launch on the same profile whose metadata openOrca awaits.
+  // Launch on the same profile whose metadata openEpsilonKit awaits.
   const userDataPath = resolveLaunchUserDataPath()
   const overrideExecutable = process.env.ORCA_APP_EXECUTABLE
   if (typeof overrideExecutable === 'string' && overrideExecutable.trim().length > 0) {
@@ -115,7 +115,7 @@ export function launchOrcaApp(): void {
 
   throw new RuntimeClientError(
     'runtime_open_failed',
-    'Could not determine how to launch Orca. Start Orca manually and try again.'
+    'Could not determine how to launch EpsilonKit. Start EpsilonKit manually and try again.'
   )
 }
 
@@ -140,29 +140,29 @@ function spawnDetached(command: string, args: string[], options: SpawnOptions): 
     stdio: 'ignore',
     ...options
   })
-  // Handle asynchronous spawn errors; openOrca reports startup failure via its timeout.
+  // Handle asynchronous spawn errors; openEpsilonKit reports startup failure via its timeout.
   child.once('error', () => {})
   child.unref()
 }
 
-export function serveOrcaApp(args: ServeOrcaAppArgs = {}): Promise<number> {
+export function serveEpsilonKitApp(args: ServeEpsilonKitAppArgs = {}): Promise<number> {
   // Install the PID 1 reaper before spawning so orphaned descendants are collected.
   reexecThisServeUnderInitReaper()
   noteServeSupervisorStart()
-  const executable = resolveForegroundOrcaExecutable()
-  // Runtime selection, orcad, and Electron must use the same profile.
+  const executable = resolveForegroundEpsilonKitExecutable()
+  // Runtime selection, ekid, and Electron must use the same profile.
   const userDataPath = resolveLaunchUserDataPath()
   if (args.supervise) {
     // Successful relocation replaces this process and never resolves.
     return relocateThisServeSupervisor(resolveAppRoot(), userDataPath).then(async () => {
       let attempt = 0
       const appRoot = resolveAppRoot()
-      const nextAttemptArgs = (): ServeOrcaAppArgs => ({
+      const nextAttemptArgs = (): ServeEpsilonKitAppArgs => ({
         ...args,
         force: args.force === true && attempt++ === 0
       })
       const appImageUpdate = supervisedAppImageUpdate(executable, userDataPath, args.force === true)
-      const orcadUpdate = await loadSupervisedOrcadUpdate({
+      const ekidUpdate = await loadSupervisedEkidUpdate({
         executable,
         appRoot,
         userDataPath,
@@ -183,7 +183,7 @@ export function serveOrcaApp(args: ServeOrcaAppArgs = {}): Promise<number> {
         force: args.force === true,
         park: openServeBundlePark({ executable }),
         appImageUpdate,
-        orcadUpdate,
+        ekidUpdate,
         // --force overrides the brake once; later attempts use its updated state.
         runOnce: (appImageRelaunchTarget) =>
           serveOnce(executable, { ...nextAttemptArgs(), appImageRelaunchTarget }, userDataPath)
@@ -195,15 +195,15 @@ export function serveOrcaApp(args: ServeOrcaAppArgs = {}): Promise<number> {
 
 function serveOnce(
   executable: string,
-  args: ServeOrcaAppArgs,
+  args: ServeEpsilonKitAppArgs,
   userDataPath: string,
   ownedBy?: { onChild: (child: ChildProcess) => void },
-  selectedSlot?: Extract<ServeRuntimeSelection, { kind: 'orcad' }>
+  selectedSlot?: Extract<ServeRuntimeSelection, { kind: 'ekid' }>
 ): Promise<number> {
   if (!selectedSlot && process.env[SERVE_RUNTIME_ENV] === SERVE_RUNTIME_ELECTRON) {
     return serveWithElectron(executable, args, userDataPath)
   }
-  return serveSelectedOrcadRuntime({
+  return serveSelectedEkidRuntime({
     executable,
     appRoot: resolveAppRoot(),
     args,
@@ -216,7 +216,7 @@ function serveOnce(
 
 function serveWithElectron(
   executable: string,
-  args: ServeOrcaAppArgs,
+  args: ServeEpsilonKitAppArgs,
   userDataPath: string
 ): Promise<number> {
   const preflight = preflightElectronServe(args, userDataPath)
@@ -230,7 +230,7 @@ function serveWithElectron(
 
 function spawnElectronServe(
   executable: string,
-  args: ServeOrcaAppArgs,
+  args: ServeEpsilonKitAppArgs,
   userDataPath: string
 ): Promise<number> {
   const pinned = pinServeUserDataPath(

@@ -8,7 +8,7 @@ const notConnected = new RuntimeRpcFailureError({
   ok: false,
   error: {
     code: 'linear_not_connected',
-    message: 'Linear is not connected on this Orca host.',
+    message: 'Linear is not connected on this EpsilonKit host.',
     data: { nextSteps: ['Connect Linear on this host, then retry the search.'] }
   }
 })
@@ -30,7 +30,7 @@ describe('linear_not_connected recovery', () => {
     )
     // Run on the server: `local` overrides a pairing its shell inherits, and no binary name is assumed.
     expect(text).toContain('`linear connect --environment local`')
-    expect(text).not.toMatch(/orca(-ide)? linear connect/)
+    expect(text).not.toMatch(/epsilonkit(-ide)? linear connect/)
     // The server's shell may differ from this one's, so no pipeline is printed for it.
     expect(text).not.toMatch(/printf|\$env:/)
   })
@@ -42,7 +42,7 @@ describe('linear_not_connected recovery', () => {
 
   it('adds nothing for the local host or an explicit local route', () => {
     const expected =
-      'Linear is not connected on this Orca host.\nNext step: Connect Linear on this host, then retry the search.'
+      'Linear is not connected on this EpsilonKit host.\nNext step: Connect Linear on this host, then retry the search.'
     expect(format([])).toBe(expected)
     expect(format([['environment', 'local']], { ORCA_ENVIRONMENT: 'build-vm' })).toBe(expected)
   })

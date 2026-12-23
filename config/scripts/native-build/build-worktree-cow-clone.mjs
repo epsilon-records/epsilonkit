@@ -125,11 +125,13 @@ export function buildWorktreeCowClone(
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (process.argv.includes('--desktop-linux')) {
     buildWorktreeCowClone(
-      resolve('native/worktree-cow-clone/.build', process.arch, 'orca-worktree-cow-clone'),
+      resolve('native/worktree-cow-clone/.build', process.arch, 'epsilonkit-worktree-cow-clone'),
       process.arch,
       { glibcFloor: 'desktop' }
     )
   } else {
-    buildWorktreeCowClone(resolve('native/worktree-cow-clone/.build', 'orca-worktree-cow-clone'))
+    buildWorktreeCowClone(
+      resolve('native/worktree-cow-clone/.build', 'epsilonkit-worktree-cow-clone')
+    )
   }
 }

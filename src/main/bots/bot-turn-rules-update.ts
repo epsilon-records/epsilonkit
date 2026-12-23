@@ -1,4 +1,4 @@
-// Orca's Tools and Rules a running bot chat should have, with the bot's name, against what its
+// EpsilonKit's Tools and Rules a running bot chat should have, with the bot's name, against what its
 // provider context holds. The block is the host's own: a newer build's reaches a chat on its first
 // turn under that build, and a rename on the next turn of each chat.
 
@@ -37,7 +37,7 @@ export type BotTurnRules = {
   agent?: BotAgent
   /** The bot's name as of the latest turn, or the launch's. */
   name: string
-  /** The key the agent holds, as far as Orca knows; null: unknown, so the next turn sends it. */
+  /** The key the agent holds, as far as EpsilonKit knows; null: unknown, so the next turn sends it. */
   held: string | null
   /** The session's receipt as this host last knew it. */
   recorded: string | null
@@ -63,18 +63,18 @@ export function botLaunchedInstructions(rules: BotTurnRules): { key: string; reb
 
 /** Refreshes a running chat's rules block and name from live bot and chat-app state. */
 export function resolvedBotTurnRules(
-  orcaRules: BotTurnRules,
+  epsilonkitRules: BotTurnRules,
   botId: string,
   bot: BotRulesOwner | null,
   currentBotChatApps?: (botId: string, agent: BotAgent) => readonly ChatAppSource[] | null
 ): BotTurnRules {
-  const { agent, block, name } = orcaRules
+  const { agent, block, name } = epsilonkitRules
   const nextChatApps = currentBotChatApps && agent ? currentBotChatApps(botId, agent) : null
   const nextBlock =
     agent && (nextChatApps !== null || bot !== null)
       ? botRulesBlock(agent, bot, nextChatApps ?? (bot ? botConnectedChatApps(bot) : undefined))
       : block
-  return { ...orcaRules, block: nextBlock, name: bot?.name ?? name }
+  return { ...epsilonkitRules, block: nextBlock, name: bot?.name ?? name }
 }
 
 /** `plan` with the block put first when the agent may not hold it, or only its receipt owed when the

@@ -26,7 +26,7 @@ it('keeps append-only seeds behind the persisted PATH and other injected entries
 
 it('scrubs inherited and Registry shims before fitting without consuming cleanup metadata', () => {
   const valid = `C:\\tools;${'x'.repeat(30_703)};C:\\tail`
-  const legacy = 'C:\\old\\orca-terminal-attribution\\win32'
+  const legacy = 'C:\\old\\epsilonkit-terminal-attribution\\win32'
   const custom = 'C:\\retired-custom'
   const env = { Path: [legacy, valid, custom].join(';'), KEEP: 'yes' }
   const source = { ORCA_ATTRIBUTION_SHIM_DIR: custom }
@@ -38,9 +38,9 @@ it('scrubs inherited and Registry shims before fitting without consuming cleanup
 })
 
 it('shares startup and hydration seed loss with Registry recovery without reviving removed paths', () => {
-  vi.stubEnv('FNM_DIR', 'C:/orca-test-fnm')
+  vi.stubEnv('FNM_DIR', 'C:/epsilonkit-test-fnm')
   try {
-    const seed = join('C:/orca-test-fnm', 'aliases', 'default')
+    const seed = join('C:/epsilonkit-test-fnm', 'aliases', 'default')
     const base = 'x'.repeat(30_700)
     const pressure = [base, `C:/temporary/${'x'.repeat(180)}`]
     const options = { platform: 'win32' as const }
@@ -73,7 +73,7 @@ it('shares startup and hydration seed loss with Registry recovery without revivi
     mergeWindowsPathSegments(edited, resized, 'win32', {})
     expect(edited.PATH).toBe('C:/replacement-directory')
 
-    for (const spelling of [seed, '"C:/ORCA-TEST-FNM/ALIASES/DEFAULT/"']) {
+    for (const spelling of [seed, '"C:/EPSILONKIT-TEST-FNM/ALIASES/DEFAULT/"']) {
       const userOwned = startup()
       mergeWindowsPathSegments(userOwned, [...pressure, spelling], 'win32', {})
       mergeWindowsPathSegments(userOwned, resized, 'win32', {})

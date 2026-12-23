@@ -5,7 +5,7 @@ import type {
 import { orchestrationMailDisplayText } from './orchestration-mail-display-text'
 import type { NativeChatBlock } from '../../../native-chat/native-chat-types'
 import { nativeChatProseToMarkdown } from '../../../native-chat/transcript/row-content/native-chat-prose'
-import { orcaDispatchTaskBodyOffset } from '../../../orchestration/workers/orca-dispatch-status-prompt'
+import { epsilonkitDispatchTaskBodyOffset } from '../../../orchestration/workers/epsilonkit-dispatch-status-prompt'
 
 const taskBodies = new WeakMap<readonly NativeChatBlock[], string | undefined>()
 const mailBodies = new WeakMap<
@@ -58,7 +58,7 @@ export function agentMessageDisplayText(
     return taskBodies.get(blocks)
   }
   const text = soleTextBlockText(blocks)
-  const offset = text === undefined ? undefined : orcaDispatchTaskBodyOffset(text)
+  const offset = text === undefined ? undefined : epsilonkitDispatchTaskBodyOffset(text)
   const body = offset === undefined ? undefined : text?.slice(offset)
   taskBodies.set(blocks, body)
   return body

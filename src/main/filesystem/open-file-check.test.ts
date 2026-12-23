@@ -46,7 +46,7 @@ vi.mock('@orca/process-host', async (importOriginal) => {
 let root: string
 
 beforeEach(() => {
-  root = mkdtempSync(join(tmpdir(), 'orca-open-file-check-'))
+  root = mkdtempSync(join(tmpdir(), 'epsilonkit-open-file-check-'))
 })
 
 afterEach(() => {

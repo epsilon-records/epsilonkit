@@ -24,7 +24,7 @@ const roots = []
 // The postinst hardcodes /opt and /usr/bin; relocating them into a temp root lets the
 // real script run unprivileged while keeping every guard and chmod under test.
 function runRelocated(setup) {
-  const root = mkdtempSync(join(tmpdir(), 'orca-after-install-'))
+  const root = mkdtempSync(join(tmpdir(), 'epsilonkit-after-install-'))
   roots.push(root)
   mkdirSync(join(root, 'opt'), { recursive: true })
   mkdirSync(join(root, 'usr/bin'), { recursive: true })
@@ -69,8 +69,8 @@ describe.skipIf(process.platform === 'win32')('after-install.sh permission harde
   it('still strips group/world write bits and registers the CLI shim on a real tree', () => {
     const root = runRelocated((r) => {
       mkdirSync(join(r, 'opt/epsilonkit/resources/bin'), { recursive: true })
-      writeFileSync(join(r, 'opt/epsilonkit/resources/bin/epsilonkit'), '#!/bin/sh\n')
-      execFileSync('chmod', ['755', join(r, 'opt/epsilonkit/resources/bin/epsilonkit')])
+      writeFileSync(join(r, 'opt/epsilonkit/resources/bin/eki'), '#!/bin/sh\n')
+      execFileSync('chmod', ['755', join(r, 'opt/epsilonkit/resources/bin/eki')])
       writeFileSync(join(r, 'opt/epsilonkit/resources/loose-file'), 'x')
       execFileSync('chmod', ['777', join(r, 'opt/epsilonkit/resources')])
       execFileSync('chmod', ['666', join(r, 'opt/epsilonkit/resources/loose-file')])
@@ -78,8 +78,8 @@ describe.skipIf(process.platform === 'win32')('after-install.sh permission harde
     expect(mode(join(root, 'opt/epsilonkit/resources')) & 0o022).toBe(0)
     expect(mode(join(root, 'opt/epsilonkit/resources/loose-file')) & 0o022).toBe(0)
     // Case-insensitive: on macOS dev machines the /opt/EpsilonKit candidate matches this opt/epsilonkit tree first.
-    expect(readlinkSync(join(root, 'usr/bin/epsilonkit')).toLowerCase()).toBe(
-      join(root, 'opt/epsilonkit/resources/bin/epsilonkit').toLowerCase()
+    expect(readlinkSync(join(root, 'usr/bin/eki')).toLowerCase()).toBe(
+      join(root, 'opt/epsilonkit/resources/bin/eki').toLowerCase()
     )
   })
 
@@ -93,34 +93,43 @@ describe.skipIf(process.platform === 'win32')('after-install.sh permission harde
 })
 
 describe.skipIf(process.platform !== 'linux')('EpsilonKit package CLI', () => {
-  it.each(['remove', '0'])('keeps Orca untouched across install, upgrade and %s', (action) => {
-    const root = runRelocated((r) => {
-      const app = join(r, 'opt/EpsilonKit')
-      mkdirSync(join(app, 'resources/bin'), { recursive: true })
-      const shim = readFileSync(join(scriptPath, '../../bin/epsilonkit'))
-      writeFileSync(join(app, 'resources/bin/epsilonkit'), shim, { mode: 0o755 })
-      writeFileSync(
-        join(app, 'epsilonkit-ide'),
-        '#!/bin/sh\nset -eu\ntest "$ELECTRON_RUN_AS_NODE" = 1\ntest -z "${ORCA_SESSION_ID-}" || exit 1\nprintf "%s\\n" "$@"\n',
-        { mode: 0o755 }
-      )
-      symlinkSync('/opt/Orca/resources/bin/orca-ide', join(r, 'usr/bin/orca-ide'))
-    })
-    const cli = join(root, 'usr/bin/epsilonkit')
-    const remove = readFileSync(join(scriptPath, '../after-remove.sh'), 'utf8')
-      .replaceAll('/opt/', `${root}/opt/`)
-      .replaceAll('/usr/bin/', `${root}/usr/bin/`)
-    execFileSync('bash', ['-c', remove, 'postrm', '1'])
-    expect(
-      execFileSync(cli, ['two words'], {
-        env: { PATH: process.env.PATH, ORCA_CLI_COMMAND: '/bin/false', ORCA_SESSION_ID: 'foreign' },
-        encoding: 'utf8'
+  it.each(['remove', '0'])(
+    'keeps EpsilonKit untouched across install, upgrade and %s',
+    (action) => {
+      const root = runRelocated((r) => {
+        const app = join(r, 'opt/EpsilonKit')
+        mkdirSync(join(app, 'resources/bin'), { recursive: true })
+        const shim = readFileSync(join(scriptPath, '../../bin/eki'))
+        writeFileSync(join(app, 'resources/bin/eki'), shim, { mode: 0o755 })
+        writeFileSync(
+          join(app, 'epsilonkit-ide'),
+          '#!/bin/sh\nset -eu\ntest "$ELECTRON_RUN_AS_NODE" = 1\ntest -z "${ORCA_SESSION_ID-}" || exit 1\nprintf "%s\\n" "$@"\n',
+          { mode: 0o755 }
+        )
+        symlinkSync('/opt/EpsilonKit/resources/bin/eki-ide', join(r, 'usr/bin/epsilonkit-ide'))
       })
-    ).toBe(
-      `${join(root, 'opt/EpsilonKit/resources/app.asar.unpacked/out/cli/index.js')}\ntwo words\n`
-    )
-    execFileSync('bash', ['-c', remove, 'postrm', action])
-    expect(existsSync(cli)).toBe(false)
-    expect(readlinkSync(join(root, 'usr/bin/orca-ide'))).toBe('/opt/Orca/resources/bin/orca-ide')
-  })
+      const cli = join(root, 'usr/bin/eki')
+      const remove = readFileSync(join(scriptPath, '../after-remove.sh'), 'utf8')
+        .replaceAll('/opt/', `${root}/opt/`)
+        .replaceAll('/usr/bin/', `${root}/usr/bin/`)
+      execFileSync('bash', ['-c', remove, 'postrm', '1'])
+      expect(
+        execFileSync(cli, ['two words'], {
+          env: {
+            PATH: process.env.PATH,
+            ORCA_CLI_COMMAND: '/bin/false',
+            ORCA_SESSION_ID: 'foreign'
+          },
+          encoding: 'utf8'
+        })
+      ).toBe(
+        `${join(root, 'opt/EpsilonKit/resources/app.asar.unpacked/out/cli/index.js')}\ntwo words\n`
+      )
+      execFileSync('bash', ['-c', remove, 'postrm', action])
+      expect(existsSync(cli)).toBe(false)
+      expect(readlinkSync(join(root, 'usr/bin/epsilonkit-ide'))).toBe(
+        '/opt/EpsilonKit/resources/bin/eki-ide'
+      )
+    }
+  )
 })

@@ -1,11 +1,11 @@
 {
   "extraKnownMarketplaces": {
-    "orca-agent-plugins": {
+    "epsilonkit-agent-plugins": {
       "source": { "source": "directory", "path": "./config/agent-plugins" }
     }
   },
   "enabledPlugins": {
-    "orca-typescript@orca-agent-plugins": true,
+    "epsilonkit-typescript@epsilonkit-agent-plugins": true,
     "typescript-lsp@claude-plugins-official": false
   }
 }

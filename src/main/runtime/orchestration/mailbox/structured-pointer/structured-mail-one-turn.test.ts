@@ -14,7 +14,7 @@ import {
   type AgentMessageSource
 } from '../../../../../shared/agent-session/journal/agent-session-message-source'
 import type { ChatMailPlace } from '../../../../../shared/connectors/external-conversation-link'
-import { testOrcaSessionId } from '../../../../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { testEpsilonKitSessionId } from '../../../../../shared/agent-session/identity/epsilonkit-session-address-test-fixture'
 import { isConversationReport } from '../../../../external-conversations/external-conversation-turn-opener'
 import type {
   StructuredMailboxPointerHost,
@@ -31,8 +31,8 @@ import {
   settleStructuredMailAttempt
 } from '../structured-mail/structured-mail-custody'
 
-const SESSION = testOrcaSessionId('00000000-0000-4000-8000-000000000001')
-const MAILBOX = `orca_session_id:${SESSION}`
+const SESSION = testEpsilonKitSessionId('00000000-0000-4000-8000-000000000001')
+const MAILBOX = `epsilonkit_session_id:${SESSION}`
 
 type Card = {
   operationId: string
@@ -171,7 +171,7 @@ function lane(
       handle === mailbox ? { sessionId: owner(), dispatchId: null } : null,
     mailboxEnded: () => false,
     unresolvedCustody: () => 'elsewhere',
-    getCliCommand: () => 'orca',
+    getCliCommand: () => 'epsilonkit',
     senderSnapshot: () => ({ name: 'peer', agent: null }),
     host: chat.host()
   })
@@ -196,7 +196,7 @@ async function olderBuild(db: OrchestrationDb, chat: Chat): Promise<void> {
         mailboxHandle: MAILBOX,
         dispatchId: null,
         message,
-        cliCommand: 'orca',
+        cliCommand: 'epsilonkit',
         senderSnapshot: () => ({ name: 'peer', agent: null }),
         followUp: undefined,
         sessionId: SESSION
@@ -221,13 +221,13 @@ describe('structured mail: one turn per wake', () => {
   let db: OrchestrationDb
   let chat: Chat
   const send = (subject: string, type: MessageType = 'status', body = subject) =>
-    db.insertMessage({ from: 'orca_session_id:peer', to: MAILBOX, subject, body, type }).id
+    db.insertMessage({ from: 'epsilonkit_session_id:peer', to: MAILBOX, subject, body, type }).id
   const itemMail = () =>
     db.insertMessage({
       from: BOT_ITEM_MAIL_SENDER,
       to: MAILBOX,
       subject: 'item changed',
-      orcaAuthored: 'item-mail'
+      epsilonkitAuthored: 'item-mail'
     }).id
 
   beforeEach(() => {
@@ -250,7 +250,7 @@ describe('structured mail: one turn per wake', () => {
     const card = [...chat.cards.values()][0]!.body
     expect(card.blocks[0]).toMatchObject({
       text: expect.stringMatching(
-        /^\[Orca: 5 messages, oldest first; a later message from the same sender may supersede/
+        /^\[EpsilonKit: 5 messages, oldest first; a later message from the same sender may supersede/
       )
     })
   })
@@ -344,7 +344,7 @@ describe('structured mail: one turn per wake', () => {
 
   it('a takeover mid-batch leaves the rest to the new owner', async () => {
     let owner = SESSION
-    const other = testOrcaSessionId('00000000-0000-4000-8000-000000000002')
+    const other = testEpsilonKitSessionId('00000000-0000-4000-8000-000000000002')
     chat.startsTurns = true
     chat.afterSend = () => {
       owner = other
@@ -508,7 +508,7 @@ describe('structured mail: one turn per wake', () => {
       const [block] = card.body.blocks
       return block?.type === 'text' ? block.text : ''
     })
-    expect(whole).toContain('[Orca: 2 messages')
+    expect(whole).toContain('[EpsilonKit: 2 messages')
     for (const text of pointers) {
       expect(text).toMatch(/^You have 2 orchestration messages \(.*\)\. Run/)
     }
@@ -704,7 +704,7 @@ describe('structured mail: one turn per wake', () => {
       const delivery = lane(db, chat, undefined, undefined, { mailbox })
       const ids = ['a', 'b', 'c'].map(
         (subject) =>
-          db.insertMessage({ from: 'orca_session_id:peer', to: mailbox, subject, body: subject }).id
+          db.insertMessage({ from: 'epsilonkit_session_id:peer', to: mailbox, subject, body: subject }).id
       )
       delivery.deliverForHandle(mailbox)
       await drain()
@@ -732,7 +732,7 @@ describe('structured mail: one turn per wake', () => {
       answersThere: isConversationReport({ kind: 'message', role: 'user', blocks: [], from })
     })
 
-    function setupRunMail(audienceOrder: readonly ('connector' | 'orca')[]): {
+    function setupRunMail(audienceOrder: readonly ('connector' | 'epsilonkit')[]): {
       mailbox: string
       ids: string[]
     } {
@@ -740,7 +740,7 @@ describe('structured mail: one turn per wake', () => {
         objective: 'linked thread work',
         coordinatorHandle: MAILBOX,
         coordinatorPaneKey: null,
-        coordinatorOrcaSessionId: SESSION
+        coordinatorEpsilonKitSessionId: SESSION
       })
       const mailbox = `run:${run.id}`
       const ids = audienceOrder.map((audience, index) => {
@@ -773,8 +773,8 @@ describe('structured mail: one turn per wake', () => {
     }
 
     it.each([
-      ['connector then orca', ['connector', 'orca'] as const, [true, false]],
-      ['orca then connector', ['orca', 'connector'] as const, [false, true]]
+      ['connector then epsilonkit', ['connector', 'epsilonkit'] as const, [true, false]],
+      ['epsilonkit then connector', ['epsilonkit', 'connector'] as const, [false, true]]
     ])(
       'splits mixed-audience already-offered pointer batches (%s) so linked replies stay routed',
       async (_label, order, expectedReports) => {
@@ -804,7 +804,7 @@ describe('structured mail: one turn per wake', () => {
 
     it.each([
       ['all connector', ['connector', 'connector'] as const, true],
-      ['all orca', ['orca', 'orca'] as const, false]
+      ['all epsilonkit', ['epsilonkit', 'epsilonkit'] as const, false]
     ])(
       'still folds same-audience already-offered pointer batches (%s) on a bound chat',
       async (_label, order, expectedReport) => {
@@ -827,7 +827,7 @@ describe('structured mail: one turn per wake', () => {
     )
 
     it('still folds mixed-audience already-offered pointer batches on an unbound chat', async () => {
-      const { mailbox, ids } = setupRunMail(['connector', 'orca'])
+      const { mailbox, ids } = setupRunMail(['connector', 'epsilonkit'])
       const delivery = lane(db, chat, undefined, () => SESSION, {
         mailbox,
         conversationPlace: () => null
@@ -839,7 +839,7 @@ describe('structured mail: one turn per wake', () => {
     })
 
     it('splits a resent mixed-audience folded pointer card once the chat is bound, without upgrading to whole', async () => {
-      const { mailbox, ids } = setupRunMail(['connector', 'orca'])
+      const { mailbox, ids } = setupRunMail(['connector', 'epsilonkit'])
       let bound = false
       const delivery = lane(db, chat, undefined, () => SESSION, {
         mailbox,

@@ -6,7 +6,7 @@ import type {
   RendererStatusPublication,
   RendererStatusAck
 } from '../../../shared/agent-status/renderer-status-publication'
-import { OrcaRuntimeWithAttachWindow } from './session-graph-promotion'
+import { EpsilonKitRuntimeWithAttachWindow } from './session-graph-promotion'
 import type {
   RuntimeMobileSessionTabsSnapshot,
   RuntimeRendererSyncWindowGraph,
@@ -17,7 +17,7 @@ import { HEADLESS_RUNTIME_WINDOW_ID } from '../../../shared/remote-runtime/sessi
 import { startedMainTerminalSurfaces } from '../terminal/surface/main-terminal-surfaces'
 import { MainRowStatusMembersCollector } from './main-row-status-members'
 
-export abstract class OrcaRuntimeWithAdmitWindowPublisher extends OrcaRuntimeWithAttachWindow {
+export abstract class EpsilonKitRuntimeWithAdmitWindowPublisher extends EpsilonKitRuntimeWithAttachWindow {
   protected abstract hasTerminalStatusListeners(): boolean
   private readHasPairedRemoteClients: (() => boolean | Promise<boolean>) | null = null
 

@@ -39,7 +39,7 @@ describe('paired CLI worktree create --no-parent owner forwarding', () => {
         return stub({ result: { botOwner: stamp } })
       })
 
-    const remoteClient = stub<RuntimeClient>({ isRemote: true, userDataPath: '/tmp/orca-cli' })
+    const remoteClient = stub<RuntimeClient>({ isRemote: true, userDataPath: '/tmp/eki-cli' })
     const parentFields = await resolveCreateParentFields(remoteClient, {
       explicitParent: {},
       inferredParent: undefined,
@@ -64,7 +64,7 @@ describe('paired CLI worktree create --no-parent owner forwarding', () => {
   it('skips local daemon calls when an external shell runs --no-parent against a paired server', async () => {
     delete process.env[ORCA_AGENT_SESSION_ID_ENV]
     const callSpy = vi.spyOn(RuntimeClient.prototype, 'call')
-    const remoteClient = stub<RuntimeClient>({ isRemote: true, userDataPath: '/tmp/orca-cli' })
+    const remoteClient = stub<RuntimeClient>({ isRemote: true, userDataPath: '/tmp/eki-cli' })
 
     const parentFields = await resolveCreateParentFields(remoteClient, {
       explicitParent: {},
@@ -116,7 +116,7 @@ describe('paired CLI worktree create --no-parent owner forwarding', () => {
 
     const remoteClient = stub<RuntimeClient>({
       isRemote: true,
-      userDataPath: '/tmp/orca-cli',
+      userDataPath: '/tmp/eki-cli',
       call: vi.fn(async (method: string) => {
         if (method === 'status.get') {
           return stub({

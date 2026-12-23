@@ -48,10 +48,10 @@ const registeredAgentSchema = lazyZodSchema(() =>
       steering: openEnum(['inject', 'queue'] as const, 'queue')
         .optional()
         .default('queue'),
-      // `orca` claims only that Orca answers the agent's requests, never that it confines the agent.
-      approvalEnforcement: openEnum(['provider', 'orca'] as const, 'orca')
+      // `eki` claims only that EpsilonKit answers the agent's requests, never that it confines the agent.
+      approvalEnforcement: openEnum(['provider', 'epsilonkit'] as const, 'epsilonkit')
         .optional()
-        .default('orca')
+        .default('epsilonkit')
     }),
     // A false from a host reads as absent, so the row keeps the detection-based offer.
     managedRuntime: z.literal(true).optional().catch(undefined)

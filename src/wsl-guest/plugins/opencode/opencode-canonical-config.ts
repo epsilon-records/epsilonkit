@@ -19,7 +19,7 @@ export function installOpenCodePluginInCanonicalConfig(
   try {
     const configDir = resolveOpenCodeConfigDirectory(environment, homeDir)
     const pluginFileName =
-      agent === 'opencode2' ? 'orca-opencode2-status.js' : 'orca-opencode-status.js'
+      agent === 'opencode2' ? 'epsilonkit-opencode2-status.js' : 'epsilonkit-opencode-status.js'
     const pluginPath = join(configDir, 'plugins', pluginFileName)
     if (onlyIfInstalled && !existsSync(pluginPath)) {
       return false

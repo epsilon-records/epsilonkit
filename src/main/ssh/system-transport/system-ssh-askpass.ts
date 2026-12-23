@@ -73,7 +73,7 @@ function writeJsonReply(
   socket.end(`${JSON.stringify(payload)}\n`)
 }
 
-/** Ephemeral loopback SSH_ASKPASS bridge so POSIX system OpenSSH can prompt through Orca's credential UI. */
+/** Ephemeral loopback SSH_ASKPASS bridge so POSIX system OpenSSH can prompt through EpsilonKit's credential UI. */
 export async function createSystemSshAskpassBridge(
   options: CreateSystemSshAskpassBridgeOptions
 ): Promise<SystemSshAskpassBridge | null> {
@@ -82,7 +82,7 @@ export async function createSystemSshAskpassBridge(
     return null
   }
   const execPath = options.execPath ?? process.execPath
-  const tempDir = await mkdtemp(join(tmpdir(), 'orca-ssh-askpass-'))
+  const tempDir = await mkdtemp(join(tmpdir(), 'epsilonkit-ssh-askpass-'))
   const cleanupFiles = (): Promise<void> =>
     rm(tempDir, { recursive: true, force: true }).catch(() => undefined)
 

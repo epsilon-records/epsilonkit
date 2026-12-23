@@ -279,7 +279,7 @@ it('decodes split multi-byte UTF-8 PATH bytes across worker stdout chunks', asyn
 
 it('resolves bare Windows CLIs in long-PATH tail directories while keeping child PATH bounded', async () => {
   vi.useRealTimers()
-  const tailDir = await mkdtemp(join(tmpdir(), 'orca-win-tail-cli-'))
+  const tailDir = await mkdtemp(join(tmpdir(), 'epsilonkit-win-tail-cli-'))
   try {
     const exe = join(tailDir, 'tail-agent.exe')
     const cmd = join(tailDir, 'tail-agent.cmd')

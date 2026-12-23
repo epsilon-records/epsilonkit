@@ -25,7 +25,7 @@ if [ -n "$3" ] && [ -r "$3" ]; then
   IFS=' ' read -r owner host_scope < "$3" 2>/dev/null || true
   if [ "$owner" = "$2" ]; then
     case "$host_scope" in
-      orca-terminal-host-*.scope) systemctl --user --no-block stop "$host_scope" ;;
+      epsilonkit-terminal-host-*.scope) systemctl --user --no-block stop "$host_scope" ;;
     esac
   fi
 fi
@@ -57,7 +57,7 @@ export function startDaemonScopeDeathWatch(options: ScopeDeathWatchOptions): Chi
       args: [
         '-c',
         SCOPE_DEATH_WATCH_SCRIPT,
-        'orca-daemon-scope-watch',
+        'epsilonkit-daemon-scope-watch',
         String(process.pid),
         unit,
         ownerFilePath ?? ''

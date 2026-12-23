@@ -136,7 +136,7 @@ export function ForgetSshWorkspaceDialog(): React.JSX.Element | null {
     }
   }
 
-  // Forget only Orca’s records; remote files, worktrees and branches survive.
+  // Forget only EpsilonKit’s records; remote files, worktrees and branches survive.
   const handleForget = async (): Promise<void> => {
     if (!isSelectedWorkspaceCurrent()) {
       refuseReplacedSelection()
@@ -174,8 +174,8 @@ export function ForgetSshWorkspaceDialog(): React.JSX.Element | null {
         <DialogHeader>
           <DialogTitle>
             {t(
-              'components.sidebar.ForgetSshWorkspaceDialog.removeFromOrcaTitle',
-              'Remove {{name}} from Orca?',
+              'components.sidebar.ForgetSshWorkspaceDialog.removeFromEpsilonKitTitle',
+              'Remove {{name}} from EpsilonKit?',
               { name: displayName }
             )}
           </DialogTitle>
@@ -183,7 +183,7 @@ export function ForgetSshWorkspaceDialog(): React.JSX.Element | null {
             {resolution.kind === 'wsl-offline'
               ? t(
                   'components.sidebar.ForgetSshWorkspaceDialog.wslOfflineLine',
-                  '{{name}} has files in {{distro}}, which Orca no longer opens from Windows. Orca stops its terminals and forgets it, leaving every file where it is.',
+                  '{{name}} has files in {{distro}}, which EpsilonKit no longer opens from Windows. EpsilonKit stops its terminals and forgets it, leaving every file where it is.',
                   { name: displayName, distro: resolution.distro }
                 )
               : resolution.kind !== 'saved'
@@ -218,7 +218,7 @@ export function ForgetSshWorkspaceDialog(): React.JSX.Element | null {
           <Button size="sm" onClick={() => void handleForget()} disabled={busy}>
             {busy
               ? t('components.sidebar.ForgetSshWorkspaceDialog.removing', 'Removing…')
-              : t('auto.components.sidebar.ForgetSshWorkspaceDialog.forget', 'Remove from Orca')}
+              : t('auto.components.sidebar.ForgetSshWorkspaceDialog.forget', 'Remove from EpsilonKit')}
           </Button>
         </DialogFooter>
       </DialogContent>

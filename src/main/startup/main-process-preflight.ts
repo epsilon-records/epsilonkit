@@ -10,7 +10,7 @@ import {
   configureDevUserDataPath,
   configureDisabledChromiumFeatures,
   configureElectronNetworkCompatibility,
-  configureOrcaUserDataPathEnv,
+  configureEpsilonKitUserDataPathEnv,
   enableMainProcessGpuFeatures,
   installDevParentDisconnectQuit,
   installDevParentSignalQuit,
@@ -61,10 +61,10 @@ import { selectLinuxKeyringBackend } from './linux-runtime/select-linux-keyring-
 import { initDataPath, getCanonicalUserDataPath } from '../persistence/loading-store/user-data-path'
 import { applyMacPressAndHoldDefaultAtStartup } from '../window/desktop-integration/macos-press-and-hold-default'
 import { configureSessionParseCachePersistence } from '../ai-vault/parse-cache/session-parse-cache-options'
-import '../orca-profiles/profile-index-store'
+import '../epsilonkit-profiles/profile-index-store'
 // oxfmt-ignore
-import { getProfileUserDataPath, initOrcaProfilePaths } from '../orca-profiles/profile-storage-paths'
-import { recoverPendingProfileProjectMoves } from '../orca-profiles/project-transfer/profile-project-move-intent'
+import { getProfileUserDataPath, initEpsilonKitProfilePaths } from '../epsilonkit-profiles/profile-storage-paths'
+import { recoverPendingProfileProjectMoves } from '../epsilonkit-profiles/project-transfer/profile-project-move-intent'
 import { initStatsPath } from '../stats/collector'
 import { registerDocPreviewSchemePrivileges } from '../browser/document-preview/doc-preview-scheme-privileges'
 import { PRIVILEGED_CUSTOM_SCHEMES } from './chromium-policy/privileged-custom-schemes'
@@ -192,7 +192,7 @@ function initializeMainProcessPreflight(options: MainProcessPreflightOptions): b
   // Register before spawning so CLI/relay-shared tree killing can reach main's gate and breadcrumbs.
   installMainProcessTreeHooks()
   configureDevUserDataPath(isDev)
-  configureOrcaUserDataPathEnv()
+  configureEpsilonKitUserDataPathEnv()
   // #16761: install the lazy environment accessor immediately after userData selection or early resolves can throw/memoize the wrong profile.
   setAppEnvironment(new ElectronAppEnvironment())
   // Capture after overrides, before ready-time app naming can change userData on case-sensitive filesystems.
@@ -265,7 +265,7 @@ function initializeMainProcessPreflight(options: MainProcessPreflightOptions): b
     app.exit(SINGLE_INSTANCE_ALREADY_RUNNING_EXIT_CODE)
     return false
   }
-  // Electron's lock fences desktops; the shared profile lock also fences orcad serve.
+  // Electron's lock fences desktops; the shared profile lock also fences ekid serve.
   if (!skip && !bypass && !acquireDesktopProfileLockOrExplain(getCanonicalUserDataPath())) {
     return false
   }
@@ -292,7 +292,7 @@ function initializeMainProcessPreflight(options: MainProcessPreflightOptions): b
     filePath: join(getCanonicalUserDataPath(), 'ai-vault', 'session-parse-cache.json'),
     appVersion: app.getVersion()
   })
-  initOrcaProfilePaths()
+  initEpsilonKitProfilePaths()
   // Recover cross-profile moves before Store opens either profile so no reader sees half-committed ownership.
   const profileUserDataPath = getProfileUserDataPath()
   recoverPendingProfileProjectMoves(

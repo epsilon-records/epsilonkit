@@ -7,16 +7,16 @@ import {
 } from '../chat-apps/chat-app-spec'
 
 const AS_BOT =
-  "Run it from a bot's chat or one of its automation runs; it acts as that bot's own Slack app, only where the bot already is. GitHub and Linear are your owner's: use `gh` and `orca linear`."
+  "Run it from a bot's chat or one of its automation runs; it acts as that bot's own Slack app, only where the bot already is. GitHub and Linear are your owner's: use `gh` and `eki linear`."
 const PLACE =
   'A place or message is a ref from an earlier command (slack:T…:C…[:thread][:message]), a Slack link or a #name; output always shows the ref and a label. Quote #names in the shell.'
 const TO_PERSON =
-  "A person (@name, user:<id> or a ref from `orca slack find @name`) gets it in the bot's DM with them, opening one if needed; in more than one workspace, use the ref find --workspace prints."
+  "A person (@name, user:<id> or a ref from `eki slack find @name`) gets it in the bot's DM with them, opening one if needed; in more than one workspace, use the ref find --workspace prints."
 export const TEXT_FILE = CHAT_TEXT_FILE_NOTE
 const POSTED_REF =
-  'Prints a ref for this post at once, before or after Slack sends it: `orca slack edit` or `delete` it, or post to it to answer in its thread, and each goes in order. Once sent, the ref acts on the message itself.'
+  'Prints a ref for this post at once, before or after Slack sends it: `eki slack edit` or `delete` it, or post to it to answer in its thread, and each goes in order. Once sent, the ref acts on the message itself.'
 export const SLACK_MENTION =
-  "Mention a person with <@USERID> (`orca slack find @name` shows it); ping a channel with <!here>, <!channel> or <!everyone>, a user group with <!subteam^GROUPID>. A read shows mentions the same way, as `<@USERID|Name>` (`<@USERID>` with no name), `<!subteam^GROUPID|@team>` and `<#CHANNELID|name>`, so copying one pings (a channel's becomes a link); a read's `@here`, `@channel` or `@everyone` is plain words and pings no one."
+  "Mention a person with <@USERID> (`eki slack find @name` shows it); ping a channel with <!here>, <!channel> or <!everyone>, a user group with <!subteam^GROUPID>. A read shows mentions the same way, as `<@USERID|Name>` (`<@USERID>` with no name), `<!subteam^GROUPID|@team>` and `<#CHANNELID|name>`, so copying one pings (a channel's becomes a link); a read's `@here`, `@channel` or `@everyone` is plain words and pings no one."
 export const SLACK_MARKDOWN =
   "Text is Markdown: bold is **text** (Slack's *text* comes out italic), and a mention inside `code` stays plain text."
 
@@ -24,7 +24,7 @@ const SLACK_EXTRA_SPECS: CommandSpec[] = [
   {
     path: ['slack', 'pin'],
     summary: 'Pin a Slack message to its channel, or unpin it, as this bot',
-    usage: 'orca slack pin <message> [--remove] [--json]',
+    usage: 'eki slack pin <message> [--remove] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'ref', 'remove'],
     positionalArgs: ['ref'],
     notes: [
@@ -36,7 +36,7 @@ const SLACK_EXTRA_SPECS: CommandSpec[] = [
   {
     path: ['slack', 'canvas'],
     summary: 'Make a canvas in a Slack channel from Markdown, as this bot',
-    usage: 'orca slack canvas <place> --title <title> (<markdown> | --text-file <path|->) [--json]',
+    usage: 'eki slack canvas <place> --title <title> (<markdown> | --text-file <path|->) [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'ref', 'title', 'text', 'text-file'],
     positionalArgs: ['ref', 'text'],
     notes: [
@@ -49,7 +49,7 @@ const SLACK_EXTRA_SPECS: CommandSpec[] = [
   {
     path: ['slack', 'list'],
     summary: 'Make a Slack list of tasks and share it with a channel, as this bot',
-    usage: 'orca slack list <place> --title <title> --item <text> [--item <text>]... [--json]',
+    usage: 'eki slack list <place> --title <title> --item <text> [--item <text>]... [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'ref', 'title', 'item'],
     repeatableFlags: ['item'],
     positionalArgs: ['ref'],
@@ -62,13 +62,13 @@ const SLACK_EXTRA_SPECS: CommandSpec[] = [
   {
     path: ['slack', 'scheduled'],
     summary: 'See the posts this bot scheduled in a Slack channel, or cancel one',
-    usage: 'orca slack scheduled <place> [--cancel <id>] [--json]',
+    usage: 'eki slack scheduled <place> [--cancel <id>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'ref', 'cancel'],
     positionalArgs: ['ref'],
     notes: [
       AS_BOT,
       PLACE,
-      'Lists what `orca slack post --at` scheduled there, each with the id --cancel takes. Slack cancels none in its last minute before posting.'
+      'Lists what `eki slack post --at` scheduled there, each with the id --cancel takes. Slack cancels none in its last minute before posting.'
     ]
   }
 ]
@@ -81,25 +81,25 @@ export const SLACK_COMMAND_SPECS: CommandSpec[] = buildChatAppCommandSpecs({
       summary:
         'List Slack channels matching a name or link, best first, look a person up, or search Slack as the person asking',
       usage:
-        "orca slack find <name|link|@person> [--workspace <ref>] [--json]  |  orca slack find --search '<words>' [--workspace <name|ref>] [--limit <n>] [--json]",
+        "eki slack find <name|link|@person> [--workspace <ref>] [--json]  |  eki slack find --search '<words>' [--workspace <name|ref>] [--limit <n>] [--json]",
       extraFlags: ['search', 'limit'],
       notes: [
         AS_BOT,
         'Never picks one for you; pass the ref you mean to the next command.',
-        '@name looks a person up in the workspace of the conversation you answer; elsewhere, or for another workspace, pass --workspace with a ref from `orca bot connectors`. Pass their ref to `orca slack post` or `attach` to DM them.',
-        '--search takes words and searches the whole workspace, as the person this run answers: the workspace of the Slack conversation you answer, or the one --workspace names (as `orca bot connectors` shows it, or its ref), which is needed anywhere else. --limit applies only with --search, 20 by default and at most 50.'
+        '@name looks a person up in the workspace of the conversation you answer; elsewhere, or for another workspace, pass --workspace with a ref from `eki bot connectors`. Pass their ref to `eki slack post` or `attach` to DM them.',
+        '--search takes words and searches the whole workspace, as the person this run answers: the workspace of the Slack conversation you answer, or the one --workspace names (as `eki bot connectors` shows it, or its ref), which is needed anywhere else. --limit applies only with --search, 20 by default and at most 50.'
       ]
     },
     check: {
       summary: 'Say whether this bot is in a Slack channel, and how it gets in',
-      usage: 'orca slack check <place> [--join] [--json]',
+      usage: 'eki slack check <place> [--join] [--json]',
       extraFlags: ['join'],
       notes: [AS_BOT, PLACE, '--join joins a public channel; a private one needs an invite.']
     },
     read: {
       summary: 'Read recent messages in a Slack channel or thread, oldest first',
       usage:
-        'orca slack read <place> [--limit <n>] [--before <ref>] [--download <file id> [--out <path>]] [--json]',
+        'eki slack read <place> [--limit <n>] [--before <ref>] [--download <file id> [--out <path>]] [--json]',
       extraFlags: ['download', 'out'],
       notes: [
         AS_BOT,
@@ -111,7 +111,7 @@ export const SLACK_COMMAND_SPECS: CommandSpec[] = buildChatAppCommandSpecs({
     post: {
       summary: 'Post a message in a Slack channel, thread or DM as this bot',
       usage:
-        'orca slack post <place|@person> (<text> | --text-file <path|->) [--at <time>] [--json]\n       orca slack post <place|@person> [<text> | --text-file <path|->] --card-file <path|-> [--json]',
+        'eki slack post <place|@person> (<text> | --text-file <path|->) [--at <time>] [--json]\n       eki slack post <place|@person> [<text> | --text-file <path|->] --card-file <path|-> [--json]',
       extraFlags: ['card-file', 'at'],
       notes: [
         AS_BOT,
@@ -130,30 +130,30 @@ export const SLACK_COMMAND_SPECS: CommandSpec[] = buildChatAppCommandSpecs({
       summary:
         'Attach a file in a Slack channel, thread or DM as this bot, with an optional comment',
       usage:
-        'orca slack attach <place|@person> --file <path> [--text <comment> | --text-file <path|->] [--json]',
+        'eki slack attach <place|@person> --file <path> [--text <comment> | --text-file <path|->] [--json]',
       notes: [
         AS_BOT,
         PLACE,
         TO_PERSON,
-        'Any size Slack takes. To attach in the thread that woke you, use `orca bot reply --file`; an attach there is refused.'
+        'Any size Slack takes. To attach in the thread that woke you, use `eki bot reply --file`; an attach there is refused.'
       ]
     },
     react: {
       summary: 'Add or remove an emoji reaction on a Slack message as this bot',
-      usage: 'orca slack react <message> <emoji> [--remove] [--json]',
+      usage: 'eki slack react <message> <emoji> [--remove] [--json]',
       notes: [
         AS_BOT,
         PLACE,
-        'The emoji is a common one (👍 🎉) or its :shortcode:. Reacting twice, or removing one that is gone, is not an error. In the Slack thread that woke you, `orca bot reply --react` needs no ref; Orca manages 👀 and ✅ there, and a reaction that is your whole response ends with a final message of only NO_REPLY.'
+        'The emoji is a common one (👍 🎉) or its :shortcode:. Reacting twice, or removing one that is gone, is not an error. In the Slack thread that woke you, `eki bot reply --react` needs no ref; EpsilonKit manages 👀 and ✅ there, and a reaction that is your whole response ends with a final message of only NO_REPLY.'
       ]
     },
     edit: {
       summary: "Replace the text of one of this bot's own Slack messages",
-      usage: 'orca slack edit <message> (<text> | --text-file <path|->) [--json]',
+      usage: 'eki slack edit <message> (<text> | --text-file <path|->) [--json]',
       notes: [
         AS_BOT,
         PLACE,
-        "Only messages the bot posted itself; anyone else's is refused. `orca slack post` prints a ref for this post.",
+        "Only messages the bot posted itself; anyone else's is refused. `eki slack post` prints a ref for this post.",
         TEXT_FILE,
         SLACK_MENTION,
         SLACK_MARKDOWN
@@ -161,7 +161,7 @@ export const SLACK_COMMAND_SPECS: CommandSpec[] = buildChatAppCommandSpecs({
     },
     delete: {
       summary: "Delete one of this bot's own Slack messages",
-      usage: 'orca slack delete <message> [--json]',
+      usage: 'eki slack delete <message> [--json]',
       notes: [AS_BOT, PLACE, "Only messages the bot posted itself; anyone else's is refused."]
     }
   },

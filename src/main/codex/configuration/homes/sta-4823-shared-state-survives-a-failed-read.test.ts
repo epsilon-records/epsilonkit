@@ -135,8 +135,8 @@ const baselinePath = (): string => join(runtimeHomePath, '.orca-config-settings-
 
 beforeEach(() => {
   denials.reset()
-  fakeHomeDir = realFs.mkdtempSync(join(tmpdir(), 'orca-sta4823-home-'))
-  userDataDir = realFs.mkdtempSync(join(tmpdir(), 'orca-sta4823-data-'))
+  fakeHomeDir = realFs.mkdtempSync(join(tmpdir(), 'epsilonkit-sta4823-home-'))
+  userDataDir = realFs.mkdtempSync(join(tmpdir(), 'epsilonkit-sta4823-data-'))
   runtimeHomePath = join(userDataDir, 'codex-runtime-home', 'home')
   previousUserDataPath = process.env.ORCA_USER_DATA_PATH
   process.env.ORCA_USER_DATA_PATH = userDataDir
@@ -181,7 +181,7 @@ describe('STA-4823 D29 — an unreadable config.toml must not become a trust-onl
       eventLabel: 'stop',
       groupIndex: 0,
       handlerIndex: 0,
-      command: 'orca hook',
+      command: 'epsilonkit hook',
       trustedHash: 'sha256:x',
       enabled: true
     }

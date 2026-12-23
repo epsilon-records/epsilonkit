@@ -1,7 +1,7 @@
 // Multi-window stream hydration and store-watch helpers for WorkspaceLayoutStream and WorkspaceLayoutProjection.
 
 import { savedWorkspaceRoutingCatalog } from '../../../persistence/profile-save-domains'
-import { onOrcadMigrationJournalChanged } from '../../../persistence/migrating-orcad-catalog/cutover-journals/orcad-migration-cutover-journal'
+import { onEkidMigrationJournalChanged } from '../../../persistence/migrating-ekid-catalog/cutover-journals/ekid-migration-cutover-journal'
 import type { WorkspaceSessionPartitionId } from '../../../../shared/workspace-session/teammate-homes-session-partition'
 import type {
   BrowserTabLiveState,
@@ -233,7 +233,7 @@ export function watchWorkspaceLayoutStore(
     }
   })
   const stopJournal = callbacks.onRetainedSourceVisibilityChanged
-    ? onOrcadMigrationJournalChanged(() => callbacks.onRetainedSourceVisibilityChanged?.())
+    ? onEkidMigrationJournalChanged(() => callbacks.onRetainedSourceVisibilityChanged?.())
     : undefined
   const stops = [stopWrites, stopOperations, stopState, stopJournal].filter(Boolean)
   return {

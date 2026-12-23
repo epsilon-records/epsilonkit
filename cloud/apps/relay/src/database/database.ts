@@ -3,7 +3,7 @@ import { performance } from 'node:perf_hooks'
 import { join } from 'node:path'
 import { DatabaseSync, type StatementSync } from 'node:sqlite'
 import pg from 'pg'
-import { RELAY_REGIONS } from '@orca-cloud/relay-contract/relay-regions'
+import { RELAY_REGIONS } from '@epsilonkit-cloud/relay-contract/relay-regions'
 import {
   emptyPostgresPoolPressureCounts,
   isPostgresPoolConnectFailure,
@@ -11,7 +11,7 @@ import {
   type PostgresPoolLane,
   type PostgresPoolPressureCounts
 } from './postgres-pool-pressure.js'
-import { applyPostgresSchema } from '@orca-cloud/postgres-schema/apply-postgres-schema'
+import { applyPostgresSchema } from '@epsilonkit-cloud/postgres-schema/apply-postgres-schema'
 import { POSTGRES_STATEMENT_STATS_MIGRATION } from './postgres-statement-stats.js'
 import { reportPostgresQueryFailure } from './postgres-query-failure.js'
 import { noteStickySlotPoolWait, noteStickySlotStatement } from './sticky-slot-statements.js'
@@ -120,7 +120,7 @@ export async function commitWithFinalWrite(
 // relay_confirmable_splices, relay_cell_drain_attempts and relay_migration_leases are no longer
 // created; nothing ever wrote them. Databases that have them keep them empty until a drop is safe:
 // an older image still creates them at boot, and a drop racing that CREATE can fail its schema step.
-// Account erasure in orca-cloud must be deployed with retired-table support (orca-cloud#493) first.
+// Account erasure in epsilonkit-cloud must be deployed with retired-table support (epsilonkit-cloud#493) first.
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS relay_invites (
   user_id TEXT NOT NULL,
@@ -1389,7 +1389,7 @@ export class PostgresDatabase implements RelayDatabase {
           if (retryablePostgresTransactionError(error) && options.reportRetries !== false) {
             console.warn(
               JSON.stringify({
-                event: 'orca_relay_postgres_transaction_exhausted',
+                event: 'epsilonkit_relay_postgres_transaction_exhausted',
                 code: String((error as { code?: unknown }).code),
                 attempts: attempt,
                 phase: postgresTransactionErrorPhase(error)
@@ -1401,7 +1401,7 @@ export class PostgresDatabase implements RelayDatabase {
         if (options.reportRetries !== false) {
           console.warn(
             JSON.stringify({
-              event: 'orca_relay_postgres_transaction_retry',
+              event: 'epsilonkit_relay_postgres_transaction_retry',
               code: String((error as { code?: unknown }).code),
               attempt,
               phase: postgresTransactionErrorPhase(error)
@@ -1512,7 +1512,7 @@ function reportPostgresIdleSessionTimeoutOnce(pool: Pick<pg.Pool, 'on'>): void {
       .then((result: pg.QueryResult) => {
         console.log(
           JSON.stringify({
-            event: 'orca_relay_postgres_session_settings',
+            event: 'epsilonkit_relay_postgres_session_settings',
             idleSessionTimeout: String(result.rows[0]?.value)
           })
         )
@@ -1525,7 +1525,7 @@ export function absorbPostgresIdleClientErrors(pool: Pick<pg.Pool, 'on'>): void 
   pool.on('error', () => {
     // Why: node-postgres removes failed idle clients itself; leaving `error`
     // unhandled would crash the cell and turn a SQL outage into autoheal churn.
-    console.warn('[orca-relay] idle PostgreSQL client failed')
+    console.warn('[epsilonkit-relay] idle PostgreSQL client failed')
   })
 }
 
@@ -1641,7 +1641,7 @@ export async function openRelayDatabase(input: RelayDatabaseOpenInput): Promise<
     )
   } else {
     mkdirSync(input.dataDir, { recursive: true })
-    const sqlite = new DatabaseSync(join(input.dataDir, 'orca-relay.sqlite'), {
+    const sqlite = new DatabaseSync(join(input.dataDir, 'epsilonkit-relay.sqlite'), {
       timeout: SQLITE_BUSY_TIMEOUT_MS
     })
     sqlite.exec(SQLITE_PRAGMAS)

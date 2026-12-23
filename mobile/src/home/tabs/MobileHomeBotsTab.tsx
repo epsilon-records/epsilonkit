@@ -297,7 +297,7 @@ export function MobileHomeBotsTab(props: {
       ) : notice.kind === 'update' && notice.entries.length === 1 && notice.entries[0] ? (
         <HostUpdateNotice
           variant="screen"
-          feature={t('home.bots.needsNewerOrca', 'Bots need a newer version.')}
+          feature={t('home.bots.needsNewerEpsilonKit', 'Bots need a newer version.')}
           {...homeBotsUpdateTarget(notice.entries[0])}
           bottomInset={props.bottomInset}
         />
@@ -390,7 +390,7 @@ function HomeBotsUpdateRows(props: { entries: readonly HomeBotsUnavailable[] }) 
         <HostUpdateNotice
           key={entry.key}
           variant="row"
-          feature={t('home.bots.needsNewerOrca', 'Bots need a newer version.')}
+          feature={t('home.bots.needsNewerEpsilonKit', 'Bots need a newer version.')}
           {...homeBotsUpdateTarget(entry)}
         />
       ))}

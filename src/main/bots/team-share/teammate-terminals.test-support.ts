@@ -54,7 +54,7 @@ async function bothTerminals(r: Rig) {
 /** The host's agent hook server, attached as the app attaches it; an agent in a terminal reports as
  *  a hook script does, naming the folder it runs in (`ORCA_WORKTREE_ID`) and its pane. */
 export async function agentHooks(r: Rig) {
-  const userDataPath = mkdtempSync(join(tmpdir(), 'orca-teammate-hooks-'))
+  const userDataPath = mkdtempSync(join(tmpdir(), 'epsilonkit-teammate-hooks-'))
   const server = new AgentHookServer()
   await server.start({ env: 'production', userDataPath })
   const detach = r.runtime.attachAgentStatusStore(server)

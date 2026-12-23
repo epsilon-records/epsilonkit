@@ -2,7 +2,7 @@
 // shell command not known to only read. Unknown tools and commands count as acting, so a person
 // is told to check rather than left to assume nothing happened.
 import { isCommandToolName } from '../../native-chat/tools/native-chat-tool-activity'
-import { ORCA_CLI_SHELL_LAUNCHER } from '../../cli/orca-cli-display-command'
+import { ORCA_CLI_SHELL_LAUNCHER } from '../../cli/eki-cli-display-command'
 import { isGeneratedImageOperation } from '../../native-chat/transcript/images/native-chat-generated-image'
 import type { AgentJournalItemBody } from '../journal/agent-session-journal-types'
 
@@ -82,7 +82,7 @@ const READ_PROGRAMS: Record<string, (args: readonly string[]) => boolean> = {
   cd: () => true,
   git: (args) => gitReads(args),
   gh: (args) => ghReads(args),
-  orca: (args) => orcaReads(args)
+  epsilonkit: (args) => epsilonkitReads(args)
 }
 
 const GIT_READS = new Set([
@@ -171,7 +171,7 @@ function ghReads(args: readonly string[]): boolean {
   return group === 'search' || (sub !== undefined && GH_READS.has(sub))
 }
 
-/** Orca's own commands that only read, by their leading words. */
+/** EpsilonKit's own commands that only read, by their leading words. */
 const ORCA_READS: readonly (readonly string[])[] = [
   ['slack', 'find'],
   ['slack', 'read'],
@@ -200,7 +200,7 @@ const ORCA_READS: readonly (readonly string[])[] = [
   ['orchestration', 'run-list']
 ]
 
-function orcaReads(args: readonly string[]): boolean {
+function epsilonkitReads(args: readonly string[]): boolean {
   return (
     !args.some((word) => /^--(join|download|out|offer)/.test(word)) &&
     ORCA_READS.some((path) => path.every((word, index) => args[index] === word))
@@ -228,7 +228,7 @@ function unwrapShell(command: string): string {
 /** Whether every command in a shell line only reads. Anything this can't read plainly acts. */
 export function shellCommandOnlyReads(command: string): boolean {
   const line = unwrapShell(command)
-    .replaceAll(ORCA_CLI_SHELL_LAUNCHER, 'orca')
+    .replaceAll(ORCA_CLI_SHELL_LAUNCHER, 'epsilonkit')
     .replace(/\s2>&1(?=\s|$)/g, ' ')
     .replace(/\s2?>\s*\/dev\/null(?=\s|$)/g, ' ')
   // Redirection, substitution, background jobs and here-docs can write or run anything.

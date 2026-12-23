@@ -29,7 +29,7 @@ function isUnknownTag(name: string | undefined, allowedTagNames: ReadonlySet<str
 }
 
 /** Unknown tags, and allowed tags whose ignored `/>` would leave an empty or content-swallowing
- * element after sanitize (orca#76345). */
+ * element after sanitize (epsilonkit#76345). */
 function tagRendersAsText(
   tag: string,
   name: string | undefined,

@@ -7,12 +7,12 @@ import {
   DESKTOP_BROWSER_BRIDGE_UNROUTED_CODE
 } from '../../../shared/browser/client-hosting/desktop-browser-bridge-protocol'
 import { CLI_AGENT_CALLER_CLIENT_CAPABILITY } from '../../../shared/remote-runtime/cli-agent-caller-capability'
-import { ORCAD_MANAGED_ACTIVATION_ROOT_ENV } from '../../../shared/remote-runtime/serve-supervisor/orcad-managed-launch-env'
-import { ORCAD_WSL_HOST_ENV } from '../../../shared/remote-runtime/serve-supervisor/orcad-server-launch-env'
+import { EKID_MANAGED_ACTIVATION_ROOT_ENV } from '../../../shared/remote-runtime/serve-supervisor/ekid-managed-launch-env'
+import { EKID_WSL_HOST_ENV } from '../../../shared/remote-runtime/serve-supervisor/ekid-server-launch-env'
 import { BROWSER_UNAVAILABLE_ERROR_CODE } from '../../../shared/remote-runtime/session-graph/runtime-session-contracts'
 import { BrowserError } from '../../browser/browser-error'
-import { orcadClientPageCommand } from '../../orcad/browser-providers/orcad-client-page-commands'
-import { explainMissingEngineTab } from '../../orcad/browser-providers/orcad-hidden-engine-refusal'
+import { ekidClientPageCommand } from '../../ekid/browser-providers/ekid-client-page-commands'
+import { explainMissingEngineTab } from '../../ekid/browser-providers/ekid-hidden-engine-refusal'
 import { BROWSER_HOST_WEBVIEW_CAPABILITY } from '../browser-host/leases/browser-host-capability-selection'
 import { getBrowserHostLeaseRegistry } from '../browser-host/leases/browser-host-lease-registry-instance'
 import { getBrowserHostRequestRegistry } from '../browser-host/leases/browser-host-request-registry'
@@ -21,7 +21,7 @@ import {
   setRuntimeBrowserCommandsFactory,
   setRuntimeBrowserUnavailableCause
 } from '../browser/installation/runtime-browser-commands-factory'
-import { OrcaRuntimeService } from '../orca-runtime'
+import { EpsilonKitRuntimeService } from '../epsilonkit-runtime'
 import { LOCAL_CLI_RPC_CALLER } from '../rpc/callers/rpc-caller-identity'
 import { RpcDispatcher } from '../rpc/dispatcher'
 import { BROWSER_CORE_METHODS } from '../rpc/methods/browser/browser-core'
@@ -38,7 +38,7 @@ function rpc(id: string, method: string, params: Record<string, unknown>) {
   return { id, authToken: 'test-token', method, params }
 }
 
-function installEngineFreeOrcadCommands(): void {
+function installEngineFreeEkidCommands(): void {
   const engineAvailable = (): boolean => false
   setRuntimeBrowserCommandsFactory(
     (host) => {
@@ -51,7 +51,7 @@ function installEngineFreeOrcadCommands(): void {
           const forward = (): never => {
             throw browserUnavailableError()
           }
-          return orcadClientPageCommand(host, property, forward, engineAvailable) ?? forward
+          return ekidClientPageCommand(host, property, forward, engineAvailable) ?? forward
         }
       })
     },
@@ -65,8 +65,8 @@ function installEngineFreeOrcadCommands(): void {
   setRuntimeBrowserUnavailableCause({ reason: 'unconfigured' })
 }
 
-function createRuntime(): { runtime: OrcaRuntimeService; dispatcher: RpcDispatcher } {
-  const runtime = new OrcaRuntimeService(null)
+function createRuntime(): { runtime: EpsilonKitRuntimeService; dispatcher: RpcDispatcher } {
+  const runtime = new EpsilonKitRuntimeService(null)
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: only the resolved workspace id is read by browser routing.
   vi.spyOn(runtime, 'resolveBrowserWorkspace').mockResolvedValue(WORKSPACE as never)
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: only the resolved workspace id is read by browser routing.
@@ -84,7 +84,7 @@ function createRuntime(): { runtime: OrcaRuntimeService; dispatcher: RpcDispatch
 }
 
 function connectVolunteerDesktop(
-  runtime: OrcaRuntimeService,
+  runtime: EpsilonKitRuntimeService,
   pairedDeviceId = 'windows-desktop-1'
 ): { disconnect: () => void; createdPages: string[]; navigatedUrls: string[] } {
   const createdPages: string[] = []
@@ -178,13 +178,13 @@ describe('WSL managed host browser routing (#52523)', () => {
   it('enables the desktop browser bridge only on managed SSH hosts, never WSL or user-started servers', () => {
     expect(
       isManagedDesktopBrowserBridgeHostEnv({
-        [ORCAD_MANAGED_ACTIVATION_ROOT_ENV]: '/home/user/.orca/orcad'
+        [EKID_MANAGED_ACTIVATION_ROOT_ENV]: '/home/user/.orca/ekid'
       })
     ).toBe(true)
     expect(
       isManagedDesktopBrowserBridgeHostEnv({
-        [ORCAD_MANAGED_ACTIVATION_ROOT_ENV]: '/home/user/.orca/orcad',
-        [ORCAD_WSL_HOST_ENV]: '1'
+        [EKID_MANAGED_ACTIVATION_ROOT_ENV]: '/home/user/.orca/ekid',
+        [EKID_WSL_HOST_ENV]: '1'
       })
     ).toBe(false)
     expect(isManagedDesktopBrowserBridgeHostEnv({})).toBe(false)
@@ -193,11 +193,11 @@ describe('WSL managed host browser routing (#52523)', () => {
   it('serves local WSL CLI browser commands through a connected volunteer desktop before any tab is opened', async () => {
     setDesktopBrowserBridgeHostEnabled(
       isManagedDesktopBrowserBridgeHostEnv({
-        [ORCAD_MANAGED_ACTIVATION_ROOT_ENV]: '/home/user/.orca/orcad',
-        [ORCAD_WSL_HOST_ENV]: '1'
+        [EKID_MANAGED_ACTIVATION_ROOT_ENV]: '/home/user/.orca/ekid',
+        [EKID_WSL_HOST_ENV]: '1'
       })
     )
-    installEngineFreeOrcadCommands()
+    installEngineFreeEkidCommands()
     const { runtime, dispatcher } = createRuntime()
     const desktop = connectVolunteerDesktop(runtime)
 
@@ -297,7 +297,7 @@ describe('WSL managed host browser routing (#52523)', () => {
 
   it('routes paired CLI (--environment wsl:<distro>) tab create to the volunteer desktop while keeping UI callers server-scoped', async () => {
     setDesktopBrowserBridgeHostEnabled(false)
-    installEngineFreeOrcadCommands()
+    installEngineFreeEkidCommands()
     const { runtime, dispatcher } = createRuntime()
     const desktop = connectVolunteerDesktop(runtime)
 
@@ -327,10 +327,10 @@ describe('WSL managed host browser routing (#52523)', () => {
   it('preserves managed SSH bridge refusals when disabled and forwards when attached', async () => {
     setDesktopBrowserBridgeHostEnabled(
       isManagedDesktopBrowserBridgeHostEnv({
-        [ORCAD_MANAGED_ACTIVATION_ROOT_ENV]: '/home/user/.orca/orcad'
+        [EKID_MANAGED_ACTIVATION_ROOT_ENV]: '/home/user/.orca/ekid'
       })
     )
-    installEngineFreeOrcadCommands()
+    installEngineFreeEkidCommands()
     const { runtime, dispatcher } = createRuntime()
 
     // SSH host with no bridge attachment and no volunteer still refuses local CLI with desktop_browser_bridge_unavailable.
@@ -398,10 +398,10 @@ describe('WSL managed host browser routing (#52523)', () => {
   it('distinguishes This-device browser routing from denied permission without giving unrouted desktops command access', async () => {
     setDesktopBrowserBridgeHostEnabled(
       isManagedDesktopBrowserBridgeHostEnv({
-        [ORCAD_MANAGED_ACTIVATION_ROOT_ENV]: '/home/user/.orca/orcad'
+        [EKID_MANAGED_ACTIVATION_ROOT_ENV]: '/home/user/.orca/ekid'
       })
     )
-    installEngineFreeOrcadCommands()
+    installEngineFreeEkidCommands()
     const { runtime, dispatcher } = createRuntime()
 
     const controlCaller = {
@@ -521,7 +521,7 @@ describe('WSL managed host browser routing (#52523)', () => {
               })
             return property === 'then' || typeof property !== 'string'
               ? undefined
-              : (orcadClientPageCommand(
+              : (ekidClientPageCommand(
                   host,
                   property,
                   forward,
@@ -573,7 +573,7 @@ describe('WSL managed host browser routing (#52523)', () => {
 
   it('settles aborted paired CLI tab creates immediately with zero late preparation while surviving callers complete', async () => {
     setDesktopBrowserBridgeHostEnabled(false)
-    installEngineFreeOrcadCommands()
+    installEngineFreeEkidCommands()
     const { runtime, dispatcher } = createRuntime()
     const executionHostSpy = vi.spyOn(runtime, 'resolveBrowserNetworkExecutionHostForWorktree')
     const requests = getBrowserHostRequestRegistry(runtime)
@@ -663,7 +663,7 @@ describe('WSL managed host browser routing (#52523)', () => {
 
   it('tracks active paired page hosts in O(1) across lease attach, reconnect grace, restore, and release', () => {
     setDesktopBrowserBridgeHostEnabled(false)
-    installEngineFreeOrcadCommands()
+    installEngineFreeEkidCommands()
     const { runtime } = createRuntime()
     const leases = getBrowserHostLeaseRegistry(runtime)
 

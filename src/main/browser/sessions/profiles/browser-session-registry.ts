@@ -1,11 +1,11 @@
 import { app, session } from 'electron'
 import { join } from 'node:path'
-import '../../../../shared/orca-profiles/constants'
+import '../../../../shared/epsilonkit-profiles/constants'
 import { ORCA_BROWSER_PARTITION } from '../../../../shared/browser/browser-session-partition'
 import {
   DEFAULT_LOCAL_ORCA_PROFILE_ID,
-  getOrcaProfileBrowserDefaultPartition
-} from '../../../../shared/orca-profiles/orca-profiles'
+  getEpsilonKitProfileBrowserDefaultPartition
+} from '../../../../shared/epsilonkit-profiles/epsilonkit-profiles'
 import type {
   BrowserSessionProfile,
   BrowserSessionProfileScope
@@ -54,7 +54,7 @@ import { isBrowserExtensionSupportEnabled } from '../../extensions/browser-exten
 type ExtensionIdListUpdate = (byProfile: Record<string, string[]>) => Record<string, string[]>
 
 export type BrowserSessionRegistryProfileOptions = {
-  orcaProfileId: string
+  epsilonkitProfileId: string
   profileDirectory: string
 }
 
@@ -63,7 +63,7 @@ export type BrowserSessionRegistryProfileOptions = {
 class BrowserSessionRegistry {
   private readonly profiles = new BrowserSessionProfileMap()
   private readonly lazyInit = new BrowserSessionLazyInitializer(this.profiles)
-  private activeOrcaProfileId = DEFAULT_LOCAL_ORCA_PROFILE_ID
+  private activeEpsilonKitProfileId = DEFAULT_LOCAL_ORCA_PROFILE_ID
   private metadataPathOverride: string | null = null
   private defaultPartition = ORCA_BROWSER_PARTITION
   private defaultProfileId: string | null = null
@@ -76,10 +76,10 @@ class BrowserSessionRegistry {
     this.resetDefaultProfile(null)
   }
 
-  configureForOrcaProfile(options: BrowserSessionRegistryProfileOptions): void {
-    this.activeOrcaProfileId = options.orcaProfileId
+  configureForEpsilonKitProfile(options: BrowserSessionRegistryProfileOptions): void {
+    this.activeEpsilonKitProfileId = options.epsilonkitProfileId
     this.metadataPathOverride = join(options.profileDirectory, BROWSER_SESSION_META_FILE_NAME)
-    this.defaultPartition = getOrcaProfileBrowserDefaultPartition(options.orcaProfileId)
+    this.defaultPartition = getEpsilonKitProfileBrowserDefaultPartition(options.epsilonkitProfileId)
     this.profiles.clear()
     this.lazyInit.reset()
     this.defaultProfileId = null
@@ -112,7 +112,7 @@ class BrowserSessionRegistry {
 
   // Restore persisted profile metadata without eagerly materializing Chromium StoragePartitions.
   async initializeBrowserSessionsFromPersistedState(): Promise<boolean> {
-    const { metadataPath, defaultPartition, activeOrcaProfileId } = this
+    const { metadataPath, defaultPartition, activeEpsilonKitProfileId } = this
     const snapshot = await readBrowserSessionSnapshot(metadataPath, defaultPartition, 'startup')
     const { meta, profilesRead } = snapshot
     // Replay cookies before Chromium opens the live DB via session.fromPartition.
@@ -122,7 +122,7 @@ class BrowserSessionRegistry {
         .applyPendingBrowserCookieImports({
           metadataPath,
           defaultPartition,
-          activeOrcaProfileId,
+          activeEpsilonKitProfileId,
           snapshot
         })
         .catch((error: unknown) =>
@@ -251,7 +251,7 @@ class BrowserSessionRegistry {
       clearPendingCookieImport: (partition) => this.clearPendingCookieImport(partition),
       onProfilesChanged: () => this.onProfilesChanged?.(),
       defaultPartition: this.defaultPartition,
-      activeOrcaProfileId: this.activeOrcaProfileId
+      activeEpsilonKitProfileId: this.activeEpsilonKitProfileId
     }
   }
 
@@ -341,7 +341,7 @@ class BrowserSessionRegistry {
   /** False when it rejected an entry: a profile on disk the registry lacks, not a deleted one. */
   hydrateFromPersisted(profiles: BrowserSessionProfile[]): boolean {
     const valid = profiles.filter((profile) =>
-      isValidPersistedBrowserSessionProfile(profile, this.activeOrcaProfileId)
+      isValidPersistedBrowserSessionProfile(profile, this.activeEpsilonKitProfileId)
     )
     for (const profile of valid) {
       this.profiles.set(profile.id, profile)

@@ -184,7 +184,7 @@ describe('botItemViewsFromRows', () => {
   })
 
   it('marks a multi-question Needs you ask as partiallyAnswered only when an earlier owner comment answered a line', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-item-views-'))
+    const dir = mkdtempSync(join(tmpdir(), 'epsilonkit-item-views-'))
     tempDirs.push(dir)
     const dbPath = join(dir, 'bot-items.sqlite')
     const store = BotItemsStore.open(dbPath)

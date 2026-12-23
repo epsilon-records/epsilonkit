@@ -4,7 +4,7 @@ import { AgentSessionRefusalError } from '../../../../shared/agent-session/failu
 import { OrchestrationDb } from '../../orchestration/db/orchestration-db'
 import { mailboxLayoutStore } from '../../orchestration/mailbox/terminal-pointer/orchestration-mailbox-layout-store.test-fixture'
 import { registerBoundPty } from '../../terminal/layout/bind-first-pane.test-fixture'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { EpsilonKitRuntimeService } from '../../epsilonkit-runtime'
 
 const WORKTREE_ID = 'repo-mailbox::/tmp/mailbox'
 const WORKER_TAB = 'tab-worker'
@@ -29,7 +29,7 @@ function setupRuntimeWithWorkerPty(
   providerRows: AgentStatusIpcPayload[] = []
 ) {
   db = new OrchestrationDb(':memory:')
-  const runtime = new OrcaRuntimeService(mailboxLayoutStore(), undefined, {
+  const runtime = new EpsilonKitRuntimeService(mailboxLayoutStore(), undefined, {
     getAgentProviderSessionSnapshot: () => providerRows
   })
   runtime.setOrchestrationDb(db)

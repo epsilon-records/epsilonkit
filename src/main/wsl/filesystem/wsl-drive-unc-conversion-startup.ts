@@ -7,12 +7,12 @@
 import {
   prepareProfileProjectDomainChanges,
   type ProfileProjectDomainChanges
-} from '../../orca-profiles/project-transfer/profile-project-domain-changes'
+} from '../../epsilonkit-profiles/project-transfer/profile-project-domain-changes'
 import {
   readProfileProjectTransferState,
   writeProfileProjectDomainChanges
-} from '../../orca-profiles/project-transfer/profile-project-domain-state'
-import { migrateProfileProjectTransferParticipant } from '../../orca-profiles/project-transfer/profile-project-transfer-migration'
+} from '../../epsilonkit-profiles/project-transfer/profile-project-domain-state'
+import { migrateProfileProjectTransferParticipant } from '../../epsilonkit-profiles/project-transfer/profile-project-transfer-migration'
 import {
   listWslDriveUncConversionsForProfile,
   removeWslDriveUncConversion,
@@ -91,7 +91,7 @@ async function runOne(
       return { migrationId, outcome: 'resuming', store: 'journal', detail: describe(error) }
     }
   }
-  // Past the commit Orca's Git for Windows owns the project, so it must follow its worktrees. A
+  // Past the commit EpsilonKit's Git for Windows owns the project, so it must follow its worktrees. A
   // failed link is retried at the next startup and never holds back the stores.
   if (
     record.worktreeLinks?.length &&

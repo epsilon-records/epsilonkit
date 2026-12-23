@@ -31,7 +31,7 @@ import type {
   WslMoveHostReadiness
 } from '../../persistence/moving-wsl-projects/orchestration/wsl-move-orchestrator-ports'
 import { prepareWslMoveHost } from '../../persistence/moving-wsl-projects/quiescence/wsl-move-host-readiness'
-import { defaultWslOrcadEnvironmentId } from '../../wsl/orcad/wsl-orcad-deploy'
+import { defaultWslEkidEnvironmentId } from '../../wsl/ekid/wsl-ekid-deploy'
 import { createWslMoveOrchestratorStore } from '../../persistence/moving-wsl-projects/orchestration/wsl-move-orchestrator-store'
 import type { WslMoveDriverDeps } from '../../persistence/moving-wsl-projects/execution/wsl-move-driver-ports'
 import {
@@ -118,7 +118,7 @@ function prepareHost(
   if (!service) {
     return Promise.resolve('failed')
   }
-  const environmentId = defaultWslOrcadEnvironmentId(distro)
+  const environmentId = defaultWslEkidEnvironmentId(distro)
   return prepareWslMoveHost(
     {
       isHostReady,
@@ -160,7 +160,7 @@ function createOrchestrator(
       ),
     hostRemovalPending: async (distro) => await wslHostRemovalPending(userDataPath, distro),
     hasHost: async (distro) =>
-      (await getWslHostService()?.recordForEnvironment(defaultWslOrcadEnvironmentId(distro))) !=
+      (await getWslHostService()?.recordForEnvironment(defaultWslEkidEnvironmentId(distro))) !=
       null,
     isHostReady,
     presence: wslMoveUserPresence,
@@ -295,7 +295,7 @@ export function registerWslMoveOrchestrator(
     (created) => {
       // The constructor adopts the sidecar without publishing; parked or failed records show now.
       publish(created.list(), created.choicesLoaded)
-      // A distro replaced while Orca was closed is offered now, from the registry alone.
+      // A distro replaced while EpsilonKit was closed is offered now, from the registry alone.
       void created
         .recheckMovedDistros()
         .catch((error: unknown) => console.warn('[wsl-move] Could not check moved distros', error))

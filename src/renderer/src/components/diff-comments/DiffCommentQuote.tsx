@@ -3,8 +3,8 @@ export function DiffCommentQuote({ quote }: { quote?: string }): React.JSX.Eleme
     return null
   }
   return (
-    <div className="orca-diff-comment-quote">
-      <div className="orca-diff-comment-quote-text">{quote}</div>
+    <div className="epsilonkit-diff-comment-quote">
+      <div className="epsilonkit-diff-comment-quote-text">{quote}</div>
     </div>
   )
 }

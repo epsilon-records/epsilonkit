@@ -171,7 +171,7 @@ export function dispatchOpener(
   name: string
 ): (() => void) | null {
   const worker = {
-    party: { address: `dispatch:${dispatchId}`, terminalHandle: null, orcaSessionId: null },
+    party: { address: `dispatch:${dispatchId}`, terminalHandle: null, epsilonkitSessionId: null },
     name
   }
   return openSender

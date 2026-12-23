@@ -31,7 +31,7 @@ import {
 } from './testing/structured-agent-session-restart-resume.test-fixture'
 
 async function seedRunningRoot(cleanup: (close: () => Promise<void>) => void, limited = false) {
-  const root = await mkdtemp(join(tmpdir(), 'orca-unopened-root-'))
+  const root = await mkdtemp(join(tmpdir(), 'epsilonkit-unopened-root-'))
   cleanup(async () => {
     await closeTestAgentSessionDatabase(root)
     await rm(root, { recursive: true, force: true })
@@ -57,13 +57,13 @@ async function seedRunningRoot(cleanup: (close: () => Promise<void>) => void, li
     { acquisition: true }
   )
   const turn = await session.journal.appendItem(
-    { provider: 'orca', clientMessageId: 'running-root' },
+    { provider: 'epsilonkit', clientMessageId: 'running-root' },
     { kind: 'turn', turnId: 'running-root', state: 'running', startedAt: NOW },
     { fence: 1, turnScope: AGENT_JOURNAL_THREAD_SCOPE }
   )
   if (limited) {
     await session.journal.appendItem(
-      { provider: 'orca', clientMessageId: 'usage-limit' },
+      { provider: 'epsilonkit', clientMessageId: 'usage-limit' },
       {
         kind: 'status',
         tone: 'warning',
@@ -299,7 +299,7 @@ it.each(['own', 'concurrent', 'tokenless', 'owner-changed'] as const)(
     const { session } = await open()
     const appendRoot = (id: string) =>
       session.journal.appendItem(
-        { provider: 'orca', clientMessageId: id },
+        { provider: 'epsilonkit', clientMessageId: id },
         { kind: 'turn', turnId: id, state: 'running', startedAt: NOW },
         { fence: 1, turnScope: AGENT_JOURNAL_THREAD_SCOPE }
       )

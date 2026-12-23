@@ -114,7 +114,7 @@ afterEach(async () => {
 describe('Windows Pi shim resolution perf contract (STA-31773)', () => {
   it('performs zero sync fs calls on availability and launch resolution under a 340-dir Windows PATH', async () => {
     Object.defineProperty(process, 'platform', { value: 'win32', configurable: true })
-    const tailDir = await makeTempDir('orca-pi-shim-perf-')
+    const tailDir = await makeTempDir('epsilonkit-pi-shim-perf-')
     const piCmd = join(tailDir, 'pi.cmd')
     await writeFile(piCmd, npmProgNodeShim('cli.js'), 'utf8')
     await writeFile(join(tailDir, 'cli.js'), 'console.log("pi")\n', 'utf8')
@@ -148,8 +148,8 @@ describe('Windows Pi shim resolution perf contract (STA-31773)', () => {
   it.skipIf(process.platform !== 'win32')(
     'unwraps tail-PATH Windows pi.cmd to tail node.exe asynchronously with zero sync fs calls',
     async () => {
-      const shimDir = await makeTempDir('orca-pi-shim-win-')
-      const nodeTailDir = await makeTempDir('orca-pi-node-tail-')
+      const shimDir = await makeTempDir('epsilonkit-pi-shim-win-')
+      const nodeTailDir = await makeTempDir('epsilonkit-pi-node-tail-')
       const piCmd = join(shimDir, 'pi.cmd')
       const cliJs = join(shimDir, 'cli.js')
       const nodeExe = join(nodeTailDir, 'node.exe')

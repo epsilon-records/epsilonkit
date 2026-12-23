@@ -9,7 +9,7 @@ import type {
   HostCatalogAnswerStamp,
   HostRepoCatalogSnapshot
 } from '../../../../shared/execution-host/host-repo-catalog-snapshot'
-import type { PersistedState } from '../../../../shared/orca-profiles/persisted-state-types'
+import type { PersistedState } from '../../../../shared/epsilonkit-profiles/persisted-state-types'
 import type { Repo } from '../../../../shared/repository/repo-types'
 import type { WslMoveCutover } from '../../../../shared/wsl-move/wsl-move-cutover'
 import { wslMoveJournalKey } from '../../../../shared/wsl-move/wsl-move-cutover'
@@ -135,7 +135,7 @@ export function wslMovedRowPurgeVerdicts(
   }
   const byId = new Map(input.cutovers.map((cutover) => [cutover.migrationId, cutover]))
   const verdictOf = (ref: WslMoveRowRef, row: Repo | FolderWorkspace): WslMovedRowPurgeVerdict => {
-    const mark = row.orcadRetained
+    const mark = row.ekidRetained
     const owner = mark && !mark.sourceChangedAt ? byId.get(mark.migrationId) : undefined
     const { distro } = owner?.manifest.source ?? {}
     if (
@@ -179,10 +179,10 @@ export function wslMovedRowPurgeVerdicts(
   }
   return [
     ...input.repos
-      .filter((repo) => repo.orcadRetained && isLocalWslMoveRow(repo))
+      .filter((repo) => repo.ekidRetained && isLocalWslMoveRow(repo))
       .map((repo) => ({ kind: 'repo' as const, id: repo.id, row: repo })),
     ...input.folderWorkspaces
-      .filter((folder) => folder.orcadRetained && isLocalWslMoveRow(folder))
+      .filter((folder) => folder.ekidRetained && isLocalWslMoveRow(folder))
       .map((folder) => ({ kind: 'folder' as const, id: folder.id, row: folder }))
   ].map(({ kind, id, row }) => {
     const ref: WslMoveRowRef = { kind, id }

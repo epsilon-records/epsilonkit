@@ -6,12 +6,12 @@ import { confirmWorkspaceSetupDecision } from '../../lib/workspace/creation/setu
 import type { AppState } from '@/store/types'
 import { confirmScriptContent, isDesktopHookRepoTrusted } from './hook-script-confirmation'
 
-function stateWith(kind: 'git' | 'folder', trust: AppState['trustedOrcaHooks']): AppState {
-  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the trust check reads only repos, projectGroups and trustedOrcaHooks.
+function stateWith(kind: 'git' | 'folder', trust: AppState['trustedEpsilonKitHooks']): AppState {
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the trust check reads only repos, projectGroups and trustedEpsilonKitHooks.
   return {
     repos: [{ id: 'r1', path: '/projects/shared', displayName: 'shared', kind }],
     projectGroups: [],
-    trustedOrcaHooks: trust
+    trustedEpsilonKitHooks: trust
   } as unknown as AppState
 }
 

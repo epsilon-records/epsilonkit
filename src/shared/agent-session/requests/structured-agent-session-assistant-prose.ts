@@ -18,7 +18,7 @@ const isWebhookKey = (run: string): boolean =>
         ? markdown
         : String.fromCharCode(Number.parseInt(percent ?? json, 16))
     )
-    .includes('orcawh_')
+    .includes('epsilonkitwh_')
 
 const RUN_AFTER = /[\w%\\-]*/y
 

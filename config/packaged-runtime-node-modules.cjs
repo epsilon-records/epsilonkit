@@ -57,10 +57,10 @@ const PACKAGED_RUNTIME_PACKAGE_ROOTS = [
 const DARWIN_PACKAGED_RUNTIME_PACKAGE_ROOTS = ['serve-sim']
 /** The compiled binary each workspace Windows addon loads, relative to its package. */
 const WORKSPACE_WINDOWS_ADDON_BINARIES = [
-  ['@orca/windows-notifications', 'build/Release/orca_windows_notifications.node'],
-  ['@orca/windows-power', 'build/Release/orca_windows_power.node'],
-  ['@orca/windows-registry', 'build/Release/orca_windows_registry.node'],
-  ['@orca/windows-security', 'build/Release/orca_windows_security.node']
+  ['@orca/windows-notifications', 'build/Release/epsilonkit_windows_notifications.node'],
+  ['@orca/windows-power', 'build/Release/epsilonkit_windows_power.node'],
+  ['@orca/windows-registry', 'build/Release/epsilonkit_windows_registry.node'],
+  ['@orca/windows-security', 'build/Release/epsilonkit_windows_security.node']
 ]
 const WINDOWS_PACKAGED_RUNTIME_PACKAGE_ROOTS = [
   '@vscode/windows-process-tree',
@@ -807,7 +807,7 @@ function assertPackagedNativeVariantsInstalled(electronPlatformName, electronArc
   if (electronPlatformName === 'win32' && !isInstalled('@vscode/windows-process-tree')) {
     missingWindowsAddons.push('@vscode/windows-process-tree')
   }
-  // Check actual target binary, not universal workspace link, or packaged secure-file/orcad failures appear only at runtime.
+  // Check actual target binary, not universal workspace link, or packaged secure-file/ekid failures appear only at runtime.
   if (electronPlatformName === 'win32') {
     for (const [name, binary] of WORKSPACE_WINDOWS_ADDON_BINARIES) {
       const addon = join(nodeModulesDir, name, binary)

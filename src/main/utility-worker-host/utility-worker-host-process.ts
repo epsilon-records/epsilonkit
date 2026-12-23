@@ -8,7 +8,7 @@ import {
   resolveDesktopBunAotRuntimePath
 } from '../../shared/runtime/desktop-bun-aot-runtime'
 import { deleteEnvKeys } from '../../shared/runtime/install-sibling-require'
-import { buildOrcaInternalChildArgs } from '../../shared/runtime/orcad-internal-child'
+import { buildEpsilonKitInternalChildArgs } from '../../shared/runtime/ekid-internal-child'
 import { createBackendParentIpcBridge } from '../backend/backend-ipc-port'
 import { withInheritedWorkerCompileCacheEnv } from '../worker-threads/worker-compile-cache-env'
 import type { HostedWorker } from './hosted-worker'
@@ -106,7 +106,7 @@ export function spawnUtilityWorkerHostProcess(
     const bridge = createBackendParentIpcBridge(
       spawnProcess({
         program: desktopAotRuntime,
-        args: buildOrcaInternalChildArgs('utility-worker-host-entry'),
+        args: buildEpsilonKitInternalChildArgs('utility-worker-host-entry'),
         cwd: dirname(desktopAotRuntime),
         stdio: ['ignore', 'ignore', 'pipe', 'ipc'],
         env

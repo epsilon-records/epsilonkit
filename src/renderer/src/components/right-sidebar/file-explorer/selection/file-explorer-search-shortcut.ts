@@ -85,7 +85,7 @@ export function tryHandleFileExplorerFindShortcut(args: {
       return (
         Boolean(container?.contains(el)) ||
         el.closest('[data-right-sidebar-open]') !== null ||
-        el.closest('[data-orca-explorer-shell]') === container
+        el.closest('[data-epsilonkit-explorer-shell]') === container
       )
     },
     onOpen: () => onOpenSearch({ select: true })

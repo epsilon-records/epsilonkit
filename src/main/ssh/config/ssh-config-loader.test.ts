@@ -47,7 +47,7 @@ afterEach(() => {
   }
 })
 
-function makeHome(prefix = 'orca-ssh-config-'): string {
+function makeHome(prefix = 'epsilonkit-ssh-config-'): string {
   const home = mkdtempSync(join(tmpdir(), prefix))
   tempDirs.push(home)
   homedirMock.mockReturnValue(home)

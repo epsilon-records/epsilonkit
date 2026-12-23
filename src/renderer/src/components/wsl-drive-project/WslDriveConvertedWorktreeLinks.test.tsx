@@ -3,7 +3,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { useAppStore } from '@/store'
-import { getDefaultSettings } from '../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../shared/epsilonkit-profiles/constants'
 import { resolveProjectExecutionRuntime } from '../../../../shared/execution-host/project-execution-runtime'
 import { WslDriveProjectGitRow } from './WslDriveProjectGitRow'
 

@@ -5,7 +5,7 @@ export const ORCA_APP_RESOURCES_PATH_ENV = 'ORCA_APP_RESOURCES_PATH'
 export const ORCA_DESKTOP_BUN_AOT_RUNTIME_ENV = 'ORCA_DESKTOP_BUN_AOT_RUNTIME'
 export const ORCA_DISABLE_BUN_AOT_RUNTIME_ENV = 'ORCA_DISABLE_BUN_AOT_RUNTIME'
 
-const INSTALLED_PATH_SLOT = Symbol.for('orca.runtime.installedBunAotPath')
+const INSTALLED_PATH_SLOT = Symbol.for('epsilonkit.runtime.installedBunAotPath')
 
 type InstalledSlot = { [INSTALLED_PATH_SLOT]?: string | null }
 
@@ -24,7 +24,7 @@ export function getInstalledBunAotRuntimePath(): string | null {
 }
 
 /**
- * Resolves the compiled multi-dispatch `orca-runtime` Bun AOT binary for Desktop helper processes
+ * Resolves the compiled multi-dispatch `epsilonkit-runtime` Bun AOT binary for Desktop helper processes
  * (`daemon-entry`, `daemon-relay-entry`, `session-scanner-service-entry`, `computer-sidecar`,
  * `backend-entry`). Respects `ORCA_DISABLE_BUN_AOT_RUNTIME=1` as an instant kill-switch.
  */
@@ -53,7 +53,7 @@ export function resolveDesktopBunAotRuntimePath(
 
 /**
  * Physical directory holding Electron's packaged resources (or checkout root in dev) so external
- * `orca-runtime` children in userData can resolve packaged native addons and bundled assets.
+ * `epsilonkit-runtime` children in userData can resolve packaged native addons and bundled assets.
  */
 export function resolveDesktopAppResourcesPath(
   relocatedExecPath?: string,

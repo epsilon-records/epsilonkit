@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { getDefaultPersistedState } from '../../../../shared/orca-profiles/constants'
+import { getDefaultPersistedState } from '../../../../shared/epsilonkit-profiles/constants'
 import { LoadedCohortMigrationOperations } from './loaded-cohort-migrations'
 
 it('opens a new profile in chat without the interface wizard', () => {

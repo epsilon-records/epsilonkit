@@ -22,7 +22,7 @@ function wslHost(
     id,
     pairingRevision,
     hostKeyFingerprint: hostKey,
-    orcadDeployment: {
+    ekidDeployment: {
       kind: 'wsl',
       distro: 'Ubuntu',
       ...(distroId ? { distroId } : {}),

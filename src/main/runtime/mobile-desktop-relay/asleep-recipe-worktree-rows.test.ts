@@ -63,16 +63,16 @@ const snap = (
 
 describe('MobileRelayHostCatalog sleeping recipe workspaces', () => {
   it('handles warm sleep, half-open probes, cold rebuilds, identity caching, waking vmState, tooLarge fallback, and newer live answers', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-asleep-recipe-rows-'))
+    const dir = mkdtempSync(join(tmpdir(), 'epsilonkit-asleep-recipe-rows-'))
     try {
       upsertEphemeralVmRuntime(dir, {
         id: 'vm-1',
         recipeId: 'linux-box',
         repoId: 'desktop-repo',
-        repoPath: '/Users/dev/orca',
+        repoPath: '/Users/dev/epsilonkit',
         workspaceId: LIVE_ROW.worktreeId,
         workspaceName: 'payments',
-        connectionMode: 'orca-server',
+        connectionMode: 'epsilonkit-server',
         runtimeEnvironmentId: 'env-vm',
         status: 'running',
         cleanupStatus: 'not_started',
@@ -129,7 +129,7 @@ describe('MobileRelayHostCatalog sleeping recipe workspaces', () => {
           getWorkspaceSession: () => keptSession,
           recipeEnvironmentsFor: () =>
             new Map([[LIVE_ROW.worktreeId, { name: 'payments', destroys: true }]]),
-          ...createRecipeVmRelayLookups(dir, () => [{ id: 'desktop-repo', displayName: 'orca' }])
+          ...createRecipeVmRelayLookups(dir, () => [{ id: 'desktop-repo', displayName: 'epsilonkit' }])
         })
       const rowOf = async (c: MobileRelayHostCatalog) =>
         (await c.worktrees('runtime:env-vm')).worktrees?.[0]
@@ -161,7 +161,7 @@ describe('MobileRelayHostCatalog sleeping recipe workspaces', () => {
           ...ASLEEP,
           hostId: 'runtime:env-vm',
           repoId: 'vm-repo',
-          repo: 'orca',
+          repo: 'epsilonkit',
           path: '/workspace/payments',
           displayName: 'payments',
           linkedPR: null

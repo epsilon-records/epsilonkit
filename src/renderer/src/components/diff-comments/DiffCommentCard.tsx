@@ -174,27 +174,27 @@ export function DiffCommentCard({
   }
 
   return (
-    <div ref={cardRef} className="orca-diff-comment-card">
-      <div className="orca-diff-comment-content-col">
+    <div ref={cardRef} className="epsilonkit-diff-comment-card">
+      <div className="epsilonkit-diff-comment-content-col">
         {/* Header Row */}
-        <div className="orca-diff-comment-header">
-          <div className="orca-diff-comment-meta-group">{metaText}</div>
+        <div className="epsilonkit-diff-comment-header">
+          <div className="epsilonkit-diff-comment-meta-group">{metaText}</div>
 
           {/* Action buttons pill (only shown if not editing) */}
           {!editing && (
             <div
-              className="orca-diff-comment-actions-pill"
+              className="epsilonkit-diff-comment-actions-pill"
               onMouseDown={(ev) => ev.stopPropagation()}
             >
               {headerActions}
               {headerActions && (url || onSubmitEdit || onDelete) && (
-                <span className="orca-diff-comment-pill-divider" />
+                <span className="epsilonkit-diff-comment-pill-divider" />
               )}
               {url && (
                 <>
                   <button
                     type="button"
-                    className="orca-diff-comment-pill-btn"
+                    className="epsilonkit-diff-comment-pill-btn"
                     title={t(
                       'auto.components.diff.comments.DiffCommentCard.508ee678a5',
                       'Open in browser'
@@ -212,7 +212,7 @@ export function DiffCommentCard({
                     {t('auto.components.diff.comments.DiffCommentCard.6978871a3d', 'Open')}
                   </button>
                   {(onSubmitEdit || onDelete) && (
-                    <span className="orca-diff-comment-pill-divider" />
+                    <span className="epsilonkit-diff-comment-pill-divider" />
                   )}
                 </>
               )}
@@ -220,7 +220,7 @@ export function DiffCommentCard({
                 <>
                   <button
                     type="button"
-                    className="orca-diff-comment-pill-btn"
+                    className="epsilonkit-diff-comment-pill-btn"
                     title={t(
                       'auto.components.diff.comments.DiffCommentCard.cad3384faa',
                       'Edit note'
@@ -237,13 +237,13 @@ export function DiffCommentCard({
                   >
                     <Pencil className="size-3" />
                   </button>
-                  {onDelete && <span className="orca-diff-comment-pill-divider" />}
+                  {onDelete && <span className="epsilonkit-diff-comment-pill-divider" />}
                 </>
               )}
               {onDelete && (
                 <button
                   type="button"
-                  className="orca-diff-comment-pill-btn orca-diff-comment-pill-btn-danger"
+                  className="epsilonkit-diff-comment-pill-btn epsilonkit-diff-comment-pill-btn-danger"
                   title={t(
                     'auto.components.diff.comments.DiffCommentCard.cce596969e',
                     'Delete note'
@@ -273,7 +273,7 @@ export function DiffCommentCard({
           <div className="flex flex-col gap-2 mt-1">
             <ImeTextarea
               ref={textareaRef}
-              className="orca-diff-comment-popover-textarea"
+              className="epsilonkit-diff-comment-popover-textarea"
               value={draft}
               readOnly={submitting}
               onChange={(e) => {
@@ -302,7 +302,7 @@ export function DiffCommentCard({
               }}
               rows={3}
             />
-            <div className="orca-diff-comment-popover-footer">
+            <div className="epsilonkit-diff-comment-popover-footer">
               <Button variant="ghost" size="sm" onClick={handleCancel} disabled={submitting}>
                 {t('auto.components.diff.comments.DiffCommentCard.0203bed775', 'Cancel')}
               </Button>
@@ -322,7 +322,7 @@ export function DiffCommentCard({
             </div>
           </div>
         ) : (
-          <div className="orca-diff-comment-body">{body}</div>
+          <div className="epsilonkit-diff-comment-body">{body}</div>
         )}
       </div>
     </div>

@@ -14,10 +14,10 @@ export function spawnMenuBarChild(
         dirname(process.execPath),
         '..',
         'Resources',
-        'Orca Menu Bar.app',
+        'EpsilonKit Menu Bar.app',
         'Contents',
         'MacOS',
-        'orca-menu-bar'
+        'epsilonkit-menu-bar'
       ),
     args: qa ? ['--qa'] : [],
     stdio: 'pipe'

@@ -79,7 +79,7 @@ it('keeps legacy relay keys and isolates the roster from the agent home across r
   expect(await readdir(root)).toEqual(['data'])
   const extensions = join(root, 'account', 'extensions')
   await mkdir(extensions, { recursive: true })
-  const userFile = join(extensions, 'orca-agent-status.ts')
+  const userFile = join(extensions, 'epsilonkit-agent-status.ts')
   await writeFile(userFile, '// user owned')
   expect((await launch(root, true, admission)).rosterExtension).toBe(current.rosterExtension)
   expect(await readFile(userFile, 'utf8')).toBe('// user owned')
@@ -89,7 +89,7 @@ it('keeps direct and relay launches usable when the optional roster cannot be ca
   using dir = tempRoot()
   const root = dir.path
   const legacy = await launch(root, false)
-  await mkdir(join(root, 'data', 'pi-native-chat', 'orca-subagents.ts'), { recursive: true })
+  await mkdir(join(root, 'data', 'pi-native-chat', 'epsilonkit-subagents.ts'), { recursive: true })
   const current = await launch(root, false, admission)
   expect(buildPiRpcLaunch(current).args).toEqual(buildPiRpcLaunch(legacy).args)
   expect(piLaunchKey(current)).toBe(piLaunchKey(legacy))
@@ -103,14 +103,14 @@ it.each(['clean', 'managed first', 'roster first', 'old managed first', 'old ros
     const root = dir.path
     const { args, env } = buildPiRpcLaunch(await launch(root, false, admission))
     expect(env?.ORCA_STRUCTURED_SESSION).toBe('1')
-    const file = join(root, 'data', 'pi-native-chat', 'orca-subagents.ts')
+    const file = join(root, 'data', 'pi-native-chat', 'epsilonkit-subagents.ts')
     expect(args.slice(-2)).toEqual(['--extension', file])
     const source = await readFile(file, 'utf8')
     const previous = order.startsWith('old')
     const sources = [source]
     if (order !== 'clean') {
       expect((await launch(root, true, admission)).rosterExtension).toBeUndefined()
-      const managed = join(root, 'account', 'extensions', 'orca-agent-status.ts')
+      const managed = join(root, 'account', 'extensions', 'epsilonkit-agent-status.ts')
       sources.push(previous ? await previousManagedSource() : await readFile(managed, 'utf8'))
     }
     const pi = rosterHarness(...(order.endsWith('managed first') ? sources.toReversed() : sources))

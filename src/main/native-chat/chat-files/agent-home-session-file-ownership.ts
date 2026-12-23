@@ -1,4 +1,4 @@
-// Ownership classification for Orca-written per-chat session files inside agent homes.
+// Ownership classification for EpsilonKit-written per-chat session files inside agent homes.
 
 import { constants } from 'node:fs'
 import { lstat, open } from 'node:fs/promises'
@@ -50,7 +50,7 @@ async function readRegularFileBounded(
   }
 }
 
-function parseOrcaSessionObject(text: string): Record<string, string | null> | null {
+function parseEpsilonKitSessionObject(text: string): Record<string, string | null> | null {
   try {
     const parsed: unknown = JSON.parse(text)
     if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
@@ -61,7 +61,7 @@ function parseOrcaSessionObject(text: string): Record<string, string | null> | n
       if (
         (k !== SHARED_TOOL_PROCESS_BOT_FIELD &&
           k !== SHARED_TOOL_PROCESS_VISUALS_PROMPT_FIELD &&
-          !k.startsWith('ORCA_')) ||
+          !k.startsWith('EPSILONKIT_')) ||
         (typeof v !== 'string' && v !== null)
       ) {
         return null
@@ -74,7 +74,7 @@ function parseOrcaSessionObject(text: string): Record<string, string | null> | n
   }
 }
 
-export async function isRemovableOrcaSessionFile(
+export async function isRemovableEpsilonKitSessionFile(
   filePath: string,
   stateDirectory: string,
   platform: NodeJS.Platform,
@@ -82,7 +82,7 @@ export async function isRemovableOrcaSessionFile(
   nowMs: number
 ): Promise<boolean> {
   const file = await readRegularFileBounded(filePath)
-  const record = file ? parseOrcaSessionObject(file.text) : null
+  const record = file ? parseEpsilonKitSessionObject(file.text) : null
   if (!file || !record) {
     return false
   }

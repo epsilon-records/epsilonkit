@@ -45,7 +45,7 @@ const facts = {
 }
 
 function journal() {
-  const directory = mkdtempSync(join(tmpdir(), 'orca-steer-placement-'))
+  const directory = mkdtempSync(join(tmpdir(), 'epsilonkit-steer-placement-'))
   const db = new Database(join(directory, 'journal.sqlite'))
   opened.push({ directory, db })
   migrateJournalDomainSchema(db)
@@ -109,7 +109,7 @@ function journal() {
           clientMessageId: id,
           fence: 1,
           state: 'accepted',
-          providerIdentity: { provider: 'orca', clientMessageId: id },
+          providerIdentity: { provider: 'epsilonkit', clientMessageId: id },
           answeredInTurn: { turn: codexTurnLifecycleIdentity('chat', turnId), via }
         }
       },
@@ -126,7 +126,7 @@ function journal() {
           clientMessageId: id,
           fence: 1,
           state: 'accepted',
-          providerIdentity: { provider: 'orca', clientMessageId: id },
+          providerIdentity: { provider: 'epsilonkit', clientMessageId: id },
           notAnswered: 'stop'
         }
       },
@@ -170,7 +170,7 @@ describe('a steer answered in a turn', () => {
     chat.openTurn('t1', 'm1', 50)
     const fact = agentSessionFailureFact('usageLimitReached', { usageLimit: { resetsAt } })
     const body = { kind: 'status' as const, ...agentSessionFailureWords(fact, { surface: 'row' }) }
-    const identity = { provider: 'orca' as const, clientMessageId: 't1-limit' }
+    const identity = { provider: 'epsilonkit' as const, clientMessageId: 't1-limit' }
     const options = { turnScope: { kind: 'turn' as const, turnItemId }, fence: 1 }
     applyJournalDomainItem(chat.db, chat.target, { kind: 'item', identity, body, options }, 51)
     const ctx = new JournalSqlStatusContext(

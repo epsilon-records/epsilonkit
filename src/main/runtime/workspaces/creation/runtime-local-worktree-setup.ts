@@ -15,7 +15,7 @@ import {
   shouldRunSetupForCreate,
   type UnattendedSetupTrustContext
 } from '../../../workspace-hooks/effective-hook-config'
-import { getCommittedStoreTrustedOrcaHooks } from '../../client/mutate-trusted-orca-hooks'
+import { getCommittedStoreTrustedEpsilonKitHooks } from '../../client/mutate-trusted-epsilonkit-hooks'
 import {
   checkCreatedWorktreeSetupTrust,
   defaultTabsWithoutCommands,
@@ -29,7 +29,7 @@ import type { RuntimeStore } from '../../construction/runtime-store-contract'
 
 /** Build committed host setup trust from a RuntimeStore for callers that omit approval hashes. */
 export function storeSetupTrustContext(store: RuntimeStore): UnattendedSetupTrustContext {
-  return { trustedOrcaHooks: getCommittedStoreTrustedOrcaHooks(store), repos: store.getRepos() }
+  return { trustedEpsilonKitHooks: getCommittedStoreTrustedEpsilonKitHooks(store), repos: store.getRepos() }
 }
 
 /** Share setup decision between pre-add admission and post-add execution so allowed creates cannot fail after making the worktree. */
@@ -89,8 +89,8 @@ export async function prepareRuntimeLocalWorktreeSetup(args: {
   }
   if (lacksApproval) {
     const skipped = isFolderRepo(repo)
-      ? 'orca.yaml setup skipped for this folder workspace because it was not approved; approve it in Orca or pass --setup run to run it.'
-      : 'orca.yaml setup skipped because it was not approved; approve it in Orca or pass --setup run to run it.'
+      ? 'epsilonkit.yaml setup skipped for this folder workspace because it was not approved; approve it in EpsilonKit or pass --setup run to run it.'
+      : 'epsilonkit.yaml setup skipped because it was not approved; approve it in EpsilonKit or pass --setup run to run it.'
     warning = warning ? `${warning} Also ${skipped}` : skipped
   }
   let defaultTabs: CreateWorktreeResult['defaultTabs']
@@ -128,7 +128,7 @@ export async function prepareRuntimeLocalWorktreeSetup(args: {
       } catch (error) {
         console.error(`[hooks] Failed to prepare setup runner for ${worktreePath}:`, error)
         if (isFolderRepo(repo)) {
-          const failed = `Setup did not run: Orca could not write its setup file in ${worktreePath}.`
+          const failed = `Setup did not run: EpsilonKit could not write its setup file in ${worktreePath}.`
           warning = warning ? `${warning} Also ${failed}` : failed
         }
       }
@@ -144,7 +144,7 @@ export async function prepareRuntimeLocalWorktreeSetup(args: {
       })
     }
   } else if (hooks?.scripts.setup && runDecision !== 'skip') {
-    const skipped = `orca.yaml setup hook skipped for ${worktreePath}; pass --setup run to run it.`
+    const skipped = `epsilonkit.yaml setup hook skipped for ${worktreePath}; pass --setup run to run it.`
     warning = warning ? `${warning} Also ${skipped}` : skipped
     console.warn(`[hooks] ${skipped}`)
   }

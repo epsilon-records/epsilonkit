@@ -53,7 +53,7 @@ const refusedWslRepo = {
 }
 
 async function snapshotDirectory(): Promise<string> {
-  const directory = await mkdtemp(join(tmpdir(), 'orca-cleanup-snapshot-'))
+  const directory = await mkdtemp(join(tmpdir(), 'epsilonkit-cleanup-snapshot-'))
   directories.push(directory)
   await persistWorkspaceCleanupScanResult(
     directory,

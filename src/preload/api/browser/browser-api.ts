@@ -49,7 +49,7 @@ import type {
   BrowserDownloadFinishedEvent,
   BrowserDownloadProgressEvent,
   BrowserDownloadRequestedEvent,
-  BrowserOpenLinkInOrcaTabEvent,
+  BrowserOpenLinkInEpsilonKitTabEvent,
   BrowserPermissionDeniedEvent,
   BrowserPopupEvent,
   BrowserTargetUrlChangedEvent
@@ -144,7 +144,7 @@ export type BrowserApi = {
     browserPageId: string
     direction: BrowserPageZoomDirection
   }) => Promise<BrowserPageSiteDisplay | null>
-  /** Null makes the site match Orca's theme again. */
+  /** Null makes the site match EpsilonKit's theme again. */
   setPageSiteColorScheme: (args: {
     browserPageId: string
     colorScheme: BrowserSiteColorScheme | null
@@ -197,7 +197,7 @@ export type BrowserApi = {
   onPaneFocus: (
     callback: (data: { worktreeId: string | null; browserPageId: string }) => void
   ) => () => void
-  onOpenLinkInOrcaTab: (callback: (event: BrowserOpenLinkInOrcaTabEvent) => void) => () => void
+  onOpenLinkInEpsilonKitTab: (callback: (event: BrowserOpenLinkInEpsilonKitTabEvent) => void) => () => void
   cancelDownload: (args: { downloadId: string }) => Promise<boolean>
   /** Copies a download a paired server saved into this computer's Downloads; `canceled` only if Cancel stopped it, rejects on failure. */
   copyServerDownload: CopyBrowserServerDownload

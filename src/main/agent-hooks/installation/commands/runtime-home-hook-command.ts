@@ -94,8 +94,8 @@ const WINDOWS_BRANCH_MARKERS = [
 ] as const
 const WINDOWS_SCRIPT_OPERAND = /^"\$\{HOME-\}\/\.orca\/agent-hooks\/([A-Za-z0-9_-]+)\.cmd"$/
 
-/** Monotonic O(N) parser for Orca's runtime-home shell wrapper; avoids backtracking on malformed input. */
-export function parseOrcaRuntimeHomeCommand(
+/** Monotonic O(N) parser for EpsilonKit's runtime-home shell wrapper; avoids backtracking on malformed input. */
+export function parseEpsilonKitRuntimeHomeCommand(
   command: string
 ): [string, string, string, string, string, string, string] | null {
   const pre = 'if [ -z "${HOME-}" ]; then '

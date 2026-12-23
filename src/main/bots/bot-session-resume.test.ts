@@ -149,7 +149,7 @@ it.each(['person', 'mail'] as const)(
     expect(await chat.turn()).toEqual({ soulSent: true, named: [] })
     expect(await chat.turn()).toEqual({ soulSent: false, named: [] })
 
-    // An Orca restart with persisted keys skips unchanged files.
+    // An EpsilonKit restart with persisted keys skips unchanged files.
     const { instructionsKey, botContextKeys } = chat.recorded()
     const restarted = bot(
       'Be brief. And kind.',
@@ -214,7 +214,7 @@ it('after compaction, whichever turn comes first resends the files, and only onc
 })
 
 it('preserves the recent-chats digest across resume and clears it on compaction or /clear', async () => {
-  const digest = { text: '[Orca: your other chats active in the last 48 h]\nchat-2', key: 'k1' }
+  const digest = { text: '[EpsilonKit: your other chats active in the last 48 h]\nchat-2', key: 'k1' }
   const chat = bot('Be brief.', '- 2026-11-01 ships on Fridays', 'person', {
     recentChats: async () => ({ chats: digest })
   })

@@ -30,7 +30,7 @@ const afterRead = vi.hoisted(() => {
 const diskFull = vi.hoisted(() => ({ on: false }))
 /** A drive with no hard links (FAT/exFAT, SMB, \\wsl$). */
 const noHardLinks = vi.hoisted(() => ({ on: false }))
-/** The agent creates the file just as Orca's exclusive create fails with a non-EEXIST error. */
+/** The agent creates the file just as EpsilonKit's exclusive create fails with a non-EEXIST error. */
 const createFailsAfterPeer = vi.hoisted(() => {
   const state: { path: string | null } = { path: null }
   return state
@@ -100,16 +100,16 @@ function instance(folder: string, homeDir: string, userDataPath: string): McpAge
   return {
     folder,
     userDataPath,
-    launcher: join(userDataPath, 'bin', 'orca'),
+    launcher: join(userDataPath, 'bin', 'epsilonkit'),
     context: { homeDir, env: {}, platform: 'darwin' },
     ledger: new McpAgentFileLedger(join(folder, '.orca', 'agent-files-ledger.json')),
     log: () => {}
   }
 }
 
-/** The keys of Orca's entries for `server` (named `<server>-<folder>-<hash>`). */
+/** The keys of EpsilonKit's entries for `server` (named `<server>-<folder>-<hash>`). */
 const serverKeys = (file: { mcpServers: Record<string, unknown> }, server: string): string[] =>
-  Object.keys(file.mcpServers).filter((name) => name.startsWith(`${server}-orca-`))
+  Object.keys(file.mcpServers).filter((name) => name.startsWith(`${server}-epsilonkit-`))
 
 async function setUp() {
   const homeDir = tempDir('mcp-agent-files-home-')
@@ -130,18 +130,18 @@ async function setUp() {
   return { homeDir, folder, paths }
 }
 
-describe("Orca's servers in agents' own MCP files", () => {
+describe("EpsilonKit's servers in agents' own MCP files", () => {
   it('keeps every original Cursor server in the backup across Move all and its bridge syncs', async () => {
     const { homeDir, folder, paths } = await setUp()
     const original =
       '{"mcpServers":{"docs":{"command":"docs-mcp","timeout":42},"wiki":{"command":"wiki-mcp","timeout":7}}}\r\n'
     writeFileSync(paths.cursor, original)
     await setMcpAgentFileAllowed('cursor', true, folder)
-    const app = instance(folder, homeDir, join(homeDir, 'orca'))
+    const app = instance(folder, homeDir, join(homeDir, 'epsilonkit'))
     const host = {
       ...app,
       workspaceFor: async () => () => null,
-      isOrcaProject: () => false,
+      isEpsilonKitProject: () => false,
       listReaches: async () => (agent: string) => agent === 'cursor'
     }
     for (const name of ['docs', 'wiki']) {
@@ -158,7 +158,7 @@ describe("Orca's servers in agents' own MCP files", () => {
 
   it('withdrawing consent leaves each file as it was plus only the user’s own edits', async () => {
     const { homeDir, folder, paths } = await setUp()
-    const app = instance(folder, homeDir, join(homeDir, 'one', 'orca'))
+    const app = instance(folder, homeDir, join(homeDir, 'one', 'epsilonkit'))
     for (const agent of ['grok', 'cursor', 'droid'] as const) {
       await setMcpAgentFileAllowed(agent, true, folder)
     }
@@ -174,10 +174,10 @@ describe("Orca's servers in agents' own MCP files", () => {
     ])
     const droid = JSON.parse(read(paths.droid))
     expect(droid.mcpServers[serverKeys(droid, 'postgres')[0]!].type).toBe('stdio')
-    expect(read(paths.grok)).toMatch(/\[mcp_servers\.postgres-orca-[0-9a-f]+\]\r\n/)
+    expect(read(paths.grok)).toMatch(/\[mcp_servers\.postgres-epsilonkit-[0-9a-f]+\]\r\n/)
 
-    // Another profile, whose folder is also called `orca`, keeps its own same-named server beside.
-    const other = instance(tempDir('mcp-agent-files-other-'), homeDir, join(homeDir, 'two', 'orca'))
+    // Another profile, whose folder is also called `eki`, keeps its own same-named server beside.
+    const other = instance(tempDir('mcp-agent-files-other-'), homeDir, join(homeDir, 'two', 'epsilonkit'))
     await addMcpServers(
       [{ name: 'postgres', command: 'npx', args: ['-y', 'postgres'] }],
       { nameGiven: true },
@@ -187,7 +187,7 @@ describe("Orca's servers in agents' own MCP files", () => {
     await syncMcpAgentFiles(other)
     expect(serverKeys(parse(read(paths.cursor)), 'postgres')).toHaveLength(2)
 
-    // The user adds a setting of their own after Orca's entries.
+    // The user adds a setting of their own after EpsilonKit's entries.
     const edited = read(paths.cursor).replace(
       '"theme": "dark"',
       '"theme": "light",\n  "editor": "vim"'
@@ -204,7 +204,7 @@ describe("Orca's servers in agents' own MCP files", () => {
     const after = parse(read(paths.cursor))
     const left = serverKeys(after, 'postgres')
     expect(left).toHaveLength(1)
-    expect(after.mcpServers[left[0]!].env.ORCA_USER_DATA_PATH).toBe(join(homeDir, 'two', 'orca'))
+    expect(after.mcpServers[left[0]!].env.ORCA_USER_DATA_PATH).toBe(join(homeDir, 'two', 'epsilonkit'))
     expect(after.editor).toBe('vim')
 
     await setMcpAgentFileAllowed('cursor', false, other.folder)
@@ -216,7 +216,7 @@ describe("Orca's servers in agents' own MCP files", () => {
 
   it('recovers the latest user text while a retired Grok block awaits repair', async () => {
     const { homeDir, folder, paths } = await setUp()
-    const app = instance(folder, homeDir, join(homeDir, 'orca'))
+    const app = instance(folder, homeDir, join(homeDir, 'epsilonkit'))
     await setMcpAgentFileAllowed('grok', true, folder)
     await syncMcpAgentFiles(app)
     const managed = read(paths.grok)
@@ -255,7 +255,7 @@ describe("Orca's servers in agents' own MCP files", () => {
     await setMcpAgentFileAllowed('droid', true, folder)
     diskFull.on = true
 
-    await syncMcpAgentFiles(instance(folder, homeDir, join(homeDir, 'orca')))
+    await syncMcpAgentFiles(instance(folder, homeDir, join(homeDir, 'epsilonkit')))
 
     expect(existsSync(paths.droid)).toBe(false)
     expect(readdirSync(dirname(paths.droid))).toEqual([])
@@ -266,7 +266,7 @@ describe("Orca's servers in agents' own MCP files", () => {
     await setMcpAgentFileAllowed('droid', true, folder)
     noHardLinks.on = true
 
-    await syncMcpAgentFiles(instance(folder, homeDir, join(homeDir, 'orca')))
+    await syncMcpAgentFiles(instance(folder, homeDir, join(homeDir, 'epsilonkit')))
 
     const droid = JSON.parse(read(paths.droid))
     expect(serverKeys(droid, 'postgres')).toHaveLength(1)
@@ -279,13 +279,13 @@ describe("Orca's servers in agents' own MCP files", () => {
     noHardLinks.on = true
     createFailsAfterPeer.path = paths.droid
 
-    await syncMcpAgentFiles(instance(folder, homeDir, join(homeDir, 'orca')))
+    await syncMcpAgentFiles(instance(folder, homeDir, join(homeDir, 'epsilonkit')))
 
     expect(read(paths.droid)).toBe('{"agent": true}')
   })
 
   // agy leaves an empty file behind, which must read as no servers rather than as unparseable.
-  // Terminal agy ignores GEMINI_HOME; only an Orca-owned `--gemini-dir` chat home relocates the file.
+  // Terminal agy ignores GEMINI_HOME; only an EpsilonKit-owned `--gemini-dir` chat home relocates the file.
   it('fills Antigravity’s empty MCP file and removes it again on withdrawal', async () => {
     const { homeDir, folder } = await setUp()
     const path = join(homeDir, '.gemini', 'config', 'mcp_config.json')
@@ -299,7 +299,7 @@ describe("Orca's servers in agents' own MCP files", () => {
     mkdirSync(join(chatHome, 'config'), { recursive: true })
     writeFileSync(join(chatHome, 'config', 'mcp_config.json'), chatFile)
     const app = {
-      ...instance(folder, homeDir, join(homeDir, 'orca')),
+      ...instance(folder, homeDir, join(homeDir, 'epsilonkit')),
       context: { homeDir, env: { GEMINI_HOME: chatHome }, platform: 'darwin' as const }
     }
     await setMcpAgentFileAllowed('antigravity', true, folder)
@@ -320,9 +320,9 @@ describe("Orca's servers in agents' own MCP files", () => {
     const agy = JSON.parse(read(path))
     const [name] = serverKeys(agy, 'postgres')
     expect(agy.mcpServers[name!]).toEqual({
-      command: join(homeDir, 'orca', 'bin', 'orca'),
+      command: join(homeDir, 'epsilonkit', 'bin', 'epsilonkit'),
       args: ['mcp', 'connect', expect.any(String), '--agent', 'antigravity'],
-      env: { ORCA_USER_DATA_PATH: join(homeDir, 'orca') }
+      env: { ORCA_USER_DATA_PATH: join(homeDir, 'epsilonkit') }
     })
 
     await setMcpAgentFileAllowed('antigravity', false, folder)
@@ -330,9 +330,9 @@ describe("Orca's servers in agents' own MCP files", () => {
     expect(existsSync(path)).toBe(false)
   })
 
-  it('renames entries an earlier Orca wrote under the plain server name on the next sync', async () => {
+  it('renames entries an earlier EpsilonKit wrote under the plain server name on the next sync', async () => {
     const { homeDir, folder, paths } = await setUp()
-    const app = instance(folder, homeDir, join(homeDir, 'orca'))
+    const app = instance(folder, homeDir, join(homeDir, 'epsilonkit'))
     await setMcpAgentFileAllowed('cursor', true, folder)
     await syncMcpAgentFiles(app)
     // What the earlier naming left: the same entry, and the ledger's record of it, as `postgres`.
@@ -364,9 +364,9 @@ describe("Orca's servers in agents' own MCP files", () => {
       '"mcpServers": {\n    // keep: my token lives in ~/.factory/env',
       '{\n  "mcpServers": {\n    // keep: my token lives in ~/.factory/env\n  }\n}\n'
     ]
-  ])('keeps a file Orca made once the user writes a comment after %s', async (at, noted, left) => {
+  ])('keeps a file EpsilonKit made once the user writes a comment after %s', async (at, noted, left) => {
     const { homeDir, folder, paths } = await setUp()
-    const app = instance(folder, homeDir, join(homeDir, 'orca'))
+    const app = instance(folder, homeDir, join(homeDir, 'epsilonkit'))
     await setMcpAgentFileAllowed('droid', true, folder)
     await syncMcpAgentFiles(app)
     writeFileSync(paths.droid, read(paths.droid).replace(at, noted))
@@ -381,7 +381,7 @@ describe("Orca's servers in agents' own MCP files", () => {
     'never deletes a save that lands after read %i of the last entry’s removal',
     async (at) => {
       const { homeDir, folder, paths } = await setUp()
-      const app = instance(folder, homeDir, join(homeDir, 'orca'))
+      const app = instance(folder, homeDir, join(homeDir, 'epsilonkit'))
       await setMcpAgentFileAllowed('droid', true, folder)
       await syncMcpAgentFiles(app)
       await setMcpAgentFileAllowed('droid', false, folder)
@@ -407,11 +407,11 @@ describe("Orca's servers in agents' own MCP files", () => {
 
   it('puts back a file that a removal stopped by a quit left held', async () => {
     const { homeDir, folder, paths } = await setUp()
-    const app = instance(folder, homeDir, join(homeDir, 'orca'))
+    const app = instance(folder, homeDir, join(homeDir, 'epsilonkit'))
     await setMcpAgentFileAllowed('droid', true, folder)
     await syncMcpAgentFiles(app)
     await setMcpAgentFileAllowed('droid', false, folder)
-    // The user's save, moved to the held name just before Orca quit.
+    // The user's save, moved to the held name just before EpsilonKit quit.
     const save = '{ "mcpServers": { "mine": { "command": "my-mcp" } } }\n'
     writeFileSync(mcpAgentFileHeldPath(paths.droid, app.userDataPath), save)
     rmSync(paths.droid)
@@ -420,9 +420,9 @@ describe("Orca's servers in agents' own MCP files", () => {
     expect(read(paths.droid)).toBe(save)
     expect(readdirSync(dirname(paths.droid))).toEqual(['mcp.json'])
   })
-  it('cleans up orphaned JSON entries identifiable as this Orca even without a ledger record', async () => {
+  it('cleans up orphaned JSON entries identifiable as this EpsilonKit even without a ledger record', async () => {
     const { homeDir, folder, paths } = await setUp()
-    const app = instance(folder, homeDir, join(homeDir, 'one', 'orca'))
+    const app = instance(folder, homeDir, join(homeDir, 'one', 'epsilonkit'))
     await setMcpAgentFileAllowed('cursor', true, folder)
     await syncMcpAgentFiles(app)
     expect(serverKeys(parse(read(paths.cursor)), 'postgres')).toHaveLength(1)
@@ -441,12 +441,12 @@ describe("Orca's servers in agents' own MCP files", () => {
     writeFileSync(paths.cursor, '\0\0\0\0')
     mkdirSync(join(homeDir, '.factory'))
     writeFileSync(paths.droid, ' \r\n')
-    const app = instance(folder, homeDir, join(homeDir, 'orca'))
+    const app = instance(folder, homeDir, join(homeDir, 'epsilonkit'))
     for (const agent of ['grok', 'cursor', 'droid'] as const) {
       await setMcpAgentFileAllowed(agent, true, folder)
     }
     await syncMcpAgentFiles(app)
-    expect(read(paths.grok)).toMatch(/\[mcp_servers\.postgres-orca-[0-9a-f]+\]/)
+    expect(read(paths.grok)).toMatch(/\[mcp_servers\.postgres-epsilonkit-[0-9a-f]+\]/)
     expect(serverKeys(parse(read(paths.cursor)), 'postgres')).toHaveLength(1)
     expect(serverKeys(JSON.parse(read(paths.droid)), 'postgres')).toHaveLength(1)
 
@@ -464,9 +464,9 @@ describe("Orca's servers in agents' own MCP files", () => {
     await syncMcpAgentFiles(app)
     expect(read(paths.cursor)).toBe(truncated)
   })
-  it('rebuilds a file Orca wrote that a crash left blank from the user’s text, keeping the backup', async () => {
+  it('rebuilds a file EpsilonKit wrote that a crash left blank from the user’s text, keeping the backup', async () => {
     const { homeDir, folder, paths } = await setUp()
-    const app = instance(folder, homeDir, join(homeDir, 'orca'))
+    const app = instance(folder, homeDir, join(homeDir, 'epsilonkit'))
     for (const agent of ['grok', 'cursor'] as const) {
       await setMcpAgentFileAllowed(agent, true, folder)
     }
@@ -493,7 +493,7 @@ describe("Orca's servers in agents' own MCP files", () => {
   })
   it('recovers a NUL-filled file from the rolling backup when the ledger record is gone', async () => {
     const { homeDir, folder, paths } = await setUp()
-    const app = instance(folder, homeDir, join(homeDir, 'orca'))
+    const app = instance(folder, homeDir, join(homeDir, 'epsilonkit'))
     await setMcpAgentFileAllowed('cursor', true, folder)
     await syncMcpAgentFiles(app)
     expect(read(`${paths.cursor}.bak`)).toBe(CURSOR_BEFORE)
@@ -519,9 +519,9 @@ describe("Orca's servers in agents' own MCP files", () => {
     expect(next.mcpServers.context7).toBeDefined()
     expect(parse(read(`${paths.cursor}.bak`)).mcpServers.context7).toBeDefined()
   })
-  it('treats an emptied JSON file Orca wrote as none, so servers the user removed stay removed', async () => {
+  it('treats an emptied JSON file EpsilonKit wrote as none, so servers the user removed stay removed', async () => {
     const { homeDir, folder, paths } = await setUp()
-    const app = instance(folder, homeDir, join(homeDir, 'orca'))
+    const app = instance(folder, homeDir, join(homeDir, 'epsilonkit'))
     await setMcpAgentFileAllowed('cursor', true, folder)
     await syncMcpAgentFiles(app)
     expect(parse(read(paths.cursor)).mcpServers.context7).toBeDefined()

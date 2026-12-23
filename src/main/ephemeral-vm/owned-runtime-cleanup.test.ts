@@ -24,7 +24,7 @@ describe('ephemeral VM cleanup', () => {
   const runtimeId = 'rt-1'
 
   beforeEach(() => {
-    userDataPath = mkdtempSync(join(tmpdir(), 'orca-vm-cleanup-'))
+    userDataPath = mkdtempSync(join(tmpdir(), 'epsilonkit-vm-cleanup-'))
   })
   afterEach(() => removeTempDirs([userDataPath]))
 

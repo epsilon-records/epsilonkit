@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { OrchestrationDb } from '../../runtime/orchestration/db/orchestration-db'
 import { removeWorktree } from '../../git/worktrees/removal/worktree-removal'
 import { WorkspaceLifecycleQueue } from '../../runtime/workspaces/lifecycle/workspace-lifecycle-queue'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { EpsilonKitRuntimeService } from '../../runtime/epsilonkit-runtime'
 import type { RemoveManagedWorktreeOptions } from '../../runtime/workspaces/catalog/runtime-worktree-selection'
 import type { PRInfo } from '../../../shared/github/pull-requests/pull-request-types'
 import type { Repo } from '../../../shared/repository/repo-types'
@@ -40,7 +40,7 @@ function createRepoWithSquashedFeature(branch: string): {
   worktreePath: string
   prHead: string
 } {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'orca-cleanup-squash-')))
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'epsilonkit-cleanup-squash-')))
   tempDirs.push(root)
   const repoPath = join(root, 'repo')
   const worktreePath = join(root, 'wt')
@@ -136,7 +136,7 @@ export async function runCleanupScenario(args: {
   beforeRemove?: (removal: {
     worktreeId: string
     worktreePath: string
-    runtime: OrcaRuntimeService
+    runtime: EpsilonKitRuntimeService
   }) => void
   terminals?: readonly CleanupScenarioTerminal[]
   /** Read live, like the terminal: whether a window has the workspace open. */
@@ -242,7 +242,7 @@ export async function runCleanupScenario(args: {
         options.verifiedMergedBranch ? { verifiedMergedBranch: options.verifiedMergedBranch } : {}
       )
     }
-  } as unknown as OrcaRuntimeService
+  } as unknown as EpsilonKitRuntimeService
 
   const [workspace] = await collectWorkspaceCleanupWorkspaces({
     store,

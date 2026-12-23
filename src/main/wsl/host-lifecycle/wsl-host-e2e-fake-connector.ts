@@ -4,14 +4,14 @@ import { z } from 'zod'
 import { parsePairingCode } from '../../../shared/remote-runtime/pairing/pairing'
 import type { WslHostConnector } from './wsl-host-connector-contract'
 import type {
-  WslOrcadConnection,
-  WslOrcadConnectionDependencies
-} from '../orcad/wsl-orcad-connection-types'
+  WslEkidConnection,
+  WslEkidConnectionDependencies
+} from '../ekid/wsl-ekid-connection-types'
 import type {
-  WslOrcadConnectIntent,
-  WslOrcadConnectionStatus
-} from '../orcad/wsl-orcad-connection-status'
-import { defaultWslOrcadEnvironmentId } from '../orcad/wsl-orcad-environment-id'
+  WslEkidConnectIntent,
+  WslEkidConnectionStatus
+} from '../ekid/wsl-ekid-connection-status'
+import { defaultWslEkidEnvironmentId } from '../ekid/wsl-ekid-environment-id'
 import {
   stopWslHostServer,
   wslHostRuntimeStopSteps,
@@ -37,7 +37,7 @@ const fakeWslHostsSchema = () =>
     pairingCode: z.string().min(1),
     /** Each distro the fake is asked to start, one per line, so e2e can prove nothing respawns. */
     connectLogFile: z.string().optional(),
-    /** `missing` stands in for a build shipped without the orcad template. */
+    /** `missing` stands in for a build shipped without the ekid template. */
     serverFiles: z.enum(['present', 'missing']).optional(),
     /** A stop the fake does not report, as when liveness sees only a quick reboot: a runtime call must. */
     stopSilently: z.boolean().optional()
@@ -56,7 +56,7 @@ export function readFakeWslHostsConfig(
 
 export function createFakeWslHostConnector(
   config: FakeWslHostsConfig,
-  onChange: NonNullable<WslOrcadConnectionDependencies['onChange']>,
+  onChange: NonNullable<WslEkidConnectionDependencies['onChange']>,
   options: {
     isKnownDistro: (distro: string) => boolean | Promise<boolean>
     runtime: WslHostRuntimeAccess
@@ -64,7 +64,7 @@ export function createFakeWslHostConnector(
 ): WslHostConnector {
   const offer = parsePairingCode(config.pairingCode)
   const port = offer ? Number(new URL(offer.endpoint).port) : 0
-  const active = new Map<string, WslOrcadConnection>()
+  const active = new Map<string, WslEkidConnection>()
   const key = (distro: string): string => distro.toLowerCase()
   const readDistros = (): z.infer<ReturnType<typeof fakeDistrosSchema>> =>
     config.distrosFile
@@ -74,18 +74,18 @@ export function createFakeWslHostConnector(
   const isStopped = (distro: string): boolean =>
     Boolean(config.distrosFile) &&
     readDistros().some((entry) => key(entry.name) === key(distro) && entry.state === 'stopped')
-  const dropBridge = (distro: string, status: WslOrcadConnectionStatus): void => {
+  const dropBridge = (distro: string, status: WslEkidConnectionStatus): void => {
     if (active.delete(key(distro))) {
       onChange(distro, null, status)
     }
   }
   const connect = async (
     distro: string,
-    intent?: WslOrcadConnectIntent
-  ): Promise<WslOrcadConnection> => {
+    intent?: WslEkidConnectIntent
+  ): Promise<WslEkidConnection> => {
     // Same guard as the real connector: nothing starts for a host that is gone.
     if (!(await options.isKnownDistro(distro))) {
-      throw new Error(`${distro} is no longer a WSL host; Orca will not start anything for it.`)
+      throw new Error(`${distro} is no longer a WSL host; EpsilonKit will not start anything for it.`)
     }
     if (isStopped(distro)) {
       if (intent?.noBoot || !config.distrosFile) {
@@ -108,9 +108,9 @@ export function createFakeWslHostConnector(
       appendFileSync(config.connectLogFile, `${distro}\n`)
     }
     onChange(distro, null, { state: 'connecting' })
-    const connection: WslOrcadConnection = {
+    const connection: WslEkidConnection = {
       distro,
-      environmentId: defaultWslOrcadEnvironmentId(distro),
+      environmentId: defaultWslEkidEnvironmentId(distro),
       localPort: port,
       remotePort: port,
       fullVersion: 'e2e',
@@ -134,7 +134,7 @@ export function createFakeWslHostConnector(
         id: `00000000-0000-4000-8000-${String(index + 1).padStart(12, '0')}`
       })),
     startForAdd: async () => {},
-    readOrcadPublicKey: async () => null,
+    readEkidPublicKey: async () => null,
     connect,
     get: (distro) => active.get(key(distro)) ?? null,
     isReachable: async (distro) => !isStopped(distro) && active.has(key(distro)),

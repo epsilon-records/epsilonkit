@@ -22,7 +22,7 @@ function resolveTool(name: string): string | null {
   return resolved.startsWith('/') ? resolved : null
 }
 
-// Orca defines the claude function in bash, zsh and fish. sh, dash and ksh run the binary, so a
+// EpsilonKit defines the claude function in bash, zsh and fish. sh, dash and ksh run the binary, so a
 // System default resume there takes the selection, as without the prefix.
 const shells = [
   ...['bash', 'zsh'].map((name) => ({ name, fn: getPosixClaudeShellFunction() })),
@@ -85,7 +85,7 @@ describe('claudeResumeFolderPrefix', () => {
     it.skipIf(!path)(
       'resumes in the owning folder, then a fresh claude follows the selection',
       () => {
-        const root = mkdtempSync(join(tmpdir(), 'orca-claude-resume-folder-'))
+        const root = mkdtempSync(join(tmpdir(), 'epsilonkit-claude-resume-folder-'))
         roots.push(root)
         const bin = join(root, 'bin')
         mkdirSync(bin)

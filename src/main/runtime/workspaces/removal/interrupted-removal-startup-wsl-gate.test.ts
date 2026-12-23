@@ -23,7 +23,7 @@ vi.mock('./interrupted-removal-stopped-distro', () => ({
     record.repoId === 'wsl-runtime-repo' ? 'Ubuntu' : null
 }))
 
-import { OrcaRuntimeWithResolveWorktreeRemovalTarget } from '../workspace-removal-target'
+import { EpsilonKitRuntimeWithResolveWorktreeRemovalTarget } from '../workspace-removal-target'
 
 it('hands startup resume the stopped-distro check for each interrupted removal', async () => {
   const host = {
@@ -31,9 +31,9 @@ it('hands startup resume the stopped-distro check for each interrupted removal',
     localRemovalJobHost: () => ({}),
     endUnsharedTeammateWorkspaces: async () => {}
   }
-  OrcaRuntimeWithResolveWorktreeRemovalTarget.prototype.finishInterruptedWorktreeRemovals.call(
+  EpsilonKitRuntimeWithResolveWorktreeRemovalTarget.prototype.finishInterruptedWorktreeRemovals.call(
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the method reads only these members.
-    host as unknown as OrcaRuntimeWithResolveWorktreeRemovalTarget
+    host as unknown as EpsilonKitRuntimeWithResolveWorktreeRemovalTarget
   )
 
   const record: WorktreeRemovalRecord = {

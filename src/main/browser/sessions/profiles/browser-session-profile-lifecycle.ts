@@ -1,7 +1,7 @@
 import { session } from 'electron'
 import { randomUUID } from 'node:crypto'
 import { isManagedBrowserProfileOf } from '../../../../shared/browser/profiles/browser-profile-scope'
-import { getOrcaProfileBrowserSessionPartition } from '../../../../shared/orca-profiles/orca-profiles'
+import { getEpsilonKitProfileBrowserSessionPartition } from '../../../../shared/epsilonkit-profiles/epsilonkit-profiles'
 import type {
   BrowserSessionProfile,
   BrowserSessionProfileScope
@@ -26,7 +26,7 @@ export type BrowserSessionProfileLifecycleContext = {
   defaultPartition: string
   clearPendingCookieImport: (partition: string) => Promise<void>
   onProfilesChanged: () => void
-  activeOrcaProfileId: string
+  activeEpsilonKitProfileId: string
 }
 
 export async function createBrowserSessionProfile(
@@ -48,7 +48,7 @@ export async function createBrowserSessionProfile(
     }
   }
   const id = randomUUID()
-  const partition = getOrcaProfileBrowserSessionPartition(ctx.activeOrcaProfileId, id)
+  const partition = getEpsilonKitProfileBrowserSessionPartition(ctx.activeEpsilonKitProfileId, id)
   const profile: BrowserSessionProfile = { id, scope, partition, label, source: null, owner }
   try {
     await installBrowserSessionPartitionPolicies(profile)

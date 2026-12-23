@@ -55,7 +55,7 @@ export function hasPersistedLocalPtys(store: Store): boolean {
 
 /**
  * Desktop boots with zero live/unproven daemon sockets, zero persisted local PTYs, zero retained
- * Codex panes, and zero lazy-relay daemons can defer spawning `orcad` until first demand.
+ * Codex panes, and zero lazy-relay daemons can defer spawning `ekid` until first demand.
  */
 export async function shouldDeferDesktopDaemonStartup(args: {
   isServeMode: boolean

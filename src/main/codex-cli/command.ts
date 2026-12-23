@@ -38,7 +38,7 @@ function withDefaultWindowsDiscoveryPath<T extends ResolveCommandOptions>(option
 }
 
 /**
- * On a WSL-host orcad, a Windows-only copy reads as not installed: a path every spawn (ENOENT) and
+ * On a WSL-host ekid, a Windows-only copy reads as not installed: a path every spawn (ENOENT) and
  * stat reports missing, never a bare name the spawn's own PATH search would take to the Windows
  * shim. Unchanged wherever there are no Windows drive mounts.
  */
@@ -64,7 +64,7 @@ export async function resolveGuestNativeAgentCommandAsync(
   )
 }
 
-/** The user's own install wins; Orca's copy serves hosts that have none (and precedes desktop-app fallbacks). */
+/** The user's own install wins; EpsilonKit's copy serves hosts that have none (and precedes desktop-app fallbacks). */
 function orUseManagedCopy(
   agent: ManagedAgentCliId,
   resolved: string,

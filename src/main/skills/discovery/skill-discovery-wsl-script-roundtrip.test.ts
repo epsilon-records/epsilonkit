@@ -27,7 +27,7 @@ function root(id: string, path: string): SkillScanRoot {
 
 describe.skipIf(process.platform === 'win32')('WSL skill discovery script round-trip', () => {
   it('parses back exactly what the generated script emits', async () => {
-    const base = await mkdtemp(join(tmpdir(), 'orca-wsl-roundtrip-'))
+    const base = await mkdtemp(join(tmpdir(), 'epsilonkit-wsl-roundtrip-'))
     const presentRoot = join(base, 'skills')
     await mkdir(join(presentRoot, 'review'), { recursive: true })
     await writeFile(
@@ -82,7 +82,7 @@ describe.skipIf(process.platform === 'win32')('WSL skill discovery script round-
   })
 
   it('keeps only requested skills, by folder or frontmatter name', async () => {
-    const base = await mkdtemp(join(tmpdir(), 'orca-wsl-roundtrip-names-'))
+    const base = await mkdtemp(join(tmpdir(), 'epsilonkit-wsl-roundtrip-names-'))
     const write = async (folder: string, text: string): Promise<void> => {
       await mkdir(join(base, folder), { recursive: true })
       await writeFile(join(base, folder, 'SKILL.md'), text)
@@ -106,7 +106,7 @@ describe.skipIf(process.platform === 'win32')('WSL skill discovery script round-
 
   // GNU/busybox `stat -c` sizes the file; macOS stat has no -c.
   it.skipIf(process.platform !== 'linux')('reads plugin metadata under POSIX sh', async () => {
-    const base = await mkdtemp(join(tmpdir(), 'orca-wsl-roundtrip-plugins-'))
+    const base = await mkdtemp(join(tmpdir(), 'epsilonkit-wsl-roundtrip-plugins-'))
     const present = join(base, 'installed_plugins.json')
     await writeFile(present, '{"plugins":{}}')
     const paths = [present, join(base, 'settings.json')]

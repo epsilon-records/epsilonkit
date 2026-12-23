@@ -11,7 +11,7 @@ export function getPiAgentStatusPostQueueSourceLines(kind: PiAgentKind): string[
     'type HookPostQueue = { activePost: HookPost | null; pendingPost: HookPost | null; latestPost: HookPost | null; finalPosts: HookPost[]; orderedPosts?: HookPost[]; orderedBytes?: number; pluginToolHooksWanted?: boolean; drain?: () => void; finalRetryTimer: ReturnType<typeof setTimeout> | null; postRevision: number; retryTimer: ReturnType<typeof setTimeout> | null }',
     'let postQueue: HookPostQueue = { activePost: null, pendingPost: null, latestPost: null, finalPosts: [], orderedPosts: [], orderedBytes: 0, pluginToolHooksWanted: false, finalRetryTimer: null, postRevision: 0, retryTimer: null }',
     ...(kind === 'pi'
-      ? ['declare global { var __orcaPiStatusPostQueue: HookPostQueue | undefined }']
+      ? ['declare global { var __epsilonkitPiStatusPostQueue: HookPostQueue | undefined }']
       : []),
     'let postQueueInitialized = false',
     '',
@@ -149,7 +149,7 @@ export function getPiAgentStatusPostQueueSourceLines(kind: PiAgentKind): string[
     '      if (next.final) {',
     '        if (next.attempts >= 3) {',
     '          postQueue.finalPosts.shift()',
-    "          console.warn('[orca-pi-status] hook delivery failed after retries:', next.hookEventName)",
+    "          console.warn('[epsilonkit-pi-status] hook delivery failed after retries:', next.hookEventName)",
     '          return',
     '        }',
     '        postQueue.finalRetryTimer = setTimeout(() => {',
@@ -165,7 +165,7 @@ export function getPiAgentStatusPostQueueSourceLines(kind: PiAgentKind): string[
     '      if (!mustRetryOrdered && next.revision !== postQueue.postRevision) return',
     '      if (next.fromOrdered && !mustRetryOrdered) return',
     '      if (next.attempts >= 3) {',
-    "        console.warn('[orca-pi-status] hook delivery failed after retries:', next.hookEventName)",
+    "        console.warn('[epsilonkit-pi-status] hook delivery failed after retries:', next.hookEventName)",
     '        return',
     '      }',
     '      const delay = 250 * 2 ** next.attempts++',
@@ -199,7 +199,7 @@ export function getPiAgentStatusPostQueueSourceLines(kind: PiAgentKind): string[
     ...(kind === 'pi'
       ? [
           // Reloaded registrations and old continuations must share one serialized queue.
-          '    postQueue = globalThis.__orcaPiStatusPostQueue ??= postQueue',
+          '    postQueue = globalThis.__epsilonkitPiStatusPostQueue ??= postQueue',
           "    const adoptedLegacyActivePost = postQueue.activePost !== null && typeof postQueue.drain !== 'function'",
           '    postQueue.orderedPosts ??= []',
           '    postQueue.orderedBytes ??= 0',

@@ -18,7 +18,7 @@ import { larkConversationExternalId, larkReplyAccount } from './lark-message-tex
 import { LarkStateStore } from './lark-state-store'
 
 const APP_SCOUT = 'cli_a1b2c3d4e5f60001'
-const SECRET_STORE_SLOT = Symbol.for('orca.host.secretStore')
+const SECRET_STORE_SLOT = Symbol.for('epsilonkit.host.secretStore')
 
 describe('LarkHostService in-place status card updates against FakeLarkServer', () => {
   const dirs: string[] = []
@@ -284,7 +284,7 @@ describe('LarkHostService in-place status card updates against FakeLarkServer', 
         msgId: 'om_dm_err',
         outcome: 'failed' as const,
         expectedFold: 'Failed · 10s',
-        expectedText: 'The agent on Orca stopped before it answered. Send again to retry.',
+        expectedText: 'The agent on EpsilonKit stopped before it answered. Send again to retry.',
         postsNew: true
       },
       {
@@ -318,7 +318,7 @@ describe('LarkHostService in-place status card updates against FakeLarkServer', 
       } else {
         expect(server.ops.filter((op) => op.kind === 'send')).toHaveLength(sendsBefore)
         expect(patched.content).toContain(item.expectedText)
-        expect(patched.content).not.toContain('Stopped on Orca.')
+        expect(patched.content).not.toContain('Stopped on EpsilonKit.')
       }
     }
 

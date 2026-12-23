@@ -45,13 +45,13 @@ function getManagedScript(target: 'local' | 'posix' = 'local'): string {
     return [
       '@echo off',
       'setlocal DisableDelayedExpansion',
-      // Refresh endpoint credentials for PTYs surviving an Orca restart.
+      // Refresh endpoint credentials for PTYs surviving an EpsilonKit restart.
       WINDOWS_HOOK_ENDPOINT_LOAD_COMMAND,
-      // Guard before reading: abandoned Windows stdin can hang forever outside Orca (#11549).
+      // Guard before reading: abandoned Windows stdin can hang forever outside EpsilonKit (#11549).
       ...buildWindowsHookEnvironmentGuardLines(),
       // Drain pre_tool input before POST so jcode cannot block writing a payload larger than the pipe.
       `if "%JCODE_HOOK_EVENT%"=="pre_tool" ${WINDOWS_HOOK_STDIN_DRAIN_COMMAND}`,
-      `set "ORCA_JCODE_PAYLOAD_FILE=%TEMP%\\orca-jcode-hook-%RANDOM%%RANDOM%.json"`,
+      `set "ORCA_JCODE_PAYLOAD_FILE=%TEMP%\\epsilonkit-jcode-hook-%RANDOM%%RANDOM%.json"`,
       // Delayed expansion keeps JSON quotes and & out of cmd parsing.
       'setlocal EnableDelayedExpansion',
       `>"${payloadFile}" echo(!JCODE_HOOK_PAYLOAD!`,
@@ -82,14 +82,14 @@ function getManagedScript(target: 'local' | 'posix' = 'local'): string {
     'fi',
     // Forward jcode's JSON payload verbatim; rebuilding arbitrary text in shell is unsafe.
     'payload="$JCODE_HOOK_PAYLOAD"',
-    'orca_post_jcode_event() {',
+    'epsilonkit_post_jcode_event() {',
     ...buildPosixAgentHookPostCommand('jcode').map((line) => `  ${line}`),
     '}',
     // Detach the observer POST: jcode waits for gate stderr EOF before releasing the tool.
     'if [ "$JCODE_HOOK_EVENT" = pre_tool ]; then',
-    '  orca_post_jcode_event >/dev/null 2>&1 &',
+    '  epsilonkit_post_jcode_event >/dev/null 2>&1 &',
     'else',
-    '  orca_post_jcode_event >/dev/null 2>&1 || :',
+    '  epsilonkit_post_jcode_event >/dev/null 2>&1 || :',
     'fi',
     'exit 0',
     ''
@@ -128,7 +128,7 @@ export class JcodeHookService {
       } else if (typeof value === 'string') {
         userOwned.push(event)
       } else {
-        // Install appends Orca to user arrays, so they count as missing rather than user-owned.
+        // Install appends EpsilonKit to user arrays, so they count as missing rather than user-owned.
         missing.push(event)
       }
     }

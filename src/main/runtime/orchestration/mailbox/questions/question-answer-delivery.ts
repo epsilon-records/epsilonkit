@@ -1,4 +1,4 @@
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { EpsilonKitRuntimeService } from '../../../epsilonkit-runtime'
 import { OrchestrationError } from '../../orchestration-error'
 
 type QuestionState = {
@@ -24,7 +24,7 @@ function questionAnswerWaitHandle(question: { dispatch_id: string; message_id: s
  *  True when a waiter took it: the ask, or a `check --wait` on the Dispatch mailbox. */
 export function deliverQuestionAnswer(
   runtime: Pick<
-    OrcaRuntimeService,
+    EpsilonKitRuntimeService,
     'notifyMessageWaiters' | 'notifyMessageArrived' | 'hasMessageWaiterFor'
   >,
   question: { message_id: string; dispatch_id: string }
@@ -38,7 +38,7 @@ export function deliverQuestionAnswer(
   return dispatchWaiting
 }
 
-const ASKED_QUESTION_NEXT = 'End your turn; Orca wakes you with the answer.'
+const ASKED_QUESTION_NEXT = 'End your turn; EpsilonKit wakes you with the answer.'
 
 /** The question is recorded and stays pending; its answer arrives as Dispatch mail. */
 export function askedQuestionReceipt(
@@ -62,7 +62,7 @@ export function askedQuestionReceipt(
 /** The older waiting form of ask, kept for callers that still wait (older CLIs, --wait, --resume). */
 export async function waitForQuestionAnswer(args: {
   runtime: Pick<
-    OrcaRuntimeService,
+    EpsilonKitRuntimeService,
     'waitForMessage' | 'getOrchestrationDb' | 'notifyMessageArrived'
   >
   questionId: string
@@ -111,7 +111,7 @@ export async function waitForQuestionAnswer(args: {
       if (current.answer_message_id) {
         args.runtime
           .getOrchestrationDb()
-          .markAsReadAndDelivered([current.answer_message_id], { kind: 'orca' })
+          .markAsReadAndDelivered([current.answer_message_id], { kind: 'epsilonkit' })
       }
       return {
         answer: current.answer_body,
@@ -128,7 +128,7 @@ export async function waitForQuestionAnswer(args: {
     // for a late answer.
     const notice = current.told ? unreadNotice(args.runtime, current) : undefined
     if (current.told && notice) {
-      args.runtime.getOrchestrationDb().markAsReadAndDelivered([notice.id], { kind: 'orca' })
+      args.runtime.getOrchestrationDb().markAsReadAndDelivered([notice.id], { kind: 'epsilonkit' })
       return {
         ...unanswered,
         notice: notice.body,
@@ -152,7 +152,7 @@ export async function waitForQuestionAnswer(args: {
 
 /** The unread notice telling this question's worker it went unanswered. */
 function unreadNotice(
-  runtime: Pick<OrcaRuntimeService, 'getOrchestrationDb'>,
+  runtime: Pick<EpsilonKitRuntimeService, 'getOrchestrationDb'>,
   question: QuestionState
 ): { id: string; body: string } | undefined {
   const row = runtime

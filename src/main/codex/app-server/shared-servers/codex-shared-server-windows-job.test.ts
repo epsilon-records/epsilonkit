@@ -52,7 +52,7 @@ vi.mock('../codex-app-server-relay', async (original) => {
 
 /** A minimal Node child that writes its PID and answers Codex's initialize handshake over stdio. */
 function fakeCodexLaunch() {
-  const dir = mkdtempSync(join(tmpdir(), 'orca-codex-win-job-'))
+  const dir = mkdtempSync(join(tmpdir(), 'epsilonkit-codex-win-job-'))
   tempDirs.push(dir)
   const pidFile = join(dir, 'pid')
   const script = [

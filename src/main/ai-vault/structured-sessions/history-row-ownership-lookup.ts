@@ -4,16 +4,16 @@ import {
   type StructuredAgentSessionHistory
 } from '../../native-chat/conversation-adoption/structured-agent-cli-conversations'
 import type { StructuredAgentRuntimeMetadata } from '../../runtime/agent-session/installation/structured-agent-runtime-registration-types'
-import { ORCA_CLI_BASENAME } from '../../../shared/cli/orca-cli-invocations'
+import { ORCA_CLI_BASENAME } from '../../../shared/cli/eki-cli-invocations'
 import { commandName, commandProgramIndex, shellCommands } from './shell-command-words'
 import type { StructuredAgentId } from '../../../shared/agent-session/lifecycle/provider-handles/agent-session-provider-handle'
 import { parseWslUncPath } from '../../../shared/file-access/wsl-paths'
 import type { AgentSessionConversationView } from '../../../shared/agent-session/lifecycle/leases/agent-session-conversation-view'
 import { isCursorAcpSessionStorePath } from '../../../shared/ai-vault/session-display/cursor-acp-session-path'
 import {
-  isOrcaJournalSessionPath,
-  splitOrcaJournalSessionPath
-} from '../../../shared/ai-vault/session-display/orca-journal-session-path'
+  isEpsilonKitJournalSessionPath,
+  splitEpsilonKitJournalSessionPath
+} from '../../../shared/ai-vault/session-display/epsilonkit-journal-session-path'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../shared/execution-host/execution-host'
 import { agentArgTerminatorIndex } from '../../../shared/agent-session/options/launch/agent-session-option-agent-args'
 import type { AgentSessionConversationKeys } from '../../runtime/agent-session/records/agent-session-conversation-key-index'
@@ -55,9 +55,9 @@ export function historyRowOwnershipLookup():
     return byKey
   }
   return (row) => {
-    const journal = row.filePath ? splitOrcaJournalSessionPath(row.filePath) : null
+    const journal = row.filePath ? splitEpsilonKitJournalSessionPath(row.filePath) : null
     if (journal) {
-      const view = store.getConversation(journal.orcaSessionId)
+      const view = store.getConversation(journal.epsilonkitSessionId)
       return view && view.location.executionHostId === LOCAL_EXECUTION_HOST_ID
         ? journalConversationOwnership(view, row.sessionId)
         : null
@@ -75,7 +75,7 @@ export function historyRowOwnershipLookup():
     if (matched || row.filePath) {
       return matched
     }
-    // Redacted search rows without a filePath may carry an Orca sessionId when no provider handle exists yet.
+    // Redacted search rows without a filePath may carry an EpsilonKit sessionId when no provider handle exists yet.
     const direct = store.getConversation(row.sessionId)
     return direct &&
       direct.location.executionHostId === LOCAL_EXECUTION_HOST_ID &&
@@ -119,7 +119,7 @@ function chatRowPriority(
   if (filePath && isCursorAcpSessionStorePath(filePath)) {
     return 1
   }
-  if (filePath && isOrcaJournalSessionPath(filePath)) {
+  if (filePath && isEpsilonKitJournalSessionPath(filePath)) {
     return 2
   }
   return 3
@@ -153,7 +153,7 @@ function journalConversationOwnership(
   }
 }
 
-/** Whether a deleted chat held the row's conversation: Orca never lists or resumes it again. */
+/** Whether a deleted chat held the row's conversation: EpsilonKit never lists or resumes it again. */
 export function historyRowOfDeletedChat():
   | ((row: { agent: string; sessionId: string }) => boolean)
   | null {

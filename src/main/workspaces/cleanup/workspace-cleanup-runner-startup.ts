@@ -1,11 +1,11 @@
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { EpsilonKitRuntimeService } from '../../runtime/epsilonkit-runtime'
 import type { RuntimeStore } from '../../runtime/construction/runtime-store-contract'
 import { WorkspaceCleanupRunner } from './workspace-cleanup-runner'
 import { setWorkspaceCleanupRunner } from './workspace-cleanup-runner-registry'
 
-/** Starts the runner for the repos this process owns: desktop main for local/WSL, each orcad for its own. */
+/** Starts the runner for the repos this process owns: desktop main for local/WSL, each ekid for its own. */
 export function startWorkspaceCleanupRunner(
-  runtime: OrcaRuntimeService,
+  runtime: EpsilonKitRuntimeService,
   store: RuntimeStore,
   afterRuleLessStartup = false
 ): WorkspaceCleanupRunner | null {

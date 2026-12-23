@@ -1,4 +1,4 @@
-// `orca slack`: Slack registration on the shared chat-app CLI engine, keeping Slack extras local.
+// `eki slack`: Slack registration on the shared chat-app CLI engine, keeping Slack extras local.
 import type { CommandHandler, HandlerContext } from '../dispatch/dispatch'
 import { getPresentNonBlankStringFlag, getRequiredStringFlag } from '../arguments/flags'
 import { CORE_CHAT_VERBS, refSourceOf } from '../../shared/connectors/chat-app-registry'
@@ -15,7 +15,7 @@ import { formatActionResult, formatSlackFindLine } from './slack-action-format'
 import { slackReadRefusal } from './slack-read-refusal'
 
 const FIND_FORMS =
-  "Look a channel or person up with `orca slack find <#channel, link or @name>`, or search messages with `orca slack find --search '<words>' [--workspace <name>]`."
+  "Look a channel or person up with `eki slack find <#channel, link or @name>`, or search messages with `eki slack find --search '<words>' [--workspace <name>]`."
 
 export function refuseOtherSource(input: string | undefined): void {
   refuseWrongSource('slack', input)

@@ -104,7 +104,7 @@ describe('CodexRuntimeHomeService async polled home resolution', () => {
       }
     }
     expect(await service.prepareForCodexLaunchAsync(undefined, {}, { assertHome })).toBe(a)
-    expect(readFileSync(join(a, 'rules', '_orca-global-global.rules'), 'utf8')).toBe(
+    expect(readFileSync(join(a, 'rules', '_epsilonkit-global-global.rules'), 'utf8')).toBe(
       'synthetic-restriction'
     )
     expect(readFileSync(join(a, 'rules', 'default.rules'), 'utf8')).toBe('synthetic-local')
@@ -421,7 +421,7 @@ describe('CodexRuntimeHomeService async polled home resolution', () => {
         }
       )
     ).rejects.toSatisfy(isLaunchAccountFenced)
-    expect(existsSync(join(homeA, 'rules', '_orca-global-global.rules'))).toBe(false)
+    expect(existsSync(join(homeA, 'rules', '_epsilonkit-global-global.rules'))).toBe(false)
     store.updateSettings({ codexShareHistoryAcrossAccounts: false })
 
     // 2. Mid-await selection switch fences replay before writing to either home.
@@ -442,8 +442,8 @@ describe('CodexRuntimeHomeService async polled home resolution', () => {
         }
       )
     ).rejects.toSatisfy(isLaunchAccountFenced)
-    expect(existsSync(join(homeA, 'rules', '_orca-global-global.rules'))).toBe(false)
-    expect(existsSync(join(homeB, 'rules', '_orca-global-global.rules'))).toBe(false)
+    expect(existsSync(join(homeA, 'rules', '_epsilonkit-global-global.rules'))).toBe(false)
+    expect(existsSync(join(homeB, 'rules', '_epsilonkit-global-global.rules'))).toBe(false)
     store.updateSettings({
       activeCodexManagedAccountId: 'account-a',
       activeCodexManagedAccountIdsByRuntime: { host: 'account-a', wsl: {} }
@@ -467,7 +467,7 @@ describe('CodexRuntimeHomeService async polled home resolution', () => {
       )
     ).rejects.toSatisfy(isLaunchAccountFenced)
     expect(store.getSettings().activeCodexManagedAccountId).toBe('account-a')
-    expect(existsSync(join(homeA, 'rules', '_orca-global-global.rules'))).toBe(false)
+    expect(existsSync(join(homeA, 'rules', '_epsilonkit-global-global.rules'))).toBe(false)
     writeFileSync(markerA, savedMarker)
 
     // 4. Mid-await auth epoch bump fences replay before writing.
@@ -485,7 +485,7 @@ describe('CodexRuntimeHomeService async polled home resolution', () => {
         }
       )
     ).rejects.toSatisfy(isLaunchAccountFenced)
-    expect(existsSync(join(homeA, 'rules', '_orca-global-global.rules'))).toBe(false)
+    expect(existsSync(join(homeA, 'rules', '_epsilonkit-global-global.rules'))).toBe(false)
 
     // 5. Mid-await A -> null switch fences replay without falling through to system/mirror writes.
     const assertForDeselect = await makeAssertHome()
@@ -505,7 +505,7 @@ describe('CodexRuntimeHomeService async polled home resolution', () => {
         }
       )
     ).rejects.toSatisfy(isLaunchAccountFenced)
-    expect(existsSync(join(homeA, 'rules', '_orca-global-global.rules'))).toBe(false)
+    expect(existsSync(join(homeA, 'rules', '_epsilonkit-global-global.rules'))).toBe(false)
     store.updateSettings({
       activeCodexManagedAccountId: 'account-a',
       activeCodexManagedAccountIdsByRuntime: { host: 'account-a', wsl: {} }
@@ -529,7 +529,7 @@ describe('CodexRuntimeHomeService async polled home resolution', () => {
           )
         ).rejects.toThrow(/temporarily locked/i)
         expect(store.getSettings().activeCodexManagedAccountId).toBe('account-a')
-        expect(existsSync(join(homeA, 'rules', '_orca-global-global.rules'))).toBe(false)
+        expect(existsSync(join(homeA, 'rules', '_epsilonkit-global-global.rules'))).toBe(false)
       } finally {
         chmodSync(markerA, 0o600)
       }
@@ -547,7 +547,7 @@ describe('CodexRuntimeHomeService async polled home resolution', () => {
         }
       )
     ).resolves.toBe(homeA)
-    expect(readFileSync(join(homeA, 'rules', '_orca-global-global.rules'), 'utf8')).toBe(
+    expect(readFileSync(join(homeA, 'rules', '_epsilonkit-global-global.rules'), 'utf8')).toBe(
       'synthetic-rule'
     )
   })

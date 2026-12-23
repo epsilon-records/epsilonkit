@@ -1,14 +1,14 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { createDefaultLocalOrcaProfile } from '../../shared/orca-profiles/orca-profiles'
-import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../shared/orca-profiles/orca-cloud-team-policy'
+import { createDefaultLocalEpsilonKitProfile } from '../../shared/epsilonkit-profiles/epsilonkit-profiles'
+import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../shared/epsilonkit-profiles/epsilonkit-cloud-team-policy'
 import {
   initializeActiveTeamProfile,
   observeActiveTeamSession
-} from '../orca-profiles/cloud-auth/active-team-capabilities'
+} from '../epsilonkit-profiles/cloud-auth/active-team-capabilities'
 import { AgentAwakeService } from './agent-awake-service'
 import { isKeepAwakeBlockedByTeam } from './keep-awake-team-policy'
 
-const ROOT = '/orca-keep-awake-policy-test'
+const ROOT = '/epsilonkit-keep-awake-policy-test'
 
 function setTeamKeepAwakeFlag(allowed: boolean | undefined): void {
   const cloud = {
@@ -18,7 +18,7 @@ function setTeamKeepAwakeFlag(allowed: boolean | undefined): void {
     linkedAt: 1,
     activeOrgId: 'org_1'
   }
-  const profile = { ...createDefaultLocalOrcaProfile(1), cloud }
+  const profile = { ...createDefaultLocalEpsilonKitProfile(1), cloud }
   const finish = initializeActiveTeamProfile(ROOT, profile)
   finish({
     accessToken: 'access',
@@ -37,7 +37,7 @@ function setTeamKeepAwakeFlag(allowed: boolean | undefined): void {
 }
 
 afterEach(() => {
-  const profile = createDefaultLocalOrcaProfile(1)
+  const profile = createDefaultLocalEpsilonKitProfile(1)
   initializeActiveTeamProfile(ROOT, profile)(undefined)
   observeActiveTeamSession(ROOT, profile.id, undefined)
 })

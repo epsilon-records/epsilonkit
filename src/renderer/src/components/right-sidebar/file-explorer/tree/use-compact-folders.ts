@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-const COMPACT_FOLDERS_KEY = 'orca.explorer.compactFolders'
+const COMPACT_FOLDERS_KEY = 'epsilonkit.explorer.compactFolders'
 
 function readCompactFolders(): boolean {
   try {

@@ -88,7 +88,7 @@ impl App {
                 "chat".into(),
                 op.into(),
                 "--session".into(),
-                label(&self.chats[self.index]["orcaSessionId"]),
+                label(&self.chats[self.index]["epsilonkitSessionId"]),
             ];
             if op == "decide" {
                 let Mode::Review {
@@ -108,7 +108,7 @@ impl App {
             let Some(id) = self
                 .chats
                 .get(self.index)
-                .and_then(|c| c["orcaSessionId"].as_str())
+                .and_then(|c| c["epsilonkitSessionId"].as_str())
             else {
                 return;
             };
@@ -161,18 +161,18 @@ impl App {
                 let old = self
                     .chats
                     .get(self.index)
-                    .map(|c| c["orcaSessionId"].clone());
+                    .map(|c| c["epsilonkitSessionId"].clone());
                 self.chats = data["agents"]
                     .as_array()
                     .into_iter()
                     .flatten()
-                    .filter(|c| c["kind"] == "chat" && c["orcaSessionId"].is_string())
+                    .filter(|c| c["kind"] == "chat" && c["epsilonkitSessionId"].is_string())
                     .cloned()
                     .collect();
                 self.index = self
                     .chats
                     .iter()
-                    .position(|c| Some(&c["orcaSessionId"]) == old.as_ref())
+                    .position(|c| Some(&c["epsilonkitSessionId"]) == old.as_ref())
                     .unwrap_or(0);
                 self.entries.clear();
                 if self.chats.is_empty() {

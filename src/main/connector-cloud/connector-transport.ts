@@ -3,7 +3,7 @@ import { CONNECT_ACCOUNT_CHANGED } from '../../shared/connectors/connector-cloud
 import { RemoteRuntimeClientError } from '../../shared/remote-runtime/remote-runtime-client-error'
 import type { RuntimeRequestGuard } from '../../shared/remote-runtime/rpc/runtime-rpc-envelope'
 import { mainSessionFetch } from '../network/main-session-fetch'
-import { getActiveOrcaSessionAccount } from '../orca-profiles/cloud-auth/active-team-capabilities'
+import { getActiveEpsilonKitSessionAccount } from '../epsilonkit-profiles/cloud-auth/active-team-capabilities'
 import { isBackgroundRefreshSuspended } from '../power/system-power-lifecycle'
 import {
   requestConnector,
@@ -23,7 +23,7 @@ export type ConnectorToken = {
   wakeToken?: { token: string; expiresAt: number } | undefined
 }
 
-/** Asks Orca's auth service for a short-lived connector token as this machine's signed-in account. */
+/** Asks EpsilonKit's auth service for a short-lived connector token as this machine's signed-in account. */
 /** A wake token; `none` when the auth service issues none, `failed` when no mint succeeded just now. */
 export type ConnectorWakeTokenResult = { token: string } | 'none' | 'failed'
 
@@ -61,7 +61,7 @@ export function connectorSessionMatches(
   connectorAccount: string | null | undefined
 ): boolean {
   return (
-    connectorAccount === expectedAccountId && getActiveOrcaSessionAccount() === expectedAccountId
+    connectorAccount === expectedAccountId && getActiveEpsilonKitSessionAccount() === expectedAccountId
   )
 }
 
@@ -74,7 +74,7 @@ export function guardPairedSlackSetupDispatch(
     if (!connectorSessionMatches(expectedAccountId, readDesktopConnectorAccount())) {
       throw new RemoteRuntimeClientError(
         CONNECT_ACCOUNT_CHANGED,
-        'The desktop Orca account changed before Slack setup was sent.'
+        'The desktop EpsilonKit account changed before Slack setup was sent.'
       )
     }
   }

@@ -63,7 +63,7 @@ export function installMainWindowShortcutRouting(args: {
     if (dispatch === 'consume') {
       return true
     }
-    // Why here: a plugin's key replaces only what Orca would run.
+    // Why here: a plugin's key replaces only what EpsilonKit would run.
     if (
       claimChordForPlugin({
         action,
@@ -78,7 +78,7 @@ export function installMainWindowShortcutRouting(args: {
     }
     if (
       focusedShortcutContext.context === 'terminal' &&
-      focusedShortcutContext.terminalShortcutPolicy === 'orca-first' &&
+      focusedShortcutContext.terminalShortcutPolicy === 'epsilonkit-first' &&
       windowShortcutActionCapturesTerminal(action)
     ) {
       mainWindow.webContents.send('ui:terminalShortcutCaptured', {
@@ -121,7 +121,7 @@ export function installMainWindowShortcutRouting(args: {
     }
 
     if (isMacAppPasteInput(input)) {
-      // Chat/terminal panes are not native editable controls; route Cmd+V through Orca paste ownership.
+      // Chat/terminal panes are not native editable controls; route Cmd+V through EpsilonKit paste ownership.
       event.preventDefault()
       sendAppMenuPasteRequest(mainWindow.webContents)
       return

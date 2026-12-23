@@ -11,9 +11,9 @@ import { CLI_CONVERSATION_ADOPTING_AGENTS } from '../../../../shared/agent-sessi
 import { recordConversationKey } from '../../../native-chat/conversation-adoption/structured-conversation-key'
 import type { StructuredAgentCliSourceRoute } from '../../../native-chat/conversation-adoption/structured-agent-cli-source'
 import type { OrchestrationDb } from '../../orchestration/db/orchestration-db'
-import { OrcaRuntimeWithGetWorktreePs } from '../../workspaces/process-listing/workspace-process-listing'
+import { EpsilonKitRuntimeWithGetWorktreePs } from '../../workspaces/process-listing/workspace-process-listing'
 
-export abstract class OrcaRuntimeWithStructuredSessionCliWriterHost extends OrcaRuntimeWithGetWorktreePs {
+export abstract class EpsilonKitRuntimeWithStructuredSessionCliWriterHost extends EpsilonKitRuntimeWithGetWorktreePs {
   getStructuredAgentCliSourceRoute(source: {
     workspaceId: string
     paneKey: string
@@ -109,7 +109,7 @@ export abstract class OrcaRuntimeWithStructuredSessionCliWriterHost extends Orca
     sourcePaneKey?: string
   ): Promise<void> {
     let readContext:
-      | ReturnType<OrcaRuntimeWithGetWorktreePs['createTerminalIdentityReadContext']>
+      | ReturnType<EpsilonKitRuntimeWithGetWorktreePs['createTerminalIdentityReadContext']>
       | undefined
     const terminalIdentityContext = () => (readContext ??= this.createTerminalIdentityReadContext())
     await assertCliConversationWritersExited(
@@ -146,7 +146,7 @@ export abstract class OrcaRuntimeWithStructuredSessionCliWriterHost extends Orca
   private paneHasActiveWorkerDispatch(
     db: OrchestrationDb,
     paneKey: string,
-    context: ReturnType<OrcaRuntimeWithGetWorktreePs['createTerminalIdentityReadContext']>
+    context: ReturnType<EpsilonKitRuntimeWithGetWorktreePs['createTerminalIdentityReadContext']>
   ): boolean {
     try {
       const pty = this.getPtyRecordForPaneKey(paneKey, context)

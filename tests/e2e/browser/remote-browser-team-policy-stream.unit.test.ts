@@ -33,14 +33,14 @@ import { BROWSER_CORE_METHODS } from '../../../src/main/runtime/rpc/methods/brow
 import { BROWSER_SCREENCAST_METHODS } from '../../../src/main/runtime/rpc/methods/browser/browser-screencast'
 import { STATUS_METHODS } from '../../../src/main/runtime/rpc/methods/host-management/status'
 import { LOCAL_CLI_RPC_CALLER } from '../../../src/main/runtime/rpc/callers/rpc-caller-identity'
-import type { OrcaRuntimeService } from '../../../src/main/runtime/orca-runtime'
+import type { EpsilonKitRuntimeService } from '../../../src/main/runtime/epsilonkit-runtime'
 import { BrowserError } from '../../../src/main/browser/browser-error'
 import {
   initializeActiveTeamProfile,
   observeActiveTeamSession
-} from '../../../src/main/orca-profiles/cloud-auth/active-team-capabilities'
-import { createDefaultLocalOrcaProfile } from '../../../src/shared/orca-profiles/orca-profiles'
-import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../src/shared/orca-profiles/orca-cloud-team-policy'
+} from '../../../src/main/epsilonkit-profiles/cloud-auth/active-team-capabilities'
+import { createDefaultLocalEpsilonKitProfile } from '../../../src/shared/epsilonkit-profiles/epsilonkit-profiles'
+import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../src/shared/epsilonkit-profiles/epsilonkit-cloud-team-policy'
 import { CLI_AGENT_CALLER_CLIENT_CAPABILITY } from '../../../src/shared/remote-runtime/cli-agent-caller-capability'
 import { ELECTRON_REMOTE_RUNTIME_CLIENT_CAPABILITIES } from '../../../src/shared/remote-runtime/protocol/electron-remote-runtime-client-capabilities'
 import { WEB_RUNTIME_CLIENT_CAPABILITIES } from '../../../src/shared/remote-runtime/protocol/web-runtime-client-capabilities'
@@ -82,11 +82,11 @@ const AGENT_ON_PAIRING: Transport = {
   ]
 }
 const LOCAL_CLI: Transport = { caller: LOCAL_CLI_RPC_CALLER }
-// No declared client and no device: the runtime socket's default, the local orca CLI.
+// No declared client and no device: the runtime socket's default, the local epsilonkit CLI.
 const UNDECLARED_LOCAL: Transport = {}
 const SAVED_PAGE = 'host-saved-page'
 
-const TEAM_ROOT = '/orca-browser-stream-policy-test'
+const TEAM_ROOT = '/epsilonkit-browser-stream-policy-test'
 function setTeamBrowserUse(allowed: boolean | undefined): void {
   const cloud = {
     userId: 'user_fixture',
@@ -96,7 +96,7 @@ function setTeamBrowserUse(allowed: boolean | undefined): void {
     activeOrgId: 'org_fixture'
   }
   const finish = initializeActiveTeamProfile(TEAM_ROOT, {
-    ...createDefaultLocalOrcaProfile(1),
+    ...createDefaultLocalEpsilonKitProfile(1),
     cloud
   })
   finish({
@@ -188,7 +188,7 @@ function createHost(options: { advertiseScreencast?: boolean; tabShowError?: Err
   const viewerMethods = new Set(['browser.tabShow', 'browser.tabCreate', 'browser.tabClose'])
   const dispatcher = new RpcDispatcher({
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the status, tab and screencast handlers read only the runtime members above.
-    runtime: runtime as unknown as OrcaRuntimeService,
+    runtime: runtime as unknown as EpsilonKitRuntimeService,
     methods: [
       ...STATUS_METHODS,
       ...BROWSER_CORE_METHODS.filter((method) => viewerMethods.has(method.name)),
@@ -297,7 +297,7 @@ afterEach(async () => {
   } catch (error) {
     errors.push(error)
   } finally {
-    const profile = createDefaultLocalOrcaProfile(1)
+    const profile = createDefaultLocalEpsilonKitProfile(1)
     initializeActiveTeamProfile(TEAM_ROOT, profile)(undefined)
     observeActiveTeamSession(TEAM_ROOT, profile.id, undefined)
   }

@@ -9,7 +9,7 @@ import {
   ORCA_APP_ID,
   parseLocalBuildCompatibility,
   type LocalBuildCompatibility
-} from '../../shared/remote-runtime/orcad-distribution/local-build-compatibility'
+} from '../../shared/remote-runtime/ekid-distribution/local-build-compatibility'
 import { isValidAppVersion } from '../../shared/app-lifecycle/identity/app-version'
 
 const MAX_MANIFEST_BYTES = 256 * 1024
@@ -115,7 +115,7 @@ function extractCompatibility(zipFile: FileHandle): Promise<string> {
   return new Promise((resolve, reject) => {
     const child = spawn(
       '/usr/bin/unzip',
-      ['-p', '/dev/fd/3', `Orca.app/Contents/Resources/${LOCAL_BUILD_COMPATIBILITY_FILENAME}`],
+      ['-p', '/dev/fd/3', `EpsilonKit.app/Contents/Resources/${LOCAL_BUILD_COMPATIBILITY_FILENAME}`],
       { stdio: ['ignore', 'pipe', 'ignore', zipFile.fd] }
     )
     const chunks: Buffer[] = []
@@ -251,7 +251,7 @@ export async function loadLocalBuildCandidate(
     .filter((entry) => entry.compatibility.architecture === architecture)
   if (matching.length !== 1) {
     await Promise.all(validated.map((entry) => entry.file.close()))
-    throw new Error(`The manifest must contain exactly one ${architecture} Orca ZIP.`)
+    throw new Error(`The manifest must contain exactly one ${architecture} EpsilonKit ZIP.`)
   }
   const target = matching[0]
   await Promise.all(

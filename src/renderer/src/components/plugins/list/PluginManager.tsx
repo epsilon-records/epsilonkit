@@ -42,7 +42,7 @@ import {
   type PluginListFilter
 } from './plugin-list-filter'
 import { PluginDetailPage } from '../page/PluginDetailPage'
-import { useOrcaVersion, type PluginPageNavigation } from '../state/use-plugin-page-navigation'
+import { useEpsilonKitVersion, type PluginPageNavigation } from '../state/use-plugin-page-navigation'
 import type { PluginLogsState } from '../state/use-plugin-logs'
 
 function resultCountLabel(count: number, t: Translate = translate): string {
@@ -125,12 +125,12 @@ export function PluginManager({
     isFromInstallLink
   })
   const prefetch = usePluginHoverPrefetch(catalog.fetchPreview)
-  const orcaVersion = useOrcaVersion()
+  const epsilonkitVersion = useEpsilonKitVersion()
   const entries = usePluginManagerEntries(
     plugins,
     catalog.listings,
     catalog.sources,
-    orcaVersion,
+    epsilonkitVersion,
     t
   )
   const allEntries = [...entries.installed, ...entries.available]
@@ -164,7 +164,7 @@ export function PluginManager({
     install,
     prefetch,
     openEntry,
-    orcaVersion,
+    epsilonkitVersion,
     refreshing: catalog.refreshBusy,
     installedHandlers: rowHandlers,
     busyPluginKeys
@@ -268,7 +268,7 @@ export function PluginManager({
         key={updateDialog.opens}
         open={updateDialog.entries !== null}
         entries={updateDialog.entries ?? []}
-        orcaVersion={orcaVersion}
+        epsilonkitVersion={epsilonkitVersion}
         onClose={updateDialog.close}
         onUpdated={onInstalled}
       />
@@ -300,7 +300,7 @@ export function PluginManager({
           key={openedEntry.pluginKey}
           entry={openedEntry}
           busy={busyPluginKeys.has(openedEntry.pluginKey)}
-          orcaVersion={orcaVersion}
+          epsilonkitVersion={epsilonkitVersion}
           logsState={logsByPlugin[openedEntry.pluginKey]}
           handlers={rowHandlers}
           fetchPreview={catalog.fetchPreview}
@@ -383,7 +383,7 @@ export function PluginManager({
             {!narrowed && !browse.highlight && !catalog.loading && installedReady ? (
               <PluginCatalogHighlights
                 entries={allEntries}
-                orcaVersion={orcaVersion}
+                epsilonkitVersion={epsilonkitVersion}
                 cardHandlers={cardHandlers}
                 onSeeAll={browse.seeAll}
                 onSeeThemes={browse.seeThemes}

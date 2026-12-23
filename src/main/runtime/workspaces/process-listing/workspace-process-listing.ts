@@ -2,7 +2,7 @@ import { recoverStructuredSessionQuestions } from '../../agent-session/lifecycle
 import type { ExecutionHostId } from '../../../../shared/execution-host/execution-host'
 import type { StructuredAgentSessionHostRequest } from '../../agent-session/installation/structured-agent-session-runtime'
 import { backfillInstalledBotBackgroundChats } from '../../../bots/bot-background-chat-backfill'
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { EpsilonKitRuntimeService } from '../../epsilonkit-runtime'
 import { getRepoHostIdentityForParts } from '../../../../shared/repository/repo-host-identity'
 import { createRepoRowExecutionHostLookup } from '../../../../shared/execution-host/worktree-execution-host-resolution'
 import { resolveWorktreeHostRouting } from '../catalog/worktree-launch-host-repo'
@@ -29,7 +29,7 @@ import type { RuntimeWorktreeScanResult } from '../catalog/repo-worktree-resolut
 import { loadWorktreePsHelpers, worktreePsView } from './worktree-ps-viewer'
 import { structuredHostBotChatSweeps } from './structured-host-bot-chat-sweeps'
 
-export abstract class OrcaRuntimeWithGetWorktreePs extends RuntimeChatWorkerEvents {
+export abstract class EpsilonKitRuntimeWithGetWorktreePs extends RuntimeChatWorkerEvents {
   protected readonly workerAutoReleaseActivity = new WorkerAutoReleaseActivity(
     () => this._orchestrationDb
   )
@@ -321,8 +321,8 @@ export abstract class OrcaRuntimeWithGetWorktreePs extends RuntimeChatWorkerEven
         // Gives installed bots' older background chats their rows once the chat host is up.
         backfillBotBackgroundChats: () =>
           backfillInstalledBotBackgroundChats(() => this.wiredBots()),
-        // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: OrcaRuntimeService is the concrete subclass of OrcaRuntimeWithGetWorktreePs.
-        ...structuredHostBotChatSweeps(this as unknown as OrcaRuntimeService),
+        // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: EpsilonKitRuntimeService is the concrete subclass of EpsilonKitRuntimeWithGetWorktreePs.
+        ...structuredHostBotChatSweeps(this as unknown as EpsilonKitRuntimeService),
         redriveRestoredStructuredMail: () => this.redriveRestoredStructuredMail()
       },
       request

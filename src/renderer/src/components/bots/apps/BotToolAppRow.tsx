@@ -1,4 +1,4 @@
-// An app the bot has as a tool, as a row of its connectors. Orca holds the sign-in of an app added
+// An app the bot has as a tool, as a row of its connectors. EpsilonKit holds the sign-in of an app added
 // now, whichever agent the bot runs; an older one's is held by the bot's agent's CLI.
 import React, { useContext, useState } from 'react'
 import { Pencil } from 'lucide-react'
@@ -84,7 +84,7 @@ export function BotToolAppRow({
   const { started } = signInAction
   const keyFix = useBotToolKeyFix(tool, busy)
   const problemText = botToolProblemText(problem, t)
-  // Orca's own sentence is the row's line; the mono body is for host text only.
+  // EpsilonKit's own sentence is the row's line; the mono body is for host text only.
   const reasonLine =
     problem?.kind === 'failed' && botToolProblemOwnWords(problem) ? problemText : undefined
   const signInPicker =
@@ -194,7 +194,7 @@ export function BotToolAppRow({
                 {
                   label: t('bots.toolApp.signInLabel', 'Sign-in'),
                   value: owned
-                    ? t('bots.toolApp.signInOrca', 'Works with Claude and Codex')
+                    ? t('bots.toolApp.signInEpsilonKit', 'Works with Claude and Codex')
                     : problem?.kind === 'sign-in'
                       ? t('bots.toolApp.signInMissing', '{{agent}} isn’t signed in', {
                           agent: botAgentLabel(bot.agent)

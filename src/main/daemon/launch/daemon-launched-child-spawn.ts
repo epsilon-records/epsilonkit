@@ -17,9 +17,9 @@ import {
   resolveDesktopBunAotRuntimePath
 } from '../../../shared/runtime/desktop-bun-aot-runtime'
 import {
-  buildOrcaInternalChildArgs,
-  resolveOrcaInternalChildName
-} from '../../../shared/runtime/orcad-internal-child'
+  buildEpsilonKitInternalChildArgs,
+  resolveEpsilonKitInternalChildName
+} from '../../../shared/runtime/ekid-internal-child'
 import { removeChromiumDisabledSessionBus } from '../../pty/shell-startup/chromium-session-bus-env'
 import { hostMallocTunablesDaemonEnv } from '../../memory/host-malloc-tunables'
 import {
@@ -78,7 +78,7 @@ export type DaemonChildSpawnOptions = {
   startupTimeoutMs?: number
   /** Linux: the helper that execs the outermost command with only stdio and the IPC fd. */
   fdClosingExec?: string
-  /** Resolved `orca-terminal-host` path passed to external Bun AOT daemons (which lack Electron's resourcesPath). */
+  /** Resolved `epsilonkit-terminal-host` path passed to external Bun AOT daemons (which lack Electron's resourcesPath). */
   rustPtyHostBin?: string
   /** Windows: durable userData copy of a bundled Bun AOT binary, outside the NSIS install directory. */
   relocatedAotRuntimePath?: string
@@ -138,7 +138,7 @@ export async function resolveAotDaemonRustPtyHostBin(
       dirname(relocatedExecPath),
       'resources',
       'bin',
-      'orca-terminal-host.exe'
+      'epsilonkit-terminal-host.exe'
     )
     try {
       await access(relocatedBin)
@@ -198,7 +198,7 @@ export function usesBunAotForDaemonChild(
     (isBunAotExecutable() || desktopAotRuntime !== null) &&
     !options.appImage &&
     !options.extractedGeneration &&
-    resolveOrcaInternalChildName(options.forkEntryPath) !== null
+    resolveEpsilonKitInternalChildName(options.forkEntryPath) !== null
   )
 }
 
@@ -220,7 +220,7 @@ export function spawnDaemonChildProcess(
   const desktopAotRuntime = resolveEffectiveDesktopAotDaemonRuntime(options)
   const internalChild =
     (isBunAotExecutable() || desktopAotRuntime !== null) && !appImage && !extractedGeneration
-      ? resolveOrcaInternalChildName(forkEntryPath)
+      ? resolveEpsilonKitInternalChildName(forkEntryPath)
       : null
   const daemonV8Flags = 'bun' in process.versions ? [] : [...DAEMON_V8_FLAGS]
   // Plain Node avoids Electron display initialization interfering with node-pty spawn-helper.
@@ -258,7 +258,7 @@ export function spawnDaemonChildProcess(
       ...childOptions,
       modulePath: forkEntryPath,
       args: scriptArgs,
-      // Keep the byte-identical Orca.exe outside the updater's kill zone.
+      // Keep the byte-identical EpsilonKit.exe outside the updater's kill zone.
       ...(relocatedExecPath ? { execPath: relocatedExecPath } : {}),
       execArgv: [...process.execArgv, ...daemonV8Flags],
       env: daemonEnv
@@ -278,7 +278,7 @@ export function spawnDaemonChildProcess(
       : internalChild
         ? {
             command: desktopAotRuntime ?? relocatedExecPath ?? process.execPath,
-            args: buildOrcaInternalChildArgs(internalChild, [...scriptArgs, ...scopeArgs]),
+            args: buildEpsilonKitInternalChildArgs(internalChild, [...scriptArgs, ...scopeArgs]),
             env: daemonEnv
           }
         : {

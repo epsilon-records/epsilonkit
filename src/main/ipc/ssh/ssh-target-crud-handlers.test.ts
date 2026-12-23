@@ -18,9 +18,9 @@ vi.mock('../../ssh/targets/ssh-target-registry', async (importOriginal) => ({
 vi.mock('../../ssh/host-server/ssh-host-server-status', () => ({
   clearSshHostServerStatus: vi.fn()
 }))
-vi.mock('../../managed-server/lifecycle/orcad-managed-tunnel', () => ({
-  closeOrcadManagedTunnel: vi.fn(async () => undefined),
-  closeOrcadManagedTunnelsForTarget: vi.fn(async () => undefined)
+vi.mock('../../managed-server/lifecycle/ekid-managed-tunnel', () => ({
+  closeEkidManagedTunnel: vi.fn(async () => undefined),
+  closeEkidManagedTunnelsForTarget: vi.fn(async () => undefined)
 }))
 vi.mock('./ssh-renderer-broadcast', () => ({ broadcastSshTargetRemoved: vi.fn() }))
 vi.mock('../../ssh/application/ssh-desktop-host', () => ({
@@ -33,8 +33,8 @@ vi.mock('../browser/desktop-browser-bridge-reconcile', () => ({
 vi.mock('../runtime-environments/catalog/runtime-environment-saved-ids', () => ({
   readSavedRuntimeEnvironmentIds: mocks.savedIds
 }))
-vi.mock('../../managed-server/lifecycle/orcad-managed-migration-status', () => ({
-  listPendingManagedOrcadMigrations: mocks.pendingMigrations
+vi.mock('../../managed-server/lifecycle/ekid-managed-migration-status', () => ({
+  listPendingManagedEkidMigrations: mocks.pendingMigrations
 }))
 vi.mock('../../../shared/app-lifecycle/app-environment', () => ({
   getAppEnvironment: () => ({ getPath: () => '/user-data' })
@@ -44,7 +44,7 @@ import { getRegisteredSshTargetMutations } from '../../ssh/targets/ssh-target-re
 import { registerSshTargetCrudHandlers } from './ssh-target-crud-handlers'
 import { runTargetLifecycle } from './ssh-target-lifecycle-queue'
 
-const MANAGED_HOST_REFUSAL = /Orca runs on this host/
+const MANAGED_HOST_REFUSAL = /EpsilonKit runs on this host/
 
 function seedClaimedTarget(environmentId: string): void {
   mocks.targets.set('ssh-1', {
@@ -53,8 +53,8 @@ function seedClaimedTarget(environmentId: string): void {
     host: 'box',
     port: 22,
     username: '',
-    orcadFence: { environmentId },
-    orcadProvisioning: { requestId: environmentId, name: 'box' }
+    ekidFence: { environmentId },
+    ekidProvisioning: { requestId: environmentId, name: 'box' }
   })
 }
 

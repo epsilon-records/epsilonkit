@@ -13,7 +13,7 @@ import { LarkHostService } from './lark-host-service'
 import { larkConversationExternalId, larkReplyAccount } from './lark-message-text'
 
 const APP_ID = 'cli_c1d2e3f4a5b60017'
-const SECRET_STORE_SLOT = Symbol.for('orca.host.secretStore')
+const SECRET_STORE_SLOT = Symbol.for('epsilonkit.host.secretStore')
 
 type RecordedDelivery = {
   externalId: string

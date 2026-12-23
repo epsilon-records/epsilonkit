@@ -1,5 +1,5 @@
 import type { RuntimeConstructionDependencies } from '../runtime/construction/runtime-construction-dependencies'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { EpsilonKitRuntimeService } from '../runtime/epsilonkit-runtime'
 import type { RuntimeDesktopWindowStatus } from '../../shared/remote-runtime/session-graph/runtime-session-contracts'
 import type { TerminalSideEffectBatch } from '../../shared/terminal/output/terminal-side-effect-facts'
 
@@ -14,9 +14,9 @@ export type RuntimeDesktopHostPorts = {
   getSetupTerminalTitle?: () => string
   getDesktopWindowStatus?: () => RuntimeDesktopWindowStatus
   sendTerminalSideEffects?: (batch: TerminalSideEffectBatch) => void
-  attachBrowserHost?: (runtime: OrcaRuntimeService) => void
+  attachBrowserHost?: (runtime: EpsilonKitRuntimeService) => void
   systemAppearance?: RuntimeSystemAppearancePort
-  /** Electron `orca serve` runs with no desktop app, so it is a headless server like orcad. */
+  /** Electron `eki serve` runs with no desktop app, so it is a headless server like ekid. */
   headlessServer?: boolean
 }
 

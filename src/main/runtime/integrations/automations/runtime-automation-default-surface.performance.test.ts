@@ -8,7 +8,7 @@ import {
   createStore,
   testState
 } from '../../../persistence/persistence-test-harness'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { EpsilonKitRuntimeService } from '../../epsilonkit-runtime'
 
 afterEach(async () => {
   vi.restoreAllMocks()
@@ -20,7 +20,7 @@ it.each([
   [12, 12],
   [120, 120]
 ])('compares each of %i repo selectors once on a Chat-default create', async (size, expected) => {
-  testState.dir = mkdtempSync(join(tmpdir(), 'orca-automation-surface-perf-'))
+  testState.dir = mkdtempSync(join(tmpdir(), 'epsilonkit-automation-surface-perf-'))
   const store = createStore()
   store.updateSettings({
     agentDefaultSurface: 'chat',
@@ -35,7 +35,7 @@ it.each([
       addedAt: index
     })
   }
-  const runtime = new OrcaRuntimeService(store)
+  const runtime = new EpsilonKitRuntimeService(store)
   const getRepos = store.getRepos.bind(store)
   let comparisons = 0
   vi.spyOn(store, 'getRepos').mockImplementation(() => {

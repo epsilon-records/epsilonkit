@@ -10,7 +10,7 @@ import {
   type PushHostKeypair
 } from '../host-auth/host-challenge-answering.test-fixture.js'
 import { openInMemoryPushDatabase } from '../database/push-database.js'
-import type { CloudDatabase as PushDatabase } from '@orca-cloud/cloud-database/cloud-database'
+import type { CloudDatabase as PushDatabase } from '@epsilonkit-cloud/cloud-database/cloud-database'
 import { createPushServer } from '../push-server.js'
 
 export const GATEWAY_ORIGIN = 'https://push.onorca.dev'
@@ -44,7 +44,7 @@ export function testPushConfig(): PushConfig {
     databasePoolMax: 10,
     apns: { keyPem: privateKey, keyId: 'ABCDE12345', teamId: 'TEAM123456' },
     apnsTopic: 'com.stably.orca.mobile',
-    fcmProjectId: 'onorca-cloud',
+    fcmProjectId: 'onepsilonkit-cloud',
     trustedProxyHops: 0
   }
 }

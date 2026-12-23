@@ -7,11 +7,11 @@ import type { LayoutApplyReply } from '../../../../shared/workspace-layout/works
 import type { WorkspaceSessionState } from '../../../../shared/workspace-session/workspace-session-state-types'
 import { getSshConnectionManager } from '../../../ssh/targets/ssh-target-registry'
 import { getSshHostServerStatus } from '../../../ssh/host-server/ssh-host-server-status'
-import { allowsDirectSshRelay } from '../../../../shared/remote-runtime/ssh/managed-orcad-ssh-owner'
+import { allowsDirectSshRelay } from '../../../../shared/remote-runtime/ssh/managed-ekid-ssh-owner'
 import type { SshConnectionStatus } from '../../../../shared/remote-runtime/ssh/ssh-types'
-import { visibleSessionHostIds } from '../../../persistence/migrating-orcad-catalog/retained-source/orcad-retained-source-session'
-import { hasPendingInitialOrcadMigrationForTarget } from '../../../persistence/migrating-orcad-catalog/cutover-journals/orcad-migration-cutover-journal'
-import { appUserDataPath } from '../../../persistence/migrating-orcad-catalog/source/catalog/orcad-source-visibility'
+import { visibleSessionHostIds } from '../../../persistence/migrating-ekid-catalog/retained-source/ekid-retained-source-session'
+import { hasPendingInitialEkidMigrationForTarget } from '../../../persistence/migrating-ekid-catalog/cutover-journals/ekid-migration-cutover-journal'
+import { appUserDataPath } from '../../../persistence/migrating-ekid-catalog/source/catalog/ekid-source-visibility'
 import { recordPtySurface } from '../../terminal/surface/pty-recorded-surface-topology'
 import type { WindowLayoutCommand } from '../../terminal/layout/runtime-layout-apply'
 import {
@@ -39,7 +39,7 @@ import { followExportedPaneKeys } from '../../terminal/identity/exported-pane-ke
 
 export const FIRST_SURFACE_PLACEMENT_WAIT_MS = 500
 
-export abstract class OrcaRuntimeWithRestoredTerminalPlacement extends LegacyWorkerRuntimeRecovery {
+export abstract class EpsilonKitRuntimeWithRestoredTerminalPlacement extends LegacyWorkerRuntimeRecovery {
   abstract applyLayoutCommand(command: WindowLayoutCommand): Promise<LayoutApplyReply>
   protected abstract notePaneSleeping(paneKey: string): void
   protected abstract clearPaneSleepingStatus(paneKey: string): void
@@ -255,12 +255,12 @@ export abstract class OrcaRuntimeWithRestoredTerminalPlacement extends LegacyWor
     for (const [id, state] of getSshConnectionManager()?.getAllStates() ?? []) {
       const target = sshTargetsById.get(id)
       const managedStatus = getSshHostServerStatus(id)
-      // Managed-orcad and fenced targets own connectivity through their runtime tunnel unless an interrupted migration still needs recovery (#71865).
+      // Managed-ekid and fenced targets own connectivity through their runtime tunnel unless an interrupted migration still needs recovery (#71865).
       if (
         ((target && !allowsDirectSshRelay(target)) ||
           managedStatus?.kind === 'managed' ||
           managedStatus?.kind === 'setting-up') &&
-        !hasPendingInitialOrcadMigrationForTarget(appUserDataPath(), id)
+        !hasPendingInitialEkidMigrationForTarget(appUserDataPath(), id)
       ) {
         continue
       }

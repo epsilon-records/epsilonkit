@@ -40,7 +40,7 @@ const DERIVE_TIMEOUT_MS = 30_000
 const SCRATCH_DUMMY_HOOK = { type: 'command', command: 'exit 0' }
 const SCRATCH_ORCA_GROUP_INDEXES = [0, 2] as const
 const SCRATCH_DUMMY_GROUP_INDEX = 1
-const SCRATCH_PREFIXES = ['orca-codex-hook-trust-', 'orca-codex-version-'] as const
+const SCRATCH_PREFIXES = ['epsilonkit-codex-hook-trust-', 'epsilonkit-codex-version-'] as const
 // An hour exceeds any probe's lifetime; older scratch homes were abandoned.
 const STALE_SCRATCH_MS = 60 * 60_000
 
@@ -71,24 +71,24 @@ export async function deriveCodexHookHashes(
     }
     if (hashes === 'inconsistent') {
       return refused(
-        `${describeCodexVersion(codexVersion)} hashes Orca's status hook differently by its file or position, so Orca does not approve it`
+        `${describeCodexVersion(codexVersion)} hashes EpsilonKit's status hook differently by its file or position, so EpsilonKit does not approve it`
       )
     }
     if (hashes === 'unloaded') {
       // An unloaded scratch home cannot establish version incompatibility.
       return {
         kind: 'pending',
-        failure: `${describeCodexVersion(codexVersion)} listed no hooks from Orca's test home`
+        failure: `${describeCodexVersion(codexVersion)} listed no hooks from EpsilonKit's test home`
       }
     }
     if (!hashes) {
-      return refused(`${describeCodexVersion(codexVersion)} did not recognize Orca's status hook`)
+      return refused(`${describeCodexVersion(codexVersion)} did not recognize EpsilonKit's status hook`)
     }
     return { kind: 'hashes', codexVersion, hashes }
   } catch (error) {
     if (isCodexAppServerUnsupportedError(error)) {
       return refused(
-        `${describeCodexVersion(codexVersion)} is too old for Orca status; update Codex`
+        `${describeCodexVersion(codexVersion)} is too old for EpsilonKit status; update Codex`
       )
     }
     console.warn('[codex-hook-trust] could not derive Codex hook hashes:', error)
@@ -100,8 +100,8 @@ export async function deriveCodexHookHashes(
 export function buildScratchHooksJson(hookCommand: string, positionCopy: boolean): string {
   const hooks = Object.fromEntries(
     CODEX_EVENTS.map((eventName) => {
-      const orca = { hooks: [buildCodexManagedHook(hookCommand, eventName)] }
-      return [eventName, positionCopy ? [orca, { hooks: [SCRATCH_DUMMY_HOOK] }, orca] : [orca]]
+      const epsilonkit = { hooks: [buildCodexManagedHook(hookCommand, eventName)] }
+      return [eventName, positionCopy ? [epsilonkit, { hooks: [SCRATCH_DUMMY_HOOK] }, epsilonkit] : [epsilonkit]]
     })
   )
   return `${JSON.stringify({ hooks }, null, 2)}\n`
@@ -160,7 +160,7 @@ async function listScratchHomeHooks(
 }
 
 /**
- * 'inconsistent': copies hash differently; null: dummy listed without Orca; 'unloaded': neither listed.
+ * 'inconsistent': copies hash differently; null: dummy listed without EpsilonKit; 'unloaded': neither listed.
  * Only scratch files count; absent events stay absent.
  */
 export function readCodexHookHashes(

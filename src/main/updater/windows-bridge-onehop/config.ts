@@ -44,7 +44,7 @@ export const WINDOWS_BRIDGE_ONEHOP_CHECK_WINDOW_DELAY_MS = 1_500
 /** Maximum wait for Electron `before-quit` after invoking `quitAndInstall(false, true)` before failing open. */
 export const WINDOWS_BRIDGE_ONEHOP_INSTALL_HANDOFF_TIMEOUT_MS = 3_000
 
-/** Written by NSIS customInstall on `--updated` installs with the replaced DisplayVersion (config/nsis/orca-installer-hooks.nsh). */
+/** Written by NSIS customInstall on `--updated` installs with the replaced DisplayVersion (config/nsis/epsilonkit-installer-hooks.nsh). */
 export const WINDOWS_UPDATE_ORIGIN_FILENAME = 'windows-update-origin.txt'
 
 /** Persisted loop-guard record in canonical userData. */
@@ -154,7 +154,7 @@ export type OneHopRunnerDeps<
   TToken extends { cancel: () => void } = DefaultOneHopCancellationToken
 > = {
   arch: string
-  isOrcadSidecar: boolean
+  isEkidSidecar: boolean
   currentVersion: string
   originVersion: string | null
   teamPolicy?: TeamUpdatePolicy

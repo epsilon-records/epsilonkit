@@ -34,7 +34,7 @@ type AgentFootprintSpec = {
   homeDir?: string
   xdgApp?: string
   configFiles?: readonly string[]
-  orcaNamedFiles?: readonly string[]
+  epsilonkitNamedFiles?: readonly string[]
   homeEnv?: readonly string[]
   subdirEnv?: readonly string[]
   enumerate?: Exclude<DirectoryScanKind, 'fish'>
@@ -42,7 +42,7 @@ type AgentFootprintSpec = {
 
 const SETTINGS = 'settings.json'
 export const HERMES_PLUGIN_PATH = `plugins/${HERMES_PLUGIN_NAME}`
-const GROK_HOOK = 'hooks/orca-status.json'
+const GROK_HOOK = 'hooks/epsilonkit-status.json'
 const GROK_FILES = [GROK_HOOK, `${GROK_HOOK}${GROK_SYMLINK_CLEANUP_MARKER_SUFFIX}`]
 const cliSettingsSpec = (
   homeDir: string,
@@ -60,7 +60,7 @@ const AGENT_SPECS: Record<AgentHookTarget, AgentFootprintSpec> = {
   codex: {
     homeDir: '.codex',
     configFiles: ['hooks.json', 'config.toml'],
-    orcaNamedFiles: ['orca-agent-status.config.toml'],
+    epsilonkitNamedFiles: ['epsilonkit-agent-status.config.toml'],
     homeEnv: ['CODEX_HOME']
   },
   qoder: cliSettingsSpec('.qoder', ['QODER_CONFIG_DIR'], 'QODER_CLI_HOME'),
@@ -72,7 +72,7 @@ const AGENT_SPECS: Record<AgentHookTarget, AgentFootprintSpec> = {
     homeDir: '.gemini',
     configFiles: ['config/hooks.json', 'antigravity-cli/settings.json']
   },
-  amp: { xdgApp: 'amp', orcaNamedFiles: [`plugins/${AMP_PLUGIN_FILE}`] },
+  amp: { xdgApp: 'amp', epsilonkitNamedFiles: [`plugins/${AMP_PLUGIN_FILE}`] },
   cursor: { homeDir: '.cursor', configFiles: ['hooks.json'] },
   droid: {
     homeDir: '.factory',
@@ -80,12 +80,12 @@ const AGENT_SPECS: Record<AgentHookTarget, AgentFootprintSpec> = {
     subdirEnv: ['FACTORY_HOME_OVERRIDE']
   },
   'command-code': { homeDir: '.commandcode', configFiles: [SETTINGS] },
-  grok: { homeDir: '.grok', orcaNamedFiles: GROK_FILES, homeEnv: ['GROK_HOME'] },
-  copilot: { homeDir: '.copilot', orcaNamedFiles: ['hooks/orca.json'], homeEnv: ['COPILOT_HOME'] },
+  grok: { homeDir: '.grok', epsilonkitNamedFiles: GROK_FILES, homeEnv: ['GROK_HOME'] },
+  copilot: { homeDir: '.copilot', epsilonkitNamedFiles: ['hooks/epsilonkit.json'], homeEnv: ['COPILOT_HOME'] },
   hermes: {
     homeDir: '.hermes',
     configFiles: ['config.yaml'],
-    orcaNamedFiles: [HERMES_PLUGIN_PATH],
+    epsilonkitNamedFiles: [HERMES_PLUGIN_PATH],
     homeEnv: ['HERMES_HOME'],
     enumerate: 'profiles'
   },
@@ -97,7 +97,7 @@ const AGENT_SPECS: Record<AgentHookTarget, AgentFootprintSpec> = {
   jcode: { homeDir: '.jcode', configFiles: ['config.toml'], homeEnv: ['JCODE_HOME'] },
   kiro: {
     homeDir: '.kiro',
-    orcaNamedFiles: [`hooks/${KIRO_STANDALONE_HOOKS_FILE_NAME}`],
+    epsilonkitNamedFiles: [`hooks/${KIRO_STANDALONE_HOOKS_FILE_NAME}`],
     homeEnv: ['KIRO_HOME'],
     enumerate: 'agents'
   }
@@ -198,7 +198,7 @@ export function collectFootprintCandidates(
       if (target === 'codex' && skipCodexKey && keyOf(dir) === skipCodexKey) {
         continue
       }
-      presencePaths.push(...(spec.orcaNamedFiles ?? []).map((rel) => join(dir, rel)))
+      presencePaths.push(...(spec.epsilonkitNamedFiles ?? []).map((rel) => join(dir, rel)))
       configPaths.push(...(spec.configFiles ?? []).map((rel) => join(dir, rel)))
       if (spec.enumerate) {
         directoryProbes.push({ path: join(dir, spec.enumerate), kind: spec.enumerate })

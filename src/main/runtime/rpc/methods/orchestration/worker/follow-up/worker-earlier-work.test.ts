@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
-import { formatOrcaSessionAddress } from '../../../../../../../shared/agent-session/identity/orca-session-address'
-import { testOrcaSessionId } from '../../../../../../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { formatEpsilonKitSessionAddress } from '../../../../../../../shared/agent-session/identity/epsilonkit-session-address'
+import { testEpsilonKitSessionId } from '../../../../../../../shared/agent-session/identity/epsilonkit-session-address-test-fixture'
 import { OrchestrationDb } from '../../../../../orchestration/db/orchestration-db'
 import { earlierWork } from './worker-earlier-work'
 
@@ -14,10 +14,10 @@ it('does not cut the earlier task inside an emoji', () => {
     taskId: task.id,
     creator: {
       kind: 'session',
-      orcaSessionId: testOrcaSessionId('11111111-1111-4111-8111-111111111111')
+      epsilonkitSessionId: testEpsilonKitSessionId('11111111-1111-4111-8111-111111111111')
     },
-    assigneeHandle: formatOrcaSessionAddress(
-      testOrcaSessionId('22222222-2222-4222-8222-222222222222')
+    assigneeHandle: formatEpsilonKitSessionAddress(
+      testEpsilonKitSessionId('22222222-2222-4222-8222-222222222222')
     ),
     maxDepth: 10
   })

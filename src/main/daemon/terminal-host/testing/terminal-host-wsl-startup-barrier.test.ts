@@ -11,7 +11,7 @@ vi.mock('../../../pty/process-retirement/pty-descendant-termination', () => ({
   killWithDescendantSweep: vi.fn(async () => {})
 }))
 
-const MARKER = '\x1b]777;orca-shell-ready\x07'
+const MARKER = '\x1b]777;epsilonkit-shell-ready\x07'
 const COMMAND = 'claude'
 
 describe('Windows startup-command barrier', () => {

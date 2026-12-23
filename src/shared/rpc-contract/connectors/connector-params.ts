@@ -23,7 +23,7 @@ export const CONNECTOR_REPLY_ERROR_CODES = [
   'not_this_bots_conversation',
   // Asked with pagesAsFiles: the text holds a whole HTML page, which Slack gets as an .html file.
   'html_document_as_file',
-  // Asked with files on a cloud conversation: CLI uploads direct to Orca Cloud instead.
+  // Asked with files on a cloud conversation: CLI uploads direct to EpsilonKit Cloud instead.
   'cloud_files_redirect'
 ] as const
 
@@ -80,7 +80,7 @@ export const ConnectorWakeReplyPlace = lazyZodSchema(() =>
   })
 )
 
-/** `orca bot reply --react`: an emoji on the message that woke the calling bot's run. */
+/** `eki bot reply --react`: an emoji on the message that woke the calling bot's run. */
 export const ConnectorReact = lazyZodSchema(() =>
   z.object({
     sessionId: z.string().min(1, 'Missing session id'),
@@ -96,12 +96,12 @@ export const ConnectorLeaveThread = lazyZodSchema(() =>
 
 const createMirrorChat = () => ({ sessionId: z.string().min(1, 'Missing session id') })
 
-/** A bot's Slack thread chat: post the owner's next messages there too, or keep them in Orca. */
+/** A bot's Slack thread chat: post the owner's next messages there too, or keep them in EpsilonKit. */
 export const ConnectorSlackMirrorSet = lazyZodSchema(() =>
   z.object({ ...createMirrorChat(), on: z.boolean() })
 )
 
-/** One Orca-typed message's post to the thread: Retry, Dismiss or Delete from Slack. */
+/** One EpsilonKit-typed message's post to the thread: Retry, Dismiss or Delete from Slack. */
 export const ConnectorSlackMirrorPost = lazyZodSchema(() =>
   z.object({
     ...createMirrorChat(),
@@ -113,7 +113,7 @@ export const ConnectorSlackMirrorPost = lazyZodSchema(() =>
 /** What the cloud says of the chat's thread for its menu. */
 export const ConnectorSlackMirrorStatus = lazyZodSchema(() => z.object(createMirrorChat()))
 
-/** `orca bot post --to owner`: post first to a bot's paired owner DM. */
+/** `eki bot post --to owner`: post first to a bot's paired owner DM. */
 export const ConnectorPostOwner = lazyZodSchema(() =>
   z.object({
     botId: z.string().min(1).optional(),

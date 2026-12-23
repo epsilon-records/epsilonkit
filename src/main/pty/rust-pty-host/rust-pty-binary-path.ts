@@ -11,7 +11,7 @@ import {
 } from '../../worker-threads/worker-thread-entry-path'
 
 function binaryName(): string {
-  return process.platform === 'win32' ? 'orca-terminal-host.exe' : 'orca-terminal-host'
+  return process.platform === 'win32' ? 'epsilonkit-terminal-host.exe' : 'epsilonkit-terminal-host'
 }
 
 function platformArchVariants(): string[] {
@@ -29,20 +29,20 @@ export function rustPtyHostCandidates(
   const execDir = dirname(process.execPath)
   const scriptDir = resolveEntryScriptDir()
   const envBin = process.env.ORCA_TERMINAL_HOST_BIN?.trim()
-  // Never resolve relative to process.cwd(): a cloned repo could plant native/orca-terminal-host/...
+  // Never resolve relative to process.cwd(): a cloned repo could plant native/epsilonkit-terminal-host/...
   const checkoutRoot = resolveDevCheckoutRoot(layout)
   const devCandidates = checkoutRoot
     ? [
         ...platformArchVariants().map((variant) =>
-          join(checkoutRoot, 'native/orca-terminal-host/.build', variant, binName)
+          join(checkoutRoot, 'native/epsilonkit-terminal-host/.build', variant, binName)
         ),
-        join(checkoutRoot, 'native/orca-terminal-host/target/release', binName)
+        join(checkoutRoot, 'native/epsilonkit-terminal-host/target/release', binName)
       ]
     : []
 
   const normalizedExecDir = execDir.replaceAll('\\', '/')
   const normalizedModuleDir = layout.moduleDir.replaceAll('\\', '/')
-  // Never probe relative to /tmp (e.g. AppImage /tmp/.mount_*/orca -> /tmp/Resources/...).
+  // Never probe relative to /tmp (e.g. AppImage /tmp/.mount_*/epsilonkit -> /tmp/Resources/...).
   const macHelperBundleCandidates =
     process.platform === 'darwin' && normalizedExecDir.endsWith('/Contents/MacOS')
       ? [resolve(execDir, '../Resources/daemon/bin', binName)]
@@ -110,7 +110,7 @@ export async function resolveRustPtyHostBinaryCandidates(
 }
 
 const RUST_PTY_HOST_PROBE_TIMEOUT_MS = 5_000
-const RUST_PTY_HOST_VERSION_PREFIX = 'orca-terminal-host '
+const RUST_PTY_HOST_VERSION_PREFIX = 'epsilonkit-terminal-host '
 
 // Spawn faults that say nothing about the binary itself.
 const RUST_PTY_HOST_TRANSIENT_SPAWN_CODES = new Set([

@@ -10,12 +10,12 @@ const refuse = (command: string, from: string) => () =>
 
 describe("a session's caller flags", () => {
   it("lets a session's send go as its background job's wake", () => {
-    expect(refuse('send', 'orca:background-tasks')).not.toThrow()
-    expect(refuse('send', 'orca-bg-wake')).not.toThrow()
+    expect(refuse('send', 'epsilonkit:background-tasks')).not.toThrow()
+    expect(refuse('send', 'epsilonkit-bg-wake')).not.toThrow()
   })
 
   it('still refuses any other caller name, and the wake name on other commands', () => {
     expect(refuse('send', 'term_other')).toThrow(/would act as a different caller/)
-    expect(refuse('run-create', 'orca:background-tasks')).toThrow(/would act as a different caller/)
+    expect(refuse('run-create', 'epsilonkit:background-tasks')).toThrow(/would act as a different caller/)
   })
 })

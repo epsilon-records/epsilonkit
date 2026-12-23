@@ -25,26 +25,26 @@ import {
   type WorktreeProofAccess
 } from './worktree-orphan-gitdir-proof'
 
-const ORCA_CREATION_SOURCES = new Set<NonNullable<WorktreeMeta['orcaCreationSource']>>([
+const ORCA_CREATION_SOURCES = new Set<NonNullable<WorktreeMeta['epsilonkitCreationSource']>>([
   'desktop',
   'runtime',
   'cli',
   'ssh'
 ])
 const ORCA_OWNED_PROVENANCE_META_KEYS = [
-  'orcaCreatedAt',
-  'orcaCreationSource',
-  'orcaCreationWorkspaceLayout',
+  'epsilonkitCreatedAt',
+  'epsilonkitCreationSource',
+  'epsilonkitCreationWorkspaceLayout',
   'automationProvenance',
   'cliProvenance',
   'orchestrationProvenance',
   'creatorProvenance',
   'botOwner'
 ] as const
-type UnregisteredOrcaCleanupMeta = Pick<
+type UnregisteredEpsilonKitCleanupMeta = Pick<
   WorktreeMeta,
-  | 'orcaCreatedAt'
-  | 'orcaCreationSource'
+  | 'epsilonkitCreatedAt'
+  | 'epsilonkitCreationSource'
   | 'createdAt'
   | 'createdWithAgent'
   | 'pushTarget'
@@ -197,33 +197,33 @@ export async function canSafelyRemoveOrphanedWorktreeDirectory(
   })
 }
 
-export function canCleanupUnregisteredOrcaWorktreeDirectory(args: {
-  meta: UnregisteredOrcaCleanupMeta | null | undefined
+export function canCleanupUnregisteredEpsilonKitWorktreeDirectory(args: {
+  meta: UnregisteredEpsilonKitCleanupMeta | null | undefined
 }): boolean {
-  if (hasCurrentOrcaCreationProvenance(args.meta)) {
+  if (hasCurrentEpsilonKitCreationProvenance(args.meta)) {
     return true
   }
 
-  if (hasLegacyOrcaCreationEvidence(args.meta)) {
+  if (hasLegacyEpsilonKitCreationEvidence(args.meta)) {
     return true
   }
 
-  // Users can create ordinary Git worktrees under Orca's root; path shape alone does not prove ownership.
+  // Users can create ordinary Git worktrees under EpsilonKit's root; path shape alone does not prove ownership.
   return false
 }
 
-function hasCurrentOrcaCreationProvenance(
-  meta: Pick<WorktreeMeta, 'orcaCreatedAt' | 'orcaCreationSource'> | null | undefined
+function hasCurrentEpsilonKitCreationProvenance(
+  meta: Pick<WorktreeMeta, 'epsilonkitCreatedAt' | 'epsilonkitCreationSource'> | null | undefined
 ): boolean {
   return (
-    typeof meta?.orcaCreatedAt === 'number' &&
-    !!meta.orcaCreationSource &&
-    ORCA_CREATION_SOURCES.has(meta.orcaCreationSource)
+    typeof meta?.epsilonkitCreatedAt === 'number' &&
+    !!meta.epsilonkitCreationSource &&
+    ORCA_CREATION_SOURCES.has(meta.epsilonkitCreationSource)
   )
 }
 
-function hasLegacyOrcaCreationEvidence(
-  meta: UnregisteredOrcaCleanupMeta | null | undefined
+function hasLegacyEpsilonKitCreationEvidence(
+  meta: UnregisteredEpsilonKitCleanupMeta | null | undefined
 ): boolean {
   return Boolean(
     meta?.createdAt ||
@@ -235,7 +235,7 @@ function hasLegacyOrcaCreationEvidence(
   )
 }
 
-export function stripOrcaProvenanceMetaUpdates(
+export function stripEpsilonKitProvenanceMetaUpdates(
   updates: Partial<WorktreeMeta> | null | undefined
 ): Partial<WorktreeMeta> {
   const sanitized = { ...updates }

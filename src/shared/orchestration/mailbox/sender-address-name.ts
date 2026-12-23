@@ -1,6 +1,6 @@
 import { agentMessageSenderName } from '../../agent-session/journal/agent-session-message-source'
-import { parseOrcaSessionAddress } from '../../agent-session/identity/orca-session-address'
-import { ORCA_SESSION_ADDRESS_PREFIX } from '../../agent-session/identity/orca-session-address-prefix'
+import { parseEpsilonKitSessionAddress } from '../../agent-session/identity/epsilonkit-session-address'
+import { ORCA_SESSION_ADDRESS_PREFIX } from '../../agent-session/identity/epsilonkit-session-address-prefix'
 import { isTerminalHandle } from '../../terminal/terminal-handle-prefix'
 
 const SHOWN_SESSION_ID_LENGTH = 8
@@ -25,14 +25,14 @@ export function senderAddressName(address: string): string | null {
     return null
   }
   const { own, suffix } = pairedLabelParts(address)
-  const sessionId = parseOrcaSessionAddress(own)
+  const sessionId = parseEpsilonKitSessionAddress(own)
   const name = sessionId
     ? sessionId.slice(0, SHOWN_SESSION_ID_LENGTH)
     : own.replace(ORCA_ADDRESS, '')
   return agentMessageSenderName(`${name}${suffix}`)
 }
 
-/** The name a sender gave itself with `--from` (a script, a CLI tool); null for an address Orca
+/** The name a sender gave itself with `--from` (a script, a CLI tool); null for an address EpsilonKit
  *  gave one of its own agents, whose id names no one to a reader. */
 export function selfNamedSenderName(address: string): string | null {
   const { own } = pairedLabelParts(address)

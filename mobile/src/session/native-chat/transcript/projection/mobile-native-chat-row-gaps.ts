@@ -133,8 +133,8 @@ export function mobileNativeChatContentEdges(
     return { top: 'line', bottom: 'line' }
   }
   if (
-    message.orcaNotice === 'card-answer' ||
-    (message.orcaNotice === 'took-over' && !message.tookOver) ||
+    message.epsilonkitNotice === 'card-answer' ||
+    (message.epsilonkitNotice === 'took-over' && !message.tookOver) ||
     isNativeChatProviderTurnStart(message) ||
     isAgentSessionReplyBoundary(message) ||
     isTaskListControlFrameMessage(message)
@@ -142,8 +142,8 @@ export function mobileNativeChatContentEdges(
     return null
   }
   if (
-    message.orcaNotice === 'bot-created' ||
-    (message.orcaNotice === 'took-over' && !message.tookOver?.goal)
+    message.epsilonkitNotice === 'bot-created' ||
+    (message.epsilonkitNotice === 'took-over' && !message.tookOver?.goal)
   ) {
     return { top: 'line', bottom: 'line' }
   }
@@ -165,7 +165,7 @@ export function mobileNativeChatContentEdges(
     mobileNativeChatRowParts(message, row.workRun),
     row.actions
   )
-  return edges && message.orcaNotice === 'took-over' ? { ...edges, top: 'line' } : edges
+  return edges && message.epsilonkitNotice === 'took-over' ? { ...edges, top: 'line' } : edges
 }
 
 /** The row's edges with its turn bar and diff; null when it draws nothing. */

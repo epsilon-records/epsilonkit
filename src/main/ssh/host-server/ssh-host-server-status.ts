@@ -3,7 +3,7 @@ import type {
   SshTarget
 } from '../../../shared/remote-runtime/ssh/ssh-types'
 import { isOwnedSshTargetId } from '../../../shared/execution-host/execution-host'
-import { allowsDirectSshRelay } from '../../../shared/remote-runtime/ssh/managed-orcad-ssh-owner'
+import { allowsDirectSshRelay } from '../../../shared/remote-runtime/ssh/managed-ekid-ssh-owner'
 
 const statuses = new Map<string, SshManagedServerStatus>()
 let servedListener: ((targetId: string) => void) | null = null
@@ -43,7 +43,7 @@ export function clearSshHostServerStatus(targetId: string): void {
 /** True when a target should be persisted in activeConnectionIdsAtShutdown for direct SSH reconnect (#71865). */
 export function isDirectSshReconnectTarget(
   targetId: string,
-  target: Pick<SshTarget, 'orcadFence' | 'orcadProvisioning'> | undefined
+  target: Pick<SshTarget, 'ekidFence' | 'ekidProvisioning'> | undefined
 ): boolean {
   if (isOwnedSshTargetId(targetId)) {
     return false

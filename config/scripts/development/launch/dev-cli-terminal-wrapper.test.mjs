@@ -20,7 +20,7 @@ import {
 const projectDir = path.resolve(import.meta.dirname, '../../../..')
 const nodeExecutable = process.env.ORCA_TEST_NODE_EXECUTABLE ?? process.execPath
 const launcherFiles = [
-  'config/scripts/development/launch/orca-dev.mjs',
+  'config/scripts/development/launch/eki-dev.mjs',
   'config/scripts/development/launch/dev-cli-terminal-wrapper.mjs',
   'config/scripts/development/instance-isolation/dev-instance-isolation.mjs'
 ]
@@ -38,7 +38,7 @@ function createFakeCheckout(root, name) {
   )
   return {
     dir,
-    launcher: path.join(dir, 'config/scripts/development/launch/orca-dev.mjs')
+    launcher: path.join(dir, 'config/scripts/development/launch/eki-dev.mjs')
   }
 }
 
@@ -63,7 +63,7 @@ describe('dev-cli-terminal-wrapper quoting and shim ownership', { timeout: 60_00
   let checkoutB
 
   beforeAll(() => {
-    root = realpathSync.native(mkdtempSync(path.join(tmpdir(), 'orca-dev-shim-guard-')))
+    root = realpathSync.native(mkdtempSync(path.join(tmpdir(), 'eki-dev-shim-guard-')))
     const homeRoot = path.join(root, 'home')
     mkdirSync(homeRoot, { recursive: true })
     homeEnv = baseProcessEnv(homeRoot)
@@ -115,7 +115,7 @@ describe('dev-cli-terminal-wrapper quoting and shim ownership', { timeout: 60_00
   it("keeps another checkout's profile shim bytes untouched on non-runtime commands and updates them only for runtime-starting commands", () => {
     const profileP = path.join(root, 'profile-p')
     const shimNames =
-      process.platform === 'win32' ? ['orca.cmd', 'orca-dev.cmd'] : ['orca', 'orca-dev']
+      process.platform === 'win32' ? ['epsilonkit.cmd', 'eki-dev.cmd'] : ['epsilonkit', 'eki-dev']
 
     prepareDevCliTerminalWrappers({
       repoRoot: checkoutA.dir,
@@ -203,17 +203,13 @@ describe('dev-cli-terminal-wrapper quoting and shim ownership', { timeout: 60_00
         electronExecutable: trickyElectron
       })
 
-      const result = spawnSync(
-        'bash',
-        [path.join(userDataBinDir, 'orca-dev'), 'status', '--json'],
-        {
-          env: {
-            PATH: `${path.dirname(nodeExecutable)}${path.delimiter}${process.env.PATH ?? '/usr/bin:/bin'}`,
-            EXPANDED: 'SHOULD_NOT_EXPAND'
-          },
-          encoding: 'utf8'
-        }
-      )
+      const result = spawnSync('bash', [path.join(userDataBinDir, 'eki-dev'), 'status', '--json'], {
+        env: {
+          PATH: `${path.dirname(nodeExecutable)}${path.delimiter}${process.env.PATH ?? '/usr/bin:/bin'}`,
+          EXPANDED: 'SHOULD_NOT_EXPAND'
+        },
+        encoding: 'utf8'
+      })
       expect(result.status).toBe(0)
       expect(existsSync(subshellMarker)).toBe(false)
       expect(existsSync(backtickMarker)).toBe(false)
@@ -227,7 +223,7 @@ describe('dev-cli-terminal-wrapper quoting and shim ownership', { timeout: 60_00
 
   it('escapes control characters in the in-session stderr notice', () => {
     const profileP = path.join(root, 'notice-profile')
-    const rawCliCommand = `/tmp/fake\x1b[31m\n\r\x9b2J/orca`
+    const rawCliCommand = `/tmp/fake\x1b[31m\n\r\x9b2J/epsilonkit`
     const run = spawnSync(nodeExecutable, [checkoutA.launcher, 'status'], {
       env: {
         ...homeEnv,

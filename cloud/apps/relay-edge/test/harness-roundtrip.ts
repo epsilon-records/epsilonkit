@@ -61,7 +61,7 @@ export async function mint(): Promise<string> {
     .setProtectedHeader({ alg: 'ES256', kid: 'spike' })
     .setSubject(USER)
     .setIssuer(ISSUER)
-    .setAudience('orca-relay')
+    .setAudience('epsilonkit-relay')
     .setIssuedAt()
     .setExpirationTime('5m')
     .sign(userKey)
@@ -154,7 +154,7 @@ export async function director(cohort: { allow?: boolean; deny?: boolean }) {
     ORCA_RELAY_EDGE_ALLOW_HOSTS: cohort.allow ? host.relayHostId : '',
     ORCA_RELAY_EDGE_DENY_HOSTS: cohort.deny ? host.relayHostId : ''
   })
-  await ready(DIRECTOR, d.log, 'orca_relay_edge_cell_ready')
+  await ready(DIRECTOR, d.log, 'epsilonkit_relay_edge_cell_ready')
   await heartbeat()
   return d
 }
@@ -187,7 +187,7 @@ export function control(cellUrl: string, epoch: number, jwt: string) {
     onClose: (code) => events.closes.push(code),
     createSocket: (url, token) =>
       new WebSocket(url, {
-        headers: { authorization: `Bearer ${token}`, 'x-orca-host-capabilities': 'pending-conn-details,idle-regional-rehome-v1' },
+        headers: { authorization: `Bearer ${token}`, 'x-epsilonkit-host-capabilities': 'pending-conn-details,idle-regional-rehome-v1' },
         perMessageDeflate: false,
         maxPayload: 64 * 1024
       })

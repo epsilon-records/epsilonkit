@@ -1,10 +1,10 @@
 import { AUTOMATION_RUN_OWNER_NOTICE_SENDER } from '../../../shared/orchestration/mailbox/background-wake-sender'
 import type { AgentSessionStatusSummary } from '../../../shared/agent-session/agent-session-wire'
 import {
-  formatOrcaSessionAddress,
-  isOrcaSessionId,
-  type OrcaSessionId
-} from '../../../shared/agent-session/identity/orca-session-address'
+  formatEpsilonKitSessionAddress,
+  isEpsilonKitSessionId,
+  type EpsilonKitSessionId
+} from '../../../shared/agent-session/identity/epsilonkit-session-address'
 import type { AgentJournalRenderItem } from '../../../shared/agent-session/journal/agent-session-journal-types'
 import { isLiveChildWork } from '../../../shared/agent-status/child-work/agent-status-child-work-liveness'
 import type { Automation } from '../../../shared/automations/automation-definition'
@@ -56,9 +56,9 @@ export function resolveAutomationRunNoticeRecipient(
   run: Pick<AutomationRun, 'startedBy' | 'chatSessionId'>,
   automation: Pick<Automation, 'bot'> | undefined,
   bots: readonly Pick<Bot, 'id' | 'chatSessionId'>[]
-): OrcaSessionId | null {
+): EpsilonKitSessionId | null {
   const starterId = run.startedBy?.sessionId
-  if (starterId && starterId !== run.chatSessionId && isOrcaSessionId(starterId)) {
+  if (starterId && starterId !== run.chatSessionId && isEpsilonKitSessionId(starterId)) {
     return starterId
   }
   const botId = automation?.bot?.botId
@@ -66,7 +66,7 @@ export function resolveAutomationRunNoticeRecipient(
     return null
   }
   const homeChatId = bots.find((entry) => entry.id === botId)?.chatSessionId
-  if (homeChatId && homeChatId !== run.chatSessionId && isOrcaSessionId(homeChatId)) {
+  if (homeChatId && homeChatId !== run.chatSessionId && isEpsilonKitSessionId(homeChatId)) {
     return homeChatId
   }
   return null
@@ -113,8 +113,8 @@ export function hasAutomationRunBackgroundWork(
 
 function automationCommands(automationId: string, runId: string): string {
   return [
-    `Check status: orca automations runs --id ${automationId}`,
-    `Cancel run: orca automations cancel-run --id ${automationId} --run ${runId}`
+    `Check status: eki automations runs --id ${automationId}`,
+    `Cancel run: eki automations cancel-run --id ${automationId} --run ${runId}`
   ].join('\n')
 }
 
@@ -122,7 +122,7 @@ export type AutomationRunNoticeSendResult = 'sent' | 'duplicate' | 'failed'
 
 function sendNotice(
   deps: AutomationRunOwnerNoticeDeps,
-  recipientSessionId: OrcaSessionId,
+  recipientSessionId: EpsilonKitSessionId,
   notice: {
     id: string
     subject: string
@@ -141,7 +141,7 @@ function sendNotice(
     const message = db.insertMessage({
       id: notice.id,
       from: AUTOMATION_RUN_OWNER_NOTICE_SENDER,
-      to: formatOrcaSessionAddress(recipientSessionId),
+      to: formatEpsilonKitSessionAddress(recipientSessionId),
       subject: replaceWrappedDispatchCapabilities(notice.subject).value,
       body: replaceWrappedDispatchCapabilities(notice.body).value,
       type: 'escalation',
@@ -158,7 +158,7 @@ function sendNotice(
 
 export function notifyAutomationRunPrompt(
   deps: AutomationRunOwnerNoticeDeps,
-  recipientSessionId: OrcaSessionId,
+  recipientSessionId: EpsilonKitSessionId,
   run: Pick<AutomationRun, 'id' | 'automationId' | 'title' | 'chatSessionId'>,
   automationName: string,
   prompt: AutomationRunPromptSummary
@@ -183,7 +183,7 @@ export function notifyAutomationRunPrompt(
 
 export function notifyAutomationRunQuiet(
   deps: AutomationRunOwnerNoticeDeps,
-  recipientSessionId: OrcaSessionId,
+  recipientSessionId: EpsilonKitSessionId,
   run: Pick<AutomationRun, 'id' | 'automationId' | 'title' | 'chatSessionId'>,
   automationName: string,
   turnItemId: string,
@@ -208,7 +208,7 @@ export function notifyAutomationRunQuiet(
 
 export function notifyAutomationRunTerminalBlocked(
   deps: AutomationRunOwnerNoticeDeps,
-  recipientSessionId: OrcaSessionId,
+  recipientSessionId: EpsilonKitSessionId,
   run: Pick<AutomationRun, 'id' | 'automationId' | 'title' | 'terminalPaneKey'>,
   automationName: string,
   blockedReason: string,

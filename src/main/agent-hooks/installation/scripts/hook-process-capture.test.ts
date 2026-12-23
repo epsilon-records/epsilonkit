@@ -15,7 +15,7 @@ describe('Claude hook process capture cache', () => {
   it.skipIf(process.platform !== 'darwin')(
     'reuses the pane cache on tool events for the same agent and launch, and asks ps again on any other event',
     async () => {
-      const home = await mkdtemp(join(tmpdir(), 'orca-presence-cache-'))
+      const home = await mkdtemp(join(tmpdir(), 'epsilonkit-presence-cache-'))
       try {
         const scriptPath = join(home, 'claude-hook.sh')
         await writeFile(
@@ -26,7 +26,7 @@ describe('Claude hook process capture cache', () => {
             ...buildPosixClaudeDecisionModeLines(),
             ...buildPosixHookMetadataCacheLines(),
             ...buildHookProcessCapture({ reuseOnToolEvents: true }),
-            'printf "%s" "$orca_agent_process"',
+            'printf "%s" "$epsilonkit_agent_process"',
             'printf "%s" "${LC_ALL-unset}" >&2'
           ].join('\n'),
           { mode: 0o700 }
@@ -117,11 +117,11 @@ describe('Claude hook process capture cache', () => {
           createScriptPath,
           [
             '#!/bin/sh',
-            'orca_hook_tool_event=',
-            'case "${ORCA_ANTIGRAVITY_EVENT:-}" in PreToolUse|PostToolUse) orca_hook_tool_event=1 ;; esac',
+            'epsilonkit_hook_tool_event=',
+            'case "${ORCA_ANTIGRAVITY_EVENT:-}" in PreToolUse|PostToolUse) epsilonkit_hook_tool_event=1 ;; esac',
             ...buildPosixHookMetadataCacheLines(),
             ...buildHookProcessCapture({ reuseOnToolEvents: true, createCacheFile: true }),
-            'printf "%s" "$orca_agent_process"'
+            'printf "%s" "$epsilonkit_agent_process"'
           ].join('\n'),
           { mode: 0o700 }
         )

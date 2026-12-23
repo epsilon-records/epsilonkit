@@ -29,8 +29,8 @@ let userDataDir: string
 const previousUserDataPath = process.env.ORCA_USER_DATA_PATH
 
 beforeEach(() => {
-  fakeHomeDir = mkdtempSync(join(tmpdir(), 'orca-codex-archive-home-'))
-  userDataDir = mkdtempSync(join(tmpdir(), 'orca-codex-archive-user-data-'))
+  fakeHomeDir = mkdtempSync(join(tmpdir(), 'epsilonkit-codex-archive-home-'))
+  userDataDir = mkdtempSync(join(tmpdir(), 'epsilonkit-codex-archive-user-data-'))
   process.env.ORCA_USER_DATA_PATH = userDataDir
   homedirMock.mockReturnValue(fakeHomeDir)
 })

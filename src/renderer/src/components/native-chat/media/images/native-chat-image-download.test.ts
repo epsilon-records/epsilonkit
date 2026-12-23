@@ -2,7 +2,7 @@ import { expect, it } from 'vitest'
 import { imageDownloadName, remoteImageSaveName } from './native-chat-image-download'
 
 it('keeps an image extension in the title, otherwise appends the source image extension', () => {
-  expect(imageDownloadName('a.jpg', { path: 'orca-paste-1.png' })).toBe('a.jpg')
+  expect(imageDownloadName('a.jpg', { path: 'epsilonkit-paste-1.png' })).toBe('a.jpg')
   expect(imageDownloadName('Shot 2026.12.19', { path: 'C:\\shots\\x#1.png' })).toBe(
     'Shot 2026.12.19.png'
   )

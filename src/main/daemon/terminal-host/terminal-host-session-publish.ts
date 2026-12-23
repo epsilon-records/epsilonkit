@@ -216,7 +216,7 @@ export async function spawnAndPublishSession(
     staging.current = stageStartupCommand({
       command: subprocess.startupCommand ?? opts.command,
       shellPath: subprocess.shellPath,
-      orcaBuiltLine: opts.launchAgent !== undefined
+      epsilonkitBuiltLine: opts.launchAgent !== undefined
     })
     const notice = startupStagingFailureNotice(staging.current)
     if (notice) {
@@ -230,7 +230,7 @@ export async function spawnAndPublishSession(
         // Diagnostics must never turn a live PTY into a failed create.
       }
     }
-    // Why: only Orca-wrapped shells advertise the paste-safe startup barrier.
+    // Why: only EpsilonKit-wrapped shells advertise the paste-safe startup barrier.
     session.writeStartupCommand(
       buildStartupCommandSubmission(staging.current.command, {
         bracketedPasteSafe

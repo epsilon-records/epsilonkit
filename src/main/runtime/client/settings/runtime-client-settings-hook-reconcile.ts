@@ -16,7 +16,7 @@ import {
   hermesLaunchNeedsPlugin,
   releaseHeldHermesRepair
 } from '../../../hermes/hermes-arguments-profile'
-import { isWslHostOrcadProcess } from '../../../wsl/filesystem/wsl-guest-windows-drive-path'
+import { isWslHostEkidProcess } from '../../../wsl/filesystem/wsl-guest-windows-drive-path'
 import type { RuntimeClientSettingsUpdate } from './runtime-client-settings-shape'
 
 type HookReconcileSettings = AgentLaunchProfileSettings & NonNullable<AgentStatusHooksSettings>
@@ -56,7 +56,7 @@ export async function runManagedHookReconcile(args: {
     cleanupOnly,
     agents: hermesOnly ? ['hermes'] : undefined,
     // R42, COMPAT(wsl-bridge): the bridge's panes in this distro share these entries; drop at D4.
-    keepSharedEntries: isWslHostOrcadProcess(),
+    keepSharedEntries: isWslHostEkidProcess(),
     shouldHydrateShellPath: getAppEnvironment().isPackaged(),
     onInstallError: recordManagedHookInstallFailure,
     shouldContinue: (agent) => {
@@ -111,7 +111,7 @@ export function settingsUpdateHookReconcile(
   updates: RuntimeClientSettingsUpdate
 ): 'all' | 'hermes' | null {
   if (
-    // An explicit enable while already enabled is a repair request (`orca agent hooks on`), so a wiped hook config reinstalls.
+    // An explicit enable while already enabled is a repair request (`eki agent hooks on`), so a wiped hook config reinstalls.
     updates.agentStatusHooksEnabled === true ||
     (typeof updates.agentStatusHooksEnabled === 'boolean' &&
       (before.agentStatusHooksEnabled !== false) !== updates.agentStatusHooksEnabled) ||

@@ -117,9 +117,9 @@ export async function createRuntimeFolderWorktree(args: {
         : {}),
       lastActivityAt: now,
       createdAt: now,
-      orcaCreatedAt: now,
-      orcaCreationSource: 'runtime',
-      orcaCreationWorkspaceLayout: {
+      epsilonkitCreatedAt: now,
+      epsilonkitCreationSource: 'runtime',
+      epsilonkitCreationWorkspaceLayout: {
         path: settings.workspaceDir,
         nestWorkspaces: settings.nestWorkspaces
       },

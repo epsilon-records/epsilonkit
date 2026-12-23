@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { testOrcaSessionId } from '../../../../../../shared/agent-session/identity/orca-session-address-test-fixture'
+import { testEpsilonKitSessionId } from '../../../../../../shared/agent-session/identity/epsilonkit-session-address-test-fixture'
 import { agentSessionConversationView } from '../../../../../../shared/agent-session/lifecycle/leases/agent-session-conversation-view'
 import {
   agentSessionLeaseFixture,
@@ -12,7 +12,7 @@ import { mailRoot } from '../../../../../bots/bot-group-mail-root'
 import { narrowGroupMailBatch } from '../../../../../bots/bot-group-peer-requests'
 import { runtimeBotGroups } from '../../../../../bots/bot-group-runtime'
 import { setStructuredAgentSessionHost } from '../../../../../native-chat/agent-session-wire/host/structured-agent-session-registry'
-import { OrcaRuntimeService } from '../../../../orca-runtime'
+import { EpsilonKitRuntimeService } from '../../../../epsilonkit-runtime'
 import { OrchestrationDb } from '../../../../orchestration/db/orchestration-db'
 import type { RpcContext } from '../../../core'
 import { botChat, receiveBotHomeMail } from '../federation/sending-bot-turn.test-fixture'
@@ -20,17 +20,17 @@ import { ORCHESTRATION_METHODS } from '../orchestration'
 import { ORCHESTRATION_REPLY_METHOD } from './reply-method'
 
 const PROJECT_CHAT_ID = '33333333-3333-4333-8333-333333333333'
-const PROJECT_CHAT = `orca_session_id:${PROJECT_CHAT_ID}`
+const PROJECT_CHAT = `epsilonkit_session_id:${PROJECT_CHAT_ID}`
 
 describe('a bot group member messaging a local project chat', () => {
   let dir: string
   let db: OrchestrationDb
-  let runtime: OrcaRuntimeService
+  let runtime: EpsilonKitRuntimeService
 
   beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), 'orca-group-local-send-'))
-    db = new OrchestrationDb(join(dir, 'orca.db'))
-    runtime = new OrcaRuntimeService(null)
+    dir = mkdtempSync(join(tmpdir(), 'epsilonkit-group-local-send-'))
+    db = new OrchestrationDb(join(dir, 'epsilonkit.db'))
+    runtime = new EpsilonKitRuntimeService(null)
     vi.spyOn(runtime, 'getTerminalHandleForPaneKey').mockReturnValue(null)
     vi.spyOn(runtime, 'getLiveTerminalPaneKey').mockReturnValue(null)
     vi.spyOn(runtime, 'getTerminalPaneKey').mockReturnValue(null)
@@ -46,10 +46,10 @@ describe('a bot group member messaging a local project chat', () => {
   it.each(['handoff', 'question'] as const)(
     'wakes the member on the project chat reply to its %s',
     async (type) => {
-      const groupSessionId = testOrcaSessionId(
+      const groupSessionId = testEpsilonKitSessionId(
         'bot-group-member-f76d45a0-bb2f-49e8-a2b1-6614ea1ae48c'
       )
-      const groupAddress = `orca_session_id:${groupSessionId}`
+      const groupAddress = `epsilonkit_session_id:${groupSessionId}`
       const member = botChat('Scout', groupSessionId)
       const saved = agentSessionRecordFixture(
         agentSessionLeaseFixture({ sessionId: PROJECT_CHAT_ID })
@@ -94,7 +94,7 @@ describe('a bot group member messaging a local project chat', () => {
           orchestrationCaller: {
             address: groupAddress,
             terminalHandle: null,
-            orcaSessionId: groupSessionId,
+            epsilonkitSessionId: groupSessionId,
             sessionId: groupSessionId,
             paneKey: null
           }
@@ -111,7 +111,7 @@ describe('a bot group member messaging a local project chat', () => {
           orchestrationCaller: {
             address: PROJECT_CHAT,
             terminalHandle: null,
-            orcaSessionId: PROJECT_CHAT_ID,
+            epsilonkitSessionId: PROJECT_CHAT_ID,
             sessionId: PROJECT_CHAT_ID,
             paneKey: null
           }

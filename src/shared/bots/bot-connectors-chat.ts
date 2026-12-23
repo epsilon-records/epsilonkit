@@ -1,4 +1,4 @@
-// Chat-app capability summaries and Discord / local desktop rows for `orca bot connectors`.
+// Chat-app capability summaries and Discord / local desktop rows for `eki bot connectors`.
 import { botDiscordServers, type Bot } from '../bot-types'
 import { CHAT_APPS } from '../connectors/chat-app-registry'
 import type {
@@ -67,8 +67,8 @@ export function chatAppConnectorServices(
           {
             source: 'discord',
             tool: CHAT_APPS.discord.command
-              ? `orca ${CHAT_APPS.discord.command}`
-              : 'orca bot reply',
+              ? `epsilonkit ${CHAT_APPS.discord.command}`
+              : 'eki bot reply',
             actsAs: 'bot',
             signedIn: cloudDiscord !== undefined || (hasDiscord && cloud !== undefined),
             ...(hasDiscord && cloud === undefined

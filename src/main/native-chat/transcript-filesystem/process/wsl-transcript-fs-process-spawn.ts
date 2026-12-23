@@ -7,7 +7,7 @@ import {
   resolveDesktopBunAotRuntimePath
 } from '../../../../shared/runtime/desktop-bun-aot-runtime'
 import { deleteEnvKeys, nodeModeEnv } from '../../../../shared/runtime/install-sibling-require'
-import { buildOrcaInternalChildArgs } from '../../../../shared/runtime/orcad-internal-child'
+import { buildEpsilonKitInternalChildArgs } from '../../../../shared/runtime/ekid-internal-child'
 import {
   pickAllowedEnv,
   RUNTIME_ENV_ALLOWLIST
@@ -51,7 +51,7 @@ export function resolveWslTranscriptFsAotLaunch(
   env.BUN_OPTIONS = '--smol'
   return {
     program,
-    args: buildOrcaInternalChildArgs('wsl-transcript-fs-process-entry'),
+    args: buildEpsilonKitInternalChildArgs('wsl-transcript-fs-process-entry'),
     env,
     // Node↔Bun IPC uses structured JSON serialization; Bun↔Bun keeps advanced serialization.
     serialization

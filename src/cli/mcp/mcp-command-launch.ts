@@ -1,5 +1,5 @@
-// Prepares a command MCP server's executable path and environment for `orca mcp connect` and
-// `orca mcp exec`: strips Orca/Electron launcher vars, restores moved Node options, overlays
+// Prepares a command MCP server's executable path and environment for `eki mcp connect` and
+// `eki mcp exec`: strips EpsilonKit/Electron launcher vars, restores moved Node options, overlays
 // server env case-insensitively on Windows, resolves shims, and pairs sibling Node on PATH.
 import { statSync } from 'node:fs'
 import { homedir } from 'node:os'
@@ -20,7 +20,7 @@ export type McpCommandLaunchInput = {
   env: Record<string, string>
 }
 
-// What Orca's launchers set or move aside to run this CLI under Electron; the server gets the
+// What EpsilonKit's launchers set or move aside to run this CLI under Electron; the server gets the
 // environment the agent started it with instead.
 const LAUNCHER_ENV = new Set([
   'ORCA_USER_DATA_PATH',
@@ -105,7 +105,7 @@ export function prepareMcpCommandLaunch(
   for (const [key, value] of Object.entries(baseEnv)) {
     const normalized = platform === 'win32' ? key.toLowerCase() : key
     const isUserDataPath =
-      platform === 'win32' ? normalized === 'orca_user_data_path' : key === 'ORCA_USER_DATA_PATH'
+      platform === 'win32' ? normalized === 'epsilonkit_user_data_path' : key === 'ORCA_USER_DATA_PATH'
     const isLauncher =
       platform === 'win32'
         ? LAUNCHER_ENV_LOWER.has(normalized) ||
@@ -171,7 +171,7 @@ export async function runMcpCommandBridge(
     })
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error)
-    process.stderr.write(`orca mcp connect: couldn't start ${connection.command}: ${message}\n`)
+    process.stderr.write(`eki mcp connect: couldn't start ${connection.command}: ${message}\n`)
     return 1
   }
   const normalize = options.normalizeForAntigravity === true
@@ -221,7 +221,7 @@ export async function runMcpCommandBridge(
       }
       child.once('error', (error) => {
         process.stderr.write(
-          `orca mcp connect: couldn't start ${connection.command}: ${error.message}\n`
+          `eki mcp connect: couldn't start ${connection.command}: ${error.message}\n`
         )
         settle(1)
       })

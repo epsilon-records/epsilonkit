@@ -1,8 +1,8 @@
 import { expect, it } from 'vitest'
 import {
-  isAntigravityOrcaContextPrefix,
-  stripAntigravityOrcaContextPrefix
-} from '../../shared/agent-session/view/messages/antigravity-orca-context-prefix'
+  isAntigravityEpsilonKitContextPrefix,
+  stripAntigravityEpsilonKitContextPrefix
+} from '../../shared/agent-session/view/messages/antigravity-epsilonkit-context-prefix'
 import { botMemoryKnown, botMemoryUpdateText } from './bot-turn-memory-update'
 
 const header =
@@ -26,10 +26,10 @@ it('counts the MEMORY.md lines the agent was never given, not the facts pushed p
   )
 })
 
-it('writes a diff notice with its not-loaded line that Antigravity transcripts still read as Orca context', () => {
+it('writes a diff notice with its not-loaded line that Antigravity transcripts still read as EpsilonKit context', () => {
   const long = memory(201)
   const notice = botMemoryUpdateText(botMemoryKnown(null, long), `${added}\n${long}`) ?? ''
   expect(notice).toBe(`${diff}\n\n(1 more line in MEMORY.md not loaded)`)
-  expect(isAntigravityOrcaContextPrefix(notice)).toBe(true)
-  expect(stripAntigravityOrcaContextPrefix(`${notice}\n\nPlease ship`)).toBe('Please ship')
+  expect(isAntigravityEpsilonKitContextPrefix(notice)).toBe(true)
+  expect(stripAntigravityEpsilonKitContextPrefix(`${notice}\n\nPlease ship`)).toBe('Please ship')
 })

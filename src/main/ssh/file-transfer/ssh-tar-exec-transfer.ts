@@ -27,7 +27,7 @@ export type Ssh2TarExecHost = {
   usesSystemSshTransport: () => boolean
 }
 
-const PAX_PROBE_NAME = 'orca-pax-ok'
+const PAX_PROBE_NAME = 'epsilonkit-pax-ok'
 
 /** Encode a small binary buffer into a portable POSIX `sh` byte emitter with compact zero-run encoding. */
 function encodePosixByteEmitter(buf: Buffer): string {

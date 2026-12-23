@@ -3,9 +3,9 @@ import { resolveHostCodexSessionSourceHome } from '../../../codex/history/rollou
 import { startSystemCodexSessionBridgeInBackground } from '../../../codex/history/bridges/codex-session-bridge'
 import { isCodexHistorySharedAcrossAccounts } from './codex-history-sharing'
 import {
-  getOrcaManagedCodexHomePath,
+  getEpsilonKitManagedCodexHomePath,
   getSystemCodexHomePath,
-  resolveOrcaManagedCodexHomePath,
+  resolveEpsilonKitManagedCodexHomePath,
   syncSystemCodexResourcesIntoManagedHome
 } from '../../../codex/configuration/homes/codex-home-paths'
 import { syncSystemConfigIntoManagedCodexHome } from '../../../codex/configuration/settings/codex-config-mirror'
@@ -136,7 +136,7 @@ export abstract class CodexRuntimeHomeLaunch extends CodexRuntimeHomeRouting {
     }
     if (options?.deferConfigSync) {
       options.deferConfigSync({
-        runtimeHomePath: getOrcaManagedCodexHomePath(),
+        runtimeHomePath: getEpsilonKitManagedCodexHomePath(),
         systemHomePath: getSystemCodexHomePath()
       })
     } else {
@@ -157,12 +157,12 @@ export abstract class CodexRuntimeHomeLaunch extends CodexRuntimeHomeRouting {
 
   private resolveUntrustedManagedFallbackHomeReadOnly(env?: NodeJS.ProcessEnv): string | null {
     // Predict launch's route after deselection while leaving the selection untouched.
-    return hasCustomCodexHomeOverrideForLaunch(env) ? resolveOrcaManagedCodexHomePath() : null
+    return hasCustomCodexHomeOverrideForLaunch(env) ? resolveEpsilonKitManagedCodexHomePath() : null
   }
 
   private resolveNonManagedHostHomeReadOnly(env?: NodeJS.ProcessEnv): string | null {
     // Avoid getRuntimeHomePath(), which creates the mirror directory.
-    return this.isHostSystemDefaultRealHomeSelected(env) ? null : resolveOrcaManagedCodexHomePath()
+    return this.isHostSystemDefaultRealHomeSelected(env) ? null : resolveEpsilonKitManagedCodexHomePath()
   }
 
   private resolveHostCodexHomeForLaunchReadOnlyAsync(

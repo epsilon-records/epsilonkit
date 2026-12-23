@@ -39,7 +39,7 @@ const show = (worktreeId: string, dismissWhenRowRemoved?: boolean) =>
     onViewChanges: () => {},
     onForceDelete: () => {},
     onDeleteAnyway: () => {},
-    onRemoveFromOrca: () => {},
+    onRemoveFromEpsilonKit: () => {},
     worktreeId,
     executionHostId: 'local',
     worktreeName: 'w3',

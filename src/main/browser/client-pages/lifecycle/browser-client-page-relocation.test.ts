@@ -69,7 +69,7 @@ describe('BrowserClientPageMemorySaver cross-window relocation', () => {
         preparePage: vi.fn(async ({ rendererWebContentsId: r, identity }) => {
           events.push(`p:${r}`)
           const h = (identity.browserProfileId === 'profile-b' ? 'b' : 'a').repeat(64)
-          return { partition: `persist:orca-browser-v1-${h}`, release: vi.fn() }
+          return { partition: `persist:epsilonkit-browser-v1-${h}`, release: vi.fn() }
         })
       }
     })

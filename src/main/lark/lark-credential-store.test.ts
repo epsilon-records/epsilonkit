@@ -15,8 +15,8 @@ import { LarkHostService } from './lark-host-service'
 import { completeLarkOwnerPairing } from './lark-identity-lookup'
 import { saveAndConnectLarkApp } from './lark-setup-service'
 
-const APP_ENV_SLOT = Symbol.for('orca.host.appEnvironment')
-const SECRET_STORE_SLOT = Symbol.for('orca.host.secretStore')
+const APP_ENV_SLOT = Symbol.for('epsilonkit.host.appEnvironment')
+const SECRET_STORE_SLOT = Symbol.for('epsilonkit.host.secretStore')
 
 function xorBuffer(data: Buffer): Buffer {
   const out = Buffer.alloc(data.length)
@@ -222,9 +222,9 @@ describe('LarkCredentialStore', () => {
   })
 
   it('keeps standard-profile Lark credential path under ~/.orca/lark and state under <userData>', () => {
-    const fakeAppData = join(tmpdir(), 'orca-app-data-standard-lark')
+    const fakeAppData = join(tmpdir(), 'epsilonkit-app-data-standard-lark')
     setAppEnvironment({
-      getPath: (name) => (name === 'appData' ? fakeAppData : join(fakeAppData, 'Orca')),
+      getPath: (name) => (name === 'appData' ? fakeAppData : join(fakeAppData, 'EpsilonKit')),
       getAppPath: () => fakeAppData,
       getVersion: () => '0.0.0-test',
       isPackaged: () => false,
@@ -234,8 +234,8 @@ describe('LarkCredentialStore', () => {
     })
 
     for (const userDataPath of [
-      join(fakeAppData, 'Orca'),
-      join(fakeAppData, 'orca-dev'),
+      join(fakeAppData, 'EpsilonKit'),
+      join(fakeAppData, 'eki-dev'),
       join(homedir(), '.orca')
     ]) {
       expect(defaultLarkCredentialStorePath(userDataPath)).toBe(

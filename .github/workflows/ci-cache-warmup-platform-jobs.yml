@@ -117,26 +117,26 @@ jobs:
           arches: x64
 
       - name: Warm the Windows server prebuild
-        id: orcad-prebuild
+        id: ekid-prebuild
         if: matrix.os != 'windows-2025'
-        uses: ./.github/actions/prepare-orcad-prebuilds
+        uses: ./.github/actions/prepare-ekid-prebuilds
         with:
           resolve-windows-cache: 'true'
           restore-windows-cache: 'true'
       # Same check a consumer runs before trusting a restored slot.
       - name: Validate the Windows server prebuild before saving
-        id: orcad-prebuild-validate
+        id: ekid-prebuild-validate
         if: >-
           github.event_name != 'pull_request' && matrix.os != 'windows-2025' &&
-          steps.orcad-prebuild.outputs.cache-hit != 'true' && steps.orcad-prebuild.outputs.cache-key != ''
-        run: node config/scripts/orcad-distribution/prebuilds/orcad-windows-prebuild-cache.mjs --validate
+          steps.ekid-prebuild.outputs.cache-hit != 'true' && steps.ekid-prebuild.outputs.cache-key != ''
+        run: node config/scripts/ekid-distribution/prebuilds/ekid-windows-prebuild-cache.mjs --validate
       - name: Save the Windows server prebuild
-        if: steps.orcad-prebuild-validate.outcome == 'success'
+        if: steps.ekid-prebuild-validate.outcome == 'success'
         continue-on-error: true
         uses: actions/cache/save@v5
         with:
-          path: ${{ steps.orcad-prebuild.outputs.cache-path }}
-          key: ${{ steps.orcad-prebuild.outputs.cache-key }}
+          path: ${{ steps.ekid-prebuild.outputs.cache-path }}
+          key: ${{ steps.ekid-prebuild.outputs.cache-key }}
 
       # Keep existing post-job cache saves eligible if the optional helper build fails on main.
       - uses: ./.github/actions/desktop-rust-cache

@@ -26,7 +26,7 @@ afterEach(() => {
 
 const localRow: Repo = {
   ...repo('repo-1', MOVED_REPO_PATH),
-  orcadRetained: { migrationId: 'move-1', environmentId: 'wsl:Ubuntu' }
+  ekidRetained: { migrationId: 'move-1', environmentId: 'wsl:Ubuntu' }
 }
 // The host's own row of the same project, as a paired catalog saves it.
 const hostRow: Repo = {
@@ -36,7 +36,7 @@ const hostRow: Repo = {
 
 const GUID = '0f0e0d0c-0b0a-0908-0706-050403020100'
 const answered = (distroId: string, at = RETAINED_AT + DAY_MS) => ({
-  runtimeId: 'orcad-1',
+  runtimeId: 'ekid-1',
   distroId,
   at: new Date(at).toISOString()
 })

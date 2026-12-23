@@ -1,4 +1,4 @@
-import '../../../desktop/electron-fixtures/orca-app'
+import '../../../desktop/electron-fixtures/epsilonkit-app'
 import { expect } from '@stablyai/playwright-test'
 import type {
   createRuntimeDesktopPairingOffer,

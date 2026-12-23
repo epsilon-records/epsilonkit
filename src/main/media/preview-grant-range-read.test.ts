@@ -36,7 +36,7 @@ describe('readPreviewGrantRange', () => {
   let directory: string
 
   beforeEach(async () => {
-    directory = await mkdtemp(join(tmpdir(), 'orca-preview-range-'))
+    directory = await mkdtemp(join(tmpdir(), 'epsilonkit-preview-range-'))
   })
 
   afterEach(async () => {

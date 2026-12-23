@@ -1,6 +1,6 @@
 import { defineMethod, defineStreamingMethod, type RpcContext, notShared } from '../../core'
 import { rpcCallerOperationKey } from '../../callers/rpc-caller-identity'
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { EpsilonKitRuntimeService } from '../../../epsilonkit-runtime'
 import * as paramsSchema from '../../../../../shared/rpc-contract/accounts/antigravity-accounts-params'
 import { AntigravityChatAuthConfigSchema } from '../../../../../shared/agent-accounts/antigravity/antigravity-chat-auth-config'
 import { pruneRemovedAgyCooldownsOnStore } from '../../../../providers/accounts/automatic-switch-source-recording'
@@ -26,16 +26,16 @@ import { withStrictMacOSProbeRunner } from '../../../../antigravity/native-macos
 import { createAgySignInHost } from './agy-sign-in-host'
 
 const releaseIdleAuthChats = () => chatBackend.releaseIdleAntigravityChats('auth settings')
-const restartIdleKeyChats = (runtime: OrcaRuntimeService): Promise<void> =>
+const restartIdleKeyChats = (runtime: EpsilonKitRuntimeService): Promise<void> =>
   chatRoute.savedChatAuthUsesGeminiApiKey(runtime.requireStore().getSettings().antigravityChatAuth)
     ? chatBackend.releaseIdleAntigravityChats('key')
     : Promise.resolve()
-const chatLaunchEnv = (runtime: OrcaRuntimeService) => () =>
+const chatLaunchEnv = (runtime: EpsilonKitRuntimeService) => () =>
   resolveHostStructuredAgentLaunchEnvironment('antigravity', runtime.requireStore().getSettings())
-const apiKeyStatus = (runtime: OrcaRuntimeService) =>
+const apiKeyStatus = (runtime: EpsilonKitRuntimeService) =>
   chatApiKey.readAntigravityChatApiKeyStatus(chatLaunchEnv(runtime))
 
-function detectChatAuth(runtime: OrcaRuntimeService) {
+function detectChatAuth(runtime: EpsilonKitRuntimeService) {
   // One environment read serves the key check and the ADC lookup.
   const env = chatLaunchEnv(runtime)()
   const launchEnv = () => env
@@ -48,7 +48,7 @@ function detectChatAuth(runtime: OrcaRuntimeService) {
   })
 }
 
-const agySignInHost = (runtime: OrcaRuntimeService, intent?: string) =>
+const agySignInHost = (runtime: EpsilonKitRuntimeService, intent?: string) =>
   createAgySignInHost(
     runtime,
     {
@@ -112,7 +112,7 @@ const accountsAnswer =
   }
 
 async function applyApiKeyChange(
-  runtime: OrcaRuntimeService,
+  runtime: EpsilonKitRuntimeService,
   mutate: () => Promise<void>,
   saved: boolean
 ): Promise<ReturnType<typeof apiKeyStatus>> {

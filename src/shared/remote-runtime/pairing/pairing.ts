@@ -57,7 +57,7 @@ function extractPairingCodeFromUrl(url: string): string | null {
     return null
   }
   // Exact pairing host prevents prefix matches such as orca://pairing from carrying runtime credentials.
-  if (parsed.protocol !== 'orca:' || parsed.hostname !== 'pair') {
+  if (parsed.protocol !== 'epsilonkit:' || parsed.hostname !== 'pair') {
     return null
   }
   if (parsed.pathname !== '' && parsed.pathname !== '/') {
@@ -101,9 +101,9 @@ export function parsePairingCodeDetailed(input: string): ParsePairingCodeDetaile
     return { ok: false, reason: 'extra-text-or-quotes' }
   }
 
-  const isOrcaUrl = trimmed.toLowerCase().startsWith('orca://')
+  const isEpsilonKitUrl = trimmed.toLowerCase().startsWith('orca://')
   let code: string
-  if (isOrcaUrl) {
+  if (isEpsilonKitUrl) {
     const extracted = extractPairingCodeFromUrl(trimmed)
     if (!extracted) {
       return { ok: false, reason: 'invalid-input' }
@@ -120,7 +120,7 @@ export function parsePairingCodeDetailed(input: string): ParsePairingCodeDetaile
     return {
       ok: false,
       reason:
-        isOrcaUrl || /^eyJ[A-Za-z0-9+/_-]{8,}/.test(code) ? 'whitespace-in-code' : 'invalid-input'
+        isEpsilonKitUrl || /^eyJ[A-Za-z0-9+/_-]{8,}/.test(code) ? 'whitespace-in-code' : 'invalid-input'
     }
   }
 
@@ -131,7 +131,7 @@ export function parsePairingCodeDetailed(input: string): ParsePairingCodeDetaile
     return {
       ok: false,
       reason:
-        isOrcaUrl || /^eyJ[A-Za-z0-9+/_-]+={0,2}$/.test(code) ? 'incomplete-code' : 'invalid-input'
+        isEpsilonKitUrl || /^eyJ[A-Za-z0-9+/_-]+={0,2}$/.test(code) ? 'incomplete-code' : 'invalid-input'
     }
   }
 
@@ -143,7 +143,7 @@ export function parsePairingCodeDetailed(input: string): ParsePairingCodeDetaile
   } catch {
     return {
       ok: false,
-      reason: isOrcaUrl || json.trimStart().startsWith('{') ? 'incomplete-code' : 'invalid-input'
+      reason: isEpsilonKitUrl || json.trimStart().startsWith('{') ? 'incomplete-code' : 'invalid-input'
     }
   }
 

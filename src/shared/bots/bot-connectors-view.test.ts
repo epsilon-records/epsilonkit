@@ -29,7 +29,7 @@ function googleRow(
 }
 const googleDetail = (googleAccounts?: string[]) => googleRow(googleAccounts)?.detail
 
-describe('orca bot connectors, Google', () => {
+describe('eki bot connectors, Google', () => {
   it('lists only the accounts the bot may use, with its own default', () => {
     expect(googleDetail(['me@gmail.com'])).toBe('me@gmail.com (default): Gmail ready')
     // The host's email case doesn't hide which is the default.
@@ -50,7 +50,7 @@ describe('orca bot connectors, Google', () => {
   })
 })
 
-describe('orca bot connectors, merged cloud and local chat apps', () => {
+describe('eki bot connectors, merged cloud and local chat apps', () => {
   it('lists connected cloud and local chat apps with commands, verbs, restrictions, and partial listings when cloud is offline', () => {
     const services = botConnectorServices(
       {
@@ -64,11 +64,11 @@ describe('orca bot connectors, merged cloud and local chat apps', () => {
       {
         gh: 'signed-in',
         linear: false,
-        cloudFailure: 'Orca Cloud offline.',
+        cloudFailure: 'EpsilonKit Cloud offline.',
         localChat: [
           {
             source: 'lark',
-            tool: 'orca lark',
+            tool: 'epsilonkit lark',
             actsAs: 'bot',
             available: true,
             verbs: ['find', 'post', 'attach'],
@@ -76,7 +76,7 @@ describe('orca bot connectors, merged cloud and local chat apps', () => {
           },
           {
             source: 'imessage',
-            tool: 'orca bot post --to owner',
+            tool: 'eki bot post --to owner',
             actsAs: 'owner',
             available: true,
             restrictions: ['paired owner DM only']
@@ -92,14 +92,14 @@ describe('orca bot connectors, merged cloud and local chat apps', () => {
         { source: 'slack', ref: 'slack:T1:workspace', label: 'Acme Slack' },
         { source: 'lark', ref: 'lark:cli_1:workspace', label: 'Acme' }
       ],
-      workspacesNote: 'Orca Cloud offline.'
+      workspacesNote: 'EpsilonKit Cloud offline.'
     })
 
-    expect(text).toContain('Feishu / Lark: `orca lark`, as Scout. Connected.')
+    expect(text).toContain('Feishu / Lark: `epsilonkit lark`, as Scout. Connected.')
     expect(text).toContain('Actions: find, post, attach · group read needs permission')
-    expect(text).toContain('iMessage: `orca bot post --to owner`, as your owner. Signed in.')
+    expect(text).toContain('iMessage: `eki bot post --to owner`, as your owner. Signed in.')
     expect(text).toContain(
-      'Discord: `orca bot reply`, as Scout. Couldn’t check connection. Orca Cloud offline.'
+      'Discord: `eki bot reply`, as Scout. Couldn’t check connection. EpsilonKit Cloud offline.'
     )
     expect(text).toContain(
       'Where Scout is (refs for automations):\nslack:T1:workspace  slack: Acme Slack'
@@ -107,7 +107,7 @@ describe('orca bot connectors, merged cloud and local chat apps', () => {
     expect(text).toContain(
       'Other chat places (not for automations):\nlark:cli_1:workspace  lark: Acme'
     )
-    expect(text).toContain('Orca Cloud offline.')
+    expect(text).toContain('EpsilonKit Cloud offline.')
     expect(text).not.toContain('--offer lark')
     expect(text).not.toContain('--offer discord')
   })

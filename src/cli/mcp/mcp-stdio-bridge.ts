@@ -1,4 +1,4 @@
-// Lightweight entrypoint for `orca mcp stdio-bridge`: avoids importing RuntimeClient or the HTTP/MCP
+// Lightweight entrypoint for `eki mcp stdio-bridge`: avoids importing RuntimeClient or the HTTP/MCP
 // SDK so wrapped Antigravity stdio MCP servers pay minimal startup cost.
 import { runMcpCommandBridge, type McpCommandLaunchInput } from './mcp-command-launch'
 
@@ -51,13 +51,13 @@ function readEnvTarget(): McpCommandLaunchInput | null {
   }
 }
 
-/** Runs `orca mcp stdio-bridge` from `ORCA_MCP_STDIO_TARGET` env or `[--] <command> [args...]`. */
+/** Runs `eki mcp stdio-bridge` from `ORCA_MCP_STDIO_TARGET` env or `[--] <command> [args...]`. */
 export async function runMcpStdioBridge(argv: readonly string[], cwd: string): Promise<void> {
   let target = readEnvTarget()
   if (!target) {
     const [command, ...args] = argv[0] === '--' ? argv.slice(1) : argv
     if (!command) {
-      process.stderr.write('orca mcp stdio-bridge: missing command\n')
+      process.stderr.write('eki mcp stdio-bridge: missing command\n')
       process.exitCode = 1
       return
     }

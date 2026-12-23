@@ -17,12 +17,12 @@ import {
   DEVICE_REGISTRY_UNAVAILABLE_GUIDANCE,
   E2EE_KEY_UNAVAILABLE_GUIDANCE,
   pairingUnavailable,
-  type OrcaRuntimeRpcServerOptions,
+  type EpsilonKitRuntimeRpcServerOptions,
   type PairingIdentityInitialization
 } from './runtime-rpc-pairing-types'
 
 export class RuntimeRpcBinaryRouting extends RuntimeRpcState {
-  constructor(options: OrcaRuntimeRpcServerOptions) {
+  constructor(options: EpsilonKitRuntimeRpcServerOptions) {
     super(options)
     this.runtime.setHasPairedRemoteClients?.(() =>
       this.deviceRegistry
@@ -210,13 +210,13 @@ export class RuntimeRpcBinaryRouting extends RuntimeRpcState {
 function logHostIdentityOutcome(outcome: HostIdentityOutcome): void {
   if (outcome.kind === 'kept') {
     console.error(
-      '[runtime] Could not apply ORCA_INSTANCE_ID; serving the existing pairing identity unchanged. Orca retries on the next start.',
+      '[runtime] Could not apply ORCA_INSTANCE_ID; serving the existing pairing identity unchanged. EpsilonKit retries on the next start.',
       outcome.error
     )
   } else if (outcome.kind === 'rotated' && outcome.reason === 'instance_changed') {
     // Loud on purpose: a value that changes on every start would un-pair clients each time.
     console.error(
-      '[runtime] ORCA_INSTANCE_ID differs from the value recorded with this pairing identity, so Orca created a new identity and removed all paired devices. Clients must pair with this host again. If this host was not copied, set ORCA_INSTANCE_ID to a value that stays the same across restarts.'
+      '[runtime] ORCA_INSTANCE_ID differs from the value recorded with this pairing identity, so EpsilonKit created a new identity and removed all paired devices. Clients must pair with this host again. If this host was not copied, set ORCA_INSTANCE_ID to a value that stays the same across restarts.'
     )
   } else if (outcome.kind === 'rotated') {
     console.error(

@@ -27,7 +27,7 @@ describe('uploadSkillPackageToSignedPolicy', () => {
 
   it('uploads end-to-end through the default headless client and HTTPS_PROXY', async () => {
     const payload = Buffer.from('proxied-skill-package-payload-abcdef')
-    const dir = await mkdtemp(join(tmpdir(), 'orca-skill-upload-test-'))
+    const dir = await mkdtemp(join(tmpdir(), 'epsilonkit-skill-upload-test-'))
     cleanups.push(() => rm(dir, { recursive: true, force: true }))
     const archivePath = join(dir, 'package.tar.gz')
     await writeFile(archivePath, payload)
@@ -68,7 +68,7 @@ describe('uploadSkillPackageToSignedPolicy', () => {
     expect(proxy.connects).toEqual([`${UPLOAD_HOST}:443`])
     const { method, headers, body } = await received.promise
     expect(method).toBe('POST')
-    const boundary = /^multipart\/form-data; boundary=(orca-skill-[0-9a-f]{36})$/.exec(
+    const boundary = /^multipart\/form-data; boundary=(epsilonkit-skill-[0-9a-f]{36})$/.exec(
       String(headers['content-type'])
     )?.[1]
     expect(boundary).toBeDefined()

@@ -25,7 +25,7 @@ import { stylesSheet } from './mobile-session-styles'
 import { TransientToast } from '../components/feedback/TransientToast'
 import type { MobileSessionController } from './use-mobile-session-controller'
 import { useMobileSessionContentKeyboardLift } from '../terminal/session/input-controls/use-mobile-session-keyboard-lift'
-import { useOpenUrlInOrca } from '../browser/tab-navigation/use-open-url-in-orca'
+import { useOpenUrlInEpsilonKit } from '../browser/tab-navigation/use-open-url-in-epsilonkit'
 import { useMobileTerminalLinkOpen } from '../terminal/session/links/use-mobile-terminal-link-open'
 import { BRIDGE_OPEN_INTENT_ROUTE_PARAM } from '../mobile-web-shell/bridge/page-lifecycle/bridge-route-update'
 import { useWorkspaceExecutionHost } from '../navigation/workspace-execution-host'
@@ -118,8 +118,8 @@ export function MobileSessionActiveContent(props: {
   } = controller
   const { keyboardLift, activeTerminalKeyboardLift } =
     useMobileSessionContentKeyboardLift(controller)
-  const openUrlInOrca = useOpenUrlInOrca(controller)
-  const terminalLinks = useMobileTerminalLinkOpen(controller, openUrlInOrca)
+  const openUrlInEpsilonKit = useOpenUrlInEpsilonKit(controller)
+  const terminalLinks = useMobileTerminalLinkOpen(controller, openUrlInEpsilonKit)
   const hostProfile = useHostProfile(hostId)
   const hostTitle = useHostDisplay(hostProfile).title
   const nativeChatHostOutage = useMobileSessionNativeChatHostOutage(controller, hostTitle, t)
@@ -176,7 +176,7 @@ export function MobileSessionActiveContent(props: {
           controller={controller}
           tab={activeMarkdownTab}
           executionHost={executionHost}
-          onOpenLink={openUrlInOrca}
+          onOpenLink={openUrlInEpsilonKit}
           keyboardLift={keyboardLift}
         />
         {toast}
@@ -356,7 +356,7 @@ export function MobileSessionActiveContent(props: {
                     keyboardInset={keyboardLift}
                     // A workspace routed to another server stops with that server, whose name the phone lacks.
                     hostName={executionHost === undefined && hostProfile ? hostTitle : null}
-                    onOpenUrlInOrca={openUrlInOrca}
+                    onOpenUrlInEpsilonKit={openUrlInEpsilonKit}
                     linkOpenMode={controller.linkOpenMode}
                     hostOutage={nativeChatHostOutage}
                     onRunInTerminal={nativeChatTerminalRunner(controller)}

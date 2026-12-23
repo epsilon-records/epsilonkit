@@ -22,7 +22,7 @@ const MAX_ASAR_BYTES = 250 * 1024 * 1024
 const STABLE_TAG_RE = /^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/
 const RUN_ID_RE = /^[0-9]+$/
 const X64_PE_MACHINE = 0x8664
-const X64_INSTALLER_FILENAME = 'orca-windows-setup.exe'
+const X64_INSTALLER_FILENAME = 'epsilonkit-windows-setup.exe'
 
 export function parseDistinguishedNameForUpdater(subject) {
   if (typeof subject !== 'string') {
@@ -38,7 +38,7 @@ export function verifyAppUpdateYmlContent(rawYaml) {
   if (!parsed || typeof parsed !== 'object') {
     throw new Error('resources/app-update.yml is not a YAML object')
   }
-  if (parsed.provider !== 'github' || parsed.owner !== 'stablyai' || parsed.repo !== 'orca') {
+  if (parsed.provider !== 'github' || parsed.owner !== 'stablyai' || parsed.repo !== 'epsilonkit') {
     throw new Error(`resources/app-update.yml unexpected publish target: ${JSON.stringify(parsed)}`)
   }
   if (JSON.stringify(parsed.publisherName) !== JSON.stringify(EXPECTED_BRIDGE_PUBLISHERS)) {
@@ -58,9 +58,9 @@ export function verifyAsarPackageJson(pkg, { expectedVersion, expectedSigningPro
       `app.asar package.json version mismatch: expected "${expectedVersion}", got "${pkg.version}"`
     )
   }
-  if (expectedSigningProvider && pkg.orcaSigningProvider !== expectedSigningProvider) {
+  if (expectedSigningProvider && pkg.epsilonkitSigningProvider !== expectedSigningProvider) {
     throw new Error(
-      `app.asar package.json orcaSigningProvider mismatch: expected "${expectedSigningProvider}", got "${pkg.orcaSigningProvider}"`
+      `app.asar package.json epsilonkitSigningProvider mismatch: expected "${expectedSigningProvider}", got "${pkg.epsilonkitSigningProvider}"`
     )
   }
   return pkg
@@ -107,18 +107,18 @@ export function verifyExtractedAzureTwinPayload({
   const asarEntries = listPackage(asarPath).map((entry) =>
     entry.replace(/\\/g, '/').replace(/^\/+/, '')
   )
-  const leaked = asarEntries.filter((entry) => /orca-windows-setup.*\.exe$/i.test(entry))
+  const leaked = asarEntries.filter((entry) => /epsilonkit-windows-setup.*\.exe$/i.test(entry))
   if (leaked.length > 0) {
     throw new Error(`Build contamination: app.asar contains installer(s): ${leaked.join(', ')}`)
   }
   const pkg = JSON.parse(extractFile(asarPath, 'package.json').toString('utf8'))
   verifyAsarPackageJson(pkg, { expectedVersion, expectedSigningProvider })
 
-  const orcaExePath = join(extractDir, 'EpsilonKit.exe')
-  if (!existsSync(orcaExePath)) {
-    throw new Error(`Missing ${orcaExePath} in extracted payload`)
+  const epsilonkitExePath = join(extractDir, 'EpsilonKit.exe')
+  if (!existsSync(epsilonkitExePath)) {
+    throw new Error(`Missing ${epsilonkitExePath} in extracted payload`)
   }
-  const peFd = openSync(orcaExePath, 'r')
+  const peFd = openSync(epsilonkitExePath, 'r')
   let pePrefix
   try {
     pePrefix = Buffer.alloc(4096)
@@ -133,7 +133,12 @@ export function verifyExtractedAzureTwinPayload({
       `EpsilonKit.exe: PE machine mismatch for x64 (got 0x${machine.toString(16)}, expected 0x${X64_PE_MACHINE.toString(16)})`
     )
   }
-  return { appUpdate, version: pkg.version, signingProvider: pkg.orcaSigningProvider, machine }
+  return {
+    appUpdate,
+    version: pkg.version,
+    signingProvider: pkg.epsilonkitSigningProvider,
+    machine
+  }
 }
 
 /**
@@ -180,7 +185,7 @@ export function buildTwinR2Keys({ mode, tag, runId }) {
     if (/(?:^|\/)(?:latest|stable)(?:-arm64)?\.yml$/i.test(key)) {
       throw new Error(`Safety violation: Azure twin key must never touch update manifest "${key}"`)
     }
-    if (/^(?:releases\/[^/]+|latest)\/orca-windows-setup(?:-arm64)?\.exe$/i.test(key)) {
+    if (/^(?:releases\/[^/]+|latest)\/epsilonkit-windows-setup(?:-arm64)?\.exe$/i.test(key)) {
       throw new Error(
         `Safety violation: Azure twin key must never overwrite SignPath installer "${key}"`
       )

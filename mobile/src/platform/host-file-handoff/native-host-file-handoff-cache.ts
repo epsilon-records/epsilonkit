@@ -10,7 +10,7 @@ export type CachedHandoff = {
   file: FsFile
 }
 
-// Bounded to one latest staged file per verb folder (orca-pdf, orca-document, orca-file-share).
+// Bounded to one latest staged file per verb folder (epsilonkit-pdf, epsilonkit-document, epsilonkit-file-share).
 const lastCachedByFolder = new Map<string, CachedHandoff>()
 
 function matchesCachedHandoff(

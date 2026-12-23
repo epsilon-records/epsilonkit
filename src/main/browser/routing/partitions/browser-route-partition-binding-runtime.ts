@@ -5,18 +5,18 @@ import { BINDING_FILE_NAME } from './browser-route-partition-files'
 
 const PARTITION_DATA_DIRECTORY_NAME = 'Partitions'
 let bindingFilePathOverride: string | null = null
-let activeOrcaProfileId: string | null = null
+let activeEpsilonKitProfileId: string | null = null
 
-export function configureBrowserRoutePartitionBindingsForOrcaProfile(options: {
-  orcaProfileId: string
+export function configureBrowserRoutePartitionBindingsForEpsilonKitProfile(options: {
+  epsilonkitProfileId: string
   profileDirectory: string
 }): void {
   bindingFilePathOverride = join(options.profileDirectory, BINDING_FILE_NAME)
-  activeOrcaProfileId = options.orcaProfileId
+  activeEpsilonKitProfileId = options.epsilonkitProfileId
 }
 
-export function activeBrowserRoutePartitionOrcaProfileId(): string | null {
-  return activeOrcaProfileId
+export function activeBrowserRoutePartitionEpsilonKitProfileId(): string | null {
+  return activeEpsilonKitProfileId
 }
 
 export function routePartitionDataRoot(): string {

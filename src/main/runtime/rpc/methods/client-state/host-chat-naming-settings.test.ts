@@ -20,7 +20,7 @@ import {
   createSqliteTestStore,
   readPersistedState
 } from '../../../../persistence/persistence-test-harness'
-import { OrcaRuntimeService } from '../../../orca-runtime'
+import { EpsilonKitRuntimeService } from '../../../epsilonkit-runtime'
 import { RpcDispatcher } from '../../dispatcher'
 import type { RpcDispatchStreamingOptions } from '../../dispatch/dispatcher-stream-options'
 import { CLIENT_UI_METHODS } from './client-ui'
@@ -37,7 +37,7 @@ vi.mock('../../../../claude/agent-view/agent-view-service', () => ({
 let directory: string
 
 beforeEach(() => {
-  directory = mkdtempSync(join(tmpdir(), 'orca-host-chat-naming-'))
+  directory = mkdtempSync(join(tmpdir(), 'epsilonkit-host-chat-naming-'))
 })
 
 afterEach(async () => {
@@ -53,8 +53,8 @@ const desktopPerson: RpcDispatchStreamingOptions = {
 }
 
 const refusedForChatNaming: Record<string, RpcDispatchStreamingOptions> = {
-  "this host's own orca CLI": {},
-  'the orca CLI over a desktop pairing': {
+  "this host's own epsilonkit CLI": {},
+  'the epsilonkit CLI over a desktop pairing': {
     callerScope: paired,
     pairedDeviceId: 'desktop-1',
     clientCapabilities: [CLI_AGENT_CALLER_CLIENT_CAPABILITY]
@@ -105,7 +105,7 @@ describe('paired remote host chat naming settings (#72122)', () => {
         }
       }
     })
-    const runtime = new OrcaRuntimeService(store)
+    const runtime = new EpsilonKitRuntimeService(store)
     const dispatch = (
       method: 'settings.get' | 'settings.update' | 'settings.updatePRBotAuthorOverride',
       params: unknown,

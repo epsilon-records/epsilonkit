@@ -78,7 +78,7 @@ import { resolveWorktreeCreateBase } from '../../workspaces/creation/worktree-cr
 import type { ForgeProviderId } from '../../source-control/forge-provider'
 import { validateGitPushTarget } from '../../git/remotes/push-target-validation'
 import { gitExecFileAsync } from '../../git/command-runner/git-exec-file'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { EpsilonKitRuntimeService } from '../../runtime/epsilonkit-runtime'
 import type {
   RemoteFetchResult,
   RemoteTrackingBase
@@ -100,13 +100,13 @@ import {
   defaultTabsWithoutCommands,
   sharedSetupLacksApproval
 } from '../../workspace-hooks/created-worktree-setup-trust'
-import { getCommittedStoreTrustedOrcaHooks } from '../../runtime/client/mutate-trusted-orca-hooks'
+import { getCommittedStoreTrustedEpsilonKitHooks } from '../../runtime/client/mutate-trusted-epsilonkit-hooks'
 import { isTuiAgent } from '../../../shared/agent-launch/catalog/tui-agent-config'
 import { notifyWorktreesChanged } from './worktree-change-notifications'
 import {
-  extendOrcaWorktreeSettle,
-  runOrcaWorktreeMutation
-} from './listing/orca-worktree-mutation-echo'
+  extendEpsilonKitWorktreeSettle,
+  runEpsilonKitWorktreeMutation
+} from './listing/epsilonkit-worktree-mutation-echo'
 
 type CreateWorktreeArgsWithSystemProvenance = CreateWorktreeArgs & {
   automationProvenance?: AutomationWorkspaceProvenance
@@ -430,7 +430,7 @@ export function recordWorkspaceLineageForCreatedWorktree(
 
 /** Same refusal as the RPC create, before any checkout exists: a well-formed ref from another store. */
 async function assertCreatableCrossStoreParent(
-  runtime: OrcaRuntimeService,
+  runtime: EpsilonKitRuntimeService,
   parent: NonNullable<CreateWorktreeArgs['crossStoreParent']>
 ): Promise<void> {
   // IPC args are unchecked.
@@ -441,7 +441,7 @@ async function assertCreatableCrossStoreParent(
 }
 
 async function spawnLocalStartupAndSetupTerminals(args: {
-  runtime: OrcaRuntimeService
+  runtime: EpsilonKitRuntimeService
   worktree: Worktree
   startup: CreateWorktreeArgs['startup']
   setup: CreateWorktreeResult['setup']
@@ -846,7 +846,7 @@ async function adoptExistingForkRemoteForBranch(
     )
   }
   const restored = await restoreUpstreamAfterMaterialize(execGit, repoPath, target)
-  // Persist inherited Orca ownership for orphan cleanup; derive repo ID because IPC and runtime callers supply different context.
+  // Persist inherited EpsilonKit ownership for orphan cleanup; derive repo ID because IPC and runtime callers supply different context.
   const ownerRepoId = repoId ?? (worktree ? getRepoIdFromWorktreeId(worktree.id) : undefined)
   const owned =
     store !== undefined &&
@@ -992,7 +992,7 @@ export function createLocalWorktree(
   repo: Repo,
   store: Store,
   mainWindow: BroadcastableWindow | null,
-  runtime: OrcaRuntimeService,
+  runtime: EpsilonKitRuntimeService,
   timing: WorktreeCreateTimingRecorder = createWorktreeCreateTimingRecorder(),
   onWorkspaceCreated?: (worktreeId: string) => void
 ): Promise<CreateWorktreeResult> {
@@ -1028,7 +1028,7 @@ async function performLocalWorktreeCreate(
   mainWindow: BroadcastableWindow | null,
   rearm: PreparationRearmHolder,
   timing: WorktreeCreateTimingRecorder,
-  runtime: OrcaRuntimeService,
+  runtime: EpsilonKitRuntimeService,
   pathClaim: WorktreeCreatePathClaim,
   onWorkspaceCreated?: (worktreeId: string) => void
 ): Promise<CreateWorktreeResult> {
@@ -1769,7 +1769,7 @@ async function performLocalWorktreeCreate(
   try {
     // The mutation's trailing invalidation keeps older detected scans from publishing pre-create catalogs.
     addResult =
-      (await runOrcaWorktreeMutation(repo.id, () =>
+      (await runEpsilonKitWorktreeMutation(repo.id, () =>
         timing.time('git_worktree_add', async () => {
           // Exact mode skips prepared checkouts so the final write is a non-forcing `worktree add -b`.
           if (
@@ -1937,10 +1937,10 @@ async function performLocalWorktreeCreate(
     lastActivityAt: now,
     // createdAt protects the new worktree from ambient PTY bumps for CREATE_GRACE_MS.
     createdAt: now,
-    orcaCreatedAt: now,
-    orcaCreationSource: 'desktop',
+    epsilonkitCreatedAt: now,
+    epsilonkitCreationSource: 'desktop',
     creatorProvenance: { kind: 'host' },
-    orcaCreationWorkspaceLayout: getWorktreeCreationLayout(repo, settings),
+    epsilonkitCreationWorkspaceLayout: getWorktreeCreationLayout(repo, settings),
     ...(args.automationProvenance ? { automationProvenance: args.automationProvenance } : {}),
     ...(args.cliProvenance ? { cliProvenance: args.cliProvenance } : {}),
     baseRef: metadataBaseRef,
@@ -2103,11 +2103,11 @@ async function performLocalWorktreeCreate(
       createdYamlHooks,
       args.setupDecision,
       args,
-      { trustedOrcaHooks: getCommittedStoreTrustedOrcaHooks(store), repos: store.getRepos() }
+      { trustedEpsilonKitHooks: getCommittedStoreTrustedEpsilonKitHooks(store), repos: store.getRepos() }
     )
     if (lacksApproval) {
       setupApprovalWarning =
-        'orca.yaml setup skipped because it was not approved; approve it in Orca or pass --setup run to run it.'
+        'epsilonkit.yaml setup skipped because it was not approved; approve it in EpsilonKit or pass --setup run to run it.'
     }
     // Only the approved content may run; the client re-prompts with the branch's.
     const setupDecision = setupTrustMismatch || lacksApproval ? 'skip' : args.setupDecision
@@ -2203,7 +2203,7 @@ async function performLocalWorktreeCreate(
     )
   }
 
-  extendOrcaWorktreeSettle(repo.id)
+  extendEpsilonKitWorktreeSettle(repo.id)
   notifyLineageRepos(
     (repoId) => {
       notifyWorktreesChanged(mainWindow, repoId)

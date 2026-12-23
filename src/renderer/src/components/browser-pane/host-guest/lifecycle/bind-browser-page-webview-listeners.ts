@@ -6,7 +6,7 @@ import {
 import { getBrowserDisplayTitle } from '../../../../../../shared/browser/browser-display-title'
 import { publishNativeChatVisualGuestTheme } from '@/components/native-chat/media/visuals/NativeChatVisualGuestThemePublisher'
 import { normalizeBrowserGuestSrc } from '../../../../../../shared/browser/extensions/browser-extension-url'
-import '../../../../../../shared/orca-profiles/constants'
+import '../../../../../../shared/epsilonkit-profiles/constants'
 import { ORCA_BROWSER_BLANK_URL } from '../../../../../../shared/browser/browser-blank-page'
 import { parkBrowserPageViewport } from '../viewport/browser-page-viewport'
 import { subscribeBrowserSystemResume } from '../recovery/browser-system-resume'
@@ -149,7 +149,7 @@ export function bindBrowserPageWebviewListeners({
 
   webview.addEventListener('did-attach', handleDidAttach)
   const attachedNavigationReady = (): void => {
-    delete webview.dataset.orcaAttachPending
+    delete webview.dataset.epsilonkitAttachPending
   }
   webview.addEventListener('did-finish-load', attachedNavigationReady)
   webview.addEventListener('did-fail-load', attachedNavigationReady)

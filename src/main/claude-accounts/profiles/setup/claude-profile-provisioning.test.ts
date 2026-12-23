@@ -29,7 +29,7 @@ afterEach(() => {
 
 describe('provisionClaudeProfile', () => {
   it('copies shared files but never saved copies or private state', async () => {
-    root = mkdtempSync(join(tmpdir(), 'orca-claude-provision-'))
+    root = mkdtempSync(join(tmpdir(), 'epsilonkit-claude-provision-'))
     const userHome = join(root, 'home')
     const defaultHome = join(userHome, '.claude')
     const profileHome = join(root, 'profile', 'config')
@@ -100,7 +100,7 @@ describe('provisionClaudeProfile', () => {
   })
 
   it('shares state from a user .claude.json that starts with a UTF-8 BOM', async () => {
-    root = mkdtempSync(join(tmpdir(), 'orca-claude-provision-'))
+    root = mkdtempSync(join(tmpdir(), 'epsilonkit-claude-provision-'))
     const userHome = join(root, 'home')
     const profileHome = join(root, 'profile', 'config')
     mkdirSync(userHome, { recursive: true })
@@ -118,7 +118,7 @@ describe('provisionClaudeProfile', () => {
 })
 
 it('isolates provider routing across settings, local overrides and shared state on setup and sync', async () => {
-  root = mkdtempSync(join(tmpdir(), 'orca-claude-isolation-'))
+  root = mkdtempSync(join(tmpdir(), 'epsilonkit-claude-isolation-'))
   const userHome = join(root, 'home')
   const defaultHome = join(userHome, '.claude')
   const profileHome = join(root, 'profile', 'config')
@@ -192,7 +192,7 @@ it('isolates provider routing across settings, local overrides and shared state 
 })
 
 it('skips unreadable or ambiguous configuration without falling back to a raw copy', async () => {
-  root = mkdtempSync(join(tmpdir(), 'orca-claude-invalid-'))
+  root = mkdtempSync(join(tmpdir(), 'epsilonkit-claude-invalid-'))
   const userHome = join(root, 'home')
   const defaultHome = join(userHome, '.claude')
   const profileHome = join(root, 'profile', 'config')
@@ -222,7 +222,7 @@ it('skips unreadable or ambiguous configuration without falling back to a raw co
 })
 
 function profileFixture() {
-  root = mkdtempSync(join(tmpdir(), 'orca-claude-copy-'))
+  root = mkdtempSync(join(tmpdir(), 'epsilonkit-claude-copy-'))
   const userHome = join(root, 'home')
   const defaultHome = join(userHome, '.claude')
   const profileHome = join(root, 'profile', 'config')

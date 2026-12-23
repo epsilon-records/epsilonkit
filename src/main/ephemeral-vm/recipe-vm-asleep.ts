@@ -6,7 +6,7 @@ import {
 import { listEphemeralVmRuntimesCachedAsync } from '../../shared/remote-runtime/ephemeral-vm-store/ephemeral-vm-runtime-store-async'
 import { onEphemeralVmRuntimesChanged } from '../../shared/remote-runtime/ephemeral-vm-store/ephemeral-vm-runtime-store-events'
 import type { EphemeralVmHostLifecycle } from '../../shared/execution-host/execution-host-health'
-import type { ManagedOrcadDeploymentSummary } from '../../shared/execution-host/managed-orcad-execution-host'
+import type { ManagedEkidDeploymentSummary } from '../../shared/execution-host/managed-ekid-execution-host'
 import type { RuntimeEnvironmentSource } from '../../shared/remote-runtime/host-catalog/runtime-environments'
 import { listEphemeralVmRuntimes } from '../../shared/remote-runtime/ephemeral-vm-store/ephemeral-vm-runtime-store'
 import type { EphemeralVmRuntimeRecord } from '../../shared/remote-runtime/ephemeral-vm-store/ephemeral-vm-runtimes'
@@ -19,7 +19,7 @@ import {
 import { getRuntimeOwnedSshTargetId } from '../ssh/targets/ssh-target-runtime-ownership'
 
 /**
- * The one answer to "may Orca dial this VM in the background?" (#36363). A VM is asleep while its
+ * The one answer to "may EpsilonKit dial this VM in the background?" (#36363). A VM is asleep while its
  * record says suspended (or its resume failed) and no wake is under way. Background reconnects,
  * health probes and polling must not dial it then: a provider that resumes on a new SSH login or
  * connection would wake it, and the sleep would save nothing. A wake (opening the workspace,
@@ -85,7 +85,7 @@ export async function prepareRecipeVmServerSleepCheck(
   return prepareRecipeVmEnvironmentSleepCheck(root, environmentId)
 }
 
-/** Whether this Orca-owned SSH host is the host of a recipe VM that is asleep. */
+/** Whether this EpsilonKit-owned SSH host is the host of a recipe VM that is asleep. */
 export function isRecipeVmSshTargetAsleep(userDataPath: string, targetId: string): boolean {
   // Why first: every other SSH host skips the VM store read.
   if (!isRuntimeOwnedSshTargetId(targetId)) {
@@ -111,7 +111,7 @@ export async function ephemeralVmHostLifecyclesFor(
   environments: readonly {
     id: string
     source?: RuntimeEnvironmentSource
-    orcadDeployment?: ManagedOrcadDeploymentSummary | null
+    ekidDeployment?: ManagedEkidDeploymentSummary | null
   }[]
 ): Promise<EphemeralVmHostLifecycle[] | undefined> {
   const vmIds = new Set(environments.filter(isRecipeVmRuntimeEnvironment).map((e) => e.id))

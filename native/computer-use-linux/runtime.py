@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Orca Linux computer-use bridge.
+"""EpsilonKit Linux computer-use bridge.
 
-The Node sidecar owns Orca's public API. This process is intentionally a small
+The Node sidecar owns EpsilonKit's public API. This process is intentionally a small
 AT-SPI adapter: read one JSON operation file, execute it in the user's desktop
 session, and print one JSON response.
 """
@@ -1126,7 +1126,7 @@ def kwin_layout(bus):
     if kwin is None:
         raise ValueError("KWin is not on the session bus")
     token = uuid.uuid4().hex
-    path = "/dev/orca/ComputerUse/KWinReport/" + token
+    path = "/dev/epsilonkit/ComputerUse/KWinReport/" + token
     reports = []
 
     def on_call(_connection, sender, _path, _interface, method, parameters, invocation):
@@ -1136,8 +1136,8 @@ def kwin_layout(bus):
 
     interface = Gio.DBusNodeInfo.new_for_xml(KWIN_REPORT_XML).interfaces[0]
     registration = bus.register_object(path, interface, on_call, None, None)
-    plugin = "orca-computer-use-" + token
-    descriptor, script_path = tempfile.mkstemp(prefix="orca-kwin-", suffix=".js", dir=os.environ.get("XDG_RUNTIME_DIR"))
+    plugin = "epsilonkit-computer-use-" + token
+    descriptor, script_path = tempfile.mkstemp(prefix="epsilonkit-kwin-", suffix=".js", dir=os.environ.get("XDG_RUNTIME_DIR"))
     try:
         target = json.dumps([bus.get_unique_name(), path, "dev.orca.ComputerUse.KWinReport"])
         with os.fdopen(descriptor, "w", encoding="utf-8") as handle:
@@ -1229,7 +1229,7 @@ def take_portal_file(uri, not_before):
 
 def portal_screenshot_png(bus):
     permissions = screenshot_permissions(bus)
-    token = "orca_" + uuid.uuid4().hex
+    token = "epsilonkit_" + uuid.uuid4().hex
     answers = []
     subscription = bus.signal_subscribe(None, "org.freedesktop.portal.Request", "Response", None, None,
                                         Gio.DBusSignalFlags.NONE,
@@ -1499,7 +1499,7 @@ def make_snapshot(query, screenshot_request, window_id=None, window_index=None, 
     window_title = name_of(window)
     screenshot = capture_png(bounds, screenshot_request, app, window) if screenshot_request is not None else None
     if screenshot_request is not None and bounds is None and placement.window_coords:
-        screenshot = screenshot_failure("GTK 4 screenshot skipped: Orca can't tell where this window sits on screen; "
+        screenshot = screenshot_failure("GTK 4 screenshot skipped: EpsilonKit can't tell where this window sits on screen; "
                                         "use --no-screenshot and trust the tree")
     geometry = GeometryReader()
     for item in records:
@@ -1551,7 +1551,7 @@ def handshake_response():
     )
     return {
         "platform": "linux",
-        "provider": "orca-computer-use-linux",
+        "provider": "epsilonkit-computer-use-linux",
         "providerVersion": "1.0.0",
         "protocolVersion": 1,
         "supports": {
@@ -1723,7 +1723,7 @@ def activate_focused_entry(app, window):
 
 def screen_point(placed, saved_element=None, x=None, y=None, node=None):
     if placed.window_coords and placed.origin is None:
-        raise RuntimeError("unsupported capability: Orca can't tell where this GTK 4 window sits on screen, so "
+        raise RuntimeError("unsupported capability: EpsilonKit can't tell where this GTK 4 window sits on screen, so "
                            "pointer input would miss; nothing was sent. Use an element's accessibility action or set-value")
     window_rect = placed.screen(placed.window)
     rect = placed.screen(node) if node is not None else None
@@ -2215,7 +2215,7 @@ def temporary_x11_keymap(value, read_receipt):
 
     if Gdk is None and not value.isascii():
         raise RuntimeError("unsupported capability: synthetic Unicode text requires GDK on X11")
-    lock = open(os.path.join(os.environ["XDG_RUNTIME_DIR"], "orca-computer-keyboard.lock"), "a")
+    lock = open(os.path.join(os.environ["XDG_RUNTIME_DIR"], "epsilonkit-computer-keyboard.lock"), "a")
     try:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)

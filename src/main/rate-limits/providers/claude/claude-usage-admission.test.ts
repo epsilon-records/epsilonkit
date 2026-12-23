@@ -87,7 +87,7 @@ const runAdm = (ep: 'base' | 'grant', t: string, g: () => Promise<Response>) =>
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'], now: START })
   PROXY_ENVIRONMENT_KEYS.forEach((k) => vi.stubEnv(k, ''))
-  dir = mkdtempSync(join(tmpdir(), 'orca-claude-adm-'))
+  dir = mkdtempSync(join(tmpdir(), 'epsilonkit-claude-adm-'))
   void (Object.assign(cred, { token: 'tok-a', reads: 0, fn: null }), cliSpy.mockClear(), reset())
 })
 afterEach(() => {

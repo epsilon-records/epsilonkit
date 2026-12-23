@@ -13,9 +13,9 @@ import { removeHost } from './host-store'
 import { forgetKeptBots } from '../bots/kept-server-bot-listings'
 import { forgetBotAvatarClients } from '../bots/bot-avatar-uploads'
 import { forgetHostAgentCliUpdates } from '../host-screen/identity/updates/host-agent-cli-updates'
-import { forgetHostOrcaUpdate } from '../host-screen/identity/updates/host-orca-update'
+import { forgetHostEpsilonKitUpdate } from '../host-screen/identity/updates/host-epsilonkit-update'
 import { forgetManagedServerUpdates } from '../host-screen/identity/updates/host-managed-server-update'
-import { hostOrcaUpdateKeyOwnedBy } from '../host-screen/identity/updates/host-orca-update-transport'
+import { hostEpsilonKitUpdateKeyOwnedBy } from '../host-screen/identity/updates/host-epsilonkit-update-transport'
 
 export async function removeHostAndCloseClient(
   hostId: string,
@@ -39,8 +39,8 @@ export async function removeHostAndCloseClient(
   forgetKeptBots(hostId)
   forgetBotAvatarClients(hostId)
   forgetHostAgentCliUpdates(hostId)
-  forgetHostOrcaUpdate(hostId)
-  forgetManagedServerUpdates((key) => hostOrcaUpdateKeyOwnedBy(key, hostId), {
+  forgetHostEpsilonKitUpdate(hostId)
+  forgetManagedServerUpdates((key) => hostEpsilonKitUpdateKeyOwnedBy(key, hostId), {
     evenIfRunning: true
   })
   // After commit, cache cleanup must not delay/fail removal; later eviction can reclaim failures.

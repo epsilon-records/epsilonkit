@@ -27,7 +27,7 @@ export type LocalActionContext = {
 
 export type LocalChatActions = {
   readonly source: LocalConnectorSource
-  /** Workspaces/accounts connected for this bot without calling Orca Cloud. */
+  /** Workspaces/accounts connected for this bot without calling EpsilonKit Cloud. */
   places(bot: Bot, runtime: LocalChatActionRuntime): Promise<BotConnectorWorkspace[]>
   /** Live capability summary intersecting implemented handlers and this bot's live grants. */
   capabilities(bot: Bot, runtime: LocalChatActionRuntime): Promise<LocalChatConnectorState | null>
@@ -39,7 +39,7 @@ export type LocalChatActions = {
 }
 
 export const USE_REPLY_REFUSAL =
-  "This is the conversation that woke you. Nothing sent. Use `orca bot reply --text '...'` or your final answer."
+  "This is the conversation that woke you. Nothing sent. Use `eki bot reply --text '...'` or your final answer."
 
 /** Returns a refusal if the caller aborted the RPC before an outbound mutation started. */
 export function abortedLocalAction(

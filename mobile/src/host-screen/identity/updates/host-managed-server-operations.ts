@@ -1,13 +1,13 @@
 // The two desktop RPCs a phone uses for the computer's SSH-managed servers; the desktop answers both.
 import * as z from 'zod'
-import type { OrcadManagedPastLiveTerminals } from '../../../../../src/shared/remote-runtime/orcad-lifecycle/orcad-managed-runtime'
+import type { EkidManagedPastLiveTerminals } from '../../../../../src/shared/remote-runtime/ekid-lifecycle/ekid-managed-runtime'
 import { bindDeferredRpcOperation, defineRpcOperation } from '../../../transport/rpc/rpc-operation'
 import { rpcResultVariant } from '../../../transport/rpc/rpc-operation-result-reader'
 
-/** What the phone shows of a managed server: the Orca it runs, and the build Update would move it to. */
+/** What the phone shows of a managed server: the EpsilonKit it runs, and the build Update would move it to. */
 export type ManagedServerUpdateStatus = {
   activeVersion: string | null
-  /** The Orca release behind `activeVersion`, when the desktop knows it. */
+  /** The EpsilonKit release behind `activeVersion`, when the desktop knows it. */
   activeAppVersion: string | null
   /** The desktop's bundled build when Update would move the server to it. */
   availableUpdate: string | null
@@ -70,5 +70,5 @@ export const managedServerUpdate = bindDeferredRpcOperation(
 
 export type ManagedServerUpdateParams = {
   selector: string
-  pastLiveTerminals?: OrcadManagedPastLiveTerminals
+  pastLiveTerminals?: EkidManagedPastLiveTerminals
 }

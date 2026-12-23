@@ -180,8 +180,8 @@ export function resolveOpenCodeSourceConfigDir(
   inheritedEnv: NodeJS.ProcessEnv = process.env
 ): string | undefined {
   const configDir = baseEnv.OPENCODE_CONFIG_DIR ?? inheritedEnv.OPENCODE_CONFIG_DIR
-  const orcaConfigDir = baseEnv.ORCA_OPENCODE_CONFIG_DIR ?? inheritedEnv.ORCA_OPENCODE_CONFIG_DIR
-  if (configDir && orcaConfigDir && configDir !== orcaConfigDir) {
+  const epsilonkitConfigDir = baseEnv.ORCA_OPENCODE_CONFIG_DIR ?? inheritedEnv.ORCA_OPENCODE_CONFIG_DIR
+  if (configDir && epsilonkitConfigDir && configDir !== epsilonkitConfigDir) {
     return configDir
   }
   const sourceDir =
@@ -190,8 +190,8 @@ export function resolveOpenCodeSourceConfigDir(
     return sourceDir
   }
 
-  // Matching public/private paths identify Orca-owned state, not user config to mirror into child Orcas.
-  if (configDir && orcaConfigDir && configDir === orcaConfigDir) {
+  // Matching public/private paths identify EpsilonKit-owned state, not user config to mirror into child EpsilonKits.
+  if (configDir && epsilonkitConfigDir && configDir === epsilonkitConfigDir) {
     return undefined
   }
 

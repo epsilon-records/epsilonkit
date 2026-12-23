@@ -43,7 +43,7 @@ export type SidebarThread = AgentPaneThread & { saved?: SavedThread; untitledCha
 const STORE = 'threads'
 let connect: (() => Promise<IDBDatabase>) | undefined
 function database() {
-  connect ??= indexedDbConnection(indexedDB, 'orca-thread-history', 1, (db) => {
+  connect ??= indexedDbConnection(indexedDB, 'epsilonkit-thread-history', 1, (db) => {
     db.createObjectStore(STORE, { keyPath: ['profile', 'key'] }).createIndex('profile', 'profile')
   })
   return connect()

@@ -26,7 +26,7 @@ import type {
 } from '../../../../orchestration/db/orchestration-records'
 import type { OrchestrationDb } from '../../../../orchestration/db/orchestration-db'
 import { isEquivalentPaneKey } from '../../../../orchestration/db/pane-key-match'
-import { currentRunCoordinatorOrcaSessionId } from '../../../../orchestration/db/runs/run-coordinator-orca-session'
+import { currentRunCoordinatorEpsilonKitSessionId } from '../../../../orchestration/db/runs/run-coordinator-epsilonkit-session'
 import {
   runBoundToCoordinator,
   sessionCallerOf
@@ -35,18 +35,18 @@ import { activeCreatorDispatch } from '../../../../orchestration/workers/reports
 import type { RpcContext } from '../../../core'
 import { workerApprovalAccess, type WorkerApprovalAccess } from '../access/worker-approval-access'
 import {
-  formatOrcaSessionAddress,
-  parseOrcaSessionAddress
-} from '../../../../../../shared/agent-session/identity/orca-session-address'
+  formatEpsilonKitSessionAddress,
+  parseEpsilonKitSessionAddress
+} from '../../../../../../shared/agent-session/identity/epsilonkit-session-address'
 import { replaceWrappedDispatchCapabilities } from '../../../../orchestration/terminal-authority/views/worker-terminal-redaction'
 
 export type WorkerApprovalAnswerReceipt = {
   approvalId: string
   dispatchId: string
   decision: WorkerApprovalAnswerDecision
-  /** The worker's own label for the option Orca picked. */
+  /** The worker's own label for the option EpsilonKit picked. */
   option: string
-  /** The agent's answer could not carry the reason, so Orca queued it on the original dispatch. */
+  /** The agent's answer could not carry the reason, so EpsilonKit queued it on the original dispatch. */
   reasonMessageId: string | null
 }
 
@@ -71,7 +71,7 @@ type ApprovalAnswerRuntime = Pick<
   'getOrchestrationDb' | 'notifyMessageArrived' | 'terminalWorkerApprovals'
 >
 
-/** Answers a worker's open approval as Orca, and closes the card at once when the prompt is already
+/** Answers a worker's open approval as EpsilonKit, and closes the card at once when the prompt is already
  *  gone; the access check decided who may answer and with what reason. */
 export async function answerWorkerApproval(
   params: z.infer<typeof ApprovalAnswerParams>,
@@ -101,11 +101,11 @@ export async function answerWorkerApproval(
     access
   )
   const custody = structuredMailboxCustody(`dispatch:${dispatch.id}`, db)
-  // Orca can't tell whether this is a chat worker: answering or closing either way could be wrong.
+  // EpsilonKit can't tell whether this is a chat worker: answering or closing either way could be wrong.
   if (custody === 'unverifiable' && !runtime.terminalWorkerApprovals.isHeld(params.prompt)) {
     throw new OrchestrationError(
       'approval_refused',
-      `Orca could not read the worker's chat, so ${params.prompt} was not answered. Try again.`,
+      `EpsilonKit could not read the worker's chat, so ${params.prompt} was not answered. Try again.`,
       { effectsApplied: false }
     )
   }
@@ -120,7 +120,7 @@ export async function answerWorkerApproval(
       message: access.reason ?? 'Denied by the owner.'
     })
     if (!answered.ok) {
-      // A prompt Orca no longer holds (a restart, an ended hook) can never close on its own.
+      // A prompt EpsilonKit no longer holds (a restart, an ended hook) can never close on its own.
       if (
         answered.code === 'approval_not_open' &&
         !runtime.terminalWorkerApprovals.isHeld(params.prompt)
@@ -259,8 +259,8 @@ function mailApprovalReason(
       id,
       from:
         params.from ??
-        (orchestrationCaller?.orcaSessionId
-          ? formatOrcaSessionAddress(orchestrationCaller.orcaSessionId)
+        (orchestrationCaller?.epsilonkitSessionId
+          ? formatEpsilonKitSessionAddress(orchestrationCaller.epsilonkitSessionId)
           : `run:${dispatch.run_id}`),
       to: `dispatch:${dispatch.id}`,
       subject: `${allowed ? 'Allowed' : 'Denied'}: ${replaceWrappedDispatchCapabilities(title).value}`,
@@ -312,9 +312,9 @@ function isReportMailboxCaller(
   if (!from) {
     return false
   }
-  const fromSession = parseOrcaSessionAddress(from)
+  const fromSession = parseEpsilonKitSessionAddress(from)
   return (
-    (fromSession !== null && currentRunCoordinatorOrcaSessionId(run) === fromSession) ||
+    (fromSession !== null && currentRunCoordinatorEpsilonKitSessionId(run) === fromSession) ||
     run.coordinator_handle === from
   )
 }

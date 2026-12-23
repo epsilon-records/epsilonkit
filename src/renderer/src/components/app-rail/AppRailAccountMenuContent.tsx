@@ -44,15 +44,15 @@ export function AppRailAccountMenuContent({
 }: AppRailAccountMenuContentProps): React.JSX.Element {
   const t = useTranslate()
   const canSignIn = useAppStoreKey(
-    'orcaProfileAuthStatus',
-    (orcaProfileAuthStatus) => orcaProfileAuthStatus?.configured === true
+    'epsilonkitProfileAuthStatus',
+    (epsilonkitProfileAuthStatus) => epsilonkitProfileAuthStatus?.configured === true
   )
   const reconnect = useAppStoreKey(
-    'orcaProfileAuthStatus',
-    (orcaProfileAuthStatus) => orcaProfileAuthStatus?.state === 'reconnect-required'
+    'epsilonkitProfileAuthStatus',
+    (epsilonkitProfileAuthStatus) => epsilonkitProfileAuthStatus?.state === 'reconnect-required'
   )
-  const signingIn = useAppStoreKey('orcaProfileSignInProgress', (orcaProfileSignInProgress) =>
-    Boolean(orcaProfileSignInProgress)
+  const signingIn = useAppStoreKey('epsilonkitProfileSignInProgress', (epsilonkitProfileSignInProgress) =>
+    Boolean(epsilonkitProfileSignInProgress)
   )
   const settingsShortcut = useOptionalShortcutLabel('app.settings')
 
@@ -101,7 +101,7 @@ export function AppRailAccountMenuContent({
       ) : canSignIn ? (
         <DropdownMenuItem
           disabled={signingIn}
-          onSelect={() => void useAppStore.getState().connectCurrentOrcaProfile()}
+          onSelect={() => void useAppStore.getState().connectCurrentEpsilonKitProfile()}
         >
           {signingIn ? (
             <Loader2 className="size-3.5 animate-spin" />
@@ -109,9 +109,9 @@ export function AppRailAccountMenuContent({
             <LogIn className="size-3.5" />
           )}
           {signingIn
-            ? t('auto.components.OrcaSignInProgress.signingIn', 'Signing in…')
+            ? t('auto.components.EpsilonKitSignInProgress.signingIn', 'Signing in…')
             : reconnect
-              ? t('auto.components.settings.orcaAccount.signInAgain', 'Sign in again')
+              ? t('auto.components.settings.epsilonkitAccount.signInAgain', 'Sign in again')
               : t('appRail.signIn', 'Sign in')}
         </DropdownMenuItem>
       ) : null}
@@ -132,7 +132,7 @@ export function AppRailAccountMenuContent({
           <DropdownMenuSeparator />
           <DropdownMenuItem onSelect={onRequestSignOut}>
             <LogOut className="size-3.5" />
-            {t('auto.components.settings.orcaAccount.signOut', 'Sign out')}
+            {t('auto.components.settings.epsilonkitAccount.signOut', 'Sign out')}
           </DropdownMenuItem>
         </>
       ) : null}

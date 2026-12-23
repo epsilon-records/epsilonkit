@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { getDefaultSettings } from '../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../shared/epsilonkit-profiles/constants'
 
 const ipcState = vi.hoisted(() => ({
   listeners: new Map<string, Set<(...args: unknown[]) => void>>()

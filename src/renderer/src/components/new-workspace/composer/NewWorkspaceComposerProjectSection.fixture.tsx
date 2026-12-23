@@ -8,10 +8,10 @@ import {
 } from '@/lib/workspace/creation/project-host-setup-options'
 import { NewWorkspaceComposerProjectSection } from './NewWorkspaceComposerProjectSection'
 
-const orcaRepo: Repo = {
-  id: 'orca-local',
-  path: '/Users/alice/Projects/orca',
-  displayName: 'orca',
+const epsilonkitRepo: Repo = {
+  id: 'epsilonkit-local',
+  path: '/Users/alice/Projects/epsilonkit',
+  displayName: 'epsilonkit',
   badgeColor: '#8b5cf6',
   repoIcon: {
     type: 'image',
@@ -21,10 +21,10 @@ const orcaRepo: Repo = {
   addedAt: 1
 }
 
-const personalOrcaRepo: Repo = {
-  id: 'personal-orca-local',
-  path: '/Users/alice/Projects/personal-orca',
-  displayName: 'orca-cloud',
+const personalEpsilonKitRepo: Repo = {
+  id: 'personal-epsilonkit-local',
+  path: '/Users/alice/Projects/personal-epsilonkit',
+  displayName: 'epsilonkit-cloud',
   badgeColor: '#14b8a6',
   repoIcon: null,
   addedAt: 2
@@ -39,26 +39,26 @@ const apiRepo: Repo = {
   addedAt: 3
 }
 
-const fixtureRepos = [orcaRepo, personalOrcaRepo, apiRepo]
+const fixtureRepos = [epsilonkitRepo, personalEpsilonKitRepo, apiRepo]
 
 const projects: NewWorkspaceProjectOption[] = [
   {
     kind: 'project',
-    id: 'orca',
-    projectId: 'orca',
-    displayName: 'orca',
-    badgeColor: orcaRepo.badgeColor,
-    repo: orcaRepo,
-    detail: 'stablyai/orca'
+    id: 'epsilonkit',
+    projectId: 'epsilonkit',
+    displayName: 'epsilonkit',
+    badgeColor: epsilonkitRepo.badgeColor,
+    repo: epsilonkitRepo,
+    detail: 'stablyai/epsilonkit'
   },
   {
     kind: 'project',
-    id: 'personal-orca',
-    projectId: 'personal-orca',
-    displayName: 'orca-cloud',
-    badgeColor: personalOrcaRepo.badgeColor,
-    repo: personalOrcaRepo,
-    detail: 'stablyai/orca-cloud'
+    id: 'personal-epsilonkit',
+    projectId: 'personal-epsilonkit',
+    displayName: 'epsilonkit-cloud',
+    badgeColor: personalEpsilonKitRepo.badgeColor,
+    repo: personalEpsilonKitRepo,
+    detail: 'stablyai/epsilonkit-cloud'
   },
   {
     kind: 'project',
@@ -84,27 +84,27 @@ const hosts: ProjectHostSetupOption[] = [
   {
     kind: 'ready',
     id: 'local',
-    projectId: 'orca',
-    repoId: 'orca-local',
+    projectId: 'epsilonkit',
+    repoId: 'epsilonkit-local',
     hostId: 'local',
     label: 'MacBook Pro',
     detail: 'Local',
-    path: '/Users/alice/Projects/orca'
+    path: '/Users/alice/Projects/epsilonkit'
   },
   {
     kind: 'ready',
     id: 'remote',
-    projectId: 'orca',
-    repoId: 'orca-remote',
+    projectId: 'epsilonkit',
+    repoId: 'epsilonkit-remote',
     hostId: 'ssh:devbox',
     label: 'Dev server',
     detail: 'SSH',
-    path: '/home/alice/projects/orca'
+    path: '/home/alice/projects/epsilonkit'
   },
   {
     kind: 'needs-setup',
     id: 'windows',
-    projectId: 'orca',
+    projectId: 'epsilonkit',
     hostId: 'runtime:windows',
     label: 'Windows workstation',
     detail: 'Project location not set',
@@ -119,7 +119,7 @@ function ProjectAndHostPreview({
 }: {
   folderOnly?: boolean
 }): React.JSX.Element {
-  const [project, setProject] = useState(folderOnly ? 'folder' : 'orca')
+  const [project, setProject] = useState(folderOnly ? 'folder' : 'epsilonkit')
   const [host, setHost] = useState('local')
   return (
     <div className="space-y-4 rounded-xl border border-border bg-background p-4">
@@ -156,7 +156,7 @@ function ProjectAndHostPreview({
         onConnectSelectedRepo={async () => {}}
         sshStatusLabel="Connected"
         connectButtonLabel="Connect"
-        selectedProjectName="orca"
+        selectedProjectName="epsilonkit"
       />
     </div>
   )

@@ -58,7 +58,7 @@ const NAMED_METHODS = new Set(['resources/read', 'skills/get'])
 
 const CLIENT_META = {
   'io.modelcontextprotocol/protocolVersion': MCP_MODERN_PROTOCOL_VERSION,
-  'io.modelcontextprotocol/clientInfo': { name: 'orca', version: '1.0.0' },
+  'io.modelcontextprotocol/clientInfo': { name: 'epsilonkit', version: '1.0.0' },
   'io.modelcontextprotocol/clientCapabilities': { extensions: { [MCP_SKILLS_EXTENSION]: {} } }
 }
 

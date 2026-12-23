@@ -70,13 +70,13 @@
     },
     {
       "name": "quoted text carrying the key",
-      "event": { "text": "orcawh_kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk" },
+      "event": { "text": "epsilonkitwh_kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk" },
       "readable": false
     },
     {
       "name": "a display name carrying the key",
       "event": {
-        "actor": "orcawh_kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk"
+        "actor": "epsilonkitwh_kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk"
       },
       "readable": false
     },

@@ -24,8 +24,8 @@ import {
 } from './connections/runtime-environment-request-connections'
 import { createSavedRuntimeEnvironmentStatusActivator } from './status/runtime-environment-status-activation'
 import { setRefusedPairingHandlers } from './pairing/runtime-environment-pairing-refusal-registry'
-import { setManagedOrcadPairingRepairedListener } from '../../managed-server/lifecycle/orcad-managed-pairing-repaired-listener'
-import { forgetManagedOrcadAutomaticFailures } from '../../managed-server/lifecycle/orcad-managed-loaded-state'
+import { setManagedEkidPairingRepairedListener } from '../../managed-server/lifecycle/ekid-managed-pairing-repaired-listener'
+import { forgetManagedEkidAutomaticFailures } from '../../managed-server/lifecycle/ekid-managed-loaded-state'
 import {
   advanceRuntimeEnvironmentTransportGeneration,
   onRuntimeEnvironmentTransportGenerationRetired
@@ -209,7 +209,7 @@ export async function startSavedRuntimeEnvironments(
   })
   removedServers = reconciler
   retireRemovedHosts = () => retireStateOfRemovedEnvironments(store)
-  setManagedOrcadPairingRepairedListener(invalidateRuntimeEnvironmentTransport)
+  setManagedEkidPairingRepairedListener(invalidateRuntimeEnvironmentTransport)
   setRefusedPairingHandlers({
     recover: async (environmentId) => {
       const { recoverRefusedManagedPairing } =
@@ -226,7 +226,7 @@ export async function startSavedRuntimeEnvironments(
       )
     },
     connectRequested: (environmentId) =>
-      forgetManagedOrcadAutomaticFailures(getUserDataPath(), environmentId)
+      forgetManagedEkidAutomaticFailures(getUserDataPath(), environmentId)
   })
   const launchReady = (async () => {
     await hostInitialization

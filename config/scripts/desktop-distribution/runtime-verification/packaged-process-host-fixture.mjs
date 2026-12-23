@@ -12,7 +12,7 @@ const {
 
 export async function stagePackagedProcessHost(resourcesDir) {
   const resource = createPackagedRuntimeNodeModuleResources().find(
-    (entry) => entry.to === join('node_modules', '@orca', 'process-host')
+    (entry) => entry.to === join('node_modules', '@epsilonkit', 'process-host')
   )
   if (!resource) {
     throw new Error('Packaged process-host resource is missing')

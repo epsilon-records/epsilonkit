@@ -2,7 +2,7 @@
  * What converting a UNC Windows-drive project to its drive path (D1c) does with each saved field;
  * src/main/wsl/filesystem/wsl-drive-unc-state-rewrite.ts applies it.
  */
-import type { PersistedState } from '../orca-profiles/persisted-state-types'
+import type { PersistedState } from '../epsilonkit-profiles/persisted-state-types'
 
 type Disposition =
   /** Every identity string in it is re-keyed. */
@@ -53,14 +53,14 @@ export const WSL_DRIVE_UNC_STATE_DISPOSITIONS = {
   automations: 'rewrite',
   // Run history stays as it ran, beside its automation.
   automationRuns: 'keep',
-  orcadMigrationImportReceipts: 'keep',
-  orcadMigrationEvictedReceipts: 'keep',
-  orcadMigrationStagedCatalogs: 'keep',
+  ekidMigrationImportReceipts: 'keep',
+  ekidMigrationEvictedReceipts: 'keep',
+  ekidMigrationStagedCatalogs: 'keep',
   onboarding: 'keep',
   featureInteractionTelemetryBuckets: 'keep',
   codexResetCreditAttemptLedger: 'keep',
   chatUiLaunchTipAudience: 'keep',
-  // A bot's home is an Orca-owned folder, never a converted project.
+  // A bot's home is an EpsilonKit-owned folder, never a converted project.
   bots: 'keep',
   botsNewerAgents: 'keep',
   botsUnreadable: 'keep',

@@ -128,10 +128,10 @@ jobs:
           IOS_DIST_CERT_PASSWORD: ${{ secrets.IOS_DIST_CERT_PASSWORD }}
         run: |
           set -euo pipefail
-          KEYCHAIN_PATH="$RUNNER_TEMP/orca-signing.keychain-db"
+          KEYCHAIN_PATH="$RUNNER_TEMP/epsilonkit-signing.keychain-db"
           # Random per-run keychain password; never persisted.
           KEYCHAIN_PASSWORD="$(openssl rand -base64 24)"
-          CERT_PATH="$RUNNER_TEMP/orca-dist-cert.p12"
+          CERT_PATH="$RUNNER_TEMP/epsilonkit-dist-cert.p12"
 
           echo "$IOS_DIST_CERT_P12" | base64 --decode > "$CERT_PATH"
 
@@ -170,7 +170,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: orca-mobile-ipa
+          name: epsilonkit-mobile-ipa
           path: mobile/build/*.ipa
           if-no-files-found: ignore
 
@@ -183,18 +183,18 @@ jobs:
           set -euo pipefail
           # zip succeeds with a file missing; a half-filled asset would look complete.
           test -s build/main.jsbundle.map
-          test -s build/Orca.app.dSYM.zip
-          zip -q -X -j "$RUNNER_TEMP/orca-mobile-ios-sourcemaps-${{ steps.release_metadata.outputs.version }}-${{ steps.release_metadata.outputs.build_number }}.zip" \
+          test -s build/EpsilonKit.app.dSYM.zip
+          zip -q -X -j "$RUNNER_TEMP/epsilonkit-mobile-ios-sourcemaps-${{ steps.release_metadata.outputs.version }}-${{ steps.release_metadata.outputs.build_number }}.zip" \
             build/main.jsbundle.map \
-            build/Orca.app.dSYM.zip
+            build/EpsilonKit.app.dSYM.zip
 
       - name: Upload source maps artifact
         if: steps.sourcemaps.outcome == 'success'
         continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
-          name: orca-mobile-ios-sourcemaps
-          path: ${{ runner.temp }}/orca-mobile-ios-sourcemaps-*.zip
+          name: epsilonkit-mobile-ios-sourcemaps
+          path: ${{ runner.temp }}/epsilonkit-mobile-ios-sourcemaps-*.zip
           if-no-files-found: error
 
   # iOS ships through TestFlight and the App Store, so this pre-release holds only what symbolication needs.
@@ -216,7 +216,7 @@ jobs:
         continue-on-error: true
         uses: actions/download-artifact@v8
         with:
-          name: orca-mobile-ios-sourcemaps
+          name: epsilonkit-mobile-ios-sourcemaps
           path: ${{ runner.temp }}/sourcemaps
 
       - name: Publish to the mobile-ios-symbols-v release
@@ -232,10 +232,10 @@ jobs:
             gh release create "$TAG" \
               --repo "$GITHUB_REPOSITORY" \
               --target "$GITHUB_SHA" \
-              --title "Orca Mobile iOS symbols $TAG" \
+              --title "EpsilonKit Mobile iOS symbols $TAG" \
               --prerelease \
               --latest=false \
-              --notes "Source maps and debug symbols for Orca Mobile iOS crash reports. Install the app from the App Store or TestFlight."
+              --notes "Source maps and debug symbols for EpsilonKit Mobile iOS crash reports. Install the app from the App Store or TestFlight."
           fi
           gh release upload "$TAG" "$RUNNER_TEMP"/sourcemaps/*.zip --clobber --repo "$GITHUB_REPOSITORY"
 

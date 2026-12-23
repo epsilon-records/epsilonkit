@@ -103,7 +103,7 @@ export function useProjectsShortcutGate(enabled: boolean): RegisterToggle {
       }
       event.preventDefault()
       event.stopPropagation()
-      if (context === 'terminal' && (terminalShortcutPolicy ?? 'orca-first') === 'orca-first') {
+      if (context === 'terminal' && (terminalShortcutPolicy ?? 'epsilonkit-first') === 'epsilonkit-first') {
         showTerminalShortcutCaptureNotification({ actionId: ACTION_ID, platform, keybindings })
       }
       toggle()

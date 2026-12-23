@@ -20,7 +20,7 @@ import {
   isAgentSessionHostStatusPresentation,
   type AgentSessionHostStatusPresentation
 } from '../../../agent-session/view/agent-session-host-status-rows'
-import { AGENT_SESSION_ORCA_STOP_PRESENTATION } from '../../../agent-session/lifecycle/stopping/agent-session-orca-stop'
+import { AGENT_SESSION_ORCA_STOP_PRESENTATION } from '../../../agent-session/lifecycle/stopping/agent-session-epsilonkit-stop'
 import { NATIVE_CHAT_STOPPED_BEFORE_START_PRESENTATION } from '../pending-sends/native-chat-stopped-before-start'
 import { LOOK_AROUND_OFF_NOTE_PRESENTATION } from '../../../bots/bot-look-around-off-note'
 import { AGENT_SESSION_FORKED_FROM_PRESENTATION } from '../../../agent-session/lifecycle/records/agent-session-fork'
@@ -114,7 +114,7 @@ export function nativeChatNoticeBlock(
   )
 }
 
-/** `messageId` is the row's journal item id; an Orca automatic-switch move reads from it. */
+/** `messageId` is the row's journal item id; an EpsilonKit automatic-switch move reads from it. */
 export function nativeChatNoticeLook(
   block: NativeChatTextBlock,
   messageId?: string
@@ -166,13 +166,13 @@ export function nativeChatNoticeLook(
   ) {
     return { kind: 'aside' }
   }
-  // Orca stopped the reply, not the agent: stored red for clients that predate it, read as a notice.
+  // EpsilonKit stopped the reply, not the agent: stored red for clients that predate it, read as a notice.
   if (presentation === AGENT_SESSION_ORCA_STOP_PRESENTATION) {
     return { kind: 'line', tone: 'notice' }
   }
   if (
     !block.failure &&
-    !block.orcaStop &&
+    !block.epsilonkitStop &&
     (presentation === undefined || presentation === AGENT_SESSION_TURN_NOTICE_PRESENTATION) &&
     (block.tone === undefined || block.tone === 'notice')
   ) {
@@ -203,7 +203,7 @@ export function nativeChatNoticeLook(
     return { kind: 'permission-next-message', ...permissionNextMessage }
   }
   // Declared notification kinds select disclosure; prose and nested failures do not.
-  if (presentation === undefined && !block.failure && !block.orcaStop) {
+  if (presentation === undefined && !block.failure && !block.epsilonkitStop) {
     const frame = block.providerFrame
     const denial = readCodexAutoReviewDenialFrame(frame)
     if (denial) {

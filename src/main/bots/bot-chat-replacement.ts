@@ -6,7 +6,7 @@ import { folderWorkspaceKey } from '../../shared/workspace/identity/workspace-sc
 import { restoreGoogleSetupCard } from '../google/google-setup-chat-cards'
 import { googleSetupRuns } from '../google/google-setup-runs'
 import { sameBotHome, type BotHomeOf } from '../../shared/bots/bot-home-of'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { EpsilonKitRuntimeService } from '../runtime/epsilonkit-runtime'
 import {
   closeStructuredAgentSessionChild,
   type StructuredAgentSessionCloseOutcome
@@ -19,18 +19,18 @@ import { handOverBotChatToHome } from './bot-side-chat-handover'
 type Closed = Pick<StructuredAgentSessionCloseOutcome, 'stopped' | 'reason'>
 
 export async function closeReplacedBotChat(
-  runtime: OrcaRuntimeService,
+  runtime: EpsilonKitRuntimeService,
   sessionId: string,
   close: (
     id: string,
-    opts: { runtime: OrcaRuntimeService; skipBotHandover?: boolean }
+    opts: { runtime: EpsilonKitRuntimeService; skipBotHandover?: boolean }
   ) => Promise<Closed> = closeStructuredAgentSessionChild
 ): Promise<Closed> {
   return close(sessionId, { runtime, skipBotHandover: true })
 }
 
 export async function handOverReplacedBotChatRuns(
-  runtime: OrcaRuntimeService,
+  runtime: EpsilonKitRuntimeService,
   bot: Bot,
   replacedSessionId: string | null,
   nextSessionId: string,
@@ -63,7 +63,7 @@ export async function handOverReplacedBotChatRuns(
 
 /** `/new` and an agent change alike: nothing reads the replaced Chat's unread mail again. */
 export async function dropReplacedChatMail(
-  runtime: OrcaRuntimeService,
+  runtime: EpsilonKitRuntimeService,
   botId: string,
   replaced: string | null
 ): Promise<void> {
@@ -76,7 +76,7 @@ export async function dropReplacedChatMail(
 }
 
 export function isBotSessionThreadLinked(
-  runtime: Partial<Pick<OrcaRuntimeService, 'getExternalConversationSeam' | 'requireStore'>>,
+  runtime: Partial<Pick<EpsilonKitRuntimeService, 'getExternalConversationSeam' | 'requireStore'>>,
   sessionId: string
 ): boolean {
   if (runtime.getExternalConversationSeam?.()?.linkForSession(sessionId)) {
@@ -96,7 +96,7 @@ export function botWorkspaceSelector(bot: Pick<Bot, 'folderWorkspaceId'>): strin
 }
 
 /** Stops a bot's conversation and removes its tab; its history stays. */
-export const closeBotSession = (runtime: OrcaRuntimeService, sessionId: string) =>
+export const closeBotSession = (runtime: EpsilonKitRuntimeService, sessionId: string) =>
   closeStructuredAgentSessionChild(sessionId, { runtime })
 
 /** The bot as a chat on `agent` runs it: another agent starts on its own defaults, since the bot's

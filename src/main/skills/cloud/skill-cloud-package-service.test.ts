@@ -4,15 +4,15 @@ import { SkillCloudService } from './skill-cloud-package-service'
 
 const sharing = { enabled: true }
 
-vi.mock('../../orca-profiles/profile-index-store', () => ({
-  ensureActiveOrcaProfile: () => ({ profile: { id: 'p', cloud: { userId: 'u' } } })
+vi.mock('../../epsilonkit-profiles/profile-index-store', () => ({
+  ensureActiveEpsilonKitProfile: () => ({ profile: { id: 'p', cloud: { userId: 'u' } } })
 }))
-vi.mock('../../orca-profiles/cloud-auth/profile-cloud-auth-config', () => ({
-  getOrcaCloudAuthConfig: () => ({ configured: true, config: {} })
+vi.mock('../../epsilonkit-profiles/cloud-auth/profile-cloud-auth-config', () => ({
+  getEpsilonKitCloudAuthConfig: () => ({ configured: true, config: {} })
 }))
 // The refresh is where a slow token exchange lets the switch change before the write.
-vi.mock('../../orca-profiles/cloud-session/profile-cloud-session-refresh', () => ({
-  runWithFreshOrcaCloudSession: async (
+vi.mock('../../epsilonkit-profiles/cloud-session/profile-cloud-session-refresh', () => ({
+  runWithFreshEpsilonKitCloudSession: async (
     _config: unknown,
     _active: unknown,
     _userDataPath: string,

@@ -146,7 +146,7 @@ describe('lark action review guards', () => {
   })
 
   it('validates destination and resolves thread root before reading or uploading files in attach and long post', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-lark-attach-guard-'))
+    const dir = mkdtempSync(join(tmpdir(), 'epsilonkit-lark-attach-guard-'))
     onTestFinished(() => rmSync(dir, { recursive: true, force: true }))
     const filePath = join(dir, 'report.txt')
     writeFileSync(filePath, 'hello')
@@ -476,7 +476,7 @@ describe('lark action review guards', () => {
   })
 
   it('fails closed for thread refs whose root lookup returns empty items or lacks chatId on both post and attach', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-lark-root-fail-closed-'))
+    const dir = mkdtempSync(join(tmpdir(), 'epsilonkit-lark-root-fail-closed-'))
     onTestFinished(() => rmSync(dir, { recursive: true, force: true }))
     const filePath = join(dir, 'note.txt')
     writeFileSync(filePath, 'hi')

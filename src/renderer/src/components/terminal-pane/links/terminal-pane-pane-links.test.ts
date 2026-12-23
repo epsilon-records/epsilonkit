@@ -53,7 +53,7 @@ function installPane(
     fileOpenLinkHint: '',
     requestOpenLinksInAppPreference: () => null,
     getHttpLinkSourceOwnerForPane: () => ({ kind: 'runtime', runtimeEnvironmentId: 'env-1' }),
-    getHttpLinkActionDestinations: () => ({ primary: 'orca' }),
+    getHttpLinkActionDestinations: () => ({ primary: 'epsilonkit' }),
     getLinkActionContext: () => linkActionContext,
     getPaneLinkCwd: () => '/srv/project',
     getUrlOpenLinkHint: () => '',

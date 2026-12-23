@@ -4,7 +4,7 @@ import { parseAppSshPtyId } from '../../../../../shared/remote-runtime/ssh/ssh-p
 import { isOwnedSshTargetId } from '../../../../../shared/execution-host/execution-host'
 import type { WorkspaceSessionSnapshot } from './workspace-session'
 
-function isManagedOrcadConnectionState(state: SshConnectionState | undefined): boolean {
+function isManagedEkidConnectionState(state: SshConnectionState | undefined): boolean {
   return state?.managedServer?.kind === 'managed' || state?.managedServer?.kind === 'setting-up'
 }
 
@@ -13,14 +13,14 @@ export function buildActiveConnectionIdsAtShutdown(
   // Require precomputed session data (null means none) to avoid default full-catalog rescans during shutdown.
   remoteSessionIdsByTabId: WorkspaceSessionState['remoteSessionIdsByTabId'] | null
 ): WorkspaceSessionState['activeConnectionIdsAtShutdown'] {
-  // Use Map iteration, not Object.entries; exclude runtime-owned targets and managed-orcad servers (#71865).
+  // Use Map iteration, not Object.entries; exclude runtime-owned targets and managed-ekid servers (#71865).
   const targetIds = new Set(
     Array.from(snapshot.sshConnectionStates.entries())
       .filter(
         ([targetId, state]) =>
           state.status === 'connected' &&
           !isOwnedSshTargetId(targetId) &&
-          !isManagedOrcadConnectionState(state)
+          !isManagedEkidConnectionState(state)
       )
       .map(([targetId]) => targetId)
   )
@@ -37,7 +37,7 @@ export function buildActiveConnectionIdsAtShutdown(
       status &&
       status !== 'disconnected' &&
       status !== 'auth-failed' &&
-      !isManagedOrcadConnectionState(state)
+      !isManagedEkidConnectionState(state)
     ) {
       targetIds.add(connectionId)
     }

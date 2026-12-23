@@ -188,7 +188,7 @@ export async function materializePlainFolderTaskFolder(args: {
         branch: branchName,
         ...(gitdirPath ? { gitdirPath } : {}),
         ...(gitMarkerInode ? { gitMarkerInode, gitMarkerIdentityOrigin: 'creation' as const } : {}),
-        branchCreatedByOrca: true
+        branchCreatedByEpsilonKit: true
       })
     }
 

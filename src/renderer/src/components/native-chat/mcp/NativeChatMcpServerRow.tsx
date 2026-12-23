@@ -49,7 +49,7 @@ export function NativeChatMcpServerRow({
   server,
   runtime,
   hostName,
-  signInWithOrca,
+  signInWithEpsilonKit,
   signIn,
   pending,
   busy,
@@ -63,8 +63,8 @@ export function NativeChatMcpServerRow({
   /** Where the agent runs: only an agent on this computer receives the browser's sign-in callback. */
   runtime: 'local' | 'remote'
   hostName?: string
-  /** Orca signs in to this server itself, in its own sign-in dialog. */
-  signInWithOrca?: () => void
+  /** EpsilonKit signs in to this server itself, in its own sign-in dialog. */
+  signInWithEpsilonKit?: () => void
   /** This row's sign-in in progress. */
   signIn: AgentSessionMcpSignIn | null
   /** This row's action in flight. */
@@ -118,20 +118,20 @@ export function NativeChatMcpServerRow({
       )}
       {cancel}
     </>
-  ) : (server.canSignIn || signInWithOrca) &&
+  ) : (server.canSignIn || signInWithEpsilonKit) &&
     agentSessionMcpShownStatus(server) === 'needs-auth' ? (
     <Button
       type="button"
       size="xs"
       disabled={busy}
-      onClick={signInWithOrca ?? (() => run({ action: 'signIn', server: name }))}
+      onClick={signInWithEpsilonKit ?? (() => run({ action: 'signIn', server: name }))}
     >
       <PendingLabel pending={pending?.action === 'signIn'}>
         {t('components.native-chat.mcp.signIn.action', 'Sign in')}
       </PendingLabel>
     </Button>
   ) : server.canReconnect &&
-    server.orcaChange !== 'changed' &&
+    server.epsilonkitChange !== 'changed' &&
     agentSessionMcpShownStatus(server) === 'failed' ? (
     <Button
       type="button"
@@ -178,7 +178,7 @@ export function NativeChatMcpServerRow({
           {statusLine}
         </span>
         {actions}
-        {server.canToggle && !signIn && server.orcaChange !== 'removed' ? (
+        {server.canToggle && !signIn && server.epsilonkitChange !== 'removed' ? (
           <Switch
             size="compact"
             checked={enabled}

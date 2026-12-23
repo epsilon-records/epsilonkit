@@ -2,9 +2,9 @@ import { lstatSync, readFileSync } from 'node:fs'
 import { stat } from 'node:fs/promises'
 import { basename, dirname, isAbsolute, join, normalize, relative, sep } from 'node:path'
 import {
-  getOrcaManagedCodexHomePath,
+  getEpsilonKitManagedCodexHomePath,
   getSystemCodexHomePath,
-  resolveOrcaManagedCodexHomePath
+  resolveEpsilonKitManagedCodexHomePath
 } from '../../configuration/homes/codex-home-paths'
 import { listCodexSessionRolloutFilesIncrementally } from '../rollouts/codex-session-file-listing'
 import type { CodexSessionBridgeIncrementalOptions } from '../rollouts/codex-session-file-listing'
@@ -72,7 +72,7 @@ export async function syncSystemCodexSessionsIntoManagedHomeIncrementally(
     return { scannedFiles: 0, linkedFiles: 0 }
   }
 
-  const managedHome = resolveOrcaManagedCodexHomePath()
+  const managedHome = resolveEpsilonKitManagedCodexHomePath()
   const managedSessionsRoot = join(managedHome, 'sessions')
   const summary: CodexSessionBridgeSummary = { scannedFiles: 0, linkedFiles: 0 }
   const readBudget: LegacySessionCopyReadBudget = {
@@ -149,7 +149,7 @@ const pathExists = (filePath: string): Promise<boolean> =>
 export function getLegacyCopiedCodexSessionBridgeScanPreference(
   sessionFilePath: string
 ): LegacyCopiedCodexSessionBridgeScanPreference | null {
-  const managedSessionsRoot = join(getOrcaManagedCodexHomePath(), 'sessions')
+  const managedSessionsRoot = join(getEpsilonKitManagedCodexHomePath(), 'sessions')
   const relativePath = relative(managedSessionsRoot, sessionFilePath)
   if (
     relativePath === '' ||
@@ -186,7 +186,7 @@ function readLegacyCopiedSessionMarker(relativePath: string): LegacyCopiedSessio
   try {
     return parseLegacyCopiedSessionMarker(
       readFileSync(
-        legacySessionCopyMarkerPath(getOrcaManagedCodexHomePath(), relativePath),
+        legacySessionCopyMarkerPath(getEpsilonKitManagedCodexHomePath(), relativePath),
         'utf-8'
       )
     )

@@ -15,7 +15,7 @@ import type { RuntimeWorktreeRecord } from '../../shared/worktree/catalog/runtim
 import type { SshTargetSummary } from '../../shared/remote-runtime/ssh/ssh-types'
 import type { Repo } from '../../shared/repository/repo-types'
 import { getRepoRoutingConnectionId } from '../../shared/execution-host/execution-host'
-import { getManagedOrcadSshTargetId } from '../../shared/execution-host/managed-orcad-execution-host'
+import { getManagedEkidSshTargetId } from '../../shared/execution-host/managed-ekid-execution-host'
 import { listEnvironments } from '../../shared/remote-runtime/host-store/runtime-environment-store'
 import { RuntimeClient } from '../runtime/client'
 import { fetchSshTargetSummaries } from '../hosts/host-selector-alternatives'
@@ -110,7 +110,7 @@ export async function resolveAutomationDestination(
   return (await resolveAutomationWriteTarget(client, target)).destination
 }
 
-/** A local CLI creates a managed SSH host's automation on its Orca server (#24863), by the ids both share. */
+/** A local CLI creates a managed SSH host's automation on its EpsilonKit server (#24863), by the ids both share. */
 async function routeAutomationCreate(
   client: RuntimeClient,
   target: AutomationDestinationTarget,
@@ -122,7 +122,7 @@ async function routeAutomationCreate(
   const server =
     repo && connectionId && client.isRemote === false
       ? (await listEnvironments(client.userDataPath)).find(
-          (environment) => getManagedOrcadSshTargetId(environment) === connectionId
+          (environment) => getManagedEkidSshTargetId(environment) === connectionId
         )
       : undefined
   if (!repo || !server) {

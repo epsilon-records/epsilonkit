@@ -90,7 +90,7 @@ export async function resolveAotDaemonExecutablePath(options: {
       getDaemonHostRootDir(),
       getAppEnvironment().getVersion(),
       'bun-aot',
-      `orca-runtime-${sourceSha256.slice(0, 16)}.exe`
+      `epsilonkit-runtime-${sourceSha256.slice(0, 16)}.exe`
     )
     if (isWindowsBundledInstallTreeAotPath(targetPath)) {
       return undefined

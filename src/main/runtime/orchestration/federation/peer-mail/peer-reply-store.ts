@@ -1,6 +1,6 @@
 import { BOT_ANSWER_CORRECTION } from '../../../rpc/methods/orchestration/messaging/bot-request-answer'
 import type { z } from 'zod'
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { EpsilonKitRuntimeService } from '../../../epsilonkit-runtime'
 import { PeerMailRelayPayload } from '../../../../../shared/rpc-contract/orchestration/orchestration-peer-mail-params'
 import { resolveBareOrchestrationRecipient } from '../../../rpc/methods/orchestration/messaging/recipient-routing'
 import type { OrchestrationDb } from '../../db/orchestration-db'
@@ -19,10 +19,10 @@ import {
 } from '../../db/bot-requests/bot-request-outcomes'
 import { settlePeerQuestionsOut } from './peer-questions-out'
 
-/** Stores a reply on a conversation this Orca opened, once; a replay finds the stored row. Pulled
- *  from a paired server, or returned by a paired computer whose agents this Orca's agents asked. */
+/** Stores a reply on a conversation this EpsilonKit opened, once; a replay finds the stored row. Pulled
+ *  from a paired server, or returned by a paired computer whose agents this EpsilonKit's agents asked. */
 export function storePeerReply(
-  runtime: OrcaRuntimeService,
+  runtime: EpsilonKitRuntimeService,
   db: OrchestrationDb,
   conversation: PeerMailConversationRow,
   messageId: string,
@@ -30,7 +30,7 @@ export function storePeerReply(
   options?: { verifiedHostId?: string | null; stripBotIdentity?: boolean }
 ): MessageRow | undefined {
   const handle = peerMailLocalRecipient(runtime, conversation)
-  // Peer-mail replies come home to this Orca's own sender handle, never a terminal agent's id.
+  // Peer-mail replies come home to this EpsilonKit's own sender handle, never a terminal agent's id.
   const recipient = resolveBareOrchestrationRecipient({
     runtime,
     db,
@@ -100,7 +100,7 @@ export function storePeerReply(
 /** Stores a reply pulled from a paired server once; a replay after a crash before the ack finds the
  *  stored row. One nothing here can read is dropped, so acknowledging keeps the server's queue moving. */
 export function storePulledPeerReply(
-  runtime: OrcaRuntimeService,
+  runtime: EpsilonKitRuntimeService,
   db: OrchestrationDb,
   environmentId: string,
   item: { conversationId: string; messageId: string; payload: string },

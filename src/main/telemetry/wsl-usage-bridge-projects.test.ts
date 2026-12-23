@@ -37,7 +37,7 @@ const repos: Repo[] = [
   repo('\\\\wsl.localhost\\Ubuntu\\mnt\\c\\src\\f'),
   // The retained source row of a project a move took to its host.
   repo('\\\\wsl.localhost\\Ubuntu\\home\\dev\\g', {
-    orcadRetained: { migrationId: 'm1', environmentId: 'wsl:Ubuntu' }
+    ekidRetained: { migrationId: 'm1', environmentId: 'wsl:Ubuntu' }
   })
 ]
 
@@ -62,7 +62,7 @@ const folderWorkspaces: FolderWorkspace[] = [
   folder('\\\\wsl.localhost\\Ubuntu\\home\\dev\\h'),
   folder('\\\\wsl.localhost\\Ubuntu\\mnt\\c\\src\\i'),
   folder('\\\\wsl.localhost\\Ubuntu\\home\\dev\\j', {
-    orcadRetained: { migrationId: 'm2', environmentId: 'wsl:Ubuntu' }
+    ekidRetained: { migrationId: 'm2', environmentId: 'wsl:Ubuntu' }
   }),
   // An SSH folder is never a local bridge project.
   folder('\\\\wsl.localhost\\Ubuntu\\home\\dev\\k', { connectionId: 'ssh-1' })

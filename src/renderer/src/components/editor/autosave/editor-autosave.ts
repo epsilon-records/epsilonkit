@@ -12,13 +12,13 @@ import { isAutosavePausedForNonUtf8File, type PausedFile } from './editor-non-ut
 import type { WorktreeOperationRouteState } from '@/lib/workspace/ownership/worktree-operation-route'
 import type { OpenFile } from '@/store/slices/editor/types/open-file'
 
-export const ORCA_EDITOR_QUIESCE_FILE_SAVES_EVENT = 'orca:editor-quiesce-file-saves'
-export const ORCA_EDITOR_EXTERNAL_FILE_CHANGE_EVENT = 'orca:editor-external-file-change'
-export const ORCA_EDITOR_SAVE_FILE_EVENT = 'orca:editor-save-file'
-export const ORCA_EDITOR_SAVE_AND_CLOSE_EVENT = 'orca:save-and-close'
-export const ORCA_EDITOR_FILE_SAVED_EVENT = 'orca:editor-file-saved'
+export const ORCA_EDITOR_QUIESCE_FILE_SAVES_EVENT = 'epsilonkit:editor-quiesce-file-saves'
+export const ORCA_EDITOR_EXTERNAL_FILE_CHANGE_EVENT = 'epsilonkit:editor-external-file-change'
+export const ORCA_EDITOR_SAVE_FILE_EVENT = 'epsilonkit:editor-save-file'
+export const ORCA_EDITOR_SAVE_AND_CLOSE_EVENT = 'epsilonkit:save-and-close'
+export const ORCA_EDITOR_FILE_SAVED_EVENT = 'epsilonkit:editor-file-saved'
 // Refresh sibling caches when their disk baseline advances.
-export const ORCA_EDITOR_FILE_CACHE_STALE_EVENT = 'orca:editor-file-cache-stale'
+export const ORCA_EDITOR_FILE_CACHE_STALE_EVENT = 'epsilonkit:editor-file-cache-stale'
 
 export function notifyEditorFileCacheStale(fileId: string, savedContent?: string): void {
   window.dispatchEvent(
@@ -27,8 +27,8 @@ export function notifyEditorFileCacheStale(fileId: string, savedContent?: string
     })
   )
 }
-export const ORCA_EDITOR_REQUEST_CMD_SAVE_EVENT = 'orca:editor-request-cmd-save'
-export const ORCA_EDITOR_REQUEST_FILE_CLOSE_EVENT = 'orca:editor-request-file-close'
+export const ORCA_EDITOR_REQUEST_CMD_SAVE_EVENT = 'epsilonkit:editor-request-cmd-save'
+export const ORCA_EDITOR_REQUEST_FILE_CLOSE_EVENT = 'epsilonkit:editor-request-file-close'
 
 export type EditorPathMutationTarget = {
   worktreeId: string

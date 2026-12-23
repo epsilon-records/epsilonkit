@@ -1,4 +1,4 @@
-import type { PersistedUIState } from '../../../../../shared/orca-profiles/persisted-ui-state-types'
+import type { PersistedUIState } from '../../../../../shared/epsilonkit-profiles/persisted-ui-state-types'
 import { normalizeSidebarBotsHeight } from '../../../../../shared/sidebar-bots-height'
 import { normalizeSidebarThreadsPosition } from '../../../../../shared/sidebar-section-order'
 import { normalizeBotSidebarView } from '../../../../../shared/bots/bot-sidebar-view'

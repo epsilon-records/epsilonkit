@@ -138,7 +138,7 @@ function actorOf(value: unknown): BotItemActor {
       ...(accountId && name ? { person: { accountId, name } } : {})
     }
   }
-  return { kind: 'orca', why: str(fields?.why) ?? 'orca' }
+  return { kind: 'epsilonkit', why: str(fields?.why) ?? 'epsilonkit' }
 }
 
 function accountsOf(value: unknown): readonly string[] | null {

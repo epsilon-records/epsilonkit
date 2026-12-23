@@ -5,7 +5,7 @@ import {
 } from '../agent-hooks/installation/scripts/hook-stdin-contract'
 
 // curl reads payload@- before starting its timeout; agy can keep that pipe open.
-// Fallback when orca-agent-hook.exe is absent; the 3 s read cap matches it so agy's 10 s kill stays far off.
+// Fallback when epsilonkit-agent-hook.exe is absent; the 3 s read cap matches it so agy's 10 s kill stays far off.
 export const WINDOWS_ANTIGRAVITY_JSON_POST_SCRIPT = String.raw`
 const http = require('node:http');
 const { StringDecoder } = require('node:string_decoder');
@@ -49,7 +49,7 @@ function finish() {
     request = http.request({ hostname: '127.0.0.1', port, path: '/hook/antigravity', method: 'POST', headers: {
       'Content-Type': 'application/x-www-form-urlencoded',
       'Content-Length': Buffer.byteLength(body),
-      'X-Orca-Agent-Hook-Token': env.ORCA_AGENT_HOOK_TOKEN
+      'X-EpsilonKit-Agent-Hook-Token': env.ORCA_AGENT_HOOK_TOKEN
     } }, response => { response.resume(); response.on('end', () => { clearTimeout(postTimer); exit(); }); });
     request.on('error', () => { clearTimeout(postTimer); exit(); });
     request.end(body);

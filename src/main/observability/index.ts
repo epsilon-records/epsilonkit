@@ -42,8 +42,8 @@ export type ObservabilityConsent = {
   readonly bundleEnabled: boolean
   readonly disabledReason?:
     | 'do_not_track'
-    | 'orca_telemetry_disabled'
-    | 'orca_diagnostics_disabled'
+    | 'epsilonkit_telemetry_disabled'
+    | 'epsilonkit_diagnostics_disabled'
     | 'ci'
 }
 
@@ -62,7 +62,7 @@ function inCI(): boolean {
 
 export function resolveObservabilityConsent(): ObservabilityConsent {
   const dnt = envOn('DO_NOT_TRACK')
-  const orcaDisabled = envOn('ORCA_TELEMETRY_DISABLED')
+  const epsilonkitDisabled = envOn('ORCA_TELEMETRY_DISABLED')
   const diagnosticsDisabled = envOn('ORCA_DIAGNOSTICS_DISABLED')
   const ci = inCI()
 
@@ -77,15 +77,15 @@ export function resolveObservabilityConsent(): ObservabilityConsent {
     return {
       localFileEnabled: false,
       bundleEnabled: false,
-      disabledReason: 'orca_diagnostics_disabled'
+      disabledReason: 'epsilonkit_diagnostics_disabled'
     }
   }
-  if (dnt || orcaDisabled) {
+  if (dnt || epsilonkitDisabled) {
     // DNT gates network traffic; local files remain on this machine.
     return {
       localFileEnabled: true,
       bundleEnabled: false,
-      disabledReason: dnt ? 'do_not_track' : 'orca_telemetry_disabled'
+      disabledReason: dnt ? 'do_not_track' : 'epsilonkit_telemetry_disabled'
     }
   }
 
@@ -185,7 +185,7 @@ export function getDiagnosticsStatus(): DiagnosticsStatus {
 export async function collectDiagnosticBundle(
   meta: Pick<
     CollectBundleOptions,
-    'appVersion' | 'platform' | 'arch' | 'osRelease' | 'orcaChannel' | 'lookbackMinutes'
+    'appVersion' | 'platform' | 'arch' | 'osRelease' | 'epsilonkitChannel' | 'lookbackMinutes'
   > & { nativeHangCaptureId?: string }
 ): Promise<CollectedBundle> {
   // Flush before collection so the bundle includes the user’s latest action.

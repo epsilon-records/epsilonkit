@@ -1,7 +1,7 @@
 // Starting a worker in a test rig the way worker-start places one: its Dispatch first, then its
 // chat, for the person that Run names.
 import { randomUUID } from 'node:crypto'
-import { isOrcaSessionId } from '../../../shared/agent-session/identity/orca-session-address'
+import { isEpsilonKitSessionId } from '../../../shared/agent-session/identity/epsilonkit-session-address'
 import {
   createExistingWorktreeWorkerTerminal,
   createStructuredWorkerSessionForWorktree
@@ -17,10 +17,10 @@ type Rig = Awaited<ReturnType<typeof rig>>
 export const bot = (r: Rig) => r.runtime.bots.list().find((entry) => entry.id === TEAMMATE.botId)!
 
 export const sessionCreator = (sessionId: string): DispatchCreator => {
-  if (!isOrcaSessionId(sessionId)) {
+  if (!isEpsilonKitSessionId(sessionId)) {
     throw new Error(`not a session id: ${sessionId}`)
   }
-  return { kind: 'session', orcaSessionId: sessionId }
+  return { kind: 'session', epsilonkitSessionId: sessionId }
 }
 
 /** A Dispatch stamped with its starter as worker-start stamps it (`scope`: the caller's; the

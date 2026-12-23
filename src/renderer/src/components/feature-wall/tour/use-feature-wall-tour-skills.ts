@@ -6,8 +6,8 @@ import {
   GLOBAL_AGENT_SKILL_SOURCE_KINDS,
   useInstalledAgentSkill
 } from '@/hooks/skills/discovery/useInstalledAgentSkills'
-import { useOrcaTeamFeatureBlocked } from '@/lib/orca-team-policy'
-import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../../../shared/orca-profiles/orca-cloud-team-policy'
+import { useEpsilonKitTeamFeatureBlocked } from '@/lib/epsilonkit-team-policy'
+import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../../../shared/epsilonkit-profiles/epsilonkit-cloud-team-policy'
 
 type DiscoveryTarget = NonNullable<Parameters<typeof useInstalledAgentSkill>[1]>['discoveryTarget']
 
@@ -19,7 +19,7 @@ export function useFeatureWallTourSkills(
   orchestrationSkill: ReturnType<typeof useInstalledAgentSkill>
   browserUseSkill: ReturnType<typeof useInstalledAgentSkill>
 } {
-  const browserUseBlocked = useOrcaTeamFeatureBlocked(ORCA_CLOUD_TEAM_POLICY_FLAGS.browserUse)
+  const browserUseBlocked = useEpsilonKitTeamFeatureBlocked(ORCA_CLOUD_TEAM_POLICY_FLAGS.browserUse)
   const orchestrationSkill = useInstalledAgentSkill(ORCHESTRATION_SKILL_NAME, {
     enabled: isOpen,
     discoveryTarget,

@@ -10,14 +10,14 @@ export function getStatusPluginFactorySource(options: {
 }): string[] {
   const expectedAgent = options.expectedAgent ?? (options.emitNextEvents ? 'opencode2' : 'opencode')
   // Both variants share a config directory; duplicate plugin IDs would disable one.
-  const pluginID = expectedAgent === 'opencode2' ? 'orca-opencode2-status' : 'orca-opencode-status'
+  const pluginID = expectedAgent === 'opencode2' ? 'epsilonkit-opencode2-status' : 'epsilonkit-opencode-status'
   return [
     ...(options.emitNextEvents ? getOpenCode2EventNormalizationSource() : []),
     'const managedShellEnvHook = async (_input, output) => {',
     '  if (output && output.env) applyManagedDataAccountHostXdgShellEnvOverlay(output.env);',
     '};',
     '// OpenCode may call the factory without context; destructuring would crash startup.',
-    'export const OrcaOpenCodeStatusPlugin = async (_ctx) => {',
+    'export const EpsilonKitOpenCodeStatusPlugin = async (_ctx) => {',
     '  const hasPane = Boolean(process.env.ORCA_PANE_KEY);',
     '  if (!hasPane && !hasManagedDataAccountXdg()) return {};',
     `  if (process.env.ORCA_OPENCODE_AGENT && process.env.ORCA_OPENCODE_AGENT !== '${expectedAgent}') return {};`,
@@ -260,9 +260,9 @@ export function getStatusPluginFactorySource(options: {
     '};',
     ...(options.emitNextEvents ? getOpenCode2ModuleSource(pluginID, expectedAgent) : []),
     '',
-    'export default process.env.ORCA_OPENCODE_PLUGIN_API === "v1" ? OrcaOpenCodeStatusPlugin : {',
+    'export default process.env.ORCA_OPENCODE_PLUGIN_API === "v1" ? EpsilonKitOpenCodeStatusPlugin : {',
     `  id: "${pluginID}",`,
-    '  server: OrcaOpenCodeStatusPlugin,',
+    '  server: EpsilonKitOpenCodeStatusPlugin,',
     ...(options.emitNextEvents ? ['  setup: setupOpenCode2Status,'] : []),
     '};',
     ''

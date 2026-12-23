@@ -1,7 +1,7 @@
-import { managesUpdates } from '../../../shared/orca-profiles/orca-cloud-team-policy'
+import { managesUpdates } from '../../../shared/epsilonkit-profiles/epsilonkit-cloud-team-policy'
 import { isDeepStrictEqual } from 'node:util'
 import { isPerfPrereleaseAppVersion } from '../../../shared/app-lifecycle/identity/app-version'
-import type { OrcaCloudTeamPolicy } from '../../../shared/orca-profiles/orca-cloud-team-policy'
+import type { EpsilonKitCloudTeamPolicy } from '../../../shared/epsilonkit-profiles/epsilonkit-cloud-team-policy'
 import type { UpdateCheckVariant } from '../lifecycle/updater-types'
 import { compareVersions, isPrereleaseVersion, isValidVersion } from './updater-fallback'
 import {
@@ -12,7 +12,7 @@ import {
 } from '../../../shared/updater/release-channel'
 
 export type TeamUpdatePolicy = Pick<
-  OrcaCloudTeamPolicy,
+  EpsilonKitCloudTeamPolicy,
   | 'updateChannel'
   | 'updateDelayDays'
   | 'minimumVersion'

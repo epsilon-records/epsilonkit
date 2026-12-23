@@ -4,7 +4,7 @@ import {
   type TerminalPreviewConnectResult,
   type TerminalPreviewSnapshot
 } from '../../../shared/terminal/replay/terminal-preview'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { EpsilonKitRuntimeService } from '../../runtime/epsilonkit-runtime'
 import {
   TERMINAL_PREVIEW_OUTPUT_BATCH_MAX_BYTES,
   TerminalPreviewOutputStream
@@ -23,7 +23,7 @@ export type PreviewHandler<T> = (event: { sender: T }, args: Record<string, unkn
 
 /** Pop-out terminal transport with an atomic snapshot/live boundary. */
 export function registerTerminalPreviewHandlers<T extends PreviewRenderer>(
-  runtime: OrcaRuntimeService,
+  runtime: EpsilonKitRuntimeService,
   ipc: { handle(channel: string, handler: PreviewHandler<T>): void },
   {
     isAllowedRenderer,

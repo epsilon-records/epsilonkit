@@ -1,6 +1,6 @@
 import { translate } from '@/i18n/i18n'
 import { createLocalizedCatalog } from '@/i18n/localized-catalog'
-import type { OrcaCloudTeamPolicy } from '../../../../../shared/orca-profiles/orca-cloud-team-policy'
+import type { EpsilonKitCloudTeamPolicy } from '../../../../../shared/epsilonkit-profiles/epsilonkit-cloud-team-policy'
 import { resolveAutomaticUpdateMode } from '../../../../../shared/updater/automatic-update-mode'
 import type { SettingsSearchEntry } from '../search/settings-search'
 import { translateSearchKeyword } from '../search/settings-search-keywords'
@@ -11,7 +11,7 @@ export function isUpdateDelaySettingVisible(
   settings: Parameters<typeof resolveAutomaticUpdateMode>[0],
   teamPolicy:
     | Pick<
-        OrcaCloudTeamPolicy,
+        EpsilonKitCloudTeamPolicy,
         'disableUpdates' | 'minimumVersion' | 'updateDelayDays' | 'forceUpdates'
       >
     | undefined
@@ -34,7 +34,7 @@ export const getCheckForUpdatesSearchEntry = createLocalizedCatalog((): Settings
   ),
   description: translate(
     'auto.components.settings.GeneralUpdateSettingsSection.ceb579abaf',
-    'Check for app updates and install a newer Orca version.'
+    'Check for app updates and install a newer EpsilonKit version.'
   ),
   keywords: [
     ...translateSearchKeyword('settings.general.search.keywords.about', 'about'),
@@ -84,11 +84,11 @@ export const getRemoteServerUpdatesSearchEntry = createLocalizedCatalog(
   (): SettingsSearchEntry => ({
     title: translate(
       'auto.components.settings.GeneralRemoteServerUpdates.fdd271abf0',
-      'Remote Orca servers'
+      'Remote EpsilonKit servers'
     ),
     description: translate(
       'auto.components.settings.GeneralRemoteServerUpdates.description',
-      'Check and update paired Orca servers from this client.'
+      'Check and update paired EpsilonKit servers from this client.'
     ),
     keywords: [
       ...translateSearchKeyword(

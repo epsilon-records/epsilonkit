@@ -5,7 +5,7 @@ import {
 } from '../../../../shared/source-control/hosted-review/review-refresh-policy'
 
 /** Apply this host's PR auto-refresh setting to every main-process poller, now and on change.
- *  Runs for desktop and headless `orca serve` alike, so an operator can cap a shared box. */
+ *  Runs for desktop and headless `eki serve` alike, so an operator can cap a shared box. */
 export function syncPRAutoRefreshCadence(
   store: Pick<RuntimeStore, 'getSettings' | 'onSettingsChanged'> | null
 ): void {

@@ -165,16 +165,16 @@ export function buildAgentStatusLiveEntry(
   // stamp included (a settled miss clears a pending null); an ID-less local update keeps the
   // id only for the very same agent, owner and provider key (locator included).
   const keepsExistingId =
-    existing?.orcaSessionId !== undefined &&
+    existing?.epsilonkitSessionId !== undefined &&
     existing.agentType === identity.agentType &&
     (routing?.connectionId === undefined ||
       routing.connectionId === (existing.connectionId ?? null)) &&
     agentProviderSessionsEqual(identity.agentType, existing.providerSession, providerSession)
-  const orcaSessionId =
-    metadata?.providerSession || metadata?.orcaSessionId !== undefined
-      ? metadata.orcaSessionId
+  const epsilonkitSessionId =
+    metadata?.providerSession || metadata?.epsilonkitSessionId !== undefined
+      ? metadata.epsilonkitSessionId
       : keepsExistingId
-        ? existing?.orcaSessionId
+        ? existing?.epsilonkitSessionId
         : undefined
   const inheritsModel = payload.model === undefined && existing?.agentType === identity.agentType
   // The switch command belongs to the model it came with; keep it while that model is kept (#26191).
@@ -225,7 +225,7 @@ export function buildAgentStatusLiveEntry(
     ...liveEntryChildFields(existing, payload),
     ...(mainAgent ? { mainAgent } : {}),
     ...(providerSession ? { providerSession } : {}),
-    ...(orcaSessionId !== undefined ? { orcaSessionId } : {}),
+    ...(epsilonkitSessionId !== undefined ? { epsilonkitSessionId } : {}),
     ...(launchAttested !== undefined ? { launchAttested } : {}),
     ...(metadata?.terminalResumeEligible === false
       ? { terminalResumeEligible: false as const }

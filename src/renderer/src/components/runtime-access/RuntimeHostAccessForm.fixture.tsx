@@ -63,7 +63,7 @@ export const expiredMobileLink = formFixture(EXPIRED_MOBILE_LINK)
 
 const LONG_ENDPOINT_LINK = `orca://pair?code=${toBase64Url({
   v: 2,
-  endpoint: 'wss://orcaruntimemachinewithaverylongsinglelabelhostname1234567890:41000/runtime',
+  endpoint: 'wss://epsilonkitruntimemachinewithaverylongsinglelabelhostname1234567890:41000/runtime',
   deviceToken: 'fixture-token',
   publicKeyB64: SAMPLE_KEY,
   scope: 'runtime'

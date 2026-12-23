@@ -14,14 +14,14 @@ const { RuntimeGitSyncCommands } =
 const { GIT_METHODS } = await import('./git')
 
 it('refuses a safe-auto git.forkSync on a stopped distro instead of starting it', async () => {
-  const path = '\\\\wsl.localhost\\orca-qa-f89\\home\\qa\\repo'
+  const path = '\\\\wsl.localhost\\epsilonkit-qa-f89\\home\\qa\\repo'
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the gate reads only the path and host.
   const target = { worktree: { path }, executionHostId: 'local' } as unknown as RuntimeGitTarget
   const runtime = new RuntimeGitSyncCommands({
     resolveRuntimeGitTarget: async () => target,
     getRuntimeSettings: () => ({})
   })
-  const refusal = new WslDistroStoppedError('orca-qa-f89')
+  const refusal = new WslDistroStoppedError('epsilonkit-qa-f89')
   vi.mocked(assertWslUncPathRunning).mockRejectedValue(refusal)
   const method = GIT_METHODS.find((entry) => entry.name === 'git.forkSync')!
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the handler reads only `runtime`.

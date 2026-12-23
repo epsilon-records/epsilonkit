@@ -338,7 +338,7 @@ export const foldedUnreadManyNarrowHeader = defineFixture({
 function SeededFolderList() {
   const [ready, setReady] = useState(false)
   useLayoutEffect(() => {
-    const key = 'orca.botSidebarFolders.v1'
+    const key = 'epsilonkit.botSidebarFolders.v1'
     const previous = localStorage.getItem(key)
     const folder = (
       name: string,

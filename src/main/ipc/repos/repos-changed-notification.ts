@@ -1,4 +1,4 @@
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { EpsilonKitRuntimeService } from '../../runtime/epsilonkit-runtime'
 import {
   broadcastToFullWindowsOrFallback,
   type BroadcastableWindow
@@ -7,7 +7,7 @@ import { wakeFolderRepoGitUpgradeWatch } from '../worktrees/listing/folder-repo-
 import { scheduleCurrentWorktreeBaseDirectoryWatcherSync } from '../worktrees/creation/worktree-base-directory-watcher'
 
 type RepoRemoteClientNotifier = Pick<
-  OrcaRuntimeService,
+  EpsilonKitRuntimeService,
   | 'notifyReposChangedForRemoteClients'
   | 'notifyAutomationsChanged'
   | 'notifyProjectBoundBotMcpScopesChanged'

@@ -21,7 +21,7 @@ import {
 } from '../../../shared/agent-session/failures/agent-session-failure'
 import { agentJournalSubmissionKey } from '../../../shared/agent-session/journal/agent-session-journal-item-key'
 import { codexBrowserCompletionTitle } from '../../../shared/agent-session/journal/codex-browser-completion'
-import { antigravityUserDisplayText } from '../../../shared/agent-session/view/messages/antigravity-orca-context-prefix'
+import { antigravityUserDisplayText } from '../../../shared/agent-session/view/messages/antigravity-epsilonkit-context-prefix'
 import {
   structuredAgentSessionBotRequest,
   type StructuredAgentSessionBotRequest
@@ -37,7 +37,7 @@ export type JournalRequestStatus = {
   lastAssistantMessage?: string
   /** The newest answer is a bot's quiet marker. */
   quietAnswer?: true
-  /** A bot's session: who sent its newest request, skipping Orca's own messages. */
+  /** A bot's session: who sent its newest request, skipping EpsilonKit's own messages. */
   botLatestRequest?: StructuredAgentSessionBotRequest | null
 }
 

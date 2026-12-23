@@ -1,11 +1,11 @@
 import type { AgentStatusEntry } from '../contracts/agent-status-types'
 import { getRuntimePathBasename } from '../../file-access/cross-platform-path'
 import {
-  findOrcaDispatchPreambleStart,
-  findOrcaDispatchTaskMarkerIndex,
-  getOrcaDispatchBriefPointerDispatchId,
+  findEpsilonKitDispatchPreambleStart,
+  findEpsilonKitDispatchTaskMarkerIndex,
+  getEpsilonKitDispatchBriefPointerDispatchId,
   ORCA_DISPATCH_STATUS_TASK_MARKER
-} from '../../orchestration/workers/orca-dispatch-status-prompt'
+} from '../../orchestration/workers/epsilonkit-dispatch-status-prompt'
 
 const ORCA_DISPATCH_TASK_MARKER = ORCA_DISPATCH_STATUS_TASK_MARKER
 const ORCA_DISPATCH_TASK_ID_MARKER = 'Your task ID is:'
@@ -20,11 +20,11 @@ const ATTACHED_FILE_CLOSER = '</file>'
 // Openers people don't type: a keyed object, an array of objects or strings, an XML or HTML document.
 const PASTED_DATA_LEAD = /^(?:\{\s*"[^"]*"\s*:|\[\s*\{\s*"|\[\s*"[^"]*"\s*,|<\?xml\s|<!doctype\s)/i
 
-/** True when the live prompt is still an Orca dispatch turn (not sticky metadata alone). */
-export function isOrcaDispatchPrompt(prompt: string): boolean {
+/** True when the live prompt is still an EpsilonKit dispatch turn (not sticky metadata alone). */
+export function isEpsilonKitDispatchPrompt(prompt: string): boolean {
   return (
-    findOrcaDispatchPreambleStart(prompt) !== -1 ||
-    getOrcaDispatchBriefPointerDispatchId(prompt) !== null
+    findEpsilonKitDispatchPreambleStart(prompt) !== -1 ||
+    getEpsilonKitDispatchBriefPointerDispatchId(prompt) !== null
   )
 }
 
@@ -32,19 +32,19 @@ export function isOrcaDispatchPrompt(prompt: string): boolean {
 export function orchestrationLabelsMatchLiveDispatch(
   entry: Pick<AgentStatusEntry, 'orchestration' | 'prompt'>
 ): boolean {
-  const liveDispatchId = getOrcaDispatchBriefPointerDispatchId(entry.prompt)
+  const liveDispatchId = getEpsilonKitDispatchBriefPointerDispatchId(entry.prompt)
   if (liveDispatchId) {
     const orchestrationDispatchId = entry.orchestration?.dispatchId?.trim()
     return Boolean(orchestrationDispatchId && liveDispatchId === orchestrationDispatchId)
   }
-  if (!isOrcaDispatchPrompt(entry.prompt)) {
+  if (!isEpsilonKitDispatchPrompt(entry.prompt)) {
     return false
   }
   const orchestrationTaskId = entry.orchestration?.taskId?.trim()
   if (!orchestrationTaskId) {
     return false
   }
-  const liveTaskId = getOrcaDispatchTaskId(entry.prompt)
+  const liveTaskId = getEpsilonKitDispatchTaskId(entry.prompt)
   if (!liveTaskId) {
     return true
   }
@@ -59,11 +59,11 @@ export function getAgentRowPrimaryText(
     return (
       entry.orchestration?.displayName?.trim() ||
       entry.orchestration?.taskTitle?.trim() ||
-      getOrcaDispatchTaskPreview(entry.prompt)
+      getEpsilonKitDispatchTaskPreview(entry.prompt)
     )
   }
-  if (isOrcaDispatchPrompt(entry.prompt)) {
-    return getOrcaDispatchTaskPreview(entry.prompt)
+  if (isEpsilonKitDispatchPrompt(entry.prompt)) {
+    return getEpsilonKitDispatchTaskPreview(entry.prompt)
   }
   return getAgentPromptLabel(entry.prompt)
 }
@@ -84,14 +84,14 @@ export function getAgentRowGeneratedTitleText(
   entry: Pick<AgentStatusEntry, 'orchestration' | 'prompt'>
 ): string {
   // Sticky dispatch labels must not rename later work.
-  if (isOrcaDispatchPrompt(entry.prompt)) {
+  if (isEpsilonKitDispatchPrompt(entry.prompt)) {
     return getAgentRowPrimaryText(entry)
   }
   return entry.prompt
 }
 
-export function getOrcaDispatchTaskId(prompt: string): string | null {
-  const start = findOrcaDispatchPreambleStart(prompt)
+export function getEpsilonKitDispatchTaskId(prompt: string): string | null {
+  const start = findEpsilonKitDispatchPreambleStart(prompt)
   if (start === -1) {
     return null
   }
@@ -107,9 +107,9 @@ export function getOrcaDispatchTaskId(prompt: string): string | null {
   return idLine || null
 }
 
-function getOrcaDispatchTaskPreview(prompt: string): string {
+function getEpsilonKitDispatchTaskPreview(prompt: string): string {
   // Render only bounded marker/preview windows; accept both raw multiline preambles and normalized 200-char single-line task bodies.
-  const start = findOrcaDispatchPreambleStart(prompt)
+  const start = findEpsilonKitDispatchPreambleStart(prompt)
   if (start === -1) {
     return ''
   }
@@ -118,7 +118,7 @@ function getOrcaDispatchTaskPreview(prompt: string): string {
     start + ORCA_DISPATCH_TASK_MARKER_SCAN_LIMIT + ORCA_DISPATCH_TASK_PREVIEW_SCAN_LIMIT
   )
   // Share standalone-marker rules so base-drift subjects cannot impersonate the real task separator.
-  const taskMarkerIndex = findOrcaDispatchTaskMarkerIndex(scan)
+  const taskMarkerIndex = findEpsilonKitDispatchTaskMarkerIndex(scan)
   if (taskMarkerIndex === -1) {
     return ''
   }

@@ -120,7 +120,7 @@ export function moduleCacheIdentity({
       shard === 'shared'
         ? `unit-transforms-${digest}`
         : `unit-module-v2-${platform}-${arch}-n${versions.node}-b${versions.bun}-v${versions.vitest}-s${shard.index}of${shard.count}-${digest}`,
-    path: join(resolve(cacheRoot), 'orca-vitest-module-cache')
+    path: join(resolve(cacheRoot), 'epsilonkit-vitest-module-cache')
   }
 }
 

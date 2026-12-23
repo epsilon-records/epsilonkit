@@ -1,0 +1,9 @@
+{
+  "platforms": ["ios", "android"],
+  "ios": {
+    "modules": ["EpsilonKitGzipUtf8CodecModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.epsilonkitgziputf8codec.EpsilonKitGzipUtf8CodecModule"]
+  }
+}

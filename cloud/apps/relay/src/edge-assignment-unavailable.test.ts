@@ -79,7 +79,7 @@ async function createDirectorHarness(options: {
     .setProtectedHeader({ alg: 'ES256', kid: 'test-k1' })
     .setIssuer('https://auth.orca.test')
     .setSubject(USER_ID)
-    .setAudience('orca-relay')
+    .setAudience('epsilonkit-relay')
     .setExpirationTime('5m')
     .sign(pair.privateKey)
 
@@ -91,7 +91,7 @@ async function createDirectorHarness(options: {
     ORCA_RELAY_AUTH_ISSUER: 'https://auth.orca.test',
     ORCA_RELAY_JWKS_URL: 'https://auth.orca.test/.well-known/jwks.json',
     ORCA_RELAY_ADMIN_AUDIENCE: 'https://relay.orca.test/admin',
-    ORCA_RELAY_DEPLOY_SERVICE_ACCOUNT: 'deploy@orca.test.iam.gserviceaccount.com',
+    ORCA_RELAY_DEPLOY_SERVICE_ACCOUNT: 'deploy@epsilonkit.test.iam.gserviceaccount.com',
     ORCA_RELAY_CELLS_JSON: JSON.stringify([
       { id: 'cell-1', url: 'https://cell-1.orca.test', region: 'us-central1', capacityRequests: 100 }
     ]),
@@ -328,11 +328,11 @@ describe('director /v1/assign pre-admission edge 503 accounting and structured l
           .map(([line]) => String(line))
           .filter((line) => line.startsWith('{'))
           .map((line) => ({ raw: line, parsed: JSON.parse(line) as Record<string, unknown> }))
-          .filter(({ parsed }) => parsed.event === 'orca_relay_edge_assignment_rejected')
+          .filter(({ parsed }) => parsed.event === 'epsilonkit_relay_edge_assignment_rejected')
 
         expect(structuredLogs).toHaveLength(1)
         expect(structuredLogs[0]?.parsed).toEqual({
-          event: 'orca_relay_edge_assignment_rejected',
+          event: 'epsilonkit_relay_edge_assignment_rejected',
           direction,
           cause: testCase.cause,
           ...(testCase.expectedBusyDetail ? { busyDetail: testCase.expectedBusyDetail } : {}),

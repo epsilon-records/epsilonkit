@@ -33,7 +33,7 @@ export function productionWslMoveBrowserCookieCopyDependencies(
       await hub.whenBrowserRoutePartitionsReady()
       return hasWindow()
     },
-    orcaProfileId: () => sessions().activeBrowserRoutePartitionOrcaProfileId(),
+    epsilonkitProfileId: () => sessions().activeBrowserRoutePartitionEpsilonKitProfileId(),
     listEnvironments: async () => await listEnvironments(userDataPath),
     listBrowserProfiles: () => sessions().browserSessionRegistry.listProfiles(),
     resolveHostStorage: (...args) => sessions().wslHostBrowserRouteStorage(...args),

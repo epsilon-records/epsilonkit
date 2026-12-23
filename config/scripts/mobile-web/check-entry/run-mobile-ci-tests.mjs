@@ -12,7 +12,7 @@ const reporters = process.argv.slice(2)
 if (reporters.some((argument) => !argument.startsWith('--reporter='))) {
   throw new Error('Only additional Vitest reporters are accepted')
 }
-const scratch = realpathSync(mkdtempSync(join(tmpdir(), 'orca-mobile-tests-')))
+const scratch = realpathSync(mkdtempSync(join(tmpdir(), 'epsilonkit-mobile-tests-')))
 const abort = new AbortController()
 const closed = new Set()
 let signalExitCode

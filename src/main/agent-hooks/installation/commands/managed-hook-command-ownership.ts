@@ -1,9 +1,9 @@
 import { COPILOT_EVENTS } from '../../../copilot/copilot-managed-hook-definitions'
 import { WINDOWS_NATIVE_HOOK_EXECUTABLE_NAME } from './windows-native-hook-executable'
-import { isOrcaPosixCondition, unquoteSinglePosixToken } from './posix-condition-clauses'
+import { isEpsilonKitPosixCondition, unquoteSinglePosixToken } from './posix-condition-clauses'
 import { POSIX_HOOK_ASYNC_FLAG } from './posix-hook-command'
 import { parseWindowsGuardedCmdHookCommandDetails } from './windows-guarded-cmd-hook-command'
-import { parseOrcaRuntimeHomeCommand } from './runtime-home-hook-command'
+import { parseEpsilonKitRuntimeHomeCommand } from './runtime-home-hook-command'
 import {
   isManagedPowerShellEncodedCommand,
   isManagedPowerShellScript,
@@ -23,7 +23,7 @@ const SIMPLE_ENV_ASSIGNMENT =
   /^[A-Za-z_][A-Za-z0-9_]*=(?:'[^']*'(?:\\''[^']*')*|"[^"\r\n`$]*"|[^\s;&|<>\r\n`"'$]+)[ \t]+/
 const POSIX_WRAPPER_LEADING_PREFIXES = [
   new RegExp(`^${escapeRegExp(POSIX_HOOK_ASYNC_FLAG)}`),
-  /^:\s+orca-agent-hook-form=\d+;\s*/,
+  /^:\s+epsilonkit-agent-hook-form=\d+;\s*/,
   new RegExp(`^${escapeRegExp(HOOK_PARENT_CAPTURE)}`),
   /^\[ -n "\$\{ORCA_PANE_KEY-[^"\r\n]*" \]\s*\|\|\s*exit 0;\s*/
 ]
@@ -116,7 +116,7 @@ function isManagedNativeExecutableCommand(command: string, agentName: string): b
   return args.length === 1 || (args.length === 2 && /^[A-Za-z0-9_.-]+$/.test(args[1]))
 }
 
-function isOrcaPosixFallback(fallback: string): boolean {
+function isEpsilonKitPosixFallback(fallback: string): boolean {
   let rest = fallback.trim()
   rest = rest.replace(/^printf[ \t]+'%s\\n'[ \t]+'[^']*'(?:\\''[^']*')*;\s*/, '')
   rest = rest.replace(/^printf[ \t]+'\{\}\\n';\s*/, '')
@@ -140,14 +140,14 @@ function isOrcaPosixFallback(fallback: string): boolean {
   )
 }
 
-function isOrcaRuntimeHomeFallback(fallback: string): boolean {
+function isEpsilonKitRuntimeHomeFallback(fallback: string): boolean {
   const s = fallback.trim()
   const pre = 'case "${OSTYPE-}" in msys*|cygwin*|win32*) '
   const i = s.startsWith(pre) && s.endsWith(' ;; esac') ? s.indexOf(' ;; *) ', pre.length) : -1
   return (
     i !== -1 &&
-    isOrcaPosixFallback(s.slice(pre.length, i)) &&
-    isOrcaPosixFallback(s.slice(i + 7, -8))
+    isEpsilonKitPosixFallback(s.slice(pre.length, i)) &&
+    isEpsilonKitPosixFallback(s.slice(i + 7, -8))
   )
 }
 
@@ -165,7 +165,7 @@ function isManagedPosixIfWrapper(
   let hasManagedBranch = false
   while (rest.length > 0) {
     if (!isFirst && rest.startsWith('; else ')) {
-      return hasManagedBranch && isOrcaPosixFallback(rest.slice('; else '.length))
+      return hasManagedBranch && isEpsilonKitPosixFallback(rest.slice('; else '.length))
     }
     if (!isFirst) {
       if (!rest.startsWith('; elif ')) {
@@ -187,7 +187,7 @@ function isManagedPosixIfWrapper(
         ? (path: string) => path === exactRawPath
         : (path: string) => isManagedScriptPath(path, scriptNames)
     if (
-      !isOrcaPosixCondition(condition, pathMatches) ||
+      !isEpsilonKitPosixCondition(condition, pathMatches) ||
       !isManagedDirectShellCommand(body, scriptNames, exactRawPath)
     ) {
       return false
@@ -210,16 +210,16 @@ function isManagedPosixWrapperCommand(command: string, deps: PowerShellOwnership
   for (const prefix of POSIX_WRAPPER_LEADING_PREFIXES) {
     rest = rest.replace(prefix, '')
   }
-  const runtimeHome = parseOrcaRuntimeHomeCommand(rest)
+  const runtimeHome = parseEpsilonKitRuntimeHomeCommand(rest)
   if (runtimeHome) {
     const [missing, winScript, psInv, psFb, winFb, posix, scriptBase] = runtimeHome
     const exactPosixOperand = `"\${HOME-}/.orca/agent-hooks/${scriptBase}.sh"`
     return (
-      isOrcaRuntimeHomeFallback(missing) &&
+      isEpsilonKitRuntimeHomeFallback(missing) &&
       isManagedScriptPath(winScript, deps.scriptNames) &&
       isManagedPowerShellEncodedCommand(psInv, deps) &&
-      isOrcaPosixFallback(psFb) &&
-      isOrcaPosixFallback(winFb) &&
+      isEpsilonKitPosixFallback(psFb) &&
+      isEpsilonKitPosixFallback(winFb) &&
       isManagedPosixIfWrapper(posix, deps.scriptNames, exactPosixOperand)
     )
   }
@@ -255,7 +255,7 @@ function isManagedWindowsCmdCommand(
   )
 }
 
-/** True only when Orca owns the entire command string, never for composite user commands. */
+/** True only when EpsilonKit owns the entire command string, never for composite user commands. */
 export function isOwnedManagedHookCommand(
   command: string,
   scriptNames: ReadonlySet<string>,

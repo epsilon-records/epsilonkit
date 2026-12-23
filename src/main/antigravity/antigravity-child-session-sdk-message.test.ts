@@ -16,7 +16,7 @@ afterEach(() => {
 
 describe('antigravity child observer with the SDK message agy appends after a reply', () => {
   it('completes a replied subagent whose transcript ends with a content-less SYSTEM_SDK message', async () => {
-    const brainDir = mkdtempSync(join(tmpdir(), 'orca-agy-sdk-'))
+    const brainDir = mkdtempSync(join(tmpdir(), 'epsilonkit-agy-sdk-'))
     tempDirs.push(brainDir)
     const rootId = '11111111-ffff-4aaa-8bbb-000000000007'
     const childId = '22222222-ffff-4aaa-8bbb-000000000007'

@@ -33,8 +33,8 @@ on:
         required: false
         type: string
         default: ''
-      build_orcad:
-        description: Also build out/orcad so specs can run the Node server
+      build_ekid:
+        description: Also build out/ekid so specs can run the Node server
         required: false
         type: boolean
         default: false
@@ -95,7 +95,7 @@ jobs:
   build:
     name: build e2e app
     runs-on: ubuntu-24.04
-    timeout-minutes: ${{ inputs.build_orcad && 25 || 15 }}
+    timeout-minutes: ${{ inputs.build_ekid && 25 || 15 }}
     env:
       ORCA_BACKGROUND_LAUNCH: '1'
 
@@ -140,7 +140,7 @@ jobs:
                 sudo sed -i 's|https*://azure\.archive\.ubuntu\.com/ubuntu|https://archive.ubuntu.com/ubuntu|g' "$source"
               fi
             done
-            sudo tee /etc/apt/apt.conf.d/99-orca-ci >/dev/null <<'APTCONF'
+            sudo tee /etc/apt/apt.conf.d/99-epsilonkit-ci >/dev/null <<'APTCONF'
           Acquire::http::Timeout "15";
           Acquire::https::Timeout "15";
           Acquire::Retries "1";
@@ -186,23 +186,23 @@ jobs:
             echo "Older ref: let each consumer build and install its CLI."
           fi
 
-      # After the Electron build: it clears out/, and orcad writes only out/orcad, out/runtimes, and out/mobile-web.
-      - name: Build orcad
-        id: e2e-orcad
-        if: inputs.build_orcad
+      # After the Electron build: it clears out/, and ekid writes only out/ekid, out/runtimes, and out/mobile-web.
+      - name: Build ekid
+        id: e2e-ekid
+        if: inputs.build_ekid
         background: true
         env:
           ORCA_E2E_BUILD: '1'
         run: |
           node config/scripts/build/mobile-web-app/write-placeholder-mobile-web-bundle.mjs
-          pnpm run build:orcad
-          # Artifacts drop file modes; the test job restores these (orcad's Node and helpers).
-          find out/orcad out/runtimes -type f -perm -u+x > out/orcad-executables.txt
+          pnpm run build:ekid
+          # Artifacts drop file modes; the test job restores these (ekid's Node and helpers).
+          find out/ekid out/runtimes -type f -perm -u+x > out/ekid-executables.txt
 
       - name: Project shared E2E web client
         run: pnpm run build:web-from-renderer
 
-      - wait: [e2e-cli, e2e-orcad]
+      - wait: [e2e-cli, e2e-ekid]
 
       - name: Check shared native runtime action
         id: native-runtime-action
@@ -314,13 +314,13 @@ jobs:
       - *e2e_output
       - wait: [full-source, e2e-tools]
 
-      - name: Restore orcad executable modes
-        if: inputs.build_orcad
-        run: xargs -r chmod +x < out/orcad-executables.txt
+      - name: Restore ekid executable modes
+        if: inputs.build_ekid
+        run: xargs -r chmod +x < out/ekid-executables.txt
 
       - name: Download old release
         if: inputs.old_release != ''
-        uses: ./.github/actions/download-pinned-orca-release
+        uses: ./.github/actions/download-pinned-epsilonkit-release
         with:
           version: ${{ inputs.old_release }}
           sha512: ${{ inputs.old_release_sha512 }}

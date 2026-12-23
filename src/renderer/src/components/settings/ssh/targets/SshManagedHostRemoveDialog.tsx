@@ -1,5 +1,5 @@
 import type { SshTarget } from '../../../../../../shared/remote-runtime/ssh/ssh-types'
-import { getManagedOrcadClaimEnvironmentIds } from '../../../../../../shared/remote-runtime/ssh/managed-orcad-ssh-owner'
+import { getManagedEkidClaimEnvironmentIds } from '../../../../../../shared/remote-runtime/ssh/managed-ekid-ssh-owner'
 import { useAppStore } from '@/store/index'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../../ui/button'
@@ -14,9 +14,9 @@ import {
 
 /** Main refuses to remove a host its managed server still holds; only Stop or Forget frees it. */
 export function isManagedServerSshHost(
-  target: Pick<SshTarget, 'orcadFence' | 'orcadProvisioning'>
+  target: Pick<SshTarget, 'ekidFence' | 'ekidProvisioning'>
 ): boolean {
-  return target.orcadFence !== undefined || target.orcadProvisioning !== undefined
+  return target.ekidFence !== undefined || target.ekidProvisioning !== undefined
 }
 
 /**
@@ -24,7 +24,7 @@ export function isManagedServerSshHost(
  * First setup never claims a host with direct workspaces, so those mean a conversion still needs them.
  */
 export function refusesManagedSshHostRemoval(
-  target: Pick<SshTarget, 'orcadFence' | 'orcadProvisioning'>,
+  target: Pick<SshTarget, 'ekidFence' | 'ekidProvisioning'>,
   hasDirectWorkspaces: boolean
 ): boolean {
   const { runtimeEnvironmentCatalogHydrated, runtimeEnvironments } = useAppStore.getState()
@@ -32,7 +32,7 @@ export function refusesManagedSshHostRemoval(
     isManagedServerSshHost(target) &&
     (hasDirectWorkspaces ||
       !runtimeEnvironmentCatalogHydrated ||
-      getManagedOrcadClaimEnvironmentIds(target).some((id) =>
+      getManagedEkidClaimEnvironmentIds(target).some((id) =>
         runtimeEnvironments.some((environment) => environment.id === id)
       ))
   )
@@ -65,7 +65,7 @@ export function SshManagedHostRemoveDialog({
           <DialogDescription>
             {t(
               'auto.components.settings.sshManagedHostRemove.descriptionServerHost',
-              'Orca runs on {{label}}. In Remote Orca Servers, open the ⋯ menu on {{label}} and choose Stop… to remove Orca from the host, or Forget… if the host is gone. Then you can remove this SSH host.',
+              'EpsilonKit runs on {{label}}. In Remote EpsilonKit Servers, open the ⋯ menu on {{label}} and choose Stop… to remove EpsilonKit from the host, or Forget… if the host is gone. Then you can remove this SSH host.',
               { label: label ?? '' }
             )}
           </DialogDescription>

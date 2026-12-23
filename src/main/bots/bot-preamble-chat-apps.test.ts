@@ -11,13 +11,13 @@ import { botSessionInstructions } from './bot-session-instructions'
 import { TAKEN } from './bot-turn-rules.test-fixture'
 
 const SLACK_IDENTITY_LINE =
-  "- Slack is always you, the bot: `orca slack` (`find [--search '<words>' --workspace <name>]|read|post|react|edit`; correct a post with `slack edit <ref>`, never a second post; ask your owner if a place or workspace is ambiguous)."
+  "- Slack is always you, the bot: `eki slack` (`find [--search '<words>' --workspace <name>]|read|post|react|edit`; correct a post with `slack edit <ref>`, never a second post; ask your owner if a place or workspace is ambiguous)."
 const LARK_APP_LINE =
-  '- Feishu / Lark, as yourself: `orca lark find`, `read`, `post`, `react` (`orca lark --help`; never use it in the waking thread — use `orca bot reply`).'
+  '- Feishu / Lark, as yourself: `epsilonkit lark find`, `read`, `post`, `react` (`epsilonkit lark --help`; never use it in the waking thread — use `eki bot reply`).'
 const TELEGRAM_APP_LINE =
-  '- Telegram, as yourself: `orca telegram find`, `post` (`orca telegram --help`; never use it in the waking thread — use `orca bot reply`).'
+  '- Telegram, as yourself: `epsilonkit telegram find`, `post` (`epsilonkit telegram --help`; never use it in the waking thread — use `eki bot reply`).'
 const IMESSAGE_APP_LINE =
-  '- iMessage: paired owner only via `orca bot post --to owner` when routed there.'
+  '- iMessage: paired owner only via `eki bot post --to owner` when routed there.'
 
 describe('per-bot chat app rules outside the shared preamble cache', () => {
   it('omits Slack lines for bots without Slack and keeps exact base Slack wording and order when Slack is connected', () => {
@@ -28,7 +28,7 @@ describe('per-bot chat app rules outside the shared preamble cache', () => {
       memory: null,
       chatApps: []
     })
-    expect(noApps).toContain('orca bot connectors')
+    expect(noApps).toContain('eki bot connectors')
     expect(noApps).not.toContain('Slack is always you, the bot:')
     expect(noApps).not.toContain('--leave-thread')
     expect(noApps).not.toContain('- `slack` —')
@@ -168,7 +168,7 @@ describe('per-bot chat app rules outside the shared preamble cache', () => {
     // Connect Slack -> next turn receives updated rules containing the Slack line.
     connected = ['slack']
     const updated = await context.plan('s1', msg)
-    expect(updated?.text).toContain('[Orca rules update:')
+    expect(updated?.text).toContain('[EpsilonKit rules update:')
     expect(updated?.text).toContain(SLACK_IDENTITY_LINE)
     updated?.given(TAKEN)
     expect(await context.plan('s1', msg)).toBeNull()

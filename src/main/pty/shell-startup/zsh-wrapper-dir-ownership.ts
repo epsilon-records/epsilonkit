@@ -1,10 +1,10 @@
-/** Accept real user ZDOTDIR directories (including intentionally empty ones); reject Orca wrappers. */
+/** Accept real user ZDOTDIR directories (including intentionally empty ones); reject EpsilonKit wrappers. */
 import { existsSync, statSync } from 'node:fs'
 import { ZSH_WRAPPER_DIR_MARKER_FILE } from './shell-templates'
 
 type EnvLike = Record<string, string | undefined>
 
-export function isOrcaOwnedZshWrapperDir(dir: string): boolean {
+export function isEpsilonKitOwnedZshWrapperDir(dir: string): boolean {
   if (!dir) {
     return false
   }
@@ -16,7 +16,7 @@ export function isOrcaOwnedZshWrapperDir(dir: string): boolean {
 }
 
 function usableInheritedZdotdir(value: string | undefined): string | null {
-  if (!value || isOrcaOwnedZshWrapperDir(value)) {
+  if (!value || isEpsilonKitOwnedZshWrapperDir(value)) {
     return null
   }
   try {

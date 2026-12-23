@@ -1,5 +1,5 @@
 // The hello says this machine takes share deliveries, and carries the key held messages are sealed to
-// as soon as the RPC server has one, even when the connector said hello before it started (orca serve).
+// as soon as the RPC server has one, even when the connector said hello before it started (eki serve).
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -9,8 +9,8 @@ import {
   CONNECTOR_ITEM_ASK_CARD_FEATURE,
   CONNECTOR_ITEM_ASK_CARD_REFRESH_FEATURE
 } from '../../shared/connector-cloud-features'
-import { OrcaRuntimeService } from '../runtime/orca-runtime'
-import { OrcaRuntimeRpcServer } from '../runtime/rpc/server/runtime-rpc'
+import { EpsilonKitRuntimeService } from '../runtime/epsilonkit-runtime'
+import { EpsilonKitRuntimeRpcServer } from '../runtime/rpc/server/runtime-rpc'
 import { connectorHello, connectorHelloSaid } from './connector-hello'
 import { fakeMachine } from './fake-connector-seam.test-fixture'
 import { isRecord } from './connector-poll-client.test-fixture'
@@ -26,9 +26,9 @@ function helloOf(hostKey: (() => string | null) | null): Record<string, unknown>
 
 describe('the hello and held messages', () => {
   it('lists bots.shares, and a hostKey only once the RPC server has started', async () => {
-    const runtime = new OrcaRuntimeService()
-    const userDataPath = mkdtempSync(join(tmpdir(), 'orca-hello-share-key-'))
-    const server = new OrcaRuntimeRpcServer({
+    const runtime = new EpsilonKitRuntimeService()
+    const userDataPath = mkdtempSync(join(tmpdir(), 'epsilonkit-hello-share-key-'))
+    const server = new EpsilonKitRuntimeRpcServer({
       runtime,
       userDataPath,
       enableWebSocket: true,

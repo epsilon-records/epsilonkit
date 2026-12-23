@@ -34,7 +34,7 @@ export function createOrFocusDashboardPopout(
   return openAppWindow({
     kind: 'dashboard',
     html: 'popout.html',
-    partition: 'orca-dashboard-popout',
+    partition: 'epsilonkit-dashboard-popout',
     restore: 'own',
     title: dashboardTitle,
     size: { width: 960, height: 720, minWidth: 480, minHeight: 360 },

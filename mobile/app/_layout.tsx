@@ -21,9 +21,9 @@ import { APPEARANCE_STORAGE_KEY, startMobileAppearance } from '../src/theme/mobi
 import { themedStyleSheet, useThemedStyles } from '../src/theme/themed-styles'
 import { useMobileColorScheme, useMobileColors } from '../src/theme/use-mobile-color-scheme'
 import { navigationThemeForScheme } from '../src/theme/navigation-theme'
-import { OrcaLogo } from '../src/components/icons/OrcaLogo'
+import { EpsilonKitLogo } from '../src/components/icons/EpsilonKitLogo'
 import { RpcClientProvider } from '../src/transport/connection/client-context'
-import { OrcaQueryProvider } from '../src/query/orca-query-provider'
+import { EpsilonKitQueryProvider } from '../src/query/epsilonkit-query-provider'
 import { getNotificationNavigationTarget } from '../src/notifications/navigation/notification-routing'
 import { useOpenNotificationRoute } from '../src/notifications/navigation/use-open-notification-route'
 import {
@@ -82,7 +82,7 @@ const languageReady = startMobileUiLanguage(bootPreferences.then(([, language = 
 seedFeedPreviewLayout(bootPreferences.then(([, , layout = null]) => layout))
 seedHomeTabOrder(bootPreferences.then(([, , , tabOrder = null]) => tabOrder))
 
-// Create orca-desktop channel at boot: background FCM can arrive before socket subscription, and Android drops unknown-channel pushes.
+// Create epsilonkit-desktop channel at boot: background FCM can arrive before socket subscription, and Android drops unknown-channel pushes.
 void ensureDesktopNotificationChannel().catch(() => {})
 // Channel names show in Android settings; rename them in the active language.
 subscribeMobileUiLanguage(() => {
@@ -266,7 +266,7 @@ export default function RootLayout() {
 
   return (
     <RpcClientProvider>
-      <OrcaQueryProvider>
+      <EpsilonKitQueryProvider>
         <NotificationViewingTracker />
         <View style={styles.root} onLayout={onNavigatorLayout}>
           <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
@@ -288,7 +288,7 @@ export default function RootLayout() {
                       name="index"
                       options={{
                         headerShown: false,
-                        headerTitle: () => <OrcaLogo size={22} />
+                        headerTitle: () => <EpsilonKitLogo size={22} />
                       }}
                     />
                     <Stack.Screen name="pair-scan" options={{ headerShown: false }} />
@@ -338,7 +338,7 @@ export default function RootLayout() {
           {/* Outside the boundary: it asks over the recovery screen a failed render leaves. */}
           <MobileCrashReportPrompt />
         </View>
-      </OrcaQueryProvider>
+      </EpsilonKitQueryProvider>
     </RpcClientProvider>
   )
 }

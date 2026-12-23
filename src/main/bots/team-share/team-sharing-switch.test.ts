@@ -5,14 +5,14 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { createDefaultLocalOrcaProfile } from '../../../shared/orca-profiles/orca-profiles'
-import { ORCA_CLOUD_TEAM_SHARING_FLAG } from '../../../shared/orca-profiles/orca-cloud-capabilities'
+import { createDefaultLocalEpsilonKitProfile } from '../../../shared/epsilonkit-profiles/epsilonkit-profiles'
+import { ORCA_CLOUD_TEAM_SHARING_FLAG } from '../../../shared/epsilonkit-profiles/epsilonkit-cloud-capabilities'
 import type { SharedBotHostsState } from '../../../shared/bots/shared-bot-hosts'
 import type { BotShare } from '../../../shared/bots/bot-team-shares'
 import {
   initializeActiveTeamProfile,
   observeActiveTeamSession
-} from '../../orca-profiles/cloud-auth/active-team-capabilities'
+} from '../../epsilonkit-profiles/cloud-auth/active-team-capabilities'
 import type { ConnectorCloud } from '../../connector-cloud/connector-cloud'
 import { hostNeedsConnector } from '../../connector-cloud/connector-connection-need'
 import { connectorBots } from '../../connector-cloud/connector-places'
@@ -46,9 +46,9 @@ const identity = {
   email: 'a@example.test',
   linkedAt: 1
 }
-const profile = { ...createDefaultLocalOrcaProfile(1), cloud: identity }
+const profile = { ...createDefaultLocalEpsilonKitProfile(1), cloud: identity }
 
-/** The signed-in session as Orca Cloud last gave it, with the sharing flag `on`. */
+/** The signed-in session as EpsilonKit Cloud last gave it, with the sharing flag `on`. */
 function session(on: boolean) {
   return {
     accessToken: 'access',
@@ -61,7 +61,7 @@ function session(on: boolean) {
 
 /** Sets the flag as a refreshed session does, and lets its listeners hear it. */
 async function flag(on: boolean | null): Promise<void> {
-  observeActiveTeamSession('/orca', profile.id, on === null ? undefined : session(on))
+  observeActiveTeamSession('/epsilonkit', profile.id, on === null ? undefined : session(on))
   await Promise.resolve()
 }
 
@@ -80,7 +80,7 @@ const dirs: string[] = []
 beforeEach(() => {
   testSwitch = process.env.ORCA_TEST_TEAM_SHARING
   delete process.env.ORCA_TEST_TEAM_SHARING
-  initializeActiveTeamProfile('/orca', profile)
+  initializeActiveTeamProfile('/epsilonkit', profile)
 })
 afterEach(async () => {
   await flag(null)
@@ -104,7 +104,7 @@ it('is off before sign-in loads, signed in without the flag, and signed out', as
 
 it('is never on by the test switch in a packaged build', () => {
   // The environment slot as it was, put back after: a test process may have none installed.
-  const slot = Symbol.for('orca.host.appEnvironment')
+  const slot = Symbol.for('epsilonkit.host.appEnvironment')
   const before = Object.getOwnPropertyDescriptor(globalThis, slot)
   process.env.ORCA_TEST_TEAM_SHARING = '1'
   try {
@@ -234,7 +234,7 @@ describe('the agents shared with this account', () => {
   })
 })
 
-it('offers sharing in a rig forced on with no Orca Cloud to answer, signed out', async () => {
+it('offers sharing in a rig forced on with no EpsilonKit Cloud to answer, signed out', async () => {
   process.env.ORCA_TEST_TEAM_SHARING = '1'
   const dir = mkdtempSync(join(tmpdir(), 'team-sharing-rig-'))
   dirs.push(dir)
@@ -306,7 +306,7 @@ describe('the agents this computer shares', () => {
       kind: 'share_resolved',
       deliveryId: 'd1',
       expiresAt: 1_800_000_060_000,
-      conversation: { source: 'orca', externalId: 'share-carol' },
+      conversation: { source: 'epsilonkit', externalId: 'share-carol' },
       shareId: 'share-carol',
       botId: 'bot-1',
       email: 'carol@example.com',

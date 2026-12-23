@@ -2,7 +2,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import type { Page, TestInfo } from '@stablyai/playwright-test'
-import { expect } from './orca-app'
+import { expect } from './epsilonkit-app'
 import type { RuntimeClient } from '../../../src/cli/runtime/client'
 import { decodePairingOffer } from '../../../src/shared/remote-runtime/pairing/pairing'
 import { pairedRuntimeConnectionFromOffer } from '../../../src/shared/remote-runtime/pairing/paired-runtime-connection'
@@ -93,7 +93,7 @@ export function paneTreeBaseline(
 
 /** Replace the random mkdtemp repo folder name so E′ workspace-folder terminal titles compare deterministically. */
 export function normalizeRepoDirTitle(title: string): string {
-  return title.replace(/^orca-e2e-repo-[A-Za-z0-9_-]+/, '<repo>')
+  return title.replace(/^epsilonkit-e2e-repo-[A-Za-z0-9_-]+/, '<repo>')
 }
 
 /** `session.tabs.list` as every client version reads it: groups, rows, pane trees and titles. */

@@ -5,7 +5,7 @@ import type {
   PluginMarketplaceHostSourceState
 } from '../../../../../preload/api/plugins/plugin-host-api'
 import type { PluginHostListEntry } from '../../../../../shared/plugins/plugin-list-entry'
-import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../shared/epsilonkit-profiles/constants'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { usePluginInstallCountsStore } from '@/store/plugins/installation/plugin-install-counts'
 import { PluginsSettingsSection } from '../list/PluginsSettingsSection'

@@ -31,8 +31,8 @@ import {
   getOptInOnlyExperimentVisibility,
   type OptInOnlyExperimentVisibility
 } from '../advanced/experimental-search'
-import { isOrcaAccountSelfDeleteAvailable } from '../../../../../shared/orca-profiles/account-deletion'
-import { getOrcaCloudTeamCapabilities } from '../../../../../shared/orca-profiles/orca-cloud-team-policy'
+import { isEpsilonKitAccountSelfDeleteAvailable } from '../../../../../shared/epsilonkit-profiles/account-deletion'
+import { getEpsilonKitCloudTeamCapabilities } from '../../../../../shared/epsilonkit-profiles/epsilonkit-cloud-team-policy'
 import { isUpdateDelaySettingVisible } from '../updates/updates-search'
 import { isZcodeCliSetupVisible } from '../agents/launch/zcode-cli-setup-search'
 import { isLocalNotificationsPaneVisible } from '../notifications/notifications-search'
@@ -88,9 +88,9 @@ export function useSettingsNavigationMetadata(
   const isWebClient = isWebClientLocation()
   const isLinearConnected = useLinearProviderConnected()
   const accountSelfDeleteAvailable = useAppStoreKey(
-    'orcaProfileAuthStatus',
-    (orcaProfileAuthStatus) =>
-      !isWebClient && isOrcaAccountSelfDeleteAvailable(orcaProfileAuthStatus)
+    'epsilonkitProfileAuthStatus',
+    (epsilonkitProfileAuthStatus) =>
+      !isWebClient && isEpsilonKitAccountSelfDeleteAvailable(epsilonkitProfileAuthStatus)
   )
   const defaultWorktreeHostAvailable = useAppStoreFields(
     ['runtimeEnvironments', 'sshTargetLabels', 'settings'],
@@ -117,10 +117,10 @@ export function useSettingsNavigationMetadata(
     pickedHost,
     defaultHost: runtimeTarget
   })
-  const showUpdateDelay = useAppStoreFields(['settings', 'orcaProfileAuthStatus'], (state) =>
+  const showUpdateDelay = useAppStoreFields(['settings', 'epsilonkitProfileAuthStatus'], (state) =>
     isUpdateDelaySettingVisible(
       state.settings,
-      getOrcaCloudTeamCapabilities(state.orcaProfileAuthStatus)?.teamPolicy
+      getEpsilonKitCloudTeamCapabilities(state.epsilonkitProfileAuthStatus)?.teamPolicy
     )
   )
   const showRemoteServerUpdates = useAppStoreKey(

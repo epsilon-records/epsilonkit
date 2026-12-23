@@ -113,7 +113,7 @@ export async function resolveRepoSlug(repo: Repo): Promise<string | null> {
         noteRepoSlugReadRefused(cacheKey)
         return null
       }
-      // GHES auth can change outside Orca; retry negative results after a bounded quiet period.
+      // GHES auth can change outside EpsilonKit; retry negative results after a bounded quiet period.
       return commit(null)
     }
   })()

@@ -30,7 +30,7 @@ on:
         type: string
 
 permissions:
-  # actions: read downloads the orcad template the parent release-cut run built.
+  # actions: read downloads the ekid template the parent release-cut run built.
   actions: read
   contents: write
 
@@ -45,14 +45,14 @@ jobs:
     permissions:
       contents: read
       actions: read
-    uses: ./.github/workflows/qualified-orcad-template.yml
+    uses: ./.github/workflows/qualified-ekid-template.yml
     with:
       ref: ${{ github.sha }}
       standalone_bun: ${{ vars.ORCA_ORCAD_STANDALONE_BUN == 'true' }}
 
   build-mac-arch:
     needs: qualification-template
-    if: ${{ !cancelled() && (!inputs.qualification_only || needs.qualification-template.result == 'success') && github.repository == 'stablyai/orca' }}
+    if: ${{ !cancelled() && (!inputs.qualification_only || needs.qualification-template.result == 'success') && github.repository == 'stablyai/epsilonkit' }}
     strategy:
       fail-fast: false
       matrix:
@@ -113,7 +113,7 @@ jobs:
         continue-on-error: true
         shell: bash
         run: |
-          for helper in orca-terminal-host orca-sidecar; do
+          for helper in epsilonkit-terminal-host epsilonkit-sidecar; do
             script="config/scripts/native-build/build-$helper.mjs"
             if [[ -f "$script" ]]; then node "$script"; fi
           done
@@ -121,7 +121,7 @@ jobs:
       # Cache bundled host Node by exact pin, without restore keys.
       - name: Locate the pinned Node runtime cache
         shell: bash
-        run: echo "ORCA_NODE_RUNTIME_CACHE_DIR=$HOME/Library/Caches/orca-node-runtime" >>"$GITHUB_ENV"
+        run: echo "ORCA_NODE_RUNTIME_CACHE_DIR=$HOME/Library/Caches/epsilonkit-node-runtime" >>"$GITHUB_ENV"
 
       - name: Resolve electron-builder download versions
         id: eb-versions
@@ -198,8 +198,8 @@ jobs:
       - name: Cache the pinned Node runtime
         uses: actions/cache@v5
         with:
-          path: ~/Library/Caches/orca-node-runtime
-          key: orca-node-runtime-mac-${{ matrix.arch }}-${{ hashFiles('src/shared/node-runtime/node-runtime-pin.ts') }}
+          path: ~/Library/Caches/epsilonkit-node-runtime
+          key: epsilonkit-node-runtime-mac-${{ matrix.arch }}-${{ hashFiles('src/shared/node-runtime/node-runtime-pin.ts') }}
 
       - name: Wait for the parent JavaScript build
         if: inputs.prepare_attempt != ''
@@ -335,13 +335,13 @@ jobs:
           node "$HARNESS"
           ELECTRON_RUN_AS_NODE=1 pnpm exec electron "$HARNESS"
 
-      # Overlap checkout/install/build with parent release-cut's preflight and orcad-template; gate here before packaging.
-      - name: Wait for parent release preflight and orcad template
+      # Overlap checkout/install/build with parent release-cut's preflight and ekid-template; gate here before packaging.
+      - name: Wait for parent release preflight and ekid template
         if: ${{ !inputs.qualification_only }}
         uses: actions/github-script@v8
         env:
           PARENT_RUN_ID: ${{ inputs.release_run_id }}
-          NEED_TEMPLATE: ${{ hashFiles('config/scripts/orcad-distribution/template/packaged-orcad-template.cjs', 'config/scripts/packaged-orcad-template.cjs') != '' }}
+          NEED_TEMPLATE: ${{ hashFiles('config/scripts/ekid-distribution/template/packaged-ekid-template.cjs', 'config/scripts/packaged-ekid-template.cjs') != '' }}
         with:
           script: |
             const runId = Number(process.env.PARENT_RUN_ID)
@@ -365,27 +365,27 @@ jobs:
 
               let templateReady = !needTemplate
               if (needTemplate) {
-                const lanes = jobs.filter(job => job.name.startsWith('orcad-template / '))
+                const lanes = jobs.filter(job => job.name.startsWith('ekid-template / '))
                 const failed = lanes.find(job => job.status === 'completed' && badConclusions.includes(job.conclusion))
                 if (failed) throw new Error(`Parent template qualification failed: ${failed.name} (${failed.conclusion})`)
                 const artifacts = await github.paginate(github.rest.actions.listWorkflowRunArtifacts, {
                   ...context.repo, run_id: runId, per_page: 100
                 })
-                templateReady = artifacts.some(artifact => artifact.name === 'orcad-template' && !artifact.expired)
+                templateReady = artifacts.some(artifact => artifact.name === 'ekid-template' && !artifact.expired)
               }
               if (preflightReady && templateReady) return
               await new Promise(resolve => setTimeout(resolve, 15_000))
             }
-            throw new Error('Timed out waiting for parent release-preflight and orcad-template.')
+            throw new Error('Timed out waiting for parent release-preflight and ekid-template.')
 
       # Design D2: the parent release-cut run merged it from every node-server lane at this tag.
-      - name: Download the orcad deployment template from the release run
+      - name: Download the ekid deployment template from the release run
         # Why: release-cut skips the template for a tag that predates it.
-        if: hashFiles('config/scripts/orcad-distribution/template/packaged-orcad-template.cjs', 'config/scripts/packaged-orcad-template.cjs') != ''
+        if: hashFiles('config/scripts/ekid-distribution/template/packaged-ekid-template.cjs', 'config/scripts/packaged-ekid-template.cjs') != ''
         uses: actions/download-artifact@v8
         with:
-          name: orcad-template
-          path: out/orcad-template
+          name: ekid-template
+          path: out/ekid-template
           run-id: ${{ inputs.qualification_only && github.run_id || inputs.release_run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -423,7 +423,7 @@ jobs:
         if: ${{ hashFiles('config/bundled-bun-aot-runtime.cjs') != '' }}
         shell: bash
         env:
-          BUN_AOT_BIN: ${{ runner.temp }}/bun-aot-runtime/orca-runtime-darwin-${{ matrix.arch }}
+          BUN_AOT_BIN: ${{ runner.temp }}/bun-aot-runtime/epsilonkit-runtime-darwin-${{ matrix.arch }}
         run: |
           set -euo pipefail
           if [[ ! -f "$BUN_AOT_BIN" ]]; then
@@ -437,11 +437,11 @@ jobs:
           timeout_minutes: 45
           max_attempts: 3
           retry_wait_seconds: 30
-          command: node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON "$(if [ -f config/scripts/orcad-distribution/prebuilds/pinned-node-downloads.mjs ]; then printf %s config/scripts/orcad-distribution/prebuilds/pinned-node-downloads.mjs; else printf %s config/scripts/pinned-node-downloads.mjs; fi)" darwin-${{ matrix.arch }} && node "$(if [ -f config/scripts/native-build/node-addons/ensure-native-runtime.mjs ]; then printf %s config/scripts/native-build/node-addons/ensure-native-runtime.mjs; else printf %s config/scripts/ensure-native-runtime.mjs; fi)" --runtime=electron && ORCA_MAC_RELEASE=1 pnpm exec electron-builder --config config/electron-builder.config.cjs --mac dmg zip --${{ matrix.arch }} --publish never
+          command: node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON "$(if [ -f config/scripts/ekid-distribution/prebuilds/pinned-node-downloads.mjs ]; then printf %s config/scripts/ekid-distribution/prebuilds/pinned-node-downloads.mjs; else printf %s config/scripts/pinned-node-downloads.mjs; fi)" darwin-${{ matrix.arch }} && node "$(if [ -f config/scripts/native-build/node-addons/ensure-native-runtime.mjs ]; then printf %s config/scripts/native-build/node-addons/ensure-native-runtime.mjs; else printf %s config/scripts/ensure-native-runtime.mjs; fi)" --runtime=electron && ORCA_MAC_RELEASE=1 pnpm exec electron-builder --config config/electron-builder.config.cjs --mac dmg zip --${{ matrix.arch }} --publish never
         env:
           ORCA_REUSE_PREPARED_NATIVE_RUNTIME: '1'
           ORCA_REQUIRE_ORCAD_TEMPLATE: '1'
-          ORCA_BUNDLED_BUN_AOT_RUNTIME: ${{ hashFiles('config/bundled-bun-aot-runtime.cjs') != '' && format('{0}/bun-aot-runtime/orca-runtime-darwin-{1}', runner.temp, matrix.arch) || '' }}
+          ORCA_BUNDLED_BUN_AOT_RUNTIME: ${{ hashFiles('config/bundled-bun-aot-runtime.cjs') != '' && format('{0}/bun-aot-runtime/epsilonkit-runtime-darwin-{1}', runner.temp, matrix.arch) || '' }}
           ORCA_REQUIRE_BUNDLED_BUN_AOT_RUNTIME: ${{ hashFiles('config/bundled-bun-aot-runtime.cjs') != '' && '1' || '' }}
           CSC_LINK: ${{ secrets.MAC_CERTS }}
           CSC_KEY_PASSWORD: ${{ secrets.MAC_CERTS_PASSWORD }}
@@ -457,8 +457,8 @@ jobs:
           set -euo pipefail
           app_dir=dist/mac
           if [[ "$MAC_ARCH" == arm64 ]]; then app_dir=dist/mac-arm64; fi
-          codesign --verify --deep --strict "$app_dir/Orca.app"
-          xcrun stapler validate "$app_dir/Orca.app"
+          codesign --verify --deep --strict "$app_dir/EpsilonKit.app"
+          xcrun stapler validate "$app_dir/EpsilonKit.app"
 
       - name: Verify telemetry constants present in app.asar
         run: node config/scripts/desktop-build/telemetry-contracts/verify-telemetry-constants.mjs
@@ -514,7 +514,7 @@ jobs:
         run: |
           set -euo pipefail
           shopt -s nullglob
-          assets=("$RUNNER_TEMP"/bun-aot-runtime/orca-runtime-*)
+          assets=("$RUNNER_TEMP"/bun-aot-runtime/epsilonkit-runtime-*)
           if (( ${#assets[@]} > 0 )); then
             gh release upload "$TAG" "${assets[@]}" --repo "$GITHUB_REPOSITORY" --clobber
           fi
@@ -552,7 +552,7 @@ jobs:
 
   build-mac:
     needs: build-mac-arch
-    if: ${{ !cancelled() && needs.build-mac-arch.result == 'success' && github.repository == 'stablyai/orca' }}
+    if: ${{ !cancelled() && needs.build-mac-arch.result == 'success' && github.repository == 'stablyai/epsilonkit' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:

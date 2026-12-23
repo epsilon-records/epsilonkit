@@ -264,7 +264,7 @@ export async function readBotShareable(
   const soulPath = await ownPath(home, 'SOUL.md')
   if (soulPath === null || soulPath === 'linked') {
     throw new InvalidArgumentError(
-      "SOUL.md is missing or is a link; Orca shares only the bot's own files."
+      "SOUL.md is missing or is a link; EpsilonKit shares only the bot's own files."
     )
   }
   const soul = await readFile(soulPath.own, 'utf8')

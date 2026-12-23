@@ -9,7 +9,7 @@ import { wslHostWindowsDriveRefusalMessage } from '../../shared/remote-runtime/w
 import { PROJECT_HANDLERS } from './project'
 import { REPO_HANDLERS } from './repo'
 
-const CWD = join(tmpdir(), 'orca-project-cli-cwd')
+const CWD = join(tmpdir(), 'epsilonkit-project-cli-cwd')
 const REFUSAL = 'requires --path to be an absolute path on the remote server'
 const SETUP_METHODS = {
   'project setup-existing-folder': 'projectHostSetup.setupExistingFolder',
@@ -31,7 +31,7 @@ function createClient({
   setupHostId = 'local',
   environment
 }: { setupHostId?: string; environment?: string } = {}): RuntimeClient {
-  const client = new RuntimeClient('/mock/orca', undefined, null, environment ?? null)
+  const client = new RuntimeClient('/mock/epsilonkit', undefined, null, environment ?? null)
   vi.spyOn(client, 'call').mockImplementation(async (method) => ({
     id: 'req-1',
     ok: true,
@@ -189,7 +189,7 @@ describe('project setup-existing-folder --kind folder for a repo-keyed project',
     const docs = resolve(CWD, 'docs')
     const placeholder = resolve(CWD, 'placeholder')
     const setup = { projectId: 'repo:docs', hostId: 'local', setupState: 'ready' }
-    const client = new RuntimeClient('/mock/orca', undefined, null, null)
+    const client = new RuntimeClient('/mock/epsilonkit', undefined, null, null)
     vi.spyOn(client, 'call').mockImplementation(async (method) => ({
       id: 'req-1',
       ok: true,

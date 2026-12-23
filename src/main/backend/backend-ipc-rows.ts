@@ -3,7 +3,7 @@ import type {
   BackendRuntimeCoreIpcHostParams
 } from '../../shared/backend/backend-runtime-contract'
 import type { Store } from '../persistence/loading-store/store'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { EpsilonKitRuntimeService } from '../runtime/epsilonkit-runtime'
 import { registerBackendCatalogIpcHandlers } from './backend-catalog-ipc-registration'
 import type { BackendCoreIpcHost } from './backend-core-ipc-host'
 import { registerBackendCoreIpcHandlers } from './backend-core-ipc-registration'
@@ -16,7 +16,7 @@ import type { BackendServiceCleanup } from './service-composition'
 export type RegisterBackendIpcRowsOptions = {
   userDataPath: string
   coreIpcHost: BackendCoreIpcHost
-  runtime: OrcaRuntimeService
+  runtime: EpsilonKitRuntimeService
   store: Store
   services: BackendExposedCoreServices
   hostSend: (

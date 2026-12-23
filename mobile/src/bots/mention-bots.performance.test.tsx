@@ -22,7 +22,7 @@ import {
   listedHostBotsUpdatedAt
 } from './host-bot-store'
 import { ReadCrossedReconnectError } from '../query/host-query-errors'
-import { createOrcaQueryClient } from '../query/orca-query-client'
+import { createEpsilonKitQueryClient } from '../query/epsilonkit-query-client'
 import { hostQueryOptions } from '../query/host-query'
 import { botPurposesQuery, useBotPurposes } from './use-bot-purposes'
 import { phoneBotSchema } from './host-bots-operations'
@@ -157,7 +157,7 @@ it.each(['once', 'twice', 'ordinary'])(
         result: { bots: [{ id: bot.id, specialty: String(attempts) }] }
       }
     }
-    const read = createOrcaQueryClient().fetchQuery(
+    const read = createEpsilonKitQueryClient().fetchQuery(
       hostQueryOptions(botPurposesQuery, client, 'host', { exec: 'local' }, {})
     )
     if (mode === 'once') {
@@ -255,7 +255,7 @@ it.each([100, 1000])('keeps %i bot and member projections across ten warm opens'
       await act(async () => menu?.opened(true))
     }
     expect(
-      cache.getQueryCache().findAll({ queryKey: ['orca', pairedHostId, 'bots.purposes'] })
+      cache.getQueryCache().findAll({ queryKey: ['epsilonkit', pairedHostId, 'bots.purposes'] })
     ).toHaveLength(1)
   } finally {
     router.release()
@@ -371,7 +371,7 @@ it('limits catalog edits to their source and relay changes to server purposes', 
     }
   })
   const server = cache.getQueryCache().find({
-    queryKey: ['orca', 'paired', 'bots.purposes', { exec: 'runtime:server' }],
+    queryKey: ['epsilonkit', 'paired', 'bots.purposes', { exec: 'runtime:server' }],
     exact: false
   })
   expect(server?.state.data).toEqual(new Map([[bot.id, 'After edit']]))

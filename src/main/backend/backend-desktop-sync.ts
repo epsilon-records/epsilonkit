@@ -11,13 +11,13 @@ import {
 import type { AgentHookIpcRegistrar } from '../ipc/agent-hooks/agent-hooks'
 import type { WindowWriteAttribution } from '../observability/window-write-attribution'
 import type { Store } from '../persistence/loading-store/store'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { EpsilonKitRuntimeService } from '../runtime/epsilonkit-runtime'
 
 /** Syncs backend GlobalSettings snapshots to main and handles main-only shutdown checkpoint invokes. */
 export function installBackendDesktopSync(
   deps: {
     readonly store: Store
-    readonly runtime: OrcaRuntimeService
+    readonly runtime: EpsilonKitRuntimeService
     readonly registrar: AgentHookIpcRegistrar
   },
   notifyHost: (params: BackendRuntimeCoreIpcHostParams) => Promise<void>

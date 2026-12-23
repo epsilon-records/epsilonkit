@@ -136,7 +136,7 @@ async function warmChat(hasOpenDispatch?: DispatchWorkCheck) {
   const session = ctx.sessions.get(SESSION)!
   const settle = (turnId: string) =>
     session.journal.appendItem(
-      { provider: 'orca', clientMessageId: turnId },
+      { provider: 'epsilonkit', clientMessageId: turnId },
       { kind: 'turn', turnId, state: 'completed', completedAt: rig.clock.now + 50000 },
       { fence: 1, turnScope: AGENT_JOURNAL_THREAD_SCOPE }
     )
@@ -169,7 +169,7 @@ it('keeps unchanged warm focus metadata-only despite unrelated journal writes an
   const requests = vi.spyOn(ReaderSlot.prototype, 'request')
   await refresh()
   await session.journal.appendItem(
-    { provider: 'orca', clientMessageId: 'noise' },
+    { provider: 'epsilonkit', clientMessageId: 'noise' },
     { kind: 'status', text: 'updated' },
     { fence: 1, turnScope: AGENT_JOURNAL_THREAD_SCOPE }
   )
@@ -310,7 +310,7 @@ it('admits a send on the same child without waiting for a stalled retirement dra
 it('does no transcript work while a new root turn is running and checks the same bytes after settlement', async () => {
   const { session, refresh, write, settle } = await warmChat()
   await session.journal.appendItem(
-    { provider: 'orca', clientMessageId: 'busy' },
+    { provider: 'epsilonkit', clientMessageId: 'busy' },
     { kind: 'turn', turnId: 'busy', state: 'running' },
     { fence: 1, turnScope: AGENT_JOURNAL_THREAD_SCOPE }
   )
@@ -444,7 +444,7 @@ it('skips the publication scan on a provider without warm proofs unless a listen
   })
   const settle = (turnId: string) =>
     session.journal.appendItem(
-      { provider: 'orca', clientMessageId: turnId },
+      { provider: 'epsilonkit', clientMessageId: turnId },
       { kind: 'turn', turnId, state: 'completed', completedAt: rig.clock.now },
       { fence: 1, turnScope: AGENT_JOURNAL_THREAD_SCOPE }
     )

@@ -1,8 +1,8 @@
-// Where the bot runs, read-only: its computer, the Orca account that computer runs as, and its folder.
+// Where the bot runs, read-only: its computer, the EpsilonKit account that computer runs as, and its folder.
 import { Folder, Laptop, Server, UserRound } from 'lucide-react'
 import { CopyTextButton } from '@/components/clipboard/CopyTextButton'
 import { useTranslate } from '@/i18n/use-translate'
-import { useBotHostOrcaAccount, useBotHostOrcaAccountSettled } from '@/lib/bot-host-orca-account'
+import { useBotHostEpsilonKitAccount, useBotHostEpsilonKitAccountSettled } from '@/lib/bot-host-epsilonkit-account'
 import { useBotHostOffline } from '@/lib/bot-host-views'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { copyPathText } from '@/lib/clipboard/copy-path-text'
@@ -31,9 +31,9 @@ export function BotComputerPage({
   const t = useTranslate()
   const host = useBotHostLabel(bot.hostId)
   const name = useBotComputerName(bot)
-  const serverAccount = useBotHostOrcaAccount(bot.hostId)
-  const serverAccountSettled = useBotHostOrcaAccountSettled(bot.hostId)
-  const ownAccount = useAppStoreKey('orcaProfileAuthStatus')
+  const serverAccount = useBotHostEpsilonKitAccount(bot.hostId)
+  const serverAccountSettled = useBotHostEpsilonKitAccountSettled(bot.hostId)
+  const ownAccount = useAppStoreKey('epsilonkitProfileAuthStatus')
   const offline = useBotHostOffline(bot.hostId)
   // Checking… until the sign-in is read; nothing when it can't be (offline, an older server).
   const accountLine = (): string | undefined => {
@@ -47,7 +47,7 @@ export function BotComputerPage({
         ? serverAccount.email
         : undefined
       : ownAccount?.cloud?.email
-    return email ?? t('settings.bots.group.signedOut', 'Signed out of Orca')
+    return email ?? t('settings.bots.group.signedOut', 'Signed out of EpsilonKit')
   }
   return (
     <SettingsInsetGroup
@@ -78,7 +78,7 @@ export function BotComputerPage({
       />
       <SettingsInsetRow
         icon={<UserRound />}
-        title={t('bots.settingsView.orcaAccount', 'Orca account')}
+        title={t('bots.settingsView.epsilonkitAccount', 'EpsilonKit account')}
         detail={accountLine()}
       />
       <SettingsInsetRow

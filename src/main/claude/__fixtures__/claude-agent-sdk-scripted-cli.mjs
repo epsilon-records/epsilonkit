@@ -21,7 +21,7 @@ const report = {
   env: Object.fromEntries(
     Object.entries(process.env).filter(
       ([key]) =>
-        key.startsWith('ORCA_') || ['HOME', 'CODEX_HOME', 'CLAUDE_CONFIG_DIR'].includes(key)
+        key.startsWith('EPSILONKIT_') || ['HOME', 'CODEX_HOME', 'CLAUDE_CONFIG_DIR'].includes(key)
     )
   ),
   controlRequests: [],

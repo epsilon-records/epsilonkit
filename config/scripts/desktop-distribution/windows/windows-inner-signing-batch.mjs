@@ -13,7 +13,7 @@ import {
 } from 'node:fs'
 import { dirname, extname, join, resolve } from 'node:path'
 
-const UNINSTALLER_REL_PATH = 'uninstaller/orca-uninstaller.exe'
+const UNINSTALLER_REL_PATH = 'uninstaller/epsilonkit-uninstaller.exe'
 const PE32_MAGIC = 0x10b
 const PE32PLUS_MAGIC = 0x20b
 const SUPPORTED_ARCHES = new Set(['x64', 'arm64'])

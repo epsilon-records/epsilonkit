@@ -91,7 +91,7 @@ async function readWslHostDistros(userDataPath: string): Promise<Map<string, str
     return new Map(
       (await listEnvironments(userDataPath))
         .filter(isWslHostRuntimeEnvironment)
-        .map((environment) => [environment.id, environment.orcadDeployment.distro])
+        .map((environment) => [environment.id, environment.ekidDeployment.distro])
     )
   } catch {
     return new Map()
@@ -100,7 +100,7 @@ async function readWslHostDistros(userDataPath: string): Promise<Map<string, str
 
 /**
  * Reuse a confirmed running list; otherwise one shared probe, and none when no user distro exists
- * or no Orca project uses WSL: telemetry alone shouldn't run `wsl.exe` (#28167). Null: not probed.
+ * or no EpsilonKit project uses WSL: telemetry alone shouldn't run `wsl.exe` (#28167). Null: not probed.
  */
 export async function listRunningDistrosForSnapshot(
   registrations: readonly { distro: string }[] | null,

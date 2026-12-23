@@ -1,4 +1,4 @@
-// On-demand file download handler for `orca lark read <messageRef> --download <fileKey>`.
+// On-demand file download handler for `epsilonkit lark read <messageRef> --download <fileKey>`.
 import type { ConnectorActionResponse } from '../../shared/connector-action-contract'
 import {
   classifyDownloadedAttachment,
@@ -31,7 +31,7 @@ export async function handleLarkReadDownload(
   if (dest.kind !== 'message') {
     return refuse(
       'invalid_args',
-      'Pass a Feishu / Lark message ref from `orca lark read` or topic history to --download.'
+      'Pass a Feishu / Lark message ref from `epsilonkit lark read` or topic history to --download.'
     )
   }
   const items = await client.getMessage(dest.messageId)
@@ -66,7 +66,7 @@ export async function handleLarkReadDownload(
   }
   const store = getAgentSessionAttachmentStore()
   if (!store) {
-    return refuse('unavailable', "Orca's attachment store isn't ready; couldn't save that file.")
+    return refuse('unavailable', "EpsilonKit's attachment store isn't ready; couldn't save that file.")
   }
   let downloaded: { bytes: Buffer; contentType?: string }
   try {

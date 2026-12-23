@@ -1,6 +1,6 @@
 import {
   claimHostMallocTunables,
-  dropInheritedOrcaIdentityEnv,
+  dropInheritedEpsilonKitIdentityEnv,
   withHostProcessBootstrap
 } from '../ipc/pty/host-env/host-process-bootstrap'
 import { leaseAppImageGenerationForCurrentProcess } from '../cli/appimage/appimage-generation-lease'
@@ -35,13 +35,13 @@ function canHostProviderSpawn(): boolean {
   ) {
     return false
   }
-  return process.execPath.endsWith('/Orca Agents.app/Contents/MacOS/Orca Agents')
+  return process.execPath.endsWith('/EpsilonKit Agents.app/Contents/MacOS/EpsilonKit Agents')
 }
 
 export async function runRelayDaemonEntry(argv = process.argv.slice(2)): Promise<void> {
   withHostProcessBootstrap('daemon-relay-entry', (host) => {
     claimHostMallocTunables(host)
-    dropInheritedOrcaIdentityEnv(host)
+    dropInheritedEpsilonKitIdentityEnv(host)
   })
   process.stderr.on('error', () => {})
   setDaemonProcessName()
@@ -177,7 +177,7 @@ export async function runRelayDaemonEntry(argv = process.argv.slice(2)): Promise
   reportDaemonReady(readyIdentity, daemonLog)
 }
 
-// Tests and build-orcad.mjs load checks import this module without starting a daemon.
+// Tests and build-ekid.mjs load checks import this module without starting a daemon.
 const isDirectExecution =
   !process.env.VITEST &&
   !process.env.ORCA_DAEMON_ENTRY_LOAD_CHECK &&

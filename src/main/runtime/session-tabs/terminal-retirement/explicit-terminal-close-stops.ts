@@ -9,11 +9,11 @@ import type { WindowLayoutCommand } from '../../terminal/layout/runtime-layout-a
 import { closeMainOwnedPaneByHandle } from '../layout/main-handle-close'
 import {
   NO_STOP,
-  OrcaRuntimeWithExplicitCloseTabPtyStops
+  EpsilonKitRuntimeWithExplicitCloseTabPtyStops
 } from './explicit-terminal-close-pty-stops'
 import { closePairedHostLeafFirst } from './paired-host-terminal-close'
 
-export abstract class OrcaRuntimeWithStopExplicitlyClosedTabPtys extends OrcaRuntimeWithExplicitCloseTabPtyStops {
+export abstract class EpsilonKitRuntimeWithStopExplicitlyClosedTabPtys extends EpsilonKitRuntimeWithExplicitCloseTabPtyStops {
   protected abstract getResolvedWorktreeMap(): Promise<Map<string, ResolvedWorktree>>
   abstract applyLayoutCommand(command: WindowLayoutCommand): Promise<LayoutApplyReply>
   protected abstract refreshPtyWorktreeRecordsFromController(
@@ -67,7 +67,7 @@ export abstract class OrcaRuntimeWithStopExplicitlyClosedTabPtys extends OrcaRun
       stop: (ptyIds: string[], addressed: string) =>
         this.stopExplicitlyClosedTabPtys(ptyIds, addressed),
       describe: (
-        ...args: Parameters<OrcaRuntimeWithStopExplicitlyClosedTabPtys['describeTerminalClose']>
+        ...args: Parameters<EpsilonKitRuntimeWithStopExplicitlyClosedTabPtys['describeTerminalClose']>
       ) => this.describeTerminalClose(...args)
     }
   }

@@ -44,7 +44,7 @@ const CHAT_ID = 'oc_restart_dm_1'
 const OWNER_OPEN_ID = 'ou_owner_nora'
 const BOT_OPEN_ID = 'ou_bot_scout_99'
 const SESSION_ID = 'chat-restart-1'
-const SECRET_STORE_SLOT = Symbol.for('orca.host.secretStore')
+const SECRET_STORE_SLOT = Symbol.for('epsilonkit.host.secretStore')
 const NOW = 1_800_000_000_000
 const TARGET = { sessionId: SESSION_ID, epoch: 'e' }
 const FACTS = {
@@ -549,7 +549,7 @@ describe('Lark mid-turn restart recovery (fake WS/REST + real SQLite reply journ
         expect(extraSends[0]!.content).toContain(expectedText)
       } else {
         expect(patchOps[0]!.content).toContain('Stopped')
-        expect(patchOps[0]!.content).not.toContain('Stopped on Orca.')
+        expect(patchOps[0]!.content).not.toContain('Stopped on EpsilonKit.')
       }
 
       recovery.dispose()

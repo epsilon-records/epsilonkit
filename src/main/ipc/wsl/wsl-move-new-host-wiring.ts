@@ -28,9 +28,9 @@ import {
 } from '../../persistence/moving-wsl-projects/cutover-recovery/wsl-move-undo-host-automations'
 import { readWslMoveNewHostWhenReady } from './wsl-move-new-host-ready'
 import { readWslDistroRunningState } from '../../wsl/discovery/wsl-background-distro-gate'
-import { isNoBootRefusal } from '../../wsl/orcad/wsl-orcad-connection-errors'
+import { isNoBootRefusal } from '../../wsl/ekid/wsl-ekid-connection-errors'
 import { getWslHostService } from '../../wsl/host-lifecycle/wsl-host-service-instance'
-import { defaultWslOrcadEnvironmentId } from '../../wsl/orcad/wsl-orcad-environment-id'
+import { defaultWslEkidEnvironmentId } from '../../wsl/ekid/wsl-ekid-environment-id'
 import type { WslMoveDriverDeps } from '../../persistence/moving-wsl-projects/execution/wsl-move-driver-ports'
 import {
   holdWslMoveWindowWrites,
@@ -156,7 +156,7 @@ export function releaseWslMovesForNewHostNow(
       readWslMoveNewHostWhenReady({
         readOnce: async () => {
           try {
-            await getWslHostService()?.connect(defaultWslOrcadEnvironmentId(distro), {
+            await getWslHostService()?.connect(defaultWslEkidEnvironmentId(distro), {
               noBoot: true,
               acceptReplacedDistro: true
             })

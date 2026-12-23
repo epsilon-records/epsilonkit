@@ -3,7 +3,7 @@ import { beforeEach, expect, it } from 'vitest'
 
 import { useAppStore } from '@/store/index'
 import { applyWorktreeNavViewEntry } from '@/lib/workspace/activation/worktree-nav-view-history-replay'
-import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../shared/epsilonkit-profiles/constants'
 
 beforeEach(() => {
   useAppStore.setState({

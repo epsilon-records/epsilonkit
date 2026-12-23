@@ -115,7 +115,7 @@ function createFakeContents(
 }
 
 function readReferrerToken(sent: { channel: string; payload: unknown }[]): string | undefined {
-  const payload = sent.find((e) => e.channel === 'browser:open-link-in-orca-tab')?.payload
+  const payload = sent.find((e) => e.channel === 'browser:open-link-in-epsilonkit-tab')?.payload
   if (
     typeof payload === 'object' &&
     payload !== null &&
@@ -128,7 +128,7 @@ function readReferrerToken(sent: { channel: string; payload: unknown }[]): strin
 }
 
 const RENDERER_ID = 900
-const PARTITION = 'persist:orca-browser'
+const PARTITION = 'persist:epsilonkit-browser'
 const TARGET_URL = 'https://shop.example/rooms/123'
 const REFERRER: Electron.Referrer = {
   url: 'https://shop.example/search?q=cabin',
@@ -266,7 +266,7 @@ describe('browser tab initial referrer round-trip', () => {
       }
       opener.openWindow({ url: TARGET_URL, disposition: 'foreground-tab', ...details })
       expect(
-        renderer.sent.find((e) => e.channel === 'browser:open-link-in-orca-tab')?.payload
+        renderer.sent.find((e) => e.channel === 'browser:open-link-in-epsilonkit-tab')?.payload
       ).toEqual({ browserPageId: 'page-opener', url: TARGET_URL })
     }
 

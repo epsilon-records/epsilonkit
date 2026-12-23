@@ -10,14 +10,14 @@ export function ignoresRemoteSelection(
     commandPath[0] === 'auth' ||
     commandPath[0] === 'artifacts' ||
     commandPath[0] === 'environment' ||
-    // Google sign-ins belong to this machine's Orca; the handler refuses explicit remote flags.
+    // Google sign-ins belong to this machine's EpsilonKit; the handler refuses explicit remote flags.
     commandPath[0] === 'google' ||
     // Paired servers come from the local store; routing SSH lookup would mix two machines in one list.
     commandPath.join(' ') === 'host list' ||
     // Removes ids that `host list` printed from this runtime; an ambient selection must not retarget it.
     commandPath.join(' ') === 'host rm' ||
     commandPath[0] === 'serve' ||
-    // Only `--new-window` acts on the local desktop window manager; plain `orca open --environment` reports remote status.
+    // Only `--new-window` acts on the local desktop window manager; plain `eki open --environment` reports remote status.
     (commandPath[0] === 'open' && flags?.get('new-window') === true) ||
     // `agent hooks` configures this machine; `status` targets a remote host only when explicitly asked.
     (commandPath[0] === 'agent' &&
@@ -26,7 +26,7 @@ export function ignoresRemoteSelection(
         commandPath[2] === 'status' &&
         (flags?.has('environment') === true || flags?.has('pairing-code') === true)
       )) ||
-    // The bridge reaches the Orca its entry pins; an agent's inherited selection must not reroute it.
+    // The bridge reaches the EpsilonKit its entry pins; an agent's inherited selection must not reroute it.
     (commandPath[0] === 'mcp' && commandPath[1] !== 'list') ||
     commandPath[0] === 'vm' ||
     commandPath[0] === 'window' ||

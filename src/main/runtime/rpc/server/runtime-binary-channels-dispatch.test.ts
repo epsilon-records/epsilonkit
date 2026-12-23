@@ -24,8 +24,8 @@ import {
 import { openRemoteRuntimeWebSocket } from '../../../../shared/remote-runtime/requests/remote-runtime-request-websocket'
 import { defineStreamingMethod } from '../core'
 import { STATUS_METHODS } from '../methods/host-management/status'
-import { OrcaRuntimeService } from '../../orca-runtime'
-import { OrcaRuntimeRpcServer } from './runtime-rpc'
+import { EpsilonKitRuntimeService } from '../../epsilonkit-runtime'
+import { EpsilonKitRuntimeRpcServer } from './runtime-rpc'
 
 // Echoes each binary frame back with its own tag, until its connection goes away.
 const echo = defineStreamingMethod({
@@ -87,9 +87,9 @@ afterEach(async () => {
 })
 
 async function connect(clientCapabilities: string[]) {
-  const userDataPath = mkdtempSync(join(tmpdir(), 'orca-binary-channels-'))
-  const server = new OrcaRuntimeRpcServer({
-    runtime: new OrcaRuntimeService(),
+  const userDataPath = mkdtempSync(join(tmpdir(), 'epsilonkit-binary-channels-'))
+  const server = new EpsilonKitRuntimeRpcServer({
+    runtime: new EpsilonKitRuntimeService(),
     userDataPath,
     enableWebSocket: true,
     wsPort: 0,

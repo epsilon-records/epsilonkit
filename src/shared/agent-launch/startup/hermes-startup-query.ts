@@ -11,9 +11,9 @@ import { startupProgramTokenIndex } from './powershell-call-operator'
 const QUERY_ENV_LIMIT = 24_000
 const QUERY_PLACEHOLDER = '__ORCA_HERMES_STARTUP_QUERY__'
 const QUERY_ARG_PLACEHOLDER = `--query=${QUERY_PLACEHOLDER}`
-const POSIX_QUERY_VARIABLE = '__orca_hermes_startup_query'
-const POWERSHELL_QUERY_VARIABLE = 'orcaHermesStartupQuery'
-const POWERSHELL_NATIVE_QUERY_VARIABLE = 'orcaHermesNativeQuery'
+const POSIX_QUERY_VARIABLE = '__epsilonkit_hermes_startup_query'
+const POWERSHELL_QUERY_VARIABLE = 'epsilonkitHermesStartupQuery'
+const POWERSHELL_NATIVE_QUERY_VARIABLE = 'epsilonkitHermesNativeQuery'
 
 export const ORCA_HERMES_STARTUP_QUERY_ENV = 'ORCA_HERMES_STARTUP_QUERY'
 
@@ -66,7 +66,7 @@ function findChatSubcommand(args: readonly string[]): number {
   return -1
 }
 
-function stripOrcaOwnedHermesArgs(args: readonly string[]): string[] {
+function stripEpsilonKitOwnedHermesArgs(args: readonly string[]): string[] {
   const normalized: string[] = []
   for (let index = 0; index < args.length; index += 1) {
     const token = args[index]
@@ -135,8 +135,8 @@ function normalizeHermesArgv(
     ...commandPrefix,
     'chat',
     QUERY_ARG_PLACEHOLDER,
-    ...stripOrcaOwnedHermesArgs(baseArgsWithoutChat),
-    ...stripOrcaOwnedHermesArgs(configuredArgsWithoutChat),
+    ...stripEpsilonKitOwnedHermesArgs(baseArgsWithoutChat),
+    ...stripEpsilonKitOwnedHermesArgs(configuredArgsWithoutChat),
     '--tui'
   ]
 }

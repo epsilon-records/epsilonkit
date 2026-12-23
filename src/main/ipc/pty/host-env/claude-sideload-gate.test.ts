@@ -18,7 +18,7 @@ describe('claude terminal sideload gates', () => {
   const temps: string[] = []
 
   async function makeTempDir(): Promise<string> {
-    const dir = await mkdtemp(join(tmpdir(), 'orca-sideload-gate-'))
+    const dir = await mkdtemp(join(tmpdir(), 'epsilonkit-sideload-gate-'))
     temps.push(dir)
     return dir
   }
@@ -29,10 +29,10 @@ describe('claude terminal sideload gates', () => {
   })
 
   it('skips P1/P2 plugin injection when claudeSideloadRefused is true while preserving user plugin dirs', () => {
-    const userDataPath = '/tmp/orca-test-userdata'
+    const userDataPath = '/tmp/epsilonkit-test-userdata'
     const fakeService = getClaudeAgentViewService(userDataPath)
     vi.spyOn(fakeService, 'read').mockReturnValue({
-      pluginDir: '/orca/agent-view-plugin',
+      pluginDir: '/epsilonkit/agent-view-plugin',
       configDir: '/users/dev/.claude'
     })
 
@@ -46,8 +46,8 @@ describe('claude terminal sideload gates', () => {
     }
 
     const env: Record<string, string> = {
-      CLAUDE_CODE_PLUGIN_DIRS: `/user/custom-plugin${delimiter}/old/orca-plugin`,
-      ORCA_CLAUDE_AGENT_VIEW_PLUGIN_DIR: '/old/orca-plugin'
+      CLAUDE_CODE_PLUGIN_DIRS: `/user/custom-plugin${delimiter}/old/epsilonkit-plugin`,
+      ORCA_CLAUDE_AGENT_VIEW_PLUGIN_DIR: '/old/epsilonkit-plugin'
     }
     applyClaudeAgentViewEnv(env, baseOpts)
 
@@ -88,7 +88,7 @@ describe('claude terminal sideload gates', () => {
     await writeFile(join(managedDir, 'managed-settings.json'), '{"disableSideloadFlags":true}')
 
     const materialize = vi.fn(() => ({
-      pluginDir: '/guest/orca-agent-view',
+      pluginDir: '/guest/epsilonkit-agent-view',
       configDir: '/home/dev/.claude'
     }))
     const overlay: Pick<
@@ -168,7 +168,7 @@ describe('claude terminal sideload gates', () => {
         terminal: 'term-1',
         sessionId: 'sess-1',
         agentId: 'sub-1',
-        client: { id: 'orca-desktop', type: 'desktop' }
+        client: { id: 'epsilonkit-desktop', type: 'desktop' }
       },
       // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: test context provides only the runtime methods called by terminal.viewClaudeAgent.
       { runtime: fakeRuntime, signal: new AbortController().signal } as unknown as Parameters<

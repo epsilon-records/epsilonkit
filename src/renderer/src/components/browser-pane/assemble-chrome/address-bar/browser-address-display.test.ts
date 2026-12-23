@@ -5,7 +5,7 @@ describe('splitUnfocusedBrowserAddress', () => {
   it('strips https always and splits host from path, query, and hash', () => {
     expect(splitUnfocusedBrowserAddress('https://github.com/stablyai/orca?tab=prs#top')).toEqual({
       host: 'github.com',
-      rest: '/stablyai/orca?tab=prs#top'
+      rest: '/stablyai/epsilonkit?tab=prs#top'
     })
     expect(splitUnfocusedBrowserAddress('https://bank.example.com/login')).toEqual({
       host: 'bank.example.com',

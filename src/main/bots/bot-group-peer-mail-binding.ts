@@ -3,7 +3,7 @@ import {
   sessionCallerOf,
   type OrchestrationEntryCaller
 } from '../runtime/orchestration/addressing/orchestration-caller-identity'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import type { EpsilonKitRuntimeService } from '../runtime/epsilonkit-runtime'
 import { runtimeBotGroups } from './bot-group-runtime'
 
 const unbound = (): void => undefined
@@ -11,7 +11,7 @@ const unbound = (): void => undefined
 /** Reads a group member's live room turn as its send starts. The resolved bind links the sent
  *  message to that turn before delivery, so even a fast reply wakes the member there. */
 export function prepareGroupMailBinding(
-  runtime: OrcaRuntimeService,
+  runtime: EpsilonKitRuntimeService,
   caller: OrchestrationEntryCaller | undefined
 ): Promise<(messageId: string) => void> {
   const sessionId = sessionCallerOf(caller)?.sessionId

@@ -152,7 +152,7 @@ export const browserPageInteractionAndSessionsApi = {
     ) => callback(data)
     return subscribeToIpc('browser:pane-focus', listener)
   },
-  onOpenLinkInOrcaTab: (
+  onOpenLinkInEpsilonKitTab: (
     callback: (event: {
       browserPageId: string
       url: string
@@ -164,7 +164,7 @@ export const browserPageInteractionAndSessionsApi = {
       _event: Electron.IpcRendererEvent,
       data: { browserPageId: string; url: string; activate?: boolean; referrerToken?: string }
     ) => callback(data)
-    return subscribeToIpc('browser:open-link-in-orca-tab', listener)
+    return subscribeToIpc('browser:open-link-in-epsilonkit-tab', listener)
   },
   cancelDownload: (args: { downloadId: string }): Promise<boolean> =>
     ipcRenderer.invoke('browser:cancelDownload', args),

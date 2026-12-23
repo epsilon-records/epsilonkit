@@ -39,7 +39,7 @@ export async function reclaimWorktreeSpace({
     }
     commonDirectory = resolve(repoRoot, result.stdout.trim())
   }
-  const cacheRoot = join(commonDirectory, 'orca-cache')
+  const cacheRoot = join(commonDirectory, 'epsilonkit-cache')
   const lockPath = join(cacheRoot, 'storage-cleanup')
   await mkdir(cacheRoot, { recursive: true })
   let release

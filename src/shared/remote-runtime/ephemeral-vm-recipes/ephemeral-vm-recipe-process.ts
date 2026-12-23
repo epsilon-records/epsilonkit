@@ -37,7 +37,7 @@ export async function runRecipeCommand(args: {
   resultSchemaVersion: 1 | 2
   stdin?: string
   env?: NodeJS.ProcessEnv
-  /** When set, only these (plus a safe base set) of Orca's own variables reach the script. */
+  /** When set, only these (plus a safe base set) of EpsilonKit's own variables reach the script. */
   passEnv?: readonly string[]
   maxCaptureBytes?: number
   signal?: AbortSignal
@@ -275,6 +275,6 @@ function buildRecipeEnv(
     ORCA_REPO_REF: context.ref ?? '',
     ORCA_REPO_REF_HEAD: context.expectedRefHead ?? '',
     ORCA_RECIPE_RESULT_SCHEMA_VERSION: String(resultSchemaVersion),
-    ORCA_VERSION: context.orcaVersion ?? ''
+    ORCA_VERSION: context.epsilonkitVersion ?? ''
   }
 }

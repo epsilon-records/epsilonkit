@@ -1,9 +1,9 @@
-/** File helpers shared by the `orca plugin create` templates. */
+/** File helpers shared by the `eki plugin create` templates. */
 
 import { localPluginPublisher } from '../../../shared/plugins/installation/plugin-publisher-derivation'
 import { PLUGIN_DERIVED_PUBLISHER_SINCE } from '../../../shared/plugins/manifest/plugin-schema-field-docs'
 
-/** `publisher` is deprecated: set only for authors who still support Orca that requires it. */
+/** `publisher` is deprecated: set only for authors who still support EpsilonKit that requires it. */
 export type PluginTemplateInput = { publisher?: string; id: string; name: string }
 
 export type PluginTemplate = {
@@ -37,7 +37,7 @@ export function manifest(
     name: input.name,
     version: '0.1.0',
     description,
-    engines: { orca: engine },
+    engines: { epsilonkit: engine },
     ...fields
   })
 }
@@ -50,18 +50,18 @@ ${body}
 ## Develop
 
 \`\`\`sh
-orca plugin validate .
-orca plugin dev watch .    # loads this folder into Orca and prints its logs and reloads; Ctrl-C unloads it
+eki plugin validate .
+eki plugin dev watch .    # loads this folder into EpsilonKit and prints its logs and reloads; Ctrl-C unloads it
 \`\`\`
 
-Orca names the publisher after where the plugin is installed from: the GitHub or GitLab owner of
+EpsilonKit names the publisher after where the plugin is installed from: the GitHub or GitLab owner of
 its repository, or \`local\` for a folder. See
 https://github.com/stablyai/orca/blob/main/docs/reference/plugin-authoring.md.
 `
 }
 
 // Why -text: Git must not rewrite line endings, or the content hash differs per checkout.
-// `.orca/` holds the typings `orca plugin types` writes; they are regenerated, never committed.
+// `.orca/` holds the typings `eki plugin types` writes; they are regenerated, never committed.
 export const COMMON_FILES = {
   '.gitattributes': '* -text\n',
   '.gitignore': 'node_modules/\n.orca/\n'

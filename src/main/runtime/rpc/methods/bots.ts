@@ -35,7 +35,7 @@ import { BOT_CHAT_TREE_METHODS } from './bots-chat-tree'
 import { BOT_MEMORY_METHODS } from './bots-memory'
 import { BOT_KICKOFF_METHODS } from './bots-kickoff'
 import { newHomeChatOf } from './bots-caller-home'
-import { createChatOrcaSessionIdResolver } from '../../orchestration/addressing/session-lineage/canonical-orca-session-id'
+import { createChatEpsilonKitSessionIdResolver } from '../../orchestration/addressing/session-lineage/canonical-epsilonkit-session-id'
 import { namedOrCallerBot } from './bots-caller-bot'
 import { deleteBotHandler } from './bots-delete-cleanup'
 import { defineMethod, type RpcContext, notShared } from '../core'
@@ -47,7 +47,7 @@ import { botShareScopeOf, emptyChatReusableBy } from '../../../bots/team-share/b
 import { startBotShareSession } from '../../../bots/team-share/bot-share-session-start'
 import { botShareScopedView } from '../../../bots/team-share/bot-share-scoped-view'
 
-/** New Home Chat: from Orca, a script, or the bot's own Home Chat, whatever started its turn. */
+/** New Home Chat: from EpsilonKit, a script, or the bot's own Home Chat, whatever started its turn. */
 async function newHomeChat(params: BotChatResetParams, context: RpcContext) {
   const { runtime } = context
   runtime.bots.assertEnabled()
@@ -57,7 +57,7 @@ async function newHomeChat(params: BotChatResetParams, context: RpcContext) {
     bot,
     caller,
     callerBot,
-    rootOf: createChatOrcaSessionIdResolver()
+    rootOf: createChatEpsilonKitSessionIdResolver()
   })
   // Its old Home's queued messages move over; requests it never read are dropped.
   const sessionId = await runtimeBotChats(runtime).reset(bot.id, of, caller)
@@ -113,7 +113,7 @@ export const BOT_METHODS = [
         own.push(entry.id === caller?.id ? { ...entry, self: true as const } : entry)
       }
       const listed = paired ? withPairedBotRosters(own, await paired) : { bots: own }
-      // Computers paired to this one, connected now, and the bots each lets this Orca's agents ask:
+      // Computers paired to this one, connected now, and the bots each lets this EpsilonKit's agents ask:
       // only for this host's own callers, so a paired computer reading it never lists itself.
       const id = paired ? clientAskCallerBotId(runtime, sid ?? params.callerTerminalHandle) : null
       const clients = paired ? connectedClientRosters(runtime, id) : []

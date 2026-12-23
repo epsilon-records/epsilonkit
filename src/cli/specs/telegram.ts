@@ -8,7 +8,7 @@ import {
 const AS_BOT =
   "Run it from a bot's chat or one of its automation runs; it acts as that bot's own Telegram bot locally on this host."
 const PLACE =
-  'A place or message is `owner`, an exact @username/name/id, or a ref from `orca telegram find` or `post` (telegram:<botId>:<chatId>[:<threadId>][:<messageId>]).'
+  'A place or message is `owner`, an exact @username/name/id, or a ref from `epsilonkit telegram find` or `post` (telegram:<botId>:<chatId>[:<threadId>][:<messageId>]).'
 
 export const TELEGRAM_COMMAND_SPECS: CommandSpec[] = buildChatAppCommandSpecs({
   source: 'telegram',
@@ -16,16 +16,16 @@ export const TELEGRAM_COMMAND_SPECS: CommandSpec[] = buildChatAppCommandSpecs({
   verbs: {
     find: {
       summary: 'List reachable Telegram people and groups matching an optional query',
-      usage: 'orca telegram find [<name|@username|id>] [--workspace <ref>] [--json]',
+      usage: 'epsilonkit telegram find [<name|@username|id>] [--workspace <ref>] [--json]',
       notes: [
         AS_BOT,
         'Lists only the owner and seen people or groups on Who can ask. Telegram does not let bots message anyone who has not messaged the bot first.',
-        'Pass --workspace with a ref from `orca bot connectors` when the bot has more than one Telegram bot.'
+        'Pass --workspace with a ref from `eki bot connectors` when the bot has more than one Telegram bot.'
       ]
     },
     read: {
       summary: 'Download a file from an earlier Telegram group or topic message',
-      usage: 'orca telegram read <message> --download <file id> [--out <path>] [--json]',
+      usage: 'epsilonkit telegram read <message> --download <file id> [--out <path>] [--json]',
       extraFlags: ['download', 'out'],
       notes: [
         AS_BOT,
@@ -36,7 +36,7 @@ export const TELEGRAM_COMMAND_SPECS: CommandSpec[] = buildChatAppCommandSpecs({
     },
     post: {
       summary: 'Post a message in Telegram to the owner or an allowed person or group as this bot',
-      usage: 'orca telegram post <place|owner|@person> (<text> | --text-file <path|->) [--json]',
+      usage: 'epsilonkit telegram post <place|owner|@person> (<text> | --text-file <path|->) [--json]',
       notes: [
         AS_BOT,
         PLACE,

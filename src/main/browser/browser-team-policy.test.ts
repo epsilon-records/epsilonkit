@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   ORCA_CLOUD_TEAM_POLICY_FLAGS,
   ORCA_CLOUD_TEAM_SETTINGS
-} from '../../shared/orca-profiles/orca-cloud-team-policy'
+} from '../../shared/epsilonkit-profiles/epsilonkit-cloud-team-policy'
 import { assertAgentBrowserPassthroughStaysOnPage } from './agent-browser/protocol/agent-browser-passthrough-arguments'
 import {
   assertTeamAllowsBrowserRpc,
@@ -13,7 +13,7 @@ import {
 
 let activeFlags: Record<string, boolean> = {}
 
-vi.mock('../orca-profiles/cloud-auth/active-team-capabilities', () => ({
+vi.mock('../epsilonkit-profiles/cloud-auth/active-team-capabilities', () => ({
   isTeamFeatureBlocked: (flag: string) =>
     activeFlags[ORCA_CLOUD_TEAM_SETTINGS] === true && activeFlags[flag] === false
 }))

@@ -1,5 +1,5 @@
 import type { SshConnectionState } from '../../../shared/remote-runtime/ssh/ssh-types'
-import { allowsDirectSshRelay } from '../../../shared/remote-runtime/ssh/managed-orcad-ssh-owner'
+import { allowsDirectSshRelay } from '../../../shared/remote-runtime/ssh/managed-ekid-ssh-owner'
 import { timeRendererStartupStep } from './startup-diagnostics'
 import { reconnectSshTargetForRendererStartup } from './ssh-startup-reconnect'
 
@@ -10,7 +10,7 @@ export async function restoreSshConnectionsForStartup(args: {
   connectionIds: string[]
   /** Targets whose panes mount as soon as the startup gate opens. Omitted = await all. */
   blockingConnectionIds?: readonly string[]
-  /** Registered managed-orcad environment IDs; a fenced host whose environment is not registered yet may still have an interrupted initial migration to resume (#71865). */
+  /** Registered managed-ekid environment IDs; a fenced host whose environment is not registered yet may still have an interrupted initial migration to resume (#71865). */
   registeredEnvironmentIds?: ReadonlySet<string>
   setDeferredSshReconnectTargets: (targetIds: string[]) => void
   removeDeferredSshReconnectTarget: (targetId: string) => void
@@ -28,18 +28,18 @@ export async function restoreSshConnectionsForStartup(args: {
     window.api.ssh.listTargets()
   )
   const targetMap = new Map(allTargets.map((t) => [t.id, t]))
-  // Skip removed targets, opted-out hosts, and managed-orcad fenced hosts whose registered runtime tunnel owns connectivity (#71865).
+  // Skip removed targets, opted-out hosts, and managed-ekid fenced hosts whose registered runtime tunnel owns connectivity (#71865).
   const targets = connectionIds.flatMap((targetId) => {
     const target = targetMap.get(targetId)
     if (!target || target.reconnectOnLaunch === false) {
       return []
     }
     const unregisteredPendingFence =
-      !target.orcadProvisioning &&
-      target.orcadFence !== undefined &&
-      !target.orcadFence.sourceChangedAt &&
+      !target.ekidProvisioning &&
+      target.ekidFence !== undefined &&
+      !target.ekidFence.sourceChangedAt &&
       registeredEnvironmentIds !== undefined &&
-      !registeredEnvironmentIds.has(target.orcadFence.environmentId)
+      !registeredEnvironmentIds.has(target.ekidFence.environmentId)
     if (!allowsDirectSshRelay(target) && !unregisteredPendingFence) {
       return []
     }

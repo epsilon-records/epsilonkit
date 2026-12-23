@@ -10,7 +10,7 @@ const OPENED_PR = [
   {
     provider: 'github',
     url: PR_URL,
-    slug: { owner: 'stablyai', repo: 'orca', host: 'github.com' },
+    slug: { owner: 'stablyai', repo: 'epsilonkit', host: 'github.com' },
     number: 42
   }
 ]

@@ -1,4 +1,4 @@
-import { withOrcaClaudeChatEntrypoint } from '../../../shared/agent-launch/startup/claude-chat-entrypoint'
+import { withEpsilonKitClaudeChatEntrypoint } from '../../../shared/agent-launch/startup/claude-chat-entrypoint'
 import { awaitProviderChildSpawn, type ProviderChild } from '../../provider-process/provider-child'
 import type { ProviderProcessSpawner } from '../../provider-process/provider-process-spawn'
 import type {
@@ -36,7 +36,7 @@ import {
 } from '../claude-agent-ended-abort'
 
 export type ClaudeCodeProcessSpawn = {
-  /** SDK spawn hook; Orca retains process ownership. */
+  /** SDK spawn hook; EpsilonKit retains process ownership. */
   spawn: (options: ClaudeAgentSdkSpawnOptions) => ProviderChild
   readonly spawned: Promise<void>
   readonly child: ProviderChild | null
@@ -49,7 +49,7 @@ export type ClaudeCodeProcessSpawn = {
   readonly bound: Promise<void>
   /** The terminal daemon owns the agent (and reaps its group). */
   readonly relayed: boolean
-  /** Orca handled a message the SDK yielded; a relay acks only what was handled. */
+  /** EpsilonKit handled a message the SDK yielded; a relay acks only what was handled. */
   handled: (message: Record<string, unknown>) => void
   /** Descendant evidence for the close ladder; the daemon's own exit proof when relayed. */
   treeReaper: (exited: () => boolean) => ClaudeChildTreeReaper
@@ -89,8 +89,8 @@ function observeStdoutWithReader(
   stdout.on('newListener', onSubscribe)
 }
 
-// Orca owns the child for PID-based exit proof and Windows .cmd quoting.
-// POSIX owner watchers stop Claude if Orca dies; Windows spawns Claude directly.
+// EpsilonKit owns the child for PID-based exit proof and Windows .cmd quoting.
+// POSIX owner watchers stop Claude if EpsilonKit dies; Windows spawns Claude directly.
 export function createClaudeCodeProcessSpawn(
   spawnImpl: ProviderProcessSpawner = spawnProcess,
   platform: NodeJS.Platform = process.platform,
@@ -120,8 +120,8 @@ export function createClaudeCodeProcessSpawn(
         args,
         ...(options.cwd === undefined ? {} : { cwd: options.cwd })
       }
-      const inheritedEnv = withOrcaClaudeChatEntrypoint(definedEnv(options.env), platform)
-      // SDK abort would kill the child outside Orca's ladder, losing observed exit proof.
+      const inheritedEnv = withEpsilonKitClaudeChatEntrypoint(definedEnv(options.env), platform)
+      // SDK abort would kill the child outside EpsilonKit's ladder, losing observed exit proof.
       const direct = (): ManagedProviderProcess =>
         spawnManagedProviderProcess(processLaunch, {
           spawnImpl,

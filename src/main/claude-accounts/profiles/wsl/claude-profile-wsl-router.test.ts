@@ -55,7 +55,7 @@ function makeRouter(settings: TestRouterSettings) {
       agentStatusHooksEnabled: false,
       disabledTuiAgents: []
     }),
-    dataRoot: '/tmp/orca-data'
+    dataRoot: '/tmp/epsilonkit-data'
   })
 }
 

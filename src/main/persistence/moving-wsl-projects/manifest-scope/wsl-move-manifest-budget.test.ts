@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import type { OrcadMigrationManifest } from '../../../../shared/orcad-migration/orcad-migration-manifest'
-import { ORCAD_MIGRATION_MANIFEST_VERSION } from '../../../../shared/orcad-migration/orcad-migration-manifest-validation'
+import type { EkidMigrationManifest } from '../../../../shared/ekid-migration/ekid-migration-manifest'
+import { EKID_MIGRATION_MANIFEST_VERSION } from '../../../../shared/ekid-migration/ekid-migration-manifest-validation'
 import {
   assertWslMoveManifestFits,
   WSL_MOVE_MANIFEST_REQUEST_BUDGET_BYTES,
   wslMoveManifestRequestBytes
 } from './wsl-move-manifest-budget'
 
-function manifestOfRequestBytes(requestBytes: number): OrcadMigrationManifest {
-  const manifest: OrcadMigrationManifest = {
-    version: ORCAD_MIGRATION_MANIFEST_VERSION,
+function manifestOfRequestBytes(requestBytes: number): EkidMigrationManifest {
+  const manifest: EkidMigrationManifest = {
+    version: EKID_MIGRATION_MANIFEST_VERSION,
     migrationId: '',
     createdAt: '2026-08-30T12:00:00.000Z',
     source: {

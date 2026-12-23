@@ -26,16 +26,16 @@ export const hasAgentOwnMcpConfig = (agent: string): boolean => configAgentOf(ag
 export type AgentOwnMcpConfig = {
   /** Names the agent's files hold here, readable entries or not; a name may repeat. */
   names: string[]
-  /** Host-list servers Orca's own bridge entries in its files already serve. */
+  /** Host-list servers EpsilonKit's own bridge entries in its files already serve. */
   bridged: string[]
   /** Bridged host servers whose file entry is disabled. */
   disabledBridged: string[]
   /** Bridged host servers whose file entry restricts tools (and is not disabled). */
   restrictedBridged: string[]
-  /** Each entry here, Orca's own bridges among them (`orcaOwned`). */
+  /** Each entry here, EpsilonKit's own bridges among them (`epsilonkitOwned`). */
   entries: AgentMcpConfigName[]
-  /** Names of Orca's own bridge entries here. */
-  orcaOwned: ReadonlySet<string>
+  /** Names of EpsilonKit's own bridge entries here. */
+  epsilonkitOwned: ReadonlySet<string>
   /** Names switched off in this folder whatever file defines them. */
   folderDisabled: ReadonlySet<string>
 }
@@ -46,7 +46,7 @@ const NO_CONFIG: AgentOwnMcpConfig = {
   disabledBridged: [],
   restrictedBridged: [],
   entries: [],
-  orcaOwned: new Set(),
+  epsilonkitOwned: new Set(),
   folderDisabled: new Set()
 }
 
@@ -79,8 +79,8 @@ export async function agentOwnMcpConfig(
   const normalizedCwd = cwd === null ? null : compareKey(cwd)
   const inFolder = ({ projectPath }: { projectPath?: string }): boolean =>
     !projectPath || (normalizedCwd !== null && compareKey(projectPath) === normalizedCwd)
-  // Every name the agent's files hold is taken, even one whose entry Orca can't read: Codex would
-  // merge a same-named server into it. The agent loads Orca's own bridge entries too: one this Orca
+  // Every name the agent's files hold is taken, even one whose entry EpsilonKit can't read: Codex would
+  // merge a same-named server into it. The agent loads EpsilonKit's own bridge entries too: one this EpsilonKit
   // keeps for a server (Grok's, Cursor's and Droid's files) already serves it, so the session isn't
   // given it a second time.
   // Claude's user file holds a block per folder it ever opened; only this one's is read.
@@ -95,12 +95,12 @@ export async function agentOwnMcpConfig(
   const bridged: string[] = []
   const disabledBridged: string[] = []
   const restrictedBridged: string[] = []
-  const orcaOwned = new Set<string>()
+  const epsilonkitOwned = new Set<string>()
   for (const bridge of bridges) {
     if (!inFolder(bridge)) {
       continue
     }
-    orcaOwned.add(bridge.configName)
+    epsilonkitOwned.add(bridge.configName)
     const hostName = userDataPath
       ? mcpHostServerNameOfEntry(bridge.configName, bridge.env, userDataPath)
       : null
@@ -120,7 +120,7 @@ export async function agentOwnMcpConfig(
     disabledBridged,
     restrictedBridged,
     entries,
-    orcaOwned,
+    epsilonkitOwned,
     folderDisabled
   }
 }

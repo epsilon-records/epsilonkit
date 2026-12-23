@@ -58,7 +58,7 @@ describe.skipIf(process.platform === 'win32')('root-host Claude spawn', () => {
     vi.spyOn(process, 'getuid').mockReturnValue(0)
     const root = await assemble()
     expect(root.spawnOptions.command).toBe('claude')
-    expect(root.spawnOptions.startupNotice).toContain('[orca]')
+    expect(root.spawnOptions.startupNotice).toContain('[epsilonkit]')
     vi.spyOn(process, 'getuid').mockReturnValue(1000)
     const user = await assemble()
     expect(user.spawnOptions.command).toBe('claude --dangerously-skip-permissions')
@@ -209,7 +209,7 @@ describe('Claude agent-view plugin launch arg ordering', () => {
       vi.spyOn(process, 'getuid').mockReturnValue(1000)
     }
     const pluginDir =
-      '/Users/dev/Library/Application Support/orca/claude-agent-view/843c8369f39e6a9d4c63/orca-agent-view'
+      '/Users/dev/Library/Application Support/orca/claude-agent-view/843c8369f39e6a9d4c63/epsilonkit-agent-view'
     const result = await assemble({
       launchCommand:
         "claude '--dangerously-skip-permissions' '--resume' 'session-1' '--fork-session'",
@@ -237,7 +237,7 @@ describe('Claude fork resume without a transcript (#72389)', () => {
     if (process.getuid) {
       vi.spyOn(process, 'getuid').mockReturnValue(1000)
     }
-    claudeHome = mkdtempSync(join(tmpdir(), 'orca-claude-fork-'))
+    claudeHome = mkdtempSync(join(tmpdir(), 'epsilonkit-claude-fork-'))
     vi.stubEnv('HOME', claudeHome)
     vi.stubEnv('USERPROFILE', claudeHome)
     vi.stubEnv('CLAUDE_CONFIG_DIR', claudeHome)

@@ -34,8 +34,8 @@ export function htmlPageDestination(
   ) {
     return null
   }
-  if (deps.explicitDestination === 'orca-browser') {
-    return 'orca'
+  if (deps.explicitDestination === 'epsilonkit-browser') {
+    return 'epsilonkit'
   }
   return (
     deps.browserDestination ??

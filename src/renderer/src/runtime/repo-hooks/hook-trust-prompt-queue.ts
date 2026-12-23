@@ -1,13 +1,13 @@
 import { toast } from 'sonner'
 import { translate } from '@/i18n/i18n'
 import type { ExecutionHostId } from '../../../../shared/execution-host/execution-host'
-import type { PersistedTrustedOrcaHooks } from '../../../../shared/workspace-setup/orca-yaml-hook-types'
+import type { PersistedTrustedEpsilonKitHooks } from '../../../../shared/workspace-setup/epsilonkit-yaml-hook-types'
 import {
   capturePairedHookTrustPairing,
   isPairedRuntimeHostId,
-  readPairedHostOrcaHookTrust,
+  readPairedHostEpsilonKitHookTrust,
   type PairedHookTrustPairing
-} from './remote-orca-hook-trust'
+} from './remote-epsilonkit-hook-trust'
 
 export const HOOK_SKIPPED_WARNING_TOAST_MS = 15_000
 
@@ -34,13 +34,13 @@ export function showHookSkippedWarningToast(args: {
   })
 }
 
-export function showOrcaYamlReviewInspectionError(): void {
+export function showEpsilonKitYamlReviewInspectionError(): void {
   toast.error(
-    translate('worktree.archiveTrust.inspectionFailed', "Couldn't load orca.yaml for approval."),
+    translate('worktree.archiveTrust.inspectionFailed', "Couldn't load epsilonkit.yaml for approval."),
     {
       description: translate(
         'worktree.archiveTrust.inspectionFailedDescription',
-        'Check that the repository host is reachable and orca.yaml is valid, then try again.'
+        'Check that the repository host is reachable and epsilonkit.yaml is valid, then try again.'
       )
     }
   )
@@ -85,7 +85,7 @@ export async function readPairedTrustSnapshot(
   preCapturedPairing?: PairedHookTrustPairing | null
 ): Promise<
   | { status: 'local' }
-  | { status: 'ok'; trust: PersistedTrustedOrcaHooks; pairing: PairedHookTrustPairing }
+  | { status: 'ok'; trust: PersistedTrustedEpsilonKitHooks; pairing: PairedHookTrustPairing }
   | { status: 'cancelled' }
   | { status: 'failed' }
 > {
@@ -98,7 +98,7 @@ export async function readPairedTrustSnapshot(
   }
   try {
     const remoteTrust = await raceHookTrustAbort(
-      readPairedHostOrcaHookTrust(hostId, { signal, pairing }),
+      readPairedHostEpsilonKitHookTrust(hostId, { signal, pairing }),
       signal
     )
     if (remoteTrust === HOOK_TRUST_ABORTED || isCancelled() || signal?.aborted) {

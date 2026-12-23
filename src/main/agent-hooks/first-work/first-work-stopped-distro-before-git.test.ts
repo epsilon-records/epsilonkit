@@ -62,7 +62,7 @@ vi.mock('../../text-generation/commit-message-text-generation', () => ({
   }
 }))
 
-const BRANCH_ID = 'repo-1::/orca-test/worktrees/nautilus'
+const BRANCH_ID = 'repo-1::/epsilonkit-test/worktrees/nautilus'
 const FOLDER_ID = 'folder:folder-1'
 
 const deps: FirstWorkRetryDeps = {
@@ -70,7 +70,7 @@ const deps: FirstWorkRetryDeps = {
   getSettings: () => ({ autoRenameBranchFromWork: true, branchPrefix: 'none' }),
   getRepo: () => ({
     id: 'repo-1',
-    path: '/orca-test/repo',
+    path: '/epsilonkit-test/repo',
     displayName: 'repo',
     badgeColor: '#000000',
     addedAt: 0,
@@ -79,13 +79,13 @@ const deps: FirstWorkRetryDeps = {
   getAgentEnvResolvers: () => undefined,
   getGenerationRuntime: () => ({ kind: 'wsl', distro: 'Ubuntu' }),
   getCurrentDisplayName: () => undefined,
-  canRenameOrcaCreatedBranch: () => true,
+  canRenameEpsilonKitCreatedBranch: () => true,
   setDisplayName: () => {},
   getTaskFolder: () => undefined,
   setTaskFolderMembers: () => {},
   setRenameError: () => {},
   isPendingFirstAgentMessageRename: (id) => id === FOLDER_ID,
-  getFolderWorkspacePath: (id) => (id === FOLDER_ID ? '/orca-test/notes' : undefined),
+  getFolderWorkspacePath: (id) => (id === FOLDER_ID ? '/epsilonkit-test/notes' : undefined),
   resolveWorktreeIdForTab: () => undefined,
   onRenamed: () => {},
   getWorkspaceCreatedAt: () => undefined,

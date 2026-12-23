@@ -58,8 +58,8 @@ export function MobilePane(): React.JSX.Element {
   const [codeCopied, setCodeCopied] = useState(false)
   const [deviceCountAtQr, setDeviceCountAtQr] = useState<number | null>(null)
   const signedIn = useAppStoreFields(
-    ['orcaProfileAuthStatus'],
-    (state) => state.orcaProfileAuthStatus?.state === 'connected'
+    ['epsilonkitProfileAuthStatus'],
+    (state) => state.epsilonkitProfileAuthStatus?.state === 'connected'
   )
   const settingsSearchQuery = useAppStoreKey('settingsSearchQuery')
   const [connectionMode, setConnectionMode] = useMobilePairingConnectionMode()
@@ -174,7 +174,7 @@ export function MobilePane(): React.JSX.Element {
       if (
         !canMintMobilePairingOffer({
           connectionMode: preferredMode,
-          signedIn: useAppStore.getState().orcaProfileAuthStatus?.state === 'connected'
+          signedIn: useAppStore.getState().epsilonkitProfileAuthStatus?.state === 'connected'
         })
       ) {
         return
@@ -214,7 +214,7 @@ export function MobilePane(): React.JSX.Element {
           if (result.reason === 'relay_mint_failed' && result.relayFailure) {
             setRelayMintFailure(result.relayFailure)
             // Reread likely revoked auth so guidance can offer sign-in rather than futile retries.
-            void useAppStore.getState().fetchOrcaProfileAuthStatus()
+            void useAppStore.getState().fetchEpsilonKitProfileAuthStatus()
           } else {
             setRelayMintFailure(null)
             toast.error(

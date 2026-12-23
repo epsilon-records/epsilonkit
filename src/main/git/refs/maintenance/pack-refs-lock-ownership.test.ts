@@ -8,7 +8,7 @@ import { PackRefsLockOwnership } from './pack-refs-lock-ownership'
 const roots: string[] = []
 
 async function gitCommonDir(): Promise<string> {
-  const root = await mkdtemp(join(tmpdir(), 'orca-pack-refs-lock-'))
+  const root = await mkdtemp(join(tmpdir(), 'epsilonkit-pack-refs-lock-'))
   roots.push(root)
   return root
 }

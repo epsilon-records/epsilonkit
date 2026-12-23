@@ -7,7 +7,7 @@ const token = `${hostEnv}/host-process-token`
 const hostEntries = new Set([
   'src/main/daemon/daemon-entry.ts',
   'src/main/daemon/daemon-relay-entry.ts',
-  'src/main/orcad/main.ts',
+  'src/main/ekid/main.ts',
   `${bootstrap}.ts`,
   `${token}.ts`
 ])
@@ -16,7 +16,7 @@ const launcherKeys = new Set(['ORCA_CLI_ELECTRON_EXECUTABLE', 'ORCA_CLI_APP_ROOT
 const launchEnvOwners = new Set([
   'src/main/plugins/workers/plugin-host-entry.ts',
   'src/main/updater/serve-update-handoff.ts',
-  'src/main/orcad/host-lifecycle/orcad-lifecycle.ts'
+  'src/main/ekid/host-lifecycle/ekid-lifecycle.ts'
 ])
 const tests = /(?:^|\/)(?:tests|__tests__)\/|\.(?:test|spec)\./
 
@@ -210,7 +210,7 @@ function hasEnvProperty(node) {
 
 const hostCalls = new Set([
   'withHostProcessBootstrap',
-  'dropInheritedOrcaIdentityEnv',
+  'dropInheritedEpsilonKitIdentityEnv',
   'claimHostMallocTunables'
 ])
 const mutators = new Map([

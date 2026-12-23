@@ -17,7 +17,7 @@ import {
   DialogHeader,
   DialogTitle
 } from '../ui/dialog'
-import { getManagedOrcadApi } from '../../runtime/hosts/installation/managed-orcad-api-availability'
+import { getManagedEkidApi } from '../../runtime/hosts/installation/managed-ekid-api-availability'
 
 /** Offered only for a refusal that saved state alone causes. */
 export function canMoveSshHostAnyway(status: SshManagedServerStatus | undefined): boolean {
@@ -25,7 +25,7 @@ export function canMoveSshHostAnyway(status: SshManagedServerStatus | undefined)
     status?.kind === 'relay' &&
     status.reason === 'refused' &&
     status.canLeaveBehind &&
-    getManagedOrcadApi()
+    getManagedEkidApi()
   )
 }
 
@@ -44,7 +44,7 @@ export function SshHostMoveAnywayDialog({
   onChanged: () => void
 }): React.JSX.Element | null {
   const t = useTranslate()
-  const api = getManagedOrcadApi()
+  const api = getManagedEkidApi()
   const mountedRef = useMountedRef()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -88,7 +88,7 @@ export function SshHostMoveAnywayDialog({
               <p>
                 {t(
                   'auto.components.settings.moveAnyway.description',
-                  'Orca sets itself up on {{host}} without the saved items below. They stay on this computer and don’t appear on {{host}}. Unsaved edits are kept, never deleted.',
+                  'EpsilonKit sets itself up on {{host}} without the saved items below. They stay on this computer and don’t appear on {{host}}. Unsaved edits are kept, never deleted.',
                   { host: target.label }
                 )}
               </p>

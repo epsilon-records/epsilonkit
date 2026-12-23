@@ -5,7 +5,7 @@ From the repository root, build the CLI and the TUI together.
 ```sh
 pnpm build:cli
 cargo build --release --locked --manifest-path native/epsilonkit-tui/Cargo.toml
-node config/scripts/development/launch/epsilonkit.mjs tui
+node config/scripts/development/launch/eki.mjs tui
 ```
 
 With the repository CLI on PATH, use `epsilonkit tui`. Start EpsilonKit desktop first. Use `--demo` for read-only sample data without a runtime. Dark is the default. Use `--light` or press Ctrl+T to switch themes.

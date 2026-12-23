@@ -1,6 +1,6 @@
 import { join } from 'node:path'
 import type { ElectronApplication, Page } from '@stablyai/playwright-test'
-import { test } from '../desktop/electron-fixtures/orca-app'
+import { test } from '../desktop/electron-fixtures/epsilonkit-app'
 import { expect } from '@stablyai/playwright-test'
 import { chooseOnboardingAgentSurface } from '../desktop/renderer-probes/onboarding-navigation'
 import {
@@ -96,9 +96,9 @@ async function assertHydrationGuard(page: Page): Promise<void> {
 async function assertBoundaryRetryGuard(page: Page): Promise<void> {
   const before = await page.evaluate(() => window.api.onboarding.get())
   await expect
-    .poll(() => page.evaluate(() => Boolean(window.__store!.getState().activeOrcaProfileId)))
+    .poll(() => page.evaluate(() => Boolean(window.__store!.getState().activeEpsilonKitProfileId)))
     .toBe(true)
-  const profileId = await page.evaluate(() => window.__store!.getState().activeOrcaProfileId)
+  const profileId = await page.evaluate(() => window.__store!.getState().activeEpsilonKitProfileId)
   await expect
     .poll(() => page.evaluate(() => Boolean(window.__store!.getState().preflightStatus)))
     .toBe(true)
@@ -139,10 +139,10 @@ async function assertBoundaryRetryGuard(page: Page): Promise<void> {
   ).toHaveCount(0)
   expect(await page.evaluate(() => window.api.onboarding.get())).toEqual(before)
 
-  await page.evaluate(() => window.__store!.setState({ activeOrcaProfileId: 'other-test-profile' }))
+  await page.evaluate(() => window.__store!.setState({ activeEpsilonKitProfileId: 'other-test-profile' }))
   await expect(page.getByText('Pick where new agents open.', { exact: true })).toBeVisible()
   await page.evaluate(
-    (activeOrcaProfileId) => window.__store!.setState({ activeOrcaProfileId }),
+    (activeEpsilonKitProfileId) => window.__store!.setState({ activeEpsilonKitProfileId }),
     profileId
   )
   await expect(settingsError).toBeVisible()
@@ -175,31 +175,31 @@ async function assertPreferenceWriteFailure(page: Page): Promise<void> {
   expect(await page.evaluate(() => window.api.onboarding.get())).toEqual(onboarding)
 }
 
-async function assertLiveHomeTerminal(electronApp: ElectronApplication, orcaPage: Page) {
+async function assertLiveHomeTerminal(electronApp: ElectronApplication, epsilonkitPage: Page) {
   const homePath = await electronApp.evaluate(({ app }) => app.getPath('home'))
-  await waitForActiveWorktree(orcaPage)
-  await ensureTerminalVisible(orcaPage, 30_000)
-  await waitForActiveTerminalManager(orcaPage, 30_000)
-  const ptyId = await waitForActivePanePtyId(orcaPage, 30_000)
-  await expect.poll(() => orcaPage.evaluate((id) => window.api.pty.hasPty(id), ptyId)).toBe(true)
-  await waitForTerminalOutput(orcaPage, GOLDEN_STUB_READY_MARKER, 30_000)
-  await focusActiveTerminalInput(orcaPage)
-  await orcaPage.keyboard.type('exit')
-  await orcaPage.keyboard.press('Enter')
-  await waitForTerminalOutput(orcaPage, GOLDEN_STUB_EXIT_MARKER, 30_000)
+  await waitForActiveWorktree(epsilonkitPage)
+  await ensureTerminalVisible(epsilonkitPage, 30_000)
+  await waitForActiveTerminalManager(epsilonkitPage, 30_000)
+  const ptyId = await waitForActivePanePtyId(epsilonkitPage, 30_000)
+  await expect.poll(() => epsilonkitPage.evaluate((id) => window.api.pty.hasPty(id), ptyId)).toBe(true)
+  await waitForTerminalOutput(epsilonkitPage, GOLDEN_STUB_READY_MARKER, 30_000)
+  await focusActiveTerminalInput(epsilonkitPage)
+  await epsilonkitPage.keyboard.type('exit')
+  await epsilonkitPage.keyboard.press('Enter')
+  await waitForTerminalOutput(epsilonkitPage, GOLDEN_STUB_EXIT_MARKER, 30_000)
 
-  const marker = `orca-e2e-fresh-${Date.now()}`
-  await focusActiveTerminalInput(orcaPage)
-  await orcaPage.keyboard.type(`echo ${marker}`)
-  await orcaPage.keyboard.press('Enter')
+  const marker = `epsilonkit-e2e-fresh-${Date.now()}`
+  await focusActiveTerminalInput(epsilonkitPage)
+  await epsilonkitPage.keyboard.type(`echo ${marker}`)
+  await epsilonkitPage.keyboard.press('Enter')
   await expect
-    .poll(async () => (await getTerminalContent(orcaPage)).split(marker).length - 1, {
+    .poll(async () => (await getTerminalContent(epsilonkitPage)).split(marker).length - 1, {
       message: 'marker should appear in both the echoed command and command output'
     })
     .toBeGreaterThanOrEqual(2)
 
-  const begin = `orca-cwd-begin-${Date.now()}`
-  const end = `orca-cwd-end-${Date.now()}`
+  const begin = `epsilonkit-cwd-begin-${Date.now()}`
+  const end = `epsilonkit-cwd-end-${Date.now()}`
   const normalizePath = (value: string): string => {
     const normalized = value.trim().replaceAll('\\', '/')
     const withoutTrailingSeparator =
@@ -208,85 +208,85 @@ async function assertLiveHomeTerminal(electronApp: ElectronApplication, orcaPage
       ? withoutTrailingSeparator.toLowerCase()
       : withoutTrailingSeparator
   }
-  await focusActiveTerminalInput(orcaPage)
-  await orcaPage.keyboard.type(`echo "${begin}$(pwd)${end}"`)
-  await orcaPage.keyboard.press('Enter')
+  await focusActiveTerminalInput(epsilonkitPage)
+  await epsilonkitPage.keyboard.type(`echo "${begin}$(pwd)${end}"`)
+  await epsilonkitPage.keyboard.press('Enter')
   await expect
     .poll(
       async () => {
-        const content = await getTerminalContent(orcaPage)
+        const content = await getTerminalContent(epsilonkitPage)
         return [...content.matchAll(new RegExp(`${begin}(.*?)${end}`, 'gs'))].map((match) =>
           normalizePath(match[1].replace(/[\r\n]/g, ''))
         )
       },
       { message: 'fresh terminal should start in the Home project' }
     )
-    .toContain(normalizePath(join(homePath, 'orca', 'projects', 'Home')))
+    .toContain(normalizePath(join(homePath, 'epsilonkit', 'projects', 'Home')))
 }
 
 for (const arm of ['control', 'treatment'] as const) {
   test.describe(arm, () => {
-    test.use({ orcaAppExtraEnv: { ORCA_E2E_ONBOARDING_AGENT_SURFACE_ARM: arm } })
+    test.use({ epsilonkitAppExtraEnv: { ORCA_E2E_ONBOARDING_AGENT_SURFACE_ARM: arm } })
 
-    test('fresh profile opens a live Home terminal @golden', async ({ electronApp, orcaPage }) => {
-      await waitForSessionReady(orcaPage)
-      const modal = orcaPage.locator('[data-onboarding-modal]')
+    test('fresh profile opens a live Home terminal @golden', async ({ electronApp, epsilonkitPage }) => {
+      await waitForSessionReady(epsilonkitPage)
+      const modal = epsilonkitPage.locator('[data-onboarding-modal]')
       const title = modal.getByRole('heading', { name: 'How do you want to work with agents?' })
       await expect(title).toBeVisible({ timeout: 30_000 })
       await expect(modal.getByText('Pick where new agents open.', { exact: true })).toBeVisible()
-      const telemetry = await orcaPage.evaluate(
+      const telemetry = await epsilonkitPage.evaluate(
         async () => (await window.api.settings.get()).telemetry
       )
       expect(telemetry?.onboardingAgentSurfaceCohort).toBe(arm)
       const chat = modal.getByRole('radio', { name: /^Chat\b/ })
       await expect(chat).toHaveAttribute('aria-checked', 'true')
-      const surfaceBefore = await orcaPage.evaluate(
+      const surfaceBefore = await epsilonkitPage.evaluate(
         async () => (await window.api.settings.get()).agentDefaultSurface
       )
       if (arm === 'treatment') {
-        await assertHydrationGuard(orcaPage)
-        await assertBoundaryRetryGuard(orcaPage)
+        await assertHydrationGuard(epsilonkitPage)
+        await assertBoundaryRetryGuard(epsilonkitPage)
         // One radio group: arrows move and select, and Tab leaves the group.
         const terminal = modal.getByRole('radio', { name: /^Terminal\b/ })
         await chat.focus()
         // Held until checked, like a real keypress: Radix moves roving focus a tick later and selects
         // only while the arrow is still down.
-        await orcaPage.keyboard.down('ArrowRight')
+        await epsilonkitPage.keyboard.down('ArrowRight')
         await expect(terminal).toBeFocused()
         await expect(terminal).toHaveAttribute('aria-checked', 'true')
-        await orcaPage.keyboard.up('ArrowRight')
-        await orcaPage.keyboard.down('ArrowLeft')
+        await epsilonkitPage.keyboard.up('ArrowRight')
+        await epsilonkitPage.keyboard.down('ArrowLeft')
         await expect(chat).toBeFocused()
         await expect(chat).toHaveAttribute('aria-checked', 'true')
-        await orcaPage.keyboard.up('ArrowLeft')
-        await orcaPage.keyboard.press('Tab')
+        await epsilonkitPage.keyboard.up('ArrowLeft')
+        await epsilonkitPage.keyboard.press('Tab')
         await expect(modal.getByRole('button', { name: 'Set up later' })).toBeFocused()
-        await orcaPage.keyboard.press('Tab')
+        await epsilonkitPage.keyboard.press('Tab')
         await expect(modal.getByRole('button', { name: /^Continue\b/ })).toBeFocused()
-        await assertPreferenceWriteFailure(orcaPage)
-        await chooseOnboardingAgentSurface(orcaPage, 'chat')
+        await assertPreferenceWriteFailure(epsilonkitPage)
+        await chooseOnboardingAgentSurface(epsilonkitPage, 'chat')
         expect(
-          await orcaPage.evaluate(async () => (await window.api.settings.get()).agentDefaultSurface)
+          await epsilonkitPage.evaluate(async () => (await window.api.settings.get()).agentDefaultSurface)
         ).toBe(surfaceBefore)
         // Jumping back keeps focus on the step bar.
         const surfaceStep = modal.getByRole('button', {
           name: /^Go to onboarding step \d+: Chat or Terminal$/
         })
         await surfaceStep.focus()
-        await orcaPage.keyboard.press('Enter')
+        await epsilonkitPage.keyboard.press('Enter')
         await expect(title).toBeVisible()
         await expect(surfaceStep).toBeFocused()
       }
-      await chooseOnboardingAgentSurface(orcaPage)
+      await chooseOnboardingAgentSurface(epsilonkitPage)
       expect(
-        await orcaPage.evaluate(async () => (await window.api.settings.get()).agentDefaultSurface)
+        await epsilonkitPage.evaluate(async () => (await window.api.settings.get()).agentDefaultSurface)
       ).toBe(surfaceBefore)
-      await configureGoldenStubAgent(orcaPage)
+      await configureGoldenStubAgent(epsilonkitPage)
       await modal.getByRole('button', { name: /^Codex\b/ }).click()
-      await completeOnboarding(orcaPage)
-      await assertLiveHomeTerminal(electronApp, orcaPage)
+      await completeOnboarding(epsilonkitPage)
+      await assertLiveHomeTerminal(electronApp, epsilonkitPage)
       if (arm === 'treatment') {
-        await assertSettingsBoundary(orcaPage)
+        await assertSettingsBoundary(epsilonkitPage)
       }
     })
   })

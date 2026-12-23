@@ -1,4 +1,4 @@
-/** Drop inherited Orca history paths so nested apps cannot reuse the outer pane's worktree history. */
+/** Drop inherited EpsilonKit history paths so nested apps cannot reuse the outer pane's worktree history. */
 
 /** Must match hashWorktreeId. */
 const WORKTREE_HASH = '[0-9a-f]{16}'
@@ -18,12 +18,12 @@ const ORCA_MINTED_HISTFILE = new RegExp(
     ')$'
 )
 
-export function isOrcaMintedHistFile(value: string | undefined): boolean {
+export function isEpsilonKitMintedHistFile(value: string | undefined): boolean {
   return typeof value === 'string' && ORCA_MINTED_HISTFILE.test(value.replace(/\\/g, '/'))
 }
 
-export function dropInheritedOrcaHistFile(env: Record<string, string | undefined>): void {
-  if (isOrcaMintedHistFile(env.HISTFILE)) {
+export function dropInheritedEpsilonKitHistFile(env: Record<string, string | undefined>): void {
+  if (isEpsilonKitMintedHistFile(env.HISTFILE)) {
     delete env.HISTFILE
   }
 }

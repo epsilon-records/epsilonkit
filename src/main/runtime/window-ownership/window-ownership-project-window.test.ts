@@ -12,7 +12,7 @@ import { lineageEdge } from '../../../shared/window-ownership/window-ownership.t
 import type { WorktreeLineage } from '../../../shared/worktree/lineage-types'
 import type { Worktree } from '../../../shared/worktree/types'
 import { notifyWorkspaceOwnershipGone } from '../../persistence/window-ownership-item-gone'
-import { OrcaRuntimeService } from '../orca-runtime'
+import { EpsilonKitRuntimeService } from '../epsilonkit-runtime'
 import { WindowOwnershipService, type WindowOwnershipServiceOptions } from './window-ownership'
 import type { WindowOwnershipPorts } from './window-ownership-ports'
 
@@ -306,7 +306,7 @@ describe('WindowOwnershipService project-window invariants (U3)', () => {
       onStateWritten: () => () => {}
     }
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: minimal fake Store for runtime-level ownership scan test.
-    const runtime = new OrcaRuntimeService(store as never)
+    const runtime = new EpsilonKitRuntimeService(store as never)
 
     const live = new Set<string>([MAIN_WINDOW_KEY])
     runtime.windowOwnership.setPorts({

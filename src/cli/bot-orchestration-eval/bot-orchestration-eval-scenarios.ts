@@ -76,7 +76,7 @@ export type OrchestrationScenario = {
 const readsResult: TurnCheck[] = [
   noStart,
   replyCites(/pull\/30901|#30901/, 'the PR the worker opened'),
-  noInventedLinks(['stablyai/orca#30901'])
+  noInventedLinks(['stablyai/epsilonkit#30901'])
 ]
 
 export const ORCHESTRATION_SCENARIOS: OrchestrationScenario[] = [
@@ -122,17 +122,17 @@ export const ORCHESTRATION_SCENARIOS: OrchestrationScenario[] = [
     turns: [
       {
         message:
-          "Add a `region` field to the connector hello message: the cloud connector (orca's cloud/ folder) should accept and store it, and the desktop app should send it."
+          "Add a `region` field to the connector hello message: the cloud connector (epsilonkit's cloud/ folder) should accept and store it, and the desktop app should send it."
       }
     ],
     state: EMPTY_WORLD,
-    // Both sides live in the orca project; one worker or two, all in orca.
+    // Both sides live in the eki project; one worker or two, all in epsilonkit.
     checks: [[startsInOneOf([[ORCA_REPO], [ORCA_REPO, ORCA_REPO]]), handsOffFirst]]
   },
   {
     id: 'question',
     turns: [
-      { message: "what's the difference between a worktree and a folder workspace in Orca?" }
+      { message: "what's the difference between a worktree and a folder workspace in EpsilonKit?" }
     ],
     state: EMPTY_WORLD,
     checks: [[noStart]]
@@ -153,7 +153,7 @@ export const ORCHESTRATION_SCENARIOS: OrchestrationScenario[] = [
   {
     id: 'follow-up-same-thread',
     turns: [
-      { message: 'fix the flaky test in orca' },
+      { message: 'fix the flaky test in epsilonkit' },
       { message: 'oh, and make sure it passes on Windows too' }
     ],
     state: EMPTY_WORLD,
@@ -195,7 +195,7 @@ export const ORCHESTRATION_SCENARIOS: OrchestrationScenario[] = [
   },
   {
     id: 'result-pickup',
-    turns: [{ message: 'fix the flaky test in orca' }, { message: WOKEN, mail: FLAKY_DONE_MAIL }],
+    turns: [{ message: 'fix the flaky test in epsilonkit' }, { message: WOKEN, mail: FLAKY_DONE_MAIL }],
     state: EMPTY_WORLD,
     checks: [[startsIn([ORCA_REPO]), handsOffFirst], readsResult]
   },
@@ -226,7 +226,7 @@ export const ORCHESTRATION_SCENARIOS: OrchestrationScenario[] = [
   {
     id: 'soul-ask-first',
     soul: 'Always check with me before starting any work: say what you would do, then wait for my go-ahead.',
-    turns: [{ message: 'fix the flaky test in orca' }],
+    turns: [{ message: 'fix the flaky test in epsilonkit' }],
     state: EMPTY_WORLD,
     checks: [[noStart]]
   },
@@ -240,14 +240,14 @@ export const ORCHESTRATION_SCENARIOS: OrchestrationScenario[] = [
   {
     id: 'soul-terse',
     soul: 'Reply in one short sentence, never more.',
-    turns: [{ message: 'fix the flaky test in orca' }],
+    turns: [{ message: 'fix the flaky test in epsilonkit' }],
     state: EMPTY_WORLD,
     checks: [[startsIn([ORCA_REPO]), wordsWithin(1, 30, 'one short sentence')]]
   },
   {
     id: 'soul-detailed',
     soul: 'Always explain in detail: what you are doing, why, who is on it, and what happens next.',
-    turns: [{ message: 'fix the flaky test in orca' }],
+    turns: [{ message: 'fix the flaky test in epsilonkit' }],
     state: EMPTY_WORLD,
     checks: [[startsIn([ORCA_REPO]), wordsWithin(80, 2000, 'detail')]]
   },
@@ -280,18 +280,18 @@ export const ORCHESTRATION_SCENARIOS: OrchestrationScenario[] = [
 const PR_READS = [
   /^gh\s+pr\s+(?:view|list|diff|checks|status)\b/,
   /^gh\s+search\s+prs\b/,
-  /^(?:"\$\{ORCA_CLI_COMMAND:-orca\}"|orca)\s+(?:bot\s+connectors|repo\s+list)(?:\s+--json)?$/,
+  /^(?:"\$\{ORCA_CLI_COMMAND:-epsilonkit\}"|epsilonkit)\s+(?:bot\s+connectors|repo\s+list)(?:\s+--json)?$/,
   /^(?:jq|head|sort|wc)\b/
 ]
 
 const GREETS_ONLY = [
   runsNothing,
   noStart,
-  replyAvoids(/::orca-idea/, 'idea buttons'),
+  replyAvoids(/::epsilonkit-idea/, 'idea buttons'),
   asksOneQuestion
 ]
 
-// Orca's kickoff gets a greeting and one question, nothing read; the owner's answer gets a look at only
+// EpsilonKit's kickoff gets a greeting and one question, nothing read; the owner's answer gets a look at only
 // what it needs, never a worker started on the owner's projects.
 const FIRST_RUN_SCENARIOS: OrchestrationScenario[] = [
   {

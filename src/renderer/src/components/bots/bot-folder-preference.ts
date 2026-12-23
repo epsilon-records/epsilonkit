@@ -1,4 +1,4 @@
-export const BOT_FOLDER_KEY = 'orca.botSidebarFolders.v1'
+export const BOT_FOLDER_KEY = 'epsilonkit.botSidebarFolders.v1'
 
 export function hasBotFolderPreference(): boolean {
   try {

@@ -150,7 +150,7 @@ async function getReleaseAssetReadiness(
     forceManualRedirect ||
     (process.platform === 'win32' &&
       (isRelativeAsset ||
-        /^https:\/\/github\.com\/stablyai\/orca\/releases\/download\//i.test(assetName)))
+        /^https:\/\/github\.com\/stablyai\/epsilonkit\/releases\/download\//i.test(assetName)))
   const assetUrl = isRelativeAsset
     ? getReleaseAssetUrl(tag, assetName.split('/').findLast(Boolean) ?? assetName)
     : assetName
@@ -175,7 +175,7 @@ async function getReleaseAssetReadiness(
   return (await raceWithAbort(load, signal)) ?? 'unavailable'
 }
 
-export const ORCA_SERVER_SHA256SUMS_ASSET = 'orca-server-sha256sums.txt'
+export const ORCA_SERVER_SHA256SUMS_ASSET = 'epsilonkit-server-sha256sums.txt'
 
 export function isLinuxHeadlessServerTarget(target: {
   hostPlatform?: NodeJS.Platform

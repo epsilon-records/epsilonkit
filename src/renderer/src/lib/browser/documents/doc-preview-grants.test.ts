@@ -23,7 +23,7 @@ const location = {
 }
 const mintGrant = vi.fn(async (request: DocPreviewGrantRequest) => ({
   grantId: `grant-${request.browserPageId}`,
-  url: 'orca-doc://x'
+  url: 'epsilonkit-doc://x'
 }))
 
 beforeEach(() => {

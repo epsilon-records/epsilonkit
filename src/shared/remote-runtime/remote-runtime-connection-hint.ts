@@ -8,7 +8,7 @@ const TAILSCALE_DOWNLOAD_URL = 'https://tailscale.com/download'
 
 // Only unreachable-runtime errors have a Tailscale remedy; preserve auth/protocol errors.
 export const REMOTE_RUNTIME_UNREACHABLE_RE =
-  /could not connect to the remote orca runtime|remote orca runtime closed the connection|timed out (?:waiting for|while connecting to) the remote orca runtime/i
+  /could not connect to the remote epsilonkit runtime|remote epsilonkit runtime closed the connection|timed out (?:waiting for|while connecting to) the remote epsilonkit runtime/i
 
 /** Tailnet endpoints need reachability guidance; saved tokens survive restarts, so re-pair only for new devices. */
 const TAILNET_ENDPOINT_HINT =
@@ -58,6 +58,6 @@ export function withRemoteRuntimeConnectionHint(
   }
   const named = message.startsWith(`${REMOTE_RUNTIME_CONNECT_FAILURE_PHRASE} at ${origin}:`)
     ? message
-    : `${message} Orca tried ${origin}.`
+    : `${message} EpsilonKit tried ${origin}.`
   return `${named} ${LOCAL_NETWORK_HINT}`
 }

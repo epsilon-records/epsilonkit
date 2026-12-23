@@ -24,9 +24,9 @@ export type WebhookKeyControls = {
 
 /** Everything a shown key belongs to; the key fields remount, dropping it, when this changes. */
 export function useWebhookKeyScope(target: RuntimeClientTarget, summary: WebhookSummary): string {
-  const account = useAppStoreKey('orcaProfileAuthStatus', (orcaProfileAuthStatus) =>
-    orcaProfileAuthStatus
-      ? `${orcaProfileAuthStatus.activeProfileId}:${orcaProfileAuthStatus.state}`
+  const account = useAppStoreKey('epsilonkitProfileAuthStatus', (epsilonkitProfileAuthStatus) =>
+    epsilonkitProfileAuthStatus
+      ? `${epsilonkitProfileAuthStatus.activeProfileId}:${epsilonkitProfileAuthStatus.state}`
       : 'signed-out'
   )
   const host = target.kind === 'local' ? 'local' : `env:${target.environmentId}`

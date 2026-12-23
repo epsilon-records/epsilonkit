@@ -24,7 +24,7 @@ afterEach(() => {
 
 describe('core.worktree with separated gitdir (#30726)', () => {
   it('normalizes the main worktree path to the configured working tree instead of the metadata parent', async () => {
-    const vault = initSeparatedDotGitRepo(makeTempDir('orca-core-worktree-'))
+    const vault = initSeparatedDotGitRepo(makeTempDir('epsilonkit-core-worktree-'))
 
     const worktrees = await readWorktreeList(vault)
     const main = worktrees.find((wt) => wt.isMainWorktree)
@@ -38,7 +38,7 @@ describe('core.worktree with separated gitdir (#30726)', () => {
   })
 
   it('keeps linked worktrees separate and resolves mainRepoPath to core.worktree', async () => {
-    const root = makeTempDir('orca-core-worktree-')
+    const root = makeTempDir('epsilonkit-core-worktree-')
     const vault = initSeparatedDotGitRepo(root)
     const linked = join(root, 'linked')
     git(vault, ['worktree', 'add', '-b', 'wt-branch', linked])

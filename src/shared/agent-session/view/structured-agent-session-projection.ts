@@ -50,12 +50,12 @@ import {
   agentSessionCurrentContextBody,
   agentSessionCurrentContextRows
 } from '../conversation-context/agent-session-context-clear'
-import { nativeChatStatusTurnOutcome } from '../../native-chat/transcript/continuation/native-chat-orca-stop-cut'
+import { nativeChatStatusTurnOutcome } from '../../native-chat/transcript/continuation/native-chat-epsilonkit-stop-cut'
 
 /** Anchor truncation markers at the end so body lookalikes remain content. */
 const BOUNDED_TEXT_MARKERS = [
   /\n\u2026 \(\d+ bytes\)$/,
-  /\n\[Orca: output truncated \u2014 \d+ bytes total, digest [0-9a-f]+\]$/
+  /\n\[EpsilonKit: output truncated \u2014 \d+ bytes total, digest [0-9a-f]+\]$/
 ]
 
 /** Strip clipping markers and retain truncation state; otherwise file viewers render the marker as a real numbered line and claim completeness. */
@@ -182,7 +182,7 @@ export type StructuredAgentSessionStatusProjection = Pick<
   toolName?: string
   toolInput?: string
   lastAssistantMessage?: string
-  /** A bot's chat only: who sent its newest request, skipping Orca's own messages; null if none did. */
+  /** A bot's chat only: who sent its newest request, skipping EpsilonKit's own messages; null if none did. */
   botLatestRequest?: StructuredAgentSessionBotRequest | null
   /** Idle-only latest-request verdict: turn outcome, host-observed end if absent, or refused-send failure. */
   turnOutcome?: AgentTurnOutcome

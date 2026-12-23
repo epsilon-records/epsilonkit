@@ -6,15 +6,15 @@ import { useActiveProjectSkillRuntime } from '@/hooks/skills/runtime/useActivePr
 import { AgentSkillSetupPanel } from '@/components/skills/setup/AgentSkillSetupPanel'
 import { useAppStore } from '@/store/index'
 import { useTranslate } from '@/i18n/use-translate'
-import { useOrcaTeamFeatureBlocked } from '@/lib/orca-team-policy'
-import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../../../../shared/orca-profiles/orca-cloud-team-policy'
+import { useEpsilonKitTeamFeatureBlocked } from '@/lib/epsilonkit-team-policy'
+import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../../../../shared/epsilonkit-profiles/epsilonkit-cloud-team-policy'
 
 export function BrowserUseSkillSetupCard(props: {
   compact?: boolean
   skill: InstalledAgentSkillState
 }): JSX.Element | null {
   const t = useTranslate()
-  const blocked = useOrcaTeamFeatureBlocked(ORCA_CLOUD_TEAM_POLICY_FLAGS.browserUse)
+  const blocked = useEpsilonKitTeamFeatureBlocked(ORCA_CLOUD_TEAM_POLICY_FLAGS.browserUse)
   const { compact, skill } = props
   const activeSkillRuntime = useActiveProjectSkillRuntime()
   if (blocked) {
@@ -37,7 +37,7 @@ export function BrowserUseSkillSetupCard(props: {
       )}
       description={t(
         'auto.components.feature.wall.BrowserUseSkillSetupCard.cbc45022d4',
-        "Enables agents to navigate and verify pages in Orca's browser."
+        "Enables agents to navigate and verify pages in EpsilonKit's browser."
       )}
       skillNames={[ORCA_CLI_SKILL_NAME]}
       installed={skill.installed}

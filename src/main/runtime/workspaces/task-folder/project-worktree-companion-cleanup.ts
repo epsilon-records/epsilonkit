@@ -249,12 +249,12 @@ export async function cleanupCompanionMembersForWorktree(args: {
             }
           })
         }
-        // Only delete branches Orca created AND that were still checked out in this companion worktree.
+        // Only delete branches EpsilonKit created AND that were still checked out in this companion worktree.
         if (
           args.deleteBranch &&
           member.branch &&
           !member.branch.startsWith('-') &&
-          member.branchCreatedByOrca === true &&
+          member.branchCreatedByEpsilonKit === true &&
           checkedOutBranch === member.branch
         ) {
           const wslDistro = parseWslUncPath(member.sourcePath)?.distro

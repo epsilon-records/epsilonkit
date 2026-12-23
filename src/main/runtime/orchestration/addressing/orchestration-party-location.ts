@@ -1,8 +1,8 @@
 import type { OrchestrationPartyLocationResult } from '../../../../shared/orchestration/orchestration-caller-status'
 import {
-  parseOrcaSessionAddress,
-  type OrcaSessionId
-} from '../../../../shared/agent-session/identity/orca-session-address'
+  parseEpsilonKitSessionAddress,
+  type EpsilonKitSessionId
+} from '../../../../shared/agent-session/identity/epsilonkit-session-address'
 import { isStructuredWorkerHandle } from '../../../../shared/orchestration/workers/structured-worker-handle'
 import type { OrchestrationDb } from '../db/orchestration-db'
 import { resolveOrchestrationParty } from './orchestration-party'
@@ -42,8 +42,8 @@ export function locateOrchestrationParty(
     }
     throw error
   }
-  if (party.orcaSessionId) {
-    return locateSession(party.orcaSessionId, deps.records)
+  if (party.epsilonkitSessionId) {
+    return locateSession(party.epsilonkitSessionId, deps.records)
   }
   return party.terminalHandle
     ? locateTerminal(party.terminalHandle, deps, messageIds)
@@ -83,7 +83,7 @@ function locateDispatchAssignee(
     if (
       !remoteHandle ||
       isStructuredWorkerHandle(remoteHandle) ||
-      parseOrcaSessionAddress(remoteHandle)
+      parseEpsilonKitSessionAddress(remoteHandle)
     ) {
       return {
         location: null,
@@ -102,8 +102,8 @@ function locateDispatchAssignee(
       }
     }
   }
-  if (dispatch?.assignee_orca_session_id) {
-    return locateSession(dispatch.assignee_orca_session_id, deps.records)
+  if (dispatch?.assignee_epsilonkit_session_id) {
+    return locateSession(dispatch.assignee_epsilonkit_session_id, deps.records)
   }
   const remote = dispatch ? undefined : deps.db?.getRemoteDispatchAttachment(dispatchId)
   const paneKey = dispatch?.assignee_pane_key ?? remote?.pane_key
@@ -137,7 +137,7 @@ function startingWorkerHandle(dispatchId: string, db: OrchestrationDb | null): s
 }
 
 function locateSession(
-  orcaSessionId: OrcaSessionId,
+  epsilonkitSessionId: EpsilonKitSessionId,
   records: AgentSessionRecordReader | null
 ): OrchestrationPartyLocationResult {
   if (!records) {
@@ -145,13 +145,13 @@ function locateSession(
   }
   let record
   try {
-    if (records.isSessionUnreadable?.(orcaSessionId)) {
+    if (records.isSessionUnreadable?.(epsilonkitSessionId)) {
       return { location: null }
     }
-    if (!records.getRecord(orcaSessionId)) {
+    if (!records.getRecord(epsilonkitSessionId)) {
       return { location: null, lost: 'chat' }
     }
-    record = lineageLiveSession(records, orcaSessionId)
+    record = lineageLiveSession(records, epsilonkitSessionId)
   } catch {
     return { location: null }
   }

@@ -4,7 +4,7 @@ import type {
   RuntimeTerminalWait,
   RuntimeTerminalWaitBlockedReason
 } from '../../../../../../../../shared/terminal/runtime/runtime-terminal-contracts'
-import type { OrcaRuntimeService } from '../../../../../../orca-runtime'
+import type { EpsilonKitRuntimeService } from '../../../../../../epsilonkit-runtime'
 import type { OrchestrationDb } from '../../../../../../orchestration/db/orchestration-db'
 import {
   reportBlockedWorkerStart,
@@ -60,7 +60,7 @@ export function readinessStillPending(
 
 /** The PTY behind a waiting worker's pane: the one its launch created, else whatever backs the handle now. */
 export function workerPanePtyId(
-  runtime: Pick<OrcaRuntimeService, 'getTerminalPtyIdForHandle'>,
+  runtime: Pick<EpsilonKitRuntimeService, 'getTerminalPtyIdForHandle'>,
   handle: string,
   readiness: WorkerReadinessWaitArgs
 ): string | null {
@@ -71,7 +71,7 @@ export function workerPanePtyId(
 }
 
 export type AwaitingWorkerStart = {
-  runtime: OrcaRuntimeService
+  runtime: EpsilonKitRuntimeService
   db: OrchestrationDb
   dispatchId: string
   terminalHandle: string
@@ -303,7 +303,7 @@ async function failNeverReady(start: AwaitingWorkerStart): Promise<void> {
   const failed = db.failWorkerStart(
     dispatchId,
     'agent_readiness',
-    `Its agent wasn't ready within ${deadlineText()}, so Orca never typed its brief.`
+    `Its agent wasn't ready within ${deadlineText()}, so EpsilonKit never typed its brief.`
   )
   reportNeverReadyWorkerStart(db, failed, screen, (handle, type) =>
     runtime.notifyMessageArrived(handle, type)
@@ -320,7 +320,7 @@ async function stillBlocked({ runtime, terminalHandle }: AwaitingWorkerStart): P
 
 /** Resolves on the pane's next output, its exit or an abort, whichever is first. */
 function nextOutput(
-  runtime: Pick<OrcaRuntimeService, 'subscribeToTerminalData' | 'waitForTerminal'>,
+  runtime: Pick<EpsilonKitRuntimeService, 'subscribeToTerminalData' | 'waitForTerminal'>,
   handle: string,
   ptyId: string | null,
   signal: AbortSignal

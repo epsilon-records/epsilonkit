@@ -18,7 +18,7 @@ export function discoverInstallRegistryState({ failClosed = false } = {}) {
     `$uninstallName = $null; $displayName = $null; $displayVersion = $null; $uninstallString = $null`,
     `foreach ($k in @(Get-ChildItem $un -ErrorAction SilentlyContinue)) {`,
     `  $dn = $k.GetValue('DisplayName'); $il = $k.GetValue('InstallLocation')`,
-    `  if ($dn -eq 'Orca' -or ($il -and $il -match '\\\\Programs\\\\orca')) {`,
+    `  if ($dn -eq 'EpsilonKit' -or ($il -and $il -match '\\\\Programs\\\\epsilonkit')) {`,
     `    $uninstallName = $k.PSChildName; $displayName = $dn; $displayVersion = $k.GetValue('DisplayVersion')`,
     `    $us = $k.GetValue('UninstallString'); if ($us) { $uninstallString = $us }`,
     `  }`,
@@ -26,7 +26,7 @@ export function discoverInstallRegistryState({ failClosed = false } = {}) {
     `$appName = $null; $installLocation = $null`,
     `foreach ($k in @(Get-ChildItem 'HKCU:\\Software' -ErrorAction SilentlyContinue)) {`,
     `  $il = $k.GetValue('InstallLocation'); $sn = $k.GetValue('ShortcutName')`,
-    `  if ($il -and ($sn -eq 'Orca' -or $il -match 'orca')) {`,
+    `  if ($il -and ($sn -eq 'EpsilonKit' -or $il -match 'epsilonkit')) {`,
     `    $appName = $k.PSChildName; $installLocation = $il`,
     `  }`,
     `}`,
@@ -34,7 +34,7 @@ export function discoverInstallRegistryState({ failClosed = false } = {}) {
   ].join('\n')
   let parsed = {}
   try {
-    parsed = runCommandJson(ps, 'Orca install registry query')
+    parsed = runCommandJson(ps, 'EpsilonKit install registry query')
   } catch (error) {
     if (failClosed) {
       throw error
@@ -50,7 +50,7 @@ export function discoverInstallRegistryState({ failClosed = false } = {}) {
   }
 }
 
-/** The two directories NSIS writes Orca shortcuts into: Start Menu + Desktop. */
+/** The two directories NSIS writes EpsilonKit shortcuts into: Start Menu + Desktop. */
 export function shortcutDirs() {
   const appData =
     process.env.APPDATA ?? path.join(process.env.USERPROFILE ?? '', 'AppData', 'Roaming')
@@ -68,16 +68,16 @@ function resolveDesktopDir() {
   return path.join(process.env.USERPROFILE ?? '', 'Desktop')
 }
 
-/** Read-only: list Orca *.lnk shortcuts under the given dirs (recursive). */
-export function discoverOrcaShortcuts(dirs = shortcutDirs()) {
+/** Read-only: list EpsilonKit *.lnk shortcuts under the given dirs (recursive). */
+export function discoverEpsilonKitShortcuts(dirs = shortcutDirs()) {
   const found = []
   for (const dir of dirs) {
-    collectOrcaLnks(dir, found)
+    collectEpsilonKitLnks(dir, found)
   }
   return found
 }
 
-function collectOrcaLnks(dir, out) {
+function collectEpsilonKitLnks(dir, out) {
   if (!existsSync(dir)) {
     return
   }
@@ -90,8 +90,8 @@ function collectOrcaLnks(dir, out) {
   for (const entry of entries) {
     const full = path.join(dir, entry.name)
     if (entry.isDirectory()) {
-      collectOrcaLnks(full, out)
-    } else if (entry.isFile() && /\.lnk$/i.test(entry.name) && /orca/i.test(entry.name)) {
+      collectEpsilonKitLnks(full, out)
+    } else if (entry.isFile() && /\.lnk$/i.test(entry.name) && /epsilonkit/i.test(entry.name)) {
       out.push(full)
     }
   }
@@ -124,7 +124,7 @@ export function backupInstallState(runDir) {
     }
   }
   let i = 0
-  for (const lnk of discoverOrcaShortcuts(dirs)) {
+  for (const lnk of discoverEpsilonKitShortcuts(dirs)) {
     const backup = path.join(backupDir, `shortcut-${i}-${path.basename(lnk)}`)
     try {
       copyFileSync(lnk, backup)
@@ -204,7 +204,7 @@ function restoreShortcuts(manifest, result) {
       }
     }
   }
-  for (const lnk of discoverOrcaShortcuts(manifest.shortcutDirs)) {
+  for (const lnk of discoverEpsilonKitShortcuts(manifest.shortcutDirs)) {
     if (!preExisting.has(lnk.toLowerCase())) {
       try {
         rmSync(lnk, { force: true })
@@ -231,8 +231,8 @@ function printMismatchWarning(manifest, expected, actual) {
   console.error('!! WIN-UPDATE-E2E: REGISTRY RESTORE VERIFICATION FAILED')
   console.error(`!! Expected InstallLocation: ${expected ?? '(none / no pre-existing install)'}`)
   console.error(`!! Actual   InstallLocation: ${actual ?? '(none)'}`)
-  console.error('!! Your REAL Orca install pointer may be hijacked to the test directory.')
-  console.error('!! The next real Orca update could install into the test location.')
+  console.error('!! Your REAL EpsilonKit install pointer may be hijacked to the test directory.')
+  console.error('!! The next real EpsilonKit update could install into the test location.')
   console.error('!! Recover manually by running these command(s) in an elevated-free shell:')
   for (const cmd of recovery) {
     console.error(`!!   ${cmd}`)
@@ -282,6 +282,6 @@ function regDelete(keyPath) {
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   console.log('[registry-shortcut-backup] discovered install registry state:')
   console.log(JSON.stringify(discoverInstallRegistryState(), null, 2))
-  console.log('[registry-shortcut-backup] Orca shortcuts that would be backed up:')
-  console.log(JSON.stringify(discoverOrcaShortcuts(), null, 2))
+  console.log('[registry-shortcut-backup] EpsilonKit shortcuts that would be backed up:')
+  console.log(JSON.stringify(discoverEpsilonKitShortcuts(), null, 2))
 }

@@ -1,11 +1,11 @@
 import { findLastVisitedLiveWorkspaceId } from './workspace-navigation-history'
 import type { UISlice, UISliceGet, UISliceSet } from './ui-slice-contract'
 import { getSetupScriptPromptDismissalKey } from '../../../runtime/repo-hooks/setup-script-prompt'
-import { createOrcaHookTrustActions } from './ui-slice-orca-hook-trust-actions'
+import { createEpsilonKitHookTrustActions } from './ui-slice-epsilonkit-hook-trust-actions'
 
 export function createUiTrustActions(set: UISliceSet, get: UISliceGet): Partial<UISlice> {
   return {
-    ...createOrcaHookTrustActions(set, get),
+    ...createEpsilonKitHookTrustActions(set, get),
     setupScriptPromptDismissedRepoIds: [],
     dismissSetupScriptPrompt: (repoHostIdentity) =>
       set((s) => {

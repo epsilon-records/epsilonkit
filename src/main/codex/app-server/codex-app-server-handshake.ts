@@ -8,7 +8,7 @@ export async function initializeCodexAppServerConnection(
   const result = await connection.request(
     'initialize',
     {
-      clientInfo: { name: 'orca_desktop', title: 'Orca', version: '0.0.0' },
+      clientInfo: { name: 'epsilonkit_desktop', title: 'EpsilonKit', version: '0.0.0' },
       capabilities: {
         experimentalApi: true,
         requestAttestation: false,

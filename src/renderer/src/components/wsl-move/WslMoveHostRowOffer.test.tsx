@@ -81,9 +81,9 @@ describe('the Move offer with a registered host that has no status this run', ()
         repo('moved', '/home/me/proj', hostId)
       ],
       wslHostStatuses: {},
-      // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the count reads only id and orcadDeployment.
+      // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the count reads only id and ekidDeployment.
       runtimeEnvironments: [
-        { id: 'wsl-ubuntu', orcadDeployment: { kind: 'wsl', distro: 'Ubuntu' } }
+        { id: 'wsl-ubuntu', ekidDeployment: { kind: 'wsl', distro: 'Ubuntu' } }
       ] as never
     })
     render(<WslMoveHostRowOffer distro="Ubuntu" />)

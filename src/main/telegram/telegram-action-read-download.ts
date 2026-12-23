@@ -1,4 +1,4 @@
-// On-demand file download handler for `orca telegram read <messageRef> --download <fileId>`.
+// On-demand file download handler for `epsilonkit telegram read <messageRef> --download <fileId>`.
 import { botTelegramBots } from '../../shared/bot-types'
 import type {
   ConnectorActionArgs,
@@ -18,7 +18,7 @@ const refuse = (refusal: string, message: string): ConnectorActionResponse => ({
   message
 })
 const GONE =
-  'That Telegram file is no longer in memory (Orca restarted or newer messages pushed it out). Ask the sender to send it again.'
+  'That Telegram file is no longer in memory (EpsilonKit restarted or newer messages pushed it out). Ask the sender to send it again.'
 const TOO_LARGE = 'That Telegram file is over the 20 MB download limit.'
 
 export async function handleTelegramRead(
@@ -79,7 +79,7 @@ export async function handleTelegramRead(
   }
   const store = getAgentSessionAttachmentStore()
   if (!store) {
-    return refuse('unavailable', "Orca's attachment store isn't ready; couldn't save that file.")
+    return refuse('unavailable', "EpsilonKit's attachment store isn't ready; couldn't save that file.")
   }
   let bytes: Buffer
   try {

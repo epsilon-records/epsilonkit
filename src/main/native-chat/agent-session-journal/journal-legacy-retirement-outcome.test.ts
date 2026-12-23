@@ -4,7 +4,7 @@ import { spawnProcess } from '@orca/process-host'
 import { journalDomainImportState } from './journal-domain-import-rows'
 import {
   cleanup,
-  continueInOlderOrca,
+  continueInOlderEpsilonKit,
   fakeLease,
   profile
 } from './journal-legacy-retirement.test-fixture'
@@ -439,7 +439,7 @@ it('reports copies as partial when a quit lost a copy converted before its count
   const events = recordEvents()
   const continued = await profile()
   await continued.convert('unopened')
-  continueInOlderOrca(continued.filename, 'unopened')
+  continueInOlderEpsilonKit(continued.filename, 'unopened')
   await initializeJournalDomainDatabase(continued.root)
   const copy = String(
     continued.db

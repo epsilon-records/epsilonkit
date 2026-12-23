@@ -1,13 +1,13 @@
 /**
- * Writes the `orcadRetained` mark on local project rows (mover design, section 4.5). Only this
+ * Writes the `ekidRetained` mark on local project rows (mover design, section 4.5). Only this
  * machine's rows: the WSL host's own row carries the same id and is never marked.
  */
 import type { FolderWorkspace } from '../../../../shared/folder-workspaces/folder-workspace-types'
 import {
-  sameOrcadRetainedMarker,
-  type OrcadRetainedMarker
-} from '../../../../shared/remote-runtime/orcad-lifecycle/orcad-retained-marker'
-import type { PersistedState } from '../../../../shared/orca-profiles/persisted-state-types'
+  sameEkidRetainedMarker,
+  type EkidRetainedMarker
+} from '../../../../shared/remote-runtime/ekid-lifecycle/ekid-retained-marker'
+import type { PersistedState } from '../../../../shared/epsilonkit-profiles/persisted-state-types'
 import type { Repo } from '../../../../shared/repository/repo-types'
 import { isLocalWslMoveRow } from '../quiescence/wsl-move-scope-guard'
 
@@ -15,7 +15,7 @@ import { isLocalWslMoveRow } from '../quiescence/wsl-move-scope-guard'
 export type WslMoveRetainedMark = {
   kind: 'repo' | 'folder'
   id: string
-  marker: OrcadRetainedMarker | null
+  marker: EkidRetainedMarker | null
 }
 
 /** Mutates the rows in place, saving through `save` on change; returns how many changed. */
@@ -30,13 +30,13 @@ export function applyWslMoveRetainedMarks(
       mark.kind === 'repo' ? state.repos : (state.folderWorkspaces ?? [])
     const row = rows.find((entry) => entry.id === mark.id && isLocalWslMoveRow(entry))
     const next = mark.marker ?? undefined
-    if (!row || sameOrcadRetainedMarker(row.orcadRetained, next)) {
+    if (!row || sameEkidRetainedMarker(row.ekidRetained, next)) {
       continue
     }
     if (next) {
-      row.orcadRetained = { ...next }
+      row.ekidRetained = { ...next }
     } else {
-      delete row.orcadRetained
+      delete row.ekidRetained
     }
     changed++
   }

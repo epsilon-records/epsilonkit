@@ -77,7 +77,7 @@ function fileComponents(file) {
   }
 }
 
-const home = await mkdtemp(join(tmpdir(), 'orca-claude-persisted-bytes-'))
+const home = await mkdtemp(join(tmpdir(), 'epsilonkit-claude-persisted-bytes-'))
 try {
   const project = join(home, '.claude', 'projects', 'benchmark')
   const cwd = join(home, 'repo')

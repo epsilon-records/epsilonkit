@@ -132,7 +132,7 @@ function prepareSharedSeed(context, scratch) {
   ) {
     return
   }
-  const directory = join(common, 'orca-cache', 'bun-typecheck-v1')
+  const directory = join(common, 'epsilonkit-cache', 'bun-typecheck-v1')
   mkdirSync(directory, { recursive: true, mode: 0o700 })
   if (realpathSync(directory) !== directory) {
     return

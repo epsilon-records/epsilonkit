@@ -110,7 +110,7 @@ export type OneHopEligibilityDecision =
   | { eligible: false; reason: OneHopSkipReason }
 
 export type OneHopEligibilityInput = {
-  isOrcadSidecar: boolean
+  isEkidSidecar: boolean
   currentVersion: string
   originVersion: string | null
   teamPolicy?: TeamUpdatePolicy
@@ -183,7 +183,7 @@ export async function writeOneHopState(
 export function evaluateOneHopEligibility(
   input: OneHopEligibilityInput
 ): OneHopEligibilityDecision {
-  if (input.isOrcadSidecar) {
+  if (input.isEkidSidecar) {
     return { eligible: false, reason: 'non-desktop' }
   }
   if (!isValidVersion(input.currentVersion)) {

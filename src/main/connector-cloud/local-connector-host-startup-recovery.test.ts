@@ -23,7 +23,7 @@ import type { RpcContext } from '../runtime/rpc/core'
 import { BOT_LARK_METHODS } from '../runtime/rpc/methods/bots-lark'
 import { BOT_TELEGRAM_METHODS } from '../runtime/rpc/methods/bots-telegram'
 
-const SECRET_STORE_SLOT = Symbol.for('orca.host.secretStore')
+const SECRET_STORE_SLOT = Symbol.for('epsilonkit.host.secretStore')
 const LARK_APP_ID = 'cli_a1b2c3d4e5f60001'
 const LARK_APP_SECRET = 'sec_valid_lark_secret_99'
 const TELEGRAM_BOT_ID = '777001'

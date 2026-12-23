@@ -54,7 +54,7 @@ const TG_OWNER_ID = 601234
 const FIXED_NOW_MS = 1_700_000_000_000
 const FIXED_NOW_SEC = Math.floor(FIXED_NOW_MS / 1000)
 
-const SECRET_STORE_SLOT = Symbol.for('orca.host.secretStore')
+const SECRET_STORE_SLOT = Symbol.for('epsilonkit.host.secretStore')
 
 function installPlaintextSecretStore(cleanups: (() => Promise<void> | void)[]): void {
   const prev = Object.getOwnPropertyDescriptor(globalThis, SECRET_STORE_SLOT)
@@ -327,7 +327,7 @@ describe('local connector disconnect reply discard', () => {
       midturn.bindingId
     )
     fillAnswer(db, midturn.account, 'om_late_race', 'STALE LATE RACE ANSWER')
-    // Pre-filled rows written AFTER disconnect (mid-turn `orca bot reply`, report turn end, proactive post)
+    // Pre-filled rows written AFTER disconnect (mid-turn `eki bot reply`, report turn end, proactive post)
     // are stamped with a disconnected bindingId so reconnecting never posts them.
     await queueLocalReply(journal, {
       paneKey: 'chat:sess-om_midturn_1',
@@ -371,7 +371,7 @@ describe('local connector disconnect reply discard', () => {
     expect(JSON.stringify(server.ops)).not.toContain('STALE LARK POST ROW')
     expect(readJournalConnectorReplies(db)).toHaveLength(0)
 
-    // A normal mid-turn `orca bot reply` while connected IS stamped with cred2 and delivers.
+    // A normal mid-turn `eki bot reply` while connected IS stamped with cred2 and delivers.
     await queueLocalReply(journal, {
       paneKey: 'chat:sess-connected-lark',
       replyId: 'lark-reply-while-connected',
@@ -582,7 +582,7 @@ describe('local connector disconnect reply discard', () => {
       midturn.bindingId
     )
     fillAnswer(db, midturn.account, `tg:${TG_BOT_ID}:${TG_OWNER_ID}:199`, 'STALE TG LATE RACE')
-    // Pre-filled rows written AFTER detachBot (mid-turn `orca bot reply`, report turn end, proactive post)
+    // Pre-filled rows written AFTER detachBot (mid-turn `eki bot reply`, report turn end, proactive post)
     // are stamped with a disconnected bindingId so reconnecting never posts them.
     await queueLocalReply(journal, {
       paneKey: 'chat:sess-tg-midturn',
@@ -626,7 +626,7 @@ describe('local connector disconnect reply discard', () => {
     expect(JSON.stringify(fake.recordedCalls)).not.toContain('STALE TG POST ROW')
     expect(readJournalConnectorReplies(db)).toHaveLength(0)
 
-    // A normal mid-turn `orca bot reply` while connected IS stamped with install2 and delivers.
+    // A normal mid-turn `eki bot reply` while connected IS stamped with install2 and delivers.
     await queueLocalReply(journal, {
       paneKey: 'chat:sess-connected-tg',
       replyId: 'tg-reply-while-connected',

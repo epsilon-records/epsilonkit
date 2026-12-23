@@ -75,8 +75,8 @@ const state = await vi.hoisted(async () => {
 vi.mock('electron', () => ({
   app: Object.assign(state.appEmitter, {
     getVersion: () => '1.0.0',
-    getPath: () => '/tmp/orca-test-userdata',
-    getAppPath: () => '/tmp/orca-test-app',
+    getPath: () => '/tmp/epsilonkit-test-userdata',
+    getAppPath: () => '/tmp/epsilonkit-test-app',
     isPackaged: false
   }),
   ipcMain: {
@@ -123,8 +123,8 @@ vi.mock('./backend-bootstrap', () => ({
     requiredCapabilities: ['usage'],
     services: ['usage'],
     build: '1.0.0',
-    paths: { userData: '/tmp/orca-test-userdata' },
-    appPath: '/tmp/orca-test-app',
+    paths: { userData: '/tmp/epsilonkit-test-userdata' },
+    appPath: '/tmp/epsilonkit-test-app',
     isPackaged: false
   },
   captureBackendBootstrap: vi.fn(),
@@ -423,7 +423,7 @@ describe('BackendSupervisor runtime role state machine', () => {
     await vi.advanceTimersByTimeAsync(60_000)
     expect(state.children).toHaveLength(4)
     await expect(supervisor.callRuntimeControl('runtime-call.dispatch', {})).rejects.toThrow(
-      'Orca backend disconnected'
+      'EpsilonKit backend disconnected'
     )
     expect(state.children).toHaveLength(4)
 
@@ -434,7 +434,7 @@ describe('BackendSupervisor runtime role state machine', () => {
     expect(supervisor.getConnectionState().incarnation).toBe('inc-recovered')
     await stopSupervisorWithFakeTimers(supervisor)
     await expect(supervisor.callControl('claudeUsage:getSummary', {})).rejects.toThrow(
-      'Orca is shutting down.'
+      'EpsilonKit is shutting down.'
     )
   })
 

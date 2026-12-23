@@ -221,7 +221,7 @@ export function taskProjectRowCommentMountAdapters(
           projectEditingCommentId: '501',
           tasksSupported: true,
           error: '',
-          projectRepoNotInOrca: null
+          projectRepoNotInEpsilonKit: null
         },
         actions: ({ actions }) => ({
           'update-item': () =>

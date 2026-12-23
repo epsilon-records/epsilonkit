@@ -56,7 +56,7 @@ export function attachMcpAppDocumentLink(
       const handshake =
         typeof data === 'object' &&
         data !== null &&
-        'orca' in data &&
+        'epsilonkit' in data &&
         data.orca === MCP_APP_DOCUMENT_HANDSHAKE &&
         'proof' in data &&
         data.proof === proof

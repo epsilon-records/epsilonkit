@@ -20,7 +20,7 @@ describe('isStoredLinkForReview', () => {
         provider: 'github',
         projectId: 'project',
         hostId: LOCAL_EXECUTION_HOST_ID,
-        providerIdentity: { provider: 'github', owner: 'acme', repo: 'orca' }
+        providerIdentity: { provider: 'github', owner: 'acme', repo: 'epsilonkit' }
       }
     }
     const elsewhere = referenceReview(7, { url: 'https://github.com/acme/other/pull/7' })

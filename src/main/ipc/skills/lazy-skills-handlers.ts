@@ -1,6 +1,6 @@
 import { registerLazyIpcHandleGroup } from '../lazy-ipc-handle-group'
 import type { Store } from '../../persistence/loading-store/store'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import type { EpsilonKitRuntimeService } from '../../runtime/epsilonkit-runtime'
 import { withSkillIpcRegistrar } from './skill-ipc-main-window'
 
 const SKILLS_IPC_CHANNELS = [
@@ -34,7 +34,7 @@ const SKILL_CLOUD_IPC_CHANNELS = [
 
 const SKILL_DELETE_IPC_CHANNELS = ['skills:previewDelete', 'skills:delete'] as const
 
-export function registerLazySkillsHandlers(store: Store, runtime?: OrcaRuntimeService): void {
+export function registerLazySkillsHandlers(store: Store, runtime?: EpsilonKitRuntimeService): void {
   const channels = runtime ? SKILLS_IPC_CHANNELS : (['skills:discover'] as const)
   registerLazyIpcHandleGroup(channels, async (ipc) => {
     const { registerSkillsHandlers } = await import('./skills')
@@ -54,7 +54,7 @@ export function registerLazySkillsHandlers(store: Store, runtime?: OrcaRuntimeSe
 
 export function registerLazySkillDeleteIpcHandlers(
   store: Store,
-  runtime?: OrcaRuntimeService
+  runtime?: EpsilonKitRuntimeService
 ): void {
   registerLazyIpcHandleGroup(SKILL_DELETE_IPC_CHANNELS, async (ipc) => {
     const { registerSkillDeleteIpcHandlers } = await import('../skill-delete/handlers')

@@ -3,16 +3,16 @@ import { encodePairingOffer } from '../../../shared/remote-runtime/pairing/pairi
 import { getPreferredPairingOffer } from '../../../shared/remote-runtime/host-catalog/runtime-environments'
 import { resolveEnvironment } from '../../../shared/remote-runtime/host-store/runtime-environment-store'
 import { findWslHostDeployment } from '../../../shared/remote-runtime/host-store/runtime-environment-wsl-host-store'
-import { orcadMigrationDestinationFor } from '../../managed-server/lifecycle/orcad-runtime-conversion-wiring'
+import { ekidMigrationDestinationFor } from '../../managed-server/lifecycle/ekid-runtime-conversion-wiring'
 import { ensureWslMoveDestinationBrowserLogins } from '../../persistence/moving-wsl-projects/desktop-state/wsl-move-browser-cookie-copy'
 import { loadBrowserHub } from '../../browser/hub/browser-hub-loader'
 import type { WslMoveHost } from '../../persistence/moving-wsl-projects/execution/wsl-move-driver-ports'
-import { commitRemoteOrcadMigrationCatalog } from '../../managed-server/migration/catalog/orcad-migration-catalog-client'
-import { listRemoteOrcadRepositories } from '../../managed-server/migration/linking/orcad-server-repositories'
-import { stageRemoteOrcadMigrationBlobChunk } from '../../managed-server/migration/transfers/orcad-migration-chunk-client'
-import { listRemoteOrcadFolderCatalog } from '../../managed-server/migration/linking/orcad-server-folder-workspaces'
+import { commitRemoteEkidMigrationCatalog } from '../../managed-server/migration/catalog/ekid-migration-catalog-client'
+import { listRemoteEkidRepositories } from '../../managed-server/migration/linking/ekid-server-repositories'
+import { stageRemoteEkidMigrationBlobChunk } from '../../managed-server/migration/transfers/ekid-migration-chunk-client'
+import { listRemoteEkidFolderCatalog } from '../../managed-server/migration/linking/ekid-server-folder-workspaces'
 import { getWslHostService } from '../../wsl/host-lifecycle/wsl-host-service-instance'
-import { defaultWslOrcadEnvironmentId } from '../../wsl/orcad/wsl-orcad-deploy'
+import { defaultWslEkidEnvironmentId } from '../../wsl/ekid/wsl-ekid-deploy'
 import { getRuntimeEnvironmentStatus } from '../runtime-environments/status/runtime-environment-status-probe'
 import {
   connectWslMoveHostService,
@@ -27,16 +27,16 @@ export async function connectWslMoveHost(
   mode: WslMoveHostConnectMode
 ): Promise<WslMoveHost | null> {
   const service = getWslHostService()
-  const environmentId = defaultWslOrcadEnvironmentId(distro)
+  const environmentId = defaultWslEkidEnvironmentId(distro)
   if (!service || !(await connectWslMoveHostService(service, userDataPath, distro, mode))) {
     return null
   }
-  const { activeBrowserRoutePartitionOrcaProfileId, wslHostBrowserRouteStorage } =
+  const { activeBrowserRoutePartitionEpsilonKitProfileId, wslHostBrowserRouteStorage } =
     await loadBrowserHub()
   const { environment, notCarried } = await ensureWslMoveDestinationBrowserLogins({
     resolveEnvironment: async () => await resolveEnvironment(userDataPath, environmentId),
     resaveConnection: () => service.resaveConnection(environmentId),
-    orcaProfileId: activeBrowserRoutePartitionOrcaProfileId,
+    epsilonkitProfileId: activeBrowserRoutePartitionEpsilonKitProfileId,
     resolveHostStorage: wslHostBrowserRouteStorage
   })
   const status = await getRuntimeEnvironmentStatus(userDataPath, environmentId)
@@ -54,16 +54,16 @@ export async function connectWslMoveHost(
     capabilities: status.result.capabilities ?? [],
     ...wslMoveHostServerState(service, environmentId),
     ...(notCarried ? { browserLoginsNotCarried: notCarried } : {}),
-    catalog: orcadMigrationDestinationFor(environment),
+    catalog: ekidMigrationDestinationFor(environment),
     commitWithBlobs: (manifest, expectedBlobs) =>
-      commitRemoteOrcadMigrationCatalog(pairingCode, manifest, { ...options, expectedBlobs }),
+      commitRemoteEkidMigrationCatalog(pairingCode, manifest, { ...options, expectedBlobs }),
     blobs: {
-      stageChunk: (request) => stageRemoteOrcadMigrationBlobChunk(pairingCode, request, options)
+      stageChunk: (request) => stageRemoteEkidMigrationBlobChunk(pairingCode, request, options)
     },
     readHolding: async () => {
       const [repositories, folders] = await Promise.all([
-        listRemoteOrcadRepositories(pairingCode, options),
-        listRemoteOrcadFolderCatalog(pairingCode, options)
+        listRemoteEkidRepositories(pairingCode, options),
+        listRemoteEkidFolderCatalog(pairingCode, options)
       ])
       return wslMoveHostHolding(repositories, folders.folderWorkspaces)
     }

@@ -17,7 +17,7 @@ import { NewWorkspaceComposerModal } from '@/components/new-workspace/composer/n
 import { useTranslate } from '@/i18n/use-translate'
 import { hasGitHubBackedProject, type PreflightIssue } from './landing-preflight-issues'
 import { useLandingPreflightRuntime } from './landing-preflight-runtime'
-import { useLandingOrcaStarState, type LandingStarState } from './landing-github-star-state'
+import { useLandingEpsilonKitStarState, type LandingStarState } from './landing-github-star-state'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
 import { openProjectWindowCreateComposer } from '@/lib/workspace/creation/project-window-create-target'
 import { isProjectWindow } from '@/lib/workspace/ownership/window-ownership-client'
@@ -74,7 +74,7 @@ function GitHubStarButton({
       return
     }
     setState('starred')
-    const ok = await window.api.gh.starOrca('landing')
+    const ok = await window.api.gh.starEpsilonKit('landing')
     if (!ok) {
       if (mountedRef.current) {
         setState('web-fallback')
@@ -245,7 +245,7 @@ function WorkspaceLanding(): React.JSX.Element {
 
   // Probe the active execution host, including remote runtimes.
   const { preflightIssues } = useLandingPreflightRuntime()
-  const [starState, setStarState] = useLandingOrcaStarState()
+  const [starState, setStarState] = useLandingEpsilonKitStarState()
 
   const createWorktreeShortcut = useShortcutKeyDetails('workspace.create')
   const previousWorktreeShortcut = useShortcutKeyDetails('worktree.navigateUp')

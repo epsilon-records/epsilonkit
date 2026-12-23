@@ -2,8 +2,8 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { getDefaultPersistedState } from '../../../../shared/orca-profiles/constants'
-import type { PersistedState } from '../../../../shared/orca-profiles/persisted-state-types'
+import { getDefaultPersistedState } from '../../../../shared/epsilonkit-profiles/constants'
+import type { PersistedState } from '../../../../shared/epsilonkit-profiles/persisted-state-types'
 import {
   closeTestStores,
   createStore,
@@ -29,7 +29,7 @@ function bitbucketRepo(id: string, canonicalKey: string) {
 
 describe('migrateBitbucketSshProjectIds', () => {
   beforeEach(() => {
-    testState.dir = mkdtempSync(join(tmpdir(), 'orca-bitbucket-ssh-'))
+    testState.dir = mkdtempSync(join(tmpdir(), 'epsilonkit-bitbucket-ssh-'))
   })
 
   afterEach(async () => {

@@ -1,8 +1,8 @@
 import type { ExecutionHostId } from '../../../../shared/execution-host/execution-host'
-import type { OrcaHooks } from '../../../../shared/workspace-setup/orca-yaml-hook-types'
+import type { EpsilonKitHooks } from '../../../../shared/workspace-setup/epsilonkit-yaml-hook-types'
 import { resolveHookCommandSourcePolicy } from '../../../../shared/workspace-setup/hooks/hook-command-source-policy'
-import { getSetupTrustContent } from '../../../../shared/workspace-setup/hooks/orca-hook-setup-config'
-import type { OrcaHookTrustKind } from '../../../../shared/workspace-setup/hooks/orca-hook-trust-entries'
+import { getSetupTrustContent } from '../../../../shared/workspace-setup/hooks/epsilonkit-hook-setup-config'
+import type { EpsilonKitHookTrustKind } from '../../../../shared/workspace-setup/hooks/epsilonkit-hook-trust-entries'
 import type { SetupHooksCreateSource } from '../../../../shared/worktree/setup-hooks-create-source'
 import {
   checkRuntimeGroupHooks,
@@ -18,11 +18,11 @@ import { getVmRecipeTrustContent } from './vm-recipe-trust-content'
 export async function readHookScriptContentForApproval(args: {
   state: AppState
   repoId: string
-  scriptKind: OrcaHookTrustKind
+  scriptKind: EpsilonKitHookTrustKind
   inspectedHostId: ExecutionHostId
   groupId?: string
   createSource?: SetupHooksCreateSource
-  preinspectedHooks?: OrcaHooks | null
+  preinspectedHooks?: EpsilonKitHooks | null
   pairing?: { isCurrent: () => boolean }
 }): Promise<{ ok: true; scriptContent: string } | { ok: false; approval: HookTrustApproval }> {
   try {
@@ -49,7 +49,7 @@ export async function readHookScriptContentForApproval(args: {
     if (sourcePolicy === 'local-only') {
       return { ok: false, approval: RUN_ANY }
     }
-    let yamlHooks: OrcaHooks | null
+    let yamlHooks: EpsilonKitHooks | null
     if (args.preinspectedHooks !== undefined) {
       yamlHooks = args.preinspectedHooks
     } else {
@@ -61,7 +61,7 @@ export async function readHookScriptContentForApproval(args: {
       if ((args.pairing && !args.pairing.isCurrent()) || result.status === 'error') {
         return { ok: false, approval: skipHookApproval('inspection-failed') }
       }
-      yamlHooks = (result.hooks as OrcaHooks | null) ?? null
+      yamlHooks = (result.hooks as EpsilonKitHooks | null) ?? null
     }
     const scriptContent =
       args.scriptKind === 'setup'

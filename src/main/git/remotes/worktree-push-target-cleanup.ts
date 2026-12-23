@@ -179,8 +179,8 @@ function isBranchConfigSeparator(code: number): boolean {
   return code === 32 || (code >= 9 && code <= 13)
 }
 
-// Deferred materialization may omit store flags; read the repo-local Orca-created marker too.
-async function remoteHasOrcaProvenance(
+// Deferred materialization may omit store flags; read the repo-local EpsilonKit-created marker too.
+async function remoteHasEpsilonKitProvenance(
   execGit: GitRemoteExec,
   repoPath: string,
   remoteName: string
@@ -208,7 +208,7 @@ export async function cleanupUnusedWorktreePushTargetRemoteWithExec(
   }
   if (
     !target.remoteCreated &&
-    !(await remoteHasOrcaProvenance(execGit, repoPath, target.remoteName))
+    !(await remoteHasEpsilonKitProvenance(execGit, repoPath, target.remoteName))
   ) {
     return
   }

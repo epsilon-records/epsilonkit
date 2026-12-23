@@ -1,11 +1,11 @@
-import { OrcaRuntimeWithApplyLayout } from './terminal-layout-application'
+import { EpsilonKitRuntimeWithApplyLayout } from './terminal-layout-application'
 
 export type MobileSubscribeOptions = {
   intent?: 'user'
   presenceOwner?: AbortSignal
 }
 
-export abstract class OrcaRuntimeWithHandleMobileSubscribe extends OrcaRuntimeWithApplyLayout {
+export abstract class EpsilonKitRuntimeWithHandleMobileSubscribe extends EpsilonKitRuntimeWithApplyLayout {
   protected abstract handleMobileSubscribeInternal(
     ptyId: string,
     clientId: string,

@@ -189,11 +189,11 @@ export function createAgentStatusExtensionHarness(args: {
     },
     pid: args.pid ?? AGENT_STATUS_EXTENSION_SELF_PID,
     title: args.title ?? 'node',
-    argv: args.argv ?? ['node', '/usr/bin/orca']
+    argv: args.argv ?? ['node', '/usr/bin/eki']
   }
 
   const context: Record<string, unknown> & {
-    __orcaPiSubagents?: {
+    __epsilonkitPiSubagents?: {
       active: Set<string>
       nativeCandidates?: Set<string>
       details?: Map<string, unknown>
@@ -312,10 +312,10 @@ export function createAgentStatusExtensionHarness(args: {
       handlerLists = leadHandlerLists
       return (name, event) => childBus.emit(name, event)
     },
-    rosterActive: (key = 'active') => context.__orcaPiSubagents?.[key],
-    rosterDetails: () => context.__orcaPiSubagents?.details,
+    rosterActive: (key = 'active') => context.__epsilonkitPiSubagents?.[key],
+    rosterDetails: () => context.__epsilonkitPiSubagents?.details,
     rosterSizes: () => {
-      const roster = context.__orcaPiSubagents
+      const roster = context.__epsilonkitPiSubagents
       assert.isDefined(roster, 'Missing Pi roster')
       return [roster.active.size, roster.details?.size ?? 0, roster.exited?.size ?? 0]
     },

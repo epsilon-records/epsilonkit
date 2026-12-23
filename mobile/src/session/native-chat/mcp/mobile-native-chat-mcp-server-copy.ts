@@ -11,8 +11,8 @@ import type { Translate } from '../../../i18n/mobile-i18n'
 
 export function mobileMcpSourceLabel(source: string, t: Translate): string {
   switch (source) {
-    case 'orca':
-      return 'Orca'
+    case 'epsilonkit':
+      return 'EpsilonKit'
     case 'claudeai':
       return 'claude.ai'
     case 'project':
@@ -31,12 +31,12 @@ export function mobileMcpSourceLabel(source: string, t: Translate): string {
 }
 
 export function mobileMcpServerStatusLine(server: AgentSessionMcpServer, t: Translate): string {
-  // The chat keeps its launch copy of a server Orca changed until the next message restarts it.
-  if (server.orcaChange === 'removed') {
-    return t('chat.mcp.status.orcaRemoved', 'Removed: restarts on next message')
+  // The chat keeps its launch copy of a server EpsilonKit changed until the next message restarts it.
+  if (server.epsilonkitChange === 'removed') {
+    return t('chat.mcp.status.epsilonkitRemoved', 'Removed: restarts on next message')
   }
-  if (server.orcaChange === 'changed' && server.status !== 'connected') {
-    return t('chat.mcp.status.orcaChanged', 'Changed: restarts on next message')
+  if (server.epsilonkitChange === 'changed' && server.status !== 'connected') {
+    return t('chat.mcp.status.epsilonkitChanged', 'Changed: restarts on next message')
   }
   switch (server.status) {
     case 'connected':
@@ -49,12 +49,12 @@ export function mobileMcpServerStatusLine(server: AgentSessionMcpServer, t: Tran
     case 'pending':
       return t('chat.mcp.status.pending', 'Connecting…')
     case 'needs-auth':
-      // Orca signs in to its own servers, from its MCP servers page.
+      // EpsilonKit signs in to its own servers, from its MCP servers page.
       return server.canSignIn || server.source === ORCA_MCP_SOURCE
         ? t('chat.mcp.status.needsAuth', 'Needs sign-in')
         : t('chat.mcp.status.needsAuthAfterSend', 'Needs sign-in. Send a message to sign in here.')
     case 'failed':
-      // Orca's own check found it before the agent started, with the reason desktop gives.
+      // EpsilonKit's own check found it before the agent started, with the reason desktop gives.
       if (server.orca && !server.error) {
         return server.orca.url === null
           ? t('chat.mcp.status.commandNotFound', 'Command not found')

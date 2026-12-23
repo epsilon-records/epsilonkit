@@ -23,7 +23,7 @@ function resolvePackagedResourcesPackageJsonPath(): string | null {
   if (configuredResources && isAbsolute(configuredResources)) {
     return join(configuredResources, 'app.asar.unpacked', 'out', 'package.json')
   }
-  // Bundled AOT runtime lives at <resourcesDir>/runtime/bun-aot/orca-runtime[.exe].
+  // Bundled AOT runtime lives at <resourcesDir>/runtime/bun-aot/epsilonkit-runtime[.exe].
   const bunAotDir = dirname(process.execPath)
   const runtimeDir = dirname(bunAotDir)
   if (basename(bunAotDir) === 'bun-aot' && basename(runtimeDir) === 'runtime') {
@@ -32,7 +32,7 @@ function resolvePackagedResourcesPackageJsonPath(): string | null {
   return null
 }
 
-export function readOrcaCliVersion(runtimeDir = __dirname): string | null {
+export function readEpsilonKitCliVersion(runtimeDir = __dirname): string | null {
   const embeddedVersion =
     typeof __ORCA_CLI_VERSION__ === 'string' && __ORCA_CLI_VERSION__.length > 0
       ? __ORCA_CLI_VERSION__

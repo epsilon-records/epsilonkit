@@ -100,7 +100,7 @@ export class ClaudeAgentTeamsService {
       token,
       leaderPane,
       leaderHandle: args.leaderHandle,
-      sessionName: 'orca',
+      sessionName: 'epsilonkit',
       windowIndex: '0',
       tmuxValue,
       defaultShell:

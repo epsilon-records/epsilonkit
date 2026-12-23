@@ -1,4 +1,4 @@
-import '../../../../../shared/orca-profiles/constants'
+import '../../../../../shared/epsilonkit-profiles/constants'
 import { isBlankBrowserUrl } from '../../../../../shared/browser/browser-blank-page'
 import type {
   BrowserPage,

@@ -16,8 +16,8 @@ import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 const CHANNEL_REPOS = {
-  hourly: 'orca-hourly',
-  adhoc: 'orca-adhoc'
+  hourly: 'epsilonkit-hourly',
+  adhoc: 'epsilonkit-adhoc'
 }
 
 const CHANNEL_VERSION_ENV = {
@@ -79,7 +79,9 @@ export function collectDevChannelPackagingProblems({ channel, platform, config, 
       problems.push('forceCodeSigning must not be enabled on Linux dev builds.')
     }
     const expectedAppImageName =
-      env.ORCA_LINUX_ARM64_RELEASE === '1' ? 'orca-linux-arm64.${ext}' : 'orca-linux.${ext}'
+      env.ORCA_LINUX_ARM64_RELEASE === '1'
+        ? 'epsilonkit-linux-arm64.${ext}'
+        : 'epsilonkit-linux.${ext}'
     if (config.appImage?.artifactName !== expectedAppImageName) {
       problems.push(
         `appImage.artifactName is "${config.appImage?.artifactName}" but expected "${expectedAppImageName}".`

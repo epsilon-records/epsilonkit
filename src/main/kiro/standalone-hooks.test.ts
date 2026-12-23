@@ -20,7 +20,7 @@ describe('KiroHookService.getStatus on V3-only installs', () => {
   let home: string
 
   beforeEach(() => {
-    home = mkdtempSync(join(tmpdir(), 'orca-kiro-standalone-'))
+    home = mkdtempSync(join(tmpdir(), 'epsilonkit-kiro-standalone-'))
     homedirMock.mockReturnValue(home)
     vi.stubEnv('KIRO_HOME', join(home, '.kiro'))
   })

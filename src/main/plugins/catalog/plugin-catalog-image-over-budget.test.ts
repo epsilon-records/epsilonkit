@@ -41,7 +41,7 @@ const marketplace = pluginMarketplaceListingSchema.parse({
         commit: 'a'.repeat(40),
         contentHash: 'b'.repeat(64),
         execution: 'data',
-        minimumOrca: '1.0.0',
+        minimumEpsilonKit: '1.0.0',
         images: {
           cover: {
             path: `assets/p${index}/cover.png`,

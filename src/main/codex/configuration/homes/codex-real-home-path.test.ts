@@ -7,7 +7,7 @@ import {
 } from './codex-real-home-path'
 
 const originalCodexHome = process.env.CODEX_HOME
-const originalOrcaCodexHome = process.env.ORCA_CODEX_HOME
+const originalEpsilonKitCodexHome = process.env.ORCA_CODEX_HOME
 
 afterEach(() => {
   if (originalCodexHome === undefined) {
@@ -15,25 +15,25 @@ afterEach(() => {
   } else {
     process.env.CODEX_HOME = originalCodexHome
   }
-  if (originalOrcaCodexHome === undefined) {
+  if (originalEpsilonKitCodexHome === undefined) {
     delete process.env.ORCA_CODEX_HOME
   } else {
-    process.env.ORCA_CODEX_HOME = originalOrcaCodexHome
+    process.env.ORCA_CODEX_HOME = originalEpsilonKitCodexHome
   }
 })
 
 describe('Codex custom home override Windows env case sensitivity', () => {
-  const customHome = join(tmpdir(), 'orca-custom-codex-home')
+  const customHome = join(tmpdir(), 'epsilonkit-custom-codex-home')
 
   it('reads CODEX_HOME and ORCA_CODEX_HOME case-insensitively on win32', () => {
     expect(hasCustomCodexHomeOverride({ codex_home: customHome }, 'win32')).toBe(true)
     expect(
-      hasCustomCodexHomeOverride({ codex_home: customHome, orca_codex_home: customHome }, 'win32')
+      hasCustomCodexHomeOverride({ codex_home: customHome, epsilonkit_codex_home: customHome }, 'win32')
     ).toBe(false)
     expect(hasCustomCodexHomeOverride({ codex_home: customHome }, 'linux')).toBe(false)
     expect(
       hasCustomCodexHomeOverride(
-        { CODEX_HOME: customHome, orca_codex_home: customHome, ORCA_CODEX_HOME: undefined },
+        { CODEX_HOME: customHome, epsilonkit_codex_home: customHome, ORCA_CODEX_HOME: undefined },
         'win32'
       )
     ).toBe(true)

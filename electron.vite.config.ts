@@ -5,7 +5,7 @@ import { defineConfig, type UserConfig } from 'electron-vite'
 import { Features } from 'lightningcss'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
-import { createInheritedOrcaIdentityFirstGuardPlugin } from './config/build-plugins/inherited-orca-identity-banner'
+import { createInheritedEpsilonKitIdentityFirstGuardPlugin } from './config/build-plugins/inherited-epsilonkit-identity-banner'
 import { createMainCjsEntryShimPlugin } from './config/build-plugins/main-cjs-entry-shim'
 import { createMainChunkBudgetGuardPlugin } from './config/build-plugins/main-chunk-budget-guard'
 import { createMainChunkGrouping } from './config/build-plugins/main-chunk-groups'
@@ -40,20 +40,20 @@ import { resolveBuildSourceCommit } from './config/scripts/build-identity/build-
 
 // Official CI alone injects ORCA_BUILD_IDENTITY (stable|rc) and ORCA_POSTHOG_WRITE_KEY secrets; other builds substitute literal null.
 // Compile-time substitution gates telemetry at module load without runtime env fallback; declarations live in src/types/build-constants.d.ts.
-const orcaBuildIdentity = process.env.ORCA_BUILD_IDENTITY
+const epsilonkitBuildIdentity = process.env.ORCA_BUILD_IDENTITY
 const ORCA_BUILD_IDENTITY_LITERAL =
-  orcaBuildIdentity === 'stable' || orcaBuildIdentity === 'rc'
-    ? JSON.stringify(orcaBuildIdentity)
+  epsilonkitBuildIdentity === 'stable' || epsilonkitBuildIdentity === 'rc'
+    ? JSON.stringify(epsilonkitBuildIdentity)
     : 'null'
-const orcaPostHogWriteKey = process.env.ORCA_POSTHOG_WRITE_KEY
+const epsilonkitPostHogWriteKey = process.env.ORCA_POSTHOG_WRITE_KEY
 const ORCA_POSTHOG_WRITE_KEY_LITERAL =
-  typeof orcaPostHogWriteKey === 'string' && orcaPostHogWriteKey.length > 0
-    ? JSON.stringify(orcaPostHogWriteKey)
+  typeof epsilonkitPostHogWriteKey === 'string' && epsilonkitPostHogWriteKey.length > 0
+    ? JSON.stringify(epsilonkitPostHogWriteKey)
     : 'null'
-const orcaDiagnosticsTokenUrl = process.env.ORCA_DIAGNOSTICS_TOKEN_URL
+const epsilonkitDiagnosticsTokenUrl = process.env.ORCA_DIAGNOSTICS_TOKEN_URL
 const ORCA_DIAGNOSTICS_TOKEN_URL_LITERAL =
-  typeof orcaDiagnosticsTokenUrl === 'string' && orcaDiagnosticsTokenUrl.length > 0
-    ? JSON.stringify(orcaDiagnosticsTokenUrl)
+  typeof epsilonkitDiagnosticsTokenUrl === 'string' && epsilonkitDiagnosticsTokenUrl.length > 0
+    ? JSON.stringify(epsilonkitDiagnosticsTokenUrl)
     : 'null'
 
 const { darkBuildDefines }: { darkBuildDefines: () => Record<string, string> } = createRequire(
@@ -190,8 +190,8 @@ export const electronViteConfig: UserConfig = {
       // Hidden maps omit sourceMappingURL because packaging strips them; release CI uploads maps for crash decoding.
       sourcemap: 'hidden',
       // Local builds and PR fixtures skip hidden maps unless opted in; official releases always retain them.
-      ...(orcaBuildIdentity !== 'stable' &&
-      orcaBuildIdentity !== 'rc' &&
+      ...(epsilonkitBuildIdentity !== 'stable' &&
+      epsilonkitBuildIdentity !== 'rc' &&
       process.env.ORCA_MAIN_SOURCEMAPS !== '1'
         ? { sourcemap: false }
         : {}),
@@ -218,7 +218,7 @@ export const electronViteConfig: UserConfig = {
           mainChunkGrouping.plugin,
           createMainChunkBudgetGuardPlugin(),
           createPlainNodeEntryGuardPlugin(),
-          createInheritedOrcaIdentityFirstGuardPlugin(),
+          createInheritedEpsilonKitIdentityFirstGuardPlugin(),
           createMainCjsEntryShimPlugin(),
           createProcessHostDevRebuildPlugin(),
           createDarkBuildMarkerPlugin(),

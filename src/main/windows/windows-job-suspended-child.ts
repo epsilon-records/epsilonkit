@@ -31,7 +31,7 @@ export type SuspendedJobSpawn = {
   handleReleasedAtMs: () => number | null
 }
 
-// Variables libuv copies from Orca's own environment when a child's omits them.
+// Variables libuv copies from EpsilonKit's own environment when a child's omits them.
 const REQUIRED_ENV = [
   'HOMEDRIVE',
   'HOMEPATH',
@@ -238,7 +238,7 @@ export function spawnSuspendedChildInJob(
   job: unknown,
   spec: ProcessSpec,
   {
-    pipePrefix = `\\\\.\\pipe\\orca-agent-${process.pid}-${randomUUID()}`,
+    pipePrefix = `\\\\.\\pipe\\epsilonkit-agent-${process.pid}-${randomUUID()}`,
     requireNestedJob = false
   }: { pipePrefix?: string; requireNestedJob?: boolean } = {}
 ): SuspendedJobSpawn | null {

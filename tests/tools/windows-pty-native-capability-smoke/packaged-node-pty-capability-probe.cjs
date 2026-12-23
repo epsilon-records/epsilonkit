@@ -62,7 +62,7 @@ function buildGrandchildLaunch(channel, fixtureToken) {
   return {
     program: path.join(process.env.SystemRoot, 'System32', 'wscript.exe'),
     args: [
-      path.join(__dirname, 'real-orca-detached-launcher.vbs'),
+      path.join(__dirname, 'real-epsilonkit-detached-launcher.vbs'),
       process.execPath,
       __filename,
       '--grandchild-member',
@@ -75,7 +75,7 @@ function buildGrandchildLaunch(channel, fixtureToken) {
 
 // Prefer the public package extraResources stages; only packages that predate it ship the private out/ copy.
 function packagedProcessHostPath(resourcesDir) {
-  const packageDir = path.join(resourcesDir, 'node_modules', '@orca', 'process-host')
+  const packageDir = path.join(resourcesDir, 'node_modules', '@epsilonkit', 'process-host')
   if (existsSync(path.join(packageDir, 'package.json'))) {
     return packageDir
   }
@@ -267,7 +267,7 @@ async function exercise(resourcesDir, fixtureExecutable) {
   }
 
   const fixtureToken = randomBytes(32).toString('hex')
-  const channel = `\\\\.\\pipe\\orca-pty-native-capability-${fixtureToken}`
+  const channel = `\\\\.\\pipe\\epsilonkit-pty-native-capability-${fixtureToken}`
   const fixtures = createFixtureServer(channel, fixtureToken)
   stage('fixture-listen:start')
   await waitForBarrier(fixtures.listening, 'fixture server listen')

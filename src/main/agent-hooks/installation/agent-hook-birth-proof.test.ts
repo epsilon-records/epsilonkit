@@ -36,11 +36,11 @@ import {
 } from './agent-hook-birth-proof'
 import { reconcileStartupManagedAgentHooks } from './managed-agent-hook-startup'
 import {
-  desktopOrcaEntryTraceInput,
-  knownOrcaAccountRoots,
-  readOrcaRootTrace,
-  savedOrcaProfileMarkers
-} from './orca-root-trace'
+  desktopEpsilonKitEntryTraceInput,
+  knownEpsilonKitAccountRoots,
+  readEpsilonKitRootTrace,
+  savedEpsilonKitProfileMarkers
+} from './epsilonkit-root-trace'
 
 const hookDispatches = vi.hoisted(
   (): { enabled: boolean; agents?: readonly string[]; hermesHome?: string }[] => []
@@ -125,7 +125,7 @@ function createAsyncTestStore(
 ): Store {
   const noop = async () => {}
   return new Store({
-    dataFile: join(dir, 'orca-data.json'),
+    dataFile: join(dir, 'epsilonkit-data.json'),
     skipLayoutOwnerLoadRepairs: true,
     profileStateAuthority: {
       asynchronous: true,
@@ -184,7 +184,7 @@ const localFootprint =
     readLocalAgentHookFootprint({ homeDir, env, platform: 'linux', timeoutMs })
 
 function prove({ saved, readFootprint, ...options }: ProveInput) {
-  const store = createAsyncTestStore(makeTempDir('orca-birth-prove-'), saved ? '{}' : undefined)
+  const store = createAsyncTestStore(makeTempDir('epsilonkit-birth-prove-'), saved ? '{}' : undefined)
   let footprintReads = 0
   const proof = startProof(store, {
     waitMs: 50,
@@ -219,8 +219,8 @@ const hermesEnvPatch = (home: string, extra?: Record<string, string>): Partial<G
   agentDefaultEnv: { hermes: { HERMES_HOME: home, ...extra } }
 })
 
-it('records v3 waiting admission only when pristine across Orca roots and local agent folders', async () => {
-  const scope = makeTempDir('orca-birth-pristine-')
+it('records v3 waiting admission only when pristine across EpsilonKit roots and local agent folders', async () => {
+  const scope = makeTempDir('epsilonkit-birth-pristine-')
   const [home, userData] = [join(scope, 'home'), join(scope, 'user-data')]
   mkdirSync(home, { recursive: true })
   const env: NodeJS.ProcessEnv = {
@@ -228,9 +228,9 @@ it('records v3 waiting admission only when pristine across Orca roots and local 
     XDG_CONFIG_HOME: join(scope, 'xdg-config'),
     XDG_DATA_HOME: join(scope, 'xdg-data')
   }
-  const rootTrace = readOrcaRootTrace(
-    [userData, ...knownOrcaAccountRoots(home, env)],
-    savedOrcaProfileMarkers(userData),
+  const rootTrace = readEpsilonKitRootTrace(
+    [userData, ...knownEpsilonKitAccountRoots(home, env)],
+    savedEpsilonKitProfileMarkers(userData),
     true
   )
   const store = createAsyncTestStore(scope)
@@ -242,12 +242,12 @@ it('records v3 waiting admission only when pristine across Orca roots and local 
 })
 
 it('stays legacy and writes nothing when the local footprint reader finds an existing hook', async () => {
-  const scope = makeTempDir('orca-birth-hook-present-')
+  const scope = makeTempDir('epsilonkit-birth-hook-present-')
   const home = join(scope, 'home')
   mkdirSync(join(home, '.claude'), { recursive: true })
   writeFileSync(
     join(home, '.claude', 'settings.json'),
-    JSON.stringify({ hooks: { Stop: [{ hooks: [{ command: 'orca-agent-status stop' }] }] } })
+    JSON.stringify({ hooks: { Stop: [{ hooks: [{ command: 'epsilonkit-agent-status stop' }] }] } })
   )
   const store = createAsyncTestStore(scope)
   await startProof(store, { readFootprint: localFootprint(home) })
@@ -258,8 +258,8 @@ const noWaitCases: readonly (readonly [string, ProveInput])[] = [
   ['a saved profile', { saved: true }],
   ['a build with birth capture dormant', { active: false }],
   ['Electron serve mode', { isServeMode: true }],
-  ['an Orca folder that already has content', { rootTrace: 'present' }],
-  ['an Orca folder that cannot be read', { rootTrace: 'unknown' }]
+  ['an EpsilonKit folder that already has content', { rootTrace: 'present' }],
+  ['an EpsilonKit folder that cannot be read', { rootTrace: 'unknown' }]
 ]
 
 it.each(noWaitCases)('keeps %s on the default route without waiting or reading', (_name, input) => {
@@ -334,7 +334,7 @@ it('parses v3 admission phases, ignores old or malformed records, and strips v3 
 })
 
 it('flushes v3 admission before releasing held writers and rolls back on known, indeterminate, and finalized failures', async () => {
-  const dir = makeTempDir('orca-birth-durable-')
+  const dir = makeTempDir('epsilonkit-birth-durable-')
   expect(
     new Store({
       dataFile: join(dir, 'imported.json'),
@@ -409,7 +409,7 @@ it('flushes v3 admission before releasing held writers and rolls back on known, 
 })
 
 it('drops superseded hook directions held behind birth proof, preserves repairs, and honors committed vs vetoable quit', async () => {
-  const store = createAsyncTestStore(makeTempDir('orca-birth-settings-race-'))
+  const store = createAsyncTestStore(makeTempDir('epsilonkit-birth-settings-race-'))
   const { proof, release } = holdProof(store)
   await applyUpdate(store, { uiLanguage: 'de' })
   expect(hookDispatches).toEqual([])
@@ -456,7 +456,7 @@ it('drops superseded hook directions held behind birth proof, preserves repairs,
 })
 
 it('keeps and coalesces held Hermes plugin repairs across IPC and runtime settings updates', async () => {
-  const dir = makeTempDir('orca-birth-hermes-env-')
+  const dir = makeTempDir('epsilonkit-birth-hermes-env-')
   const store = createAsyncTestStore(dir)
   const [homeB, homeC] = [join(dir, 'hermes-b'), join(dir, 'hermes-c')]
 
@@ -478,7 +478,7 @@ it('keeps and coalesces held Hermes plugin repairs across IPC and runtime settin
 })
 
 it('repairs a queued durable Hermes home change after the held repair dispatched', async () => {
-  const dir = makeTempDir('orca-birth-queued-')
+  const dir = makeTempDir('epsilonkit-birth-queued-')
   const gate = gateFirstWrite()
   const store = createAsyncTestStore(dir, undefined, gate.writeDomains)
   const controller = new RuntimeClientSettingsController(store)
@@ -536,7 +536,7 @@ it('parses login-shell printenv results and requires the completion marker while
 it.skipIf(process.platform === 'win32')(
   'executes printenv under a pipefail login shell, rejects failed startup, preserves explicit homes, and never mutates env after timeout',
   async () => {
-    const dir = makeTempDir('orca-birth-shell-')
+    const dir = makeTempDir('epsilonkit-birth-shell-')
     const shell = join(dir, 'shell')
     const stubShell = (body: string) => {
       writeFileSync(shell, body, { mode: 0o755 })
@@ -570,22 +570,22 @@ it.skipIf(process.platform === 'win32')(
   }
 )
 
-it('treats every Orca data root, inherited custom root, SQLite-only entry, and saved-profile marker as a trace', () => {
-  const base = makeTempDir('orca-root-traces-')
+it('treats every EpsilonKit data root, inherited custom root, SQLite-only entry, and saved-profile marker as a trace', () => {
+  const base = makeTempDir('epsilonkit-root-traces-')
   const traceFiles = [
-    'user-data/orca-profile-index.json',
-    'user-data/orca-profile-index.json.bak',
-    'user-data/orca-data.json',
-    'user-data/orca-profile-state.sqlite',
+    'user-data/epsilonkit-profile-index.json',
+    'user-data/epsilonkit-profile-index.json.bak',
+    'user-data/epsilonkit-data.json',
+    'user-data/epsilonkit-profile-state.sqlite',
     'home/.orca/marker',
     'home/.orca-remote/marker',
     'home/.config/orca/x',
     'home/.local/share/Orca/x',
     'home/Library/Application Support/orca-dev/x',
-    'xdg-cfg/orca-dev-wt/x',
-    'xdg-data/orca/x',
-    'custom-A/orca-profile-index.json',
-    'custom-legacy/orca-profile-index.json'
+    'xdg-cfg/eki-dev-wt/x',
+    'xdg-data/epsilonkit/x',
+    'custom-A/epsilonkit-profile-index.json',
+    'custom-legacy/epsilonkit-profile-index.json'
   ]
   const env = {
     XDG_CONFIG_HOME: join(base, 'xdg-cfg'),
@@ -594,39 +594,39 @@ it('treats every Orca data root, inherited custom root, SQLite-only entry, and s
     ORCA_USER_DATA: join(base, 'custom-legacy')
   }
   const userData = join(base, 'user-data')
-  const roots = [userData, ...knownOrcaAccountRoots(join(base, 'home'), env)]
-  const markers = savedOrcaProfileMarkers(userData)
+  const roots = [userData, ...knownEpsilonKitAccountRoots(join(base, 'home'), env)]
+  const markers = savedEpsilonKitProfileMarkers(userData)
   for (const file of traceFiles) {
     mkdirSync(join(base, dirname(file)), { recursive: true })
   }
-  expect(readOrcaRootTrace(roots, markers, true)).toBe('absent')
+  expect(readEpsilonKitRootTrace(roots, markers, true)).toBe('absent')
   for (const relPath of traceFiles) {
     const file = join(base, relPath)
     writeFileSync(file, '')
-    expect(readOrcaRootTrace(roots, markers, true), relPath).toBe('present')
+    expect(readEpsilonKitRootTrace(roots, markers, true), relPath).toBe('present')
     rmSync(file)
   }
 
   const appData = join(base, 'override', 'app-data')
-  const [overrideRoots, overrideMarkers] = desktopOrcaEntryTraceInput(
-    { getPath: () => appData, getName: () => 'OrcaCustom' },
+  const [overrideRoots, overrideMarkers] = desktopEpsilonKitEntryTraceInput(
+    { getPath: () => appData, getName: () => 'EpsilonKitCustom' },
     join(base, 'override', 'custom'),
     join(base, 'override', 'home'),
     {}
   )
-  expect(readOrcaRootTrace(overrideRoots, overrideMarkers, true)).toBe('absent')
-  mkdirSync(join(appData, 'OrcaCustom'), { recursive: true })
-  writeFileSync(join(appData, 'OrcaCustom', 'marker'), '')
-  expect(readOrcaRootTrace(overrideRoots, overrideMarkers, true)).toBe('present')
+  expect(readEpsilonKitRootTrace(overrideRoots, overrideMarkers, true)).toBe('absent')
+  mkdirSync(join(appData, 'EpsilonKitCustom'), { recursive: true })
+  writeFileSync(join(appData, 'EpsilonKitCustom', 'marker'), '')
+  expect(readEpsilonKitRootTrace(overrideRoots, overrideMarkers, true)).toBe('present')
 
   const [winHome, winAppData] = [join(base, 'win', 'user'), join(base, 'win', 'appdata')]
-  const winRoots = knownOrcaAccountRoots(
+  const winRoots = knownEpsilonKitAccountRoots(
     winHome,
     { APPDATA: winAppData, USERPROFILE: winHome },
     [winAppData],
     'win32'
   )
-  expect(readOrcaRootTrace(winRoots, [], false)).toBe('absent')
-  mkdirSync(join(winHome, 'AppData', 'Roaming', 'orca'), { recursive: true })
-  expect(readOrcaRootTrace(winRoots, [], false)).toBe('present')
+  expect(readEpsilonKitRootTrace(winRoots, [], false)).toBe('absent')
+  mkdirSync(join(winHome, 'AppData', 'Roaming', 'epsilonkit'), { recursive: true })
+  expect(readEpsilonKitRootTrace(winRoots, [], false)).toBe('present')
 })

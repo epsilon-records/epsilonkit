@@ -14,11 +14,11 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterAll, afterEach, beforeAll, expect, it, vi } from 'vitest'
 import { installFakeAppEnvironment } from '../../../config/scripts/test-runtime/environment/vitest-host-ports-setup'
-import { getDefaultWorkspaceSession } from '../../shared/orca-profiles/constants'
-import { profileStateDatabaseFile } from '../../shared/orca-profiles/profile-state-storage-paths'
-import { getOrcaProfileDataFile } from '../orca-profiles/profile-storage-paths'
+import { getDefaultWorkspaceSession } from '../../shared/epsilonkit-profiles/constants'
+import { profileStateDatabaseFile } from '../../shared/epsilonkit-profiles/profile-state-storage-paths'
+import { getEpsilonKitProfileDataFile } from '../epsilonkit-profiles/profile-storage-paths'
 import { createInitialHomeProject } from './loading-store/profile-loading/initial-home-workspace'
-import { initializeNewOrcaProfileState } from '../orca-profiles/storage/new-profile-state'
+import { initializeNewEpsilonKitProfileState } from '../epsilonkit-profiles/storage/new-profile-state'
 import { sanitizeRendererSettingsUpdate } from '../ipc/settings/renderer-settings-update'
 import { experimentCohortProps } from '../telemetry/experiment-cohort-props'
 import { commonPropsSchema, validate } from '../telemetry/validator'
@@ -48,7 +48,7 @@ vi.mock('node:crypto', async (importOriginal) => ({
 }))
 
 beforeAll(async () => {
-  bundleRoot = mkdtempSync(join(tmpdir(), 'orca-onboarding-writer-'))
+  bundleRoot = mkdtempSync(join(tmpdir(), 'epsilonkit-onboarding-writer-'))
   workerPath = join(bundleRoot, 'profile-state-writer-worker-entry.cjs')
   await build({
     entryPoints: ['src/main/persistence/profile-state/writer/profile-state-writer-worker-entry.ts'],
@@ -73,14 +73,14 @@ afterEach(async () => {
 afterAll(() => rmSync(bundleRoot, { recursive: true, force: true }))
 
 function profile(): ProfileStateStartupAuthorityOptions {
-  const userDataPath = mkdtempSync(join(tmpdir(), 'orca-onboarding-cohort-'))
+  const userDataPath = mkdtempSync(join(tmpdir(), 'epsilonkit-onboarding-cohort-'))
   roots.add(userDataPath)
   installFakeAppEnvironment({ getPath: () => userDataPath })
   initDataPath()
   return {
     userDataPath,
     profileId: 'onboarding-cohort',
-    dataFile: join(userDataPath, 'orca-data.json'),
+    dataFile: join(userDataPath, 'epsilonkit-data.json'),
     databaseFile: profileStateDatabaseFile(userDataPath),
     runtime: 'desktop',
     storageAuthority: 'desktop',
@@ -110,7 +110,7 @@ it('leaves a fresh chat desktop empty for the composer while retaining terminal 
 
 it('reserves a new Home without adopting existing files or reseeding on restart', async () => {
   const options = { ...profile(), initializeHomeWorkspace: true }
-  const projects = join(dirname(options.dataFile), 'orca', 'projects')
+  const projects = join(dirname(options.dataFile), 'epsilonkit', 'projects')
   mkdirSync(join(projects, 'Home'), { recursive: true })
   writeFileSync(join(projects, 'Home', 'private.txt'), 'existing')
   const fresh = await start(options)
@@ -127,7 +127,7 @@ it('reserves a new Home without adopting existing files or reseeding on restart'
 
 it('reuses the Home a launch reserved before it died without saving', async () => {
   const options = { ...profile(), initializeHomeWorkspace: true }
-  const projects = join(dirname(options.dataFile), 'orca', 'projects')
+  const projects = join(dirname(options.dataFile), 'epsilonkit', 'projects')
   const reservation = `${options.databaseFile}.initial-home`
   const first = await createInitialHomeProject(reservation)
   expect(first?.path).toBe(join(projects, 'Home'))
@@ -157,26 +157,26 @@ it('keeps a fresh workspace outside a redirected projects directory', async () =
   const home = dirname(options.dataFile)
   const target = join(home, 'elsewhere')
   mkdirSync(target)
-  mkdirSync(join(home, 'orca'))
-  symlinkSync(target, join(home, 'orca', 'projects'), 'junction')
-  mkdirSync(join(home, 'Orca Home'))
+  mkdirSync(join(home, 'epsilonkit'))
+  symlinkSync(target, join(home, 'epsilonkit', 'projects'), 'junction')
+  mkdirSync(join(home, 'EpsilonKit Home'))
 
   const fresh = await start(options)
-  const path = join(home, 'Orca Home 2')
+  const path = join(home, 'EpsilonKit Home 2')
   expect(fresh.getRepos()[0]).toMatchObject({ kind: 'folder', path })
   expect(readdirSync(path)).toEqual([])
   expect(readdirSync(target)).toEqual([])
 })
 
-it('does not create projects inside an existing Orca checkout', async () => {
+it('does not create projects inside an existing EpsilonKit checkout', async () => {
   const options = { ...profile(), initializeHomeWorkspace: true }
   const home = dirname(options.dataFile)
-  const checkout = join(home, 'orca')
+  const checkout = join(home, 'epsilonkit')
   mkdirSync(checkout)
-  writeFileSync(join(checkout, '.git'), 'gitdir: ../main/.git/worktrees/orca')
+  writeFileSync(join(checkout, '.git'), 'gitdir: ../main/.git/worktrees/epsilonkit')
 
   const fresh = await start(options)
-  expect(fresh.getRepos()[0]?.path).toBe(join(home, 'Orca Home'))
+  expect(fresh.getRepos()[0]?.path).toBe(join(home, 'EpsilonKit Home'))
   expect(readdirSync(checkout)).toEqual(['.git'])
 })
 
@@ -209,8 +209,8 @@ it('preserves the original home folder and active workspace through migration an
     expect(store.getSettings().workspaceDir).toBe(join(home, 'custom'))
     await close(store)
   }
-  expect(existsSync(join(home, 'orca'))).toBe(false)
-  expect(existsSync(join(home, 'Orca Home'))).toBe(false)
+  expect(existsSync(join(home, 'epsilonkit'))).toBe(false)
+  expect(existsSync(join(home, 'EpsilonKit Home'))).toBe(false)
 })
 
 it('leaves a saved empty profile empty without creating a Home directory', async () => {
@@ -218,7 +218,7 @@ it('leaves a saved empty profile empty without creating a Home directory', async
   await close(await start(options))
   const reopened = await start({ ...options, initializeHomeWorkspace: true })
   expect(reopened.getRepos()).toEqual([])
-  expect(existsSync(join(dirname(options.dataFile), 'orca'))).toBe(false)
+  expect(existsSync(join(dirname(options.dataFile), 'epsilonkit'))).toBe(false)
 })
 
 it('enrolls once with a forced background E2E identity and inherits both across profiles', async () => {
@@ -236,8 +236,8 @@ it('enrolls once with a forced background E2E identity and inherits both across 
   await close(reopened)
 
   const root = dirname(options.dataFile)
-  await initializeNewOrcaProfileState('secondary', first, root)
-  const inherited = readPersistedState(getOrcaProfileDataFile('secondary', root), 'secondary')
+  await initializeNewEpsilonKitProfileState('secondary', first, root)
+  const inherited = readPersistedState(getEpsilonKitProfileDataFile('secondary', root), 'secondary')
   expect(inherited.settings.telemetry).toMatchObject({
     installId: first?.installId,
     onboardingAgentSurfaceCohort: 'treatment'
@@ -288,7 +288,7 @@ it('commits an ordinary renderer setting with the original telemetry identity an
   expect(settings.telemetry).toEqual(original)
 })
 
-it.each(['cli', 'orcad', 'serve', 'legacy JSON', 'legacy JSON recovery'])(
+it.each(['cli', 'ekid', 'serve', 'legacy JSON', 'legacy JSON recovery'])(
   'leaves %s first profiles unassigned on interactive startup',
   async (firstWriter) => {
     const options = profile()
@@ -307,7 +307,7 @@ it.each(['cli', 'orcad', 'serve', 'legacy JSON', 'legacy JSON recovery'])(
     } else {
       const first = await start({
         ...options,
-        runtime: firstWriter === 'orcad' ? 'orcad' : 'desktop',
+        runtime: firstWriter === 'ekid' ? 'ekid' : 'desktop',
         storageAuthority: 'runtime'
       })
       expect(first.getSettings().telemetry?.onboardingAgentSurfaceCohort).toBeUndefined()
@@ -374,7 +374,7 @@ it('validates the arm as common metadata and keeps outcome payload schemas intac
     platform: 'darwin',
     arch: 'arm64',
     os_release: 'test',
-    orca_channel: 'rc'
+    epsilonkit_channel: 'rc'
   }
   for (const arm of ['control', 'treatment', undefined, 'invalid']) {
     const telemetry = { ...original }

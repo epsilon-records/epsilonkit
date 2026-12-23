@@ -33,7 +33,7 @@ async function commitFile(name: string, content: string, message: string): Promi
 }
 
 beforeEach(async () => {
-  scratchDir = await mkdtemp(join(tmpdir(), 'orca-commit-actions-'))
+  scratchDir = await mkdtemp(join(tmpdir(), 'epsilonkit-commit-actions-'))
   repoPath = join(scratchDir, 'repo')
   await mkdir(repoPath, { recursive: true })
   await git(['init', '-q'])

@@ -218,7 +218,7 @@ export function installAppImageMountExit(): Promise<void> {
         sessionId !== null &&
         pid !== process.pid &&
         executable?.startsWith(`${runtimeRoot}/`) &&
-        // Detached processes Orca keeps past quit (daemon, provider supervisors) run in their own session.
+        // Detached processes EpsilonKit keeps past quit (daemon, provider supervisors) run in their own session.
         readSessionIdSync(pid) === sessionId
       ) {
         helpers.push(`${pid}=${executable}`)
@@ -235,7 +235,7 @@ export function installAppImageMountExit(): Promise<void> {
       const shArgs = [
         '-c',
         script,
-        'orca-appimage-mount-keepalive',
+        'epsilonkit-appimage-mount-keepalive',
         String(HELPER_EXIT_DEADLINE_TICKS),
         ...helpers
       ]

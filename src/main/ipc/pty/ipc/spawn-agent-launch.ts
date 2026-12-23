@@ -1,14 +1,14 @@
 import { randomUUID } from 'node:crypto'
 import { agentLaunchTokenFor } from '../../../agent-launch/agent-launch-token'
 import { beginPaneAgentLaunch } from '../../../agent-launch/pane-agent-launch-lifecycle'
-import type { OrcaRuntimeService } from '../../../runtime/orca-runtime'
+import type { EpsilonKitRuntimeService } from '../../../runtime/epsilonkit-runtime'
 import { resolveEarlyPaneKey } from './spawn-begin'
 import type { PtyIpcSpawnState } from './spawn-state'
 import type { PtySpawnIpcArgs } from './spawn-types'
 
 function withPlannedLaunch(
   args: PtySpawnIpcArgs,
-  planned: Awaited<ReturnType<OrcaRuntimeService['planAgentPaneLaunch']>>
+  planned: Awaited<ReturnType<EpsilonKitRuntimeService['planAgentPaneLaunch']>>
 ): PtySpawnIpcArgs {
   const {
     agentLaunch: _launch,

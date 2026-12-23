@@ -14,7 +14,7 @@ const trackedSwitches = [
   'showPluginsButton',
   'showSkillsButton',
   'showArtifactsButton',
-  'deleteOrcaChatsWithWorkspace',
+  'deleteEpsilonKitChatsWithWorkspace',
   'deleteAgentTranscriptsWithWorkspace'
 ] as const satisfies readonly (keyof GlobalSettings)[]
 export type SwitchWrites = Partial<Record<(typeof trackedSwitches)[number], number>>
@@ -23,7 +23,7 @@ export type SwitchWrites = Partial<Record<(typeof trackedSwitches)[number], numb
 export function recordSwitchWrites(writes: SwitchWrites, updates: Partial<GlobalSettings>): void {
   for (const key of trackedSwitches) {
     const legacyHistoryWrite =
-      (key === 'deleteOrcaChatsWithWorkspace' || key === 'deleteAgentTranscriptsWithWorkspace') &&
+      (key === 'deleteEpsilonKitChatsWithWorkspace' || key === 'deleteAgentTranscriptsWithWorkspace') &&
       'deleteChatHistoryWithWorkspace' in updates
     if (key in updates || legacyHistoryWrite) {
       writes[key] = (writes[key] ?? 0) + 1
@@ -76,7 +76,7 @@ export function createSettingsFlushRollback(
       // A concurrent settings write can change either part during the disk wait.
       restoredSettings.deleteChatHistoryWithWorkspace = chatHistoryDeletionUpdates(
         restoredSettings,
-        { deleteOrcaChatsWithWorkspace: restoredSettings.deleteOrcaChatsWithWorkspace }
+        { deleteEpsilonKitChatsWithWorkspace: restoredSettings.deleteEpsilonKitChatsWithWorkspace }
       ).deleteChatHistoryWithWorkspace
     }
     if (

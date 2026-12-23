@@ -35,7 +35,7 @@ function listedPlugin(
         commit: 'a'.repeat(40),
         contentHash: 'b'.repeat(64),
         execution: 'data',
-        minimumOrca: '1.0.0',
+        minimumEpsilonKit: '1.0.0',
         images
       }
     ]
@@ -48,7 +48,7 @@ async function addCatalogWithTimeout(input: {
   files: Record<string, Buffer | string>
   timeoutPath: string
 }) {
-  const rootDir = await mkdtemp(join(tmpdir(), 'orca-catalog-timeout-'))
+  const rootDir = await mkdtemp(join(tmpdir(), 'epsilonkit-catalog-timeout-'))
   const repoDir = join(rootDir, 'repo')
   const pluginsDataDir = join(rootDir, 'data')
   const imageCache = new PluginImageCache(join(pluginsDataDir, 'image-cache'))
@@ -57,7 +57,7 @@ async function addCatalogWithTimeout(input: {
   const catalog = { catalogVersion: 2, name: 'Acme', owner: 'acme', plugins: input.plugins }
   try {
     await mkdir(repoDir, { recursive: true })
-    await writeFile(join(repoDir, 'orca-catalog.json'), JSON.stringify(catalog))
+    await writeFile(join(repoDir, 'epsilonkit-catalog.json'), JSON.stringify(catalog))
     await Promise.all(
       Object.entries(input.files).map(([path, content]) => writeFile(join(repoDir, path), content))
     )

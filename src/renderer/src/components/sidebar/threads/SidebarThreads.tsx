@@ -71,7 +71,7 @@ export default function SidebarThreads({
   const t = useTranslate()
   const savedHeight = useAppStoreKey('sidebarThreadsHeight')
   const folded = useAppStoreKey('collapsedGroups', (groups) => groups.has(FOLD_KEY))
-  const profile = useAppStoreKey('activeOrcaProfileId')
+  const profile = useAppStoreKey('activeEpsilonKitProfileId')
   const { allThreads, storeData } = useAllAgentPaneThreads({ inbox: true })
   const listRef = useRef<HTMLDivElement>(null)
   const front = useAppStoreFieldsWhen(

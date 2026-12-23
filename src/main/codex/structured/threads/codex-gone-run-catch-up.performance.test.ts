@@ -87,7 +87,7 @@ function rolloutHomes() {
 
 // Keep thousands of real Windows file creations outside the recovery operation's deadline.
 beforeAll(() => {
-  temp = fs.realpathSync.native(fs.mkdtempSync(join(tmpdir(), 'orca-codex-gone-perf-')))
+  temp = fs.realpathSync.native(fs.mkdtempSync(join(tmpdir(), 'epsilonkit-codex-gone-perf-')))
   const [launched, selected, managed, system] = rolloutHomes()
   for (const home of [launched, selected, managed, system]) {
     fs.mkdirSync(join(home, 'sessions', '2023', '11', '14'), { recursive: true })
@@ -178,7 +178,7 @@ it('recovers ten roots with indexed reads and zero directory listings across 5,0
     )
     const appendTurn = (turnId: string, helper = false) =>
       session.journal.appendItem(
-        { provider: 'orca', clientMessageId: turnId },
+        { provider: 'epsilonkit', clientMessageId: turnId },
         { kind: 'turn', turnId, state: 'running', startedAt: NOW + Number(helper) },
         {
           fence: 1,
@@ -253,7 +253,7 @@ it('recovers ten roots with indexed reads and zero directory listings across 5,0
     .mockImplementation((codexHomePath, _env, threadId) =>
       client.readCodexGoneRunRollout({ codexHomePath, sqliteHomeEnv: null, threadId })
     )
-  using _managed = vi.spyOn(homes, 'resolveOrcaManagedCodexHomePath').mockReturnValue(managed)
+  using _managed = vi.spyOn(homes, 'resolveEpsilonKitManagedCodexHomePath').mockReturnValue(managed)
   using _system = vi.spyOn(homes, 'getSystemCodexHomePath').mockReturnValue(system)
   const listingCount = () => listings.reduce((sum, spy) => sum + spy.mock.calls.length, 0)
   const seeks = () =>

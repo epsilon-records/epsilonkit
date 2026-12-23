@@ -1,9 +1,9 @@
 import { useRef, useState, type Dispatch, type SetStateAction } from 'react'
 import { translate } from '../../../i18n/mobile-i18n'
 import type { CreatedWorkspaceWarning } from '../../../host-new-worktree-session-route'
-import type { PersistedTrustedOrcaHooks } from '../../../../../src/shared/workspace-setup/orca-yaml-hook-types'
+import type { PersistedTrustedEpsilonKitHooks } from '../../../../../src/shared/workspace-setup/epsilonkit-yaml-hook-types'
 import type { SetupDecision } from '../../../../../src/shared/worktree/create-types'
-import type { OrcaHookTrustPrompt } from '../../../components/hook-trust/OrcaHookTrustDrawer'
+import type { EpsilonKitHookTrustPrompt } from '../../../components/hook-trust/EpsilonKitHookTrustDrawer'
 import type { RpcClient } from '../../../transport/rpc/rpc-client-contract'
 import { isSameMobileWorkspaceRepo } from '../../../worktree/repositories/new-workspace-dialog-repo-selection'
 import type { MobileComposerCreateSelection } from '../../source-selection/mobile-composer-source-types'
@@ -26,7 +26,7 @@ export type CreateOptions = {
 
 export type CreatedWorkspace = { worktreeId: string; name: string; warning?: string }
 
-export type SheetSetupTrustPrompt = OrcaHookTrustPrompt & {
+export type SheetSetupTrustPrompt = EpsilonKitHookTrustPrompt & {
   selection?: MobileComposerCreateSelection
   /** The workspace exists; only its skipped setup is under review. */
   created?: CreatedWorkspace
@@ -36,8 +36,8 @@ export function useNewWorkspaceSetupTrust(args: {
   client: RpcClient | null
   selectedRepo: MobileWorkspaceRepo | null
   repos: readonly { id: string }[]
-  trustedOrcaHooks: PersistedTrustedOrcaHooks
-  setTrustedOrcaHooks: (trust: PersistedTrustedOrcaHooks) => void
+  trustedEpsilonKitHooks: PersistedTrustedEpsilonKitHooks
+  setTrustedEpsilonKitHooks: (trust: PersistedTrustedEpsilonKitHooks) => void
   transitionDrawer: (view: Exclude<NewWorktreeDrawerView, 'transition'>) => void
   setError: Dispatch<SetStateAction<string>>
   createInFlight: () => boolean
@@ -81,13 +81,13 @@ export function useNewWorkspaceSetupTrust(args: {
     try {
       const nextTrust = await persistSetupHookTrustApproval({
         client,
-        trust: args.trustedOrcaHooks,
+        trust: args.trustedEpsilonKitHooks,
         repos: args.repos,
         repoId: prompt.repoId,
         contentHash: prompt.contentHash,
         alwaysTrust
       })
-      args.setTrustedOrcaHooks(nextTrust)
+      args.setTrustedEpsilonKitHooks(nextTrust)
       setPending(null)
       if (prompt.created) {
         const notice = await runReviewedCreatedSetup(

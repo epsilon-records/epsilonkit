@@ -69,7 +69,7 @@ describe('a WSL terminal’s guest wrapper in Codex overrides', () => {
   it('passes through the POSIX shell a WSL distro runs as literal strings', () => {
     const wrapper = mcpEnvWrapperCommand(
       {
-        launcher: '/mnt/c/Users/A B/orca-ide',
+        launcher: '/mnt/c/Users/A B/epsilonkit-ide',
         id: 'id-pg-000001',
         agent: 'codex',
         workspaceId: null
@@ -84,11 +84,11 @@ describe('a WSL terminal’s guest wrapper in Codex overrides', () => {
   })
 })
 
-describe('a WSL server that runs the guest’s orca under Codex', () => {
+describe('a WSL server that runs the guest’s epsilonkit under Codex', () => {
   it('passes on the interop variables Codex would otherwise leave out', () => {
     const connect = {
       name: 'linear',
-      command: '/mnt/c/Users/A/orca-ide',
+      command: '/mnt/c/Users/A/epsilonkit-ide',
       args: ['mcp', 'connect', 'id-linear-01', '--agent', 'codex']
     }
     const plain = { name: 'fs', command: 'npx', args: ['fs-mcp'] }

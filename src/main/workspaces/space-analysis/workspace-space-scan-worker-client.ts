@@ -31,7 +31,7 @@ function workerEntryPath(): string {
 }
 
 function spawnScanWorker(path: string): HostedWorkerThread {
-  return spawnHeavyWorker(path, { name: 'orca-workspace-space-scan' })
+  return spawnHeavyWorker(path, { name: 'epsilonkit-workspace-space-scan' })
 }
 
 function createInteractiveWorker(): HostedWorkerThread {

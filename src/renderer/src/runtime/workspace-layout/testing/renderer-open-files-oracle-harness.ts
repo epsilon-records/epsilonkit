@@ -43,8 +43,8 @@ export function failRendererLayoutCacheOracle(
   const message = formatOracleMismatch(check, context, diffs)
   console.error(message)
   if (typeof window !== 'undefined') {
-    window.__orcaLayoutCacheOracleErrors ??= []
-    window.__orcaLayoutCacheOracleErrors.push(message)
+    window.__epsilonkitLayoutCacheOracleErrors ??= []
+    window.__epsilonkitLayoutCacheOracleErrors.push(message)
   }
   throw new LayoutCacheOracleError(message)
 }

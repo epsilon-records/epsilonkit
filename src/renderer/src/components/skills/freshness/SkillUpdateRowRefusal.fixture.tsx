@@ -49,9 +49,9 @@ const refused = (
   ...fields
 })
 
-const LONG = 'orca-cli-orchestration-and-worktree-handoff'
+const LONG = 'eki-cli-orchestration-and-worktree-handoff'
 const REVIEW_BACKUP =
-  '/Users/sam/.agents/.orca-skill-backups/orca-review-2026-11-24T10-00-00-000Z-1'
+  '/Users/sam/.agents/.orca-skill-backups/epsilonkit-review-2026-11-24T10-00-00-000Z-1'
 const FORMER_ROOT_COPY = `/Users/sam/.gemini/skills/.${LONG}.orca-old-0c6e2f19-91aa-4d0b-8f3e-5a2b7c9d1e44`
 const linked = (name: string): BundledSkillOpOutcome => ({
   path: `/Users/sam/.claude/skills/${name}`,
@@ -59,7 +59,7 @@ const linked = (name: string): BundledSkillOpOutcome => ({
   status: 'done'
 })
 
-const NARROW_ROWS: ReadonlySet<string> = new Set(['orca-cli', 'electron', 'orca-review', LONG])
+const NARROW_ROWS: ReadonlySet<string> = new Set(['eki-cli', 'electron', 'epsilonkit-review', LONG])
 
 function Rows({
   backup,
@@ -71,10 +71,10 @@ function Rows({
   const show = (name: string): boolean => !only || only.has(name)
   return (
     <div className="bg-background px-4">
-      {show('orca-cli') &&
+      {show('eki-cli') &&
         row(
-          'orca-cli',
-          [refused('orca-cli', 'in-place', '/Volumes/Work/project/.agents/skills/orca-cli')],
+          'eki-cli',
+          [refused('eki-cli', 'in-place', '/Volumes/Work/project/.agents/skills/eki-cli')],
           backup
         )}
       {show('orchestration') &&
@@ -86,23 +86,23 @@ function Rows({
           ],
           backup
         )}
-      {show('orca-linear') &&
+      {show('epsilonkit-linear') &&
         row(
-          'orca-linear',
+          'epsilonkit-linear',
           [
-            refused('orca-linear', 'leftover', `${SKILLS}/.orca-linear.orca-old-3f2a9c1e`, {
+            refused('epsilonkit-linear', 'leftover', `${SKILLS}/.orca-linear.orca-old-3f2a9c1e`, {
               kind: 'keep',
               currentConfirmed: true
             }),
-            linked('orca-linear')
+            linked('epsilonkit-linear')
           ],
           backup
         )}
-      {show('orca-plan') &&
+      {show('epsilonkit-plan') &&
         row(
-          'orca-plan',
+          'epsilonkit-plan',
           [
-            refused('orca-plan', 'moved-aside', `${SKILLS}/.orca-planner.orca-old-5c09b7d2`, {
+            refused('epsilonkit-plan', 'moved-aside', `${SKILLS}/.orca-planner.orca-old-5c09b7d2`, {
               kind: 'keep',
               currentConfirmed: true
             })
@@ -137,11 +137,11 @@ function Rows({
           ],
           backup
         )}
-      {show('orca-review') &&
+      {show('epsilonkit-review') &&
         row(
-          'orca-review',
+          'epsilonkit-review',
           [
-            refused('orca-review', 'moved-aside', `${SKILLS}/.orca-review.orca-old-2e8f`, {
+            refused('epsilonkit-review', 'moved-aside', `${SKILLS}/.orca-review.orca-old-2e8f`, {
               kind: 'update',
               contentApplied: true,
               backupPath: REVIEW_BACKUP,

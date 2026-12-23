@@ -14,9 +14,9 @@ import type {
 } from './structured-sessions/runtime-legacy-worker-terminal-recovery-types'
 import { getLatestPtyTitle } from '../../workspaces/process-listing/runtime-worktree-status-projection'
 import { worktreeIdsEqual } from '../../../../shared/worktree/id'
-import { OrcaRuntimeWithRestoredTerminalPlacement } from '../../workspaces/persisted-surfaces/restored-terminal-placement'
+import { EpsilonKitRuntimeWithRestoredTerminalPlacement } from '../../workspaces/persisted-surfaces/restored-terminal-placement'
 
-export abstract class LegacyWorkerTerminalSurface extends OrcaRuntimeWithRestoredTerminalPlacement {
+export abstract class LegacyWorkerTerminalSurface extends EpsilonKitRuntimeWithRestoredTerminalPlacement {
   protected abstract rebuildLeafPtyIndex(): void
 
   protected abstract getWorkspaceSessionHostIdForWorktree(

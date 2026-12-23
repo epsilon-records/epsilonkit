@@ -27,7 +27,7 @@ const cases = [
 const probes = Object.entries(fixtures).flatMap(([fixture, expected]) =>
   cases.map((item) => ({ ...item, fixture, expected }))
 )
-const dir = await mkdtemp(join(tmpdir(), 'orca-cli-env-'))
+const dir = await mkdtemp(join(tmpdir(), 'eki-cli-env-'))
 let imports = 0
 let invocationsRun = 0
 try {

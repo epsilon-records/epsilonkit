@@ -34,7 +34,7 @@ async function sentAgainAfter(
   failure: ConnectorFailure
 ): Promise<{ sameHello: boolean; postedNext: number }> {
   let posted = 0
-  const dir = mkdtempSync(join(tmpdir(), 'orca-reply-refused-'))
+  const dir = mkdtempSync(join(tmpdir(), 'epsilonkit-reply-refused-'))
   dirs.push(dir)
   const events = new ConnectorTurnEvents(dir, 'ada', undefined, {
     journal: () => ({
@@ -78,7 +78,7 @@ it('holds a reply refused as invalid until the next hello, and keeps sending one
 })
 
 it('tracks replyOrTurnEndPending and fires onRepliesSettled strictly after journal.sent commits or on drop', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'orca-reply-settled-'))
+  const dir = mkdtempSync(join(tmpdir(), 'epsilonkit-reply-settled-'))
   dirs.push(dir)
   const order: string[] = []
   let finishSent!: () => void
@@ -141,7 +141,7 @@ it('tracks replyOrTurnEndPending and fires onRepliesSettled strictly after journ
 })
 
 it('retains sentPending on failed/null journal.sent across /events and /replies, settles cards, and retries sent without resending', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'orca-reply-sent-fail-'))
+  const dir = mkdtempSync(join(tmpdir(), 'epsilonkit-reply-sent-fail-'))
   dirs.push(dir)
   const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
   let [journalOpen, failSent, sentCalls, posts, rows] = [true, true, 0, 0, [row]]

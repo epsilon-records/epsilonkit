@@ -32,7 +32,7 @@ describe('shared chat-app CLI engine', () => {
     'telegram:99:-1001',
     'imessage:gen_1:owner',
     'https://discord.com/channels/123/456'
-  ])('refuses wrong-app ref %s on orca slack post with Nothing sent before RPC', async (ref) => {
+  ])('refuses wrong-app ref %s on eki slack post with Nothing sent before RPC', async (ref) => {
     vi.stubEnv('ORCA_AGENT_SESSION_ID', 'session-1')
     const call = vi.fn()
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: only call is used.
@@ -57,9 +57,9 @@ describe('shared chat-app CLI engine', () => {
 
   it.each([
     ['github:org/repo#1', 'gh'],
-    ['linear:org:ENG-1', 'orca linear'],
-    ['ENG-123', 'orca linear']
-  ])('keeps base invalid_argument refusal for %s on orca slack', async (ref, tool) => {
+    ['linear:org:ENG-1', 'eki linear'],
+    ['ENG-123', 'eki linear']
+  ])('keeps base invalid_argument refusal for %s on eki slack', async (ref, tool) => {
     vi.stubEnv('ORCA_AGENT_SESSION_ID', 'session-1')
     const call = vi.fn()
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: only call is used.
@@ -79,7 +79,7 @@ describe('shared chat-app CLI engine', () => {
     expect(call).not.toHaveBeenCalled()
   })
 
-  it('does not reject --workspace values like ACME-1 on orca slack find', async () => {
+  it('does not reject --workspace values like ACME-1 on eki slack find', async () => {
     vi.stubEnv('ORCA_AGENT_SESSION_ID', 'session-1')
     vi.spyOn(console, 'log').mockImplementation(() => {})
     const call = vi.fn(async () => ({

@@ -15,7 +15,7 @@ import { getRuntimeRecipeContext } from './ephemeral-vm-recipe-context'
 it('applies current timeouts to the saved VM commands after project removal', async ({
   onTestFinished
 }) => {
-  const dir = await mkdtemp(join(tmpdir(), 'orca-vm-recipe-'))
+  const dir = await mkdtemp(join(tmpdir(), 'epsilonkit-vm-recipe-'))
   onTestFinished(async () => {
     await closeTestStores()
     await removeTempDirs([dir])
@@ -38,7 +38,7 @@ it('applies current timeouts to the saved VM commands after project removal', as
   })
   store.removeProjectForHost(repo)
   await writeFile(
-    join(dir, 'orca.yaml'),
+    join(dir, 'epsilonkit.yaml'),
     `environmentRecipes:
   - id: dev
     name: Dev

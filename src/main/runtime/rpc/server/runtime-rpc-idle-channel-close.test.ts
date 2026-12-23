@@ -9,15 +9,15 @@ import { WebSocket } from 'ws'
 import { parsePairingCode } from '../../../../shared/remote-runtime/pairing/pairing'
 import { pairedRuntimeConnectionFromOffer } from '../../../../shared/remote-runtime/pairing/paired-runtime-connection'
 import { RemoteRuntimeSharedControlConnection } from '../../../../shared/remote-runtime/control/remote-runtime-shared-control-connection'
-import { IDLE_PASSIVE_CONTROL_CLIENT_CAPABILITY } from '../../../../shared/remote-runtime/protocol/orcad-runtime-capabilities'
+import { IDLE_PASSIVE_CONTROL_CLIENT_CAPABILITY } from '../../../../shared/remote-runtime/protocol/ekid-runtime-capabilities'
 import {
   BinaryChannelOpcode,
   encodeBinaryChannelFrame
 } from '../../../../shared/remote-runtime/protocol/runtime-binary-channel'
 import { defineStreamingMethod } from '../core'
 import { STATUS_METHODS } from '../methods/host-management/status'
-import { OrcaRuntimeService } from '../../orca-runtime'
-import { OrcaRuntimeRpcServer } from './runtime-rpc'
+import { EpsilonKitRuntimeService } from '../../epsilonkit-runtime'
+import { EpsilonKitRuntimeRpcServer } from './runtime-rpc'
 
 const METHODS = [
   ...STATUS_METHODS,
@@ -42,9 +42,9 @@ afterEach(async () => {
 })
 
 async function connect(clientCapabilities: string[]) {
-  const userDataPath = mkdtempSync(join(tmpdir(), 'orca-idle-channel-close-'))
-  const server = new OrcaRuntimeRpcServer({
-    runtime: new OrcaRuntimeService(),
+  const userDataPath = mkdtempSync(join(tmpdir(), 'epsilonkit-idle-channel-close-'))
+  const server = new EpsilonKitRuntimeRpcServer({
+    runtime: new EpsilonKitRuntimeService(),
     userDataPath,
     enableWebSocket: true,
     wsPort: 0,
@@ -106,10 +106,10 @@ it('counts a channel Close on a socket that is not passive', () => {
   cleanups.push(() => {
     vi.useRealTimers()
   })
-  const userDataPath = mkdtempSync(join(tmpdir(), 'orca-idle-channel-close-'))
+  const userDataPath = mkdtempSync(join(tmpdir(), 'epsilonkit-idle-channel-close-'))
   cleanups.push(() => rmSync(userDataPath, { recursive: true, force: true }))
   // A closing stream on a full socket also stamps when its request ends; drive the frame alone.
-  class FrameServer extends OrcaRuntimeRpcServer {
+  class FrameServer extends EpsilonKitRuntimeRpcServer {
     receiveClose(clientCapabilities: string[]): void {
       const close = encodeBinaryChannelFrame({
         opcode: BinaryChannelOpcode.Close,
@@ -122,7 +122,7 @@ it('counts a channel Close on a socket that is not passive', () => {
     }
   }
   const server = new FrameServer({
-    runtime: new OrcaRuntimeService(),
+    runtime: new EpsilonKitRuntimeService(),
     userDataPath,
     methods: METHODS
   })

@@ -1,16 +1,16 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
-import { parseOrcaYaml } from '../../../../shared/workspace-setup/orca-yaml'
+import { parseEpsilonKitYaml } from '../../../../shared/workspace-setup/epsilonkit-yaml'
 import { resolveWorktreeIncludePaths } from '../../../git/worktrees/content-paths/worktree-include-file'
 import { formatWorktreeIncludeCopyWarning } from '../../../ipc/worktrees/linked-paths/worktree-include-copy-budget'
 import { createWorktreeCopiedPaths } from '../../../ipc/worktrees/linked-paths/worktree-symlinks'
 
-export async function readWorktreeIncludeFromOrcaYaml(
+export async function readWorktreeIncludeFromEpsilonKitYaml(
   repoPath: string
 ): Promise<string[] | undefined> {
   try {
-    const raw = await fs.readFile(path.join(repoPath, 'orca.yaml'), 'utf8')
-    return parseOrcaYaml(raw)?.worktree?.include
+    const raw = await fs.readFile(path.join(repoPath, 'epsilonkit.yaml'), 'utf8')
+    return parseEpsilonKitYaml(raw)?.worktree?.include
   } catch {
     return undefined
   }
@@ -101,7 +101,7 @@ export async function copyWorktreeIncludedFiles(
   return copied
 }
 
-/** Companion checkouts get the same `.worktreeinclude` copy as a regular workspace, plus the `orca.yaml` list. */
+/** Companion checkouts get the same `.worktreeinclude` copy as a regular workspace, plus the `epsilonkit.yaml` list. */
 export async function copyCompanionIncludedFiles(
   sourceRepoPath: string,
   checkoutPath: string
@@ -121,6 +121,6 @@ export async function copyCompanionIncludedFiles(
   await copyWorktreeIncludedFiles(
     sourceRepoPath,
     checkoutPath,
-    await readWorktreeIncludeFromOrcaYaml(sourceRepoPath)
+    await readWorktreeIncludeFromEpsilonKitYaml(sourceRepoPath)
   )
 }

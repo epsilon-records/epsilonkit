@@ -1,4 +1,4 @@
-import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { EpsilonKitRuntimeService } from '../../epsilonkit-runtime'
 import type { RuntimeTerminalWriteOptions } from './runtime-terminal-writer'
 import { waitForPromiseWithSignal } from '../../../../shared/concurrency/abort-signal-reason'
 
@@ -6,7 +6,7 @@ export type TerminalInputSource = 'desktop' | 'programmatic' | 'mobile' | 'legac
 export class TerminalInputPausedError extends Error {}
 export class TerminalInputPreparationError extends Error {}
 
-type InputDriver = Pick<OrcaRuntimeService, 'getDriver'>
+type InputDriver = Pick<EpsilonKitRuntimeService, 'getDriver'>
 
 export function isTerminalInputPaused(
   runtime: InputDriver,

@@ -1,8 +1,8 @@
-import type { OrcaPushPayload } from '../payload-identity/push-payload'
+import type { EpsilonKitPushPayload } from '../payload-identity/push-payload'
 
 export type NativeDismissal = {
-  rememberAll(payloads: readonly OrcaPushPayload[]): Promise<void>
-  wasDismissed(payload: OrcaPushPayload): Promise<boolean>
+  rememberAll(payloads: readonly EpsilonKitPushPayload[]): Promise<void>
+  wasDismissed(payload: EpsilonKitPushPayload): Promise<boolean>
 }
 // Android and web use JavaScript storage; iOS requires the native ledger.
 export const nativePushDismissal: NativeDismissal | null = null

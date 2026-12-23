@@ -364,7 +364,7 @@ function MediaDownload({
       <HostUpdateNotice
         variant="screen"
         feature={t(
-          'files.fileMediaPreview.needsNewerOrca',
+          'files.fileMediaPreview.needsNewerEpsilonKit',
           'Previewing media needs a newer version.'
         )}
       />

@@ -288,15 +288,15 @@ For older unit runs without reporter artifacts, and E2E refreshes, download
 `log-JOB_ID.txt` files into one directory from
 exactly one eight-shard unit run and one fourteen-shard general E2E run. Use the
 job IDs from the Actions jobs API and fetch each with
-`gh api repos/stablyai/orca/actions/jobs/JOB_ID/logs`. Do not include dedicated
+`gh api repos/stablyai/epsilonkit/actions/jobs/JOB_ID/logs`. Do not include dedicated
 lanes or multiple attempts. Then run:
 
 ```sh
 node config/scripts/ci/sharding/ci-shard-timing-import.mjs LOG_DIRECTORY UNIT_RUN_ID E2E_RUN_ID config/scripts/ci/sharding/ci-shard-timings.json
 ```
 
-The initial source logs are in `/tmp/orca-ci-shard-logs`; two were reused from
-`/tmp/orca-ci-audit`, and the remaining twenty were fetched read-only. Reimporting
+The initial source logs are in `/tmp/epsilonkit-ci-shard-logs`; two were reused from
+`/tmp/epsilonkit-ci-audit`, and the remaining twenty were fetched read-only. Reimporting
 those logs reproduced the original baseline byte-for-byte. Review file-count and
 load projections before adopting a new baseline; no network access is needed to
 plan or run shards.

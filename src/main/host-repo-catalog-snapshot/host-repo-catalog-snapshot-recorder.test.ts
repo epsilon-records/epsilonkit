@@ -7,7 +7,7 @@ import {
 
 const wslHost = {
   id: 'wsl:Ubuntu',
-  orcadDeployment: {
+  ekidDeployment: {
     kind: 'wsl' as const,
     distro: 'Ubuntu',
     distroId: '0f0e0d0c-0b0a-0908-0706-050403020100',
@@ -73,7 +73,7 @@ it('stamps each saved list with the answering runtime and the distro registratio
 
   const stamp = {
     runtimeId: 'host',
-    distroId: wslHost.orcadDeployment.distroId,
+    distroId: wslHost.ekidDeployment.distroId,
     at: at.toISOString()
   }
   expect(store.saved[wslHost.id]?.reposAnswered).toEqual(stamp)

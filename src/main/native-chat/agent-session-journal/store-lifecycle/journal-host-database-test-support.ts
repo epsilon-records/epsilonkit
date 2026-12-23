@@ -130,10 +130,10 @@ export function seedLegacyTestJournal(
   })
 }
 
-export const SAVED_BY_NEWER_ORCA = {
+export const SAVED_BY_NEWER_EPSILONKIT = {
   refusal: {
     code: 'agent_session_journal_unreadable',
-    details: { reason: 'journalWrittenByNewerOrca' }
+    details: { reason: 'journalWrittenByNewerEpsilonKit' }
   }
 }
 

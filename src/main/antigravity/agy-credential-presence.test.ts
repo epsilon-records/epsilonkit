@@ -29,7 +29,7 @@ const dirs: string[] = []
 async function makeRoot(prefix: string) {
   const root = await mkdtemp(join(tmpdir(), prefix))
   dirs.push(root)
-  const [dataDir, userHome] = [join(root, 'orca-data'), join(root, 'home')]
+  const [dataDir, userHome] = [join(root, 'epsilonkit-data'), join(root, 'home')]
   const geminiDir = join(userHome, '.gemini')
   return {
     dataDir,
@@ -51,7 +51,7 @@ describe('antigravity keyring fallback window', () => {
     async () => {
       using _clock = vi.spyOn(Date, 'now').mockReturnValue(NOW)
       using _platform = vi.spyOn(process, 'platform', 'get').mockReturnValue('darwin')
-      const { dataDir, userHome, geminiDir, canonical } = await makeRoot('orca-agy-keyring-')
+      const { dataDir, userHome, geminiDir, canonical } = await makeRoot('epsilonkit-agy-keyring-')
       const old = new Date('2026-01-15T10:00:00Z')
       using presenceDetail = vi
         .spyOn(macOSCredentials, 'readAntigravityMacOSCredentialPresenceDetail')
@@ -62,7 +62,7 @@ describe('antigravity keyring fallback window', () => {
           sessionId,
           geminiDir,
           canonicalAppDataDir: canonical,
-          isOrcaOwnedHome: false,
+          isEpsilonKitOwnedHome: false,
           userHome,
           isGoogleLogin: true,
           env: {},
@@ -128,7 +128,7 @@ describe('antigravity keyring fallback window', () => {
         sessionId: 'chat',
         geminiDir,
         canonicalAppDataDir: canonical,
-        isOrcaOwnedHome: false,
+        isEpsilonKitOwnedHome: false,
         userHome,
         isGoogleLogin: true,
         env: { AGY_UNIFIED_LOGIN: '0' },
@@ -184,7 +184,7 @@ describe('antigravity keyring fallback window', () => {
     async () => {
       vi.useFakeTimers({ toFake: ['Date'] })
       vi.setSystemTime(NOW)
-      const { userHome, canonical } = await makeRoot('orca-agy-presence-')
+      const { userHome, canonical } = await makeRoot('epsilonkit-agy-presence-')
       await mkdir(join(canonical, 'cache'), { recursive: true })
       await writeFile(join(canonical, 'antigravity-oauth-token'), credential('file-login'), {
         mode: 0o600
@@ -229,7 +229,7 @@ describe('antigravity keyring fallback window', () => {
   it.skipIf(process.platform === 'win32')(
     'treats an empty token file as absent on a file-store host',
     async () => {
-      const { userHome, canonical } = await makeRoot('orca-agy-empty-presence-')
+      const { userHome, canonical } = await makeRoot('epsilonkit-agy-empty-presence-')
       await mkdir(canonical, { recursive: true })
       await writeFile(join(canonical, 'antigravity-oauth-token'), '', { mode: 0o600 })
 
@@ -246,7 +246,7 @@ describe('antigravity keyring fallback window', () => {
   it.skipIf(process.platform === 'win32')(
     'treats empty Linux fallback legacy and unified token files as absent (#72761)',
     async () => {
-      const { userHome, geminiDir, canonical } = await makeRoot('orca-agy-empty-linux-')
+      const { userHome, geminiDir, canonical } = await makeRoot('epsilonkit-agy-empty-linux-')
       await mkdir(join(canonical, 'cache'), { recursive: true, mode: 0o700 })
       await writeFile(join(canonical, 'antigravity-oauth-token'), '', { mode: 0o600 })
       vi.spyOn(process, 'platform', 'get').mockReturnValue('linux')
@@ -287,7 +287,7 @@ describe('antigravity keyring fallback window', () => {
   it.skipIf(process.platform === 'win32')(
     'detects Linux unified token file on null keyring or missing secret-tool, emits one coherent slot, keeps locked keyrings locked, and never mutates stages (#72761)',
     async () => {
-      const { userHome, geminiDir, canonical } = await makeRoot('orca-agy-72761-')
+      const { userHome, geminiDir, canonical } = await makeRoot('epsilonkit-agy-72761-')
       const stageDir = join(canonical, '.orca-credential-switch')
       await mkdir(stageDir, { recursive: true, mode: 0o700 })
       const heldPath = join(stageDir, 'antigravity-oauth-token.deadbeef00000002.held')
@@ -369,7 +369,7 @@ describe('antigravity keyring fallback window', () => {
   it.skipIf(process.platform === 'win32')(
     'reports Linux fallback token stat errors as locked instead of absent, while keeping ENOTDIR absent (#72761)',
     async () => {
-      const { userHome, canonical } = await makeRoot('orca-agy-72761-stat-')
+      const { userHome, canonical } = await makeRoot('epsilonkit-agy-72761-stat-')
       await mkdir(canonical, { recursive: true, mode: 0o700 })
       const legacyPath = join(canonical, 'antigravity-oauth-token')
       const unifiedPath = join(canonical, 'antigravity-oauth-token-unified')

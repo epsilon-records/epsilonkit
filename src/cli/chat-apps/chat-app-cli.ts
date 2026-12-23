@@ -1,4 +1,4 @@
-// Shared CLI engine for per-app chat commands (`orca slack`, `orca lark`, ...): dispatch, attach, and errors.
+// Shared CLI engine for per-app chat commands (`eki slack`, `epsilonkit lark`, ...): dispatch, attach, and errors.
 import { readInjectedAgentSessionId } from '../../shared/agent-session/lifecycle/launch/agent-session-caller-env'
 import type { ConnectorActionArgs } from '../../shared/connector-action-contract'
 import { isRefOf } from '../../shared/connector-place-names'
@@ -99,7 +99,7 @@ export function refuseWrongSource(source: ChatAppSource, input: string | undefin
 }
 
 function notBotSessionMessage(command: string): string {
-  return `This isn't a bot's chat. \`orca ${command}\` acts as a bot: run it from a bot's chat or one of its automation runs.`
+  return `This isn't a bot's chat. \`epsilonkit ${command}\` acts as a bot: run it from a bot's chat or one of its automation runs.`
 }
 
 export function botSessionIdFor(command: string): string {
@@ -159,7 +159,7 @@ function directUploadAttach<ExtraVerb extends string>(
     if (!staged.result.upload) {
       throw new RuntimeClientError(
         'cloud_lacks_direct_files',
-        "Orca Cloud didn't say where to send the file; nothing was posted. Update Orca and try again."
+        "EpsilonKit Cloud didn't say where to send the file; nothing was posted. Update EpsilonKit and try again."
       )
     }
     await uploadFile(staged.result.upload.url, file)
@@ -238,13 +238,13 @@ export function createChatAppHandlers<ExtraVerb extends string = never>(
       if (args.download && isLocalChatAppSource(reg.source) && client.isRemote) {
         throw new RuntimeClientError(
           'invalid_environment',
-          `Downloading ${CHAT_APPS[reg.source].label} files only works on the machine running the Orca host.`
+          `Downloading ${CHAT_APPS[reg.source].label} files only works on the machine running the EpsilonKit host.`
         )
       }
       const oldAppDownloadError = () =>
         new RuntimeClientError(
           'incompatible_runtime',
-          `The running Orca app is too old for \`orca ${reg.command} read --download\`; update Orca and try again.`
+          `The running EpsilonKit app is too old for \`epsilonkit ${reg.command} read --download\`; update EpsilonKit and try again.`
         )
       const answer = await callChatAct(
         client,

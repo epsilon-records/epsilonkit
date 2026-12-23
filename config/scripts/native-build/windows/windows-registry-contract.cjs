@@ -11,11 +11,11 @@ const FAIL_CLOSED_ERROR_MARKER = Buffer.from(FAIL_CLOSED_ERROR_MARKER_TEXT)
 const CONTRACT_VERSION_EXPORT_MARKER_TEXT = 'contractVersion'
 const CONTRACT_VERSION_EXPORT_MARKER = Buffer.from(CONTRACT_VERSION_EXPORT_MARKER_TEXT)
 
-// electron-builder's Arch enum values for the Windows slices Orca packages.
+// electron-builder's Arch enum values for the Windows slices EpsilonKit packages.
 const ARCH_BY_ELECTRON_BUILDER_ENUM = { 1: 'x64', 3: 'arm64' }
 
 function windowsRegistryAddonPath(packageDir) {
-  return join(packageDir, 'build', 'Release', 'orca_windows_registry.node')
+  return join(packageDir, 'build', 'Release', 'epsilonkit_windows_registry.node')
 }
 
 function assertWindowsRegistryAddonBinary({
@@ -82,12 +82,12 @@ function assertRebuiltWindowsRegistryAddon(
   if (
     rebuildPlatform !== 'win32' ||
     !modulesToRebuild.includes('@orca/windows-registry') ||
-    !existsSync(join(projectDir, 'node_modules', '@orca', 'windows-registry', 'package.json'))
+    !existsSync(join(projectDir, 'node_modules', '@epsilonkit', 'windows-registry', 'package.json'))
   ) {
     return
   }
   assertWindowsRegistryAddonBinary({
-    packageDir: resolve(projectDir, 'node_modules', '@orca', 'windows-registry'),
+    packageDir: resolve(projectDir, 'node_modules', '@epsilonkit', 'windows-registry'),
     platform: rebuildPlatform,
     arch: rebuildArch
   })
@@ -101,7 +101,7 @@ function assertPackagedWindowsRegistryAddon(resourcesDir, electronBuilderArch) {
     )
   }
   assertWindowsRegistryAddonBinary({
-    packageDir: join(resourcesDir, 'node_modules', '@orca', 'windows-registry'),
+    packageDir: join(resourcesDir, 'node_modules', '@epsilonkit', 'windows-registry'),
     platform: 'win32',
     arch
   })

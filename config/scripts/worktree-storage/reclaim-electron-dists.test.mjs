@@ -25,7 +25,7 @@ afterEach(async () => {
 })
 
 async function createRepoFixture() {
-  const root = await mkdtemp(join(tmpdir(), 'orca-electron-cache-prune-'))
+  const root = await mkdtemp(join(tmpdir(), 'epsilonkit-electron-cache-prune-'))
   roots.push(root)
   const mainRepo = join(root, 'main')
   const sibling = join(root, 'sibling')
@@ -59,7 +59,7 @@ async function createRepoFixture() {
   await git('add', '.')
   await git('commit', '--quiet', '-m', 'init')
   await git('worktree', 'add', '--quiet', '--detach', sibling)
-  const cacheRoot = join(mainRepo, '.git', 'orca-cache', 'electron')
+  const cacheRoot = join(mainRepo, '.git', 'epsilonkit-cache', 'electron')
   await mkdir(cacheRoot, { recursive: true })
   return { root, mainRepo, sibling, cacheRoot }
 }

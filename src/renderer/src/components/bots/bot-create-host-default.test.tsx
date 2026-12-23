@@ -49,14 +49,14 @@ beforeEach(() => {
   hoisted.statuses = new Map([[WSL, connected]])
   hoisted.wake.mockClear()
   useAppStore.setState({
-    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: botCreateHosts reads only id, name and orcadDeployment here
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: botCreateHosts reads only id, name and ekidDeployment here
     runtimeEnvironments: [
       {
         id: WSL,
         name: 'Ubuntu (WSL)',
         endpoints: [],
         preferredEndpointId: null,
-        orcadDeployment: { kind: 'wsl', distro: 'Ubuntu' }
+        ekidDeployment: { kind: 'wsl', distro: 'Ubuntu' }
       }
     ] as never
   })

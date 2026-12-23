@@ -250,7 +250,7 @@ it.skipIf(process.platform === 'win32')(
   'runs an SSH precheck in its cwd, and no part of it when the cwd is missing',
   async () => {
     const command = 'false || pwd; pwd\npwd'
-    const missing = await sshPrecheckCommand("/nonexistent/orca it's gone", command)
+    const missing = await sshPrecheckCommand("/nonexistent/epsilonkit it's gone", command)
     const cwd = realpathSync(tmpdir())
     const present = await sshPrecheckCommand(cwd, command)
 

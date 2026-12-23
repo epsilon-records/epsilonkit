@@ -66,8 +66,12 @@ if (runtime === 'node') {
   ensureElectronRuntime()
   // Packaging excludes out/native and builds both addons directly into the app's Resources.
   if (process.platform === 'darwin' && process.env.ORCA_REUSE_PREPARED_NATIVE_RUNTIME !== '1') {
-    ensureMacNativeAddon('macos-menu-dead-key', 'menu-dead-key.m', 'orca_menu_dead_key.node')
-    ensureMacNativeAddon('macos-history-swipe', 'history-swipe-lift.m', 'orca_history_swipe.node')
+    ensureMacNativeAddon('macos-menu-dead-key', 'menu-dead-key.m', 'epsilonkit_menu_dead_key.node')
+    ensureMacNativeAddon(
+      'macos-history-swipe',
+      'history-swipe-lift.m',
+      'epsilonkit_history_swipe.node'
+    )
   }
 } else {
   console.error(
@@ -380,7 +384,7 @@ function loadNodePtyNativeModule() {
   assertNodePtyJobOwnership({ nativeName, native, addonPath })
   if (requiresPatchedNodePtySourceBuild() && !isSourceBuildDir(native?.dir)) {
     throw new Error(
-      `node-pty resolved to ${native.dir}; expected build/Release so Orca's node-pty patch is active`
+      `node-pty resolved to ${native.dir}; expected build/Release so EpsilonKit's node-pty patch is active`
     )
   }
 }
@@ -403,7 +407,7 @@ function getPatchedNodePtyRebuildReason() {
     return null
   }
 
-  // Loadable upstream prebuilds lack Orca patches; require source-built build/Release artifacts on both platforms.
+  // Loadable upstream prebuilds lack EpsilonKit patches; require source-built build/Release artifacts on both platforms.
   const nodePtyDir = resolve(projectDir, 'node_modules', 'node-pty')
   const artifactPaths = nodePtyBuildArtifactPaths(nodePtyDir)
   const missingArtifact = artifactPaths.find((artifactPath) => !existsSync(artifactPath))

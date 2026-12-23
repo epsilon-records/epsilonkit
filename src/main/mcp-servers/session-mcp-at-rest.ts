@@ -1,12 +1,12 @@
 // The `/mcp` tray's rows for a chat whose agent can't list its servers: before its first message,
-// or an agent with no `/mcp` of its own. Orca knows what its next launch gets from the host list,
+// or an agent with no `/mcp` of its own. EpsilonKit knows what its next launch gets from the host list,
 // and the agent's own servers from its config files.
 import { homedir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { onBotToolSignInChanged } from '../bots/bot-tool-sign-in-changed'
 import type { AgentSessionAccountHome } from '../../shared/agent-session/lifecycle/accounts/agent-session-account-home'
 import type {
-  AgentSessionMcpOrcaServer,
+  AgentSessionMcpEpsilonKitServer,
   AgentSessionMcpResult,
   AgentSessionMcpServer,
   AgentSessionMcpServerStatus
@@ -46,8 +46,8 @@ export type KnownMcpLaunch = {
 type RowStatus = 'not-started' | 'unreported'
 
 /**
- * The agent's answer with the rows Orca knows. An agent at rest answers `not-running` (Claude) or
- * lists only its own (Codex); one with no `/mcp` of its own lists nothing, so Orca lists what it
+ * The agent's answer with the rows EpsilonKit knows. An agent at rest answers `not-running` (Claude) or
+ * lists only its own (Codex); one with no `/mcp` of its own lists nothing, so EpsilonKit lists what it
  * launched with, none reported.
  */
 export async function withKnownSessionMcpServers(
@@ -56,12 +56,12 @@ export async function withKnownSessionMcpServers(
 ): Promise<AgentSessionMcpResult> {
   try {
     if (answer.status === 'ok') {
-      // An agent at rest lists its own config, never Orca's servers its launch would add.
+      // An agent at rest lists its own config, never EpsilonKit's servers its launch would add.
       if (launch.running) {
         return answer
       }
       const taken = new Set(answer.servers.map(({ name }) => name))
-      return { ...answer, servers: [...answer.servers, ...(await orcaRows(launch, taken))] }
+      return { ...answer, servers: [...answer.servers, ...(await epsilonkitRows(launch, taken))] }
     }
     const listsNothing = answer.status === 'unsupported' && !launch.manages
     if (answer.status !== 'not-running' && !listsNothing) {
@@ -87,7 +87,7 @@ async function readOmpOwnMcpNames(env: NodeJS.ProcessEnv, cwd: string | null): P
     readEnvironmentVariable(defined, 'PI_CODING_AGENT_DIR') ||
     ompDefaultAgentDir(homedir(), defined)
   // A non-existent folder avoids reading relative `.omp/mcp.json` when the chat's cwd is unknown.
-  const projectDir = cwd ?? join(agentDir, '__orca_no_project__')
+  const projectDir = cwd ?? join(agentDir, '__epsilonkit_no_project__')
   const servers = await readOmpMcpServers({
     cwd: projectDir,
     env: overlayEnvironmentVariables(defined, { PI_CODING_AGENT_DIR: agentDir }, process.platform),
@@ -111,17 +111,17 @@ async function knownRows(
         ...config.disabledBridged.map((name) => [name, 'disabled'] as const)
       ])
     : new Map()
-  const orca = await orcaRows(
+  const epsilonkit = await epsilonkitRows(
     launch,
     new Set([...config.names, ...ompNames]),
     new Set(directBridged ? [] : config.bridged),
     status,
     suppressed
   )
-  // One row per file entry, Orca's own bridges left out (they show under Orca).
+  // One row per file entry, EpsilonKit's own bridges left out (they show under EpsilonKit).
   const own = new Map<string, AgentSessionMcpServer>()
   for (const entry of config.entries) {
-    if (!config.orcaOwned.has(entry.name)) {
+    if (!config.epsilonkitOwned.has(entry.name)) {
       const disabled = entry.disabled || config.folderDisabled.has(entry.name)
       own.set(
         `${entry.scope}\0${entry.projectPath ?? ''}\0${entry.name}`,
@@ -132,15 +132,15 @@ async function knownRows(
   for (const name of ompNames) {
     own.set(`omp\0${name}`, row(name, null, status))
   }
-  return [...orca, ...own.values()]
+  return [...epsilonkit, ...own.values()]
 }
 
 /**
  * The host list's servers the chat gets: those `taken` by the agent's own names are skipped, as
- * delivery skips them, and those `bridged` reach it through Orca's entries in its own files. A
+ * delivery skips them, and those `bridged` reach it through EpsilonKit's entries in its own files. A
  * running agent has what its launch delivered.
  */
-async function orcaRows(
+async function epsilonkitRows(
   launch: KnownMcpLaunch,
   taken: ReadonlySet<string>,
   bridged: ReadonlySet<string> = new Set(),
@@ -176,14 +176,14 @@ async function orcaRows(
     servers.filter(({ name }) => shown.has(name) && !heldStatus(name)),
     folder
   )
-  // The client checks at-rest rows and signs in to Orca-OAuth rows (at rest or running), by id.
-  const orcaMeta = orcaMetaByName(entries, signIns)
+  // The client checks at-rest rows and signs in to EpsilonKit-OAuth rows (at rest or running), by id.
+  const epsilonkitMeta = epsilonkitMetaByName(entries, signIns)
   return names.map((name) => {
     const held = heldStatus(name)
     const signIn = signIns.get(name)
-    const orca = held ? undefined : orcaMeta.get(name)
+    const epsilonkit = held ? undefined : epsilonkitMeta.get(name)
     const rowStatus = held ?? (signIn && signIn.state !== 'signed-in' ? 'needs-auth' : status)
-    return { ...row(name, ORCA_MCP_SOURCE, rowStatus), ...(orca ? { orca } : {}) }
+    return { ...row(name, ORCA_MCP_SOURCE, rowStatus), ...(epsilonkit ? { epsilonkit } : {}) }
   })
 }
 
@@ -224,12 +224,12 @@ function readSignInsByName(
   return signIns
 }
 
-function orcaMetaByName(
+function epsilonkitMetaByName(
   entries: Awaited<ReturnType<typeof mcpServerEntriesForLaunch>>['entries'],
   signIns: ReadonlyMap<string, ReturnType<typeof botOwnTools>[number]['signIn']>
-): ReadonlyMap<string, AgentSessionMcpOrcaServer> {
+): ReadonlyMap<string, AgentSessionMcpEpsilonKitServer> {
   return new Map(
-    entries.flatMap(({ id, server }): [string, AgentSessionMcpOrcaServer][] =>
+    entries.flatMap(({ id, server }): [string, AgentSessionMcpEpsilonKitServer][] =>
       id
         ? [
             [
@@ -247,15 +247,15 @@ function orcaMetaByName(
 }
 
 /**
- * Orca metadata (id, url, signsIn) for each host server `sessionId` got in `result`, so a running
- * chat's `/mcp` tray can offer Orca's Sign in flow directly on Orca-OAuth rows.
+ * EpsilonKit metadata (id, url, signsIn) for each host server `sessionId` got in `result`, so a running
+ * chat's `/mcp` tray can offer EpsilonKit's Sign in flow directly on EpsilonKit-OAuth rows.
  */
-export async function readRunningOrcaMcpMeta(
+export async function readRunningEpsilonKitMcpMeta(
   sessionId: string,
   agent: string,
   workspaceKey: string | null,
   result: AgentSessionMcpResult
-): Promise<ReadonlyMap<string, AgentSessionMcpOrcaServer> | undefined> {
+): Promise<ReadonlyMap<string, AgentSessionMcpEpsilonKitServer> | undefined> {
   const names = peekSessionHostMcpDelivered(sessionId)
   if (result.status !== 'ok' || !names || names.size === 0) {
     return undefined
@@ -282,7 +282,7 @@ export async function readRunningOrcaMcpMeta(
     shown.map(({ server }) => server),
     folder
   )
-  return orcaMetaByName(shown, signIns)
+  return epsilonkitMetaByName(shown, signIns)
 }
 
 function ownRow(

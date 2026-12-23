@@ -1,15 +1,15 @@
 import { getDefaultRepoHookSettings } from '../../shared/workspace-setup/repo-hook-settings-defaults'
 import { resolveHookCommandSourcePolicy } from '../../shared/workspace-setup/hooks/hook-command-source-policy'
 import {
-  approvedOrcaHookContentHashes,
+  approvedEpsilonKitHookContentHashes,
   canUseRepoWideTrust
-} from '../../shared/workspace-setup/hooks/orca-hook-trust-entries'
+} from '../../shared/workspace-setup/hooks/epsilonkit-hook-trust-entries'
 import type {
   HookCommandSourcePolicy,
-  OrcaHooks,
-  PersistedTrustedOrcaHooks,
+  EpsilonKitHooks,
+  PersistedTrustedEpsilonKitHooks,
   SetupRunPolicy
-} from '../../shared/workspace-setup/orca-yaml-hook-types'
+} from '../../shared/workspace-setup/epsilonkit-yaml-hook-types'
 import type { WorkspaceHookOwner } from '../../shared/workspace-setup/hooks/workspace-hook-owner'
 import type { SetupDecision } from '../../shared/worktree/create-types'
 import type { WorktreeDefaultTabsLaunch } from '../../shared/worktree/creation/launch-types'
@@ -35,8 +35,8 @@ function getEffectiveHookScript(
 
 export function getEffectiveHooksFromConfig(
   repo: WorkspaceHookOwner,
-  yamlHooks: OrcaHooks | null
-): OrcaHooks | null {
+  yamlHooks: EpsilonKitHooks | null
+): EpsilonKitHooks | null {
   const localSetup = repo.hookSettings?.scripts.setup
   const localArchive = repo.hookSettings?.scripts.archive
   const rawPolicy = repo.hookSettings?.commandSourcePolicy
@@ -53,7 +53,7 @@ export function getEffectiveHooksFromConfig(
     return null
   }
 
-  // The source policy arbitrates between committed orca.yaml and local Settings.
+  // The source policy arbitrates between committed epsilonkit.yaml and local Settings.
   return {
     scripts: {
       ...(setup ? { setup } : {}),
@@ -88,16 +88,16 @@ export function shouldRunSetupForCreate(
 export type UnattendedSetupLaunch = {
   decision: Extract<SetupDecision, 'run' | 'skip'>
   approvedSetupHashes?: string[]
-  /** True when shared orca.yaml hooks were skipped solely because this repo has no recorded approval. */
+  /** True when shared epsilonkit.yaml hooks were skipped solely because this repo has no recorded approval. */
   skippedUnapprovedSharedHooks?: true
 }
 
 export type UnattendedSetupTrustContext = {
-  trustedOrcaHooks?: PersistedTrustedOrcaHooks
+  trustedEpsilonKitHooks?: PersistedTrustedEpsilonKitHooks
   repos?: readonly { id: string }[]
 }
 
-/** Unattended creates (orchestration workers) cannot prompt to approve repo-supplied orca.yaml hooks.
+/** Unattended creates (orchestration workers) cannot prompt to approve repo-supplied epsilonkit.yaml hooks.
  *  Run shared hooks automatically only when the user already approved them (always-trust or hash-matched),
  *  and always run user-configured local-only setup scripts when the project policy allows it. */
 export function resolveUnattendedSetupLaunch(
@@ -117,12 +117,12 @@ export function resolveUnattendedSetupLaunch(
   if (policy === 'local-only') {
     return { decision: 'run' }
   }
-  const trustedHooks = trust?.trustedOrcaHooks
+  const trustedHooks = trust?.trustedEpsilonKitHooks
   if (trustedHooks) {
     if (canUseRepoWideTrust(trustedHooks, trust?.repos ?? [repo], repo.id)) {
       return { decision: 'run' }
     }
-    const approvedSetupHashes = approvedOrcaHookContentHashes(trustedHooks, repo.id, 'setup')
+    const approvedSetupHashes = approvedEpsilonKitHookContentHashes(trustedHooks, repo.id, 'setup')
     if (approvedSetupHashes.length > 0) {
       return { decision: 'run', approvedSetupHashes }
     }
@@ -140,17 +140,17 @@ export function resolveUnattendedSetupDecision(
 
 /** Safely read persisted hook trust from a runtime service; fails closed when UI state is unavailable. */
 export function readUnattendedSetupTrustContext(runtime: {
-  getCommittedTrustedOrcaHooks?: () => PersistedTrustedOrcaHooks
-  getUIState?: () => { trustedOrcaHooks?: PersistedTrustedOrcaHooks }
+  getCommittedTrustedEpsilonKitHooks?: () => PersistedTrustedEpsilonKitHooks
+  getUIState?: () => { trustedEpsilonKitHooks?: PersistedTrustedEpsilonKitHooks }
   listRepos?: () => readonly { id: string }[]
 }): UnattendedSetupTrustContext | undefined {
   try {
-    const trustedOrcaHooks =
-      runtime.getCommittedTrustedOrcaHooks?.() ?? runtime.getUIState?.()?.trustedOrcaHooks
-    if (!trustedOrcaHooks) {
+    const trustedEpsilonKitHooks =
+      runtime.getCommittedTrustedEpsilonKitHooks?.() ?? runtime.getUIState?.()?.trustedEpsilonKitHooks
+    if (!trustedEpsilonKitHooks) {
       return undefined
     }
-    return { trustedOrcaHooks, repos: runtime.listRepos?.() }
+    return { trustedEpsilonKitHooks, repos: runtime.listRepos?.() }
   } catch {
     return undefined
   }
@@ -164,19 +164,19 @@ export function formatUnattendedSetupSkipWarning(args: {
 }): string | undefined {
   // Check mismatch first so command-only defaultTabs mismatches warn even without scripts.setup.
   if (args.setupTrustMismatch) {
-    return 'Project setup hook in orca.yaml was skipped because its content changed since last approval; re-approve it in Orca or pass --setup run.'
+    return 'Project setup hook in epsilonkit.yaml was skipped because its content changed since last approval; re-approve it in EpsilonKit or pass --setup run.'
   }
   if (!args.hookFound || args.state !== 'skipped') {
     return undefined
   }
   if (args.skippedUnapprovedSharedHooks) {
-    return 'Project setup hook in orca.yaml was skipped because it has not been approved for this repository; approve it in Orca or pass --setup run.'
+    return 'Project setup hook in epsilonkit.yaml was skipped because it has not been approved for this repository; approve it in EpsilonKit or pass --setup run.'
   }
   return undefined
 }
 
 export function getDefaultTabsLaunch(
-  hooks: OrcaHooks | null,
+  hooks: EpsilonKitHooks | null,
   repo: WorkspaceHookOwner,
   decision: SetupDecision = 'inherit'
 ): WorktreeDefaultTabsLaunch | undefined {

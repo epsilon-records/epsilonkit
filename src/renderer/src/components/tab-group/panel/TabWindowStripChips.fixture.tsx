@@ -10,19 +10,19 @@ import TabGroupSplitLayout from '../TabGroupSplitLayout'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../../shared/execution-host/execution-host'
 import { MAIN_WINDOW_KEY } from '../../../../../shared/window-ownership/window-claims'
 
-const WT = 'repo-orca::/repo/orca/acme-api'
+const WT = 'repo-epsilonkit::/repo/epsilonkit/acme-api'
 const WS_IDENTITY = workspaceIdentityForRenderer(WT, LOCAL_EXECUTION_HOST_ID)
 
 const store = {
   repos: [
-    { id: 'repo-orca', path: '/repo/orca', displayName: 'orca', badgeColor: '#737373', addedAt: 0 }
+    { id: 'repo-epsilonkit', path: '/repo/epsilonkit', displayName: 'epsilonkit', badgeColor: '#737373', addedAt: 0 }
   ],
   worktreesByRepo: {
-    'repo-orca': [
+    'repo-epsilonkit': [
       {
         id: WT,
-        repoId: 'repo-orca',
-        path: '/repo/orca/acme-api',
+        repoId: 'repo-epsilonkit',
+        path: '/repo/epsilonkit/acme-api',
         displayName: 'acme-api',
         branch: 'acme-api',
         head: 'abc123',
@@ -42,8 +42,8 @@ const store = {
   },
   activeWorktreeId: WT,
   openFiles: ['server.ts', 'routes.ts'].map((name) => ({
-    id: `/repo/orca/acme-api/${name}`,
-    filePath: `/repo/orca/acme-api/${name}`,
+    id: `/repo/epsilonkit/acme-api/${name}`,
+    filePath: `/repo/epsilonkit/acme-api/${name}`,
     relativePath: name,
     worktreeId: WT,
     language: 'typescript',
@@ -66,11 +66,11 @@ function seedChip(tabIds: readonly string[]): void {
   }
   const state = useAppStore.getState()
   const first = state.createUnifiedTab(WT, 'editor', {
-    entityId: '/repo/orca/acme-api/server.ts',
+    entityId: '/repo/epsilonkit/acme-api/server.ts',
     label: 'server.ts'
   })
   state.createUnifiedTab(WT, 'editor', {
-    entityId: '/repo/orca/acme-api/routes.ts',
+    entityId: '/repo/epsilonkit/acme-api/routes.ts',
     label: 'routes.ts'
   })
   setWindowOwnershipSnapshot({

@@ -36,7 +36,7 @@ function getShellReadyWrapperBaseDir(): string {
   // Isolate content-addressed trees from older daemons that overwrite the legacy shell-ready directory.
   // Temp fallback serves old/test launchers; production supplies ORCA_USER_DATA_PATH.
   // Only file sizes are checked, so do not use the shared-temp fallback in production.
-  return join(userDataPath || tmpdir(), userDataPath ? 'shell-wrappers' : 'orca-shell-wrappers')
+  return join(userDataPath || tmpdir(), userDataPath ? 'shell-wrappers' : 'epsilonkit-shell-wrappers')
 }
 
 // Cache the digest per base directory so changing ORCA_USER_DATA_PATH selects a fresh root.
@@ -110,7 +110,7 @@ export function shellPathSupportsPtyStartupBarrier(shellPath: string): boolean {
 }
 
 /**
- * A wsl.exe PTY always runs Orca's guest login-shell script, which emits the ready marker through the
+ * A wsl.exe PTY always runs EpsilonKit's guest login-shell script, which emits the ready marker through the
  * guest bash/zsh wrapper or, for a guest shell without one, itself. So the host can hold a startup
  * command behind the barrier even though the host-visible shell is wsl.exe.
  */

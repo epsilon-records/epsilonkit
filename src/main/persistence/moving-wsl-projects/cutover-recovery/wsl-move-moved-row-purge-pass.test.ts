@@ -29,7 +29,7 @@ vi.mock('../../../../shared/remote-runtime/host-store/runtime-environment-store'
   listEnvironments: async () => [
     {
       id: 'wsl:Ubuntu',
-      orcadDeployment: {
+      ekidDeployment: {
         kind: 'wsl',
         distro: 'Ubuntu',
         distroId: GUID,
@@ -60,7 +60,7 @@ afterEach(() => {
 
 const localRow: Repo = {
   ...repo('repo-1', MOVED_REPO_PATH),
-  orcadRetained: { migrationId: 'move-1', environmentId: 'wsl:Ubuntu' }
+  ekidRetained: { migrationId: 'move-1', environmentId: 'wsl:Ubuntu' }
 }
 
 function record(state: WslMoveOrchestratorRecord['state']): WslMoveOrchestratorRecord {
@@ -88,7 +88,7 @@ async function purge(sidecarText: string): Promise<string[]> {
     getHostRepoCatalogSnapshots: () => ({
       'wsl:Ubuntu': {
         repos: [repo('repo-1', '/home/dev/repo-1')],
-        reposAnswered: { runtimeId: 'orcad-1', distroId: GUID, at: '2026-11-01T00:00:00.000Z' }
+        reposAnswered: { runtimeId: 'ekid-1', distroId: GUID, at: '2026-11-01T00:00:00.000Z' }
       }
     }),
     purgeWslMovedRows: (refs) => refs.length,

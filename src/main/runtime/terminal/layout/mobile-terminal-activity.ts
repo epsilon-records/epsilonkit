@@ -1,8 +1,8 @@
-import { OrcaRuntimeWithMarkPtyLivenessUnverifiable } from './terminal-input-floor'
+import { EpsilonKitRuntimeWithMarkPtyLivenessUnverifiable } from './terminal-input-floor'
 import type { RuntimeTerminalDriverState } from '../../../../shared/remote-runtime/session-graph/runtime-session-contracts'
 import { clampTerminalViewport } from '../../../../shared/terminal/viewport/terminal-viewport'
 
-export abstract class OrcaRuntimeWithMobileTookFloor extends OrcaRuntimeWithMarkPtyLivenessUnverifiable {
+export abstract class EpsilonKitRuntimeWithMobileTookFloor extends EpsilonKitRuntimeWithMarkPtyLivenessUnverifiable {
   abstract applyMobileDisplayMode(ptyId: string): Promise<boolean>
   abstract setMobileDisplayMode(ptyId: string, mode: 'auto' | 'desktop'): void
 

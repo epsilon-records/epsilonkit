@@ -1,7 +1,7 @@
 import { ORCA_ISSUE_FIELDS, ORCA_PROJECT_FIELDS } from '../projects/linear-project-graphql'
 
 export const CUSTOM_VIEWS_QUERY = `
-  query OrcaLinearCustomViews(
+  query EpsilonKitLinearCustomViews(
     $first: Int,
     $filter: CustomViewFilter,
     $orderBy: PaginationOrderBy
@@ -42,7 +42,7 @@ export const CUSTOM_VIEWS_QUERY = `
 `
 
 export const CUSTOM_VIEW_QUERY = `
-  query OrcaLinearCustomView($id: String!) {
+  query EpsilonKitLinearCustomView($id: String!) {
     customView(id: $id) {
       id
       name
@@ -74,7 +74,7 @@ export const CUSTOM_VIEW_QUERY = `
 `
 
 export const CUSTOM_VIEW_ISSUES_QUERY = `
-  query OrcaLinearCustomViewIssues(
+  query EpsilonKitLinearCustomViewIssues(
     $id: String!,
     $first: Int,
     $after: String,
@@ -97,7 +97,7 @@ export const CUSTOM_VIEW_ISSUES_QUERY = `
 `
 
 export const CUSTOM_VIEW_PROJECTS_QUERY = `
-  query OrcaLinearCustomViewProjects($id: String!, $first: Int, $orderBy: PaginationOrderBy) {
+  query EpsilonKitLinearCustomViewProjects($id: String!, $first: Int, $orderBy: PaginationOrderBy) {
     customView(id: $id) {
       id
       modelName

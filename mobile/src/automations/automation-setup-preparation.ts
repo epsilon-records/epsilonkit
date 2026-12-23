@@ -1,24 +1,24 @@
-import { EMPTY_ORCA_HOOK_CONTENT_HASH } from '../../../src/shared/hashing/orca-hook-content-hash'
-import { canUseRepoWideTrust } from '../../../src/shared/workspace-setup/hooks/orca-hook-trust-entries'
+import { EMPTY_ORCA_HOOK_CONTENT_HASH } from '../../../src/shared/hashing/epsilonkit-hook-content-hash'
+import { canUseRepoWideTrust } from '../../../src/shared/workspace-setup/hooks/epsilonkit-hook-trust-entries'
 import {
   parseExecutionHostId,
   type ExecutionHostId
 } from '../../../src/shared/execution-host/execution-host'
 import { findAutomationRepo } from '../../../src/shared/automations/ownership/automation-repo-target'
 import { getAutomationSetupDefaultDecision } from '../../../src/shared/automations/launch/automation-setup-decision'
-import type { PersistedTrustedOrcaHooks } from '../../../src/shared/workspace-setup/orca-yaml-hook-types'
+import type { PersistedTrustedEpsilonKitHooks } from '../../../src/shared/workspace-setup/epsilonkit-yaml-hook-types'
 import {
   newWorkspaceSetupHooksRead,
   newWorkspaceUiStateRead
 } from '../new-workspace/creation/runtime/new-workspace-operations'
-import type { OrcaHookTrustPrompt } from '../components/hook-trust/OrcaHookTrustDrawer'
+import type { EpsilonKitHookTrustPrompt } from '../components/hook-trust/EpsilonKitHookTrustDrawer'
 import { newTabRepoListRead } from '../session/agent-launch/mobile-runtime-repo-operations'
 import {
-  isOrcaHookTrusted,
+  isEpsilonKitHookTrusted,
   normalizeSetupHookTrust,
   readRepoHooksSetupCommand,
-  usesVersionedOrcaHookTrust,
-  wasOrcaHookPreviouslyApproved
+  usesVersionedEpsilonKitHookTrust,
+  wasEpsilonKitHookPreviouslyApproved
 } from '../new-workspace/creation/setup-hook-trust'
 import type { RpcClient } from '../transport/rpc/rpc-client-contract'
 import type { AutomationDraft } from './automation-draft'
@@ -38,8 +38,8 @@ export async function prepareAutomationSetup(args: {
   targets: AutomationTargets
   current: () => boolean
   confirm: (
-    prompt: OrcaHookTrustPrompt,
-    trust: PersistedTrustedOrcaHooks,
+    prompt: EpsilonKitHookTrustPrompt,
+    trust: PersistedTrustedEpsilonKitHooks,
     repos: readonly { id: string }[]
   ) => Promise<'run' | 'skip' | null>
 }): Promise<AutomationDraft | null> {
@@ -107,12 +107,12 @@ export async function prepareAutomationSetup(args: {
       : { ...draft, setupDecision: 'inherit', setupTrustHash: undefined }
   }
   // Trust can only be saved on a paired desktop; a runtime host never trusts the repo.
-  let trust: PersistedTrustedOrcaHooks = {}
+  let trust: PersistedTrustedEpsilonKitHooks = {}
   if (!runtimeHost) {
     try {
       const reply = newWorkspaceUiStateRead.interpret(await newWorkspaceUiStateRead.request(client))
       if (reply.accepted) {
-        trust = reply.value?.trustedOrcaHooks ?? {}
+        trust = reply.value?.trustedEpsilonKitHooks ?? {}
       }
     } catch {
       // An unreadable approval record grants no trust.
@@ -131,7 +131,7 @@ export async function prepareAutomationSetup(args: {
     }
     return { ...draft, setupDecision: 'run', setupTrustHash: EMPTY_ORCA_HOOK_CONTENT_HASH }
   }
-  if (isOrcaHookTrusted(trust, repos, setup.repoId, 'setup', setupTrust.contentHash)) {
+  if (isEpsilonKitHookTrusted(trust, repos, setup.repoId, 'setup', setupTrust.contentHash)) {
     return {
       ...draft,
       setupDecision: 'run',
@@ -146,8 +146,8 @@ export async function prepareAutomationSetup(args: {
       repoId: setup.repoId,
       repoName: setup.displayName,
       ...setupTrust,
-      previouslyApproved: wasOrcaHookPreviouslyApproved(trust, setup.repoId, 'setup'),
-      versionOnly: usesVersionedOrcaHookTrust(repos, setup.repoId)
+      previouslyApproved: wasEpsilonKitHookPreviouslyApproved(trust, setup.repoId, 'setup'),
+      versionOnly: usesVersionedEpsilonKitHookTrust(repos, setup.repoId)
     },
     trust,
     repos
@@ -156,7 +156,7 @@ export async function prepareAutomationSetup(args: {
     return null
   }
   // A runtime host or multi-host repo can't save repo-wide trust, so later runs stay pinned to the approved content.
-  return approved === 'run' && (runtimeHost || usesVersionedOrcaHookTrust(repos, setup.repoId))
+  return approved === 'run' && (runtimeHost || usesVersionedEpsilonKitHookTrust(repos, setup.repoId))
     ? { ...draft, setupDecision: 'run', setupTrustHash: setupTrust.contentHash }
     : { ...draft, setupDecision: approved, setupTrustHash: undefined }
 }

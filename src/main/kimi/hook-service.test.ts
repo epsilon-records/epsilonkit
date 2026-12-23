@@ -15,7 +15,7 @@ import { kimiHookService } from './hook-service'
 import { buildManagedKimiHooksBlock } from './kimi-hook-config-toml'
 import { localDiskSftp } from '../agent-hooks/installation/remote/local-disk-sftp.test-fixture'
 
-// #49505: a re-serialized config holds Orca's hooks as an inline array.
+// #49505: a re-serialized config holds EpsilonKit's hooks as an inline array.
 describe('Kimi hook config ownership', () => {
   let home: string
   let configPath: string
@@ -23,7 +23,7 @@ describe('Kimi hook config ownership', () => {
   let inline: string
 
   beforeEach(() => {
-    home = mkdtempSync(join(tmpdir(), 'orca-kimi-hooks-'))
+    home = mkdtempSync(join(tmpdir(), 'epsilonkit-kimi-hooks-'))
     mkdirSync(join(home, '.kimi-code'))
     configPath = join(home, '.kimi-code', 'config.toml')
     homedirMock.mockReturnValue(home)

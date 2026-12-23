@@ -17,19 +17,19 @@ runs:
         import { execFileSync } from 'node:child_process'
         import { createHash } from 'node:crypto'
         import { appendFileSync } from 'node:fs'
-        import { orcaSidecarFingerprint } from './config/scripts/native-build/build-orca-sidecar.mjs'
-        import { orcaTerminalHostFingerprint } from './config/scripts/native-build/build-orca-terminal-host.mjs'
+        import { epsilonkitSidecarFingerprint } from './config/scripts/native-build/build-epsilonkit-sidecar.mjs'
+        import { epsilonkitTerminalHostFingerprint } from './config/scripts/native-build/build-epsilonkit-terminal-host.mjs'
         const { platform, arch } = process
         const hash = createHash('sha256')
           .update(execFileSync('rustc', ['-Vv']))
-          .update(orcaSidecarFingerprint(process.cwd(), platform, arch))
-        const binaries = [`native/orca-sidecar/.build/${platform}-${arch}/orca-sidecar${platform === 'win32' ? '.exe' : ''}`]
+          .update(epsilonkitSidecarFingerprint(process.cwd(), platform, arch))
+        const binaries = [`native/epsilonkit-sidecar/.build/${platform}-${arch}/epsilonkit-sidecar${platform === 'win32' ? '.exe' : ''}`]
         if (platform === 'darwin') {
           hash.update(execFileSync('xcodebuild', ['-version']))
         }
         if (platform === 'linux' || platform === 'darwin') {
-          hash.update(orcaTerminalHostFingerprint(process.cwd(), platform, arch))
-          binaries.push(`native/orca-terminal-host/.build/${platform}-${arch}/orca-terminal-host`)
+          hash.update(epsilonkitTerminalHostFingerprint(process.cwd(), platform, arch))
+          binaries.push(`native/epsilonkit-terminal-host/.build/${platform}-${arch}/epsilonkit-terminal-host`)
         }
         const files = binaries.flatMap(path => [path, path + '.sha256'])
         appendFileSync(process.env.GITHUB_OUTPUT, `key=desktop-rust-v1-${platform}-${arch}-${hash.digest('hex')}\n`)
@@ -47,9 +47,9 @@ runs:
       if: inputs.warm == 'true'
       shell: bash
       run: |
-        node config/scripts/native-build/build-orca-sidecar.mjs
+        node config/scripts/native-build/build-epsilonkit-sidecar.mjs
         if [[ "$RUNNER_OS" != Windows ]]; then
-          node config/scripts/native-build/build-orca-terminal-host.mjs
+          node config/scripts/native-build/build-epsilonkit-terminal-host.mjs
         fi
 
     - name: Limit desktop Rust cache inputs

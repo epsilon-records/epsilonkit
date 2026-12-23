@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import type { resolve as resolveHook } from './plugin-test-hooks'
 
-const pluginRoot = realpathSync(mkdtempSync(join(tmpdir(), 'orca-plugin-test-')))
+const pluginRoot = realpathSync(mkdtempSync(join(tmpdir(), 'epsilonkit-plugin-test-')))
 let resolve: typeof resolveHook
 
 beforeAll(async () => {

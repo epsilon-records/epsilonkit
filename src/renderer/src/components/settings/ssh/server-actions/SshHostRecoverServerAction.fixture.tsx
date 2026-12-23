@@ -1,10 +1,10 @@
 import { defineFixture } from '../../../../component-fixtures/component-fixture'
-import type { OrcadManagedStaleLockReclaimResult } from '../../../../../../shared/remote-runtime/orcad-lifecycle/orcad-managed-runtime'
+import type { EkidManagedStaleLockReclaimResult } from '../../../../../../shared/remote-runtime/ekid-lifecycle/ekid-managed-runtime'
 import type { SshManagedServerStatus } from '../../../../../../shared/remote-runtime/ssh/ssh-types'
 import { SshHostRecoverServerDialog } from './SshHostRecoverServerAction'
 
 const DETAIL =
-  'orcad holds the data root. If it is not running anywhere, run `/opt/bun /slot/orcad.js --reclaim-stale-lock --data-root /home/dev/.orca` on the machine it ran on.'
+  'ekid holds the data root. If it is not running anywhere, run `/opt/bun /slot/ekid.js --reclaim-stale-lock --data-root /home/dev/.orca` on the machine it ran on.'
 
 const status: SshManagedServerStatus = {
   kind: 'managed',
@@ -12,10 +12,10 @@ const status: SshManagedServerStatus = {
   serving: { state: 'unverifiable', detail: DETAIL }
 }
 
-const eligible: OrcadManagedStaleLockReclaimResult = {
+const eligible: EkidManagedStaleLockReclaimResult = {
   status: 'eligible',
   message: 'The lock was written before this host last restarted.',
-  lockPath: '/home/dev/.orca/orcad.lock',
+  lockPath: '/home/dev/.orca/ekid.lock',
   evidence: {
     pid: 4182,
     host: 'devbox-2',
@@ -42,14 +42,14 @@ async function confirmAndClear(): Promise<void> {
 }
 
 function dialogFixture(
-  reclaim: (args: { yes: boolean }) => Promise<OrcadManagedStaleLockReclaimResult>,
+  reclaim: (args: { yes: boolean }) => Promise<EkidManagedStaleLockReclaimResult>,
   interact?: () => Promise<void>
 ) {
   return defineFixture({
     width: 640,
     setup: () => {
       Object.assign(window.api.runtimeEnvironments, {
-        managedOrcad: { reclaimStaleLock: reclaim }
+        managedEkid: { reclaimStaleLock: reclaim }
       })
     },
     render: () => (

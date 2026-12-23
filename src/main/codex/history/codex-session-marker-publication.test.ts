@@ -52,7 +52,7 @@ const debt = {
   baselineScannedFiles: 1
 }
 beforeEach(() => {
-  root = mkdtempSync(join(tmpdir(), 'orca-marker-'))
+  root = mkdtempSync(join(tmpdir(), 'epsilonkit-marker-'))
   vi.stubEnv('ORCA_USER_DATA_PATH', root)
   home = join(root, 'system')
   sessions = join(home, 'sessions')

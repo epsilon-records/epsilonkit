@@ -13,13 +13,13 @@ export type LarkDiagnosticsInput = {
   wsHistory: readonly LarkWsHistoryEntry[]
   apiErrors: readonly LarkApiErrorRecord[]
   groupMsgStatus?: LarkGroupMsgStatus
-  orcaVersion?: string
+  epsilonkitVersion?: string
   platform?: NodeJS.Platform
 }
 
 export type LarkDiagnosticsBundle = {
   region: LarkRegion
-  orcaVersion: string
+  epsilonkitVersion: string
   platform: string
   appId: string
   wsState: LarkWsConnectionState
@@ -47,8 +47,8 @@ function sanitizePath(rawPath: string): string {
 export function buildLarkDiagnosticsBundle(input: LarkDiagnosticsInput): LarkDiagnosticsBundle {
   return {
     region: input.region,
-    orcaVersion:
-      input.orcaVersion ??
+    epsilonkitVersion:
+      input.epsilonkitVersion ??
       process.env.ORCA_APP_VERSION ??
       process.env.npm_package_version ??
       'unknown',

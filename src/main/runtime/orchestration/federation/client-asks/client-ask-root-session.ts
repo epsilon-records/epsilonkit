@@ -1,12 +1,12 @@
 import type { OrchestrationDb } from '../../db/orchestration-db'
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { EpsilonKitRuntimeService } from '../../../epsilonkit-runtime'
 import { resolveOrchestrationParty } from '../../addressing/orchestration-party'
 import { botOfSession } from '../../../../bots/bot-session-tabs'
 import {
-  formatOrcaSessionAddress,
-  isOrcaSessionId,
-  parseOrcaSessionAddress
-} from '../../../../../shared/agent-session/identity/orca-session-address'
+  formatEpsilonKitSessionAddress,
+  isEpsilonKitSessionId,
+  parseEpsilonKitSessionAddress
+} from '../../../../../shared/agent-session/identity/epsilonkit-session-address'
 
 // Coordinator chains are a few levels deep; the bound only stops a corrupt cycle.
 const MAX_CHAIN = 32
@@ -32,14 +32,14 @@ export function clientAskRootSession(db: OrchestrationDb, address: string): stri
  *  or for a worker, the agent owning the coordinator at the top of its chain. Resolves the caller's
  *  host mailbox address (including minted worker handles and terminal handles) before walking. */
 export function clientAskCallerBotId(
-  runtime: Pick<OrcaRuntimeService, 'bots' | 'getExistingOrchestrationDbForReceipts'>,
+  runtime: Pick<EpsilonKitRuntimeService, 'bots' | 'getExistingOrchestrationDbForReceipts'>,
   caller: string | null | undefined
 ): string | null {
   if (!caller) {
     return null
   }
   const db = runtime.getExistingOrchestrationDbForReceipts()
-  const rawAddress = isOrcaSessionId(caller) ? formatOrcaSessionAddress(caller) : caller
+  const rawAddress = isEpsilonKitSessionId(caller) ? formatEpsilonKitSessionAddress(caller) : caller
   let address = rawAddress
   if (db) {
     try {
@@ -49,6 +49,6 @@ export function clientAskCallerBotId(
     }
   }
   const root = db ? clientAskRootSession(db, address) : address
-  const sessionId = parseOrcaSessionAddress(root)
+  const sessionId = parseEpsilonKitSessionAddress(root)
   return (sessionId && botOfSession(runtime.bots, sessionId)?.id) ?? null
 }

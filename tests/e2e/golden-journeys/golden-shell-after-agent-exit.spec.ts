@@ -1,4 +1,4 @@
-import { test } from '../desktop/electron-fixtures/orca-app'
+import { test } from '../desktop/electron-fixtures/epsilonkit-app'
 import { expect } from '@stablyai/playwright-test'
 import {
   configureGoldenStubAgent,
@@ -27,39 +27,39 @@ function buildSplitMarkerEcho(prefix: string, suffix: string): { command: string
   return { command, marker: `${prefix}${suffix}` }
 }
 
-test('opens a clean live shell after an agent exits', async ({ electronApp, orcaPage }) => {
+test('opens a clean live shell after an agent exits', async ({ electronApp, epsilonkitPage }) => {
   if (process.platform === 'linux' && process.env.ORCA_BACKGROUND_LAUNCH === '1') {
     // Hidden Linux windows can stop producing the frames Playwright needs for click stability.
-    const window = await electronApp.browserWindow(orcaPage)
+    const window = await electronApp.browserWindow(epsilonkitPage)
     await window.evaluate((win) => win.webContents.setBackgroundThrottling(false))
   }
-  await waitForSessionReady(orcaPage)
-  await waitForActiveWorktree(orcaPage)
-  await ensureTerminalVisible(orcaPage)
-  await configureGoldenStubAgent(orcaPage)
-  await launchGoldenStubAgentFromNewTab(orcaPage)
+  await waitForSessionReady(epsilonkitPage)
+  await waitForActiveWorktree(epsilonkitPage)
+  await ensureTerminalVisible(epsilonkitPage)
+  await configureGoldenStubAgent(epsilonkitPage)
+  await launchGoldenStubAgentFromNewTab(epsilonkitPage)
 
-  await orcaPage.keyboard.type('exit')
-  await orcaPage.keyboard.press('Enter')
-  await waitForTerminalOutput(orcaPage, GOLDEN_STUB_EXIT_MARKER, 15_000)
+  await epsilonkitPage.keyboard.type('exit')
+  await epsilonkitPage.keyboard.press('Enter')
+  await waitForTerminalOutput(epsilonkitPage, GOLDEN_STUB_EXIT_MARKER, 15_000)
 
-  const tabsBeforeShell = await orcaPage.locator('[data-testid="sortable-tab"]').count()
-  await createTerminalTabFromMenu(orcaPage)
-  await expect(orcaPage.locator('[data-testid="sortable-tab"]')).toHaveCount(tabsBeforeShell + 1)
-  const shellPtyId = await waitForActivePanePtyId(orcaPage)
+  const tabsBeforeShell = await epsilonkitPage.locator('[data-testid="sortable-tab"]').count()
+  await createTerminalTabFromMenu(epsilonkitPage)
+  await expect(epsilonkitPage.locator('[data-testid="sortable-tab"]')).toHaveCount(tabsBeforeShell + 1)
+  const shellPtyId = await waitForActivePanePtyId(epsilonkitPage)
   // A bound pane can precede transport readiness; wait or marker keystrokes may be dropped.
-  expect(await waitForRestoredTerminalInputReady(orcaPage, shellPtyId)).toBe(true)
+  expect(await waitForRestoredTerminalInputReady(epsilonkitPage, shellPtyId)).toBe(true)
 
   const afterAgent = buildSplitMarkerEcho('after-', 'agent')
-  await focusActiveTerminalInput(orcaPage)
-  await orcaPage.keyboard.type(afterAgent.command)
-  await orcaPage.keyboard.press('Enter')
-  await waitForTerminalOutput(orcaPage, afterAgent.marker, 15_000)
+  await focusActiveTerminalInput(epsilonkitPage)
+  await epsilonkitPage.keyboard.type(afterAgent.command)
+  await epsilonkitPage.keyboard.press('Enter')
+  await waitForTerminalOutput(epsilonkitPage, afterAgent.marker, 15_000)
 
   const afterShiftEnter = buildSplitMarkerEcho('after-shift-', 'enter')
-  await orcaPage.keyboard.press('Shift+Enter')
-  await orcaPage.keyboard.type(afterShiftEnter.command)
-  await orcaPage.keyboard.press('Enter')
-  await waitForTerminalOutput(orcaPage, afterShiftEnter.marker, 15_000)
-  await expect(orcaPage.locator('[data-testid="sortable-tab"]')).toHaveCount(tabsBeforeShell + 1)
+  await epsilonkitPage.keyboard.press('Shift+Enter')
+  await epsilonkitPage.keyboard.type(afterShiftEnter.command)
+  await epsilonkitPage.keyboard.press('Enter')
+  await waitForTerminalOutput(epsilonkitPage, afterShiftEnter.marker, 15_000)
+  await expect(epsilonkitPage.locator('[data-testid="sortable-tab"]')).toHaveCount(tabsBeforeShell + 1)
 })

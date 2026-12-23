@@ -47,12 +47,12 @@ type AgentStartupPlanArgs = {
   agentEnv?: Record<string, string> | null
   sessionOptions?: Record<string, SessionOptionValue>
   sessionOptionsOverrideAgentArgs?: boolean
-  /** Remote Linux deploys orca, so skip the local-only orca-ide rename. */
+  /** Remote Linux deploys epsilonkit, so skip the local-only epsilonkit-ide rename. */
   isRemote?: boolean
-  /** Orca types into this launch after start, so a startup update prompt would take that input. */
+  /** EpsilonKit types into this launch after start, so a startup update prompt would take that input. */
   suppressStartupUpdatePrompt?: boolean
   antigravityAgentViewOnStart?: true
-  /** Orca pastes a prompt or draft into this launch after start rather than carrying it on the line. */
+  /** EpsilonKit pastes a prompt or draft into this launch after start rather than carrying it on the line. */
   pastesPromptAfterStart?: boolean
 }
 
@@ -76,7 +76,7 @@ function planAgentStartup(args: AgentStartupPlanArgs): AgentStartupPlan | null {
     sessionOptionsOverrideAgentArgs: args.sessionOptionsOverrideAgentArgs,
     isRemote: args.isRemote,
     suppressStartupUpdatePrompt: args.suppressStartupUpdatePrompt,
-    // Agent View on Start takes whatever Orca types or pastes after start; an argv prompt reaches the composer.
+    // Agent View on Start takes whatever EpsilonKit types or pastes after start; an argv prompt reaches the composer.
     suppressAntigravityAgentView:
       args.antigravityAgentViewOnStart &&
       Boolean(args.suppressStartupUpdatePrompt || args.pastesPromptAfterStart)
@@ -173,7 +173,7 @@ function planAgentStartup(args: AgentStartupPlanArgs): AgentStartupPlan | null {
     }
     return {
       agent,
-      // Hermes chat --query owns readiness/submission; Orca only bounds and quotes its native invocation.
+      // Hermes chat --query owns readiness/submission; EpsilonKit only bounds and quotes its native invocation.
       launchCommand: queryPlan.command,
       expectedProcess: config.expectedProcess,
       followupPrompt: null,

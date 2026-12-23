@@ -30,9 +30,9 @@ function manifestYaml(version: string, protocol: number | null): string {
   return [
     `version: ${version}`,
     'files:',
-    '  - url: orca-installer.bin',
+    '  - url: epsilonkit-installer.bin',
     '    sha512: test',
-    'path: orca-installer.bin',
+    'path: epsilonkit-installer.bin',
     ...(protocol === null ? [] : ['vendor:', `  daemonProtocolVersion: ${protocol}`])
   ].join('\n')
 }

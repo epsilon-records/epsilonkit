@@ -3,9 +3,9 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { installFakeAppEnvironment } from '../../../config/scripts/test-runtime/environment/vitest-host-ports-setup'
-import { profileStateDatabaseFile } from '../../shared/orca-profiles/profile-state-storage-paths'
-import { getOrcaProfileDataFile } from '../orca-profiles/profile-storage-paths'
-import { initializeNewOrcaProfileState } from '../orca-profiles/storage/new-profile-state'
+import { profileStateDatabaseFile } from '../../shared/epsilonkit-profiles/profile-state-storage-paths'
+import { getEpsilonKitProfileDataFile } from '../epsilonkit-profiles/profile-storage-paths'
+import { initializeNewEpsilonKitProfileState } from '../epsilonkit-profiles/storage/new-profile-state'
 import { listEnabledWorkspaceCleanupRules } from '../workspaces/cleanup/workspace-cleanup-enabled-rules'
 import { Store } from './loading-store/store'
 import { StoreRuntimeState } from './loading-store/store-runtime-state'
@@ -67,7 +67,7 @@ const offlineLocation = () => ({
 
 function resetTestDir(): void {
   rmSync(testState.dir, { recursive: true, force: true })
-  testState.dir = mkdtempSync(join(tmpdir(), 'orca-bot-cleanup-cohort-'))
+  testState.dir = mkdtempSync(join(tmpdir(), 'epsilonkit-bot-cleanup-cohort-'))
   installFakeAppEnvironment({ getPath: () => testState.dir })
 }
 
@@ -83,7 +83,7 @@ function reloadSavedStateForDirtyCheck() {
 
 describe('bot workspaces cleanup existing-profile cohort', () => {
   beforeEach(() => {
-    testState.dir = mkdtempSync(join(tmpdir(), 'orca-bot-cleanup-cohort-'))
+    testState.dir = mkdtempSync(join(tmpdir(), 'epsilonkit-bot-cleanup-cohort-'))
     installFakeAppEnvironment({ getPath: () => testState.dir })
   })
 
@@ -263,8 +263,8 @@ describe('bot workspaces cleanup existing-profile cohort', () => {
     await closeTestStores()
 
     resetTestDir()
-    await initializeNewOrcaProfileState('persistence-test', undefined, testState.dir)
-    const createdFile = getOrcaProfileDataFile('persistence-test', testState.dir)
+    await initializeNewEpsilonKitProfileState('persistence-test', undefined, testState.dir)
+    const createdFile = getEpsilonKitProfileDataFile('persistence-test', testState.dir)
     expect(
       createSqliteTestStore(Store, { dataFile: createdFile }).getSettings().workspaceCleanupPolicy
         ?.botWorkspaces.enabled

@@ -66,11 +66,11 @@ export function bindShellProbeLifetime(
   return { kill, release: () => process.off('exit', kill) }
 }
 
-/** Shell PATH order first, then Orca's own entries the shell lacks, so nothing reachable before goes missing. */
-export function keepOrcaPathEntries(
+/** Shell PATH order first, then EpsilonKit's own entries the shell lacks, so nothing reachable before goes missing. */
+export function keepEpsilonKitPathEntries(
   captured: NodeJS.ProcessEnv,
-  orcaEnv: NodeJS.ProcessEnv
+  epsilonkitEnv: NodeJS.ProcessEnv
 ): NodeJS.ProcessEnv {
-  const segments = [captured.PATH, orcaEnv.PATH].flatMap((value) => value?.split(delimiter) ?? [])
+  const segments = [captured.PATH, epsilonkitEnv.PATH].flatMap((value) => value?.split(delimiter) ?? [])
   return { ...captured, PATH: [...new Set(segments.filter(Boolean))].join(delimiter) }
 }

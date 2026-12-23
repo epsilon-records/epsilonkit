@@ -8,16 +8,16 @@ import {
   type ElectronApplication,
   type Page
 } from '@stablyai/playwright-test'
-import { test, expect } from './helpers/orca-app'
+import { test, expect } from './helpers/epsilonkit-app'
 import { TEST_REPO_PATH_FILE } from './global-setup'
-import { attachRepoAndOpenTerminal, createRestartSession } from './helpers/orca-restart'
+import { attachRepoAndOpenTerminal, createRestartSession } from './helpers/epsilonkit-restart'
 import { closeElectronAppForE2E } from './helpers/electron-process-shutdown'
 import { createElectronHomeIsolation } from './helpers/electron-home-isolation'
 import {
   cleanPackagedInheritedEnv,
   packagedExecutable,
   packagedExecutableMissing
-} from './helpers/packaged-old-orca'
+} from './helpers/packaged-old-epsilonkit'
 import {
   countVisibleTerminalPanes,
   splitActiveTerminalPane,
@@ -102,7 +102,7 @@ test('a switch-on profile opens in the last release, and survives alternating bu
 {}, testInfo) => {
   test.skip(
     packagedExecutableMissing,
-    'ORCA_CROSS_VERSION_PACKAGED_EXECUTABLE must point at a released Orca'
+    'ORCA_CROSS_VERSION_PACKAGED_EXECUTABLE must point at a released EpsilonKit'
   )
   test.setTimeout(600_000)
   const repoPath = readFileSync(TEST_REPO_PATH_FILE, 'utf8').trim()

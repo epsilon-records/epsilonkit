@@ -50,20 +50,20 @@ export function searchSshConfigHosts(
       continue
     }
     seenAliases.add(normalizedAlias)
-    const aliasInOrca = existingAliases.has(normalizedAlias)
-    const alreadyInOrca = aliasInOrca || routeDuplicateAliases.has(normalizedAlias)
+    const aliasInEpsilonKit = existingAliases.has(normalizedAlias)
+    const alreadyInEpsilonKit = aliasInEpsilonKit || routeDuplicateAliases.has(normalizedAlias)
     // Tombstones suppress bulk import, not picker visibility, so deleting a target cannot make config look empty.
     // Alias-only, because Restore re-adopts by alias.
-    const previouslyRemoved = !aliasInOrca && suppressedAliasSet.has(normalizedAlias)
+    const previouslyRemoved = !aliasInEpsilonKit && suppressedAliasSet.has(normalizedAlias)
     totalHostCount += 1
     // Match passive import: Add all preserves tombstones.
-    newHostCount += alreadyInOrca || suppressedAliasSet.has(normalizedAlias) ? 0 : 1
+    newHostCount += alreadyInEpsilonKit || suppressedAliasSet.has(normalizedAlias) ? 0 : 1
     if (!matchesQuery(entry, normalizedQuery)) {
       continue
     }
     matchCount += 1
     if (summaries.length < SSH_CONFIG_HOST_RESULT_LIMIT) {
-      summaries.push(toSummary(entry, alreadyInOrca, previouslyRemoved))
+      summaries.push(toSummary(entry, alreadyInEpsilonKit, previouslyRemoved))
     }
   }
 
@@ -139,7 +139,7 @@ function matchesAlias(entry: SshConfigHost, normalizedAlias: string): boolean {
 
 function toSummary(
   entry: SshConfigHost,
-  alreadyInOrca: boolean,
+  alreadyInEpsilonKit: boolean,
   previouslyRemoved = false
 ): SshConfigHostSummary {
   const proxyCommand = activeSshConfigProxy(entry.proxyCommand)
@@ -152,7 +152,7 @@ function toSummary(
     ...(entry.identityFile ? { identityFile: entry.identityFile } : {}),
     ...(proxyCommand ? { proxyCommand } : {}),
     ...(jumpHost ? { jumpHost } : {}),
-    alreadyInOrca,
+    alreadyInEpsilonKit,
     ...(previouslyRemoved ? { previouslyRemoved: true } : {})
   }
 }

@@ -4,12 +4,12 @@ import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { BotSchema, type Bot } from '../../shared/bot-types'
 import { BOT_TELEGRAM_OFF } from '../../shared/connector-bot-telegram-contract'
-import { ORCA_CLOUD_TELEGRAM_CONNECTOR_FLAG } from '../../shared/orca-profiles/orca-cloud-capabilities'
-import { createDefaultLocalOrcaProfile } from '../../shared/orca-profiles/orca-profiles'
+import { ORCA_CLOUD_TELEGRAM_CONNECTOR_FLAG } from '../../shared/epsilonkit-profiles/epsilonkit-cloud-capabilities'
+import { createDefaultLocalEpsilonKitProfile } from '../../shared/epsilonkit-profiles/epsilonkit-profiles'
 import {
   initializeActiveTeamProfile,
   observeActiveTeamSession
-} from '../orca-profiles/cloud-auth/active-team-capabilities'
+} from '../epsilonkit-profiles/cloud-auth/active-team-capabilities'
 import type { ExternalConversationSeam } from '../external-conversations/external-conversation-seam'
 import type { RpcContext } from '../runtime/rpc/core'
 import { BOT_TELEGRAM_METHODS } from '../runtime/rpc/methods/bots-telegram'
@@ -199,10 +199,10 @@ describe('installTelegramHost', () => {
       email: 'tester@example.test',
       linkedAt: 1
     }
-    const profile = { ...createDefaultLocalOrcaProfile(1), cloud: identity }
+    const profile = { ...createDefaultLocalEpsilonKitProfile(1), cloud: identity }
     const setFlag = async (flagValue: boolean | null): Promise<void> => {
       observeActiveTeamSession(
-        '/orca',
+        '/epsilonkit',
         profile.id,
         flagValue === null
           ? undefined
@@ -232,7 +232,7 @@ describe('installTelegramHost', () => {
     const stateRpc = BOT_TELEGRAM_METHODS.find((m) => m.name === 'bots.telegram.state')!
 
     delete process.env.ORCA_TELEGRAM_CONNECTOR
-    initializeActiveTeamProfile('/orca', profile)
+    initializeActiveTeamProfile('/epsilonkit', profile)
     await setFlag(null)
     const installed = installTelegramHost({
       deps: {
@@ -286,10 +286,10 @@ describe('installTelegramHost', () => {
       email: 'tester@example.test',
       linkedAt: 1
     }
-    const profile = { ...createDefaultLocalOrcaProfile(1), cloud: identity }
+    const profile = { ...createDefaultLocalEpsilonKitProfile(1), cloud: identity }
     const setFlag = async (flagValue: boolean | null): Promise<void> => {
       observeActiveTeamSession(
-        '/orca',
+        '/epsilonkit',
         profile.id,
         flagValue === null
           ? undefined
@@ -345,7 +345,7 @@ describe('installTelegramHost', () => {
     }
 
     delete process.env.ORCA_TELEGRAM_CONNECTOR
-    initializeActiveTeamProfile('/orca', profile)
+    initializeActiveTeamProfile('/epsilonkit', profile)
     await setFlag(null)
     const installed = installTelegramHost({
       deps: {

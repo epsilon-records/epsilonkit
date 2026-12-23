@@ -142,7 +142,7 @@ export type WindowOwnershipPersistencePort = {
   clearWindowPayload(windowKey: string): void
 }
 
-/** Catalog and membership facts supplied by OrcaRuntimeService. */
+/** Catalog and membership facts supplied by EpsilonKitRuntimeService. */
 export type WindowMembershipInput = ProjectMembershipInput & {
   readonly unavailableWorktrees?: ReadonlySet<WorkspaceIdentity>
 }

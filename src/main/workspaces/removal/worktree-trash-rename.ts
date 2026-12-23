@@ -10,7 +10,7 @@ import { readCheckoutMarkerState } from './worktree-removal-gitdir-identity'
 export const WORKTREE_TRASH_SIBLING_PREFIX = '.orca-trash-'
 export const WORKTREE_TRASH_SIBLING_PATTERN =
   /^\.orca-trash-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
-const WORKTREE_TRASH_ROLLBACK_MARKER = '-orca-restored-'
+const WORKTREE_TRASH_ROLLBACK_MARKER = '-epsilonkit-restored-'
 
 export type WorktreeTrashRenameVerification = {
   expectedRoot?: string

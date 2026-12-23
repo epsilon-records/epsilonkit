@@ -50,7 +50,7 @@ export function Access({
                 <p className="text-xs text-muted-foreground">
                   {t(
                     'bots.imessage.diskHint',
-                    'This grants broad file access. Orca opens the Messages database read-only.'
+                    'This grants broad file access. EpsilonKit opens the Messages database read-only.'
                   )}
                 </p>
               </div>
@@ -73,7 +73,7 @@ export function Access({
                   {t('bots.imessage.automation', 'Messages Automation')}
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  {t('bots.imessage.send', 'Let Orca ask Messages to send replies.')}
+                  {t('bots.imessage.send', 'Let EpsilonKit ask Messages to send replies.')}
                 </p>
               </div>
               <Button
@@ -96,7 +96,7 @@ export function Access({
         <p className="text-xs text-muted-foreground">
           {t(
             'bots.imessage.restartHint',
-            'If you already allowed Orca, restart it to apply the change.'
+            'If you already allowed EpsilonKit, restart it to apply the change.'
           )}{' '}
           <Button variant="link" size="inlineText" onClick={() => void window.api.app.relaunch()}>
             {t('bots.imessage.restart', 'Restart EpsilonKit')}
@@ -159,7 +159,7 @@ export function Access({
           </summary>
           {t(
             'bots.imessage.limits',
-            'Full Disk Access covers other files too. Messages Automation can send as you. Orca keeps the chat transcript and tracks message IDs for seven days. Only text in one direct conversation is supported.'
+            'Full Disk Access covers other files too. Messages Automation can send as you. EpsilonKit keeps the chat transcript and tracks message IDs for seven days. Only text in one direct conversation is supported.'
           )}
         </details>
       </div>

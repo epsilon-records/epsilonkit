@@ -1,9 +1,9 @@
 import { app, clipboard, dialog, ipcMain } from 'electron'
-import { isRoutedOrcaDeepLink } from './startup/open-routing/orca-deep-link-url'
+import { isRoutedEpsilonKitDeepLink } from './startup/open-routing/epsilonkit-deep-link-url'
 import { createMacAppActivationHandler } from './window/activation/macos-app-activation'
 import {
   isBackgroundLaunch,
-  isOrcadSidecarLaunch
+  isEkidSidecarLaunch
 } from './window/activation/foreground-activation-policy'
 import {
   createDesktopHandoff,
@@ -46,10 +46,10 @@ import {
 } from './persistence/profile-state/startup/profile-state-startup-recovery-dialog'
 import { profileStateDesktopRecoveryArgs } from './startup/profile-startup/profile-state-recovery-preflight'
 import { relaunchWithoutNoNewPrivs } from './startup/quit/relaunch-without-no-new-privs'
-import { profileStateRepairSectionApproval } from '../shared/orca-profiles/profile-state-recovery-command'
+import { profileStateRepairSectionApproval } from '../shared/epsilonkit-profiles/profile-state-recovery-command'
 import { prepareEarlyMainUiLanguage, translateMain } from './i18n/main-i18n'
 import { ProfileStateRecoveryRequiredError } from './persistence/profile-state/recovery/profile-state-recovery-required'
-import { getProfileUserDataPath } from './orca-profiles/profile-storage-paths'
+import { getProfileUserDataPath } from './epsilonkit-profiles/profile-storage-paths'
 import { leaseAppImageGenerationForCurrentProcess } from './cli/appimage/appimage-generation-lease'
 import { configureWslHostsGateForApp } from './wsl/host-lifecycle/wsl-host-gate-startup'
 import { configureRemoteRuntimeE2EEV2HostLatch } from '../shared/remote-runtime/e2ee/node/remote-runtime-e2ee-v2-host-latch'
@@ -122,7 +122,7 @@ function requestDesktopActivation(argv: readonly string[] = []): void {
     return
   }
   // The sidecar’s throwaway profile must never become the user’s window.
-  if (isOrcadSidecarLaunch()) {
+  if (isEkidSidecarLaunch()) {
     requestDesktopHandoff()
     return
   }
@@ -163,7 +163,7 @@ const handleMacAppActivation = createMacAppActivationHandler({
   requestActivation: requestDesktopActivation
 })
 
-// Before anything spawns: no child may inherit Orca's std handles.
+// Before anything spawns: no child may inherit EpsilonKit's std handles.
 clearWindowsStdHandleInheritance()
 installWindowsIsolatedSpawner()
 // A relaunch or installer inherits the parent's published WSL gate state; this process recomputes.
@@ -200,7 +200,7 @@ if (preflightReady) {
     )
   }
   app.on('open-url', (event, url) => {
-    if (!state.deepLinks.accepts(url) && !isRoutedOrcaDeepLink(url)) {
+    if (!state.deepLinks.accepts(url) && !isRoutedEpsilonKitDeepLink(url)) {
       return
     }
     event.preventDefault()
@@ -213,11 +213,11 @@ if (preflightReady) {
     }
     event.preventDefault()
     // Cold-start activation must wait for Electron readiness; sidecars have no pending window.
-    if (app.isReady() || isOrcadSidecarLaunch()) {
+    if (app.isReady() || isEkidSidecarLaunch()) {
       requestDesktopActivation()
     }
   })
-  // Accept explicitly forwarded Orca links without claiming the system orca:// handler.
+  // Accept explicitly forwarded EpsilonKit links without claiming the system orca:// handler.
   state.deepLinks.capture(process.argv)
   state.pluginInstallLinks.capture(process.argv)
   // The first renderer pulls on mount; nothing listens this early.
@@ -234,7 +234,7 @@ if (preflightReady) {
     } catch (error) {
       const detail = error instanceof Error ? error.message : String(error)
       const message =
-        formatProfileStateStartupFailure(error) ?? `Orca could not finish starting: ${detail}`
+        formatProfileStateStartupFailure(error) ?? `EpsilonKit could not finish starting: ${detail}`
       const failureClass = profileStateStartupFailureClass(error)
       if (failureClass !== undefined) {
         recordDurableCrashBreadcrumb(
@@ -299,11 +299,11 @@ if (preflightReady) {
               formatProfileStateStartupFailure(error, translateMain) ??
               translateMain(
                 'startupFailure.finishFailed',
-                'Orca could not finish starting: {{detail}}',
+                'EpsilonKit could not finish starting: {{detail}}',
                 { detail }
               ),
             ...(failureClass === 'recovery-required' || failureClass === 'ambiguous-authority'
-              ? { recoveryCommand: 'orca profile state exports' }
+              ? { recoveryCommand: 'epsilonkit profile state exports' }
               : {}),
             showMessageBox: (options) => dialog.showMessageBox(options),
             copyToClipboard: (text) => clipboard.writeText(text),

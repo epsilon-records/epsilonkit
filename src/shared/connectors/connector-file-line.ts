@@ -40,7 +40,7 @@ export function formatConnectorFileLine(
     )
   }
   const label = name ?? (prefix ? 'a file' : undefined)
-  return `[${prefix}${kind} ${file.id}${label ? `: ${label}${type}` : type}; \`orca ${command} read ${ref} --download ${file.id}\` saves it]`
+  return `[${prefix}${kind} ${file.id}${label ? `: ${label}${type}` : type}; \`epsilonkit ${command} read ${ref} --download ${file.id}\` saves it]`
 }
 
 /** Formats up to MAX_HISTORY_FILES_PER_MESSAGE placeholder lines, noting overflow. */

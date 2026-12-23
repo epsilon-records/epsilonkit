@@ -76,7 +76,7 @@ export function installMainThreadHangWatchdog(options: {
   let worker: Worker
   try {
     worker = spawnWorkerThread(workerPath, {
-      name: 'orca-main-thread-hang-watchdog',
+      name: 'epsilonkit-main-thread-hang-watchdog',
       workerData,
       resourceLimits: {
         maxYoungGenerationSizeMb: 2,

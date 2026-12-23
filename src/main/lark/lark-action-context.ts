@@ -1,4 +1,4 @@
-// Thin REST helpers, host/app resolution, ownership verification, and waking-thread checks for `orca lark`.
+// Thin REST helpers, host/app resolution, ownership verification, and waking-thread checks for `epsilonkit lark`.
 import { botLarkApps, type Bot, type BotLarkLink } from '../../shared/bot-types'
 import {
   abortedLocalAction,

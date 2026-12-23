@@ -48,8 +48,8 @@ type DeleteWorktreeFailureToastOptions = {
   worktreeName: string
   nestedRemovalTarget?: WorktreeRemovalTarget
   onNestedDeleted?: () => void
-  /** The workspace is inside an offline distro: Orca can only forget it. */
-  onRemoveFromOrca?: () => void
+  /** The workspace is inside an offline distro: EpsilonKit can only forget it. */
+  onRemoveFromEpsilonKit?: () => void
   /** A git worktree row: dismiss once the store no longer lists it. */
   dismissWhenRowRemoved?: boolean
 }
@@ -96,7 +96,7 @@ function DeleteWorktreeFailureToastBody({
   nestedRemovalTarget,
   worktreeName,
   onNestedDeleted,
-  onRemoveFromOrca
+  onRemoveFromEpsilonKit
 }: {
   worktreeId: string
   executionHostId?: ExecutionHostId | null
@@ -113,10 +113,10 @@ function DeleteWorktreeFailureToastBody({
   nestedRemovalTarget?: WorktreeRemovalTarget
   worktreeName: string
   onNestedDeleted?: () => void
-  onRemoveFromOrca?: () => void
+  onRemoveFromEpsilonKit?: () => void
 }): React.JSX.Element {
   const t = useTranslate()
-  // A row removed another way (Remove from Orca, another window): its buttons would act on nothing.
+  // A row removed another way (Remove from EpsilonKit, another window): its buttons would act on nothing.
   const listed = useWorktreeStillListed(worktreeId, executionHostId, dismissWhenRowRemoved)
   useEffect(() => {
     if (!listed) {
@@ -160,17 +160,17 @@ function DeleteWorktreeFailureToastBody({
             onAlwaysForceDelete={onAlwaysForceDelete}
           />
         ) : null}
-        {onRemoveFromOrca ? (
+        {onRemoveFromEpsilonKit ? (
           <Button
             type="button"
             variant="outline"
             size="sm"
             onClick={() => {
               toast.dismiss(toastId)
-              onRemoveFromOrca()
+              onRemoveFromEpsilonKit()
             }}
           >
-            {t('auto.components.sidebar.ForgetSshWorkspaceDialog.forget', 'Remove from Orca')}
+            {t('auto.components.sidebar.ForgetSshWorkspaceDialog.forget', 'Remove from EpsilonKit')}
           </Button>
         ) : null}
         {canWaiveArchiveHook ? (
@@ -199,7 +199,7 @@ export function showDeleteWorktreeFailureToast({
   worktreeName,
   nestedRemovalTarget,
   onNestedDeleted,
-  onRemoveFromOrca,
+  onRemoveFromEpsilonKit,
   dismissWhenRowRemoved
 }: DeleteWorktreeFailureToastOptions): void {
   const toastCopy = getDeleteWorktreeToastCopy(
@@ -243,12 +243,12 @@ export function showDeleteWorktreeFailureToast({
         nestedRemovalTarget={nestedTarget}
         worktreeName={worktreeName}
         onNestedDeleted={onNestedDeleted}
-        onRemoveFromOrca={onRemoveFromOrca}
+        onRemoveFromEpsilonKit={onRemoveFromEpsilonKit}
       />
     ),
     // A toast offering a destructive choice must not expire before the user reads the reason.
     duration:
-      canForceDelete || canWaiveArchiveHook === true || nestedTarget || onRemoveFromOrca
+      canForceDelete || canWaiveArchiveHook === true || nestedTarget || onRemoveFromEpsilonKit
         ? Infinity
         : 10000,
     dismissible: true

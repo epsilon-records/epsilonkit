@@ -7,7 +7,7 @@ import * as nativeFileCredentials from './native-file-credentials'
 import * as nativeLinuxCredentials from './native-linux-credentials'
 import { createAntigravityHostCredentialBackend } from './native-credential-backend'
 import { resolveAgyCopySlot } from './native-linux-file-fallback'
-import { copyAgyLoginIntoOrcaHome } from './agy-login-copy'
+import { copyAgyLoginIntoEpsilonKitHome } from './agy-login-copy'
 import { credential } from './native-account-test-fixtures'
 import { parseAntigravityNativeCredential } from './native-credential-codec'
 
@@ -303,7 +303,7 @@ it.skipIf(process.platform === 'win32')(
     const unified = (subject: string) =>
       JSON.stringify({ ...JSON.parse(credential(subject)), unified: true })
     const root = path.join(home, '.gemini', 'antigravity-cli')
-    const chatHome = path.join(home, 'orca-chat')
+    const chatHome = path.join(home, 'epsilonkit-chat')
     const chatApp = path.join(chatHome, 'antigravity-acp')
     await mkdir(root, { recursive: true })
     await mkdir(chatApp, { recursive: true })
@@ -320,7 +320,7 @@ it.skipIf(process.platform === 'win32')(
 
     // 1) Read + chat copy resolve unified token B and write the chat unified session flag.
     expect((await backend.read())?.contents).toBe(tokenB)
-    expect(await copyAgyLoginIntoOrcaHome(chatHome, home, true)).toBe(true)
+    expect(await copyAgyLoginIntoEpsilonKitHome(chatHome, home, true)).toBe(true)
     expect(readFileSync(path.join(chatApp, 'antigravity-oauth-token-unified'), 'utf8')).toBe(tokenB)
     expect(existsSync(path.join(chatApp, 'antigravity-oauth-token-unified-session'))).toBe(true)
     expect(existsSync(path.join(chatApp, 'antigravity-oauth-token'))).toBe(false)
@@ -333,14 +333,14 @@ it.skipIf(process.platform === 'win32')(
     await backend.write(tokenC, tokenB)
     expect((await backend.read())?.contents).toBe(tokenC)
     expect(existsSync(path.join(home, '.gemini', 'antigravity-unified-session'))).toBe(false)
-    expect(await copyAgyLoginIntoOrcaHome(chatHome, home, true)).toBe(true)
+    expect(await copyAgyLoginIntoEpsilonKitHome(chatHome, home, true)).toBe(true)
     expect(readFileSync(path.join(chatApp, 'antigravity-oauth-token-unified'), 'utf8')).toBe(tokenC)
 
     // 4) Locked keyring must report pending and never copy unified or legacy files into chat home.
     linuxSpy.mockRejectedValueOnce(new Error('Your Linux keyring is locked'))
-    const lockedChat = path.join(home, 'orca-chat-locked')
+    const lockedChat = path.join(home, 'epsilonkit-chat-locked')
     await mkdir(path.join(lockedChat, 'antigravity-acp'), { recursive: true })
-    expect(await copyAgyLoginIntoOrcaHome(lockedChat, home, true)).toBe('pending')
+    expect(await copyAgyLoginIntoEpsilonKitHome(lockedChat, home, true)).toBe('pending')
     expect(
       existsSync(path.join(lockedChat, 'antigravity-acp', 'antigravity-oauth-token-unified'))
     ).toBe(false)
@@ -349,7 +349,7 @@ it.skipIf(process.platform === 'win32')(
     await backend.write(legacyA, tokenC)
     expect((await backend.read())?.contents).toBe(legacyA)
     expect(existsSync(path.join(root, 'antigravity-oauth-token-unified-session'))).toBe(false)
-    expect(await copyAgyLoginIntoOrcaHome(chatHome, home, true)).toBe(true)
+    expect(await copyAgyLoginIntoEpsilonKitHome(chatHome, home, true)).toBe(true)
     expect(readFileSync(path.join(chatApp, 'antigravity-oauth-token'), 'utf8')).toBe(legacyA)
     expect(existsSync(path.join(chatApp, 'antigravity-oauth-token-unified'))).toBe(false)
     expect(existsSync(path.join(chatApp, 'antigravity-oauth-token-unified-session'))).toBe(false)
@@ -362,7 +362,7 @@ it.skipIf(process.platform === 'win32')(
     const unified = (subject: string) =>
       JSON.stringify({ ...JSON.parse(credential(subject)), unified: true })
     const root = path.join(home, '.gemini', 'antigravity-cli')
-    const chatHome = path.join(home, 'orca-chat-cancelled')
+    const chatHome = path.join(home, 'epsilonkit-chat-cancelled')
     const chatApp = path.join(chatHome, 'antigravity-acp')
     const legacyFile = path.join(root, 'antigravity-oauth-token')
     const unifiedFile = path.join(root, 'antigravity-oauth-token-unified')
@@ -388,7 +388,7 @@ it.skipIf(process.platform === 'win32')(
     expect(readFileSync(legacyFile, 'utf8')).toBe(legacyA)
     expect(existsSync(appFlag)).toBe(true)
     expect((await backend.read())?.contents).toBe(tokenB)
-    expect(await copyAgyLoginIntoOrcaHome(chatHome, home, true)).toBe(true)
+    expect(await copyAgyLoginIntoEpsilonKitHome(chatHome, home, true)).toBe(true)
     expect(readFileSync(path.join(chatApp, 'antigravity-oauth-token-unified'), 'utf8')).toBe(tokenB)
     expect(existsSync(path.join(chatApp, 'antigravity-oauth-token-unified-session'))).toBe(true)
     expect(existsSync(path.join(chatApp, 'antigravity-oauth-token'))).toBe(false)
@@ -401,7 +401,7 @@ it.skipIf(process.platform === 'win32')(
     expect(rmError).not.toMatchObject({ published: true })
     expect(existsSync(appFlag)).toBe(true)
     expect((await backend.read())?.contents).toBe(tokenB)
-    expect(await copyAgyLoginIntoOrcaHome(chatHome, home, true)).toBe(true)
+    expect(await copyAgyLoginIntoEpsilonKitHome(chatHome, home, true)).toBe(true)
     expect(readFileSync(path.join(chatApp, 'antigravity-oauth-token-unified'), 'utf8')).toBe(tokenB)
     expect(existsSync(path.join(chatApp, 'antigravity-oauth-token-unified-session'))).toBe(true)
     expect(existsSync(path.join(chatApp, 'antigravity-oauth-token'))).toBe(false)
@@ -412,7 +412,7 @@ it.skipIf(process.platform === 'win32')(
     await backend.write(legacyA, tokenB)
     expect(existsSync(appFlag)).toBe(false)
     expect((await backend.read())?.contents).toBe(legacyA)
-    expect(await copyAgyLoginIntoOrcaHome(chatHome, home, true)).toBe(true)
+    expect(await copyAgyLoginIntoEpsilonKitHome(chatHome, home, true)).toBe(true)
     expect(readFileSync(path.join(chatApp, 'antigravity-oauth-token'), 'utf8')).toBe(legacyA)
     expect(existsSync(path.join(chatApp, 'antigravity-oauth-token-unified'))).toBe(false)
     expect(existsSync(path.join(chatApp, 'antigravity-oauth-token-unified-session'))).toBe(false)
@@ -510,7 +510,7 @@ it.skipIf(process.platform === 'win32')(
     const desktopFlag = path.join(home, '.gemini', 'antigravity-unified-session')
     const appFlag = path.join(root, 'antigravity-oauth-token-unified-session')
     const unifiedFile = path.join(root, 'antigravity-oauth-token-unified')
-    const chatHome = path.join(home, 'orca-chat-both-markers')
+    const chatHome = path.join(home, 'epsilonkit-chat-both-markers')
     const chatApp = path.join(chatHome, 'antigravity-acp')
     await mkdir(root, { recursive: true })
     await mkdir(chatApp, { recursive: true })
@@ -552,7 +552,7 @@ it.skipIf(process.platform === 'win32')(
     expect(existsSync(desktopFlag)).toBe(false)
     expect(existsSync(appFlag)).toBe(false)
     expect((await backend.read())?.contents).toBe(legacyA)
-    expect(await copyAgyLoginIntoOrcaHome(chatHome, home, true)).toBe(true)
+    expect(await copyAgyLoginIntoEpsilonKitHome(chatHome, home, true)).toBe(true)
     expect(readFileSync(path.join(chatApp, 'antigravity-oauth-token'), 'utf8')).toBe(legacyA)
     expect(existsSync(path.join(chatApp, 'antigravity-oauth-token-unified'))).toBe(false)
     expect(existsSync(path.join(chatApp, 'antigravity-oauth-token-unified-session'))).toBe(false)
@@ -565,7 +565,7 @@ it.skipIf(process.platform === 'win32')(
     const unified = (subject: string) =>
       JSON.stringify({ ...JSON.parse(credential(subject)), unified: true })
     const root = path.join(home, '.gemini', 'antigravity-cli')
-    const chatHome = path.join(home, 'orca-chat-locked-slot')
+    const chatHome = path.join(home, 'epsilonkit-chat-locked-slot')
     const chatApp = path.join(chatHome, 'antigravity-acp')
     await mkdir(root, { recursive: true })
     await mkdir(chatApp, { recursive: true })
@@ -583,7 +583,7 @@ it.skipIf(process.platform === 'win32')(
     expect(
       await resolveAgyCopySlot({ userHome: home, keyringBypassed: false, env: process.env })
     ).toEqual({ slot: 'unreadable', needsFlag: false })
-    expect(await copyAgyLoginIntoOrcaHome(chatHome, home, true)).toBe('pending')
+    expect(await copyAgyLoginIntoEpsilonKitHome(chatHome, home, true)).toBe('pending')
     expect(existsSync(path.join(chatApp, 'antigravity-oauth-token'))).toBe(false)
     expect(existsSync(path.join(chatApp, 'antigravity-oauth-token-unified'))).toBe(false)
 
@@ -592,7 +592,7 @@ it.skipIf(process.platform === 'win32')(
     expect(
       await resolveAgyCopySlot({ userHome: home, keyringBypassed: false, env: process.env })
     ).toEqual({ slot: 'unreadable', needsFlag: false })
-    expect(await copyAgyLoginIntoOrcaHome(chatHome, home, true)).toBe('pending')
+    expect(await copyAgyLoginIntoEpsilonKitHome(chatHome, home, true)).toBe('pending')
 
     // Missing secret-tool continues to fall back to the unified token file with the session flag.
     linuxSpy.mockRejectedValue(
@@ -604,7 +604,7 @@ it.skipIf(process.platform === 'win32')(
     expect(
       await resolveAgyCopySlot({ userHome: home, keyringBypassed: false, env: process.env })
     ).toEqual({ slot: 'unified', needsFlag: true })
-    expect(await copyAgyLoginIntoOrcaHome(chatHome, home, true)).toBe(true)
+    expect(await copyAgyLoginIntoEpsilonKitHome(chatHome, home, true)).toBe(true)
     expect(readFileSync(path.join(chatApp, 'antigravity-oauth-token-unified'), 'utf8')).toBe(tokenB)
     expect(existsSync(path.join(chatApp, 'antigravity-oauth-token-unified-session'))).toBe(true)
     expect(existsSync(path.join(chatApp, 'antigravity-oauth-token'))).toBe(false)
@@ -627,7 +627,7 @@ it.skipIf(process.platform === 'win32')(
         const desktopFlag = path.join(caseHome, '.gemini', 'antigravity-unified-session')
         const appFlag = path.join(root, 'antigravity-oauth-token-unified-session')
         const unifiedFile = path.join(root, 'antigravity-oauth-token-unified')
-        const chatHome = path.join(caseHome, 'orca-chat')
+        const chatHome = path.join(caseHome, 'epsilonkit-chat')
         const chatApp = path.join(chatHome, 'antigravity-acp')
         await mkdir(root, { recursive: true })
         await mkdir(chatApp, { recursive: true })
@@ -655,7 +655,7 @@ it.skipIf(process.platform === 'win32')(
         expect(
           await resolveAgyCopySlot({ userHome: caseHome, keyringBypassed: false, env: process.env })
         ).toEqual({ slot: 'legacy', needsFlag: false })
-        expect(await copyAgyLoginIntoOrcaHome(chatHome, caseHome, true)).toBe(true)
+        expect(await copyAgyLoginIntoEpsilonKitHome(chatHome, caseHome, true)).toBe(true)
         expect(readFileSync(path.join(chatApp, 'antigravity-oauth-token'), 'utf8')).toBe(legacyA)
         expect(existsSync(path.join(chatApp, 'antigravity-oauth-token-unified'))).toBe(false)
         expect(existsSync(path.join(chatApp, 'antigravity-oauth-token-unified-session'))).toBe(
@@ -669,7 +669,7 @@ it.skipIf(process.platform === 'win32')(
         expect(
           await resolveAgyCopySlot({ userHome: caseHome, keyringBypassed: false, env: process.env })
         ).toEqual({ slot: 'unified', needsFlag: false })
-        expect(await copyAgyLoginIntoOrcaHome(chatHome, caseHome, true)).toBe(true)
+        expect(await copyAgyLoginIntoEpsilonKitHome(chatHome, caseHome, true)).toBe(true)
         expect(readFileSync(path.join(chatApp, 'antigravity-oauth-token-unified'), 'utf8')).toBe(
           tokenB
         )

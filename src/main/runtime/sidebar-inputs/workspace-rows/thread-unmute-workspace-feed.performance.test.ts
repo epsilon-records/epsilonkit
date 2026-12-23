@@ -14,7 +14,7 @@ import {
   createStore,
   testState
 } from '../../../persistence/persistence-test-harness'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { EpsilonKitRuntimeService } from '../../epsilonkit-runtime'
 import * as scans from '../../workspaces/catalog/resolved-worktree-scan-join'
 import type { ResolvedWorktree } from '../../workspaces/catalog/runtime-worktree-path-identity'
 
@@ -29,7 +29,7 @@ it.each([
 ])(
   'does no fleet row work on unmute among %i git worktrees and %i folders',
   async (gitCount, folderCount) => {
-    const dir = mkdtempSync(join(tmpdir(), 'orca-thread-unmute-rows-'))
+    const dir = mkdtempSync(join(tmpdir(), 'epsilonkit-thread-unmute-rows-'))
     testState.dir = dir
     vi.useFakeTimers({ toFake: ['Date'] })
     const store = createStore()
@@ -99,7 +99,7 @@ it.each([
       gitRunById: new Map(),
       scannedRepoKeys: new Set()
     })
-    const runtime = new OrcaRuntimeService(store)
+    const runtime = new EpsilonKitRuntimeService(store)
     const feed = runtime.sidebarInputsFeed
     const producer = runtime.workspaceRows
     if (!feed || !producer) {

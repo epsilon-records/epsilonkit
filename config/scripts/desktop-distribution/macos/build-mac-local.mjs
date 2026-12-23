@@ -51,8 +51,8 @@ export function buildMacLocalElectronBuilderArgs({
     const hasBothMacSlices =
       existsSync(resolved) &&
       lstatSync(resolved).isDirectory() &&
-      existsSync(join(resolved, 'orca-runtime-darwin-x64')) &&
-      existsSync(join(resolved, 'orca-runtime-darwin-arm64'))
+      existsSync(join(resolved, 'epsilonkit-runtime-darwin-x64')) &&
+      existsSync(join(resolved, 'epsilonkit-runtime-darwin-arm64'))
     if (!hasBothMacSlices && (hostArch === 'x64' || hostArch === 'arm64')) {
       args.push('dmg', 'zip', `--${hostArch}`)
     }

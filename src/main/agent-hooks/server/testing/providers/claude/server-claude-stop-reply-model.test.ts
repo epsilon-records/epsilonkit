@@ -34,10 +34,10 @@ let transcriptPath: string
 let server: AgentHookServer
 
 beforeEach(async () => {
-  root = mkdtempSync(join(tmpdir(), 'orca-stop-reply-model-'))
+  root = mkdtempSync(join(tmpdir(), 'epsilonkit-stop-reply-model-'))
   transcriptPath = join(root, `${SESSION}.jsonl`)
   server = new AgentHookServer()
-  await server.start({ env: 'production', userDataPath: join(root, 'orca') })
+  await server.start({ env: 'production', userDataPath: join(root, 'epsilonkit') })
 })
 
 afterEach(() => {
@@ -77,7 +77,7 @@ async function statusLine(modelId: string): Promise<void> {
     headers: {
       'Content-Type': 'application/x-www-form-urlencoded',
       Connection: 'close',
-      'X-Orca-Agent-Hook-Token': env.ORCA_AGENT_HOOK_TOKEN
+      'X-EpsilonKit-Agent-Hook-Token': env.ORCA_AGENT_HOOK_TOKEN
     },
     body: new URLSearchParams({
       paneKey: PANE,

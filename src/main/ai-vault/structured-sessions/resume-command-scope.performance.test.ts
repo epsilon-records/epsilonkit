@@ -25,7 +25,7 @@ import { setStructuredAgentSessionHost } from '../../native-chat/agent-session-w
 import { invalidateWorktreeCatalogForRepo } from '../../workspaces/catalog/repo-worktree-catalog-owner'
 import { setWorktreeCatalogRouteResolver } from '../../workspaces/catalog/repo-worktree-catalog-route'
 import { partialRuntimeStore } from '../../runtime/construction/test-context/runtime-store-partial-fixture'
-import { OrcaRuntimeService } from '../../runtime/orca-runtime'
+import { EpsilonKitRuntimeService } from '../../runtime/epsilonkit-runtime'
 import {
   createScopedWorktreeReads,
   resolveScopedWorktreeIdRow
@@ -97,7 +97,7 @@ function makeWorktreeMeta() {
 }
 
 function installHostForRuntime(
-  runtime: OrcaRuntimeService,
+  runtime: EpsilonKitRuntimeService,
   views: readonly AgentSessionConversationView[],
   onResolveWorkspace?: (workspaceId: string) => void
 ): void {
@@ -132,7 +132,7 @@ describe('claude continue resume-command-scope performance contract', () => {
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ['Date'] })
     vi.setSystemTime(10_000)
-    root = mkdtempSync(join(tmpdir(), 'orca-claude-continue-perf-'))
+    root = mkdtempSync(join(tmpdir(), 'epsilonkit-claude-continue-perf-'))
     setWorktreeCatalogRouteResolver(null)
     scanLocalRepoWorktreesForResolution.mockReset()
   })
@@ -166,7 +166,7 @@ describe('claude continue resume-command-scope performance contract', () => {
       }))
       const repoById = new Map(repos.map((repo) => [repo.id, repo]))
       let getReposCalls = 0
-      const runtime = new OrcaRuntimeService(
+      const runtime = new EpsilonKitRuntimeService(
         partialRuntimeStore({
           getRepos: () => {
             getReposCalls += 1
@@ -262,7 +262,7 @@ describe('claude continue resume-command-scope performance contract', () => {
       }))
       const repoById = new Map(repos.map((repo) => [repo.id, repo]))
       let getReposCalls = 0
-      const runtime = new OrcaRuntimeService(
+      const runtime = new EpsilonKitRuntimeService(
         partialRuntimeStore({
           getRepos: () => {
             getReposCalls += 1
@@ -346,7 +346,7 @@ describe('claude continue resume-command-scope performance contract', () => {
       let getReposCalls = 0
       let getFoldersCalls = 0
       let getGroupsCalls = 0
-      const runtime = new OrcaRuntimeService(
+      const runtime = new EpsilonKitRuntimeService(
         partialRuntimeStore({
           getRepos: () => {
             getReposCalls += 1
@@ -423,7 +423,7 @@ describe('claude continue resume-command-scope performance contract', () => {
       let getReposCalls = 0
       let getProjectsCalls = 0
       let getLineageCalls = 0
-      const runtime = new OrcaRuntimeService(
+      const runtime = new EpsilonKitRuntimeService(
         partialRuntimeStore({
           getRepos: () => {
             getReposCalls += 1

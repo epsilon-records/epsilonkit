@@ -1,13 +1,13 @@
-import type { PersistedTrustedOrcaHooks } from '../../../../src/shared/workspace-setup/orca-yaml-hook-types'
+import type { PersistedTrustedEpsilonKitHooks } from '../../../../src/shared/workspace-setup/epsilonkit-yaml-hook-types'
 import { projectGroupIdFromRepoId } from '../../../../src/shared/folder-workspaces/folder-workspace-worktree'
 import { projectGroupHookTrustKey } from '../../../../src/shared/workspace-setup/hooks/workspace-hook-owner'
 import { isFolderWorkspaceInstanceId } from '../../../../src/shared/worktree/id'
-import type { OrcaHookTrustPrompt } from '../../components/hook-trust/OrcaHookTrustDrawer'
+import type { EpsilonKitHookTrustPrompt } from '../../components/hook-trust/EpsilonKitHookTrustDrawer'
 import { newWorkspaceUiStateRead } from '../../new-workspace/creation/runtime/new-workspace-operations'
 import {
-  isOrcaHookTrusted,
-  usesVersionedOrcaHookTrust,
-  wasOrcaHookPreviouslyApproved
+  isEpsilonKitHookTrusted,
+  usesVersionedEpsilonKitHookTrust,
+  wasEpsilonKitHookPreviouslyApproved
 } from '../../new-workspace/creation/setup-hook-trust'
 import type { Worktree } from '../../worktree/workspace-list/workspace-list-types'
 import { worktreeArchiveHookTrustRead } from '../host-screen-operations'
@@ -17,8 +17,8 @@ type ArchiveHookDecision =
   | { kind: 'run' | 'skip' }
   | {
       kind: 'ask'
-      prompt: OrcaHookTrustPrompt
-      trust: PersistedTrustedOrcaHooks
+      prompt: EpsilonKitHookTrustPrompt
+      trust: PersistedTrustedEpsilonKitHooks
       repos: readonly { id: string }[] | null
     }
 
@@ -54,7 +54,7 @@ export async function decideArchiveHookRun(
     if (!ui.accepted) {
       return { kind: 'skip' }
     }
-    const trust = ui.value?.trustedOrcaHooks ?? {}
+    const trust = ui.value?.trustedEpsilonKitHooks ?? {}
     const { sharedFolder } = archiveTrust
     // Folder workspaces share their project's folder; hosts too old to name it still mark the row.
     const sharedFolderArchive =
@@ -63,7 +63,7 @@ export async function decideArchiveHookRun(
       isFolderWorkspaceInstanceId(args.item.worktreeId)
     if (
       archiveTrust.contentHash === args.approvedArchiveHash ||
-      isOrcaHookTrusted(trust, args.repos, trustRepoId, 'archive', archiveTrust.contentHash, {
+      isEpsilonKitHookTrusted(trust, args.repos, trustRepoId, 'archive', archiveTrust.contentHash, {
         sharedFolderArchive
       })
     ) {
@@ -79,8 +79,8 @@ export async function decideArchiveHookRun(
         repoName: args.item.repo,
         scriptContent: archiveTrust.scriptContent,
         contentHash: archiveTrust.contentHash,
-        previouslyApproved: wasOrcaHookPreviouslyApproved(trust, trustRepoId, 'archive'),
-        versionOnly: usesVersionedOrcaHookTrust(args.repos, trustRepoId),
+        previouslyApproved: wasEpsilonKitHookPreviouslyApproved(trust, trustRepoId, 'archive'),
+        versionOnly: usesVersionedEpsilonKitHookTrust(args.repos, trustRepoId),
         ...(sharedFolderArchive ? { sharedFolder: sharedFolder ?? null } : {})
       }
     }

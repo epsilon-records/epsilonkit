@@ -16,7 +16,7 @@ import {
   makeRepo,
   testState
 } from '../persistence/persistence-test-harness'
-import { OrcaRuntimeService } from '../runtime/orca-runtime'
+import { EpsilonKitRuntimeService } from '../runtime/epsilonkit-runtime'
 import * as cleanupScan from '../ipc/workspace-cleanup/workspace-cleanup-scan'
 import { WorkspaceCleanupScanCancelledError } from '../ipc/workspace-cleanup/workspace-cleanup-scan-primitives'
 import * as spaceAnalysis from '../workspaces/space-analysis/workspace-space-analysis'
@@ -26,9 +26,9 @@ import { registerBackendCatalogIpcHandlers } from './backend-catalog-ipc-registr
 import { createBackendCoreIpcHost } from './backend-core-ipc-host'
 
 const SIDECAR_SNAPSHOT_FILES = [
-  'orca-workspace-cleanup-scan.json',
-  'orca-workspace-space-analysis.json',
-  'orca-workspace-space-analysis-host.json'
+  'epsilonkit-workspace-cleanup-scan.json',
+  'epsilonkit-workspace-space-analysis.json',
+  'epsilonkit-workspace-space-analysis-host.json'
 ] as const
 
 vi.mock('../window/app-window-routing', () => {
@@ -42,7 +42,7 @@ async function createBackendFixture(prefix: string) {
   const dir = await mkdtemp(join(tmpdir(), prefix))
   testState.dir = dir
   const store = createStore()
-  const runtime = new OrcaRuntimeService(store)
+  const runtime = new EpsilonKitRuntimeService(store)
   const senderEvents: unknown[] = []
   const broadcastEvents: unknown[] = []
   const host = createBackendCoreIpcHost({

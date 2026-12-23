@@ -2,17 +2,17 @@ import type { AgentMessageSender } from '../../../../../shared/agent-session/jou
 import { readWorkerTerminalHostScope } from '../../../../../shared/orchestration/workers/worker-terminal-host-scope'
 import type { OrchestrationDb } from '../../db/orchestration-db'
 import type { DispatchContextRow } from '../../db/orchestration-records'
-import { canonicalOrcaSessionId } from '../../addressing/session-lineage/canonical-orca-session-id'
+import { canonicalEpsilonKitSessionId } from '../../addressing/session-lineage/canonical-epsilonkit-session-id'
 import { resolveOrchestrationParty } from '../../addressing/orchestration-party'
 import { runCoordinatorKey } from '../../addressing/orchestration-caller-identity'
-import { isOrcaSessionId } from '../../../../../shared/agent-session/identity/orca-session-address'
+import { isEpsilonKitSessionId } from '../../../../../shared/agent-session/identity/epsilonkit-session-address'
 import { getRemoteDispatch } from '../../db/remote-owned/remote-dispatch-records'
 
-type Party = Pick<AgentMessageSender['party'], 'terminalHandle' | 'orcaSessionId'>
+type Party = Pick<AgentMessageSender['party'], 'terminalHandle' | 'epsilonkitSessionId'>
 
 function sameParty(a: Party, b: Party): boolean {
-  if (a.orcaSessionId && b.orcaSessionId) {
-    return canonicalOrcaSessionId(a.orcaSessionId) === canonicalOrcaSessionId(b.orcaSessionId)
+  if (a.epsilonkitSessionId && b.epsilonkitSessionId) {
+    return canonicalEpsilonKitSessionId(a.epsilonkitSessionId) === canonicalEpsilonKitSessionId(b.epsilonkitSessionId)
   }
   return Boolean(a.terminalHandle && a.terminalHandle === b.terminalHandle)
 }
@@ -30,12 +30,12 @@ export type Lineage = {
 
 const UNKNOWN: Lineage = { relation: undefined }
 
-// What Orca mails as a local worker's dispatch that is that worker's result: its failed start, its
+// What EpsilonKit mails as a local worker's dispatch that is that worker's result: its failed start, its
 // loss, mail it never got. Its questions and setup status are not (they stay where they were asked).
 const LOCAL_DISPATCH_RESULTS: ReadonlySet<string> = new Set(['escalation', 'worker_done'])
 
 /** Whether `sender` speaks as this Dispatch's own worker, as a local coordinator decides it: a
- *  federated worker as its Dispatch, Orca writing a local Dispatch's result as it, or the bound
+ *  federated worker as its Dispatch, EpsilonKit writing a local Dispatch's result as it, or the bound
  *  assignee of a Dispatch on this machine. Who started the Dispatch is the caller's question. */
 export function sendsAsDispatchWorker(
   db: OrchestrationDb,
@@ -53,12 +53,12 @@ export function sendsAsDispatchWorker(
     localDispatch(dispatch) &&
     sameParty(sender, {
       terminalHandle: dispatch.assignee_handle,
-      orcaSessionId: dispatch.assignee_orca_session_id
+      epsilonkitSessionId: dispatch.assignee_epsilonkit_session_id
     })
   )
 }
 
-/** A federated worker mails as its dispatch, and so does Orca for a local one: 'worker' only when
+/** A federated worker mails as its dispatch, and so does EpsilonKit for a local one: 'worker' only when
  *  that dispatch, in the Run, was created by the recipient, and for a local one only its results;
  *  anything else is unknown. */
 function dispatchWorkerLineage(
@@ -74,20 +74,20 @@ function dispatchWorkerLineage(
     sendsAsDispatchWorker(
       db,
       dispatch,
-      { address: `dispatch:${dispatchId}`, terminalHandle: null, orcaSessionId: null },
+      { address: `dispatch:${dispatchId}`, terminalHandle: null, epsilonkitSessionId: null },
       args.messageType
     )
   const creator = known && dispatch.run_id === runId ? dispatch : null
   return creator &&
     sameParty(
-      { terminalHandle: creator.creator_handle, orcaSessionId: creator.creator_orca_session_id },
+      { terminalHandle: creator.creator_handle, epsilonkitSessionId: creator.creator_epsilonkit_session_id },
       recipient
     )
     ? { relation: 'worker', workerDispatch: creator }
     : UNKNOWN
 }
 
-/** A paired server's worker for this Run (worker-start --on): 'worker' when this Orca's own receipt
+/** A paired server's worker for this Run (worker-start --on): 'worker' when this EpsilonKit's own receipt
  *  of the start names the recipient as its asker, as a local Dispatch's creator does. */
 function remoteWorkerLineage(
   db: OrchestrationDb,
@@ -101,9 +101,9 @@ function remoteWorkerLineage(
     sameParty(
       {
         terminalHandle: record.creator_handle,
-        orcaSessionId:
-          record.creator_orca_session_id && isOrcaSessionId(record.creator_orca_session_id)
-            ? record.creator_orca_session_id
+        epsilonkitSessionId:
+          record.creator_epsilonkit_session_id && isEpsilonKitSessionId(record.creator_epsilonkit_session_id)
+            ? record.creator_epsilonkit_session_id
             : null
       },
       recipient
@@ -127,7 +127,7 @@ type RelationArgs = {
   recipientDispatchId: string | null
   /** The mail's type: a local dispatch's own mail is lineage only for its results. */
   messageType?: string
-  /** A start outcome Orca wrote for this Dispatch, proven by its runtime-minted id. */
+  /** A start outcome EpsilonKit wrote for this Dispatch, proven by its runtime-minted id. */
   startOutcomeDispatchId?: string
 }
 
@@ -137,7 +137,7 @@ export function agentMessageRelation(args: RelationArgs): AgentMessageSender['re
 }
 
 /** A worker's mail reports to where the turn that started it came from: a turn its coordinator's
- *  connector conversation woke sends it back there; any other stays in Orca. */
+ *  connector conversation woke sends it back there; any other stays in EpsilonKit. */
 export function reportsToConversation(lineage: Lineage): boolean {
   return (
     lineage.relation === 'worker' && lineage.workerDispatch?.creator_turn_source === 'connector'
@@ -158,7 +158,7 @@ export function agentMessageLineage(args: RelationArgs): Lineage {
       args.recipient === `run:${runId}`
         ? runCoordinatorKey(run)
         : resolveOrchestrationParty(args.recipient, db)
-    // A paired server's worker has no Dispatch here: only Orca's own report of its start counts.
+    // A paired server's worker has no Dispatch here: only EpsilonKit's own report of its start counts.
     if (args.startOutcomeDispatchId && !db.getDispatchContextById(args.startOutcomeDispatchId)) {
       return remoteWorkerLineage(db, args.startOutcomeDispatchId, runId, recipient)
     }
@@ -171,7 +171,7 @@ export function agentMessageLineage(args: RelationArgs): Lineage {
         ? [db.getDispatchContextById(id)]
         : db.getActiveDispatchMailboxOwners(
             party.terminalHandle ??
-              (party.orcaSessionId ? `orca_session_id:${party.orcaSessionId}` : '')
+              (party.epsilonkitSessionId ? `epsilonkit_session_id:${party.epsilonkitSessionId}` : '')
           )
       const matches = candidates.filter((row): row is DispatchContextRow =>
         Boolean(
@@ -180,7 +180,7 @@ export function agentMessageLineage(args: RelationArgs): Lineage {
           sendsAsDispatchWorker(
             db,
             row,
-            { terminalHandle: party.terminalHandle, orcaSessionId: party.orcaSessionId },
+            { terminalHandle: party.terminalHandle, epsilonkitSessionId: party.epsilonkitSessionId },
             args.messageType
           )
         )
@@ -191,10 +191,10 @@ export function agentMessageLineage(args: RelationArgs): Lineage {
       if (!dispatch) {
         return undefined
       }
-      if (dispatch.creator_handle || dispatch.creator_orca_session_id) {
+      if (dispatch.creator_handle || dispatch.creator_epsilonkit_session_id) {
         return {
           terminalHandle: dispatch.creator_handle,
-          orcaSessionId: dispatch.creator_orca_session_id
+          epsilonkitSessionId: dispatch.creator_epsilonkit_session_id
         }
       }
       if (dispatch.creator_dispatch_id) {
@@ -202,7 +202,7 @@ export function agentMessageLineage(args: RelationArgs): Lineage {
         return creator && creator.run_id === runId && localDispatch(creator)
           ? {
               terminalHandle: creator.assignee_handle,
-              orcaSessionId: creator.assignee_orca_session_id
+              epsilonkitSessionId: creator.assignee_epsilonkit_session_id
             }
           : undefined
       }

@@ -34,7 +34,7 @@ export function withWslPreparation(
       '/bin/sh',
       '-c',
       preparation.script,
-      'orca-generation',
+      'epsilonkit-generation',
       ...preparation.args,
       ...tail
     ]

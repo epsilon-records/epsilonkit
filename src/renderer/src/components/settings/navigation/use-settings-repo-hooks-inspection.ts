@@ -3,13 +3,13 @@ import { getRepoExecutionHostId } from '../../../../../shared/execution-host/exe
 import { hasRuntimeRpcErrorCode } from '../../../../../shared/remote-runtime/rpc/runtime-rpc-error-code'
 import { getRepoHostIdentity } from '../../../../../shared/repository/repo-host-identity'
 import type { Repo } from '../../../../../shared/repository/repo-types'
-import type { OrcaHooks } from '../../../../../shared/workspace-setup/orca-yaml-hook-types'
-import { isPairedRuntimeHostId } from '@/runtime/repo-hooks/remote-orca-hook-trust'
+import type { EpsilonKitHooks } from '../../../../../shared/workspace-setup/epsilonkit-yaml-hook-types'
+import { isPairedRuntimeHostId } from '@/runtime/repo-hooks/remote-epsilonkit-hook-trust'
 import { checkRuntimeHooks } from '@/runtime/repo-hooks/runtime-hooks-client'
 
 export type SettingsRepoHooksEntry = {
   hasHooks: boolean
-  hooks: OrcaHooks | null
+  hooks: EpsilonKitHooks | null
   mayNeedUpdate: boolean
   inspectionError?: boolean
 }
@@ -137,7 +137,7 @@ export function useSettingsRepoHooksInspection(args: {
             if (stale || requestSeq !== repoHooksRequestSeqRef.current) {
               return
             }
-            // Unread is not "no orca.yaml": leave the pane checking rather than offer local-only commands.
+            // Unread is not "no epsilonkit.yaml": leave the pane checking rather than offer local-only commands.
             if (result.unavailable) {
               unread.add(repoHostIdentity)
               return

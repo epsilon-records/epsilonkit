@@ -22,7 +22,7 @@ function watchPr(flags: Record<string, string>): {
 describe('automationWaitLabel', () => {
   it('words a PR watch at its default name by the PR it watches, keeping the stored name', () => {
     const watch = watchPr({ pr: 'https://github.com/stablyai/orca/pull/48061' })
-    expect(watch.name).toBe('PR stablyai/orca#48061')
+    expect(watch.name).toBe('PR stablyai/epsilonkit#48061')
     expect(automationWaitLabel(watch, englishTranslate)).toBe('Watching PR #48061')
     expect(automationWaitLabel(watch, englishTranslate, 'activity')).toBe('on PR #48061')
     const cased = watchPr({ pr: 'https://github.com/StablyAI/Orca/pull/7' })
@@ -32,18 +32,18 @@ describe('automationWaitLabel', () => {
   it('keeps a name the watch was given, and any other automation or bare name as stored', () => {
     expect(
       automationWaitLabel(
-        watchPr({ pr: 'stablyai/orca#1', name: 'Light recheck' }),
+        watchPr({ pr: 'stablyai/epsilonkit#1', name: 'Light recheck' }),
         englishTranslate
       )
     ).toBe('Light recheck')
     expect(
       automationWaitLabel(
-        { name: 'PR stablyai/orca#1', on: [parseAutomationEventTrigger('slack.mentioned')] },
+        { name: 'PR stablyai/epsilonkit#1', on: [parseAutomationEventTrigger('slack.mentioned')] },
         englishTranslate
       )
-    ).toBe('PR stablyai/orca#1')
-    expect(automationWaitLabel({ name: 'PR stablyai/orca#1' }, englishTranslate)).toBe(
-      'PR stablyai/orca#1'
+    ).toBe('PR stablyai/epsilonkit#1')
+    expect(automationWaitLabel({ name: 'PR stablyai/epsilonkit#1' }, englishTranslate)).toBe(
+      'PR stablyai/epsilonkit#1'
     )
   })
 })

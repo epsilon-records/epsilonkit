@@ -1,14 +1,14 @@
 import { findHookRepo, hookRepoOwnerHostId } from './hook-owner-resolution'
 import { projectGroupHookTrustKey } from '../../../../shared/workspace-setup/hooks/workspace-hook-owner'
 import type { AppState } from '@/store/types'
-import type { OrcaHooks } from '../../../../shared/workspace-setup/orca-yaml-hook-types'
-import { reposForPairedHookTrustHost } from './remote-orca-hook-trust'
-import { getSetupTrustContent } from '../../../../shared/workspace-setup/hooks/orca-hook-setup-config'
-import { hashOrcaHookScript } from './orca-hook-trust'
+import type { EpsilonKitHooks } from '../../../../shared/workspace-setup/epsilonkit-yaml-hook-types'
+import { reposForPairedHookTrustHost } from './remote-epsilonkit-hook-trust'
+import { getSetupTrustContent } from '../../../../shared/workspace-setup/hooks/epsilonkit-hook-setup-config'
+import { hashEpsilonKitHookScript } from './epsilonkit-hook-trust'
 import {
   canUseRepoWideTrust,
-  type OrcaHookTrustKind
-} from '../../../../shared/workspace-setup/hooks/orca-hook-trust-entries'
+  type EpsilonKitHookTrustKind
+} from '../../../../shared/workspace-setup/hooks/epsilonkit-hook-trust-entries'
 import { readHookScriptContentForApproval } from './ensure-hooks-inspection'
 import type { SetupHooksCreateSource } from '../../../../shared/worktree/setup-hooks-create-source'
 import { getIssueCommandTrustContent } from './issue-command-trust-content'
@@ -106,15 +106,15 @@ export function confirmCreatedWorktreeSetupContent(
     return approval.decision === 'run' && approval.approvedContentHash === undefined
       ? {
           decision: 'run',
-          approvedContentHash: await hashOrcaHookScript(scriptContent),
+          approvedContentHash: await hashEpsilonKitHookScript(scriptContent),
           repoWideTrusted: true
         }
       : approval
   })
 }
 
-/** Prompt to review and approve a repo's orca.yaml script from a post-delete toast or settings. */
-export function reviewOrcaYamlApproval(
+/** Prompt to review and approve a repo's epsilonkit.yaml script from a post-delete toast or settings. */
+export function reviewEpsilonKitYamlApproval(
   getState: () => AppState,
   repoId: string,
   scriptKind: 'setup' | 'archive',
@@ -142,12 +142,12 @@ export function reviewOrcaYamlApproval(
         return paired.skip
       }
       const trustRepos = [...reposForPairedHookTrustHost(state.repos, resolvedHostId)]
-      const effectiveTrust = paired.trust ?? state.trustedOrcaHooks
+      const effectiveTrust = paired.trust ?? state.trustedEpsilonKitHooks
       const alreadyTrusted =
         review === 'settings' || paired.trust !== undefined
           ? canUseRepoWideTrust(effectiveTrust, trustRepos, repoId)
           : isDesktopHookRepoTrusted(
-              { ...state, repos: trustRepos, trustedOrcaHooks: effectiveTrust },
+              { ...state, repos: trustRepos, trustedEpsilonKitHooks: effectiveTrust },
               repoId,
               'workspace',
               scriptKind,
@@ -168,11 +168,11 @@ export function reviewOrcaYamlApproval(
       if (paired.pairing && !paired.pairing.isCurrent()) {
         return skipHookApproval('inspection-failed')
       }
-      // Why: malformed or empty orca.yaml returns status='ok' with hasHooks=true, hooks=null; fail closed on Approve.
+      // Why: malformed or empty epsilonkit.yaml returns status='ok' with hasHooks=true, hooks=null; fail closed on Approve.
       if (result.status === 'error' || (result.hasHooks && !result.hooks)) {
         return skipHookApproval('inspection-failed')
       }
-      const yamlHooks = (result.hooks as OrcaHooks | null) ?? null
+      const yamlHooks = (result.hooks as EpsilonKitHooks | null) ?? null
       scriptContent =
         scriptKind === 'setup'
           ? getSetupTrustContent(yamlHooks)
@@ -205,16 +205,16 @@ export async function ensureHooksApproved(
   // Read current trust when dequeued so earlier prompts’ decisions apply.
   stateOrGetter: AppState | (() => AppState),
   repoId: string,
-  scriptKind: OrcaHookTrustKind,
+  scriptKind: EpsilonKitHookTrustKind,
   hostId?: ExecutionHostId,
   runtimeOwnerEnvironmentId?: string | null,
   isCancelled: () => boolean = NEVER_CANCEL_TRUST_CHECK,
   signal?: AbortSignal,
-  /** Setup for a create: read orca.yaml at the ref it checks out, not the project checkout. */
+  /** Setup for a create: read epsilonkit.yaml at the ref it checks out, not the project checkout. */
   createSource?: SetupHooksCreateSource,
   context: HookTrustContext = 'workspace',
   review?: 'automation',
-  preinspectedHooks?: OrcaHooks | null
+  preinspectedHooks?: EpsilonKitHooks | null
 ): Promise<HookTrustApproval> {
   return enqueueTrustPrompt(async () => {
     if (isCancelled() || signal?.aborted) {

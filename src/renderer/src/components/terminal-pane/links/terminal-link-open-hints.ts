@@ -1,5 +1,5 @@
 import {
-  canSourceOwnerOpenInOrca,
+  canSourceOwnerOpenInEpsilonKit,
   type HttpLinkActionDestinations
 } from '@/lib/browser/navigation/http-link-destinations'
 import type { HttpLinkSourceOwner } from '@/lib/browser/navigation/http-link-routing'
@@ -32,26 +32,26 @@ export function getTerminalFileOpenHint(showActions = true): string {
       )
 }
 
-export function getTerminalOrcaFileOpenHint(showActions = true): string {
+export function getTerminalEpsilonKitFileOpenHint(showActions = true): string {
   if (isMacPlatform()) {
     return showActions
       ? translate(
-          'auto.components.terminal.pane.linkOpenHints.orcaFileMacActions',
-          'Click for actions or ⌘+click to open in Orca'
+          'auto.components.terminal.pane.linkOpenHints.epsilonkitFileMacActions',
+          'Click for actions or ⌘+click to open in EpsilonKit'
         )
       : translate(
-          'auto.components.terminal.pane.linkOpenHints.orcaFileMac',
-          '⌘+click to open in Orca'
+          'auto.components.terminal.pane.linkOpenHints.epsilonkitFileMac',
+          '⌘+click to open in EpsilonKit'
         )
   }
   return showActions
     ? translate(
-        'auto.components.terminal.pane.linkOpenHints.orcaFileOtherActions',
-        'Click for actions or Ctrl+click to open in Orca'
+        'auto.components.terminal.pane.linkOpenHints.epsilonkitFileOtherActions',
+        'Click for actions or Ctrl+click to open in EpsilonKit'
       )
     : translate(
-        'auto.components.terminal.pane.linkOpenHints.orcaFileOther',
-        'Ctrl+click to open in Orca'
+        'auto.components.terminal.pane.linkOpenHints.epsilonkitFileOther',
+        'Ctrl+click to open in EpsilonKit'
       )
 }
 
@@ -61,7 +61,7 @@ export function getTerminalHtmlFileOpenHint(
   showActions = true
 ): string {
   return getTerminalUrlOpenHint({
-    openLinksInApp: destinations.primary === 'orca',
+    openLinksInApp: destinations.primary === 'epsilonkit',
     modifierInverts: true,
     showActions
   })
@@ -73,7 +73,7 @@ export type TerminalUrlOpenHintOptions = {
   showActions?: boolean
 }
 
-// Why: remote owners advertise Orca only when their existing browser route is eligible.
+// Why: remote owners advertise EpsilonKit only when their existing browser route is eligible.
 export function terminalUrlOpenHintOptionsFor(
   settings:
     | {
@@ -86,39 +86,39 @@ export function terminalUrlOpenHintOptionsFor(
   sourceOwner?: HttpLinkSourceOwner,
   canOpenOwnedBrowser = false
 ): TerminalUrlOpenHintOptions {
-  const sourceCanOpenInOrca = sourceOwner
-    ? canSourceOwnerOpenInOrca(sourceOwner, canOpenOwnedBrowser)
+  const sourceCanOpenInEpsilonKit = sourceOwner
+    ? canSourceOwnerOpenInEpsilonKit(sourceOwner, canOpenOwnedBrowser)
     : !settings?.activeRuntimeEnvironmentId?.trim()
   return {
     openLinksInApp: settings?.openLinksInApp === true,
-    modifierInverts: settings?.openLinksInAppModifierInverts === true && sourceCanOpenInOrca
+    modifierInverts: settings?.openLinksInAppModifierInverts === true && sourceCanOpenInEpsilonKit
   }
 }
 
 // With inversion, Shift means the other destination; name the resolved one instead of always promising the system browser.
 export function getTerminalUrlOpenHint(options: TerminalUrlOpenHintOptions = {}): string {
-  const invertsToOrca = options.modifierInverts === true && options.openLinksInApp !== true
+  const invertsToEpsilonKit = options.modifierInverts === true && options.openLinksInApp !== true
   const showActions = options.showActions !== false
-  if (invertsToOrca) {
+  if (invertsToEpsilonKit) {
     if (isMacPlatform()) {
       return showActions
         ? translate(
-            'auto.components.terminal.pane.linkOpenHints.urlInvertOrcaMacActions',
-            'Click for actions, ⌘+click to open, or ⇧⌘+click to open in Orca'
+            'auto.components.terminal.pane.linkOpenHints.urlInvertEpsilonKitMacActions',
+            'Click for actions, ⌘+click to open, or ⇧⌘+click to open in EpsilonKit'
           )
         : translate(
-            'auto.components.terminal.pane.linkOpenHints.urlInvertOrcaMac',
-            '⌘+click to open, or ⇧⌘+click to open in Orca'
+            'auto.components.terminal.pane.linkOpenHints.urlInvertEpsilonKitMac',
+            '⌘+click to open, or ⇧⌘+click to open in EpsilonKit'
           )
     }
     return showActions
       ? translate(
-          'auto.components.terminal.pane.linkOpenHints.urlInvertOrcaOtherActions',
-          'Click for actions, Ctrl+click to open, or Shift+Ctrl+click to open in Orca'
+          'auto.components.terminal.pane.linkOpenHints.urlInvertEpsilonKitOtherActions',
+          'Click for actions, Ctrl+click to open, or Shift+Ctrl+click to open in EpsilonKit'
         )
       : translate(
-          'auto.components.terminal.pane.linkOpenHints.urlInvertOrcaOther',
-          'Ctrl+click to open, or Shift+Ctrl+click to open in Orca'
+          'auto.components.terminal.pane.linkOpenHints.urlInvertEpsilonKitOther',
+          'Ctrl+click to open, or Shift+Ctrl+click to open in EpsilonKit'
         )
   }
   if (isMacPlatform()) {
@@ -156,15 +156,15 @@ export function getTerminalUrlSystemBrowserHint(): string {
 }
 
 // Invert the hint too when plain click already opens the system browser.
-export function getTerminalUrlOrcaBrowserHint(): string {
+export function getTerminalUrlEpsilonKitBrowserHint(): string {
   return isMacPlatform()
     ? translate(
-        'auto.components.terminal.pane.linkOpenHints.urlOrcaOnlyMac',
-        '⇧⌘+click to open in Orca'
+        'auto.components.terminal.pane.linkOpenHints.urlEpsilonKitOnlyMac',
+        '⇧⌘+click to open in EpsilonKit'
       )
     : translate(
-        'auto.components.terminal.pane.linkOpenHints.urlOrcaOnlyOther',
-        'Shift+Ctrl+click to open in Orca'
+        'auto.components.terminal.pane.linkOpenHints.urlEpsilonKitOnlyOther',
+        'Shift+Ctrl+click to open in EpsilonKit'
       )
 }
 

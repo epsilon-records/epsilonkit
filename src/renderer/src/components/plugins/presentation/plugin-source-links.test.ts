@@ -31,7 +31,7 @@ function catalogEntry(
       commit: COMMIT,
       contentHash: 'e'.repeat(64),
       execution: 'data',
-      minimumOrca: '1.4.245',
+      minimumEpsilonKit: '1.4.245',
       ...release
     }
   }
@@ -87,7 +87,7 @@ describe('pluginSourceReadmeUrl', () => {
 
   it('keeps the fetched repository and path when there is no author repository', () => {
     const entry = catalogEntry(
-      'orca.midnight-theme',
+      'epsilonkit.midnight-theme',
       { url: 'https://github.com/stablyai/orca-plugins.git', path: 'plugins/midnight-theme' },
       {}
     )
@@ -110,7 +110,7 @@ describe('pluginSourceReadmeUrl', () => {
   it('links an installed marketplace plugin to its author repository with the path', () => {
     const entry = installedEntry('acme.demo', {
       kind: 'marketplace',
-      reference: 'stablyai/orca-community-mirror',
+      reference: 'stablyai/epsilonkit-community-mirror',
       marketplace: { reference: 'community', resolvedCommit: 'c1' },
       url: MIRROR,
       path: 'plugins/demo',

@@ -379,7 +379,7 @@ describe('inspectRemoteServerUpdate offer without a check', () => {
       )
     const sshManaged = {
       ...ENVIRONMENT,
-      orcadDeployment: { sshTargetId: 't', sshTargetGeneration: 1, localPort: 1, remotePort: 2 }
+      ekidDeployment: { sshTargetId: 't', sshTargetGeneration: 1, localPort: 1, remotePort: 2 }
     }
 
     expect(await inspect(hourly)).toMatchObject({ phase: 'current', targetVersion: '1.4.300' })

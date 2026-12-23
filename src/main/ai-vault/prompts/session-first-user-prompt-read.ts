@@ -1,5 +1,5 @@
-import { parseOrcaJournalSessionViaWorker } from '../scanners/orca-journal/session-scanner-orca-journal-worker'
-import { splitOrcaJournalSessionPath } from '../../../shared/ai-vault/session-display/orca-journal-session-path'
+import { parseEpsilonKitJournalSessionViaWorker } from '../scanners/epsilonkit-journal/session-scanner-epsilonkit-journal-worker'
+import { splitEpsilonKitJournalSessionPath } from '../../../shared/ai-vault/session-display/epsilonkit-journal-session-path'
 import type {
   AiVaultAgent,
   AiVaultSession,
@@ -71,12 +71,12 @@ async function parseSessionForFullFirstUserPrompt(args: {
   codexHome: string | null
 }): Promise<AiVaultSession | null> {
   const { agent, filePath, sessionId } = args
-  const orcaJournal = splitOrcaJournalSessionPath(filePath)
-  if (orcaJournal) {
-    return parseOrcaJournalSessionViaWorker({
+  const epsilonkitJournal = splitEpsilonKitJournalSessionPath(filePath)
+  if (epsilonkitJournal) {
+    return parseEpsilonKitJournalSessionViaWorker({
       fullFirstUserPrompt: true,
-      dbPath: orcaJournal.dbPath,
-      orcaSessionId: orcaJournal.orcaSessionId,
+      dbPath: epsilonkitJournal.dbPath,
+      epsilonkitSessionId: epsilonkitJournal.epsilonkitSessionId,
       platform: process.platform
     })
   }

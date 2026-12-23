@@ -115,14 +115,14 @@ let stagedPublisher: Promise<string> | undefined
 
 function publisherPath(): string | Promise<string> {
   const source = app.isPackaged
-    ? join(process.resourcesPath, 'bin', 'orca-wayland-clipboard')
+    ? join(process.resourcesPath, 'bin', 'epsilonkit-wayland-clipboard')
     : join(
         app.getAppPath(),
         'native',
         'wayland-clipboard',
         '.build',
         process.arch,
-        'orca-wayland-clipboard'
+        'epsilonkit-wayland-clipboard'
       )
   if (
     !app.isPackaged ||
@@ -135,7 +135,7 @@ function publisherPath(): string | Promise<string> {
   ) {
     return source
   }
-  // A detached owner must not execute pages from an AppImage mount after Orca exits.
+  // A detached owner must not execute pages from an AppImage mount after EpsilonKit exits.
   stagedPublisher ??= stageClipboardPublisher(source, app.getPath('userData')).catch(
     (error: unknown) => {
       stagedPublisher = undefined

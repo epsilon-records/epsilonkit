@@ -3,10 +3,10 @@ import { ACCOUNT_SUBSCRIPTION_METHOD } from './account-subscription-method'
 import { ACCOUNT_RENAME_METHODS } from './account-rename-methods'
 import { DATA_ACCOUNT_METHODS } from './data-account-methods'
 import { CLAUDE_RESET_GRANT_METHOD } from './claude-reset-grant-method'
-import type { OrcadFeature } from '../../startup/orcad-readiness'
+import type { EkidFeature } from '../../startup/ekid-readiness'
 import { rpcCallerOperationKey } from '../../callers/rpc-caller-identity'
 import { HostAccountSignInFlows } from '../../../agent-session/environment/host-account-sign-in-flows'
-import type { OrcaRuntimeService } from '../../../orca-runtime'
+import type { EpsilonKitRuntimeService } from '../../../epsilonkit-runtime'
 import type { RateLimitService } from '../../../../rate-limits/service/rate-limit-service'
 import {
   AccountsUnsubscribeParams,
@@ -33,8 +33,8 @@ import { withTimeout } from '../../../../../shared/concurrency/promise-timeout-f
 const STALE_USAGE_WAIT_MS = 10_000
 const EXPLICIT_CLAUDE_RPC_BUDGET_MS = 25_000
 
-const hostSignIns = new WeakMap<OrcaRuntimeService, HostAccountSignInFlows>()
-function hostSignInFlows(runtime: OrcaRuntimeService): HostAccountSignInFlows {
+const hostSignIns = new WeakMap<EpsilonKitRuntimeService, HostAccountSignInFlows>()
+function hostSignInFlows(runtime: EpsilonKitRuntimeService): HostAccountSignInFlows {
   let flows = hostSignIns.get(runtime)
   if (!flows) {
     flows = new HostAccountSignInFlows((provider, channel, accountId) =>
@@ -112,7 +112,7 @@ const ACCOUNT_METHOD_DEFINITIONS = [
     params: HostAccountLaunchEnvParams,
     handler: async (params, { runtime, clientKind }) => {
       if (clientKind === 'mobile') {
-        throw new Error('Only the Orca desktop that owns this host can set its accounts.')
+        throw new Error('Only the EpsilonKit desktop that owns this host can set its accounts.')
       }
       runtime.setHostAccountLaunchEnv(params)
       return {}
@@ -125,7 +125,7 @@ const ACCOUNT_METHOD_DEFINITIONS = [
     params: BeginClaudeSignInParams,
     handler: async (params, { runtime, clientKind }) => {
       if (clientKind !== undefined) {
-        throw new Error('Sign in on the Orca execution host.')
+        throw new Error('Sign in on the EpsilonKit execution host.')
       }
       return runtime.beginClaudeSignIn(params)
     }
@@ -136,7 +136,7 @@ const ACCOUNT_METHOD_DEFINITIONS = [
     params: FinishClaudeSignInParams,
     handler: async (params, { runtime, clientKind }) => {
       if (clientKind !== undefined) {
-        throw new Error('Sign in on the Orca execution host.')
+        throw new Error('Sign in on the EpsilonKit execution host.')
       }
       return runtime.finishClaudeSignIn(params)
     }
@@ -147,7 +147,7 @@ const ACCOUNT_METHOD_DEFINITIONS = [
     params: FinishClaudeSignInParams,
     handler: async (params, { runtime, clientKind }) => {
       if (clientKind !== undefined) {
-        throw new Error('Sign in on the Orca execution host.')
+        throw new Error('Sign in on the EpsilonKit execution host.')
       }
       await runtime.cancelClaudeSignIn(params)
       return {}
@@ -223,7 +223,7 @@ const ACCOUNT_METHOD_DEFINITIONS = [
     params: AddClaudeFromConfigDirParams,
     handler: async () => {
       throw new Error(
-        'Update the Orca CLI to add accounts. Importing Claude logins is no longer supported.'
+        'Update the EpsilonKit CLI to add accounts. Importing Claude logins is no longer supported.'
       )
     }
   }),
@@ -233,7 +233,7 @@ const ACCOUNT_METHOD_DEFINITIONS = [
     params: AddCodexFromHomeParams,
     handler: async (params, { runtime, clientKind }) => {
       if (clientKind !== undefined) {
-        throw new Error('Adding Codex accounts is only available on the Orca host runtime.')
+        throw new Error('Adding Codex accounts is only available on the EpsilonKit host runtime.')
       }
       return runtime.addCodexAccountFromHome(params.sourceHome, {
         runtime: params.runtime,
@@ -291,5 +291,5 @@ const ACCOUNT_SERVICE_FREE_METHODS: ReadonlySet<string> = new Set([
 export const ACCOUNT_METHODS = ACCOUNT_METHOD_DEFINITIONS.map((method) =>
   ACCOUNT_SERVICE_FREE_METHODS.has(method.name)
     ? method
-    : { ...method, requires: ['accounts'] satisfies OrcadFeature[] }
+    : { ...method, requires: ['accounts'] satisfies EkidFeature[] }
 )

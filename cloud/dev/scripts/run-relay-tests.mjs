@@ -34,7 +34,7 @@ export async function runRelayTests({
         { name: 'relay', args: ['--project=relay', `--maxWorkers=${workerBudget - 1}`] },
         { name: 'relay-postgres', args: ['--project=relay-postgres', '--maxWorkers=1'] }
       ]
-  const scratch = realpathSync(mkdtempSync(join(scratchParent, 'orca-relay-tests-')))
+  const scratch = realpathSync(mkdtempSync(join(scratchParent, 'epsilonkit-relay-tests-')))
   const abort = new AbortController()
   const closed = new Set()
   const terminatedTrees = new Set()

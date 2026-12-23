@@ -18,7 +18,7 @@ import {
 
 it('defines the agent wrappers in the Windows gate before running the startup command', () => {
   const sequenced = createSequencedSetupAgentCommands({
-    runnerScriptPath: `C:\\${'worktree-dir\\'.repeat(18)}orca\\setup-runner.cmd`,
+    runnerScriptPath: `C:\\${'worktree-dir\\'.repeat(18)}epsilonkit\\setup-runner.cmd`,
     startupCommand: 'claude',
     platform: 'windows'
   })
@@ -39,7 +39,7 @@ it('defines the agent wrappers in the Windows gate before running the startup co
 it.skipIf(process.platform !== 'win32')(
   'delivers a prompt with embedded quotes to Claude once setup finishes',
   async () => {
-    const root = await mkdtemp(join(tmpdir(), 'orca-setup-gate-'))
+    const root = await mkdtemp(join(tmpdir(), 'epsilonkit-setup-gate-'))
     try {
       const claude = join(root, 'claude.exe')
       await link(process.execPath, claude).catch(() => copyFile(process.execPath, claude))
@@ -55,7 +55,7 @@ it.skipIf(process.platform !== 'win32')(
         platform: 'windows'
       })
       const env = Object.fromEntries(
-        Object.entries(process.env).filter(([key]) => !key.startsWith('ORCA_'))
+        Object.entries(process.env).filter(([key]) => !key.startsWith('EPSILONKIT_'))
       )
       const pathKey = Object.keys(env).find((key) => key.toUpperCase() === 'PATH') ?? 'PATH'
       Object.assign(env, sequenced.startupEnv, {
@@ -79,7 +79,7 @@ it.skipIf(process.platform !== 'win32')(
 it('runs plain Windows batch setup runners directly from Git Bash without PowerShell -EncodedCommand', () => {
   const gitBash = { family: 'posix' as const, executable: 'C:\\Program Files\\Git\\bin\\bash.exe' }
   const plain = resolveSetupRunnerCommand(
-    'C:\\Users\\First Last\\repo\\.git\\worktrees\\feat\\orca\\setup-runner.cmd',
+    'C:\\Users\\First Last\\repo\\.git\\worktrees\\feat\\epsilonkit\\setup-runner.cmd',
     'windows',
     gitBash
   )
@@ -87,7 +87,7 @@ it('runs plain Windows batch setup runners directly from Git Bash without PowerS
   expect(plain.command).not.toMatch(/powershell|-EncodedCommand/i)
 
   const hostile = resolveSetupRunnerCommand(
-    'C:\\Users\\a&b\\repo\\orca\\setup-runner.cmd',
+    'C:\\Users\\a&b\\repo\\epsilonkit\\setup-runner.cmd',
     'windows',
     gitBash
   )
@@ -105,7 +105,7 @@ it.skipIf(process.platform !== 'win32')(
     if (!gitBashPath) {
       return
     }
-    const root = await mkdtemp(join(tmpdir(), 'orca git bash setup '))
+    const root = await mkdtemp(join(tmpdir(), 'epsilonkit git bash setup '))
     try {
       const marker = join(root, 'ran.txt')
       const runner = join(root, 'setup-runner.cmd')

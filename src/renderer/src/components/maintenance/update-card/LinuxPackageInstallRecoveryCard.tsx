@@ -13,7 +13,7 @@ import { useMountedRef } from '@/hooks/useMountedRef'
 function copiedNote(packageFileName: string): string {
   return translate(
     'auto.components.LinuxPackageInstallRecoveryCard.aa57fa4f80',
-    'Command copied. Quit Orca, run it in a system terminal to install {{value0}}, then reopen Orca.',
+    'Command copied. Quit EpsilonKit, run it in a system terminal to install {{value0}}, then reopen EpsilonKit.',
     {
       value0: packageFileName
     }
@@ -45,7 +45,7 @@ export function LinuxPackageInstallRecoveryCard({
   )
   const TRUST_NOTE = t(
     'auto.components.LinuxPackageInstallRecoveryCard.b7e7c5bc95',
-    'Orca checks the downloaded file against the release metadata at the moment it builds this command. The system package itself is not signature-checked, and Orca cannot vouch for the file after that point.'
+    'EpsilonKit checks the downloaded file against the release metadata at the moment it builds this command. The system package itself is not signature-checked, and EpsilonKit cannot vouch for the file after that point.'
   )
   const CHECKING_LABEL = t(
     'auto.components.LinuxPackageInstallRecoveryCard.checking',
@@ -182,11 +182,11 @@ export function LinuxPackageInstallRecoveryCard({
           : commandUnavailable
             ? t(
                 'auto.components.LinuxPackageInstallRecoveryCard.bodyCommandUnavailable',
-                'Quit Orca, then install the package.'
+                'Quit EpsilonKit, then install the package.'
               )
             : t(
                 'auto.components.LinuxPackageInstallRecoveryCard.body',
-                'Quit Orca, then run it in a terminal.'
+                'Quit EpsilonKit, then run it in a terminal.'
               )}
       </p>
       <div className="flex flex-wrap items-center gap-1.5">

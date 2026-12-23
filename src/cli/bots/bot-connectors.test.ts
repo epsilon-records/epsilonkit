@@ -32,7 +32,7 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-describe('orca bot connectors --offer --workspace', () => {
+describe('eki bot connectors --offer --workspace', () => {
   it('passes --workspace only for github and ignores it for slack, linear, and google', async () => {
     expect(await runOffer('slack', 'acmegroup')).toEqual([
       { callerSessionId: 'session-1', source: 'slack' }

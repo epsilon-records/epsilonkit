@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { Pressable, View, Text } from 'react-native'
 import { Globe } from 'lucide-react-native'
 import Svg, { Path } from 'react-native-svg'
-import { OrcaLogo } from '../components/icons/OrcaLogo'
+import { EpsilonKitLogo } from '../components/icons/EpsilonKitLogo'
 import { LIST_LEADING_INSET, ListRow } from '../components/list/ListGroup'
 import { useMobileTranslation } from '../i18n/use-mobile-translation'
 import { spacing, type, typography } from '../theme/mobile-theme'
@@ -55,8 +55,8 @@ export default function AboutScreen({
   return (
     <SettingsScreen title={t('settings.aboutScreen.title', 'About')} onBack={onBack}>
       <View style={styles.brand}>
-        <OrcaLogo size={28} />
-        <Text style={styles.brandName}>Orca</Text>
+        <EpsilonKitLogo size={28} />
+        <Text style={styles.brandName}>EpsilonKit</Text>
         <Text style={styles.brandSub}>
           {t('settings.aboutScreen.tagline', 'Open-source agent IDE for 100x builders')}
         </Text>
@@ -65,23 +65,23 @@ export default function AboutScreen({
       <SettingsSection first separatorInset={LIST_LEADING_INSET}>
         <ListRow
           key="website"
-          title="orca.dev"
+          title="epsilonkit.dev"
           leading={<Globe size={18} color={colors.textSecondary} />}
-          accessibilityLabel={t('settings.aboutScreen.website', 'Orca website')}
+          accessibilityLabel={t('settings.aboutScreen.website', 'EpsilonKit website')}
           onPress={() => openLink('https://orca.dev')}
         />
         <ListRow
           key="source"
-          title="stablyai/orca"
+          title="stablyai/epsilonkit"
           leading={<GithubIcon size={18} />}
-          accessibilityLabel={t('settings.aboutScreen.sourceCode', 'Orca source code')}
+          accessibilityLabel={t('settings.aboutScreen.sourceCode', 'EpsilonKit source code')}
           onPress={() => openLink('https://github.com/stablyai/orca')}
         />
         <ListRow
           key="social"
-          title="@orca_build"
+          title="@epsilonkit_build"
           leading={<XIcon size={18} />}
-          accessibilityLabel={t('settings.aboutScreen.socialProfile', 'Orca on X')}
+          accessibilityLabel={t('settings.aboutScreen.socialProfile', 'EpsilonKit on X')}
           onPress={() => openLink('https://x.com/orca_build')}
         />
       </SettingsSection>

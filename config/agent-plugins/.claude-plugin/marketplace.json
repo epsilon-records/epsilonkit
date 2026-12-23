@@ -1,11 +1,11 @@
 {
-  "name": "orca-agent-plugins",
-  "owner": { "name": "Orca" },
-  "description": "Repository-local plugins for coding agents working in Orca",
+  "name": "epsilonkit-agent-plugins",
+  "owner": { "name": "EpsilonKit" },
+  "description": "Repository-local plugins for coding agents working in EpsilonKit",
   "plugins": [
     {
-      "name": "orca-typescript",
-      "source": "./orca-typescript",
+      "name": "epsilonkit-typescript",
+      "source": "./epsilonkit-typescript",
       "description": "TypeScript 7 diagnostics and code navigation from the repo's own compiler"
     }
   ]

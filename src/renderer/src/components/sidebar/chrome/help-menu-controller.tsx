@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { useTranslate } from '@/i18n/use-translate'
-import { restartOrcaFromUi } from '@/lib/app-restart/restart-orca-from-ui'
+import { restartEpsilonKitFromUi } from '@/lib/app-restart/restart-epsilonkit-from-ui'
 import type * as SidebarFeedbackDialogModule from '../sidebar-feedback/SidebarFeedbackDialog'
 
 // Keep feedback off the boot graph; menu warming and selection share the same lazy module entry.
@@ -59,20 +59,20 @@ export function useHelpMenuController(
   // Retain the mounted dialog through its closing animation.
   const [feedbackDialogMounted, setFeedbackDialogMounted] = useState(false)
   const t = useTranslate()
-  const [isRestartingOrca, setIsRestartingOrca] = useState(false)
+  const [isRestartingEpsilonKit, setIsRestartingEpsilonKit] = useState(false)
   const lastShowOnboardingAtRef = React.useRef(0)
   const mountedRef = useMountedRef()
 
   // Owned here, not by the menu items: selecting Restart closes the menu and unmounts the items,
-  // so a failure handled there would never clear isRestartingOrca or show the error.
-  const handleRestartOrca = (): void => {
-    if (isRestartingOrca) {
+  // so a failure handled there would never clear isRestartingEpsilonKit or show the error.
+  const handleRestartEpsilonKit = (): void => {
+    if (isRestartingEpsilonKit) {
       return
     }
-    setIsRestartingOrca(true)
-    restartOrcaFromUi(t, {
+    setIsRestartingEpsilonKit(true)
+    restartEpsilonKitFromUi(t, {
       canReport: () => mountedRef.current,
-      onFailed: () => setIsRestartingOrca(false)
+      onFailed: () => setIsRestartingEpsilonKit(false)
     })
   }
 
@@ -94,8 +94,8 @@ export function useHelpMenuController(
         <LazyHelpMenuItems
           milestones={milestones}
           dividers={dividers}
-          isRestartingOrca={isRestartingOrca}
-          onRestartOrca={handleRestartOrca}
+          isRestartingEpsilonKit={isRestartingEpsilonKit}
+          onRestartEpsilonKit={handleRestartEpsilonKit}
           onOpenFeedback={handleOpenFeedback}
           lastShowOnboardingAtRef={lastShowOnboardingAtRef}
         />

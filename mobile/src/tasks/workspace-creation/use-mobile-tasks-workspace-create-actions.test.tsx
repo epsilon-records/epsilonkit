@@ -50,7 +50,7 @@ const taskItem: Extract<ActionableTaskItem, { provider: 'github' }> = {
     updatedAt: '2026-12-05T00:00:00Z',
     author: null,
     repoId: 'repo-1',
-    repoName: 'orca'
+    repoName: 'epsilonkit'
   }
 }
 
@@ -95,7 +95,7 @@ function mountCreateActions(overrides: {
   const noop = () => {}
   const repo = {
     id: 'repo-1',
-    displayName: 'orca',
+    displayName: 'epsilonkit',
     ...(overrides.executionHostId ? { executionHostId: overrides.executionHostId } : {})
   }
   let actions!: ReturnType<typeof useMobileTasksWorkspaceCreateActions>
@@ -108,7 +108,7 @@ function mountCreateActions(overrides: {
     tasksSupported: true,
     taskStateHydrated: true,
     runtimeTaskSettings: { defaultTuiAgent: 'pi', disabledTuiAgents: [] },
-    trustedOrcaHooks: {},
+    trustedEpsilonKitHooks: {},
     workspaceDetectedAgentIds: new Set(['pi']),
     workspaceLastAutoName: '',
     ensureWorkspaceSshReady: async () => {},
@@ -121,7 +121,7 @@ function mountCreateActions(overrides: {
     setActionItem: noop,
     setCreatingKey: noop,
     setError: overrides.onError ?? noop,
-    setOrcaYamlTrustPrompt: noop,
+    setEpsilonKitYamlTrustPrompt: noop,
     setRuntimeTaskSettings: noop,
     setSetupPrompt: noop,
     setWorkspaceAgent: noop,
@@ -375,7 +375,7 @@ describe('useMobileTasksWorkspaceCreateActions hosted review start point', () =>
     updatedAt: '2026-12-05T00:00:00Z',
     author: null,
     repoId: 'repo-1',
-    repoName: 'orca',
+    repoName: 'epsilonkit',
     branchName: 'feature/login-fix',
     baseRefName: 'develop',
     isCrossRepository: false

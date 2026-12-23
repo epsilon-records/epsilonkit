@@ -8,8 +8,8 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { rmSync, mkdtempSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
-import { getDefaultPersistedState } from '../../../../shared/orca-profiles/constants'
-import { buildKnownOrcaWorkspaceLayouts } from '../../../../shared/worktree/visibility/ownership'
+import { getDefaultPersistedState } from '../../../../shared/epsilonkit-profiles/constants'
+import { buildKnownEpsilonKitWorkspaceLayouts } from '../../../../shared/worktree/visibility/ownership'
 
 vi.mock('electron', () => ({
   app: { getPath: () => testState.dir },
@@ -41,7 +41,7 @@ function writeProfileSettings(settings: Record<string, unknown>): void {
 
 describe('loading a corrupt workspace directory history (#14016)', () => {
   beforeEach(() => {
-    testState.dir = mkdtempSync(join(tmpdir(), 'orca-workspace-history-'))
+    testState.dir = mkdtempSync(join(tmpdir(), 'epsilonkit-workspace-history-'))
   })
 
   afterEach(async () => {
@@ -51,32 +51,32 @@ describe('loading a corrupt workspace directory history (#14016)', () => {
 
   it('drops malformed entries so worktree list/ps layouts build', async () => {
     writeProfileSettings({
-      workspaceDir: 'D:/orca/workspaces',
+      workspaceDir: 'D:/epsilonkit/workspaces',
       workspaceDirHistory: corruptHistory
     })
     const settings = (await createStore()).getSettings()
 
     expect(settings.workspaceDirHistory).toEqual([validLayout])
-    expect(buildKnownOrcaWorkspaceLayouts(settings, { path: 'D:/repos/app' })).toContainEqual(
+    expect(buildKnownEpsilonKitWorkspaceLayouts(settings, { path: 'D:/repos/app' })).toContainEqual(
       validLayout
     )
     expect(() =>
-      buildKnownOrcaWorkspaceLayouts(settings, { path: '\\\\wsl.localhost\\Ubuntu\\home\\me\\app' })
+      buildKnownEpsilonKitWorkspaceLayouts(settings, { path: '\\\\wsl.localhost\\Ubuntu\\home\\me\\app' })
     ).not.toThrow()
   })
 
   it('keeps the repaired workspace directory spelling in the cleaned history', async () => {
     writeProfileSettings({
-      workspaceDir: '  /srv/orca-workspaces',
+      workspaceDir: '  /srv/epsilonkit-workspaces',
       nestWorkspaces: false,
       workspaceDirHistory: corruptHistory
     })
     const settings = (await createStore()).getSettings()
 
-    expect(settings.workspaceDir).toBe('/srv/orca-workspaces')
+    expect(settings.workspaceDir).toBe('/srv/epsilonkit-workspaces')
     expect(settings.workspaceDirHistory).toEqual([
       validLayout,
-      { path: '  /srv/orca-workspaces', nestWorkspaces: false }
+      { path: '  /srv/epsilonkit-workspaces', nestWorkspaces: false }
     ])
   })
 })

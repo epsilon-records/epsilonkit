@@ -1,8 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage'
-import type { OrcaPushPayload } from '../payload-identity/push-payload'
+import type { EpsilonKitPushPayload } from '../payload-identity/push-payload'
 import { nativePushDismissal } from './native-push-dismissal'
 
-const STORAGE_KEY = 'orca:pushDismissalWatermarks:v1'
+const STORAGE_KEY = 'epsilonkit:pushDismissalWatermarks:v1'
 // Keep every live fence: count-based eviction lets delayed alerts reappear.
 const RETENTION_MS = 24 * 60 * 60 * 1000
 
@@ -18,7 +18,7 @@ function queueDismissalOperation<T>(operation: () => Promise<T>): Promise<T> {
   return pending
 }
 
-function eventKey(payload: OrcaPushPayload): string | null {
+function eventKey(payload: EpsilonKitPushPayload): string | null {
   if (
     !payload.notificationId ||
     !payload.notificationEpoch ||
@@ -55,7 +55,7 @@ async function readEntries(): Promise<Entry[]> {
   }
 }
 
-export async function rememberPushDismissals(payloads: readonly OrcaPushPayload[]): Promise<void> {
+export async function rememberPushDismissals(payloads: readonly EpsilonKitPushPayload[]): Promise<void> {
   const valid = payloads.flatMap((payload) => {
     const key = eventKey(payload)
     return key === null ? [] : [{ key, payload }]
@@ -78,7 +78,7 @@ export async function rememberPushDismissals(payloads: readonly OrcaPushPayload[
   })
 }
 
-async function readDismissal(payload: OrcaPushPayload, key: string): Promise<boolean> {
+async function readDismissal(payload: EpsilonKitPushPayload, key: string): Promise<boolean> {
   if (nativePushDismissal) {
     return nativePushDismissal.wasDismissed(payload)
   }
@@ -87,7 +87,7 @@ async function readDismissal(payload: OrcaPushPayload, key: string): Promise<boo
   )
 }
 
-export async function wasPushDismissed(payload: OrcaPushPayload): Promise<boolean> {
+export async function wasPushDismissed(payload: EpsilonKitPushPayload): Promise<boolean> {
   const key = eventKey(payload)
   if (!key) {
     return false

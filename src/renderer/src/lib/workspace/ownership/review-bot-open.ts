@@ -2,7 +2,7 @@ import { createNonSecureContextUuid } from '../../../../../shared/identifiers/no
 import type { BotOpenTarget } from '../../../../../shared/window-ownership/bot-open-request'
 import { routeBotOpen, type RoutableBotHome } from './route-bot-open'
 
-const channelName = (id: string) => `orca.bot-review.${id}`
+const channelName = (id: string) => `epsilonkit.bot-review.${id}`
 
 // A buffered request must hear back from its live sender before it can navigate.
 export async function deliver(

@@ -13,8 +13,8 @@ import { useShellStorage } from '../../platform/shell-storage/shell-storage'
 import { multiGetAsyncStorage } from '../../storage/async-storage-batch'
 import { persistMirrored, subscribeMirroredKey } from '../../storage/mirrored-storage-keys'
 
-const MODE_KEY = 'orca:terminalPredictiveEchoMode'
-const STYLE_KEY = 'orca:terminalPredictiveEchoStyle'
+const MODE_KEY = 'epsilonkit:terminalPredictiveEchoMode'
+const STYLE_KEY = 'epsilonkit:terminalPredictiveEchoStyle'
 
 export type MobileTerminalPredictiveEchoSettings = {
   readonly mode: PredictiveEchoMode

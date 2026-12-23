@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { toast } from 'sonner'
-import type { ManagedOrcadPreloadApi } from '../../../../../../preload/api/runtime/managed-orcad-api'
+import type { ManagedEkidPreloadApi } from '../../../../../../preload/api/runtime/managed-ekid-api'
 import type { SshTarget } from '../../../../../../shared/remote-runtime/ssh/ssh-types'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { useTranslate } from '@/i18n/use-translate'
@@ -23,7 +23,7 @@ import { readIpcErrorDetail } from '@/runtime/errors/ipc-error'
 
 type RuntimeInstallServerDialogProps = {
   open: boolean
-  api: ManagedOrcadPreloadApi
+  api: ManagedEkidPreloadApi
   emptyTargets: SshTarget[]
   loadFailed: boolean
   onOpenChange: (open: boolean) => void
@@ -68,7 +68,7 @@ export function RuntimeInstallServerDialog({
         toast.message(managedServerOutcomeLabel(result))
       } else {
         toast.success(
-          t('auto.components.settings.serverList.setUpDone', 'Orca is set up on {{name}}.', {
+          t('auto.components.settings.serverList.setUpDone', 'EpsilonKit is set up on {{name}}.', {
             name: result.environment.name
           })
         )
@@ -96,7 +96,7 @@ export function RuntimeInstallServerDialog({
       toast.message(
         t(
           'auto.components.settings.serverList.settingUpInBackground',
-          'Setting up Orca on {{name}} in the background. It appears in the list when it’s ready.',
+          'Setting up EpsilonKit on {{name}} in the background. It appears in the list when it’s ready.',
           { name: serverName }
         )
       )
@@ -121,7 +121,7 @@ export function RuntimeInstallServerDialog({
             <DialogTitle>
               {t(
                 'auto.components.settings.serverList.setUpOnSshHost',
-                'Set up Orca on an SSH host'
+                'Set up EpsilonKit on an SSH host'
               )}
             </DialogTitle>
             <DialogDescription asChild>
@@ -129,14 +129,14 @@ export function RuntimeInstallServerDialog({
                 <p>
                   {t(
                     'auto.components.settings.managedServers.description',
-                    'Orca installs itself on an empty SSH host and keeps itself up to date.'
+                    'EpsilonKit installs itself on an empty SSH host and keeps itself up to date.'
                   )}
                 </p>
                 {}
                 <p>
                   {t(
                     'auto.components.settings.managedServers.reassurance',
-                    'Connect over SSH. Only Orca’s list of projects, tabs and terminals moves to the host. Code and files stay in place.'
+                    'Connect over SSH. Only EpsilonKit’s list of projects, tabs and terminals moves to the host. Code and files stay in place.'
                   )}
                 </p>
               </div>
@@ -153,18 +153,18 @@ export function RuntimeInstallServerDialog({
               onChange={setTargetId}
               placeholder={t(
                 'auto.components.settings.serverList.installHostPlaceholder',
-                'Choose an SSH host without Orca'
+                'Choose an SSH host without EpsilonKit'
               )}
             />
             <p className="text-xs text-muted-foreground">
               {emptyTargets.length === 0
                 ? t(
                     'auto.components.settings.serverList.installNoHosts',
-                    'No SSH hosts without an Orca server.'
+                    'No SSH hosts without an EpsilonKit server.'
                   )
                 : t(
                     'auto.components.settings.serverList.installHostHelp',
-                    'Only hosts without an Orca server.'
+                    'Only hosts without an EpsilonKit server.'
                   )}{' '}
               <button
                 type="button"
@@ -181,7 +181,7 @@ export function RuntimeInstallServerDialog({
               <p className="text-xs text-destructive">
                 {t(
                   'auto.components.settings.managedServers.loadFailed',
-                  'Orca couldn’t load SSH hosts and unfinished moves. Reopen Settings to try again.'
+                  'EpsilonKit couldn’t load SSH hosts and unfinished moves. Reopen Settings to try again.'
                 )}
               </p>
             ) : null}
@@ -217,7 +217,7 @@ export function RuntimeInstallServerDialog({
               {deploying
                 ? t(
                     'auto.components.settings.sshHostServer.deploying',
-                    'Setting up Orca on {{host}}…',
+                    'Setting up EpsilonKit on {{host}}…',
                     {
                       host: targetLabel
                     }

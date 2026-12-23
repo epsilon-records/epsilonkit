@@ -1,6 +1,6 @@
 import type { NativeChatMessage } from '../native-chat/native-chat-types'
 import type { AgentMessageSource } from './journal/agent-session-message-source'
-import { parseOrcaSessionAddress } from './identity/orca-session-address'
+import { parseEpsilonKitSessionAddress } from './identity/epsilonkit-session-address'
 
 // Recorded current mail envelope keeps browser fixtures independent of server imports.
 export function orchestrationMailFixture({
@@ -9,7 +9,7 @@ export function orchestrationMailFixture({
   const text = `──── From: TERM_WORKER (term_worker) (question) ────
 Subject: Review complete
 ${body}
-[Reply: orca orchestration reply --id msg_review --body "..."]
+[Reply: eki orchestration reply --id msg_review --body "..."]
 ────────────────────────────────────────────────────────────`
   const content = { subject: [62, 77] as const, body: [78, 78 + body.length] as const }
   return {
@@ -25,7 +25,7 @@ ${body}
           name: 'Review worker',
           agent: 'codex',
           relation: 'worker',
-          party: { address: 'term_worker', terminalHandle: 'term_worker', orcaSessionId: null }
+          party: { address: 'term_worker', terminalHandle: 'term_worker', epsilonkitSessionId: null }
         }
       ],
       orchestration: {
@@ -50,7 +50,7 @@ export function workerMailFixture(
       senders: [
         {
           ...message.from.senders[0]!,
-          party: { address, orcaSessionId: parseOrcaSessionAddress(address), terminalHandle: null }
+          party: { address, epsilonkitSessionId: parseEpsilonKitSessionAddress(address), terminalHandle: null }
         }
       ],
       orchestration: {

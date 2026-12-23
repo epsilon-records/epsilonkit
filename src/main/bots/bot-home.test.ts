@@ -41,7 +41,7 @@ describe('bot home', () => {
   let root: string
 
   beforeEach(async () => {
-    root = await mkdtemp(join(tmpdir(), 'orca-bot-home-'))
+    root = await mkdtemp(join(tmpdir(), 'epsilonkit-bot-home-'))
   })
 
   afterEach(async () => {
@@ -71,7 +71,7 @@ describe('bot home', () => {
     })
   })
 
-  it('keeps the user’s soul and memory and rewrites only what Orca owns', async () => {
+  it('keeps the user’s soul and memory and rewrites only what EpsilonKit owns', async () => {
     const folder = join(root, 'reviewer')
     await writeBotHome(fs, folder, makeBot())
     await writeFile(join(folder, 'SOUL.md'), 'Terse and kind.\n')
@@ -135,7 +135,7 @@ describe('bot folder names', () => {
     expect(folder).toBe('a'.repeat(39))
   })
 
-  it.each(['Orca', 'orca-dev'])('keeps the %s profile on ~/.orca/bots', (profile) => {
+  it.each(['EpsilonKit', 'eki-dev'])('keeps the %s profile on ~/.orca/bots', (profile) => {
     const appData = join('home', 'me', 'Library', 'Application Support')
     const home = join('home', 'me')
     expect(botsRootFolder({ userData: join(appData, profile), appData, home })).toBe(
@@ -144,7 +144,7 @@ describe('bot folder names', () => {
   })
 
   it.each([
-    ['orcad under XDG_DATA_HOME', join('home', 'me', '.local', 'share', 'Orca')],
+    ['ekid under XDG_DATA_HOME', join('home', 'me', '.local', 'share', 'EpsilonKit')],
     ['a shared-home server', join('home', 'me', '.orca-0a1b2c3d')]
   ])('keeps %s on ~/.orca/bots', (_label, userData) => {
     const paths = {
@@ -166,10 +166,10 @@ describe('bot folder names', () => {
   })
 
   it.each([
-    ['Orca desktop', join('home', 'me', 'Library', 'Application Support', 'Orca')],
-    ['orca-dev', join('home', 'me', 'Library', 'Application Support', 'orca-dev')],
+    ['EpsilonKit desktop', join('home', 'me', 'Library', 'Application Support', 'EpsilonKit')],
+    ['eki-dev', join('home', 'me', 'Library', 'Application Support', 'eki-dev')],
     ['default ~/.orca', join('home', 'me', '.orca')],
-    ['orcad under XDG_DATA_HOME', join('home', 'me', '.local', 'share', 'Orca')],
+    ['ekid under XDG_DATA_HOME', join('home', 'me', '.local', 'share', 'EpsilonKit')],
     ['a shared-home server', join('home', 'me', '.orca-0a1b2c3d')]
   ])('keeps connector folders for %s under ~/.orca', (_label, userData) => {
     const envPaths = {

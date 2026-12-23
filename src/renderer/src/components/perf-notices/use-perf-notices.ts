@@ -9,7 +9,7 @@ import {
 } from '@/attention/agent-auto-ack-presence'
 import { isResourceManagerOpen } from '../status-bar/resources/resource-manager-open-request'
 import {
-  isOrcaChatHistoryNoticeEligible,
+  isEpsilonKitChatHistoryNoticeEligible,
   isPerfNoticeOff,
   type PerfNoticeId
 } from '../../../../shared/perf-notices/perf-notice-settings'
@@ -17,11 +17,11 @@ import { canShowPerfNotice } from './perf-notice-ledger'
 import { isDiskAlmostFull } from '../../../../shared/diagnostics/perf-notice-signals'
 import {
   ORCA_CHAT_HISTORY_NOTICE_BYTES,
-  type OrcaChatHistoryDiskUsage
-} from '../../../../shared/workspace-cleanup/orca-chat-history-disk-usage'
+  type EpsilonKitChatHistoryDiskUsage
+} from '../../../../shared/workspace-cleanup/epsilonkit-chat-history-disk-usage'
 import { HIDDEN_TAB_MIN } from './perf-notice-rules'
 import { memorySaverHours, showPerfNotice, type PerfNotice } from './perf-notice-toast'
-import type { OldOrcaChatsPreview } from '../../../../shared/workspace-cleanup/old-orca-chats'
+import type { OldEpsilonKitChatsPreview } from '../../../../shared/workspace-cleanup/old-epsilonkit-chats'
 import { withTimeout } from '../../../../shared/concurrency/promise-timeout-fallback'
 
 const MINUTE = 60_000
@@ -45,8 +45,8 @@ function stillApplies(notice: PerfNotice): boolean {
   if (notice.id === 'hidden-browser-tabs') {
     return settings?.browserGuestWorktreeRetentionBudget === false
   }
-  if (notice.id === 'orca-chat-history') {
-    return isOrcaChatHistoryNoticeEligible(settings)
+  if (notice.id === 'epsilonkit-chat-history') {
+    return isEpsilonKitChatHistoryNoticeEligible(settings)
   }
   return true
 }
@@ -91,18 +91,18 @@ async function nextNotice(
     }
   }
   if (
-    !isOrcaChatHistoryNoticeEligible(useAppStore.getState().settings) ||
+    !isEpsilonKitChatHistoryNoticeEligible(useAppStore.getState().settings) ||
     now - tracking.chatHistoryCheckedAt < CHAT_HISTORY_RECHECK_MS ||
-    !mayShow('orca-chat-history', now)
+    !mayShow('epsilonkit-chat-history', now)
   ) {
     return null
   }
   tracking.chatHistoryCheckedAt = now
   const target = runtimeTargetForOwnerEnvironment(null)
   const usage = await withTimeout(
-    callRuntimeRpc<OrcaChatHistoryDiskUsage>(
+    callRuntimeRpc<EpsilonKitChatHistoryDiskUsage>(
       target,
-      'workspaceCleanup.orcaChatHistoryDiskUsage',
+      'workspaceCleanup.epsilonkitChatHistoryDiskUsage',
       undefined,
       { timeoutMs: CHAT_HISTORY_TIMEOUT_MS }
     ),
@@ -114,14 +114,14 @@ async function nextNotice(
     !usage ||
     usage.bytes < ORCA_CHAT_HISTORY_NOTICE_BYTES ||
     now - tracking.chatHistoryMeasuredAt < OLD_CHATS_MEASURE_INTERVAL_MS ||
-    !mayShow('orca-chat-history', Date.now()) ||
-    !isOrcaChatHistoryNoticeEligible(useAppStore.getState().settings)
+    !mayShow('epsilonkit-chat-history', Date.now()) ||
+    !isEpsilonKitChatHistoryNoticeEligible(useAppStore.getState().settings)
   ) {
     return null
   }
   tracking.chatHistoryMeasuredAt = Date.now()
   const preview = await withTimeout(
-    callRuntimeRpc<OldOrcaChatsPreview | null>(target, 'workspaceCleanup.oldOrcaChats', undefined, {
+    callRuntimeRpc<OldEpsilonKitChatsPreview | null>(target, 'workspaceCleanup.oldEpsilonKitChats', undefined, {
       timeoutMs: OLD_CHATS_MEASURE_TIMEOUT_MS
     }),
     OLD_CHATS_MEASURE_TIMEOUT_MS,
@@ -129,7 +129,7 @@ async function nextNotice(
   )
   return !preview || preview.bytes < ORCA_CHAT_HISTORY_NOTICE_BYTES
     ? null
-    : { id: 'orca-chat-history', ...preview }
+    : { id: 'epsilonkit-chat-history', ...preview }
 }
 
 /** One read at a time, only while this window is focused and the user is present (shared presence
@@ -144,7 +144,7 @@ function startPerfNoticeLoop(): () => void {
   let reading = false
   let disposed = false
   let lastKeyAt = 0
-  let retainedNotice: Extract<PerfNotice, { id: 'orca-chat-history' }> | null = null
+  let retainedNotice: Extract<PerfNotice, { id: 'epsilonkit-chat-history' }> | null = null
   const isQuietTime = (): boolean =>
     Date.now() - lastKeyAt < TYPING_QUIET_MS ||
     useAppStore.getState().activeModal !== 'none' ||
@@ -187,13 +187,13 @@ function startPerfNoticeLoop(): () => void {
       if (
         !disposed &&
         notice &&
-        (notice.id !== 'orca-chat-history' || notice.expiresAt > shownAt) &&
+        (notice.id !== 'epsilonkit-chat-history' || notice.expiresAt > shownAt) &&
         mayShow(notice.id, shownAt) &&
         stillApplies(notice)
       ) {
         if (!blocked()) {
           showPerfNotice(notice, shownAt)
-        } else if (notice.id === 'orca-chat-history') {
+        } else if (notice.id === 'epsilonkit-chat-history') {
           retainedNotice = notice
         }
       }

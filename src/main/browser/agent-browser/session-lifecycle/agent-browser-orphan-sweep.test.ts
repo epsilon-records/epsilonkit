@@ -9,7 +9,7 @@ vi.mock('@orca/process-host', () => ({
 import { sweepOrphanedAgentBrowserSessions } from './agent-browser-orphan-sweep'
 
 const SWEEP_OPTIONS = {
-  binaryPath: '/opt/orca/agent-browser',
+  binaryPath: '/opt/epsilonkit/agent-browser',
   env: {},
   ownsSocketDirectory: true
 }
@@ -48,36 +48,36 @@ describe('sweepOrphanedAgentBrowserSessions', () => {
           stdout: JSON.stringify({
             data: {
               sessions: [
-                'orca-tab-ok',
-                'orca-tab-exit-1',
-                'orca-tab-signaled',
-                'orca-tab-timed-out',
-                'orca-tab-spawn-error',
-                'orca-tab-after'
+                'epsilonkit-tab-ok',
+                'epsilonkit-tab-exit-1',
+                'epsilonkit-tab-signaled',
+                'epsilonkit-tab-timed-out',
+                'epsilonkit-tab-spawn-error',
+                'epsilonkit-tab-after'
               ]
             }
           })
         })
       }
       const sessionName = spec.args?.[1]
-      if (sessionName === 'orca-tab-exit-1') {
+      if (sessionName === 'epsilonkit-tab-exit-1') {
         return processResult({ code: 1 })
       }
-      if (sessionName === 'orca-tab-signaled') {
+      if (sessionName === 'epsilonkit-tab-signaled') {
         return processResult({ code: null, signal: 'SIGTERM' })
       }
-      if (sessionName === 'orca-tab-timed-out') {
+      if (sessionName === 'epsilonkit-tab-timed-out') {
         return processResult({ code: 0, timedOut: true })
       }
-      if (sessionName === 'orca-tab-spawn-error') {
+      if (sessionName === 'epsilonkit-tab-spawn-error') {
         throw new Error('spawn ENOENT')
       }
       return processResult()
     })
 
     await expect(sweepOrphanedAgentBrowserSessions(SWEEP_OPTIONS)).resolves.toEqual([
-      'orca-tab-ok',
-      'orca-tab-after'
+      'epsilonkit-tab-ok',
+      'epsilonkit-tab-after'
     ])
   })
 
@@ -85,7 +85,7 @@ describe('sweepOrphanedAgentBrowserSessions', () => {
     runProcessMock.mockResolvedValue(
       processResult({
         code: 1,
-        stdout: JSON.stringify({ data: { sessions: ['orca-tab-stale'] } })
+        stdout: JSON.stringify({ data: { sessions: ['epsilonkit-tab-stale'] } })
       })
     )
 

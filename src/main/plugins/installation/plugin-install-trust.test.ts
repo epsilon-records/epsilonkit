@@ -20,14 +20,14 @@ async function tempRoot(prefix: string): Promise<string> {
 
 async function writePlugin(root: string, publisher: string, id: string): Promise<void> {
   await writeFile(
-    join(root, 'orca-plugin.json'),
+    join(root, 'epsilonkit-plugin.json'),
     JSON.stringify({
       manifestVersion: 1,
       id,
       publisher,
       name: 'Plugin',
       version: '1.0.0',
-      engines: { orca: '>=1.0.0' },
+      engines: { epsilonkit: '>=1.0.0' },
       pluginApi: 1,
       capabilities: []
     })
@@ -46,12 +46,12 @@ describe('plugin install trust', () => {
     plugin: { url: plugin, ref: 'main' }
   })
   const refused = (key: string): string =>
-    `${key} uses a name reserved for official Orca plugins; Orca installs it only from its official catalog`
+    `${key} uses a name reserved for official EpsilonKit plugins; EpsilonKit installs it only from its official catalog`
 
   it.each<[string, PluginInstallSource, boolean]>([
     [
       'stablyai.orca-secrets',
-      marketplace(official, 'git@github.com:stablyai/orca-secrets.git'),
+      marketplace(official, 'git@github.com:stablyai/epsilonkit-secrets.git'),
       true
     ],
     ['openai.tools', marketplace(official, 'https://github.com/stablyai/tools.git'), true],
@@ -70,7 +70,7 @@ describe('plugin install trust', () => {
       false
     ],
     [
-      'orca-team.tools',
+      'epsilonkit-team.tools',
       marketplace('https://gitlab.com/acme/plugins.git', 'https://gitlab.com/acme/t.git'),
       false
     ],
@@ -81,9 +81,9 @@ describe('plugin install trust', () => {
   })
 
   it('rejects locally installed reserved identities before publication', async () => {
-    const sourcePath = await tempRoot('orca-reserved-plugin-')
-    const pluginsDir = await tempRoot('orca-plugin-installs-')
-    await writePlugin(sourcePath, 'stablyai', 'orca-skills')
+    const sourcePath = await tempRoot('epsilonkit-reserved-plugin-')
+    const pluginsDir = await tempRoot('epsilonkit-plugin-installs-')
+    await writePlugin(sourcePath, 'stablyai', 'epsilonkit-skills')
 
     await expect(
       installPluginFromLocalPath({ pluginsDir, sourcePath, hostVersion: '1.4.0' })
@@ -95,9 +95,9 @@ describe('plugin install trust', () => {
   })
 
   it('allows the app-bundled path only for the complete official identity', async () => {
-    const sourcePath = await tempRoot('orca-bundled-plugin-')
-    const pluginsDir = await tempRoot('orca-plugin-installs-')
-    await writePlugin(sourcePath, 'stablyai', 'orca-skills')
+    const sourcePath = await tempRoot('epsilonkit-bundled-plugin-')
+    const pluginsDir = await tempRoot('epsilonkit-plugin-installs-')
+    await writePlugin(sourcePath, 'stablyai', 'epsilonkit-skills')
 
     const result = await installBundledPlugin({
       pluginsDir,
@@ -115,8 +115,8 @@ describe('plugin install trust', () => {
   })
 
   it('blocks a killed plugin even when the caller bypasses marketplace UI', async () => {
-    const sourcePath = await tempRoot('orca-killed-plugin-')
-    const pluginsDir = await tempRoot('orca-plugin-installs-')
+    const sourcePath = await tempRoot('epsilonkit-killed-plugin-')
+    const pluginsDir = await tempRoot('epsilonkit-plugin-installs-')
     await writePlugin(sourcePath, 'community', 'unsafe')
 
     await expect(
@@ -129,7 +129,7 @@ describe('plugin install trust', () => {
       })
     ).resolves.toEqual({
       ok: false,
-      error: "plugin is blocked by Orca's safety list: Security incident"
+      error: "plugin is blocked by EpsilonKit's safety list: Security incident"
     })
   })
 })

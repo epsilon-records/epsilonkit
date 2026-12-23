@@ -69,10 +69,10 @@ export function WorktreeCardHoverContent({
   onWorkspaceTitleEditingChange,
   onEditIssue,
   onEditComment,
-  onOpenGitHubIssueInOrca,
+  onOpenGitHubIssueInEpsilonKit,
   onOpenIssueInBrowser,
-  onOpenLinearIssueInOrca,
-  onOpenReviewInOrca,
+  onOpenLinearIssueInEpsilonKit,
+  onOpenReviewInEpsilonKit,
   onUnlinkReview,
   onOpenAutomation,
   onOpenAutomationRun,
@@ -97,9 +97,9 @@ export function WorktreeCardHoverContent({
 
   const taskActions = getWorktreeCardTaskActions(closeHover, {
     onEditIssue,
-    onOpenGitHubIssueInOrca,
+    onOpenGitHubIssueInEpsilonKit,
     onOpenIssueInBrowser,
-    onOpenLinearIssueInOrca
+    onOpenLinearIssueInEpsilonKit
   })
 
   return (
@@ -143,7 +143,7 @@ export function WorktreeCardHoverContent({
                 onManageLinks={onManageLinks ? dismissAndRun(onManageLinks) : undefined}
                 reviewMenuOpen={reviewMenuOpen}
                 onReviewMenuOpenChange={handleReviewMenuOpenChange}
-                onOpenReviewInOrca={onOpenReviewInOrca}
+                onOpenReviewInEpsilonKit={onOpenReviewInEpsilonKit}
                 onOpenLink={onOpenLink}
                 onUnlinkReview={onUnlinkReview}
                 closeHover={closeHover}
@@ -177,7 +177,7 @@ export function WorktreeCardHoverContent({
                 item={item}
                 review={live}
                 onOpenChange={handleReviewMenuOpenChange}
-                onOpenInOrca={onOpenReviewInOrca}
+                onOpenInEpsilonKit={onOpenReviewInEpsilonKit}
                 // An unstored live row can only be hidden by GitHub's suppression; others have no link to drop.
                 onUnlink={
                   onUnlinkReview && (storedItem || live?.provider === 'github')

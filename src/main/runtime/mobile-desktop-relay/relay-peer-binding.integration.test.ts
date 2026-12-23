@@ -8,11 +8,11 @@ import { removeTreeSync } from '../../../shared/file-write/windows-transient-loc
 import { setAppEnvironment } from '../../../shared/app-lifecycle/app-environment'
 import { pairedRuntimeConnectionFromOffer } from '../../../shared/remote-runtime/pairing/paired-runtime-connection'
 import { sendRemoteRuntimeRequestOnOwnSocket } from '../../../shared/remote-runtime/requests/remote-runtime-request-own-socket'
-import { OrcaRuntimeService } from '../orca-runtime'
+import { EpsilonKitRuntimeService } from '../epsilonkit-runtime'
 import { defineMethod } from '../rpc/core'
 import { STATUS_METHODS } from '../rpc/methods/host-management/status'
 import { PAIRING_METHODS } from '../rpc/methods/pairing/pairing'
-import { OrcaRuntimeRpcServer } from '../rpc/server/runtime-rpc'
+import { EpsilonKitRuntimeRpcServer } from '../rpc/server/runtime-rpc'
 import type { MobileDesktopRelayHosts } from './mobile-desktop-relay-hosts'
 import { connectPhone, pair, TARGET } from './mobile-desktop-relay-phone.test-fixture'
 
@@ -24,7 +24,7 @@ afterEach(async () => {
 })
 
 it('never delivers a verified peer’s session-open request to its replacement', async () => {
-  const userData = mkdtempSync(join(tmpdir(), 'orca-peer-binding-'))
+  const userData = mkdtempSync(join(tmpdir(), 'epsilonkit-peer-binding-'))
   cleanups.push(() => removeTreeSync(userData))
   setAppEnvironment({
     getPath: () => userData,
@@ -36,8 +36,8 @@ it('never delivers a verified peer’s session-open request to its replacement',
     getAppMetrics: () => []
   })
   async function startServer(name: string) {
-    const runtime = new OrcaRuntimeService()
-    const server = new OrcaRuntimeRpcServer({
+    const runtime = new EpsilonKitRuntimeService()
+    const server = new EpsilonKitRuntimeRpcServer({
       runtime,
       userDataPath: mkdtempSync(join(userData, name)),
       methods: [

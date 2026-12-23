@@ -10,8 +10,8 @@ import {
 } from './ssh-connect-attempt-registry'
 import { connectTarget, legacyRelayBridgeRecoveryHooks } from './ssh-connect-flow'
 import { connectionManager } from './ssh-ipc-context'
-import { installManagedOrcadMigrationRecoveryHost } from '../runtime-environments/managed-orcad/managed-orcad-migration-recovery'
-import { publishHostServerStatus } from '../runtime-environments/managed-orcad/runtime-environment-managed-tunnel'
+import { installManagedEkidMigrationRecoveryHost } from '../runtime-environments/managed-ekid/managed-ekid-migration-recovery'
+import { publishHostServerStatus } from '../runtime-environments/managed-ekid/runtime-environment-managed-tunnel'
 import { getSshHostServerStatus } from '../../ssh/host-server/ssh-host-server-status'
 import { getPublicSshState } from './ssh-renderer-broadcast'
 import { disconnectSshHostForUser } from './ssh-host-user-disconnect'
@@ -27,7 +27,7 @@ export function registerSshConnectionHandlers(handle: RegisterSshRequest): void 
     connect: dialTarget,
     getState: (targetId: string) => getPublicSshState(targetId)
   })
-  installManagedOrcadMigrationRecoveryHost({
+  installManagedEkidMigrationRecoveryHost({
     ...legacyRelayBridgeRecoveryHooks(),
     isConnectInFlight: (targetId) => connectInFlight.has(targetId),
     isTransportConnected: (targetId) =>

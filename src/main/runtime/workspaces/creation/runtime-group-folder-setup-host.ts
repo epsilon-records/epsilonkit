@@ -1,4 +1,4 @@
-import { OrcaRuntimeWithGetWorktreeTerminalProvisioningHost } from '../startup/workspace-terminal-provisioning'
+import { EpsilonKitRuntimeWithGetWorktreeTerminalProvisioningHost } from '../startup/workspace-terminal-provisioning'
 import type { RuntimeGroupFolderCreateInput } from './runtime-group-folder-setup'
 import type { ProjectGroup } from '../../../../shared/project/groups/project-group-types'
 import type { FolderWorkspace } from '../../../../shared/folder-workspaces/folder-workspace-types'
@@ -11,7 +11,7 @@ import { projectGroupHookOwner } from '../../../../shared/workspace-setup/hooks/
 import { readUnattendedSetupTrustContext } from '../../../workspace-hooks/effective-hook-config'
 import type { TerminalCreateOptions } from '../../terminal/launch/terminal-create-options'
 
-export abstract class OrcaRuntimeWithGroupFolderSetup extends OrcaRuntimeWithGetWorktreeTerminalProvisioningHost {
+export abstract class EpsilonKitRuntimeWithGroupFolderSetup extends EpsilonKitRuntimeWithGetWorktreeTerminalProvisioningHost {
   protected finishGroupFolderCreation = async (
     input: RuntimeGroupFolderCreateInput,
     group: ProjectGroup,

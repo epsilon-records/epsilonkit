@@ -13,7 +13,7 @@ type ScopedRecentSession = Pick<
 
 function getScopedSessionPrimaryModel(
   session: ScopedRecentSession,
-  scope: 'orca' | 'all'
+  scope: 'epsilonkit' | 'all'
 ): string | null {
   if (scope === 'all') {
     return session.primaryModel
@@ -33,7 +33,7 @@ function getScopedSessionPrimaryModel(
   return 'Mixed models'
 }
 
-export function buildScopedUsageSessionRow(session: ScopedRecentSession, scope: 'orca' | 'all') {
+export function buildScopedUsageSessionRow(session: ScopedRecentSession, scope: 'epsilonkit' | 'all') {
   const scopedLocations =
     scope === 'all'
       ? session.locationBreakdown
@@ -74,7 +74,7 @@ export function buildScopedUsageSessionRow(session: ScopedRecentSession, scope: 
 }
 
 export function buildScopedUsageRecentSessions(
-  scope: 'orca' | 'all',
+  scope: 'epsilonkit' | 'all',
   filteredSessions: readonly ScopedRecentSession[],
   limit = 10
 ) {

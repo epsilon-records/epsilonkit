@@ -1,5 +1,5 @@
 import type { z } from 'zod'
-import type { OrcaRuntimeService } from '../../../../orca-runtime'
+import type { EpsilonKitRuntimeService } from '../../../../epsilonkit-runtime'
 import { prepareGroupMailBinding } from '../../../../../bots/bot-group-peer-mail-binding'
 import type { OrchestrationEntryCaller } from '../../../../orchestration/addressing/orchestration-caller-identity'
 import type { OrchestrationCompatibilityCallerAuthority } from '../../../../orchestration/terminal-authority/orchestration-compatibility-authority'
@@ -33,10 +33,10 @@ import {
 
 const NOTHING_SENT = { effectsApplied: false } as const
 
-/** `send --on <server>`: this Orca carries the mail and keeps the conversation the replies come back on. */
+/** `send --on <server>`: this EpsilonKit carries the mail and keeps the conversation the replies come back on. */
 export async function sendPeerMail(args: {
   params: z.infer<typeof SendParams> & { on: string }
-  runtime: OrcaRuntimeService
+  runtime: EpsilonKitRuntimeService
   orchestrationCaller: OrchestrationEntryCaller | undefined
   attestedCaller: OrchestrationCompatibilityCallerAuthority | undefined
   orchestrationMutation: { callerFingerprint: string; requestId: string } | undefined
@@ -47,7 +47,7 @@ export async function sendPeerMail(args: {
   if (!to || /^(run|dispatch|task):/.test(to) || to.startsWith('@')) {
     throw new OrchestrationError(
       'invalid_argument',
-      `--on sends to one agent or bot on that server: --to term_…, orca_session_id:… or bot:<name>${to ? `, not ${to}` : ''}. Nothing was sent.`,
+      `--on sends to one agent or bot on that server: --to term_…, epsilonkit_session_id:… or bot:<name>${to ? `, not ${to}` : ''}. Nothing was sent.`,
       NOTHING_SENT
     )
   }
@@ -63,7 +63,7 @@ export async function sendPeerMail(args: {
   if (params.payload !== undefined) {
     throw new OrchestrationError(
       'invalid_argument',
-      '--on carries a subject and body; payload fields such as --task-id or --report-path name work on this Orca only. Nothing was sent.',
+      '--on carries a subject and body; payload fields such as --task-id or --report-path name work on this EpsilonKit only. Nothing was sent.',
       NOTHING_SENT
     )
   }
@@ -83,7 +83,7 @@ export async function sendPeerMail(args: {
     localPaneKey: caller.paneKey
   })
   const id = peerMailMessageId(args.orchestrationMutation)
-  // An Orca from before files keeps the words and drops the files, so they go only where they're taken.
+  // An EpsilonKit from before files keeps the words and drops the files, so they go only where they're taken.
   const files = server.takesFiles ? params.files : undefined
   const attachments = await uploadPeerMailFiles(runtime, server, { ...params, files })
   const warnings: SendRecipientWarning[] =
@@ -92,7 +92,7 @@ export async function sendPeerMail(args: {
           {
             code: 'files_not_sent',
             recipient: to,
-            message: `${server.name}'s Orca needs an update to receive files, so the message went without them.`
+            message: `${server.name}'s EpsilonKit needs an update to receive files, so the message went without them.`
           }
         ]
       : []

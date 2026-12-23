@@ -47,7 +47,7 @@ function openFilePath(location?: { line: number }): Promise<unknown> | undefined
 
 beforeEach(() => {
   Object.defineProperty(process, 'platform', { value: 'darwin' })
-  directory = mkdtempSync(join(tmpdir(), 'orca-linked-script-'))
+  directory = mkdtempSync(join(tmpdir(), 'epsilonkit-linked-script-'))
   script = join(directory, 'UsersController.php')
   writeFileSync(script, '<?php\n')
   runProcess.mockResolvedValue({ code: 0, signal: null, stdout: '', stderr: '', timedOut: false })

@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { parseRawManagedPolicy } from '../../../../shared/orca-profiles/orca-managed-policy'
+import { parseRawManagedPolicy } from '../../../../shared/epsilonkit-profiles/epsilonkit-managed-policy'
 import {
   resetManagedPolicyStateForTests,
   setManagedPolicyStateForTests
-} from '../../../orca-profiles/managed-policy/managed-policy-state'
+} from '../../../epsilonkit-profiles/managed-policy/managed-policy-state'
 import {
   checkRemoteServerUpdater,
   configureRemoteServerUpdater,

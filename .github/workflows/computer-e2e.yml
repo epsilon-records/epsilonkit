@@ -38,7 +38,7 @@ on:
       - 'native/computer-use-linux/**'
       - 'native/computer-use-windows/**'
       - 'native/windows-cli-launcher/**'
-      - 'skills/orca-computer-use/SKILL.md'
+      - 'skills/epsilonkit-computer-use/SKILL.md'
       - 'src/cli/**'
       - 'src/main/computer/**'
       - 'src/main/runtime/rpc/dispatcher.ts'
@@ -89,7 +89,7 @@ jobs:
         /src/shared/archives/
         /src/shared/filesystem/
         /src/shared/node-runtime/
-        /src/shared/remote-runtime/orcad-distribution/
+        /src/shared/remote-runtime/ekid-distribution/
     steps:
       - name: Parallelize Windows checkout
         if: runner.os == 'Windows'

@@ -132,7 +132,7 @@ function BrowserSkillInstallForRuntime({
     try {
       const result = await runOnboardingFeatureSetup(BROWSER_ONLY_FEATURE_SETUP)
       recordFeatureInteraction('agent-browser-setup')
-      // COMPAT(wsl-bridge): removed when WSL runs as an orcad host.
+      // COMPAT(wsl-bridge): removed when WSL runs as an ekid host.
       if (legacyWsl) {
         const command = await copyWslCapabilitySkillCommand(
           result.skillNames,
@@ -196,7 +196,7 @@ function BrowserSkillInstallForRuntime({
     }
   }, [activeRuntime, busy, installAction, installSkills, legacyWsl, recordFeatureInteraction])
 
-  // COMPAT(wsl-bridge): removed when WSL runs as an orcad host.
+  // COMPAT(wsl-bridge): removed when WSL runs as an ekid host.
   if (wslSetup) {
     return (
       <FeatureSetupInlineTerminal
@@ -259,8 +259,8 @@ function BrowserSkillInstallForRuntime({
             ? t('auto.components.feature.wall.FeatureWallBrowserAction.5f97caf76b', 'Installing…')
             : installAction.kind === 'replace'
               ? t(
-                  'auto.components.settings.AgentSkillSetupPanel.replaceWithOrcaCopy',
-                  'Replace with Orca’s'
+                  'auto.components.settings.AgentSkillSetupPanel.replaceWithEpsilonKitCopy',
+                  'Replace with EpsilonKit’s'
                 )
               : installAction.kind === 'run' && installAction.changes
                 ? bundledSkillSetupActionLabel(installAction.changes, t)

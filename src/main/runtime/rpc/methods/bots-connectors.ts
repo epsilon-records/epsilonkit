@@ -1,4 +1,4 @@
-// `orca bot connectors`: what a bot can use where, merged live from desktop connectors and Orca Cloud.
+// `eki bot connectors`: what a bot can use where, merged live from desktop connectors and EpsilonKit Cloud.
 import { z } from 'zod'
 import { lazyZodSchema } from '../../../../shared/schema/lazy-zod-schema'
 import { botLarkApps, botTelegramBots, type Bot } from '../../../../shared/bot-types'
@@ -10,7 +10,7 @@ import {
 } from '../../../../shared/bots/bot-connectors-view'
 import { BotConnectors } from '../../../../shared/rpc-contract/bots-look-around-params'
 import { readGhSignIn } from '../../../bots/bot-local-sign-ins'
-import { orcaSignInServer } from '../../../bots/orca-sign-in-server'
+import { epsilonkitSignInServer } from '../../../bots/epsilonkit-sign-in-server'
 import { resolveGoogleConnect } from '../../../google/google-connect-slot'
 import { readGoogleDefaultAccount } from '../../../google/google-credential-store'
 import { botOfSession } from '../../../bots/bot-session-tabs'
@@ -83,12 +83,12 @@ async function readLocalChatConnectors(
     const pairedOwner = larkApps.some((app) => Boolean(app.ownerOpenId))
     services.push({
       source: 'lark',
-      tool: pairedOwner ? 'orca bot post --to owner' : 'orca bot reply',
+      tool: pairedOwner ? 'eki bot post --to owner' : 'eki bot reply',
       actsAs: 'bot',
       available: larkOn,
       ...(!larkOn ? { unavailableReason: 'Feishu / Lark is turned off for this account.' } : {}),
       detail: pairedOwner
-        ? 'replies in waking chats; paired owner DM via `orca bot post --to owner`'
+        ? 'replies in waking chats; paired owner DM via `eki bot post --to owner`'
         : 'replies in waking chats'
     })
     workspaces.push(
@@ -105,13 +105,13 @@ async function readLocalChatConnectors(
     const pairedOwner = telegramBots.some((tb) => Boolean(tb.ownerTelegramUserId))
     services.push({
       source: 'telegram',
-      tool: pairedOwner ? 'orca bot post --to owner' : 'orca bot reply',
+      tool: pairedOwner ? 'eki bot post --to owner' : 'eki bot reply',
       actsAs: 'bot',
       available: telegramOn,
       ...(!telegramOn ? { unavailableReason: 'Telegram is turned off on this host.' } : {}),
       restrictions: ['no history'],
       detail: pairedOwner
-        ? 'replies in waking chats; paired owner DM via `orca bot post --to owner`; no history'
+        ? 'replies in waking chats; paired owner DM via `eki bot post --to owner`; no history'
         : 'replies in waking chats; no history'
     })
     workspaces.push(
@@ -127,11 +127,11 @@ async function readLocalChatConnectors(
     if (ownerPlace) {
       services.push({
         source: 'imessage',
-        tool: 'orca bot post --to owner',
+        tool: 'eki bot post --to owner',
         actsAs: 'owner',
         available: true,
         restrictions: ['paired owner DM only'],
-        detail: 'paired owner DM only via `orca bot post --to owner`'
+        detail: 'paired owner DM only via `eki bot post --to owner`'
       })
       const generation = ownerPlace.externalId.replace(/^imessage:/, '')
       workspaces.push({
@@ -184,7 +184,7 @@ export const BOT_CONNECTORS_METHOD = defineMethod({
               ? places.message
               : places && !places.ok
                 ? places.message
-                : 'Orca Cloud could not list them.'
+                : 'EpsilonKit Cloud could not list them.'
         }
     const googleConnect = await resolveGoogleConnect()
     return {
@@ -193,7 +193,7 @@ export const BOT_CONNECTORS_METHOD = defineMethod({
         bot,
         {
           gh,
-          server: orcaSignInServer(runtime),
+          server: epsilonkitSignInServer(runtime),
           cloudFailure:
             capabilities instanceof Error
               ? capabilities.message

@@ -75,7 +75,7 @@ let previousUserDataPath: string | undefined
 function buildLargeConfigToml(workspaceCount: number): string {
   const lines = ['model = "gpt-5"', '']
   for (let i = 0; i < workspaceCount; i += 1) {
-    lines.push(`[projects."/Users/dev/orca/workspaces/repo-${i % 20}/workspace-${i}"]`)
+    lines.push(`[projects."/Users/dev/epsilonkit/workspaces/repo-${i % 20}/workspace-${i}"]`)
     lines.push('trust_level = "trusted"')
     lines.push('')
   }
@@ -83,7 +83,7 @@ function buildLargeConfigToml(workspaceCount: number): string {
 }
 
 beforeEach(() => {
-  rootDir = mkdtempSync(join(tmpdir(), 'orca-codex-hook-perf-'))
+  rootDir = mkdtempSync(join(tmpdir(), 'epsilonkit-codex-hook-perf-'))
   testState.homeDir = rootDir
   mkdirSync(join(rootDir, '.codex'), { recursive: true })
   previousUserDataPath = process.env.ORCA_USER_DATA_PATH

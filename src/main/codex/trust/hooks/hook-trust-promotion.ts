@@ -10,7 +10,7 @@ import { createManagedCommandMatcher } from '../../../agent-hooks/installation/c
 import type { HookDefinition } from '../../../agent-hooks/installation/configuration/hook-config-schema'
 import { readHooksJson } from '../../../agent-hooks/installation/configuration/hooks-json-read'
 import {
-  getOrcaManagedCodexHomePath,
+  getEpsilonKitManagedCodexHomePath,
   getSystemCodexHomePath
 } from '../../configuration/homes/codex-home-paths'
 import {
@@ -98,12 +98,12 @@ export function invalidateCodexRuntimeHookTrustProvenance(runtimeHomePath: strin
   observeFilePublication(provenancePath, null)
 }
 
-/** Snapshot after all trust writes to distinguish Orca changes from later user approvals. */
+/** Snapshot after all trust writes to distinguish EpsilonKit changes from later user approvals. */
 export function snapshotCodexRuntimeHookTrustProvenance(
-  runtimeHomePath: string = getOrcaManagedCodexHomePath()
+  runtimeHomePath: string = getEpsilonKitManagedCodexHomePath()
 ): boolean {
   try {
-    // Why: a snapshot of another writer's edit would later pass for Orca's own output.
+    // Why: a snapshot of another writer's edit would later pass for EpsilonKit's own output.
     assertGuardedFileCurrent(join(runtimeHomePath, 'config.toml'))
     const runtimeHooksPath = join(runtimeHomePath, 'hooks.json')
     const canonicalRuntimeHooksPath = getCodexExplicitHomeHookSourcePath(runtimeHooksPath)
@@ -135,7 +135,7 @@ export function snapshotCodexRuntimeHookTrustProvenance(
 
 /** Promote user approvals into canonical config before the mirror replaces runtime trust. */
 export function promoteCodexRuntimeHookApprovalsToSystem(
-  runtimeHomePath: string = getOrcaManagedCodexHomePath()
+  runtimeHomePath: string = getEpsilonKitManagedCodexHomePath()
 ): boolean {
   try {
     promoteCodexRuntimeHookApprovalsToSystemUnsafe(runtimeHomePath)
@@ -199,7 +199,7 @@ function promoteCodexRuntimeHookApprovalsToSystemUnsafe(runtimeHomePath: string)
       previous.trustedHash === state.trustedHash &&
       (previous.enabled ?? true) === (state.enabled ?? true)
     ) {
-      // Unchanged Orca-written entries are not new user approvals.
+      // Unchanged EpsilonKit-written entries are not new user approvals.
       continue
     }
     const eventName = CODEX_EVENT_NAME_BY_LABEL[parsed.eventLabel]

@@ -40,7 +40,7 @@ function getMiniMaxReferer(endpointUrl: string): string {
   return `${MINIMAX_CONSOLE_ORIGIN_BY_API_ORIGIN.get(origin) ?? origin}/console/usage`
 }
 
-const MINIMAX_SESSION_PARTITION = 'orca-minimax-rate-limit-fetch'
+const MINIMAX_SESSION_PARTITION = 'epsilonkit-minimax-rate-limit-fetch'
 const SENSITIVE_COOKIE_NAMES = new Set([
   '_token',
   '_twpid',

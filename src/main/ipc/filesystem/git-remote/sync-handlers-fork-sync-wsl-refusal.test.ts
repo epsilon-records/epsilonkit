@@ -19,13 +19,13 @@ it('refuses a safe-auto fork sync on a stopped distro instead of starting it', a
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the gate refuses before git:syncFork reads the store.
   const context = { store: {} } as unknown as FilesystemHandlerContext
   registerGitRemoteSyncHandlers(context, ipc)
-  const refusal = new WslDistroStoppedError('orca-qa-f89')
+  const refusal = new WslDistroStoppedError('epsilonkit-qa-f89')
   vi.mocked(assertWslUncPathRunning).mockRejectedValue(refusal)
 
   await expect(
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: git:syncFork ignores its event.
     handlers.get('git:syncFork')?.({} as IpcMainInvokeEvent, {
-      worktreePath: '\\\\wsl.localhost\\orca-qa-f89\\home\\qa\\repo',
+      worktreePath: '\\\\wsl.localhost\\epsilonkit-qa-f89\\home\\qa\\repo',
       expectedUpstream: { owner: 'acme', repo: 'widgets' },
       background: true
     })

@@ -1,5 +1,5 @@
-// Orca's own approval words reach the journal in English. A reader says them in its language only
-// when the stored text (and, for an option, its id and intent) is exactly what Orca wrote; an
+// EpsilonKit's own approval words reach the journal in English. A reader says them in its language only
+// when the stored text (and, for an option, its id and intent) is exactly what EpsilonKit wrote; an
 // agent's own title or option stays as the agent wrote it.
 import type {
   AgentJournalApprovalItem,

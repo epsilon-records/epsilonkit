@@ -63,7 +63,7 @@ describe.skipIf(process.platform !== 'win32')('Windows Git status with an inheri
     async ({ mode, worker, writer }) => {
       vi.mocked(workerProcesses.canSpawnOnWorkerThread).mockReturnValue(worker)
       vi.mocked(workerProcesses.whenSpawnWorkerReady).mockResolvedValue(worker)
-      const cwd = await mkdtemp(join(tmpdir(), 'orca-git-pipe-'))
+      const cwd = await mkdtemp(join(tmpdir(), 'epsilonkit-git-pipe-'))
       try {
         const git = (args: string[]) => runProcess({ program: 'git', args, cwd })
         expect((await git(['init', '--quiet'])).code).toBe(0)
@@ -117,7 +117,7 @@ describe.skipIf(process.platform !== 'win32')('Windows Git status with an inheri
   )
 
   it('refuses removal on incomplete stdout and refreshes the status view using fresh pipes', async () => {
-    const cwd = await mkdtemp(join(tmpdir(), 'orca-git-incomplete-status-'))
+    const cwd = await mkdtemp(join(tmpdir(), 'epsilonkit-git-incomplete-status-'))
     try {
       expect((await runProcess({ program: 'git', args: ['init', '--quiet'], cwd })).code).toBe(0)
       await writeFile(join(cwd, 'dirty.txt'), 'uncommitted data\n')

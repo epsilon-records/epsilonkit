@@ -62,7 +62,7 @@ export async function gatherWslUsageMoveState(
   const repos = store.getRepos()
   const folderWorkspaces = store.getFolderWorkspaces()
   const retained = [...repos, ...folderWorkspaces].filter(
-    (row) => row.orcadRetained && isLocalWslMoveRow(row)
+    (row) => row.ekidRetained && isLocalWslMoveRow(row)
   ).length
   let cutovers: readonly Readonly<WslMoveCutover>[] | null
   try {

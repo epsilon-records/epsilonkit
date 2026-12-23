@@ -16,8 +16,8 @@ const keychainTest = it.runIf(
 keychainTest(
   'round-trips a large Claude login through the same Keychain item across re-auth and rollback',
   async () => {
-    const dir = `/tmp/orca-${randomUUID()}`
-    const account = `orca-${randomUUID()}`
+    const dir = `/tmp/epsilonkit-${randomUUID()}`
+    const account = `epsilonkit-${randomUUID()}`
     const login = (token: string) =>
       JSON.stringify({
         claudeAiOauth: { accessToken: token },

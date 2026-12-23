@@ -26,7 +26,7 @@ afterEach(() => {
 
 async function setupFileStoreHost(existingDir?: string) {
   vi.resetModules()
-  dir = existingDir ?? mkdtempSync(join(tmpdir(), 'orca-agy-term-file-'))
+  dir = existingDir ?? mkdtempSync(join(tmpdir(), 'epsilonkit-agy-term-file-'))
   const homeDir = join(dir, 'home')
   const tokenPath = join(homeDir, '.gemini', 'antigravity-cli', 'antigravity-oauth-token')
   mkdirSync(dirname(tokenPath), { recursive: true })
@@ -111,7 +111,7 @@ async function setupFileStoreHost(existingDir?: string) {
 
 async function setupKeyringHost() {
   vi.resetModules()
-  dir = mkdtempSync(join(tmpdir(), 'orca-agy-term-win-'))
+  dir = mkdtempSync(join(tmpdir(), 'epsilonkit-agy-term-win-'))
   const homeDir = join(dir, 'home')
   vi.spyOn(process, 'platform', 'get').mockReturnValue('win32')
   for (const key of ['SSH_TTY', 'SSH_CLIENT', 'SSH_CONNECTION', 'WSL_DISTRO_NAME', 'WSL_INTEROP']) {

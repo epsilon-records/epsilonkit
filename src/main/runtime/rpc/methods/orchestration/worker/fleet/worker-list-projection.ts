@@ -14,7 +14,7 @@ import {
   projectWorkerAttentionInputs,
   type WorkerAttentionInput
 } from '../../../../../orchestration/db/worker-terminal/worker-terminal-attention-query'
-import type { OrcaRuntimeService } from '../../../../../orca-runtime'
+import type { EpsilonKitRuntimeService } from '../../../../../epsilonkit-runtime'
 import {
   createSessionWorkerLivenessReader,
   withSleptAgentWorkers
@@ -117,7 +117,7 @@ export function projectWorkerFleet(args: {
 
 /** worker-list's projection of these rows; includeRemote layers on execution-host verdicts. */
 export async function projectWorkerListFleet(
-  runtime: OrcaRuntimeService,
+  runtime: EpsilonKitRuntimeService,
   rows: ReturnType<OrchestrationDb['listWorkerTerminalResources']>,
   options: {
     limit: number

@@ -25,14 +25,14 @@ const editor = (id: string, extensions: string[]): Record<string, unknown> => ({
 function manifest(version: string, extra: Record<string, unknown> = {}): PluginManifest {
   return pluginManifestSchema.parse({
     manifestVersion: 2,
-    id: 'orca-excalidraw',
+    id: 'epsilonkit-excalidraw',
     publisher: 'stablyai',
     name: 'Excalidraw',
     version,
     execution: 'sandboxed-ui',
     description: 'Draw and edit .excalidraw diagrams.',
     license: 'MIT',
-    engines: { orca: '>=1.4.248' },
+    engines: { epsilonkit: '>=1.4.248' },
     capabilities: [],
     contributes: { customEditors: [editor('excalidraw', ['.excalidraw', '.excalidraw.json'])] },
     ...extra
@@ -92,7 +92,7 @@ function preview(
 ): PluginMarketplaceHostInstallPreview {
   return {
     marketplaceSourceId: 'official',
-    marketplaceName: 'Orca Plugins',
+    marketplaceName: 'EpsilonKit Plugins',
     marketplaceOwner: 'stablyai',
     marketplaceCommit: 'c',
     pluginKey: official ? entry.pluginKey : mermaidEntry.pluginKey,
@@ -144,14 +144,14 @@ function setup(): void {
 function mermaidManifest(version: string, extra: Record<string, unknown> = {}): PluginManifest {
   return pluginManifestSchema.parse({
     manifestVersion: 2,
-    id: 'orca-mermaid-live',
+    id: 'epsilonkit-mermaid-live',
     publisher: 'octocat',
     name: 'Mermaid Live',
     version,
     execution: 'sandboxed-ui',
     description: 'Live Mermaid previews.',
     license: 'MIT',
-    engines: { orca: '>=1.4.248' },
+    engines: { epsilonkit: '>=1.4.248' },
     capabilities: [],
     contributes: { customEditors: [editor('mermaid', ['.mmd'])] },
     ...extra

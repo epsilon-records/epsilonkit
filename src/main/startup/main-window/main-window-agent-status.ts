@@ -1,4 +1,4 @@
-import { publishedOrcaSessionId } from '../../agent-hooks/identity/pane-agent-identities'
+import { publishedEpsilonKitSessionId } from '../../agent-hooks/identity/pane-agent-identities'
 import { agentHookServer } from '../../agent-hooks/server/agent-hook-server'
 import { setMigrationUnsupportedPtyListener } from '../../agent-hooks/observations/migration-unsupported-pty-state'
 import {
@@ -257,8 +257,8 @@ export function installMainWindowAgentStatusListeners(
       ...(turnStartedAt !== undefined ? { turnStartedAt } : {}),
       ...pickHostTurnEnd({ turnEndedAt, turnEndDisposition }),
       ...(providerSession ? { providerSession } : {}),
-      ...(publishedOrcaSessionId(agentIdentity) !== undefined
-        ? { orcaSessionId: publishedOrcaSessionId(agentIdentity) }
+      ...(publishedEpsilonKitSessionId(agentIdentity) !== undefined
+        ? { epsilonkitSessionId: publishedEpsilonKitSessionId(agentIdentity) }
         : {}),
       ...(promptInteractionKey ? { promptInteractionKey } : {}),
       ...(restoredUnconfirmed ? { restoredUnconfirmed: true } : {}),

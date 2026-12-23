@@ -14,26 +14,26 @@ describe('resolvePackagedWindowsCompatibilityCommand', () => {
     vi.stubEnv('ORCA_WINDOWS_PACKAGED_CLI_LAUNCHER', '1')
     vi.stubEnv(
       'ORCA_CLI_COMMAND',
-      'C:\\Users\\alice\\AppData\\Local\\Programs\\orca\\resources\\bin\\orca.exe'
+      'C:\\Users\\alice\\AppData\\Local\\Programs\\epsilonkit\\resources\\bin\\epsilonkit.exe'
     )
-    expect(resolvePackagedWindowsCompatibilityCommand()).toBe('orca')
+    expect(resolvePackagedWindowsCompatibilityCommand()).toBe('epsilonkit')
   })
 
-  it('accepts a POSIX orca-ide path', () => {
+  it('accepts a POSIX epsilonkit-ide path', () => {
     vi.stubEnv('ORCA_WINDOWS_PACKAGED_CLI_LAUNCHER', '1')
-    vi.stubEnv('ORCA_CLI_COMMAND', '/opt/stably-orca/orca-ide')
-    expect(resolvePackagedWindowsCompatibilityCommand()).toBe('orca-ide')
+    vi.stubEnv('ORCA_CLI_COMMAND', '/opt/stably-epsilonkit/epsilonkit-ide')
+    expect(resolvePackagedWindowsCompatibilityCommand()).toBe('epsilonkit-ide')
   })
 
   it('accepts mixed-case Windows executable basenames', () => {
     vi.stubEnv('ORCA_WINDOWS_PACKAGED_CLI_LAUNCHER', '1')
-    vi.stubEnv('ORCA_CLI_COMMAND', 'C:\\Program Files\\Orca\\resources\\bin\\Orca.exe')
-    expect(resolvePackagedWindowsCompatibilityCommand()).toBe('orca')
+    vi.stubEnv('ORCA_CLI_COMMAND', 'C:\\Program Files\\EpsilonKit\\resources\\bin\\EpsilonKit.exe')
+    expect(resolvePackagedWindowsCompatibilityCommand()).toBe('epsilonkit')
   })
 
-  it('still refuses anything that is not the Orca launcher', () => {
+  it('still refuses anything that is not the EpsilonKit launcher', () => {
     vi.stubEnv('ORCA_WINDOWS_PACKAGED_CLI_LAUNCHER', '1')
-    vi.stubEnv('ORCA_CLI_COMMAND', 'C:\\Tools\\orca-dev.exe')
+    vi.stubEnv('ORCA_CLI_COMMAND', 'C:\\Tools\\eki-dev.exe')
     expect(() => resolvePackagedWindowsCompatibilityCommand()).toThrow(
       'did not provide a valid resume command'
     )
@@ -41,9 +41,9 @@ describe('resolvePackagedWindowsCompatibilityCommand', () => {
 })
 
 describe('resolveCompatibilityCliCommand', () => {
-  it('names a dev launcher path as orca-dev', () => {
-    vi.stubEnv('ORCA_CLI_COMMAND', '/home/alice/orca/out/orca-dev')
-    expect(resolveCompatibilityCliCommand()).toBe('orca-dev')
+  it('names a dev launcher path as eki-dev', () => {
+    vi.stubEnv('ORCA_CLI_COMMAND', '/home/alice/epsilonkit/out/eki-dev')
+    expect(resolveCompatibilityCliCommand()).toBe('eki-dev')
   })
 })
 
@@ -51,33 +51,33 @@ describe('withInvokedCliCommandInNextStep', () => {
   it.runIf(process.platform === 'linux')(
     'rewrites executable commands without corrupting quoted selectors',
     () => {
-      vi.stubEnv('ORCA_CLI_COMMAND', 'orca-ide')
+      vi.stubEnv('ORCA_CLI_COMMAND', 'epsilonkit-ide')
       expect(
         withInvokedCliCommandInNextStep(
-          "Run `orca computer get-app-state --app <app> --json --environment 'orca dev'` to see what the app shows now."
+          "Run `eki computer get-app-state --app <app> --json --environment 'epsilonkit dev'` to see what the app shows now."
         )
       ).toBe(
-        "Run `orca-ide computer get-app-state --app <app> --json --environment 'orca dev'` to see what the app shows now."
+        "Run `eki computer get-app-state --app <app> --json --environment 'epsilonkit dev'` to see what the app shows now."
       )
       expect(
         withInvokedCliCommandInNextStep(
-          "Run `orca computer get-app-state --app <app> --json --environment 'run orca dev'` to see what the app shows now."
+          "Run `eki computer get-app-state --app <app> --json --environment 'run epsilonkit dev'` to see what the app shows now."
         )
       ).toBe(
-        "Run `orca-ide computer get-app-state --app <app> --json --environment 'run orca dev'` to see what the app shows now."
+        "Run `eki computer get-app-state --app <app> --json --environment 'run epsilonkit dev'` to see what the app shows now."
       )
       expect(
         withInvokedCliCommandInNextStep(
-          "orca status --environment 'it'\\''$ orca `orca dev`' --json"
+          "eki status --environment 'it'\\''$ epsilonkit `epsilonkit dev`' --json"
         )
-      ).toBe("orca-ide status --environment 'it'\\''$ orca `orca dev`' --json")
+      ).toBe("eki status --environment 'it'\\''$ epsilonkit `epsilonkit dev`' --json")
       expect(
         withInvokedCliCommandInNextStep(
-          "Do not re-run 'orca open' to recover, or check 'orca status --json'."
+          "Do not re-run 'eki open' to recover, or check 'eki status --json'."
         )
-      ).toBe("Do not re-run 'orca-ide open' to recover, or check 'orca-ide status --json'.")
-      expect(withInvokedCliCommandInNextStep('Element "a`b" not found. Run `orca snapshot`.')).toBe(
-        'Element "a`b" not found. Run `orca-ide snapshot`.'
+      ).toBe("Do not re-run 'eki open' to recover, or check 'eki status --json'.")
+      expect(withInvokedCliCommandInNextStep('Element "a`b" not found. Run `eki snapshot`.')).toBe(
+        'Element "a`b" not found. Run `eki snapshot`.'
       )
     }
   )

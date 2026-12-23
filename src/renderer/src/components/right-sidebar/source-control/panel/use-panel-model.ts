@@ -11,7 +11,7 @@ import { useSourceControlCreatePrIntentFlows } from '../review/use-create-pr-int
 import { useSourceControlReviewFlows } from '../review/use-review-flows'
 import { useSourceControlUpstreamStatusFetch } from '../sync/use-upstream-status-fetch'
 import { useRebaseAutoStashProbe } from '../sync/use-rebase-auto-stash-probe'
-import { useOrcaRebaseMarker } from '../sync/use-orca-rebase-marker'
+import { useEpsilonKitRebaseMarker } from '../sync/use-epsilonkit-rebase-marker'
 import { checksPanelDivergedTwins } from '../../checks-panel/presentation/checks-panel-empty-state'
 import { hasUpstreamPatchIdCollision } from '../../../../../../shared/git/remotes/git-upstream-status'
 import type {
@@ -20,7 +20,7 @@ import type {
 } from '../../../../../../shared/git/status/git-status-types'
 import type { GitPushTarget } from '../../../../../../shared/worktree/types'
 import type { DivergedTwinsNextStep } from '../../../../../../shared/source-control/decisions/source-control-primary-action-decision-types'
-import type { OrcaRebaseMarker } from './worktree-operation-store'
+import type { EpsilonKitRebaseMarker } from './worktree-operation-store'
 import { resolveSourceControlRebaseModel } from './base-rebase-state'
 import { useSourceControlPanelFoundation } from './use-panel-foundation'
 import { useChangeScopeSync } from './use-change-scope-sync'
@@ -29,33 +29,33 @@ import { useChangeScopeSync } from './use-change-scope-sync'
 export function resolveDivergedTwinsNextStep(args: {
   conflictOperation: GitConflictOperation
   remoteStatus: GitUpstreamStatus | undefined
-  orcaRebase: OrcaRebaseMarker | null
+  epsilonkitRebase: EpsilonKitRebaseMarker | null
   branchName: string
   pushTarget: GitPushTarget | undefined
   statusHead: string | null | undefined
-  orcaRebaseApplies: boolean
+  epsilonkitRebaseApplies: boolean
 }): { nextStep: DivergedTwinsNextStep | undefined; suppressPullAfterRebase: boolean } {
   const step = resolveTwinsStep(args)
   return {
-    // Twins without a proven Orca rewrite (e.g. the tip moved since) fall back to Pull.
-    suppressPullAfterRebase: args.orcaRebaseApplies && step !== 'pull',
+    // Twins without a proven EpsilonKit rewrite (e.g. the tip moved since) fall back to Pull.
+    suppressPullAfterRebase: args.epsilonkitRebaseApplies && step !== 'pull',
     // pull.ff=only makes Pull refuse the twin merge, so there is no Pull step to offer.
     nextStep: step === 'pull' && args.remoteStatus?.pullFastForwardOnly ? undefined : step
   }
 }
 
 function resolveTwinsStep(
-  args: Omit<Parameters<typeof resolveDivergedTwinsNextStep>[0], 'orcaRebaseApplies'>
+  args: Omit<Parameters<typeof resolveDivergedTwinsNextStep>[0], 'epsilonkitRebaseApplies'>
 ): DivergedTwinsNextStep | undefined {
   if (args.conflictOperation !== 'unknown' || !hasUpstreamPatchIdCollision(args.remoteStatus)) {
     return undefined
   }
-  // Same rule as Checks: Force Push alone only after Orca's own rebase, when it lands on the upstream.
+  // Same rule as Checks: Force Push alone only after EpsilonKit's own rebase, when it lands on the upstream.
   const forcePushResolves =
-    checksPanelDivergedTwins(args.remoteStatus, args.orcaRebase, args.branchName, args.pushTarget)
+    checksPanelDivergedTwins(args.remoteStatus, args.epsilonkitRebase, args.branchName, args.pushTarget)
       ?.action === 'force_push' &&
     // Status can observe a reset before the upstream probe catches up.
-    (!args.statusHead || args.statusHead === args.orcaRebase?.headOid)
+    (!args.statusHead || args.statusHead === args.epsilonkitRebase?.headOid)
   return forcePushResolves ? 'force_push' : 'pull'
 }
 
@@ -119,21 +119,21 @@ export function useSourceControlPanelModel() {
     unresolvedConflicts,
     worktreePath
   } = foundation
-  const orcaRebaseApplies = useOrcaRebaseMarker({
+  const epsilonkitRebaseApplies = useEpsilonKitRebaseMarker({
     branchName,
     operationStore: foundation.operationStore,
-    orcaRebase: foundation.orcaRebase,
+    epsilonkitRebase: foundation.epsilonkitRebase,
     remoteStatus
   })
   const { nextStep: divergedTwinsNextStep, suppressPullAfterRebase } = resolveDivergedTwinsNextStep(
     {
       conflictOperation,
       remoteStatus: remoteStatusForActions,
-      orcaRebase: foundation.orcaRebase,
+      epsilonkitRebase: foundation.epsilonkitRebase,
       branchName,
       pushTarget: activeWorktree?.pushTarget,
       statusHead: activeGitStatusHead,
-      orcaRebaseApplies
+      epsilonkitRebaseApplies
     }
   )
   const {

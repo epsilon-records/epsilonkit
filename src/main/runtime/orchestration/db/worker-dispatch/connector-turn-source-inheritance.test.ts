@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { isOrcaSessionId } from '../../../../../shared/agent-session/identity/orca-session-address'
+import { isEpsilonKitSessionId } from '../../../../../shared/agent-session/identity/epsilonkit-session-address'
 import { isConversationReport } from '../../../../external-conversations/external-conversation-turn-opener'
 import { readConnectorWorkerCandidates } from '../connector-workers/connector-worker-candidates'
 import type { DispatchCreator } from '../dispatch-depth'
@@ -12,22 +12,22 @@ import type { OrchestrationWorkerServer } from '../../federation/environment-tra
 const BOT_SESSION = '7d3c1e52-9a4b-4f0e-8c21-5b6a7f8e9d01'
 const OTHER_SESSION = '8e4d2f63-0b5c-4a1f-9d32-6c7b8a9f0e12'
 const NOW = 1_700_000_000_000
-if (!isOrcaSessionId(BOT_SESSION) || !isOrcaSessionId(OTHER_SESSION)) {
-  throw new Error('fixture needs Orca session ids')
+if (!isEpsilonKitSessionId(BOT_SESSION) || !isEpsilonKitSessionId(OTHER_SESSION)) {
+  throw new Error('fixture needs EpsilonKit session ids')
 }
 
 const BOT_CONNECTOR_TURN: DispatchCreator = {
   kind: 'session',
-  orcaSessionId: BOT_SESSION,
+  epsilonkitSessionId: BOT_SESSION,
   turnSource: 'connector'
 }
 const BOT_NON_CONNECTOR_TURN: DispatchCreator = {
   kind: 'session',
-  orcaSessionId: BOT_SESSION
+  epsilonkitSessionId: BOT_SESSION
 }
 const OTHER_BOT_NON_CONNECTOR_TURN: DispatchCreator = {
   kind: 'session',
-  orcaSessionId: OTHER_SESSION
+  epsilonkitSessionId: OTHER_SESSION
 }
 
 const SERVER: OrchestrationWorkerServer = {
@@ -89,7 +89,7 @@ describe('direct connector creator_turn_source inheritance', () => {
       objective: 'o',
       coordinatorHandle: null,
       coordinatorPaneKey: null,
-      coordinatorOrcaSessionId: BOT_SESSION
+      coordinatorEpsilonKitSessionId: BOT_SESSION
     })
 
     const initial = db.createStartingWorkerDispatch({
@@ -150,13 +150,13 @@ describe('direct connector creator_turn_source inheritance', () => {
     ).toContain(retry.dispatch.id)
   })
 
-  it('keeps cross-creator follow-ups and Orca-only dispatches in Orca', () => {
+  it('keeps cross-creator follow-ups and EpsilonKit-only dispatches in EpsilonKit', () => {
     const db = newDb()
     const run = db.createRun({
       objective: 'o',
       coordinatorHandle: null,
       coordinatorPaneKey: null,
-      coordinatorOrcaSessionId: BOT_SESSION
+      coordinatorEpsilonKitSessionId: BOT_SESSION
     })
 
     const connectorStart = db.createStartingWorkerDispatch({
@@ -178,30 +178,30 @@ describe('direct connector creator_turn_source inheritance', () => {
     expect(crossCreatorFollowUp.dispatch.creator_turn_source).toBeNull()
     expect(readConnectorWorkerCandidates(db, [OTHER_SESSION], NOW).candidates).toHaveLength(0)
 
-    const orcaStart = db.createStartingWorkerDispatch({
+    const epsilonkitStart = db.createStartingWorkerDispatch({
       creator: BOT_NON_CONNECTOR_TURN,
       maxDepth: Number.MAX_SAFE_INTEGER,
-      taskSpec: 'orca-only work',
+      taskSpec: 'epsilonkit-only work',
       taskRunId: run.id,
       startOptions: {}
     })
-    const orcaFollowUp = db.createStartingWorkerDispatch({
+    const epsilonkitFollowUp = db.createStartingWorkerDispatch({
       creator: BOT_NON_CONNECTOR_TURN,
       maxDepth: Number.MAX_SAFE_INTEGER,
-      taskSpec: 'orca-only follow-up',
+      taskSpec: 'epsilonkit-only follow-up',
       taskRunId: run.id,
-      followUpOf: orcaStart.dispatch.id,
+      followUpOf: epsilonkitStart.dispatch.id,
       startOptions: {}
     })
-    expect(orcaFollowUp.dispatch.creator_turn_source).toBeNull()
+    expect(epsilonkitFollowUp.dispatch.creator_turn_source).toBeNull()
     expect(
-      reportWorkerDoneToThread(db, run.id, orcaFollowUp.dispatch.id, orcaFollowUp.task.id)
+      reportWorkerDoneToThread(db, run.id, epsilonkitFollowUp.dispatch.id, epsilonkitFollowUp.task.id)
     ).toBe(false)
     expect(
       readConnectorWorkerCandidates(db, [BOT_SESSION], NOW).candidates.map(
         (candidate) => candidate.row.dispatchId
       )
-    ).not.toContain(orcaFollowUp.dispatch.id)
+    ).not.toContain(epsilonkitFollowUp.dispatch.id)
   })
 
   it('inherits connector when retrying a proven remote dispatch locally, but not an unproven one', () => {
@@ -210,7 +210,7 @@ describe('direct connector creator_turn_source inheritance', () => {
       objective: 'o',
       coordinatorHandle: null,
       coordinatorPaneKey: null,
-      coordinatorOrcaSessionId: BOT_SESSION
+      coordinatorEpsilonKitSessionId: BOT_SESSION
     })
     const link = openRemoteRunLink(db, run.id, SERVER)
     const taskId = 'task_remote_retry_1'

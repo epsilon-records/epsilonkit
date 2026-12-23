@@ -3,7 +3,7 @@ import type { DesktopCore } from '../../core-desktop/desktop-core'
 import type { Store } from '../../persistence/loading-store/store'
 import type { PluginService } from '../../plugins/plugin-service'
 import type { GlobalSettings } from '../../../shared/settings/global-settings-types'
-import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../shared/orca-profiles/orca-cloud-team-policy'
+import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../shared/epsilonkit-profiles/epsilonkit-cloud-team-policy'
 import {
   getAppEnvironment,
   hasAppEnvironment,
@@ -88,7 +88,7 @@ vi.mock('./idle-plugin-inventory', async (actual) => {
   }
 })
 
-vi.mock('../../orca-profiles/cloud-auth/active-team-capabilities', () => ({
+vi.mock('../../epsilonkit-profiles/cloud-auth/active-team-capabilities', () => ({
   getActiveTeamCapabilities: () => mocks.activeTeamCapabilities.current,
   getActiveTeamProfileScope: () => undefined,
   onTeamCapabilitiesInvalidated: (listener: () => void) => {
@@ -714,7 +714,7 @@ describe('lazy main-process plugin startup invariants', () => {
   })
 
   it('rejects a cold enable superseded by a concurrent disable while cold import is pending', async () => {
-    setAppEnvironment(createStubAppEnvironment('/tmp/orca-test-userdata', '1.0.0'))
+    setAppEnvironment(createStubAppEnvironment('/tmp/epsilonkit-test-userdata', '1.0.0'))
     const core = createTestCore()
     const store = createTestStore()
     const initGate = Promise.withResolvers<void>()
@@ -723,7 +723,7 @@ describe('lazy main-process plugin startup invariants', () => {
       const service = createStubPluginService({
         options: {
           isPluginSystemEnabled: () => s.getSettings().pluginSystemEnabled === true,
-          userDataPath: '/tmp/orca-test-userdata',
+          userDataPath: '/tmp/epsilonkit-test-userdata',
           hostVersion: '1.0.0',
           getDevPluginPaths: () => [],
           getPluginConsents: () => ({}),
@@ -770,7 +770,7 @@ describe('lazy main-process plugin startup invariants', () => {
   })
 
   it('serves disabled plugins.list via idle inventory and enables cold plugins with one refresh', async () => {
-    setAppEnvironment(createStubAppEnvironment('/tmp/orca-test-userdata', '1.0.0'))
+    setAppEnvironment(createStubAppEnvironment('/tmp/epsilonkit-test-userdata', '1.0.0'))
     const core = createTestCore()
     const store = createTestStore()
     mocks.listIdlePluginsWhileDisabled.mockResolvedValueOnce([])
@@ -789,7 +789,7 @@ describe('lazy main-process plugin startup invariants', () => {
       const service = createStubPluginService({
         options: {
           isPluginSystemEnabled: () => true,
-          userDataPath: '/tmp/orca-test-userdata',
+          userDataPath: '/tmp/epsilonkit-test-userdata',
           hostVersion: '1.0.0',
           getDevPluginPaths: () => [],
           getPluginConsents: () => ({}),

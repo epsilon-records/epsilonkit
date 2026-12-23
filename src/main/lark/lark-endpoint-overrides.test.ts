@@ -23,7 +23,7 @@ import { saveAndConnectLarkApp, toLarkAppStatus } from './lark-setup-service'
 import { LarkStateStore } from './lark-state-store'
 import { LarkWsManager } from './lark-ws-manager'
 
-const SECRET_STORE_SLOT = Symbol.for('orca.host.secretStore')
+const SECRET_STORE_SLOT = Symbol.for('epsilonkit.host.secretStore')
 
 const APP_ID = 'cli_a1b2c3d4e5f60099'
 const APP_SECRET = 'sec_test_secret'
@@ -217,7 +217,7 @@ describe('Lark base URL overrides', () => {
         encryptString: (plaintext) => Buffer.from(plaintext, 'utf-8'),
         decryptString: (ciphertext) => ciphertext.toString('utf-8')
       })
-      const tmpDir = mkdtempSync(join(tmpdir(), 'orca-lark-override-'))
+      const tmpDir = mkdtempSync(join(tmpdir(), 'epsilonkit-lark-override-'))
       const credStore = new LarkCredentialStore(join(tmpDir, 'creds.json'))
       const stateStore = new LarkStateStore(':memory:')
       const bot = makeTestBot({ id: 'bot-1', name: 'Scout' })

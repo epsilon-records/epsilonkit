@@ -27,18 +27,18 @@ import {
   settleAcceptedAgentPromptDelivery,
   verifyAgentPromptSubmission
 } from './agent-prompt-submission-verification'
-import { OrcaRuntimeWithAgentPromptWriteGuards } from './terminal-agent-prompt-guards'
-import type { OrcaRuntimeWithCreateAgentPromptRenderGate } from './terminal-agent-prompt-render'
+import { EpsilonKitRuntimeWithAgentPromptWriteGuards } from './terminal-agent-prompt-guards'
+import type { EpsilonKitRuntimeWithCreateAgentPromptRenderGate } from './terminal-agent-prompt-render'
 import {
   prepareWindowsAntigravityPromptWrite,
   type ResolvedTerminalAgentPromptWrite
 } from './windows-antigravity-prompt-file'
 import { isShellInFront } from './terminal-command-paint-record'
 
-export abstract class OrcaRuntimeWithWriteTerminalAgentPrompt extends OrcaRuntimeWithAgentPromptWriteGuards {
+export abstract class EpsilonKitRuntimeWithWriteTerminalAgentPrompt extends EpsilonKitRuntimeWithAgentPromptWriteGuards {
   protected abstract createAgentPromptRenderGate(
-    ...args: Parameters<OrcaRuntimeWithCreateAgentPromptRenderGate['createAgentPromptRenderGate']>
-  ): ReturnType<OrcaRuntimeWithCreateAgentPromptRenderGate['createAgentPromptRenderGate']>
+    ...args: Parameters<EpsilonKitRuntimeWithCreateAgentPromptRenderGate['createAgentPromptRenderGate']>
+  ): ReturnType<EpsilonKitRuntimeWithCreateAgentPromptRenderGate['createAgentPromptRenderGate']>
 
   protected async writeTerminalAgentPrompt(
     handle: string,
@@ -90,7 +90,7 @@ export abstract class OrcaRuntimeWithWriteTerminalAgentPrompt extends OrcaRuntim
     let activeWrite: ResolvedTerminalAgentPromptWrite
     let stagedFilePath: string | null = null
     let renderGate: ReturnType<
-      OrcaRuntimeWithCreateAgentPromptRenderGate['createAgentPromptRenderGate']
+      EpsilonKitRuntimeWithCreateAgentPromptRenderGate['createAgentPromptRenderGate']
     > = null
     const ensurePermissionSafe = (): Promise<void> | null => {
       assertWritable(admissionSignal)

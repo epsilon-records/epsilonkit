@@ -14,8 +14,8 @@ import type {
   OrchestrationWorkerApprovalEntry,
   OrchestrationWorkerApprovalsFrame
 } from '../../../../../shared/orchestration/orchestration-crew'
-import { OrcaRuntimeService } from '../../../orca-runtime'
-import { OrcaRuntimeRpcServer } from '../../../rpc/server/runtime-rpc'
+import { EpsilonKitRuntimeService } from '../../../epsilonkit-runtime'
+import { EpsilonKitRuntimeRpcServer } from '../../../rpc/server/runtime-rpc'
 import { RpcDispatcher } from '../../../rpc/dispatcher'
 import { STATUS_METHODS } from '../../../rpc/methods/host-management/status'
 import { ORCHESTRATION_METHODS } from '../../../rpc/methods/orchestration/orchestration'
@@ -24,9 +24,9 @@ import { OrchestrationDb } from '../../db/orchestration-db'
 import { openRemoteRunLink } from '../../db/remote-owned/remote-run-links'
 import { recordRemoteStart, reserveRemotePlacement } from '../../db/remote-owned/remote-placements'
 import {
-  createOrcaSessionId,
-  formatOrcaSessionAddress
-} from '../../../../../shared/agent-session/identity/orca-session-address'
+  createEpsilonKitSessionId,
+  formatEpsilonKitSessionAddress
+} from '../../../../../shared/agent-session/identity/epsilonkit-session-address'
 import type { ClaudePermissionVerdict } from '../../../../agent-hooks/server/claude-permission-hook-hold'
 import { readCrewAssignmentIds } from '../../crew/crew-query'
 import { subscribeOrchestrationWorkerApprovals } from '../../crew/runtime-crew-read-model'
@@ -39,8 +39,8 @@ import {
   type OrchestrationEnvironmentTransport
 } from '../environment-transport'
 
-const CHAT_SESSION_ID = createOrcaSessionId(() => '11111111-1111-4111-8111-111111111111')
-const CHAT_PARTY = formatOrcaSessionAddress(CHAT_SESSION_ID)
+const CHAT_SESSION_ID = createEpsilonKitSessionId(() => '11111111-1111-4111-8111-111111111111')
+const CHAT_PARTY = formatEpsilonKitSessionAddress(CHAT_SESSION_ID)
 const REMOTE_ENV_ID = 'env_remote_pair_1'
 const REMOTE_SERVER_NAME = 'Remote Studio'
 const WORKER_HANDLE = 'term_stub_worker_1'
@@ -60,14 +60,14 @@ afterEach(async () => {
 })
 
 async function createPairedApprovalRig() {
-  const root = mkdtempSync(join(tmpdir(), 'orca-remote-approval-'))
+  const root = mkdtempSync(join(tmpdir(), 'epsilonkit-remote-approval-'))
   const remoteDir = join(root, 'remote')
   mkdirSync(remoteDir, { recursive: true })
   const localDb = new OrchestrationDb(join(root, 'local.db'))
   const remoteDb = new OrchestrationDb(join(root, 'remote.db'))
 
   let currentScreen: readonly string[] = DIALOG_SCREEN
-  const remoteRuntime = new OrcaRuntimeService()
+  const remoteRuntime = new EpsilonKitRuntimeService()
   remoteRuntime.setOrchestrationDb(remoteDb)
   vi.spyOn(remoteRuntime, 'readMachineName').mockReturnValue(REMOTE_SERVER_NAME)
   vi.spyOn(remoteRuntime, 'getTerminalHandleForPaneKey').mockImplementation((paneKey) =>
@@ -83,14 +83,14 @@ async function createPairedApprovalRig() {
           ptyId: WORKER_PTY_ID,
           connectionId: null,
           isWsl: false
-        } as unknown as NonNullable<ReturnType<OrcaRuntimeService['getPtyRecordForPaneKey']>>)
+        } as unknown as NonNullable<ReturnType<EpsilonKitRuntimeService['getPtyRecordForPaneKey']>>)
       : null
   )
   vi.spyOn(remoteRuntime, 'readCurrentTrustedScreen').mockImplementation((ptyId) =>
     ptyId === WORKER_PTY_ID ? { lines: currentScreen } : null
   )
 
-  const remoteServer = new OrcaRuntimeRpcServer({
+  const remoteServer = new EpsilonKitRuntimeRpcServer({
     runtime: remoteRuntime,
     userDataPath: remoteDir,
     enableWebSocket: true,
@@ -157,7 +157,7 @@ async function createPairedApprovalRig() {
     }
   }
 
-  const localRuntime = new OrcaRuntimeService(null, undefined, {
+  const localRuntime = new EpsilonKitRuntimeService(null, undefined, {
     orchestrationEnvironmentTransport: transport
   })
   localRuntime.setOrchestrationDb(localDb)
@@ -223,7 +223,7 @@ async function createPairedApprovalRig() {
     objective: 'Paired worker approval proof',
     coordinatorHandle: null,
     coordinatorPaneKey: null,
-    coordinatorOrcaSessionId: CHAT_SESSION_ID
+    coordinatorEpsilonKitSessionId: CHAT_SESSION_ID
   })
   const server = await localRuntime.resolveOrchestrationWorkerServer(REMOTE_ENV_ID)
   const link = openRemoteRunLink(localDb, localRun.id, server)
@@ -253,7 +253,7 @@ async function createPairedApprovalRig() {
     taskId: remoteTask.id,
     requestKey: 'req_start_1',
     create: { spec: 'Run verification script on remote computer' },
-    creator: { kind: 'session', orcaSessionId: CHAT_SESSION_ID }
+    creator: { kind: 'session', epsilonkitSessionId: CHAT_SESSION_ID }
   })
   recordRemoteStart(localDb, {
     conversationId: link.conversation_id,

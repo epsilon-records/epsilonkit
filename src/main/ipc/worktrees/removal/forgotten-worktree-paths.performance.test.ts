@@ -18,7 +18,7 @@ import {
 vi.mock('electron', () => ({ app: { getPath: () => testState.dir } }))
 
 beforeEach(() => {
-  testState.dir = mkdtempSync(join(tmpdir(), 'orca-forgotten-worktree-paths-'))
+  testState.dir = mkdtempSync(join(tmpdir(), 'epsilonkit-forgotten-worktree-paths-'))
 })
 
 afterEach(async () => {

@@ -23,7 +23,7 @@ import { readCommandStdout } from './keyboard/macos-keyboard-input-source'
 import { registerMacKeyboardLayoutChangeNotifications } from './keyboard/macos-keyboard-layout-change-notifications'
 import { registerMacSymbolicHotkeysProbeHandler } from './keyboard/macos-symbolic-hotkeys-probe'
 import { handleAppQuitRequest } from './renderer-requests/app-quit-request'
-import { isOrcaAppWindowRenderer } from './renderer-requests/app-restart-request'
+import { isEpsilonKitAppWindowRenderer } from './renderer-requests/app-restart-request'
 import { isFullTrustUIRenderer } from './ui'
 
 export type NativeAppSettingsSource = Pick<NativeSettingsProjection, 'getSettings'>
@@ -195,7 +195,7 @@ export function registerNativeAppHandlers(
   })
   ipcMain.handle(
     'app:isInstalledBundleReplaced',
-    (event) => isOrcaAppWindowRenderer(event.sender) && isInstalledBundleReplaced()
+    (event) => isEpsilonKitAppWindowRenderer(event.sender) && isInstalledBundleReplaced()
   )
   ipcMain.handle('app:quit', (event) => handleAppQuitRequest(event, () => options.onQuit?.()))
   registerMacSymbolicHotkeysProbeHandler(readCommandStdout)

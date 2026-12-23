@@ -10,7 +10,7 @@ import { getHostDisplayLabelOverrides } from '../../../../../shared/execution-ho
 import {
   expandEquivalentExecutionHostIds,
   type MergedExecutionHost
-} from '../../../../../shared/execution-host/managed-orcad-execution-host'
+} from '../../../../../shared/execution-host/managed-ekid-execution-host'
 
 export function buildComposerHosts(
   state: Pick<

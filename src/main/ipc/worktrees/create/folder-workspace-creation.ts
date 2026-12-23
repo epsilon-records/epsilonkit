@@ -8,7 +8,7 @@ import type { CreateWorktreeArgsWithSystemProvenance } from '../ipc-context-sche
 import { getFolderWorkspaceInstanceId, mergeFolderWorkspace } from '../folder-workspace-model'
 import { resolveWorktreeCreateDisplayNameRequest } from '../creation/worktree-display-name'
 import { hostWorktreeTargetForRepo } from '../../../persistence/host-qualified-worktree-meta'
-import { getCommittedStoreTrustedOrcaHooks } from '../../../runtime/client/mutate-trusted-orca-hooks'
+import { getCommittedStoreTrustedEpsilonKitHooks } from '../../../runtime/client/mutate-trusted-epsilonkit-hooks'
 import {
   isPreparedFolderSetup,
   prepareFolderWorktreeSetup
@@ -65,8 +65,8 @@ export async function createFolderWorkspace(
         : {}),
       lastActivityAt: now,
       createdAt: now,
-      orcaCreatedAt: now,
-      orcaCreationSource: 'desktop',
+      epsilonkitCreatedAt: now,
+      epsilonkitCreationSource: 'desktop',
       creatorProvenance: { kind: 'host' },
       ...(args.automationProvenance ? { automationProvenance: args.automationProvenance } : {}),
       ...(args.cliProvenance ? { cliProvenance: args.cliProvenance } : {}),
@@ -126,7 +126,7 @@ export async function createFolderWorkspace(
     runtimeTarget: () => getLocalProjectWorktreeGitOptions(store, repo),
     shouldUseSetupRunner: true,
     trust: {
-      trustedOrcaHooks: getCommittedStoreTrustedOrcaHooks(store),
+      trustedEpsilonKitHooks: getCommittedStoreTrustedEpsilonKitHooks(store),
       repos: store.getRepos()
     }
   })

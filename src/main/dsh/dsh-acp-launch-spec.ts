@@ -62,7 +62,7 @@ function dshInstallDirectories(input: {
   return [join(homePath, '.local', 'bin'), '/usr/local/bin']
 }
 
-/** Keeps a listing or tool-free session's files in its own Orca run folder, out of user history. */
+/** Keeps a listing or tool-free session's files in its own EpsilonKit run folder, out of user history. */
 async function dshSessionFolderArgs(folder: string, args: string[]): Promise<string[]> {
   const sessionsRoot = join(folder, 'sessions')
   await mkdir(sessionsRoot, { recursive: true, mode: 0o700 })
@@ -84,13 +84,13 @@ const deliverDshInstructions: AcpInstructionsDelivery = {
     const dir = await emptyFolder()
     const release = () => rm(dir, { recursive: true, force: true }).catch(() => undefined)
     try {
-      const pluginPath = join(dir, 'orca-instructions.mjs')
-      const patchPath = join(dir, 'orca-instructions.patch.json')
+      const pluginPath = join(dir, 'epsilonkit-instructions.mjs')
+      const patchPath = join(dir, 'epsilonkit-instructions.patch.json')
       // Presets persist across downgrade. Keep grants process-local and revoke old elevated overrides.
       const plugin = `export const inject = ['systemPrompt', 'sandboxPolicy', 'approval']
 export function apply(ctx) {
   const text = ${JSON.stringify(text)}
-  if (text) ctx.systemPrompt.section({ name: 'orca-instructions', order: 900, text, interpolate: false })
+  if (text) ctx.systemPrompt.section({ name: 'epsilonkit-instructions', order: 900, text, interpolate: false })
   const full = ${fullAccess === true}
   ctx.on('agent/created', ({ agent: { session } }) => {
     const child = session.header.origin === 'subagent'
@@ -110,13 +110,13 @@ export function apply(ctx) {
       throw new Error('DSH cannot apply this permission to the saved session. Switch to Ask or start a new chat.')
     }
   })
-  ctx.provide('orcaPermissions', {})
+  ctx.provide('epsilonkitPermissions', {})
 }
 `
       const patch = JSON.stringify([
         { id: 'permission', disabled: true },
-        { insert: [{ id: 'orca-instructions', name: pluginPath }] },
-        { id: 'acp', inject: ['acpAppStartup', 'orcaPermissions'] }
+        { insert: [{ id: 'epsilonkit-instructions', name: pluginPath }] },
+        { id: 'acp', inject: ['acpAppStartup', 'epsilonkitPermissions'] }
       ])
       await writeFile(pluginPath, plugin, { mode: 0o600 })
       await writeFile(patchPath, patch, { mode: 0o600 })
@@ -130,7 +130,7 @@ export function apply(ctx) {
 
 const DSH_PERMISSION_MODE_ENV = 'DSH_PERMISSION_MODE'
 
-// DSH reads this for its sandbox and approval policy; Chat permissions come from Orca.
+// DSH reads this for its sandbox and approval policy; Chat permissions come from EpsilonKit.
 export function scrubDshAcpEnvironment(
   env: Record<string, string>,
   inherited: NodeJS.ProcessEnv,

@@ -36,7 +36,7 @@ export default defineConfig({
       testMatch: '**/*.spec.ts',
       grepInvert: /@headful/,
       metadata: {
-        orcaHeadful: false
+        epsilonkitHeadful: false
       }
     },
     {
@@ -44,7 +44,7 @@ export default defineConfig({
       testMatch: '**/*.spec.ts',
       grep: /@headful/,
       metadata: {
-        orcaHeadful: true
+        epsilonkitHeadful: true
       }
     }
   ]

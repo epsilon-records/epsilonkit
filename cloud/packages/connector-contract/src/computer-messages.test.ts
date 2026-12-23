@@ -102,7 +102,7 @@ describe('shares for a phone account', () => {
       deliveryId: 'd1',
       seq: 1,
       expiresAt: 1,
-      conversation: { source: 'orca', externalId: 's1' },
+      conversation: { source: 'epsilonkit', externalId: 's1' },
       shareId: 's1',
       botId: 'bot-1',
       accountId: 'acct-1',

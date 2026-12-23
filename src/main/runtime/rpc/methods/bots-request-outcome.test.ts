@@ -42,7 +42,7 @@ function readAs(
 }
 
 describe('bots.request.outcome', () => {
-  it("reads the answered request in a person's Orca, a paired desktop's or phone's, and the host CLI", () => {
+  it("reads the answered request in a person's EpsilonKit, a paired desktop's or phone's, and the host CLI", () => {
     const desktop = readAs(
       { kind: 'paired-device', deviceId: 'desktop_b' },
       {
@@ -133,7 +133,7 @@ describe('bots.request.outcome', () => {
         message: {
           id: 'msg_delivered',
           from: 'builder on dev-linux',
-          to: 'orca_session_id:chat-design',
+          to: 'epsilonkit_session_id:chat-design',
           subject: 'Empty state',
           body: 'Thoughts?'
         }

@@ -43,7 +43,7 @@ export const longPathErrors = defineFixture({
               id: 'cjpalhdlnbpafiamejdnhcphjbkeiagm',
               name: 'uBlock Origin',
               reason:
-                "EACCES: permission denied, mkdir 'C:\\Users\\alex\\AppData\\Roaming\\Orca\\browser-extension-staging\\cjpalhdlnbpafiamejdnhcphjbkeiagm'"
+                "EACCES: permission denied, mkdir 'C:\\Users\\alex\\AppData\\Roaming\\EpsilonKit\\browser-extension-staging\\cjpalhdlnbpafiamejdnhcphjbkeiagm'"
             }
           ],
           error: `ENOENT: no such file or directory, open '${PROFILE_DIR}/Extensions/fmkadmapgofadopljbjfkapdkoienihi/manifest.json'`

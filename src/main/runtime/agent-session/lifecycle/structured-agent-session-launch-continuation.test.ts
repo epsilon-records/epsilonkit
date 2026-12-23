@@ -50,7 +50,7 @@ describe('continueStructuredAgentSessionsAtLaunch', () => {
     expect([...settled.cutByLastRun]).toEqual(['cut-chat'])
   })
 
-  it('skips explicitly closed chats while preserving visible, background, and newer-Orca offers', async () => {
+  it('skips explicitly closed chats while preserving visible, background, and newer-EpsilonKit offers', async () => {
     const { launch, adoptCrashCuts } = deps(false)
     launch.store = {
       listHeldSessionIds: () => ['visible-chat', 'closed-chat', 'background-chat'],
@@ -77,7 +77,7 @@ describe('continueStructuredAgentSessionsAtLaunch', () => {
       supportsRecord: () => true,
       latestPrompt: () => 'continue',
       movedOn: () => false,
-      savedByNewerOrca: (sessionId) => sessionId === 'newer-chat',
+      savedByNewerEpsilonKit: (sessionId) => sessionId === 'newer-chat',
       isSessionClosed: (sessionId) => sessionId === 'closed-chat' || sessionId === 'newer-chat',
       leaseState: 'may-be-held'
     })

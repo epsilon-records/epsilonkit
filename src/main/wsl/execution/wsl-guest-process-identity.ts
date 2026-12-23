@@ -1,31 +1,31 @@
 /** Use kernel boot ID and /proc start ticks for distro/process identity; wall-clock jumps after host sleep can misidentify live processes (microsoft/WSL#4179/#10006). */
-import type { OrcadProcessIncarnation } from '../../orcad/instance-lock/orcad-process-start-time'
-import type { OrcadHostTransport } from '../../managed-server/install/orcad-host-transport'
+import type { EkidProcessIncarnation } from '../../ekid/instance-lock/ekid-process-start-time'
+import type { EkidHostTransport } from '../../managed-server/install/ekid-host-transport'
 import { execCommand } from '../../ssh/remote-exec/remote-exec-command'
 
 export type WslGuestIdentity = {
   /** `<boot_id>:<pid 1 start ticks>`; a distro restart (or a VM restart) changes it. */
   distroInstance: string
-  /** orcad's `<pid>:<start ticks>`; null when no pid was asked for or the process is gone. */
-  orcad: string | null
+  /** ekid's `<pid>:<start ticks>`; null when no pid was asked for or the process is gone. */
+  ekid: string | null
 }
 
-const SECTION = '--orca-identity--'
+const SECTION = '--epsilonkit-identity--'
 const IDENTITY_TIMEOUT_MS = 10_000
 
 /** One exec, so a classification never mixes two distro incarnations. */
-export function wslGuestIdentityCommand(orcadPid: number | null): string {
+export function wslGuestIdentityCommand(ekidPid: number | null): string {
   return wslGuestIdentityShellCommand(
-    orcadPid !== null && Number.isSafeInteger(orcadPid) && orcadPid > 0 ? String(orcadPid) : null
+    ekidPid !== null && Number.isSafeInteger(ekidPid) && ekidPid > 0 ? String(ekidPid) : null
   )
 }
 
 /** `pidWord` is a digits-only word, literal or a shell expansion the caller has validated. */
 export function wslGuestIdentityShellCommand(pidWord: string | null): string {
-  const orcad = pidWord !== null ? `cat /proc/${pidWord}/stat 2>/dev/null; ` : ''
+  const ekid = pidWord !== null ? `cat /proc/${pidWord}/stat 2>/dev/null; ` : ''
   return [
     `cat /proc/sys/kernel/random/boot_id; echo ${SECTION}; cat /proc/1/stat; echo ${SECTION}; `,
-    `${orcad}echo ${SECTION}`
+    `${ekid}echo ${SECTION}`
   ].join('')
 }
 
@@ -59,32 +59,32 @@ export function parseWslGuestIdentity(output: string): WslGuestIdentity | null {
   if (!/^[0-9a-f-]{36}$/i.test(bootId) || !initTicks) {
     return null
   }
-  const orcadStat = sections[2].trim()
-  const orcadPid = orcadStat ? procStatPid(orcadStat) : null
-  const orcadTicks = orcadStat ? procStatStartTicks(orcadStat) : null
+  const ekidStat = sections[2].trim()
+  const ekidPid = ekidStat ? procStatPid(ekidStat) : null
+  const ekidTicks = ekidStat ? procStatStartTicks(ekidStat) : null
   return {
     distroInstance: `${bootId.toLowerCase()}:${initTicks}`,
-    orcad: orcadPid && orcadTicks ? `${orcadPid}:${orcadTicks}` : null
+    ekid: ekidPid && ekidTicks ? `${ekidPid}:${ekidTicks}` : null
   }
 }
 
-/** The asked-for PID's identity in the form orcad's instance lock records; null when it is gone. */
-export function wslGuestOrcadIncarnation(
+/** The asked-for PID's identity in the form ekid's instance lock records; null when it is gone. */
+export function wslGuestEkidIncarnation(
   identity: WslGuestIdentity
-): OrcadProcessIncarnation | null {
-  const linuxStartTicks = identity.orcad?.split(':')[1]
+): EkidProcessIncarnation | null {
+  const linuxStartTicks = identity.ekid?.split(':')[1]
   const bootId = identity.distroInstance.split(':')[0]
   return linuxStartTicks && bootId ? { linuxStartTicks, bootId } : null
 }
 
 /** null when the guest could not answer: that is unverifiable, never evidence of an exit. */
 export async function readWslGuestIdentity(
-  conn: OrcadHostTransport,
-  orcadPid: number | null
+  conn: EkidHostTransport,
+  ekidPid: number | null
 ): Promise<WslGuestIdentity | null> {
   try {
     return parseWslGuestIdentity(
-      await execCommand(conn, wslGuestIdentityCommand(orcadPid), {
+      await execCommand(conn, wslGuestIdentityCommand(ekidPid), {
         timeoutMs: IDENTITY_TIMEOUT_MS
       })
     )

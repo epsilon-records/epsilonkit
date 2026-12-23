@@ -27,7 +27,7 @@ function render(markdown: string): string {
   return shape(processor.runSync(processor.parse(markdown)))
 }
 
-describe('chat markdown self-closing allowed HTML (orca#76345)', () => {
+describe('chat markdown self-closing allowed HTML (epsilonkit#76345)', () => {
   it('shows self-closing non-void allowed tags as text and keeps real elements', () => {
     expect({
       inline: render('x <div class="a b/20" /> y'),

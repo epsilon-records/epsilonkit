@@ -184,7 +184,7 @@ async function scanAccount(
       )
 }
 
-/** Read-only check for Orca hook traces left inside local agents' own folders. */
+/** Read-only check for EpsilonKit hook traces left inside local agents' own folders. */
 export async function readLocalAgentHookFootprint(
   options: LocalAgentHookFootprintOptions = {}
 ): Promise<LocalAgentHookFootprint> {

@@ -120,7 +120,7 @@ const store: Parameters<typeof releaseWslMovesForNewHostNow>[0] = {
 describe('Move to host on a replaced distro that runs but is not connected', () => {
   let userDataPath: string
   beforeEach(() => {
-    userDataPath = mkdtempSync(join(tmpdir(), 'orca-wsl-move-new-host-'))
+    userDataPath = mkdtempSync(join(tmpdir(), 'epsilonkit-wsl-move-new-host-'))
     seedOldDistroHost(userDataPath)
     seedWslMoveCutover(userDataPath, wslMoveCutoverFixture('m0', 'retained'))
   })
@@ -240,7 +240,7 @@ describe('the moved list without the projects the user removed', () => {
   })
 
   it('reads the saved records at startup, before the orchestrator exists', async () => {
-    const userDataPath = mkdtempSync(join(tmpdir(), 'orca-wsl-moved-filter-'))
+    const userDataPath = mkdtempSync(join(tmpdir(), 'epsilonkit-wsl-moved-filter-'))
     try {
       writeFileSync(
         wslMoveOrchestratorStorePath(userDataPath),

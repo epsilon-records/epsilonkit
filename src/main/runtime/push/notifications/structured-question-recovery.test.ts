@@ -12,7 +12,7 @@ import { agentSessionQuestionAttentionKey } from '../../../../shared/agent-sessi
 import { RuntimeMobileNotificationController } from './runtime-mobile-notification-controller'
 
 it('recovers original question deliveries after unread history, rekey, and an interrupted deletion', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'orca-question-recovery-'))
+  const dir = mkdtempSync(join(tmpdir(), 'epsilonkit-question-recovery-'))
   const old = {
     executionHostId: 'local',
     workspaceId: 'old',

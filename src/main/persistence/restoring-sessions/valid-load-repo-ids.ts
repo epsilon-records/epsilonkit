@@ -19,7 +19,7 @@ const ownedByPairedHost = (hostId: string | null | undefined): boolean =>
 export function loadValidRepoIds(
   repos: readonly { id: string }[],
   state: {
-    orcadMigrationStagedCatalogs?: readonly {
+    ekidMigrationStagedCatalogs?: readonly {
       manifest: { payload: { repositories: readonly { id: string }[] } }
     }[]
     worktreeMeta: Readonly<Record<string, { hostId?: string | null }>>
@@ -33,7 +33,7 @@ export function loadValidRepoIds(
   const repoIds = new Set(repos.map((repo) => repo.id))
   // A moved project's chats outlive its retained row; its record keeps them, failing closed.
   addRecordedWslMovedRepoIds(repoIds)
-  for (const staged of state.orcadMigrationStagedCatalogs ?? []) {
+  for (const staged of state.ekidMigrationStagedCatalogs ?? []) {
     for (const repo of staged.manifest.payload.repositories) {
       repoIds.add(repo.id)
     }

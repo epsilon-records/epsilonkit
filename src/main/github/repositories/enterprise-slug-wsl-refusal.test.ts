@@ -13,7 +13,7 @@ import { getEnterpriseGitHubRepoSlug } from './github-enterprise-repository'
 
 it('answers unknown when the origin read was refused for a stopped distro', async () => {
   await expect(
-    getEnterpriseGitHubRepoSlug('/tmp/orca-enterprise-refusal', null, {
+    getEnterpriseGitHubRepoSlug('/tmp/epsilonkit-enterprise-refusal', null, {
       localGitExecOptions: { wslDistro: 'Ubuntu', admissionTier: 'background' }
     })
   ).resolves.toBeUndefined()

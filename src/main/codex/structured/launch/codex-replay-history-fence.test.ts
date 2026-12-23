@@ -1,4 +1,4 @@
-import { OrcaRuntimeWithStructuredSessionAccountHome as AccountRuntime } from '../../../runtime/session-tabs/chat/structured-session-account-home'
+import { EpsilonKitRuntimeWithStructuredSessionAccountHome as AccountRuntime } from '../../../runtime/session-tabs/chat/structured-session-account-home'
 import { syncSystemCodexResourcesIntoManagedHome } from '../../configuration/homes/codex-home-paths'
 import { codexReplayAccount } from './codex-structured-launch-account'
 import { advanceCodexAuthEpochForHome } from './codex-auth-epoch'
@@ -28,8 +28,8 @@ it.each(['rules', 'reauth'])('fences replay before home writes: %s', async (mode
   vi.stubEnv('HOME', join(root, 'home'))
   vi.stubEnv('USERPROFILE', join(root, 'home'))
   vi.stubEnv('CODEX_HOME', '')
-  vi.stubEnv('ORCA_USER_DATA_PATH', join(root, 'orca'))
-  const from = join(root, 'orca', 'codex-runtime-home', 'home')
+  vi.stubEnv('ORCA_USER_DATA_PATH', join(root, 'epsilonkit'))
+  const from = join(root, 'epsilonkit', 'codex-runtime-home', 'home')
   const to = join(root, 'account-b')
   const thread = '01a1873b-dd61-7641-926c-60dddd810887'
   const dated = join('sessions', '2026', '12', '21')
@@ -130,7 +130,7 @@ it.each(['rules', 'reauth'])('fences replay before home writes: %s', async (mode
   expect((await launch(fence)).codexHome).toBe(from)
   expect(await readFile(join(from, 'config.toml'), 'utf8')).toContain('synthetic-system')
   if (mode === 'rules') {
-    expect(await readFile(join(from, 'rules', '_orca-global-global.rules'), 'utf8')).toBe(
+    expect(await readFile(join(from, 'rules', '_epsilonkit-global-global.rules'), 'utf8')).toBe(
       'synthetic-new'
     )
     expect(await readdir(join(from, 'rules'))).toHaveLength(2)

@@ -5,7 +5,7 @@ import { writerForProfile } from './thread-history-writer'
 import type { SavedThread } from './thread-record'
 
 export function useProfileHistory() {
-  const profile = useAppStoreKey('activeOrcaProfileId')
+  const profile = useAppStoreKey('activeEpsilonKitProfileId')
   const persistent = !!profile && !isWebClientLocation() && typeof indexedDB !== 'undefined'
   const [history, setHistory] = useState<{
     profile: typeof profile

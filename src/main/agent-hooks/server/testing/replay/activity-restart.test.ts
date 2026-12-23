@@ -11,7 +11,7 @@ vi.mock('../../../../telemetry/cohort-classifier', () => ({ getCohortAtEmit: () 
 it.each(['codex', 'qoder'] as const)(
   'keeps a completed %s turn eligible for Activity across a spooled resume',
   async (source) => {
-    const userDataPath = mkdtempSync(join(tmpdir(), 'orca-activity-restart-'))
+    const userDataPath = mkdtempSync(join(tmpdir(), 'epsilonkit-activity-restart-'))
     const sessionId = '11111111-1111-4111-8111-111111111112'
     const before = new AgentHookServer()
     const after = new AgentHookServer()

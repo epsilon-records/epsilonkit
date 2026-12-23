@@ -13,10 +13,10 @@ import {
   ArtifactSharingBlockedByTeamError,
   assertArtifactSharingAllowed
 } from '../../shared/artifacts/artifact-sharing-gate'
-import { ensureActiveOrcaProfile } from '../orca-profiles/profile-index-store'
-import { getOrcaCloudAuthConfig } from '../orca-profiles/cloud-auth/profile-cloud-auth-config'
-import { prepareArtifactCloudUse } from '../orca-profiles/cloud-auth/profile-artifact-cloud-cleanup'
-import { runWithFreshOrcaCloudSession } from '../orca-profiles/cloud-session/profile-cloud-session-refresh'
+import { ensureActiveEpsilonKitProfile } from '../epsilonkit-profiles/profile-index-store'
+import { getEpsilonKitCloudAuthConfig } from '../epsilonkit-profiles/cloud-auth/profile-cloud-auth-config'
+import { prepareArtifactCloudUse } from '../epsilonkit-profiles/cloud-auth/profile-artifact-cloud-cleanup'
+import { runWithFreshEpsilonKitCloudSession } from '../epsilonkit-profiles/cloud-session/profile-cloud-session-refresh'
 import {
   allowsArtifactCloudAuthOverride,
   resolveArtifactCloudApiUrl
@@ -28,9 +28,9 @@ import {
 } from './artifact-share-record-store'
 import { artifactRequest, artifactWriteBody } from './artifact-cloud-request'
 import { ArtifactPublisher } from './artifact-publisher'
-import { OrcaCloudRequestError } from '../orca-profiles/cloud-auth/profile-cloud-client'
-import { isTeamFeatureBlocked } from '../orca-profiles/cloud-auth/active-team-capabilities'
-import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../shared/orca-profiles/orca-cloud-team-policy'
+import { EpsilonKitCloudRequestError } from '../epsilonkit-profiles/cloud-auth/profile-cloud-client'
+import { isTeamFeatureBlocked } from '../epsilonkit-profiles/cloud-auth/active-team-capabilities'
+import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../shared/epsilonkit-profiles/epsilonkit-cloud-team-policy'
 
 import {
   type ArtifactAuthContext,
@@ -54,7 +54,7 @@ async function deleteArtifactRequest(
     })
   } catch (error) {
     if (
-      !(error instanceof OrcaCloudRequestError) ||
+      !(error instanceof EpsilonKitCloudRequestError) ||
       error.statusCode !== 404 ||
       error.errorCode !== 'artifact_not_found'
     ) {
@@ -129,7 +129,7 @@ export class ArtifactCloudService {
           auth.scope
         )
         if (!record) {
-          throw new Error('This file has not been shared from the active Orca profile.')
+          throw new Error('This file has not been shared from the active EpsilonKit profile.')
         }
         return this.publisher.runForSlug(record.slug, auth, async () => {
           auth.assertCanSend()
@@ -172,7 +172,7 @@ export class ArtifactCloudService {
           auth.scope
         )
         if (!record) {
-          throw new Error('This file has not been shared from the active Orca profile.')
+          throw new Error('This file has not been shared from the active EpsilonKit profile.')
         }
         return this.publisher.runForSlug(record.slug, auth, async () => {
           auth.assertCanSend()
@@ -238,7 +238,7 @@ export class ArtifactCloudService {
     operation: (token: string, apiUrl: string, auth: ArtifactAuthContext) => Promise<T>
   ): Promise<ArtifactCloudOperation<T>> {
     const apiUrl = resolveArtifactCloudApiUrl(options.apiUrl)
-    const active = ensureActiveOrcaProfile(this.userDataPath)
+    const active = ensureActiveEpsilonKitProfile(this.userDataPath)
     prepareArtifactCloudUse(active.profile, this.userDataPath)
     // Outlives the 401 re-run below, so the whole operation gets one rate-limit wait.
     const rateLimitAllowance = createArtifactRateLimitAllowance()
@@ -263,11 +263,11 @@ export class ArtifactCloudService {
         value
       }
     }
-    const config = getOrcaCloudAuthConfig()
+    const config = getEpsilonKitCloudAuthConfig()
     if (!config.configured) {
       return { status: 'unconfigured', message: config.setupMessage }
     }
-    const result = await runWithFreshOrcaCloudSession(
+    const result = await runWithFreshEpsilonKitCloudSession(
       config.config,
       active,
       this.userDataPath,

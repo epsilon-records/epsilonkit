@@ -175,7 +175,7 @@ export function DiffCommentPopover({
   return (
     <div
       ref={popoverRef}
-      className="orca-diff-comment-popover"
+      className="epsilonkit-diff-comment-popover"
       style={{ top: `${resolvedTop}px`, ...(left == null ? {} : { left: `${left}px` }) }}
       role="dialog"
       aria-modal="true"
@@ -184,8 +184,8 @@ export function DiffCommentPopover({
       onClick={(ev) => ev.stopPropagation()}
     >
       {/* Content */}
-      <div className="orca-diff-comment-content-col" style={{ gap: '8px' }}>
-        <div id={labelId} className="orca-diff-comment-popover-label">
+      <div className="epsilonkit-diff-comment-content-col" style={{ gap: '8px' }}>
+        <div id={labelId} className="epsilonkit-diff-comment-popover-label">
           {title ??
             (startLine && startLine !== lineNumber
               ? t(
@@ -203,7 +203,7 @@ export function DiffCommentPopover({
         <ImeTextarea
           {...field.props}
           ref={focusTextareaRef}
-          className="orca-diff-comment-popover-textarea"
+          className="epsilonkit-diff-comment-popover-textarea"
           placeholder={placeholder}
           value={body}
           readOnly={submitting}
@@ -232,7 +232,7 @@ export function DiffCommentPopover({
           rows={3}
         />
         {field.hint}
-        <div className="orca-diff-comment-popover-footer">
+        <div className="epsilonkit-diff-comment-popover-footer">
           <Button variant="ghost" size="sm" onClick={onCancel} disabled={submitting}>
             {t('auto.components.diff.comments.DiffCommentPopover.2b3ce6d394', 'Cancel')}
           </Button>

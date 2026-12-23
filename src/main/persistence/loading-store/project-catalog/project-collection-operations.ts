@@ -34,7 +34,7 @@ import {
   removeWorkspaceLineageForRemovedFolder
 } from '../workspace-lineage/metadata-lineage-operations'
 import { bumpLocalWorktreeScanGeneration } from '../../../workspaces/catalog/local-worktree-scan-generation'
-import { dropOrcadTerminalRestoreHintsForWorktrees } from '../../migrating-orcad-catalog/terminal-history/orcad-terminal-restore-hint-store'
+import { dropEkidTerminalRestoreHintsForWorktrees } from '../../migrating-ekid-catalog/terminal-history/ekid-terminal-restore-hint-store'
 import { folderWorkspaceKey } from '../../../../shared/workspace/identity/workspace-scope'
 import { keepsWslMovedFolderSessions } from '../../moving-wsl-projects/desktop-state/wsl-moved-chat-record-lookup'
 import { removeWslMovedRows } from '../../moving-wsl-projects/cutover-recovery/wsl-move-moved-row-purge'
@@ -56,7 +56,7 @@ type ProjectCollectionOperationsRuntime = Pick<
   | 'projectHostOperations'
   | 'state'
   | 'stateWriteListeners'
-  | 'orcadTerminalRestoreHints'
+  | 'ekidTerminalRestoreHints'
 >
 
 const projectCollectionOperationsContext = Symbol('ProjectCollectionOperations')
@@ -224,8 +224,8 @@ export class ProjectCollectionOperations {
     const removed = operations.removeFolderWorkspace(id)
     if (removed && !keepSessions) {
       const workspaceKey = folderWorkspaceKey(id)
-      dropOrcadTerminalRestoreHintsForWorktrees(
-        this[projectCollectionOperationsContext].runtime.orcadTerminalRestoreHints,
+      dropEkidTerminalRestoreHintsForWorktrees(
+        this[projectCollectionOperationsContext].runtime.ekidTerminalRestoreHints,
         (worktreeId) => worktreeId === workspaceKey
       )
     }

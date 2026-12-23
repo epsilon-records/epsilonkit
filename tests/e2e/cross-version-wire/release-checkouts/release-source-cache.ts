@@ -162,7 +162,7 @@ export async function resolveSharedReleaseCacheRoot(
     if (!common || common.includes('\n')) {
       return undefined
     }
-    return join(resolve(repoRoot, common), 'orca-cache', 'release-source')
+    return join(resolve(repoRoot, common), 'epsilonkit-cache', 'release-source')
   } catch {
     return undefined
   }

@@ -1,8 +1,8 @@
 import { afterEach, expect, it, vi } from 'vitest'
-import { createDefaultLocalOrcaProfile } from '../../../../shared/orca-profiles/orca-profiles'
+import { createDefaultLocalEpsilonKitProfile } from '../../../../shared/epsilonkit-profiles/epsilonkit-profiles'
 import type { PairedRuntimeConnection } from '../../../../shared/remote-runtime/pairing/paired-runtime-connection'
 import { runtimeRelayEndpoint } from '../../../../shared/remote-runtime/pairing/runtime-relay-endpoint'
-import { initializeActiveTeamProfile } from '../../../orca-profiles/cloud-auth/active-team-capabilities'
+import { initializeActiveTeamProfile } from '../../../epsilonkit-profiles/cloud-auth/active-team-capabilities'
 import {
   noteOneLinkHostCapabilities,
   remoteRuntimeOneLinkAllowed
@@ -21,7 +21,7 @@ import { teammateViewOwner } from '../../../../shared/workspace/identity/teammat
 afterEach(() => {
   vi.unstubAllEnvs()
   // Test files share this process: leave no signed-in account behind.
-  initializeActiveTeamProfile('/orca-one-link', createDefaultLocalOrcaProfile(1))(undefined)
+  initializeActiveTeamProfile('/epsilonkit-one-link', createDefaultLocalEpsilonKitProfile(1))(undefined)
 })
 
 const credential = { kind: 'token' as const, deviceToken: 'token' }
@@ -51,7 +51,7 @@ function signInWithRelayOneLink(on: boolean): void {
     email: 'r@example.test',
     linkedAt: 1
   }
-  initializeActiveTeamProfile('/orca-one-link', { ...createDefaultLocalOrcaProfile(1), cloud })({
+  initializeActiveTeamProfile('/epsilonkit-one-link', { ...createDefaultLocalEpsilonKitProfile(1), cloud })({
     accessToken: 'access',
     refreshToken: 'refresh',
     expiresAt: 2,

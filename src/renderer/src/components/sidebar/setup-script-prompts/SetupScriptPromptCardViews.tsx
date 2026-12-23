@@ -196,7 +196,7 @@ export function SetupScriptPromptBody({
         i18n={i18n}
         defaults={t(
           'auto.components.sidebar.SetupScriptPromptCardViews.ignoresSharedSetup',
-          'This repo ignores shared <yaml>orca.yaml</yaml> setup scripts. Add a local command, or change the source in Settings.'
+          'This repo ignores shared <yaml>epsilonkit.yaml</yaml> setup scripts. Add a local command, or change the source in Settings.'
         )}
         components={{ yaml: <code /> }}
       />
@@ -208,7 +208,7 @@ export function SetupScriptPromptBody({
       <>
         {t(
           'auto.components.sidebar.SetupScriptPromptCardViews.aef6c0a213',
-          'Save the detected command to run it whenever Orca creates a worktree.'
+          'Save the detected command to run it whenever EpsilonKit creates a worktree.'
         )}
       </>
     )
@@ -230,7 +230,7 @@ export function SetupScriptPromptBody({
     <>
       {t(
         'auto.components.sidebar.SetupScriptPromptCardViews.0a98169776',
-        'Add a setup command to run when Orca creates new worktrees.'
+        'Add a setup command to run when EpsilonKit creates new worktrees.'
       )}
     </>
   )

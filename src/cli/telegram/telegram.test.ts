@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { TELEGRAM_HANDLERS } from './telegram'
 import { TELEGRAM_COMMAND_SPECS } from '../specs/telegram'
 
-describe('orca telegram CLI registration', () => {
+describe('epsilonkit telegram CLI registration', () => {
   afterEach(() => {
     vi.unstubAllEnvs()
     vi.restoreAllMocks()
@@ -82,7 +82,7 @@ describe('orca telegram CLI registration', () => {
     ).rejects.toMatchObject({
       code: 'incompatible_runtime',
       message:
-        'The running Orca app is too old for `orca telegram read --download`; update Orca and try again.'
+        'The running EpsilonKit app is too old for `epsilonkit telegram read --download`; update EpsilonKit and try again.'
     })
   })
 })

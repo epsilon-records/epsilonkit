@@ -50,7 +50,7 @@ function markReadOnly(target: string): void {
 }
 
 function makeTempAppTree(): { root: string; mainDir: string; cacheDir: string } {
-  const root = mkdtempSync(join(tmpdir(), 'orca-compile-cache-'))
+  const root = mkdtempSync(join(tmpdir(), 'epsilonkit-compile-cache-'))
   tempDirs.push(root)
   const mainDir = join(root, 'app.asar', 'out', 'main')
   mkdirSync(join(mainDir, 'chunks'), { recursive: true })
@@ -134,7 +134,7 @@ function runShimBanner(options: {
 
 afterEach(() => {
   vi.useRealTimers()
-  Reflect.deleteProperty(globalThis, Symbol.for('orca.mainCompileCacheBuild'))
+  Reflect.deleteProperty(globalThis, Symbol.for('epsilonkit.mainCompileCacheBuild'))
   while (readOnlyPaths.length > 0) {
     try {
       chmodSync(readOnlyPaths.pop()!, 0o755)
@@ -319,8 +319,8 @@ describe('main-cjs-entry-shim compile cache banner', () => {
 })
 
 describe('pruneStaleMacMainCompileCaches', () => {
-  it('prunes only expired versions, preserves concurrent active versions, and never deletes outside Orca cache root', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'orca-mac-compile-cache-'))
+  it('prunes only expired versions, preserves concurrent active versions, and never deletes outside EpsilonKit cache root', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'epsilonkit-mac-compile-cache-'))
     tempDirs.push(root)
     const homeDir = join(root, 'home')
     const cacheRoot = resolveMacMainCompileCacheRoot(homeDir)
@@ -370,7 +370,7 @@ describe('pruneStaleMacMainCompileCaches', () => {
     })
     expect(existsSync(join(cacheRoot, '1.4.288', 'cafebabe'))).toBe(true)
 
-    // Refuses to follow a symlinked cache root pointing outside Orca's cache folder.
+    // Refuses to follow a symlinked cache root pointing outside EpsilonKit's cache folder.
     if (process.platform !== 'win32') {
       const symlinkHome = join(root, 'symlink-home')
       const symlinkAppDir = join(symlinkHome, 'Library', 'Caches', 'com.stablyai.orca')

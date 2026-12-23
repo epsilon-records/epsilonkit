@@ -123,7 +123,7 @@ jobs:
         uses: actions/download-artifact@v8
         continue-on-error: true
         with:
-          pattern: 'orcad-mobile-web-{bundle,sourcemaps-${{ steps.source.outputs.sha }}}'
+          pattern: 'ekid-mobile-web-{bundle,sourcemaps-${{ steps.source.outputs.sha }}}'
           path: ${{ runner.temp }}/release-mobile
 
       # Older refs include mobile in their JavaScript command.
@@ -131,8 +131,8 @@ jobs:
         if: steps.source.outputs.supported == 'true' && steps.source.outputs.build == 'build:release:javascript:desktop'
         env: *javascript-env
         run: |
-          page="$RUNNER_TEMP/release-mobile/orcad-mobile-web-bundle"
-          maps="$RUNNER_TEMP/release-mobile/orcad-mobile-web-sourcemaps-$(git rev-parse HEAD)"
+          page="$RUNNER_TEMP/release-mobile/ekid-mobile-web-bundle"
+          maps="$RUNNER_TEMP/release-mobile/ekid-mobile-web-sourcemaps-$(git rev-parse HEAD)"
           verify_mobile_export() {
             node - "$page" "$maps" <<'NODE'
           const assert = require('node:assert/strict')

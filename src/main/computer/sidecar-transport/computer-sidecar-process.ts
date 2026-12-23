@@ -5,7 +5,7 @@ import { access } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import { isBunStandaloneRuntime } from '../../../shared/runtime/bun-compiled-executable'
 import { deleteEnvKeys, nodeModeEnv } from '../../../shared/runtime/install-sibling-require'
-import { buildOrcaInternalChildArgs } from '../../../shared/runtime/orcad-internal-child'
+import { buildEpsilonKitInternalChildArgs } from '../../../shared/runtime/ekid-internal-child'
 import { getAppEnvironment, hasAppEnvironment } from '../../../shared/app-lifecycle/app-environment'
 import { RuntimeClientError } from '../runtime-client-error'
 import { COMPUTER_SIDECAR_DEV_BUILD_ENV } from './computer-sidecar-dev-build-env'
@@ -53,7 +53,7 @@ const IDLE_SHUTDOWN_MS = 2 * 60_000
 function ignoreStaleChildError(): void {}
 
 export function computerSidecarMissingMessage(entryPath: string): string {
-  return `Computer use isn't available on this host: its Orca install has no computer-use sidecar (${entryPath}). On an Orca server installed before computer use shipped with it, update or reprovision the server.`
+  return `Computer use isn't available on this host: its EpsilonKit install has no computer-use sidecar (${entryPath}). On an EpsilonKit server installed before computer use shipped with it, update or reprovision the server.`
 }
 
 export class ComputerSidecarProcess {
@@ -173,7 +173,7 @@ export class ComputerSidecarProcess {
     const child = internalRuntimeExec
       ? spawnProcess({
           program: internalRuntimeExec,
-          args: buildOrcaInternalChildArgs('computer-sidecar'),
+          args: buildEpsilonKitInternalChildArgs('computer-sidecar'),
           cwd: dirname(internalRuntimeExec),
           stdio: ['ignore', 'pipe', 'pipe', 'ipc'],
           env: (() => {

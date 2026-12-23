@@ -1,13 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { agentSessionAccountHome } from '../../../../shared/agent-session/lifecycle/accounts/agent-session-account-home'
 import { agentSessionRecordFixture } from '../../../../shared/agent-session/lifecycle/records/agent-session-record.test-fixture'
-import { getDefaultSettings } from '../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../shared/epsilonkit-profiles/constants'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 import { CLAUDE_STRUCTURED_AGENT } from '../../../claude/structured/claude-structured-agent-definition'
 import { CODEX_STRUCTURED_AGENT } from '../../../codex/structured/launch/codex-structured-agent-definition'
 import { resolveProviderChildEnv } from '../../../provider-process/provider-process-launch'
 import { partialRuntimeStore } from '../../construction/test-context/runtime-store-partial-fixture'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { EpsilonKitRuntimeService } from '../../epsilonkit-runtime'
 import { structuredAgentLaunchEnv } from '../environment/structured-agent-launch-env'
 import {
   composeStructuredLaunch,
@@ -17,12 +17,12 @@ import {
 
 const HOST_CODEX_HOME_A =
   process.platform === 'win32'
-    ? 'C:\\orca\\codex-accounts\\acct-1\\home'
-    : '/orca/codex-accounts/acct-1/home'
+    ? 'C:\\epsilonkit\\codex-accounts\\acct-1\\home'
+    : '/epsilonkit/codex-accounts/acct-1/home'
 const HOST_CODEX_HOME_B =
   process.platform === 'win32'
-    ? 'C:\\orca\\codex-accounts\\acct-2\\home'
-    : '/orca/codex-accounts/acct-2/home'
+    ? 'C:\\epsilonkit\\codex-accounts\\acct-2\\home'
+    : '/epsilonkit/codex-accounts/acct-2/home'
 
 afterEach(() => {
   vi.restoreAllMocks()
@@ -195,7 +195,7 @@ describe('structured chat selected CODEX_HOME (#63518)', () => {
     const store = partialRuntimeStore({ getSettings: () => settings })
     let prepareRuns = 0
     let preparedHome = HOST_CODEX_HOME_A
-    const desktopRuntime = new OrcaRuntimeService(store, undefined, {
+    const desktopRuntime = new EpsilonKitRuntimeService(store, undefined, {
       prepareCodexStructuredLaunch: async () => {
         prepareRuns += 1
         return preparedHome
@@ -260,7 +260,7 @@ describe('structured chat selected CODEX_HOME (#63518)', () => {
     }
     // 1. Notified A -> System Default -> A (where first prep returns null) is caught by generation counter.
     let notifiedCall = 0
-    const notifiedRuntime = new OrcaRuntimeService(
+    const notifiedRuntime = new EpsilonKitRuntimeService(
       partialRuntimeStore({
         getSettings: () => abaSettings,
         onSettingsChanged: (listener) => {
@@ -289,7 +289,7 @@ describe('structured chat selected CODEX_HOME (#63518)', () => {
 
     // 2. Silent A -> B -> A (no listener fired) returning B's home is caught by expected-home check.
     let silentCall = 0
-    const silentRuntime = new OrcaRuntimeService(
+    const silentRuntime = new EpsilonKitRuntimeService(
       partialRuntimeStore({
         getSettings: () => ({
           activeCodexManagedAccountIdsByRuntime: { host: 'host-acct-1', wsl: {} },
@@ -312,7 +312,7 @@ describe('structured chat selected CODEX_HOME (#63518)', () => {
     // Cross-platform boundary: Windows host never receives a WSL UNC or Linux path.
     vi.spyOn(process, 'platform', 'get').mockReturnValue('win32')
     preparedHome =
-      '\\\\wsl.localhost\\Ubuntu\\home\\dev\\.local\\share\\orca\\codex-accounts\\a\\home'
+      '\\\\wsl.localhost\\Ubuntu\\home\\dev\\.local\\share\\epsilonkit\\codex-accounts\\a\\home'
     settings = {
       activeCodexManagedAccountIdsByRuntime: { host: 'host-acct-unc', wsl: {} }
     }
@@ -324,9 +324,9 @@ describe('structured chat selected CODEX_HOME (#63518)', () => {
     }
     await expect(desktopRuntime.prepareSelectedCodexHomeForChat()).resolves.toBeNull()
 
-    // WSL guest orcad (Linux, no local account services) reads the desktop-pushed Linux path.
+    // WSL guest ekid (Linux, no local account services) reads the desktop-pushed Linux path.
     vi.spyOn(process, 'platform', 'get').mockReturnValue('linux')
-    const wslRuntime = new OrcaRuntimeService(store)
+    const wslRuntime = new EpsilonKitRuntimeService(store)
     wslRuntime.setHostAccountLaunchEnv({
       wslDistro: 'Ubuntu',
       claude: {

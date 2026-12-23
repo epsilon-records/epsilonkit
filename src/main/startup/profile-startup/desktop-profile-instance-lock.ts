@@ -1,25 +1,25 @@
-/** Share orcad's profile lock to prevent concurrent desktop/serve writers; Electron's own instance lock cannot fence plain Node. */
+/** Share ekid's profile lock to prevent concurrent desktop/serve writers; Electron's own instance lock cannot fence plain Node. */
 import {
   ownProfileIndexInThisProcess,
   releaseProfileIndexInThisProcess
-} from '../../orca-profiles/profile-index-store'
-import { acquireOrcadInstanceLock } from '../../orcad/instance-lock/orcad-instance-lock'
-import type { OrcadInstanceLock } from '../../orcad/instance-lock/orcad-instance-lock-hold'
-import { OrcadInstanceLockError } from '../../orcad/instance-lock/orcad-data-root-privacy'
+} from '../../epsilonkit-profiles/profile-index-store'
+import { acquireEkidInstanceLock } from '../../ekid/instance-lock/ekid-instance-lock'
+import type { EkidInstanceLock } from '../../ekid/instance-lock/ekid-instance-lock-hold'
+import { EkidInstanceLockError } from '../../ekid/instance-lock/ekid-data-root-privacy'
 import {
   writeStartupDiagnosticLine,
   type StartupDiagnosticSink
 } from '../diagnostics/startup-diagnostics'
 
 export type DesktopProfileLockResult =
-  | { state: 'acquired'; lock: OrcadInstanceLock }
+  | { state: 'acquired'; lock: EkidInstanceLock }
   | { state: 'held'; message: string }
   /** Unrelated lock failures preserve legacy desktop startup. */
   | { state: 'unavailable' }
 
 export function acquireDesktopProfileInstanceLock(
   userDataPath: string,
-  acquire: typeof acquireOrcadInstanceLock = acquireOrcadInstanceLock,
+  acquire: typeof acquireEkidInstanceLock = acquireEkidInstanceLock,
   write?: StartupDiagnosticSink
 ): DesktopProfileLockResult {
   try {
@@ -34,9 +34,9 @@ export function acquireDesktopProfileInstanceLock(
   } catch (error) {
     // A holder this machine cannot judge may still be running: refusing keeps one writer.
     if (
-      error instanceof OrcadInstanceLockError &&
-      (error.code === 'orcad_instance_lock_held' ||
-        error.code === 'orcad_instance_lock_holder_unverifiable')
+      error instanceof EkidInstanceLockError &&
+      (error.code === 'ekid_instance_lock_held' ||
+        error.code === 'ekid_instance_lock_holder_unverifiable')
     ) {
       writeStartupDiagnosticLine(`[single-instance] ${error.message}`, write)
       return { state: 'held', message: error.message }

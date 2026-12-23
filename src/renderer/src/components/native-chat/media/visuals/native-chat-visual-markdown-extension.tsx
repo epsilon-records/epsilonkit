@@ -25,10 +25,10 @@ function placeholderAttributes(props: DivProps): {
   hook: unknown
 } {
   return {
-    nonce: 'data-orca-visual' in props ? props['data-orca-visual'] : undefined,
-    file: 'data-orca-visual-file' in props ? props['data-orca-visual-file'] : undefined,
-    title: 'data-orca-visual-title' in props ? props['data-orca-visual-title'] : undefined,
-    hook: 'data-orca-visual-hook' in props ? props['data-orca-visual-hook'] : undefined
+    nonce: 'data-epsilonkit-visual' in props ? props['data-epsilonkit-visual'] : undefined,
+    file: 'data-epsilonkit-visual-file' in props ? props['data-epsilonkit-visual-file'] : undefined,
+    title: 'data-epsilonkit-visual-title' in props ? props['data-epsilonkit-visual-title'] : undefined,
+    hook: 'data-epsilonkit-visual-hook' in props ? props['data-epsilonkit-visual-hook'] : undefined
   }
 }
 

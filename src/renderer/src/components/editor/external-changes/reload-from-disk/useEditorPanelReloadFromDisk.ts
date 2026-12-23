@@ -19,7 +19,7 @@ import {
   isWslHostDistroDown
 } from '@/lib/workspace/wsl-host-windows-drive-watch'
 
-export const ORCA_EDITOR_REQUEST_RELOAD_FROM_DISK_EVENT = 'orca:editor-request-reload-from-disk'
+export const ORCA_EDITOR_REQUEST_RELOAD_FROM_DISK_EVENT = 'epsilonkit:editor-request-reload-from-disk'
 
 export type EditorRequestReloadFromDiskDetail = { fileId: string; claim: () => void }
 

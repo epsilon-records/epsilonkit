@@ -25,7 +25,7 @@ on:
       - 'config/scripts/ci/unit-selection/**'
       - 'config/scripts/desktop-build/output-contracts/**'
       - 'config/scripts/node-server/qualification/**'
-      - 'config/scripts/orcad-distribution/server-bundle/orcad-entry-build.mjs'
+      - 'config/scripts/ekid-distribution/server-bundle/ekid-entry-build.mjs'
       - 'config/scripts/static-analysis/module-requests/**'
       - 'config/scripts/test-runtime/**'
       - 'config/scripts/tool-invocation/pinned-bun-executable.mjs'

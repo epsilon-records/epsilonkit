@@ -6,16 +6,16 @@ import { resetServeHostIdentity } from './serve-reset-identity'
 import { loadOrCreateE2EEKeypair } from '../../main/runtime/rpc/server/pairing/e2ee-keypair'
 import { DeviceRegistry } from '../../main/runtime/rpc/server/pairing/device-registry'
 import {
-  acquireOrcadInstanceLock,
-  ORCAD_LOCK_FILE_NAME
-} from '../../main/orcad/instance-lock/orcad-instance-lock'
+  acquireEkidInstanceLock,
+  EKID_LOCK_FILE_NAME
+} from '../../main/ekid/instance-lock/ekid-instance-lock'
 import {
   ensureHostInstanceIdentity,
   hostInstanceIdFromEnv
 } from '../../main/runtime/host-instance-identity'
 
 function pairedProfile() {
-  const dir = mkdtempSync(join(tmpdir(), 'orca-reset-identity-'))
+  const dir = mkdtempSync(join(tmpdir(), 'epsilonkit-reset-identity-'))
   chmodSync(dir, 0o700)
   const registry = new DeviceRegistry(dir)
   const { token } = registry.addDevice('Phone')
@@ -40,17 +40,17 @@ describe('resetServeHostIdentity', () => {
 
   it('keeps the notice that the last run crashed, and leaves no lock after a clean one', async () => {
     const before = pairedProfile()
-    const lockPath = join(before.dir, ORCAD_LOCK_FILE_NAME)
+    const lockPath = join(before.dir, EKID_LOCK_FILE_NAME)
     await resetServeHostIdentity(before.dir)
     expect(existsSync(lockPath)).toBe(false)
 
-    // What an orcad killed before releasing its lock leaves behind; the pid is past any pid_max.
-    const crashed = acquireOrcadInstanceLock(before.dir)
+    // What an ekid killed before releasing its lock leaves behind; the pid is past any pid_max.
+    const crashed = acquireEkidInstanceLock(before.dir)
     crashed.release()
     writeFileSync(lockPath, JSON.stringify({ ...crashed.record, pid: 99_999_999 }))
     await resetServeHostIdentity(before.dir)
 
-    const next = acquireOrcadInstanceLock(before.dir)
+    const next = acquireEkidInstanceLock(before.dir)
     try {
       expect(next.previousUnexpectedExit).toMatchObject({ pid: 99_999_999 })
     } finally {
@@ -58,11 +58,11 @@ describe('resetServeHostIdentity', () => {
     }
   })
 
-  it('refuses while an Orca holds the profile lock and changes nothing', async () => {
+  it('refuses while an EpsilonKit holds the profile lock and changes nothing', async () => {
     const before = pairedProfile()
-    const lock = acquireOrcadInstanceLock(before.dir)
+    const lock = acquireEkidInstanceLock(before.dir)
     try {
-      await expect(resetServeHostIdentity(before.dir)).rejects.toThrow(/Stop Orca/)
+      await expect(resetServeHostIdentity(before.dir)).rejects.toThrow(/Stop EpsilonKit/)
     } finally {
       lock.release()
     }
@@ -75,9 +75,9 @@ describe('resetServeHostIdentity', () => {
     async () => {
       const before = pairedProfile()
       chmodSync(before.dir, 0o755)
-      const lock = acquireOrcadInstanceLock(before.dir, { role: 'desktop' })
+      const lock = acquireEkidInstanceLock(before.dir, { role: 'desktop' })
       try {
-        await expect(resetServeHostIdentity(before.dir)).rejects.toThrow(/Stop Orca/)
+        await expect(resetServeHostIdentity(before.dir)).rejects.toThrow(/Stop EpsilonKit/)
       } finally {
         lock.release()
       }

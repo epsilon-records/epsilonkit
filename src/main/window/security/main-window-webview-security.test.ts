@@ -49,8 +49,8 @@ vi.mock('electron', async () => {
     isPackaged: true,
     isReady: () => false,
     userAgentFallback:
-      'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Orca/1.0.0 Chrome/134.0.0.0 Electron/45.4.1 Safari/537.36',
-    getPath: () => '/tmp/orca-test-userdata'
+      'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) EpsilonKit/1.0.0 Chrome/134.0.0.0 Electron/45.4.1 Safari/537.36',
+    getPath: () => '/tmp/epsilonkit-test-userdata'
   })
   const ipcMain = new Emitter()
   const nativeTheme = new Emitter()
@@ -408,7 +408,7 @@ describe('main window webview WebRTC IP handling policy boundary', () => {
     const localSession = getFakeSession(ORCA_BROWSER_PARTITION)
     await applyProxySettingsToSession(localSession, {}, { env: {} })
 
-    const routePartition = `persist:orca-browser-v1-${'a'.repeat(64)}`
+    const routePartition = `persist:epsilonkit-browser-v1-${'a'.repeat(64)}`
     const routeSession = session.fromPartition(routePartition)
     vi.spyOn(browserRouteSessionRegistry, 'getPartitionForSession').mockImplementation(
       (candidate) => (candidate === routeSession ? routePartition : null)
@@ -420,7 +420,7 @@ describe('main window webview WebRTC IP handling policy boundary', () => {
     const routeGuest = host.attachGuest(routePartition, 'about:blank')
     const docPreviewGuest = host.attachGuest(
       DOC_PREVIEW_PARTITION,
-      'orca-preview://grant/index.html'
+      'epsilonkit-preview://grant/index.html'
     )
     const unknownGuest = host.attachGuest('persist:unrecognized-partition', 'https://example.com')
     cleanups.push(
@@ -598,7 +598,7 @@ describe('main window webview WebRTC IP handling policy boundary', () => {
       expect(popup.getWebRTCIPHandlingPolicy()).toBe('default')
     })
 
-    // 1. OS proxy turns on while user is in another app, then returns to Orca window (browser-window-focus).
+    // 1. OS proxy turns on while user is in another app, then returns to EpsilonKit window (browser-window-focus).
     localSession.resolveProxyMock.mockClear()
     localSession.resolveProxyMock.mockResolvedValue('PROXY os-proxy.example:8080')
     app.emit('browser-window-focus')
@@ -941,7 +941,7 @@ describe('main window webview guest renderer arguments', () => {
       additionalArguments: ['--inherited-from-host']
     }
     host.mainWebContents.emit('will-attach-webview', event, webPreferences, {
-      src: `orca-preview://${grant.id}/docs/index.html`
+      src: `epsilonkit-preview://${grant.id}/docs/index.html`
     })
     revokeDocPreviewGrant(grant.id)
     host.dispose()

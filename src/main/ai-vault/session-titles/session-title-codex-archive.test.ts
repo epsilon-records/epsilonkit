@@ -31,7 +31,7 @@ function cacheWith(entry: CachedAiVaultSessionTitle): AiVaultSessionTitleCache {
 
 describe('session title fallback to warm cache on failed file read', () => {
   it('returns the warm classified History title when a Codex .jsonl.zst path cannot be read', async () => {
-    root = await mkdtemp(join(tmpdir(), 'orca-codex-archive-title-'))
+    root = await mkdtemp(join(tmpdir(), 'epsilonkit-codex-archive-title-'))
     const archivePath = join(
       root,
       '.codex',
@@ -57,7 +57,7 @@ describe('session title fallback to warm cache on failed file read', () => {
   })
 
   it('returns the cached title without transcriptPath when the path is not a regular file', async () => {
-    root = await mkdtemp(join(tmpdir(), 'orca-codex-archive-title-'))
+    root = await mkdtemp(join(tmpdir(), 'epsilonkit-codex-archive-title-'))
     const nonFilePath = join(root, `rollout-2026-11-25T17-29-46-${SESSION_ID}.jsonl.zst`)
     await mkdir(nonFilePath)
 

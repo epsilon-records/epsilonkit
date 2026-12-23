@@ -1,4 +1,4 @@
-// End-to-end bot turn context persistence across idle eviction, compaction, Orca restart, and firstRun.
+// End-to-end bot turn context persistence across idle eviction, compaction, EpsilonKit restart, and firstRun.
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
@@ -23,7 +23,7 @@ import {
   type QueuedMessageTestRig
 } from '../native-chat/agent-session-wire/host/testing/structured-agent-session-queued-message-rig.test-fixture'
 import { eventually } from '../native-chat/agent-session-wire/host/testing/structured-agent-session-queued-message-rig-provider.test-fixture'
-import { writeStructuredAgentSessionOrcaNote } from '../native-chat/agent-session-wire/structured-agent-session-orca-note'
+import { writeStructuredAgentSessionEpsilonKitNote } from '../native-chat/agent-session-wire/structured-agent-session-epsilonkit-note'
 import { agentSessionFailureFact } from '../../shared/agent-session/failures/agent-session-failure'
 import { agentSessionFailureWords } from '../../shared/agent-session/failures/agent-session-failure-words'
 import { subscribeTurnContextFeeds } from '../runtime/agent-session/installation/structured-agent-session-turn-context-feeds'
@@ -44,7 +44,7 @@ const SOUL_V1 = '# Pip\n\nKeep status updates to three lines.\n'
 const SOUL_V2 = '# Pip\n\nInclude the deploy SHA in every update.\n'
 const MEMORY_V1 = '- 2026-11-01 canary runs on Tuesdays\n'
 const RECENT_DIGEST = {
-  text: '[Orca: your other chats active in the last 48 h]\nchat-tango  "Release check"',
+  text: '[EpsilonKit: your other chats active in the last 48 h]\nchat-tango  "Release check"',
   key: 'digest-v1'
 }
 
@@ -175,7 +175,7 @@ async function setupWiredBotChat(options?: {
       rig!.host,
       wiredTurnContext,
       (sessionId, clientMessageId, body) =>
-        writeStructuredAgentSessionOrcaNote(rig!.host, sessionId, clientMessageId, body),
+        writeStructuredAgentSessionEpsilonKitNote(rig!.host, sessionId, clientMessageId, body),
       (sessionId, keys) =>
         void rig!.store.updateRecord(sessionId, { kind: 'bot-context-keys', keys }).catch(() => {})
     )
@@ -219,7 +219,7 @@ async function setupWiredBotChat(options?: {
       .providerEvents()
       .appendItem(
         { provider: 'claude', sessionId: THREAD, uuid: `${turnId}-open` },
-        { kind: 'turn', turnId, state: 'running', userItemId: `orca:${sendId}` },
+        { kind: 'turn', turnId, state: 'running', userItemId: `epsilonkit:${sendId}` },
         { turnScope: AGENT_JOURNAL_THREAD_SCOPE }
       )
     await duringTurn?.(turnId)
@@ -237,7 +237,7 @@ async function setupWiredBotChat(options?: {
         turnId,
         state: 'completed',
         outcome: 'success',
-        userItemId: `orca:${sendId}`
+        userItemId: `epsilonkit:${sendId}`
       },
       { turnScope: AGENT_JOURNAL_THREAD_SCOPE }
     )
@@ -289,7 +289,7 @@ async function setupWiredBotChat(options?: {
     )
   }
 
-  const restartOrca = async () => {
+  const restartEpsilonKit = async () => {
     await rig!.crashRestartHostFromDisk()
     turnContext = makeTurnContext()
     wireFeeds()
@@ -308,7 +308,7 @@ async function setupWiredBotChat(options?: {
     sendAndComplete,
     deliverAndComplete,
     idleEvict,
-    restartOrca,
+    restartEpsilonKit,
     writeSoul: (text: string) => writeFile(join(homeDir, 'SOUL.md'), text),
     writeMemory: (text: string) => writeFile(join(homeDir, 'MEMORY.md'), text),
     settleTurnEnd: async (expectedCount: number) => {
@@ -385,7 +385,7 @@ it('keeps the digest across idle eviction, refreshes just the digest on restart 
   expect(afterCompact).toContain(RECENT_DIGEST.text)
   expect(await chat.sendAndComplete(textMsg('Steady state'))).toBe('Steady state')
 
-  await chat.restartOrca()
+  await chat.restartEpsilonKit()
   const resumed = await chat.sendAndComplete(textMsg('After restart'))
   expect(resumed).toContain(RECENT_DIGEST.text)
   expect(resumed).not.toContain('Your SOUL.md was updated')
@@ -397,7 +397,7 @@ it('treats legacy sessions saved without botContextKeys as unknown and sends onc
   const chat = await setupWiredBotChat({ legacyNoKeys: true })
   await chat.sendAndComplete(textMsg('Initial turn'))
   await waitForContextReceipt()
-  await chat.restartOrca()
+  await chat.restartEpsilonKit()
 
   const resumed = await chat.sendAndComplete(textMsg('Legacy resume'))
   expect(resumed).toContain('Your SOUL.md was updated')
@@ -431,7 +431,7 @@ it('delivers first-run rules via launchUpdate for kickoff, takeover, card-answer
   await rig!.dispose()
   rig = undefined
   const takeover = await setupWiredBotChat({ soul: starterSoul('Pip'), firstRun: true })
-  const tookOverTurn = await takeover.deliverAndComplete('Orca handed you workspace ws-alpha.', {
+  const tookOverTurn = await takeover.deliverAndComplete('EpsilonKit handed you workspace ws-alpha.', {
     kind: 'took-over',
     tookOver: { workspace: 'ws-alpha', goal: 'Check CI', home: true }
   })
@@ -544,16 +544,16 @@ it('persists agent-authored SOUL.md and MEMORY.md edits so an external revert be
   // Isolate file updates from the normal cold-start list refresh.
   lists = null
   // Unchanged self-edited files skip resend after restart.
-  await chat.restartOrca()
+  await chat.restartEpsilonKit()
   expect(await chat.sendAndComplete(textMsg('After restart unchanged'))).toBe(
     'After restart unchanged'
   )
   await chat.settleTurnEnd(3)
 
-  // Externally revert both files to v1 while Orca is stopped/restarting: resume sees persisted v2 !== disk v1 and resends v1.
+  // Externally revert both files to v1 while EpsilonKit is stopped/restarting: resume sees persisted v2 !== disk v1 and resends v1.
   await chat.writeSoul(SOUL_V1)
   await chat.writeMemory(MEMORY_V1)
-  await chat.restartOrca()
+  await chat.restartEpsilonKit()
   const afterRevert = await chat.sendAndComplete(textMsg('After external revert'))
   expect(afterRevert).toContain('Your SOUL.md was updated')
   expect(afterRevert).toContain(SOUL_V1.trim())
@@ -641,7 +641,7 @@ it('does not let a delayed turn end overwrite a newer SOUL.md key after compacti
 
   // Returning disk to SOUL_V2 before restart must still deliver SOUL_V2 (agent currently holds SOUL_V3).
   await chat.writeSoul(SOUL_V2)
-  await chat.restartOrca()
+  await chat.restartEpsilonKit()
   const afterRestart = await chat.sendAndComplete(textMsg('After restart'))
   expect(afterRestart).toContain('Your SOUL.md was updated')
   expect(afterRestart).toContain(SOUL_V2.trim())
@@ -673,7 +673,7 @@ it('persists only the SOUL.md content the turn wrote so a concurrent external ed
   await chat.settleTurnEnd(2)
 
   // Restart must deliver SOUL_EXTERNAL instead of treating the end-of-turn disk read as the agent's own write.
-  await chat.restartOrca()
+  await chat.restartEpsilonKit()
   const resumed = await chat.sendAndComplete(textMsg('After restart'))
   expect(resumed).toContain('Your SOUL.md was updated')
   expect(resumed).toContain(SOUL_EXTERNAL.trim())

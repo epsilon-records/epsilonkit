@@ -3,19 +3,19 @@ import type { CliInstallStatus } from '../../../../../shared/cli/cli-install-typ
 import { translate } from '@/i18n/i18n'
 import { formatCliUserFacingDetail } from '@/lib/cli/cli-user-facing-detail'
 
-type EnsureOrcaCliAvailableOptions = {
+type EnsureEpsilonKitCliAvailableOptions = {
   onStatusChange?: (status: CliInstallStatus) => void
   registrationPromptDelayMs?: number
 }
 
-export function isOrcaCliAvailableOnPath(status: CliInstallStatus | null | undefined): boolean {
+export function isEpsilonKitCliAvailableOnPath(status: CliInstallStatus | null | undefined): boolean {
   return status?.state === 'installed' && status.pathConfigured === true
 }
 
-export async function ensureOrcaCliAvailableForAgentSkillTerminal({
+export async function ensureEpsilonKitCliAvailableForAgentSkillTerminal({
   onStatusChange,
   registrationPromptDelayMs = 700
-}: EnsureOrcaCliAvailableOptions = {}): Promise<CliInstallStatus | null> {
+}: EnsureEpsilonKitCliAvailableOptions = {}): Promise<CliInstallStatus | null> {
   try {
     const status = await window.api.cli.getInstallStatus()
     onStatusChange?.(status)
@@ -32,7 +32,7 @@ export async function ensureOrcaCliAvailableForAgentSkillTerminal({
 
     if (status.state !== 'installed' || status.pathConfigured === false) {
       // Show app context before macOS can immediately present its native authorization prompt.
-      await showOrcaCliRegistrationPromptToast(registrationPromptDelayMs)
+      await showEpsilonKitCliRegistrationPromptToast(registrationPromptDelayMs)
       const next = await window.api.cli.install()
       onStatusChange?.(next)
       showCliPrerequisiteWarning(next)
@@ -46,23 +46,23 @@ export async function ensureOrcaCliAvailableForAgentSkillTerminal({
         ? formatCliUserFacingDetail(error.message) || error.message
         : translate(
             'auto.lib.agent.skill.cli.prerequisite.8d6eedf97e',
-            'Failed to register the Orca CLI in PATH.'
+            'Failed to register the EpsilonKit CLI in PATH.'
           )
     )
     return null
   }
 }
 
-async function showOrcaCliRegistrationPromptToast(delayMs = 700): Promise<void> {
+async function showEpsilonKitCliRegistrationPromptToast(delayMs = 700): Promise<void> {
   toast.message(
     translate(
       'auto.lib.agentSkillCliPrerequisite.registrationToastTitle',
-      'Orca needs to register its CLI on PATH.'
+      'EpsilonKit needs to register its CLI on PATH.'
     ),
     {
       description: translate(
         'auto.lib.agentSkillCliPrerequisite.registrationToastDescription',
-        'Approve the system prompt so skill setup can use the Orca CLI command.'
+        'Approve the system prompt so skill setup can use the EpsilonKit CLI command.'
       )
     }
   )
@@ -81,14 +81,14 @@ function showCliPrerequisiteWarning(status: CliInstallStatus): void {
     toast.warning(
       translate(
         'auto.lib.agent.skill.cli.prerequisite.2db0bd7515',
-        'Orca CLI registration is unavailable'
+        'EpsilonKit CLI registration is unavailable'
       ),
       {
         description:
           formatCliUserFacingDetail(status.detail) ||
           translate(
             'auto.lib.agent.skill.cli.prerequisite.15cbedc3e3',
-            'Install the Orca CLI before running agent skill setup.'
+            'Install the EpsilonKit CLI before running agent skill setup.'
           )
       }
     )
@@ -99,14 +99,14 @@ function showCliPrerequisiteWarning(status: CliInstallStatus): void {
     toast.warning(
       translate(
         'auto.lib.agent.skill.cli.prerequisite.e99d7dc36f',
-        'Orca CLI registration needs attention'
+        'EpsilonKit CLI registration needs attention'
       ),
       {
         description:
           formatCliUserFacingDetail(status.detail) ||
           translate(
             'auto.lib.agent.skill.cli.prerequisite.15cbedc3e3',
-            'Install the Orca CLI before running agent skill setup.'
+            'Install the EpsilonKit CLI before running agent skill setup.'
           )
       }
     )
@@ -117,7 +117,7 @@ function showCliPrerequisiteWarning(status: CliInstallStatus): void {
     toast.warning(
       translate(
         'auto.lib.agent.skill.cli.prerequisite.windowsPathUnknown',
-        'Orca could not check your Windows user PATH'
+        'EpsilonKit could not check your Windows user PATH'
       ),
       {
         description:
@@ -132,18 +132,18 @@ function showCliPrerequisiteWarning(status: CliInstallStatus): void {
   }
 
   if (status.pathConfigured === false) {
-    // Installer shells must resolve the Orca CLI for agent skill affordances to work.
+    // Installer shells must resolve the EpsilonKit CLI for agent skill affordances to work.
     toast.warning(
       translate(
         'auto.lib.agent.skill.cli.prerequisite.79371593b0',
-        'Orca CLI is not visible on PATH yet'
+        'EpsilonKit CLI is not visible on PATH yet'
       ),
       {
         description:
           formatCliUserFacingDetail(status.detail) ||
           translate(
             'auto.lib.agent.skill.cli.prerequisite.0f116999f1',
-            'Restart your shell or add the Orca CLI directory to PATH before setup.'
+            'Restart your shell or add the EpsilonKit CLI directory to PATH before setup.'
           )
       }
     )

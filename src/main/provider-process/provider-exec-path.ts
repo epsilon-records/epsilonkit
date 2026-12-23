@@ -8,18 +8,18 @@ export function resolveProviderExecPath(platform: NodeJS.Platform = process.plat
       app.getAppPath(),
       'native/provider-exec/.build',
       `${platform}-${process.arch}`,
-      'orca-provider-exec'
+      'epsilonkit-provider-exec'
     )
   }
   if (process.resourcesPath) {
     return platform === 'darwin'
-      ? join(process.resourcesPath, '..', 'MacOS', 'orca-provider-exec')
+      ? join(process.resourcesPath, '..', 'MacOS', 'epsilonkit-provider-exec')
       : packagedLinuxProviderExecPath()
   }
-  return join(app.getAppPath(), 'bin', 'orca-provider-exec')
+  return join(app.getAppPath(), 'bin', 'epsilonkit-provider-exec')
 }
 
 /** Needs no AppEnvironment, so it also works during preflight in a packaged Linux build. */
 export function packagedLinuxProviderExecPath(): string {
-  return join(process.resourcesPath, 'bin', 'orca-provider-exec')
+  return join(process.resourcesPath, 'bin', 'epsilonkit-provider-exec')
 }

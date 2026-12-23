@@ -18,8 +18,9 @@ describe('verifyPackagedRustTerminalHostBoots', () => {
   })
 
   it('passes when the packaged binary prints a valid version banner', () => {
-    resourcesDir = mkdtempSync(join(tmpdir(), 'orca-rust-host-verify-'))
-    const binName = process.platform === 'win32' ? 'orca-terminal-host.exe' : 'orca-terminal-host'
+    resourcesDir = mkdtempSync(join(tmpdir(), 'epsilonkit-rust-host-verify-'))
+    const binName =
+      process.platform === 'win32' ? 'epsilonkit-terminal-host.exe' : 'epsilonkit-terminal-host'
     const binPath = join(resourcesDir, 'bin', binName)
     mkdirSync(join(resourcesDir, 'bin'), { recursive: true })
     writeFileSync(binPath, 'stub')
@@ -31,14 +32,14 @@ describe('verifyPackagedRustTerminalHostBoots', () => {
       required: true,
       run: (cmd, args) => {
         calls.push([cmd, ...args])
-        return { status: 0, stdout: 'orca-terminal-host 0.1.0\n', stderr: '' }
+        return { status: 0, stdout: 'epsilonkit-terminal-host 0.1.0\n', stderr: '' }
       }
     })
     expect(calls).toEqual([[binPath, '--version']])
   })
 
   it('throws when the packaged binary is missing or exits with bad output', () => {
-    resourcesDir = mkdtempSync(join(tmpdir(), 'orca-rust-host-verify-'))
+    resourcesDir = mkdtempSync(join(tmpdir(), 'epsilonkit-rust-host-verify-'))
     expect(() =>
       verifyPackagedRustTerminalHostBoots(resourcesDir, {
         platform: process.platform,
@@ -47,7 +48,8 @@ describe('verifyPackagedRustTerminalHostBoots', () => {
       })
     ).toThrow(/missing packaged binary/)
 
-    const binName = process.platform === 'win32' ? 'orca-terminal-host.exe' : 'orca-terminal-host'
+    const binName =
+      process.platform === 'win32' ? 'epsilonkit-terminal-host.exe' : 'epsilonkit-terminal-host'
     mkdirSync(join(resourcesDir, 'bin'), { recursive: true })
     writeFileSync(join(resourcesDir, 'bin', binName), 'stub')
 
@@ -71,9 +73,10 @@ describe('verifyPackagedRustTerminalHostBoots', () => {
   })
 
   it('skips foreign targets when optional and throws when required', () => {
-    resourcesDir = mkdtempSync(join(tmpdir(), 'orca-rust-host-verify-'))
+    resourcesDir = mkdtempSync(join(tmpdir(), 'epsilonkit-rust-host-verify-'))
     const foreignPlatform = process.platform === 'win32' ? 'linux' : 'win32'
-    const binName = foreignPlatform === 'win32' ? 'orca-terminal-host.exe' : 'orca-terminal-host'
+    const binName =
+      foreignPlatform === 'win32' ? 'epsilonkit-terminal-host.exe' : 'epsilonkit-terminal-host'
     mkdirSync(join(resourcesDir, 'bin'), { recursive: true })
     writeFileSync(join(resourcesDir, 'bin', binName), 'stub')
 
@@ -95,9 +98,9 @@ describe('verifyPackagedRustTerminalHostBoots', () => {
   })
 
   it('treats darwin target as foreign on a non-darwin host even when arch matches', () => {
-    resourcesDir = mkdtempSync(join(tmpdir(), 'orca-rust-host-verify-'))
+    resourcesDir = mkdtempSync(join(tmpdir(), 'epsilonkit-rust-host-verify-'))
     mkdirSync(join(resourcesDir, 'bin'), { recursive: true })
-    writeFileSync(join(resourcesDir, 'bin', 'orca-terminal-host'), 'stub')
+    writeFileSync(join(resourcesDir, 'bin', 'epsilonkit-terminal-host'), 'stub')
 
     let invoked = false
     expect(() =>
@@ -109,7 +112,7 @@ describe('verifyPackagedRustTerminalHostBoots', () => {
         required: false,
         run: () => {
           invoked = true
-          return { status: 0, stdout: 'orca-terminal-host 0.1.0\n', stderr: '' }
+          return { status: 0, stdout: 'epsilonkit-terminal-host 0.1.0\n', stderr: '' }
         }
       })
     ).not.toThrow()

@@ -69,7 +69,7 @@ jobs:
         /src/shared/archives/
         /src/shared/filesystem/
         /src/shared/node-runtime/
-        /src/shared/remote-runtime/orcad-distribution/
+        /src/shared/remote-runtime/ekid-distribution/
     strategy:
       # One red shard already fails the PR; scheduled compatibility runs keep every failure.
       fail-fast: ${{ github.event_name == 'pull_request' }}
@@ -179,7 +179,7 @@ jobs:
       - name: Test shard
         env:
           VERIFIED_TRANSFORMS: ${{ steps.shared-transforms.outputs.path }}
-          NODE_COMPILE_CACHE: ${{ runner.temp }}/orca-node-compile-cache-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.node }}-${{ matrix.shard.index }}
+          NODE_COMPILE_CACHE: ${{ runner.temp }}/epsilonkit-node-compile-cache-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.node }}-${{ matrix.shard.index }}
           ORCA_BALANCE_UNIT_SHARDS: '1'
           ORCA_BACKGROUND_LAUNCH: '1'
           ORCA_UNIT_PHASE_REPORT: ${{ inputs.phase_diagnostics && 'ci-shards/unit-phases.json' || '' }}
@@ -188,7 +188,7 @@ jobs:
           export ORCA_SHARD_SOURCE_SHA
           # A miss or failed verification still gets fresh job-local reuse.
           if [ "${{ inputs.module_cache == 'job' || inputs.module_cache == 'shared' }}" = true ]; then
-            ORCA_UNIT_MODULE_CACHE_PATH="${VERIFIED_TRANSFORMS:-$(mktemp -d "$RUNNER_TEMP/orca-vitest.XXXXXXXX")}"
+            ORCA_UNIT_MODULE_CACHE_PATH="${VERIFIED_TRANSFORMS:-$(mktemp -d "$RUNNER_TEMP/epsilonkit-vitest.XXXXXXXX")}"
             export ORCA_UNIT_MODULE_CACHE_PATH
           fi
           node config/scripts/test-runtime/execution-policy/run-vitest.mjs run --config config/vitest.config.ts \

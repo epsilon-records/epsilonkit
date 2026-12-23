@@ -1,8 +1,8 @@
 import { expect, it } from 'vitest'
-import { OrcaRuntimeService } from '../../orca-runtime'
+import { EpsilonKitRuntimeService } from '../../epsilonkit-runtime'
 
 async function pinnedRuntime() {
-  const runtime = new OrcaRuntimeService()
+  const runtime = new EpsilonKitRuntimeService()
   let size = { cols: 120, rows: 40 }
   const refused = new Set<number>()
   runtime.setPtyController({

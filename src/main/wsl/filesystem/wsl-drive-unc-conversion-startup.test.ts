@@ -19,14 +19,14 @@ const drive = vi.hoisted(() => {
 const RECORD = 'C:\\src\\app\\.git\\worktrees\\wt\\gitdir'
 const WORKTREE = 'C:\\src\\wt\\.git'
 
-vi.mock('../../orca-profiles/project-transfer/profile-project-domain-state', () => ({
+vi.mock('../../epsilonkit-profiles/project-transfer/profile-project-domain-state', () => ({
   readProfileProjectTransferState: () => ({ revision: 1, documents: [], state: {} }),
   writeProfileProjectDomainChanges: () => {
     // What the record holds at the commit: the conversion's commit point comes first.
     drive.atCommit.push(drive.files.get('C:\\src\\app\\.git\\worktrees\\wt\\gitdir') ?? '')
   }
 }))
-vi.mock('../../orca-profiles/project-transfer/profile-project-domain-changes', () => ({
+vi.mock('../../epsilonkit-profiles/project-transfer/profile-project-domain-changes', () => ({
   prepareProfileProjectDomainChanges: () => ({ replacements: [{}] })
 }))
 vi.mock('./wsl-drive-unc-state-rewrite', () => ({
@@ -167,7 +167,7 @@ describe("a D1c conversion's worktree links at startup", () => {
     drive.files.delete(WORKTREE)
     await run()
     expect(linksDone()).toBe(true)
-    // Later, `git worktree repair` in WSL brings the old link back: Orca never rewrites it now.
+    // Later, `git worktree repair` in WSL brings the old link back: EpsilonKit never rewrites it now.
     drive.files.set(WORKTREE, `gitdir: ${WORKTREE_FROM}\n`)
     await run()
     expect(drive.files.get(RECORD)).toBe(`${RECORD_FROM}\n`)
@@ -192,7 +192,7 @@ describe("a D1c conversion's worktree links at startup", () => {
     drive.files.set(WORKTREE, 'gitdir: /mnt/c/elsewhere/.git/worktrees/wt\n')
     await run()
     expect(linksDone()).toBe(false)
-    // A WSL `git worktree repair` brings A's old link back; Orca must not touch A now.
+    // A WSL `git worktree repair` brings A's old link back; EpsilonKit must not touch A now.
     drive.files.set(WORKTREE, `gitdir: ${WORKTREE_FROM}\n`)
     await run()
     expect(drive.files.get(RECORD)).toBe(`${RECORD_FROM}\n`)

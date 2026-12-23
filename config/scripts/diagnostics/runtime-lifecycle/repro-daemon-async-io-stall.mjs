@@ -15,7 +15,7 @@ if (process.platform === 'win32' || process.env.UV_THREADPOOL_SIZE !== '1') {
   )
 }
 
-const dir = mkdtempSync(join(tmpdir(), 'orca-async-io-repro-'))
+const dir = mkdtempSync(join(tmpdir(), 'epsilonkit-async-io-repro-'))
 const fifo = join(dir, 'blocked-open')
 let terminal
 let healthTerminal

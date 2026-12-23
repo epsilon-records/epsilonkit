@@ -123,7 +123,7 @@ export function LanguagePackDiscoverySummary({
         ) : (
           t(
             'languages.offerSentence',
-            'Orca is available in {{language}} as a community translation.',
+            'EpsilonKit is available in {{language}} as a community translation.',
             {
               language: offerLanguage
             }

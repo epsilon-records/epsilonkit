@@ -13,7 +13,7 @@ import { hasBotFolderPreference, subscribeBotFolders } from './bot-folder-prefer
 import { SidebarBotsEmptySection } from './SidebarBotsEmptySection'
 
 // Set while this profile lists anything in Bots, so a later launch loads the full section at once.
-const LISTED_HINT_KEY = 'orca.bots.sidebarListed.v1'
+const LISTED_HINT_KEY = 'epsilonkit.bots.sidebarListed.v1'
 
 function readListedHint(): boolean {
   try {

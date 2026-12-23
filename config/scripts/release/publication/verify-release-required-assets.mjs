@@ -25,24 +25,24 @@ export function getRequiredReleaseAssetNames(tag) {
     WINDOWS_X64_BRIDGE_MANIFEST_ASSET,
     WINDOWS_ARM64_MANIFEST_ASSET,
     WINDOWS_ARM64_BRIDGE_MANIFEST_ASSET,
-    'orca-linux.AppImage',
-    'orca-linux-arm64.AppImage',
-    `orca-ide_${version}_amd64.deb`,
-    `orca-ide_${version}_arm64.deb`,
-    `orca-ide-${version}.x86_64.rpm`,
-    `orca-ide-${version}.aarch64.rpm`,
-    'orca-windows-setup.exe',
-    'orca-windows-setup.exe.blockmap',
-    'orca-windows-setup-arm64.exe',
-    'orca-windows-setup-arm64.exe.blockmap',
-    `Orca-${version}-mac.zip`,
-    `Orca-${version}-mac.zip.blockmap`,
-    `Orca-${version}-arm64-mac.zip`,
-    `Orca-${version}-arm64-mac.zip.blockmap`,
-    'orca-macos-x64.dmg',
-    'orca-macos-x64.dmg.blockmap',
-    'orca-macos-arm64.dmg',
-    'orca-macos-arm64.dmg.blockmap'
+    'epsilonkit-linux.AppImage',
+    'epsilonkit-linux-arm64.AppImage',
+    `epsilonkit-ide_${version}_amd64.deb`,
+    `epsilonkit-ide_${version}_arm64.deb`,
+    `epsilonkit-ide-${version}.x86_64.rpm`,
+    `epsilonkit-ide-${version}.aarch64.rpm`,
+    'epsilonkit-windows-setup.exe',
+    'epsilonkit-windows-setup.exe.blockmap',
+    'epsilonkit-windows-setup-arm64.exe',
+    'epsilonkit-windows-setup-arm64.exe.blockmap',
+    `EpsilonKit-${version}-mac.zip`,
+    `EpsilonKit-${version}-mac.zip.blockmap`,
+    `EpsilonKit-${version}-arm64-mac.zip`,
+    `EpsilonKit-${version}-arm64-mac.zip.blockmap`,
+    'epsilonkit-macos-x64.dmg',
+    'epsilonkit-macos-x64.dmg.blockmap',
+    'epsilonkit-macos-arm64.dmg',
+    'epsilonkit-macos-arm64.dmg.blockmap'
   ]
 }
 
@@ -272,7 +272,7 @@ async function main() {
   if (!token) {
     throw new Error('GH_TOKEN or GITHUB_TOKEN must be set')
   }
-  const repo = process.env.GITHUB_REPOSITORY || 'stablyai/orca'
+  const repo = process.env.GITHUB_REPOSITORY || 'stablyai/epsilonkit'
   const requireFreshWindowsArm64 =
     requireFreshFlag || process.env.REQUIRE_FRESH_WINDOWS_ARM64 === 'true'
   const result = await verifyRequiredReleaseAssets({

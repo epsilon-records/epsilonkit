@@ -16,13 +16,13 @@ import { LARK_COMMAND_SPECS } from '../specs/lark'
 
 const UPLOAD_UUID = '0b0f1c2d-3e4f-4a5b-8c6d-7e8f9a0b1c2d'
 
-describe('orca lark CLI registration', () => {
+describe('epsilonkit lark CLI registration', () => {
   afterEach(() => {
     vi.unstubAllEnvs()
     vi.restoreAllMocks()
   })
 
-  it('registers orca lark specs without check and refuses cross-app refs before RPC', async () => {
+  it('registers epsilonkit lark specs without check and refuses cross-app refs before RPC', async () => {
     expect(LARK_COMMAND_SPECS.map((s) => s.path.join(' '))).toEqual([
       'lark find',
       'lark read',
@@ -54,7 +54,7 @@ describe('orca lark CLI registration', () => {
     expect(call).not.toHaveBeenCalled()
   })
 
-  it('copies a >1 MB attachment-store download intact on orca lark read --download', async () => {
+  it('copies a >1 MB attachment-store download intact on epsilonkit lark read --download', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'lark-cli-dl-'))
     const storeUploadDir = join(dir, AGENT_SESSION_ATTACHMENTS_DIR_NAME, UPLOAD_UUID)
     mkdirSync(storeUploadDir, { recursive: true })
@@ -180,7 +180,7 @@ describe('orca lark CLI registration', () => {
           })
         ).rejects.toMatchObject({
           code: 'invalid_argument',
-          message: expect.stringContaining('outside the Orca attachment store')
+          message: expect.stringContaining('outside the EpsilonKit attachment store')
         })
         expect(existsSync(outPath)).toBe(false)
       }
@@ -225,7 +225,7 @@ describe('orca lark CLI registration', () => {
           })
         ).rejects.toMatchObject({
           code: 'invalid_argument',
-          message: expect.stringContaining('outside the Orca attachment store')
+          message: expect.stringContaining('outside the EpsilonKit attachment store')
         })
         expect(existsSync(outPath)).toBe(false)
       } finally {
@@ -234,7 +234,7 @@ describe('orca lark CLI registration', () => {
     }
   )
 
-  it('refuses orca lark read --download before RPC when the CLI targets a remote host', async () => {
+  it('refuses epsilonkit lark read --download before RPC when the CLI targets a remote host', async () => {
     vi.stubEnv('ORCA_AGENT_SESSION_ID', 'session-1')
     const call = vi.fn()
     await expect(
@@ -250,7 +250,7 @@ describe('orca lark CLI registration', () => {
       })
     ).rejects.toMatchObject({
       code: 'invalid_environment',
-      message: expect.stringContaining('machine running the Orca host')
+      message: expect.stringContaining('machine running the EpsilonKit host')
     })
     expect(call).not.toHaveBeenCalled()
   })

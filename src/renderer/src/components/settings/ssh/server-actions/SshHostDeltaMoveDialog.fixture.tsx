@@ -15,11 +15,11 @@ const target: SshTarget = {
 export const previewFailed = defineFixture({
   setup: () => {
     Object.assign(window.api.runtimeEnvironments, {
-      managedOrcad: { previewDeltaMove: () => Promise.reject(hostSocketError('preview')) }
+      managedEkid: { previewDeltaMove: () => Promise.reject(hostSocketError('preview')) }
     })
   },
   render: () => {
-    const api = window.api.runtimeEnvironments.managedOrcad
+    const api = window.api.runtimeEnvironments.managedEkid
     return api ? (
       <div className="h-[360px] bg-background">
         <SshHostDeltaMoveDialog

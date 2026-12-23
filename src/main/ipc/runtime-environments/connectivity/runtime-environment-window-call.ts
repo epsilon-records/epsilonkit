@@ -12,11 +12,11 @@ import {
   callRuntimeEnvironment
 } from '../requests/runtime-environment-transport-routing'
 import { rendererOrchestrationEnvelope } from '../connections/runtime-environment-shared-control-envelope'
-import { withWslOrcadAccountEnv } from '../../../wsl/orcad/wsl-orcad-account-env'
+import { withWslEkidAccountEnv } from '../../../wsl/ekid/wsl-ekid-account-env'
 import {
-  observeWslOrcadHostResponse,
-  wslOrcadHostSupports
-} from '../../../wsl/orcad/wsl-orcad-host-environments'
+  observeWslEkidHostResponse,
+  wslEkidHostSupports
+} from '../../../wsl/ekid/wsl-ekid-host-environments'
 import type { RemoteServerPolicySettingsReader } from '../../../updater/releases/remote-server-release-policy'
 import {
   BOT_SLACK_SET_UP_APP_FOR_ACCOUNT_METHOD,
@@ -98,12 +98,12 @@ export async function callFromWindow(
     callParams
   )
   // Every renderer request to a paired host passes this account environment boundary.
-  const accounts = await withWslOrcadAccountEnv({
+  const accounts = await withWslEkidAccountEnv({
     environmentId: environment.id,
     method: args.method,
     params: callParams,
     hostSupports: (capability) =>
-      wslOrcadHostSupports(environment.id, capability, () =>
+      wslEkidHostSupports(environment.id, capability, () =>
         callRuntimeEnvironment(
           getUserDataPath(),
           environment.id,
@@ -154,7 +154,7 @@ export async function callFromWindow(
     }
     throw error
   }
-  observeWslOrcadHostResponse(environment.id, args.method, response)
+  observeWslEkidHostResponse(environment.id, args.method, response)
   recordAnswer?.(environment, args.method, response)
   return isRuntimeEnvironmentManuallyDisconnected(environment.id)
     ? manuallyDisconnectedResponse(environment)

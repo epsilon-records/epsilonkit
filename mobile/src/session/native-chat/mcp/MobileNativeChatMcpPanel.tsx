@@ -45,8 +45,8 @@ export type MobileNativeChatMcpPanelProps = AgentSessionMcpPanelState & {
   onManage?: (() => void) | null
   /** The chat's agent, as the header names it. */
   agentLabel: string
-  /** Opens Orca's own sign-in to a server it signs in to itself. */
-  signInWithOrca?: (server: AgentSessionMcpServer) => void
+  /** Opens EpsilonKit's own sign-in to a server it signs in to itself. */
+  signInWithEpsilonKit?: (server: AgentSessionMcpServer) => void
   /** The server list's cap, so the tray and composer stay on screen above the keyboard. */
   listMaxHeight: number
 }
@@ -145,7 +145,7 @@ function McpServerList(props: MobileNativeChatMcpPanelProps & { t: Translate }) 
   const styles = useThemedStyles(stylesSheet)
   const { servers, t } = props
   const groups = groupAgentSessionMcpServers(servers)
-  const withOrca = groups.some((group) => group.source === ORCA_MCP_SOURCE)
+  const withEpsilonKit = groups.some((group) => group.source === ORCA_MCP_SOURCE)
   return (
     <ScrollView
       style={[styles.list, { maxHeight: props.listMaxHeight }]}
@@ -155,8 +155,8 @@ function McpServerList(props: MobileNativeChatMcpPanelProps & { t: Translate }) 
     >
       {groups.map((group) => (
         <View key={group.source ?? ''}>
-          {/* Servers the agent reports no source for are its own; under Orca's, say whose. */}
-          {group.source === null && !withOrca ? null : (
+          {/* Servers the agent reports no source for are its own; under EpsilonKit's, say whose. */}
+          {group.source === null && !withEpsilonKit ? null : (
             <Text style={[trayStripStyles.groupLabel, styles.groupLabel]}>
               {group.source === null ? props.agentLabel : mobileMcpSourceLabel(group.source, t)}
             </Text>
@@ -175,7 +175,7 @@ function McpHostUpdateNotice({ t }: { t: Translate }) {
   const target = useHostUpdateNoticeTarget()
   return (
     <Notice
-      text={t('chat.mcp.needsNewerOrca', 'Update Orca on {{host}} to manage MCP servers here.', {
+      text={t('chat.mcp.needsNewerEpsilonKit', 'Update EpsilonKit on {{host}} to manage MCP servers here.', {
         host: target.name
       })}
       action={
@@ -206,16 +206,16 @@ function McpServerRow({
   dismissSignIn,
   openUrl,
   result,
-  signInWithOrca,
+  signInWithEpsilonKit,
   t
 }: MobileNativeChatMcpPanelProps & { server: AgentSessionMcpServer; t: Translate }) {
   const styles = useThemedStyles(stylesSheet)
   const mine = pending !== null && pending.server === server.name ? pending : null
   const signingIn = signIn?.server === server.name ? signIn : null
   const busy = pending !== null
-  const withOrca = server.orca?.signsIn ? signInWithOrca : undefined
+  const withEpsilonKit = server.orca?.signsIn ? signInWithEpsilonKit : undefined
   const action =
-    signingIn === null && (server.canSignIn || withOrca) && server.status === 'needs-auth'
+    signingIn === null && (server.canSignIn || withEpsilonKit) && server.status === 'needs-auth'
       ? ({ action: 'signIn', server: server.name } as const)
       : server.canReconnect && agentSessionMcpShownStatus(server) === 'failed'
         ? ({ action: 'reconnect', server: server.name } as const)
@@ -293,11 +293,11 @@ function McpServerRow({
                 busy={mine?.action === action.action}
                 disabled={busy}
                 onPress={() =>
-                  withOrca && action.action === 'signIn' ? withOrca(server) : run(action)
+                  withEpsilonKit && action.action === 'signIn' ? withEpsilonKit(server) : run(action)
                 }
               />
             ) : null}
-            {server.canToggle && server.orcaChange !== 'removed' ? (
+            {server.canToggle && server.epsilonkitChange !== 'removed' ? (
               <MobileSwitch
                 value={enabled}
                 disabled={busy}

@@ -41,7 +41,7 @@ export function subtractExternalWorktreeInboxPaths(
   return existing.filter((path) => !removed.has(normalizeExternalWorktreeInboxPath(path)))
 }
 
-/** Importing a checkout removed from Orca brings it back; only paths this update newly imports. */
+/** Importing a checkout removed from EpsilonKit brings it back; only paths this update newly imports. */
 export function forgottenPathsReleasedByImport(
   repo: Pick<Repo, 'forgottenWorktreePaths' | 'importedExternalWorktreePaths'>,
   updates: Pick<Repo, 'importedExternalWorktreePaths' | 'forgottenWorktreePaths'>
@@ -132,14 +132,14 @@ function isUserFacingExternalWorktree(worktree: DetectedWorktree): boolean {
   // Agent plumbing stays outside discovery even when its separate visibility policy shows it.
   return (
     !worktree.selectedCheckout &&
-    worktree.ownership !== 'orca-managed' &&
+    worktree.ownership !== 'epsilonkit-managed' &&
     worktree.ownership !== 'agent-scratch'
   )
 }
 
 // Keep per-path recovery available when either visibility policy is off.
 function isImportableExternalWorktree(worktree: DetectedWorktree): boolean {
-  return !worktree.selectedCheckout && worktree.ownership !== 'orca-managed'
+  return !worktree.selectedCheckout && worktree.ownership !== 'epsilonkit-managed'
 }
 
 export function getHiddenImportableExternalWorktrees(
@@ -153,7 +153,7 @@ export function getHiddenImportableExternalWorktrees(
   )
 }
 
-export function getVisibleNonOrcaWorktrees(
+export function getVisibleNonEpsilonKitWorktrees(
   detected: DetectedWorktreeListResult | undefined
 ): DetectedWorktree[] {
   if (detected?.authoritative !== true) {
@@ -161,7 +161,7 @@ export function getVisibleNonOrcaWorktrees(
   }
   return detected.worktrees.filter(
     (worktree) =>
-      worktree.visible && !worktree.selectedCheckout && worktree.ownership !== 'orca-managed'
+      worktree.visible && !worktree.selectedCheckout && worktree.ownership !== 'epsilonkit-managed'
   )
 }
 

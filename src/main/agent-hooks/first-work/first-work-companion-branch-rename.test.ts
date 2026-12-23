@@ -36,8 +36,8 @@ function git(cwd: string, ...args: string[]): string {
 async function initRepo(repoPath: string): Promise<void> {
   await fs.mkdir(repoPath, { recursive: true })
   git(repoPath, 'init', '-b', 'main')
-  git(repoPath, 'config', 'user.email', 'test@orca.local')
-  git(repoPath, 'config', 'user.name', 'Orca Test')
+  git(repoPath, 'config', 'user.email', 'test@epsilonkit.local')
+  git(repoPath, 'config', 'user.name', 'EpsilonKit Test')
   git(repoPath, 'commit', '--allow-empty', '-m', 'init')
 }
 
@@ -50,7 +50,7 @@ async function createTaskFolder(
   remoteBasedNames: string[] = [],
   remoteBase = 'main'
 ) {
-  const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'orca-first-work-')))
+  const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'epsilonkit-first-work-')))
   tempDirs.push(root)
   const names = ['repo-a', ...companionNames]
   await Promise.all(names.map((name) => initRepo(path.join(root, name))))
@@ -90,7 +90,7 @@ async function createTaskFolder(
     getAgentEnvResolvers: () => undefined,
     getGenerationRuntime: () => ({ kind: 'host' }),
     getCurrentDisplayName: () => undefined,
-    canRenameOrcaCreatedBranch: () => true,
+    canRenameEpsilonKitCreatedBranch: () => true,
     setDisplayName: () => {},
     setRenameError: () => {},
     resolveWorktreeIdForTab: () => undefined,

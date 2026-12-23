@@ -25,7 +25,7 @@ function speechNodeModulesDirCandidates(): string[] {
     return [join(resourcesPath, 'node_modules')]
   }
   if (getAppEnvironment().isPackaged()) {
-    // orcad: only the installed app's copy, which `orca serve` names.
+    // ekid: only the installed app's copy, which `eki serve` names.
     const handed = process.env[SPEECH_RECOGNIZER_DIR_ENV]
     return handed ? [handed] : []
   }

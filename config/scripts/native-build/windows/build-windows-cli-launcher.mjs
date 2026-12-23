@@ -13,13 +13,16 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const repoRoot = resolve(import.meta.dirname, '../../../..')
   const crateRoot = join(repoRoot, 'native', 'windows-cli-launcher')
   const iconPath = join(repoRoot, 'resources', 'build', 'icon.ico')
-  const output = readArg('--output') ?? join(crateRoot, '.build', 'orca.exe')
-  for (const binName of ['orca', 'orca-administrator-restart']) {
+  const output = readArg('--output') ?? join(crateRoot, '.build', 'eki.exe')
+  for (const binName of ['epsilonkit', 'epsilonkit-administrator-restart']) {
     compileWindowsRustExecutable({
       repoRoot,
       crateRoot,
       binName,
-      label: binName === 'orca' ? 'Windows CLI launcher' : 'Windows administrator restart launcher',
+      label:
+        binName === 'epsilonkit'
+          ? 'Windows CLI launcher'
+          : 'Windows administrator restart launcher',
       fingerprintInputs: [
         join(crateRoot, 'src', 'administrator_status.rs'),
         join(crateRoot, 'src', 'administrator_restart.rs'),
@@ -29,11 +32,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       ],
       arch: readArg('--arch'),
       installTarget: process.argv.includes('--install-target'),
-      outputPath: binName === 'orca' ? output : join(dirname(output), `${binName}.exe`),
+      outputPath: binName === 'epsilonkit' ? output : join(dirname(output), `${binName}.exe`),
       buildEnv: (version) => ({
         ORCA_LAUNCHER_VERSION: version,
         ORCA_LAUNCHER_ICON: iconPath,
-        ORCA_LAUNCHER_FILENAME: binName === 'orca' ? 'epsilonkit.exe' : `${binName}.exe`
+        ORCA_LAUNCHER_FILENAME: binName === 'epsilonkit' ? 'epsilonkit.exe' : `${binName}.exe`
       })
     })
   }

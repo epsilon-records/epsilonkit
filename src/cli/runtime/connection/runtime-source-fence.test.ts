@@ -11,7 +11,7 @@ import { getPlatformUserDataPath } from '../profile/metadata'
 const windowsStamp = {
   sourceId: 'install-win',
   incarnation: 'runtime-win',
-  profilePath: 'C:\\Users\\u\\AppData\\Roaming\\orca'
+  profilePath: 'C:\\Users\\u\\AppData\\Roaming\\epsilonkit'
 }
 
 function paneEnv(): Record<string, string | undefined> {
@@ -47,7 +47,7 @@ it('drops a Windows pane handle in a guest CLI so callers infer from cwd', () =>
   expect(env.ORCA_TERMINAL_HANDLE).toBeUndefined()
   // A Codex caller must not be told its env policy removed the handle.
   vi.stubEnv('CODEX_THREAD_ID', 'thread-1')
-  expect(() => throwNoActiveSenderTerminal()).toThrow(/opened by a different Orca/)
+  expect(() => throwNoActiveSenderTerminal()).toThrow(/opened by a different EpsilonKit/)
   vi.unstubAllEnvs()
 })
 
