@@ -70,7 +70,7 @@ export const pickedPalette = defineFixture({
 export const pickedPluginLight = defineFixture({
   width: 1036,
   setup: seedWithoutGhostty,
-  interact: pickLook('plugin:stablyai.orca-github-vscode-theme/github-light-default'),
+  interact: pickLook('plugin:stablyai.epsilonkit-github-vscode-theme/github-light-default'),
   render: () => <ThemeStepHarness initialTheme="light" />
 })
 

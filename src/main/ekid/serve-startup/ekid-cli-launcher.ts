@@ -49,7 +49,8 @@ export async function prepareEkidCliLauncher(): Promise<void> {
   )
   await mkdir(binDir, { recursive: true })
   // Older clients type the Linux desktop `eki claude-teams` into server terminals.
-  const names = process.platform === 'linux' ? ['epsilonkit', 'epsilonkit-ide'] : ['epsilonkit']
+  const names =
+    process.platform === 'linux' ? ['eki', 'epsilonkit', 'epsilonkit-ide'] : ['epsilonkit']
   for (const name of names) {
     const path = join(binDir, name)
     const current = await readFile(path, 'utf8').catch(() => null)

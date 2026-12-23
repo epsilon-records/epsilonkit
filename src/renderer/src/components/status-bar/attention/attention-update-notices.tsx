@@ -36,7 +36,7 @@ export function appUpdateNotice(
   if (status.state === 'error' && status.messageCode === 'releaseNotReady') {
     return null
   }
-  const name = t('statusBar.attention.orca', 'EpsilonKit')
+  const name = t('statusBar.attention.epsilonkit', 'EpsilonKit')
   if (status.state === 'downloading') {
     const pct = Math.max(0, Math.min(100, Math.round(status.percent)))
     return {

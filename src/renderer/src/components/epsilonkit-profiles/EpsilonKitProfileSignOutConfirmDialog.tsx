@@ -53,11 +53,14 @@ export function EpsilonKitProfileSignOutConfirmDialog({
       >
         <DialogHeader>
           <DialogTitle>
-            {t('auto.components.orca.profiles.signout.confirm.title', 'Sign out of EpsilonKit?')}
+            {t(
+              'auto.components.epsilonkit.profiles.signout.confirm.title',
+              'Sign out of EpsilonKit?'
+            )}
           </DialogTitle>
           <DialogDescription>
             {t(
-              'auto.components.orca.profiles.signout.confirm.description',
+              'auto.components.epsilonkit.profiles.signout.confirm.description',
               "Artifacts and EpsilonKit Relay will be unavailable until you sign in again. Your local projects and worktrees won't be affected."
             )}
           </DialogDescription>
@@ -70,11 +73,11 @@ export function EpsilonKitProfileSignOutConfirmDialog({
             onClick={() => onOpenChange(false)}
             disabled={signingOut}
           >
-            {t('auto.components.orca.profiles.signout.confirm.cancel', 'Cancel')}
+            {t('auto.components.epsilonkit.profiles.signout.confirm.cancel', 'Cancel')}
           </Button>
           <Button size="sm" onClick={onConfirm} disabled={signingOut}>
             {signingOut ? <Loader2 className="size-4 animate-spin" /> : null}
-            {t('auto.components.orca.profiles.signout.confirm.action', 'Sign out')}
+            {t('auto.components.epsilonkit.profiles.signout.confirm.action', 'Sign out')}
           </Button>
         </DialogFooter>
       </DialogContent>

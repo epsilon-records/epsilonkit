@@ -10,7 +10,7 @@ const names = ['New bot', 'Ops $HOME `echo X`', '@ops', 'a\\b', "it's"]
 function shArgv(commandLine: string): string[] {
   const out = spawnSync(
     '/bin/sh',
-    ['-c', `epsilonkit() { printf '%s\\n' "$@"; }; ${commandLine}`],
+    ['-c', `eki() { printf '%s\\n' "$@"; }; epsilonkit() { printf '%s\\n' "$@"; }; ${commandLine}`],
     {
       encoding: 'utf8'
     }

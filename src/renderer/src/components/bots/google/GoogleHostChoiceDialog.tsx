@@ -95,7 +95,7 @@ export function GoogleHostChoiceDialog({
           <HostOption
             value="epsilonkit"
             disabled
-            title={t('bots.google.hostChoice.orca', 'EpsilonKit hosted')}
+            title={t('bots.google.hostChoice.epsilonkit', 'EpsilonKit hosted')}
             badge={<Badge variant="comingSoon">{t('bots.google.hostChoice.soon', 'Soon')}</Badge>}
             note={t('bots.google.hostChoice.epsilonkitNote', 'Sign in with Google.')}
           />

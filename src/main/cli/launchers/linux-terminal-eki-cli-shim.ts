@@ -181,6 +181,7 @@ function ensureShimForScript(userDataPath: string, script: string): string | nul
   // Desktop launches advertise `epsilonkit-ide`; inside an AppImage that name is also the Electron binary.
   const aliasPath = join(shimDir, LINUX_CLI_COMMAND_NAME)
   const shims: [string, string][] = [
+    [join(shimDir, 'eki'), ALIAS_SCRIPT],
     [join(shimDir, 'epsilonkit'), script],
     [aliasPath, ALIAS_SCRIPT]
   ]

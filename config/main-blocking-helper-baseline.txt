@@ -16,9 +16,9 @@
 2 src/main/agent-hooks/installation/configuration/crash-nul-filled-hook-config-backup.ts # one-shot hook install/status read; the .bak is read only when a crash NUL-filled the hook config (#53927)
 3 src/main/agent-hooks/installation/configuration/hooks-json-read.ts # readCrashNulFilledHookConfigBackup: the .bak is read only when a crash NUL-filled the hook config (#53927)
 8 src/main/agent-hooks/installation/configuration/hooks-json-write.ts # renameFileWithWindowsRetry replaces bare renameSync (main-sync-fs 6 -> 5)
+2 src/main/agent-hooks/installation/epsilonkit-root-trace.ts # one-shot at process entry, consent builds only: must read EpsilonKit's folders before this process writes into them
 2 src/main/agent-hooks/installation/local-agent-cli-presence.ts
 1 src/main/agent-hooks/installation/managed-agent-hook-controls.ts
-2 src/main/agent-hooks/installation/epsilonkit-root-trace.ts # one-shot at process entry, consent builds only: must read EpsilonKit's folders before this process writes into them
 4 src/main/agent-hooks/installation/scripts/locked-executable-rename.ts # renameFileWithWindowsRetry replaces bare renameSync (main-sync-fs 6 -> 2)
 1 src/main/agent-hooks/installation/scripts/managed-hook-script-refresh.ts
 6 src/main/agent-hooks/installation/scripts/managed-hook-script-write.ts
@@ -83,7 +83,9 @@
 1 src/main/backend/backend-ipc-rows.ts # one-shot catalog Git router registration moved from backend-runtime-host.ts (3 -> 2)
 2 src/main/backend/backend-runtime-host.ts # one-shot backend utility startup via activateBackendRuntime and acquireProfileStateRuntimeAdmission
 2 src/main/backend/backend-wsl-startup.ts # one-shot backend core startup: main's WSL steps (UNC conversion, move recovery), run here when main skips its foundation
-11 src/main/backend/core-runtime-activation.ts
+11 src/main/backend/core-runtime-activation.helper.helper.ts
+1 src/main/backend/core-runtime-activation.helper.ts
+1 src/main/backend/core-runtime-activation.ts
 2 src/main/backend/core-runtime.ts
 1 src/main/bots/bot-access-request-watch.ts
 1 src/main/bots/bot-group-store-tables.ts # indexRemoteAsks at store open (one-shot startup); its SQL is in main-blocking-sqlite-baseline
@@ -215,9 +217,9 @@
 6 src/main/cli/cli-installer.ts
 1 src/main/cli/installation/cli-command-installation.ts
 4 src/main/cli/installation/cli-install-location.ts
+1 src/main/cli/launchers/eki-cli-child-path.ts
 5 src/main/cli/launchers/linux-bare-epsilonkit-dispatcher.ts
 14 src/main/cli/launchers/linux-terminal-eki-cli-shim.ts
-1 src/main/cli/launchers/eki-cli-child-path.ts
 1 src/main/cli/launchers/this-app-eki-cli-launcher.ts # resolves this app's CLI launcher once per data folder per run (the Linux packaged shim check), for the MCP agent-file and terminal entries
 1 src/main/cli/wsl/wsl-cli-installer.ts
 1 src/main/cli/wsl/wsl-cli-registration-reconciliation.ts
@@ -324,8 +326,8 @@
 3 src/main/codex/trust/grants/codex-trust-grant-host.ts
 6 src/main/codex/trust/grants/codex-trust-grant-ledger.ts
 6 src/main/codex/trust/hooks/codex-hook-approval-first-write.ts
-13 src/main/codex/trust/hooks/codex-hook-hash-lookup.ts
 11 src/main/codex/trust/hooks/codex-hook-epsilonkit-approvals.ts
+13 src/main/codex/trust/hooks/codex-hook-hash-lookup.ts
 11 src/main/codex/trust/hooks/codex-hook-trust-cleanup.ts
 3 src/main/codex/trust/hooks/codex-hook-trust-derivation.ts
 4 src/main/codex/trust/hooks/codex-hook-trust-memo.ts
@@ -442,6 +444,71 @@
 1 src/main/droid/droid-session-compaction.ts # one-shot per /compact: spawnManagedProviderProcess (sync existsSync runs only on ENOENT spawn failure)
 6 src/main/droid/hook-service.ts
 9 src/main/dsh/hook-service.ts
+3 src/main/ekid/account-launch/ekid-account-services.ts
+2 src/main/ekid/account-launch/ekid-codex-account-homes.ts
+4 src/main/ekid/account-launch/ekid-host-account-launch-env-store.ts
+2 src/main/ekid/account-launch/ekid-wsl-host-claude-profile-refresh.ts
+3 src/main/ekid/artifact-slots/ekid-artifact-cache-retention.ts
+1 src/main/ekid/artifact-slots/ekid-artifact-identity.ts
+1 src/main/ekid/artifact-slots/ekid-artifact-materializer.ts
+3 src/main/ekid/artifact-slots/ekid-daemon-slot-pins.ts
+3 src/main/ekid/browser-providers/ekid-browser-provider.ts
+1 src/main/ekid/browser-providers/ekid-browser-startup.ts
+7 src/main/ekid/credentials/ekid-plaintext-credential-migration.ts
+7 src/main/ekid/credentials/ekid-secret-key-record.ts
+13 src/main/ekid/credentials/ekid-secret-key-resolution.ts # one-shot ekid startup: adopts the pre-machine-id key record once
+2 src/main/ekid/credentials/ekid-secret-store-startup.ts
+3 src/main/ekid/credentials/ekid-secret-store.ts
+3 src/main/ekid/daemon/ekid-daemon-supervision.ts
+7 src/main/ekid/diagnostics/ekid-health.ts
+1 src/main/ekid/diagnostics/ekid-observability.ts
+4 src/main/ekid/host-lifecycle/ekid-lifecycle.ts
+2 src/main/ekid/host-lifecycle/idle-exit/ekid-idle-stop-record.ts
+9 src/main/ekid/host-lifecycle/idle-exit/ekid-managed-idle-exit-host.ts
+8 src/main/ekid/host-lifecycle/managed-stop/ekid-completed-stop-receipt.ts
+1 src/main/ekid/host-lifecycle/managed-stop/ekid-managed-stop-admission.ts
+3 src/main/ekid/host-lifecycle/managed-stop/ekid-managed-stop-cancellation.ts
+8 src/main/ekid/host-lifecycle/managed-stop/ekid-managed-stop-command.ts
+14 src/main/ekid/host-lifecycle/managed-stop/ekid-managed-stop-completion.ts
+3 src/main/ekid/host-lifecycle/managed-stop/ekid-managed-stop-decision.ts
+4 src/main/ekid/host-lifecycle/managed-stop/ekid-managed-stop-request.ts
+3 src/main/ekid/host-lifecycle/managed-stop/ekid-stop-request-listener.ts
+3 src/main/ekid/host-runtime/ekid-entry.ts
+5 src/main/ekid/host-runtime/ekid-host-adapters.ts
+2 src/main/ekid/host-runtime/ekid-runtime-rpc.ts
+2 src/main/ekid/host-runtime/ekid-session-scanner-idle.ts
+1 src/main/ekid/host-runtime/ekid-speech-services.ts
+2 src/main/ekid/host-runtime/ekid-wsl-host-login-environment.ts
+1 src/main/ekid/instance-lock/ekid-data-root-privacy.ts
+2 src/main/ekid/instance-lock/ekid-instance-lock-hold.ts # journal legacy retirement: <=2 reads of the small (64 KiB-capped) profile lock file per attempt; attempts back off 1m->1h and stop once retired or refused
+14 src/main/ekid/instance-lock/ekid-instance-lock-reclaim.ts
+1 src/main/ekid/instance-lock/ekid-instance-lock-record.ts
+24 src/main/ekid/instance-lock/ekid-instance-lock.ts # one-shot ekid start: lock acquisition is synchronous by design; +4 for the ended-PID-namespace reclaim (WSL distro restarted by wsl --terminate)
+1 src/main/ekid/instance-lock/ekid-lock-clone-machine.ts
+8 src/main/ekid/instance-lock/ekid-lock-ended-pid-namespace.ts # one-shot ekid start and the stale-lock reclaim tool: WSL checks and the /proc namespace view, only for a same-boot lock from another PID namespace; status reads place processes whose ns link is unreadable (systemd --user)
+2 src/main/ekid/instance-lock/ekid-lock-holder-locality.ts
+7 src/main/ekid/instance-lock/ekid-process-start-time.ts
+13 src/main/ekid/instance-lock/ekid-stale-lock-reclaim.ts # one-shot CLI reclaim tool: +1 for the ended-PID-namespace verdict a normal WSL host start would reach
+1 src/main/ekid/instance-lock/ekid-wsl-holder-release.ts
+2 src/main/ekid/launcher.ts
+10 src/main/ekid/main.ts # +1 one-shot: `--ekid-native-preflight` prints one report and exits; the same node-pty check ran before behind a dynamic import this ratchet could not see
+1 src/main/ekid/migration/ekid-migration-destination-capabilities.ts
+3 src/main/ekid/migration/ekid-migration-wsl-destination.ts
+4 src/main/ekid/native-runtime/ekid-native-preflight.ts # +1 one-shot: evaluateEkidNativePreflightReport is the `--ekid-native-preflight` probe process's node-pty fallback, moved here from main.ts
+9 src/main/ekid/native-runtime/ekid-runtime-native-preflight.ts
+2 src/main/ekid/native-runtime/node-pty-prebuilt-slot.ts
+2 src/main/ekid/native-runtime/node-pty-precondition.ts
+2 src/main/ekid/profile-state/ekid-host-identity-reset.ts
+3 src/main/ekid/profile-state/ekid-profile-state-startup.ts
+6 src/main/ekid/runtime-launch/ekid-bundled-runtime.ts
+10 src/main/ekid/runtime-launch/ekid-profile-preflight.ts # disposable preflight child only: a staging preflight records the startup qualification around its full check
+2 src/main/ekid/runtime-launch/ekid-startup-qualification.ts # disposable preflight child only: the key is taken before and after the full check
+3 src/main/ekid/runtime-launch/windows-breakaway-launcher.ts
+6 src/main/ekid/serve-startup/ekid-cli-launcher.ts
+3 src/main/ekid/serve-startup/ekid-command-startup.ts
+2 src/main/ekid/serve-startup/ekid-ws-port-policy.ts
+4 src/main/ekid/updates/ekid-remote-updater-staging.ts # user-started update staging and its collector only, never startup or a poll: charged for installEkidBundle (held-fence token file) and the per-generation daemon probes
+1 src/main/ekid/updates/ekid-terminal-restart-safety.ts # user-started update install only, never startup or a poll: the per-generation daemon probe before the server stops
 2 src/main/emulator/android/android-avd-boot.ts
 2 src/main/emulator/android/android-command-runner.ts
 1 src/main/emulator/android/android-sdk-host-discovery.ts
@@ -468,6 +535,37 @@
 1 src/main/ephemeral-vm/workspace-resume-wake.ts # split from workspace-resume.ts (8 -> 7 + 1) to decouple wake check from VM resume graph
 7 src/main/ephemeral-vm/workspace-resume.ts
 3 src/main/ephemeral-vm/workspace-suspend.ts
+7 src/main/epsilonkit-profiles/catalog/other-profile-workspace-catalog.ts
+2 src/main/epsilonkit-profiles/catalog/profile-project-presence.ts
+3 src/main/epsilonkit-profiles/cloud-auth/account-deletion-service.ts # click-time account deletion reads the profile index once
+11 src/main/epsilonkit-profiles/cloud-auth/profile-artifact-cloud-cleanup.ts
+1 src/main/epsilonkit-profiles/cloud-auth/profile-cloud-auth-status.ts
+3 src/main/epsilonkit-profiles/cloud-auth/profile-cloud-capability-refresh.ts
+3 src/main/epsilonkit-profiles/cloud-auth/profile-cloud-code-sign-in.ts
+11 src/main/epsilonkit-profiles/cloud-auth/profile-cloud-dev-service.ts
+19 src/main/epsilonkit-profiles/cloud-auth/profile-cloud-index.ts
+9 src/main/epsilonkit-profiles/cloud-auth/profile-cloud-service.helper.ts
+19 src/main/epsilonkit-profiles/cloud-auth/profile-cloud-service.ts
+1 src/main/epsilonkit-profiles/cloud-console/cloud-console-link.ts # click-time console link reads the profile index once
+2 src/main/epsilonkit-profiles/cloud-org/profile-cloud-org-selection.ts
+9 src/main/epsilonkit-profiles/cloud-session/profile-cloud-session-commit.ts
+21 src/main/epsilonkit-profiles/cloud-session/profile-cloud-session-owner.ts
+6 src/main/epsilonkit-profiles/cloud-session/profile-cloud-session-refresh.ts
+6 src/main/epsilonkit-profiles/cloud-session/profile-cloud-session-store.ts
+10 src/main/epsilonkit-profiles/epsilonkit-account-service.ts # +1 openConsole, +2 accountDeletionPreview/Start: click-time actions read the profile index once
+1 src/main/epsilonkit-profiles/profile-account-user-id.ts
+21 src/main/epsilonkit-profiles/profile-index-store.ts # writeRollingFileBackup replaces copyFileSync (main-sync-fs 12 -> 11)
+1 src/main/epsilonkit-profiles/profile-storage-paths.ts
+6 src/main/epsilonkit-profiles/project-transfer/profile-active-transfer.ts
+2 src/main/epsilonkit-profiles/project-transfer/profile-project-domain-move-intent.ts
+10 src/main/epsilonkit-profiles/project-transfer/profile-project-domain-state.ts
+13 src/main/epsilonkit-profiles/project-transfer/profile-project-move-intent.ts
+2 src/main/epsilonkit-profiles/project-transfer/profile-project-move-record.ts
+15 src/main/epsilonkit-profiles/project-transfer/profile-project-state-file.ts
+2 src/main/epsilonkit-profiles/project-transfer/profile-project-transfer-migration.ts
+13 src/main/epsilonkit-profiles/project-transfer/profile-project-transfer.ts
+2 src/main/epsilonkit-profiles/storage/new-profile-state.ts
+3 src/main/epsilonkit-profiles/storage/profile-legacy-state-import.ts
 8 src/main/external-editors/external-editor-launch.ts
 1 src/main/external-editors/remote-ssh-editor-launch.ts
 23 src/main/filesystem/atomic-file-publication.ts
@@ -544,6 +642,7 @@
 7 src/main/ipc/ephemeral-vm/ephemeral-vm-runtime-handlers.ts
 4 src/main/ipc/ephemeral-vm/ephemeral-vm.ts
 2 src/main/ipc/ephemeral-vm/lazy-ephemeral-vm-handlers.ts # one-shot startup reconcile (only when VM state files exist) and first-invoke handler load; nothing blocks an empty boot
+1 src/main/ipc/epsilonkit-uninstall.ts
 4 src/main/ipc/filesystem/filesystem.ts # git history handler registration moved from filesystem-git-status-handlers.ts
 1 src/main/ipc/filesystem/search/filesystem-list-files.ts
 1 src/main/ipc/filesystem/search/filesystem-search-file-paths.ts
@@ -567,7 +666,6 @@
 1 src/main/ipc/hooks/register-worktree-hook-file-handlers.ts
 1 src/main/ipc/linear/register-handlers.ts
 3 src/main/ipc/notebook.ts
-1 src/main/ipc/epsilonkit-uninstall.ts
 2 src/main/ipc/plugins/plugin-management-ipc.ts # moved from plugins.ts for lazy IPC loading
 1 src/main/ipc/plugins/plugins.ts # lazy loader references registerPluginManagementHandlers
 3 src/main/ipc/preflight/preflight-command-exec.ts
@@ -605,8 +703,8 @@
 2 src/main/ipc/runtime-environments/catalog/runtime-environment-preference.ts
 1 src/main/ipc/runtime-environments/catalog/runtime-environment-removed-transports.ts # one statSync in watchRuntimeEnvironmentRegistry when headless serve installs its registry watch at startup
 2 src/main/ipc/runtime-environments/connections/paired-desktop-account-declaration.ts
-1 src/main/ipc/runtime-environments/managed-ekid/managed-ekid-actions.ts
 1 src/main/ipc/runtime-environments/managed-ekid/ekid-runtime-lifecycle-handlers.ts
+1 src/main/ipc/runtime-environments/managed-ekid/managed-ekid-actions.ts
 1 src/main/ipc/runtime-environments/managed-ekid/runtime-environment-recipe-vm-wake.ts
 1 src/main/ipc/runtime-environments/mobile-relay/runtime-environment-mobile-relay-hosts.ts
 1 src/main/ipc/runtime-environments/runtime-environments.ts
@@ -671,6 +769,7 @@
 5 src/main/managed-server/activation/ekid-held-fence-tokens.ts
 1 src/main/managed-server/activation/ekid-installed-activation.ts
 1 src/main/managed-server/activation/ekid-unchanged-state-rollback.ts # one-shot supervisor boot rollback takes the activation fence through withEkidActivationLock
+2 src/main/managed-server/ekid-serve-update-runtime.ts # plain-Node CLI supervisor entrypoint only: re-exports withEkidActivationLock and the profile maintenance admission a supervisor holds while it restores a snapshot
 1 src/main/managed-server/install/ekid-local-build-hash.ts
 1 src/main/managed-server/install/ekid-remote-decommission.ts
 6 src/main/managed-server/install/ekid-remote-deploy.ts
@@ -688,7 +787,6 @@
 3 src/main/managed-server/lifecycle/ekid-runtime-maintenance.ts
 1 src/main/managed-server/lifecycle/ekid-runtime-status.ts
 1 src/main/managed-server/migration/cutover/ekid-unreachable-setup-release.ts
-2 src/main/managed-server/ekid-serve-update-runtime.ts # plain-Node CLI supervisor entrypoint only: re-exports withEkidActivationLock and the profile maintenance admission a supervisor holds while it restores a snapshot
 3 src/main/mcp-servers/mcp-host-list-launch.ts # mcpServersForLaunch moved from mcp-host-list.ts: reads the host list per chat launch and per eki mcp connect; +2 the saved-values digests, read at launch and after EpsilonKit writes the list
 1 src/main/mcp-servers/mcp-host-list-sign-in.ts # the host MCP list reuses the bot tools file and its synchronous credential store, read per user action as bots-tools.ts does; +1 commitBotToolOAuth: Sign in replaces a saved entry that doesn't open on this computer, once per press
 8 src/main/mcp-servers/mcp-host-list.ts # the host MCP list reuses the bot tools file and its synchronous credential store, read per user action as bots-tools.ts does
@@ -762,101 +860,6 @@
 1 src/main/opencode/text-tasks/wsl/opencode-wsl-text-task-entry.ts
 4 src/main/opencode/text-tasks/wsl/opencode-wsl-text-task.ts
 2 src/main/opencode/transcripts/opencode-transcript-import.ts
-7 src/main/epsilonkit-profiles/catalog/other-profile-workspace-catalog.ts
-2 src/main/epsilonkit-profiles/catalog/profile-project-presence.ts
-3 src/main/epsilonkit-profiles/cloud-auth/account-deletion-service.ts # click-time account deletion reads the profile index once
-11 src/main/epsilonkit-profiles/cloud-auth/profile-artifact-cloud-cleanup.ts
-1 src/main/epsilonkit-profiles/cloud-auth/profile-cloud-auth-status.ts
-3 src/main/epsilonkit-profiles/cloud-auth/profile-cloud-capability-refresh.ts
-3 src/main/epsilonkit-profiles/cloud-auth/profile-cloud-code-sign-in.ts
-11 src/main/epsilonkit-profiles/cloud-auth/profile-cloud-dev-service.ts
-19 src/main/epsilonkit-profiles/cloud-auth/profile-cloud-index.ts
-26 src/main/epsilonkit-profiles/cloud-auth/profile-cloud-service.ts
-1 src/main/epsilonkit-profiles/cloud-console/cloud-console-link.ts # click-time console link reads the profile index once
-2 src/main/epsilonkit-profiles/cloud-org/profile-cloud-org-selection.ts
-9 src/main/epsilonkit-profiles/cloud-session/profile-cloud-session-commit.ts
-21 src/main/epsilonkit-profiles/cloud-session/profile-cloud-session-owner.ts
-6 src/main/epsilonkit-profiles/cloud-session/profile-cloud-session-refresh.ts
-6 src/main/epsilonkit-profiles/cloud-session/profile-cloud-session-store.ts
-10 src/main/epsilonkit-profiles/epsilonkit-account-service.ts # +1 openConsole, +2 accountDeletionPreview/Start: click-time actions read the profile index once
-1 src/main/epsilonkit-profiles/profile-account-user-id.ts
-21 src/main/epsilonkit-profiles/profile-index-store.ts # writeRollingFileBackup replaces copyFileSync (main-sync-fs 12 -> 11)
-1 src/main/epsilonkit-profiles/profile-storage-paths.ts
-6 src/main/epsilonkit-profiles/project-transfer/profile-active-transfer.ts
-2 src/main/epsilonkit-profiles/project-transfer/profile-project-domain-move-intent.ts
-10 src/main/epsilonkit-profiles/project-transfer/profile-project-domain-state.ts
-13 src/main/epsilonkit-profiles/project-transfer/profile-project-move-intent.ts
-2 src/main/epsilonkit-profiles/project-transfer/profile-project-move-record.ts
-15 src/main/epsilonkit-profiles/project-transfer/profile-project-state-file.ts
-2 src/main/epsilonkit-profiles/project-transfer/profile-project-transfer-migration.ts
-13 src/main/epsilonkit-profiles/project-transfer/profile-project-transfer.ts
-2 src/main/epsilonkit-profiles/storage/new-profile-state.ts
-3 src/main/epsilonkit-profiles/storage/profile-legacy-state-import.ts
-3 src/main/ekid/account-launch/ekid-account-services.ts
-2 src/main/ekid/account-launch/ekid-codex-account-homes.ts
-4 src/main/ekid/account-launch/ekid-host-account-launch-env-store.ts
-2 src/main/ekid/account-launch/ekid-wsl-host-claude-profile-refresh.ts
-3 src/main/ekid/artifact-slots/ekid-artifact-cache-retention.ts
-1 src/main/ekid/artifact-slots/ekid-artifact-identity.ts
-1 src/main/ekid/artifact-slots/ekid-artifact-materializer.ts
-3 src/main/ekid/artifact-slots/ekid-daemon-slot-pins.ts
-3 src/main/ekid/browser-providers/ekid-browser-provider.ts
-1 src/main/ekid/browser-providers/ekid-browser-startup.ts
-7 src/main/ekid/credentials/ekid-plaintext-credential-migration.ts
-7 src/main/ekid/credentials/ekid-secret-key-record.ts
-13 src/main/ekid/credentials/ekid-secret-key-resolution.ts # one-shot ekid startup: adopts the pre-machine-id key record once
-2 src/main/ekid/credentials/ekid-secret-store-startup.ts
-3 src/main/ekid/credentials/ekid-secret-store.ts
-3 src/main/ekid/daemon/ekid-daemon-supervision.ts
-7 src/main/ekid/diagnostics/ekid-health.ts
-1 src/main/ekid/diagnostics/ekid-observability.ts
-2 src/main/ekid/host-lifecycle/idle-exit/ekid-idle-stop-record.ts
-9 src/main/ekid/host-lifecycle/idle-exit/ekid-managed-idle-exit-host.ts
-8 src/main/ekid/host-lifecycle/managed-stop/ekid-completed-stop-receipt.ts
-1 src/main/ekid/host-lifecycle/managed-stop/ekid-managed-stop-admission.ts
-3 src/main/ekid/host-lifecycle/managed-stop/ekid-managed-stop-cancellation.ts
-8 src/main/ekid/host-lifecycle/managed-stop/ekid-managed-stop-command.ts
-14 src/main/ekid/host-lifecycle/managed-stop/ekid-managed-stop-completion.ts
-3 src/main/ekid/host-lifecycle/managed-stop/ekid-managed-stop-decision.ts
-4 src/main/ekid/host-lifecycle/managed-stop/ekid-managed-stop-request.ts
-3 src/main/ekid/host-lifecycle/managed-stop/ekid-stop-request-listener.ts
-4 src/main/ekid/host-lifecycle/ekid-lifecycle.ts
-3 src/main/ekid/host-runtime/ekid-entry.ts
-5 src/main/ekid/host-runtime/ekid-host-adapters.ts
-2 src/main/ekid/host-runtime/ekid-runtime-rpc.ts
-2 src/main/ekid/host-runtime/ekid-session-scanner-idle.ts
-1 src/main/ekid/host-runtime/ekid-speech-services.ts
-2 src/main/ekid/host-runtime/ekid-wsl-host-login-environment.ts
-1 src/main/ekid/instance-lock/ekid-data-root-privacy.ts
-2 src/main/ekid/instance-lock/ekid-instance-lock-hold.ts # journal legacy retirement: <=2 reads of the small (64 KiB-capped) profile lock file per attempt; attempts back off 1m->1h and stop once retired or refused
-14 src/main/ekid/instance-lock/ekid-instance-lock-reclaim.ts
-1 src/main/ekid/instance-lock/ekid-instance-lock-record.ts
-24 src/main/ekid/instance-lock/ekid-instance-lock.ts # one-shot ekid start: lock acquisition is synchronous by design; +4 for the ended-PID-namespace reclaim (WSL distro restarted by wsl --terminate)
-1 src/main/ekid/instance-lock/ekid-lock-clone-machine.ts
-8 src/main/ekid/instance-lock/ekid-lock-ended-pid-namespace.ts # one-shot ekid start and the stale-lock reclaim tool: WSL checks and the /proc namespace view, only for a same-boot lock from another PID namespace; status reads place processes whose ns link is unreadable (systemd --user)
-2 src/main/ekid/instance-lock/ekid-lock-holder-locality.ts
-7 src/main/ekid/instance-lock/ekid-process-start-time.ts
-13 src/main/ekid/instance-lock/ekid-stale-lock-reclaim.ts # one-shot CLI reclaim tool: +1 for the ended-PID-namespace verdict a normal WSL host start would reach
-1 src/main/ekid/instance-lock/ekid-wsl-holder-release.ts
-2 src/main/ekid/launcher.ts
-10 src/main/ekid/main.ts # +1 one-shot: `--ekid-native-preflight` prints one report and exits; the same node-pty check ran before behind a dynamic import this ratchet could not see
-1 src/main/ekid/migration/ekid-migration-destination-capabilities.ts
-3 src/main/ekid/migration/ekid-migration-wsl-destination.ts
-2 src/main/ekid/native-runtime/node-pty-prebuilt-slot.ts
-2 src/main/ekid/native-runtime/node-pty-precondition.ts
-4 src/main/ekid/native-runtime/ekid-native-preflight.ts # +1 one-shot: evaluateEkidNativePreflightReport is the `--ekid-native-preflight` probe process's node-pty fallback, moved here from main.ts
-9 src/main/ekid/native-runtime/ekid-runtime-native-preflight.ts
-2 src/main/ekid/profile-state/ekid-host-identity-reset.ts
-3 src/main/ekid/profile-state/ekid-profile-state-startup.ts
-6 src/main/ekid/runtime-launch/ekid-bundled-runtime.ts
-10 src/main/ekid/runtime-launch/ekid-profile-preflight.ts # disposable preflight child only: a staging preflight records the startup qualification around its full check
-2 src/main/ekid/runtime-launch/ekid-startup-qualification.ts # disposable preflight child only: the key is taken before and after the full check
-3 src/main/ekid/runtime-launch/windows-breakaway-launcher.ts
-6 src/main/ekid/serve-startup/ekid-cli-launcher.ts
-3 src/main/ekid/serve-startup/ekid-command-startup.ts
-2 src/main/ekid/serve-startup/ekid-ws-port-policy.ts
-4 src/main/ekid/updates/ekid-remote-updater-staging.ts # user-started update staging and its collector only, never startup or a poll: charged for installEkidBundle (held-fence token file) and the per-generation daemon probes
-1 src/main/ekid/updates/ekid-terminal-restart-safety.ts # user-started update install only, never startup or a poll: the per-generation daemon probe before the server stops
 1 src/main/persistence/atomic-snapshot-writer.ts # quit-time writeSync: renameFileWithWindowsRetry replaces bare renameSync (main-sync-fs 6 -> 5)
 7 src/main/persistence/loading-store/profile-loading/loaded-state-parsing.ts
 2 src/main/persistence/loading-store/profile-loading/prepare-loaded-terminal-settings.ts
@@ -871,8 +874,8 @@
 26 src/main/persistence/migrating-ekid-catalog/blob-transfer/ekid-migration-blob-staging.ts
 6 src/main/persistence/migrating-ekid-catalog/blob-transfer/ekid-migration-staged-file.ts
 1 src/main/persistence/migrating-ekid-catalog/catalog-commit/ekid-staged-automation-run-history.ts
-6 src/main/persistence/migrating-ekid-catalog/cutover-journals/migration-journal-directory.ts
 1 src/main/persistence/migrating-ekid-catalog/cutover-journals/ekid-migration-cutover-journal.ts
+6 src/main/persistence/migrating-ekid-catalog/cutover-journals/migration-journal-directory.ts
 21 src/main/persistence/migrating-ekid-catalog/ekid-catalog-import.ts
 2 src/main/persistence/migrating-ekid-catalog/source/catalog/ekid-source-export.ts
 1 src/main/persistence/migrating-ekid-catalog/source/scrollback/ekid-source-scrollback-cleanup.ts
@@ -1042,6 +1045,8 @@
 1 src/main/runtime/client/settings/runtime-client-settings-hook-reconcile.ts # existing isWslHostEkidProcess check moved here from runtime-client-settings.ts
 1 src/main/runtime/client/settings/runtime-client-settings.ts
 3 src/main/runtime/construction/desktop-workspace-services.ts
+2 src/main/runtime/epsilonkit-runtime-bots.ts
+1 src/main/runtime/epsilonkit-runtime.ts
 1 src/main/runtime/files/paths/epsilonkit-runtime-read-kitty-file.ts
 1 src/main/runtime/files/staged-file-saves.ts
 16 src/main/runtime/host-instance-identity.ts
@@ -1054,8 +1059,6 @@
 1 src/main/runtime/mobile-cloud-relay/desktop-relay-service.ts
 2 src/main/runtime/mobile-cloud-relay/pairing/relay-revoke-outbox.ts
 4 src/main/runtime/mobile-cloud-relay/region-selection/relay-region-preference.ts
-2 src/main/runtime/epsilonkit-runtime-bots.ts
-1 src/main/runtime/epsilonkit-runtime.ts
 1 src/main/runtime/orchestration/crew/orchestration-projection-debt.ts # scoped revision and the existing TEMP debt share a read
 16 src/main/runtime/orchestration/db/attach-orchestration-db-methods.ts
 17 src/main/runtime/orchestration/db/cache-revisions/orchestration-cache-revisions.ts # one-time install and scoped cache reads, with the moved TEMP debt query needed separately only on fallback
@@ -1137,11 +1140,11 @@
 5 src/main/runtime/rpc/methods/bots-tools.ts # +1 botOwnTool now reads the credential store in its own file; it always did, through botToolSignInState
 1 src/main/runtime/rpc/methods/browser/browser-identity-rpc.ts
 15 src/main/runtime/rpc/methods/computer/computer.ts
+1 src/main/runtime/rpc/methods/ekid/ekid-migration.ts
 1 src/main/runtime/rpc/methods/google-files.ts
 1 src/main/runtime/rpc/methods/host-management/managed-runtime-install.ts
 1 src/main/runtime/rpc/methods/mcp-servers-sign-in.ts # the host MCP list reuses the bot tools file and its synchronous credential store, read per user action as bots-tools.ts does
 2 src/main/runtime/rpc/methods/mcp-servers.ts # the host MCP list reuses the bot tools file and its synchronous credential store, read per user action as bots-tools.ts does
-1 src/main/runtime/rpc/methods/ekid/ekid-migration.ts
 1 src/main/runtime/rpc/methods/orchestration/messaging/bot-request-outcome.ts # one savepoint per dropped question, around orchestration DB writes that were already synchronous, so the read and its take commit together
 2 src/main/runtime/rpc/methods/orchestration/messaging/bot-request-sender-notice.ts # one savepoint around orchestration DB writes that were already synchronous, so an answer or notice and its mail commit together
 1 src/main/runtime/rpc/methods/orchestration/messaging/check-mail-reconciliation.ts
@@ -1368,6 +1371,15 @@
 2 src/main/wsl/discovery/wsl-distro-holder.ts
 1 src/main/wsl/discovery/wsl-home-probe.ts # moved from distro-catalog.ts with the async home probe; total unchanged
 1 src/main/wsl/discovery/wsl-registered-distro-fallback.ts
+1 src/main/wsl/ekid/wsl-ekid-account-facts.ts # per connect of a pinned host: one default-user wsl.exe transport; its only sync step is the cached wsl.exe existsSync
+1 src/main/wsl/ekid/wsl-ekid-active-probe.ts
+2 src/main/wsl/ekid/wsl-ekid-connection.ts
+6 src/main/wsl/ekid/wsl-ekid-deploy.ts
+1 src/main/wsl/ekid/wsl-ekid-failed-install-removal.ts
+2 src/main/wsl/ekid/wsl-ekid-host-transport.ts
+5 src/main/wsl/ekid/wsl-ekid-instance-adoption.ts
+1 src/main/wsl/ekid/wsl-ekid-liveness-transport.ts # moved from wsl-ekid-liveness-wiring.ts (its row is gone): the liveness transport's only sync step is the cached wsl.exe existsSync
+1 src/main/wsl/ekid/wsl-ekid-pairing-repair.ts
 2 src/main/wsl/execution/wsl-exe-process.ts
 3 src/main/wsl/execution/wsl-guest-environment.ts
 1 src/main/wsl/execution/wsl-guest-node-helper.ts
@@ -1395,15 +1407,6 @@
 2 src/main/wsl/host-lifecycle/wsl-host-removal.ts
 1 src/main/wsl/host-lifecycle/wsl-host-uninstall-server-stop.ts
 1 src/main/wsl/host-lifecycle/wsl-hosts-policy-live-update.ts
-1 src/main/wsl/ekid/wsl-ekid-account-facts.ts # per connect of a pinned host: one default-user wsl.exe transport; its only sync step is the cached wsl.exe existsSync
-1 src/main/wsl/ekid/wsl-ekid-active-probe.ts
-2 src/main/wsl/ekid/wsl-ekid-connection.ts
-6 src/main/wsl/ekid/wsl-ekid-deploy.ts
-1 src/main/wsl/ekid/wsl-ekid-failed-install-removal.ts
-2 src/main/wsl/ekid/wsl-ekid-host-transport.ts
-5 src/main/wsl/ekid/wsl-ekid-instance-adoption.ts
-1 src/main/wsl/ekid/wsl-ekid-liveness-transport.ts # moved from wsl-ekid-liveness-wiring.ts (its row is gone): the liveness transport's only sync step is the cached wsl.exe existsSync
-1 src/main/wsl/ekid/wsl-ekid-pairing-repair.ts
 1 src/main/zcode/hook-config-json.ts # the .bak is read only when a crash NUL-filled the hook config (#53927)
 7 src/main/zcode/hook-service.ts # zcode-app-cli setting.json is read on the same one-shot startup, toggle and uninstall paths as config.json
 3 src/main/zcode/zcode-plan-credential-commands.ts

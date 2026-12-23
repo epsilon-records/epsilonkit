@@ -15,7 +15,7 @@ import { SIGN_IN_FAILED_TOAST_ID } from './epsilonkit-sign-in-failed-toast-id'
 
 function showSignInFailedToast(description: string): void {
   toast.error(
-    translate('auto.store.slices.orca.profiles.33290e88ed', 'Failed to connect profile'),
+    translate('auto.store.slices.epsilonkit.profiles.33290e88ed', 'Failed to connect profile'),
     {
       id: SIGN_IN_FAILED_TOAST_ID,
       // Why: it lands while the person is still in the browser, so it waits for them.
@@ -62,16 +62,16 @@ export const createEpsilonKitProfilesAuthActions: StateCreator<
         })
         if (result.status === 'created') {
           toast.success(
-            translate('auto.store.slices.orca.profiles.319d7cf39b', 'Cloud profile created')
+            translate('auto.store.slices.epsilonkit.profiles.319d7cf39b', 'Cloud profile created')
           )
         } else if (result.status === 'reconnect-required') {
           toast.error(
-            translate('auto.store.slices.orca.profiles.d6e764e7db', 'Reconnect this profile')
+            translate('auto.store.slices.epsilonkit.profiles.d6e764e7db', 'Reconnect this profile')
           )
         } else if (result.status === 'failed') {
           toast.error(
             translate(
-              'auto.store.slices.orca.profiles.f0c9e11a6d',
+              'auto.store.slices.epsilonkit.profiles.f0c9e11a6d',
               'Failed to create cloud profile'
             ),
             { description: result.error }
@@ -83,7 +83,10 @@ export const createEpsilonKitProfilesAuthActions: StateCreator<
       } catch (err) {
         console.error('Failed to create EpsilonKit cloud profile:', err)
         toast.error(
-          translate('auto.store.slices.orca.profiles.f0c9e11a6d', 'Failed to create cloud profile'),
+          translate(
+            'auto.store.slices.epsilonkit.profiles.f0c9e11a6d',
+            'Failed to create cloud profile'
+          ),
           {
             description: readIpcErrorDetail(err) ?? String(err)
           }
@@ -119,13 +122,13 @@ export const createEpsilonKitProfilesAuthActions: StateCreator<
           appliedConnectAttempt = attempt
           if (!alreadyConnected) {
             toast.success(
-              translate('auto.store.slices.orca.profiles.9fcb07a796', 'Profile connected')
+              translate('auto.store.slices.epsilonkit.profiles.9fcb07a796', 'Profile connected')
             )
           }
         } else if (result.status === 'unconfigured') {
           toast.error(
             translate(
-              'auto.store.slices.orca.profiles.8b8fa73174',
+              'auto.store.slices.epsilonkit.profiles.8b8fa73174',
               'EpsilonKit Cloud sign-in is not configured'
             ),
             {
@@ -134,7 +137,7 @@ export const createEpsilonKitProfilesAuthActions: StateCreator<
           )
         } else if (result.status === 'timed-out' && !alreadyConnected) {
           toast.error(
-            translate('auto.store.slices.orca.profiles.signInTimedOut', 'Sign-in timed out')
+            translate('auto.store.slices.epsilonkit.profiles.signInTimedOut', 'Sign-in timed out')
           )
         } else if (
           result.status === 'failed' &&
@@ -172,12 +175,12 @@ export const createEpsilonKitProfilesAuthActions: StateCreator<
         })
         if (result.status === 'reconnect-required') {
           toast.error(
-            translate('auto.store.slices.orca.profiles.d6e764e7db', 'Reconnect this profile')
+            translate('auto.store.slices.epsilonkit.profiles.d6e764e7db', 'Reconnect this profile')
           )
         } else if (result.status === 'failed') {
           toast.error(
             translate(
-              'auto.store.slices.orca.profiles.2f6c78a039',
+              'auto.store.slices.epsilonkit.profiles.2f6c78a039',
               'Failed to refresh profile auth'
             ),
             { description: result.error }
@@ -187,7 +190,10 @@ export const createEpsilonKitProfilesAuthActions: StateCreator<
       } catch (err) {
         console.error('Failed to refresh EpsilonKit profile auth:', err)
         toast.error(
-          translate('auto.store.slices.orca.profiles.2f6c78a039', 'Failed to refresh profile auth'),
+          translate(
+            'auto.store.slices.epsilonkit.profiles.2f6c78a039',
+            'Failed to refresh profile auth'
+          ),
           {
             description: readIpcErrorDetail(err) ?? String(err)
           }
@@ -209,15 +215,21 @@ export const createEpsilonKitProfilesAuthActions: StateCreator<
         })
         if (!options?.suppressSuccessToast && result.auth.state !== 'connected') {
           toast.success(
-            translate('auto.store.slices.orca.profiles.a37b5e6d37', 'Signed out of EpsilonKit')
+            translate(
+              'auto.store.slices.epsilonkit.profiles.a37b5e6d37',
+              'Signed out of EpsilonKit'
+            )
           )
         }
         return result
       } catch (err) {
         console.error('Failed to sign out of EpsilonKit profile:', err)
-        toast.error(translate('auto.store.slices.orca.profiles.83600521e7', 'Failed to sign out'), {
-          description: readIpcErrorDetail(err) ?? String(err)
-        })
+        toast.error(
+          translate('auto.store.slices.epsilonkit.profiles.83600521e7', 'Failed to sign out'),
+          {
+            description: readIpcErrorDetail(err) ?? String(err)
+          }
+        )
         return null
       }
     },
@@ -236,12 +248,12 @@ export const createEpsilonKitProfilesAuthActions: StateCreator<
         })
         if (result.status === 'reconnect-required') {
           toast.error(
-            translate('auto.store.slices.orca.profiles.d6e764e7db', 'Reconnect this profile')
+            translate('auto.store.slices.epsilonkit.profiles.d6e764e7db', 'Reconnect this profile')
           )
         } else if (result.status === 'failed') {
           toast.error(
             translate(
-              'auto.store.slices.orca.profiles.76deec8f58',
+              'auto.store.slices.epsilonkit.profiles.76deec8f58',
               'Failed to switch organization'
             ),
             { description: result.error }
@@ -251,7 +263,10 @@ export const createEpsilonKitProfilesAuthActions: StateCreator<
       } catch (err) {
         console.error('Failed to switch EpsilonKit profile org:', err)
         toast.error(
-          translate('auto.store.slices.orca.profiles.76deec8f58', 'Failed to switch organization'),
+          translate(
+            'auto.store.slices.epsilonkit.profiles.76deec8f58',
+            'Failed to switch organization'
+          ),
           {
             description: readIpcErrorDetail(err) ?? String(err)
           }

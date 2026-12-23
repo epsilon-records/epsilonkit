@@ -5,7 +5,7 @@ export type ResourceOwnerKey = 'epsilonkit' | 'browsers' | 'agents' | 'yourProce
 
 export function resourceOwnerLabels(t: Translate = translate): Record<ResourceOwnerKey, string> {
   return {
-    epsilonkit: t('resourceManager.owner.orca', 'EpsilonKit'),
+    epsilonkit: t('resourceManager.owner.epsilonkit', 'EpsilonKit'),
     browsers: t('resourceManager.owner.browser', 'Browser'),
     agents: t('resourceManager.owner.agents', 'Agents'),
     yourProcesses: t('resourceManager.owner.otherTerminals', 'Other terminals'),

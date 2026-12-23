@@ -8,7 +8,7 @@ import type { TerminalPluginPalette } from '../../../../../../shared/terminal-th
 import { useAppStore } from '@/store/index'
 import { TerminalWindowSection } from './TerminalWindowSection'
 
-const PLUGIN_KEY = 'stablyai.orca-github-vscode-theme'
+const PLUGIN_KEY = 'stablyai.epsilonkit-github-vscode-theme'
 const PLUGIN_THEME = `plugin:${PLUGIN_KEY}/github-dark-high-contrast` as const
 
 const PLUGIN_PALETTE: TerminalPluginPalette = {

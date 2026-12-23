@@ -39,7 +39,7 @@ function formatAuthStatusError(err: unknown): string {
   return (
     readIpcErrorDetail(err) ??
     translate(
-      'auto.store.slices.orca.profiles.authStatusFailed',
+      'auto.store.slices.epsilonkit.profiles.authStatusFailed',
       'Could not verify your organization sign-in status.'
     )
   )
@@ -49,7 +49,7 @@ function formatAuthStatusError(err: unknown): string {
 function authActionLoadFailure(error: unknown): null {
   console.error('Failed to load EpsilonKit profile auth actions:', error)
   toast.error(
-    translate('auto.store.slices.orca.profiles.33290e88ed', 'Failed to connect profile'),
+    translate('auto.store.slices.epsilonkit.profiles.33290e88ed', 'Failed to connect profile'),
     {
       description: readIpcErrorDetail(error) ?? String(error)
     }
@@ -163,7 +163,7 @@ export const createEpsilonKitProfilesSlice: StateCreator<
     } catch (err) {
       console.error('Failed to create EpsilonKit profile:', err)
       toast.error(
-        translate('auto.store.slices.orca.profiles.612f7f6861', 'Failed to create profile'),
+        translate('auto.store.slices.epsilonkit.profiles.612f7f6861', 'Failed to create profile'),
         {
           description: readIpcErrorDetail(err) ?? String(err)
         }
@@ -210,7 +210,7 @@ export const createEpsilonKitProfilesSlice: StateCreator<
       console.error('Failed to switch EpsilonKit profile:', err)
       set({ epsilonkitProfileSwitching: false })
       toast.error(
-        translate('auto.store.slices.orca.profiles.7d4bc516ee', 'Failed to switch profile'),
+        translate('auto.store.slices.epsilonkit.profiles.7d4bc516ee', 'Failed to switch profile'),
         {
           description: readIpcErrorDetail(err) ?? String(err)
         }
@@ -225,7 +225,7 @@ export const createEpsilonKitProfilesSlice: StateCreator<
       if (result.status === 'duplicate-target') {
         toast.error(
           translate(
-            'auto.store.slices.orca.profiles.f518e89aa5',
+            'auto.store.slices.epsilonkit.profiles.f518e89aa5',
             'Project already exists in that profile'
           )
         )
@@ -237,7 +237,7 @@ export const createEpsilonKitProfilesSlice: StateCreator<
     } catch (err) {
       console.error('Failed to transfer EpsilonKit profile project:', err)
       toast.error(
-        translate('auto.store.slices.orca.profiles.f03ae7f27b', 'Failed to transfer project'),
+        translate('auto.store.slices.epsilonkit.profiles.f03ae7f27b', 'Failed to transfer project'),
         {
           description: readIpcErrorDetail(err) ?? String(err)
         }
