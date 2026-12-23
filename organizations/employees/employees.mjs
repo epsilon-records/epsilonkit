@@ -1,0 +1,200 @@
+#!/usr/bin/env node
+// Employee records and hiring flow for EpsilonKit agents.
+// Canonical data lives in organizations/employees/employees.json; every mutation
+// validates the whole registry and appends an auditable event to employees-events.jsonl.
+import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { randomUUID } from 'node:crypto';
+
+export const EMAIL_DOMAIN = 'madebyepsilon.com';
+export const NAME_RE = /^[A-Za-z][A-Za-z'-]{0,63}$/;
+export const ID_RE = /^[a-z0-9][a-z0-9-]{1,62}$/;
+export const STATUSES = ['candidate', 'hired', 'active', 'paused', 'departed'];
+export const DIR = dirname(fileURLToPath(import.meta.url));
+export const DEFAULT_FILE = join(DIR, 'employees.json');
+export const EVENTS_FILE = join(DIR, 'employees-events.jsonl');
+
+export function employeesPath(value = process.env.EPSILONKIT_EMPLOYEES_FILE) {
+  return resolve(value || DEFAULT_FILE);
+}
+
+export function slugFor(name) {
+  return String(name).trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
+export function emailFor(firstName) {
+  const local = String(firstName).trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+  if (!local) throw new Error('firstName must contain letters');
+  return `${local}@${EMAIL_DOMAIN}`;
+}
+
+export function validateEmployee(employee) {
+  const errors = [];
+  if (!employee || typeof employee !== 'object') return ['employee must be an object'];
+  const allowed = ['id', 'firstName', 'middleName', 'lastName', 'email', 'bot', 'role', 'model', 'status', 'startedAt', 'reportsTo', 'notes'];
+  for (const key of Object.keys(employee)) if (!allowed.includes(key)) errors.push(`employee ${employee.id} has unknown field ${key}`);
+  if (!ID_RE.test(employee.id || '')) errors.push(`invalid employee id: ${employee.id}`);
+  for (const field of ['firstName', 'lastName']) {
+    if (!NAME_RE.test(employee[field] || '')) errors.push(`employee ${employee.id}.${field} must be a name`);
+  }
+  if (employee.middleName !== undefined && employee.middleName !== null && !NAME_RE.test(employee.middleName)) {
+    errors.push(`employee ${employee.id}.middleName must be a name`);
+  }
+  if (typeof employee.email !== 'string' || !/^[a-z0-9._%+-]+@madebyepsilon\.com$/.test(employee.email)) {
+    errors.push(`employee ${employee.id}.email must be firstname@${EMAIL_DOMAIN}`);
+  }
+  if (typeof employee.bot !== 'string' || !employee.bot.trim()) errors.push(`employee ${employee.id}.bot is required`);
+  if (typeof employee.role !== 'string' || !employee.role.trim()) errors.push(`employee ${employee.id}.role is required`);
+  if (typeof employee.model !== 'string' || !employee.model.trim()) errors.push(`employee ${employee.id}.model is required`);
+  if (!STATUSES.includes(employee.status)) errors.push(`employee ${employee.id}.status must be one of ${STATUSES.join(', ')}`);
+  if (typeof employee.startedAt !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(employee.startedAt)) {
+    errors.push(`employee ${employee.id}.startedAt must be YYYY-MM-DD`);
+  }
+  return errors;
+}
+
+export function validateEmployees(data) {
+  const errors = [];
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return ['registry must be an object'];
+  if (data.schema_version !== 1) errors.push('schema_version must be 1');
+  if (!Array.isArray(data.employees)) return [...errors, 'employees must be an array'];
+  const ids = new Set();
+  const emails = new Set();
+  for (const employee of data.employees) {
+    errors.push(...validateEmployee(employee));
+    if (ids.has(employee.id)) errors.push(`duplicate employee id: ${employee.id}`);
+    ids.add(employee.id);
+    if (emails.has(employee.email)) errors.push(`duplicate employee email: ${employee.email}`);
+    emails.add(employee.email);
+  }
+  return errors;
+}
+
+export function loadEmployees(file = employeesPath()) {
+  const data = JSON.parse(readFileSync(file, 'utf8'));
+  const errors = validateEmployees(data);
+  if (errors.length) throw new Error(`invalid employees:\n- ${errors.join('\n- ')}`);
+  return data;
+}
+
+export function saveEmployees(data, file = employeesPath(), event = null, eventFile = join(dirname(file), 'employees-events.jsonl')) {
+  const errors = validateEmployees(data);
+  if (errors.length) throw new Error(`invalid employees:\n- ${errors.join('\n- ')}`);
+  const tmp = `${file}.${process.pid}.tmp`;
+  writeFileSync(tmp, JSON.stringify(data, null, 2) + '\n', { mode: 0o644 });
+  renameSync(tmp, file);
+  if (event) {
+    mkdirSync(dirname(eventFile), { recursive: true });
+    appendFileSync(eventFile, JSON.stringify({ ...event, id: randomUUID(), at: new Date().toISOString() }) + '\n');
+  }
+}
+
+export function listEmployees(data) { return data.employees; }
+
+export function showEmployee(data, id) {
+  const employee = data.employees.find((e) => e.id === id || e.email === id);
+  if (!employee) throw new Error(`employee not found: ${id}`);
+  return employee;
+}
+
+/** Hiring flow: derive id/email/status and defaults, then add the record. */
+export function hireEmployee(data, input, defaults = {}) {
+  const firstName = String(input.firstName || '').trim();
+  const lastName = String(input.lastName || '').trim();
+  const id = input.id ? String(input.id) : slugFor(`${firstName}-${lastName}`);
+  if (data.employees.some((e) => e.id === id)) throw new Error(`employee already exists: ${id}`);
+  const email = input.email || emailFor(firstName);
+  if (data.employees.some((e) => e.email === email)) throw new Error(`email already in use: ${email}`);
+  const employee = {
+    id,
+    firstName,
+    ...(input.middleName ? { middleName: String(input.middleName).trim() } : {}),
+    lastName,
+    email,
+    bot: input.bot || id,
+    role: input.role || defaults.role || 'Engineer',
+    model: input.model || defaults.model || 'deepseek 4.1 flash',
+    status: input.status || 'hired',
+    startedAt: input.startedAt || new Date().toISOString().slice(0, 10),
+    ...(input.reportsTo ? { reportsTo: String(input.reportsTo) } : {}),
+    ...(input.notes ? { notes: String(input.notes) } : {}),
+  };
+  const errors = validateEmployee(employee);
+  if (errors.length) throw new Error(errors.join('; '));
+  data.employees.push(employee);
+  return employee;
+}
+
+export function updateEmployee(data, id, changes) {
+  const employee = showEmployee(data, id);
+  for (const field of ['firstName', 'middleName', 'lastName', 'bot', 'role', 'model', 'status', 'startedAt', 'reportsTo', 'notes']) {
+    if (changes[field] === undefined) continue;
+    if (field === 'middleName' && (changes[field] === null || changes[field] === '')) { delete employee.middleName; continue; }
+    employee[field] = changes[field];
+  }
+  if (changes.email !== undefined && changes.email !== employee.email) {
+    if (!/^[a-z0-9._%+-]+@madebyepsilon\.com$/.test(changes.email)) throw new Error(`email must be firstname@${EMAIL_DOMAIN}`);
+    if (data.employees.some((e) => e.email === changes.email && e.id !== employee.id)) throw new Error(`email already in use: ${changes.email}`);
+    employee.email = changes.email;
+  }
+  const errors = validateEmployee(employee);
+  if (errors.length) throw new Error(errors.join('; '));
+  return employee;
+}
+
+export function mutate(file, fn, eventType) {
+  const data = loadEmployees(file);
+  const result = fn(data);
+  saveEmployees(data, file, { type: eventType, subject: result });
+  return result;
+}
+
+function parseFlags(args) {
+  const out = {};
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i];
+    if (!arg.startsWith('--')) continue;
+    const key = arg.slice(2).replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+    const next = args[i + 1];
+    if (next === undefined || next.startsWith('--')) out[key] = true;
+    else { out[key] = next; i++; }
+  }
+  return out;
+}
+
+function positional(rest) {
+  const out = [];
+  for (let i = 0; i < rest.length; i++) {
+    if (rest[i].startsWith('--')) { if (rest[i + 1] !== undefined && !rest[i + 1].startsWith('--')) i++; continue; }
+    out.push(rest[i]);
+  }
+  return out;
+}
+
+function main(argv) {
+  const [command, ...rest] = argv;
+  const file = employeesPath();
+  const flags = parseFlags(rest);
+  const pos = positional(rest);
+  let result;
+  switch (command) {
+    case 'validate': {
+      const data = JSON.parse(readFileSync(file, 'utf8'));
+      const errors = validateEmployees(data);
+      if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
+      result = { ok: true, employees: data.employees.length };
+      break;
+    }
+    case 'list': result = listEmployees(loadEmployees(file)); break;
+    case 'show': result = showEmployee(loadEmployees(file), pos[0] || flags.id); break;
+    case 'hire': result = mutate(file, (d) => hireEmployee(d, { firstName: pos[0] || flags.firstName, middleName: flags.middleName, lastName: pos[1] || flags.lastName, email: flags.email, bot: flags.bot, role: flags.role, model: flags.model, status: flags.status, reportsTo: flags.reportsTo, notes: flags.notes }), 'employee.hired'); break;
+    case 'update': result = mutate(file, (d) => updateEmployee(d, pos[0] || flags.id, flags), 'employee.updated'); break;
+    default:
+      console.error('Usage: employees.mjs <validate|list|show|hire|update> ...');
+      process.exit(1);
+  }
+  console.log(JSON.stringify(result, null, 2));
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) main(process.argv.slice(2));
