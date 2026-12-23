@@ -11,6 +11,7 @@ import {
   BOT_MAX_MEMBERS,
   BotMemberSchema,
   BotItemsStaleSchema,
+  BotFolderSchema,
   BotNameSchema,
   NewBotNameSchema,
   BotNotificationsSchema,
@@ -35,6 +36,8 @@ import { ACCESS_REQUEST_TOKEN_PATTERN } from '../connector-bot-access-contract'
 /** Why a bots.* call refused. */
 export const BOT_ERROR_CODES = [
   'bot_name_taken',
+  'bot_folder_taken',
+  'bot_slug_invalid',
   'bot_not_found',
   'bot_folder_not_owned',
   'bot_avatar_invalid',
@@ -175,6 +178,8 @@ export const BotUpdate = lazyZodSchema(() =>
     updates: z
       .object({
         name: BotNameSchema.optional(),
+        /** The home folder name under the Bots root; a rename moves the folder and repoints its workspace. */
+        folder: BotFolderSchema.optional(),
         agent: z.enum(BOT_AGENTS).optional(),
         /** Transient partial agent/launch edit resolved atomically on the host; never persisted. */
         setupEdit: BotSetupEditSchema.optional(),

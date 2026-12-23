@@ -38,6 +38,13 @@ export async function updateBot(params: BotUpdateParams, context: RpcContext) {
   if (u.telegramBots !== undefined && !telegramConnectorOn()) {
     throw new Error(BOT_TELEGRAM_OFF)
   }
+  if (u.folder !== undefined) {
+    const refusal = 'Only your owner can rename your home folder.'
+    ownerOnly(context, refusal)
+    if (isTeammate) {
+      throw new InvalidArgumentError(refusal)
+    }
+  }
   if (
     u.members !== undefined ||
     u.addMembers !== undefined ||
