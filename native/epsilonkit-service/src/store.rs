@@ -1,6 +1,7 @@
 use super::*;
 use serde::{Deserialize, Serialize};
 use std::fs::{self, File, OpenOptions};
+#[cfg(unix)]
 use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt, PermissionsExt};
 
 #[derive(Serialize, Deserialize, Default, Clone, PartialEq, Debug)]
@@ -77,25 +78,27 @@ pub fn root() -> Result<PathBuf> {
             PathBuf::from(env::var("HOME")?).join("Library/Application Support/EpsilonKit Dogfood"),
         );
     ensure(p.is_absolute(), "State path must be absolute")?;
-    fs::DirBuilder::new()
-        .recursive(true)
-        .mode(0o700)
-        .create(&p)?;
+    let mut builder = fs::DirBuilder::new();
+    builder.recursive(true);
+    #[cfg(unix)]
+    builder.mode(0o700);
+    builder.create(&p)?;
     let meta = p.symlink_metadata()?;
+    #[cfg(unix)]
     ensure(
         meta.is_dir() && meta.permissions().mode() & 0o077 == 0,
         "Private state directory required",
     )?;
+    #[cfg(not(unix))]
+    ensure(meta.is_dir(), "State path must be a directory")?;
     Ok(p)
 }
 pub fn lock(name: &str) -> Result<File> {
-    Ok(OpenOptions::new()
-        .create(true)
-        .truncate(false)
-        .mode(0o600)
-        .read(true)
-        .write(true)
-        .open(root()?.join(name))?)
+    let mut options = OpenOptions::new();
+    options.create(true).truncate(false).read(true).write(true);
+    #[cfg(unix)]
+    options.mode(0o600);
+    Ok(options.open(root()?.join(name))?)
 }
 pub fn transact<T>(f: impl FnOnce(&mut State) -> Result<T>) -> Result<T> {
     let guard = lock("state.lock")?;
@@ -111,11 +114,11 @@ pub fn transact<T>(f: impl FnOnce(&mut State) -> Result<T>) -> Result<T> {
     let result = f(&mut state)?;
     if state != original {
         let tmp = dir.join(unique());
-        let mut file = OpenOptions::new()
-            .write(true)
-            .create_new(true)
-            .mode(0o600)
-            .open(&tmp)?;
+        let mut options = OpenOptions::new();
+        options.write(true).create_new(true);
+        #[cfg(unix)]
+        options.mode(0o600);
+        let mut file = options.open(&tmp)?;
         serde_json::to_writer(&mut file, &state)?;
         file.sync_all()?;
         fs::rename(tmp, path)?;

@@ -17,6 +17,7 @@ import { botTurnFirstRunRules, carriesBotFirstRunRules } from './bot-turn-first-
 import type { BotHomeFilesystem } from './bot-home'
 import { type BotMemoryRecord, createBotMemoryRecord } from './bot-memory-record'
 export const NO_FIRST_RUN: BotFirstRun = { active: () => false, turnReplied: () => null }
+type TurnFields = Partial<Omit<ns4.BotTurnGiven, 'botId' | 'folder'>>
 export function createBotTurnContext(
   fs: Pick<BotHomeFilesystem, 'readText' | 'replaceText' | 'writeText'> &
     Partial<Pick<BotHomeFilesystem, 'listNames' | 'statFile' | 'makeDirectory' | 'fileMissing'>>,
@@ -55,10 +56,7 @@ export function createBotTurnContext(
     await Promise.all([turnEnd.stored(sessionId), firstRunEnd.stored(sessionId)])
     return given.get(sessionId)
   }
-  const update = (
-    sessionId: string,
-    fields: Partial<Omit<ns4.BotTurnGiven, 'botId' | 'folder'>>
-  ): void => {
+  const update = (sessionId: string, fields: TurnFields): void => {
     const entry = given.get(sessionId)
     if (entry) {
       given.set(sessionId, { ...entry, ...fields })
@@ -68,10 +66,7 @@ export function createBotTurnContext(
     update(sessionId, { lists })
     return { recentChats: botListKey(lists) }
   }
-  const markTurnActive = (
-    sessionId: string,
-    extra?: Partial<Omit<ns4.BotTurnGiven, 'botId' | 'folder'>>
-  ) => {
+  const markTurnActive = (sessionId: string, extra?: TurnFields) => {
     const entry = given.get(sessionId)
     if (entry) {
       update(sessionId, { ...extra, turnEpoch: entry.turnEpoch + 1, turnActive: true })
@@ -187,13 +182,14 @@ export function createBotTurnContext(
       const gen = compactions.get(sessionId) ?? 0
       update(sessionId, ns4.rewoundBotTurnFiles(stored, held))
       const recorded = given.get(sessionId) ?? stored
+      const receiptVersion = record.version(stored.botId)
       const [entry, files, topics, unanswered] = await Promise.all([
         relinked(sessionId, stored),
         readBotHomeFiles(fs, stored.folder),
         readTopics(stored.folder),
         turnNote(sessionId, stored.botId, message, undefined, recorded).catch(() => null)
       ])
-      const home = ns4.botTurnHomeUpdate(entry, files, topics, record.version(stored.botId), false)
+      const home = ns4.botTurnHomeUpdate(entry, files, topics, receiptVersion, false)
       update(sessionId, home.atStart)
       const rules = carriesBotFirstRunRules(message)
         ? await botTurnFirstRunRules(fs, firstRun, sessionId, entry, files.soul)
@@ -231,6 +227,7 @@ export function createBotTurnContext(
       const gen = compactions.get(sessionId) ?? 0
       update(sessionId, ns4.rewoundBotTurnFiles(stored, held))
       const recorded = given.get(sessionId) ?? stored
+      const receiptVersion = record.version(stored.botId)
       const [entry, files, work, topics, recent, unanswered] = await Promise.all([
         relinked(sessionId, stored),
         readBotHomeFiles(fs, stored.folder),
@@ -239,7 +236,7 @@ export function createBotTurnContext(
         recentChats(stored.botId, sessionId).catch(() => null),
         turnNote(sessionId, stored.botId, message, clientMessageId, recorded).catch(() => null)
       ])
-      const home = ns4.botTurnHomeUpdate(entry, files, topics, record.version(stored.botId), true)
+      const home = ns4.botTurnHomeUpdate(entry, files, topics, receiptVersion, true)
       update(sessionId, home.atStart)
       const skillsNow = ns2.linkedSkillsUpdate(entry)
       const rules = carriesBotFirstRunRules(message)

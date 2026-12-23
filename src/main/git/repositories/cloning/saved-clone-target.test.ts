@@ -7,7 +7,7 @@ import { LOCAL_EXECUTION_HOST_ID } from '../../../../shared/execution-host/execu
 import type { Repo } from '../../../../shared/repository/repo-types'
 import { reuseSavedCloneTarget } from './saved-clone-target'
 
-const url = 'https://github.com/stablyai/orca.git'
+const url = 'https://github.com/stablyai/epsilonkit.git'
 const roots: string[] = []
 
 function git(cwd: string, ...args: string[]): void {
@@ -60,7 +60,7 @@ afterEach(() => {
 describe('reuseSavedCloneTarget', () => {
   it('reuses a finished clone of the same repo spelled differently', async () => {
     const project = saved(checkout('git@github.com:stablyai/epsilonkit.git'))
-    await expect(decide(project, 'https://github.com/stablyai/orca')).resolves.toBe(project)
+    await expect(decide(project, 'https://github.com/stablyai/epsilonkit')).resolves.toBe(project)
   })
 
   it('reuses a finished clone of an empty repository, whose HEAD is unborn', async () => {
@@ -112,7 +112,7 @@ describe('reuseSavedCloneTarget', () => {
   })
 
   it('refuses a finished clone of a different URL with the same folder name', async () => {
-    const project = saved(checkout('https://github.com/me/orca.git'))
+    const project = saved(checkout('https://github.com/me/epsilonkit.git'))
     await expect(decide(project)).rejects.toThrow('"epsilonkit" is already an EpsilonKit project')
   })
 
@@ -121,7 +121,7 @@ describe('reuseSavedCloneTarget', () => {
       gitRemoteIdentity: {
         canonicalKey: 'github.com/someone/epsilonkit',
         remoteName: 'origin',
-        remoteUrl: 'https://synthetic-user:synthetic-secret@github.com/someone/orca.git'
+        remoteUrl: 'https://synthetic-user:synthetic-secret@github.com/someone/epsilonkit.git'
       }
     })
     const result = decide(project)
@@ -149,7 +149,7 @@ describe('reuseSavedCloneTarget', () => {
   })
 
   it('does not reuse a clone whose origin also lists another URL', async () => {
-    const path = checkout('https://github.com/me/orca.git')
+    const path = checkout('https://github.com/me/epsilonkit.git')
     git(path, 'remote', 'set-url', '--add', 'origin', url)
     await expect(decide(saved(path))).rejects.toThrow('already an EpsilonKit project')
   })

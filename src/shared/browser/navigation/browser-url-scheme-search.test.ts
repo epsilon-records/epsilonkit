@@ -12,10 +12,10 @@ it('searches spaced unknown-scheme prose only when search is enabled and keeps U
     'https://www.google.com/search?q=error%3A%20listen%20EADDRINUSE'
   )
   expect(normalizeBrowserNavigationUrl('site:github.com epsilonkit', 'google')).toBe(
-    'https://www.google.com/search?q=site%3Agithub.com%20orca'
+    'https://www.google.com/search?q=site%3Agithub.com%20epsilonkit'
   )
   expect(normalizeBrowserNavigationUrl('site:https://github.com epsilonkit', 'google')).toBe(
-    'https://www.google.com/search?q=site%3Ahttps%3A%2F%2Fgithub.com%20orca'
+    'https://www.google.com/search?q=site%3Ahttps%3A%2F%2Fgithub.com%20epsilonkit'
   )
   expect(normalizeBrowserNavigationUrl('from:alice@example.com invoice', 'google')).toBe(
     'https://www.google.com/search?q=from%3Aalice%40example.com%20invoice'

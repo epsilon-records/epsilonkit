@@ -82,7 +82,7 @@ describe('a WSL bridge session exit', () => {
 
   it('finds a valid marker behind a run of unterminated prefixes', () => {
     // Within the 1 KB a marker stays in force for.
-    const prefixes = '\x1b]777;epsilonkit-shell-exit:'.repeat(40)
+    const prefixes = '\x1b]777;epsilonkit-shell-exit:'.repeat(30)
     expect(exitCause([`${marker(3)}${prefixes}x\x07`], 3, 'Ubuntu')).toMatchObject({
       wslShellReportedExit: true
     })
