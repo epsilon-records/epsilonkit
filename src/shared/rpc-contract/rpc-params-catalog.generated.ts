@@ -1056,6 +1056,12 @@ import {
   SpeechSetupRead
 } from './speech/speech-params'
 import {
+  FishAudioVoiceKeySet,
+  SpeakAsBotParams,
+  VoiceCloneParams,
+  VoiceProfileRead
+} from './speech/voice-params'
+import {
   RepoAddRemote,
   SshBrowseDir,
   SshConnect,
@@ -2510,12 +2516,21 @@ export const RPC_PARAMS_BY_METHOD = {
   'speech.dictation.finish': DictationHandle,
   'speech.dictation.setup': DictationSetup,
   'speech.dictation.start': DictationStart,
+  'speech.fishAudioKey.clear': null,
+  'speech.fishAudioKey.set': FishAudioVoiceKeySet,
+  'speech.fishAudioKey.status': null,
   'speech.models.delete': SpeechModelDelete,
   'speech.models.download': SpeechModelAction,
   'speech.models.list': SpeechSetupRead,
   'speech.openAiKey.clear': null,
   'speech.openAiKey.set': OpenAiSpeechKeySet,
   'speech.openAiKey.status': null,
+  'speech.voiceProfiles.clone': VoiceCloneParams,
+  'speech.voiceProfiles.get': VoiceProfileRead,
+  'speech.voiceProfiles.list': null,
+  'speech.voiceProfiles.refresh': VoiceProfileRead,
+  'speech.voiceProfiles.remove': VoiceProfileRead,
+  'speech.voiceProfiles.speak': SpeakAsBotParams,
   'ssh.addTarget': SshTargetAdd,
   'ssh.browseDir': SshBrowseDir,
   'ssh.connect': SshConnect,

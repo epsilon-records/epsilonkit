@@ -1,12 +1,15 @@
 import type { RuntimeStore } from '../construction/runtime-store-contract'
 import type { RuntimeMobileSpeechCatalog } from './runtime-mobile-speech-catalog'
 import type { RuntimeMobileDictationController } from './runtime-mobile-dictation-controller'
+import type { RuntimeVoiceProfiles } from './runtime-voice-profiles'
 import { ensureSpeechServiceFactories } from '../../speech/speech-runtime-service'
 
 export type LazyMobileSpeechOwners = {
   loadMobileSpeech(): Promise<RuntimeMobileSpeechCatalog>
   loadMobileDictation(): Promise<RuntimeMobileDictationController>
   getLoadedMobileDictation(): RuntimeMobileDictationController | null
+  /** Per-person voices need no speech model, so they load without the speech factories. */
+  loadVoiceProfiles(): Promise<RuntimeVoiceProfiles>
 }
 
 export function createLazyMobileSpeechOwners(
@@ -16,6 +19,8 @@ export function createLazyMobileSpeechOwners(
   let speechPromise: Promise<RuntimeMobileSpeechCatalog> | null = null
   let dictationInstance: RuntimeMobileDictationController | null = null
   let dictationPromise: Promise<RuntimeMobileDictationController> | null = null
+  let voiceProfilesInstance: RuntimeVoiceProfiles | null = null
+  let voiceProfilesPromise: Promise<RuntimeVoiceProfiles> | null = null
 
   return {
     loadMobileSpeech(): Promise<RuntimeMobileSpeechCatalog> {
@@ -60,6 +65,23 @@ export function createLazyMobileSpeechOwners(
     },
     getLoadedMobileDictation(): RuntimeMobileDictationController | null {
       return dictationInstance
+    },
+    loadVoiceProfiles(): Promise<RuntimeVoiceProfiles> {
+      if (voiceProfilesInstance) {
+        return Promise.resolve(voiceProfilesInstance)
+      }
+      if (!voiceProfilesPromise) {
+        voiceProfilesPromise = import('./runtime-voice-profiles')
+          .then(({ RuntimeVoiceProfiles }) => {
+            voiceProfilesInstance = new RuntimeVoiceProfiles()
+            return voiceProfilesInstance
+          })
+          .catch((error: unknown) => {
+            voiceProfilesPromise = null
+            throw error
+          })
+      }
+      return voiceProfilesPromise
     }
   }
 }

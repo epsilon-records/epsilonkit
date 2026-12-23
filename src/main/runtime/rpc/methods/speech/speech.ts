@@ -9,6 +9,12 @@ import {
   SpeechModelDelete,
   SpeechSetupRead
 } from '../../../../../shared/rpc-contract/speech/speech-params'
+import {
+  FishAudioVoiceKeySet,
+  SpeakAsBotParams,
+  VoiceCloneParams,
+  VoiceProfileRead
+} from '../../../../../shared/rpc-contract/speech/voice-params'
 
 export const SPEECH_METHODS = [
   defineMethod({
@@ -100,5 +106,91 @@ export const SPEECH_METHODS = [
     share: 'not-shared',
     params: null,
     handler: async (_params, { runtime }) => runtime.clearOpenAiSpeechKey()
+  }),
+  // Per-person voices: a cloned voice is stored with the consent that makes it lawful.
+  defineMethod({
+    name: 'speech.voiceProfiles.list',
+    permission: 'workspace',
+    share: 'not-shared',
+    params: null,
+    handler: async (_params, { runtime }) => runtime.listVoiceProfiles()
+  }),
+  defineMethod({
+    name: 'speech.voiceProfiles.get',
+    permission: 'workspace',
+    share: 'not-shared',
+    params: VoiceProfileRead,
+    handler: async (params, { runtime }) => runtime.getVoiceProfile(params.botId)
+  }),
+  defineMethod({
+    name: 'speech.voiceProfiles.clone',
+    permission: 'settings-write',
+    share: 'not-shared',
+    params: VoiceCloneParams,
+    handler: async (params, { runtime }) =>
+      runtime.clonePersonVoice({
+        botId: params.botId,
+        title: params.title,
+        samples: params.samples.map((sample) => ({
+          bytes: Buffer.from(sample.audioBase64, 'base64'),
+          fileName: sample.fileName,
+          mimeType: sample.mimeType,
+          ...(sample.transcript ? { transcript: sample.transcript } : {})
+        })),
+        consent: {
+          grantedBy: params.consent.grantedBy,
+          evidence: params.consent.evidence,
+          statement: params.consent.statement,
+          grantedAt: params.consent.grantedAt,
+          ...(params.consent.reference ? { reference: params.consent.reference } : {})
+        }
+      })
+  }),
+  defineMethod({
+    name: 'speech.voiceProfiles.refresh',
+    permission: 'workspace',
+    share: 'not-shared',
+    params: VoiceProfileRead,
+    handler: async (params, { runtime }) => runtime.refreshPersonVoice(params.botId)
+  }),
+  defineMethod({
+    name: 'speech.voiceProfiles.remove',
+    permission: 'settings-write',
+    share: 'not-shared',
+    params: VoiceProfileRead,
+    handler: async (params, { runtime }) => runtime.removePersonVoice(params.botId)
+  }),
+  defineMethod({
+    name: 'speech.voiceProfiles.speak',
+    permission: 'workspace',
+    share: 'not-shared',
+    params: SpeakAsBotParams,
+    handler: async (params, { runtime }) =>
+      runtime.speakAsPerson({
+        botId: params.botId,
+        text: params.text,
+        ...(params.language ? { language: params.language } : {})
+      })
+  }),
+  defineMethod({
+    name: 'speech.fishAudioKey.status',
+    permission: 'workspace',
+    share: 'not-shared',
+    params: null,
+    handler: async (_params, { runtime }) => runtime.getFishAudioVoiceKeyStatus()
+  }),
+  defineMethod({
+    name: 'speech.fishAudioKey.set',
+    permission: 'settings-write',
+    share: 'not-shared',
+    params: FishAudioVoiceKeySet,
+    handler: async (params, { runtime }) => runtime.setFishAudioVoiceKey(params.apiKey)
+  }),
+  defineMethod({
+    name: 'speech.fishAudioKey.clear',
+    permission: 'settings-write',
+    share: 'not-shared',
+    params: null,
+    handler: async (_params, { runtime }) => runtime.clearFishAudioVoiceKey()
   })
 ]

@@ -20,6 +20,7 @@ export const ORCA_CLOUD_TEAM_POLICY_FLAGS = {
   browserCookieImport: 'browser.cookieImport',
   browserPasswordImport: 'browser.passwordImport',
   browserAgentCookieAccess: 'browser.agentCookieAccess',
+  cloudVoice: 'voice.cloud',
   keepAwake: 'desktop.keepAwake',
   artifactSharing: 'artifacts.share',
   plugins: 'desktop.plugins',
