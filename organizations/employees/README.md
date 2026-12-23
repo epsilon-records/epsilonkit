@@ -2,7 +2,7 @@
 
 Canonical employee records live in `organizations/employees/employees.json`, validated by `organizations/employees/employees.schema.json` and the dependency-free CLI in `organizations/employees/employees.mjs`. Records are reachable from the GUI, API and CLI, and every mutation appends an auditable event to `employees-events.jsonl`.
 
-Each record has `id`, `firstName`, `middleName?`, `lastName`, `email` (`firstname@madebyepsilon.com`), `bot`, `role`, `model`, `status` (`candidate|hired|active|paused|departed`), `startedAt`, and optional `reportsTo`/`notes`.
+Each record has `id`, `firstName`, `middleName?`, `lastName`, `email` (`firstname@madebyepsilon.com`), `bot` (the stable Orca bot UUID; `orcaName` holds the current display name and `legacyBot` the old handle), `role`, `model`, `status` (`candidate|hired|active|paused|departed`), `startedAt`, and optional `reportsTo`/`notes`.
 
 ## CLI
 
@@ -23,3 +23,5 @@ Set `EPSILONKIT_EMPLOYEES_FILE` to use another file. `hire` derives the id and e
 3. Set `status: active` when setup completes, and keep salary/equity visible only to that worker.
 
 Emails are `firstname@madebyepsilon.com`. The owner may set an explicit exception (currently `personal-assistant` uses `quill@madebyepsilon.com`).
+
+Records are keyed by the stable Orca bot UUID printed by `orca bot list` (`id address: bot:<uuid>`). `orcaName` holds the current display name and `legacyBot` the previous handle, so renames keep matching.
