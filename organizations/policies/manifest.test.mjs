@@ -13,7 +13,7 @@ test('company policy manifest is valid and lists the HR policy and channels', ()
 
 test('invalid manifests are rejected', () => {
   assert.ok(validateManifest({ schema_version: 2, policies: [] }).length > 0);
-  assert.ok(validateManifest({ schema_version: 1, id: 'x', title: 'x', owner: 'x', effective_date: '2026-12-23', channels: {}, policies: [{ id: 'a', title: 'a', path: 'missing.md', version: 1, status: 'active' }] }).some((e) => e.includes('missing')));
+  assert.ok(validateManifest({ schema_version: 1, id: 'x', title: 'x', owner: 'x', effective_date: '2026-12-23', channels: {}, policies: [{ id: 'a', title: 'a', path: 'missing.md', version: 1, status: 'active' }] }, { fileExists: () => false }).some((e) => e.includes('missing')));
   assert.ok(validateManifest({ schema_version: 1, id: 'x', title: 'x', owner: 'x', effective_date: '2026-12-23', channels: { email: 'yes' }, policies: [] }).some((e) => e.includes('boolean')));
 });
 
