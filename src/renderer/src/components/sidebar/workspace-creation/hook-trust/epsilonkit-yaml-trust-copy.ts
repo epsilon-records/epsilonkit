@@ -1,27 +1,10 @@
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import type { EpsilonKitHookTrustKind as ScriptKind } from '../../../../../../shared/workspace-setup/hooks/epsilonkit-hook-trust-entries'
-
-type SkippedSetupReviewCopy = {
-  title: string
-  description: string
-  heading: string
-}
+import type { SkippedSetupReviewCopy } from './epsilonkit-yaml-trust-copy.helper'
+export { getCreatedBranchCopy } from './epsilonkit-yaml-trust-copy.helper'
 
 /** Copy for a created workspace whose branch has different setup commands than the ones approved. */
-export function getCreatedBranchCopy(t: Translate = translate): SkippedSetupReviewCopy {
-  return {
-    title: t(
-      'worktree.setupTrust.branchDiffersTitle',
-      "This workspace's branch has different setup commands"
-    ),
-    description: t(
-      'worktree.setupTrust.branchDiffersBody',
-      "The workspace was created, but its setup didn't run: its branch's <code>epsilonkit.yaml</code> differs from what you approved. Run these for this workspace only if you trust <repo/>."
-    ),
-    heading: t('worktree.setupTrust.branchSetupScript', "Branch's setup script")
-  }
-}
 
 /** Copy for an automation whose run skipped setup because its branch's commands changed. */
 export function getAutomationReviewCopy(t: Translate = translate): SkippedSetupReviewCopy {
@@ -285,10 +268,16 @@ export function getScriptHeading(
             'auto.components.sidebar.EpsilonKitYamlTrustDialog.newInitializeScript',
             'New initialize script'
           )
-        : t('auto.components.sidebar.EpsilonKitYamlTrustDialog.initializeScript', 'Initialize script')
+        : t(
+            'auto.components.sidebar.EpsilonKitYamlTrustDialog.initializeScript',
+            'Initialize script'
+          )
     case 'refresh':
       return previouslyApproved
-        ? t('auto.components.sidebar.EpsilonKitYamlTrustDialog.newRefreshScript', 'New refresh script')
+        ? t(
+            'auto.components.sidebar.EpsilonKitYamlTrustDialog.newRefreshScript',
+            'New refresh script'
+          )
         : t('auto.components.sidebar.EpsilonKitYamlTrustDialog.refreshScript', 'Refresh script')
     case 'commands':
       return previouslyApproved
@@ -296,11 +285,17 @@ export function getScriptHeading(
         : t('auto.components.sidebar.EpsilonKitYamlTrustDialog.commands', 'Project commands')
     case 'archive':
       return previouslyApproved
-        ? t('auto.components.sidebar.EpsilonKitYamlTrustDialog.newArchiveScript', 'New archive script')
+        ? t(
+            'auto.components.sidebar.EpsilonKitYamlTrustDialog.newArchiveScript',
+            'New archive script'
+          )
         : t('auto.components.sidebar.EpsilonKitYamlTrustDialog.archiveScript', 'Archive script')
     case 'issueCommand':
       return previouslyApproved
-        ? t('auto.components.sidebar.EpsilonKitYamlTrustDialog.newIssueCommand', 'New issue command')
+        ? t(
+            'auto.components.sidebar.EpsilonKitYamlTrustDialog.newIssueCommand',
+            'New issue command'
+          )
         : t('auto.components.sidebar.EpsilonKitYamlTrustDialog.issueCommand', 'Issue command')
     case 'vmRecipe':
       return previouslyApproved

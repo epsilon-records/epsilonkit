@@ -5,7 +5,10 @@ import {
   recoverInterruptedGuardedFileOperation,
   writeFileAtomicallyIfUnchanged
 } from '../../../filesystem/atomic-file-publication'
-import { getEpsilonKitManagedCodexHomePath, getSystemCodexHomePath } from '../homes/codex-home-paths'
+import {
+  getEpsilonKitManagedCodexHomePath,
+  getSystemCodexHomePath
+} from '../homes/codex-home-paths'
 import {
   promoteCodexRuntimeSettingsToSystem,
   snapshotCodexRuntimeSettingsBaseline,
@@ -27,6 +30,7 @@ import {
   resolveCodexConfigMirrorHomes
 } from './codex-config-mirror-source'
 import { mergeSystemCodexConfigIntoRuntime } from './codex-config-mirror-merge'
+import type { CodexConfigMirrorResult } from './codex-config-mirror.helper'
 
 // Mirrored MCP environment tokens require owner-only writes.
 const RUNTIME_CONFIG_WRITE = { mode: 0o600 } as const
@@ -206,17 +210,6 @@ function readLegacySharedHomeMcpOwnership(
     ? [observation.baseline.mcpServers, observation.baseline.mcpServerRoot]
     : [new Set(), true]
 }
-
-type CodexConfigMirrorResult =
-  | { status: 'skipped-missing-source' }
-  | { status: 'superseded' }
-  | { status: 'refused-indeterminate'; error: unknown }
-  | {
-      status: 'mirrored'
-      preservedConflictKeys: ReadonlySet<string>
-      mirroredMcpServerNames: ReadonlySet<string>
-      mirroredMcpServerRoot: boolean
-    }
 
 function syncSystemConfigIntoManagedCodexHomeUnsafe(
   homes: CodexSettingsPromotionHomes,

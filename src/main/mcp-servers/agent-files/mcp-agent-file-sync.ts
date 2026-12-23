@@ -21,10 +21,7 @@ import {
   writeAgentConfigIfUnchanged,
   type AgentConfigRemoval
 } from '../agent-configs/agent-config-file-write'
-import {
-  agentMcpConfigLocations,
-  type AgentMcpConfigContext
-} from '../agent-configs/agent-mcp-config-locations'
+import { agentMcpConfigLocations } from '../agent-configs/agent-mcp-config-locations'
 import { agentFilesOf, readHostEntries } from '../mcp-host-list'
 import { mcpServerSettingsOf } from '../mcp-host-list-launch'
 import { mcpHostListFolder } from '../mcp-host-list-folder'
@@ -50,27 +47,20 @@ import {
   withoutEpsilonKitEntries,
   type McpAgentFileEdit
 } from './mcp-agent-file-text'
+import type { McpAgentFileSyncDeps } from './mcp-agent-file-sync.helper'
+export type { McpAgentFileSyncDeps } from './mcp-agent-file-sync.helper'
 
 /** A file that changes under every attempt is left for the next change to sync. */
 const ATTEMPTS = 3
-
-export type McpAgentFileSyncDeps = {
-  /** The host list's folder. */
-  folder: string
-  userDataPath: string
-  /** This app's CLI; null when it can't be found, so no entry can be written. */
-  launcher: string | null
-  context: AgentMcpConfigContext
-  ledger: McpAgentFileLedger
-  log: (message: string) => void
-}
 
 export async function syncMcpAgentFiles(deps: McpAgentFileSyncDeps): Promise<void> {
   const { entries, file } = await readHostEntries(deps.folder)
   const agentFiles = agentFilesOf(file)
   for (const agent of MCP_FILE_AGENTS) {
     if (agentFiles[agent] && deps.launcher === null) {
-      deps.log(`[mcp-servers] EpsilonKit's CLI wasn't found, so ${agent}'s MCP file is left as it is`)
+      deps.log(
+        `[mcp-servers] EpsilonKit's CLI wasn't found, so ${agent}'s MCP file is left as it is`
+      )
       continue
     }
     const { launcher, userDataPath, context } = deps
@@ -232,7 +222,9 @@ async function syncFileOnce(
   // under the bare name (an older build) doesn't count as the user's; a copy of this EpsilonKit's own entry
   // the user renamed does.
   const epsilonkitNames =
-    before === null ? new Set<string>() : otherEpsilonKitsServerNames(edit, before, deps.userDataPath)
+    before === null
+      ? new Set<string>()
+      : otherEpsilonKitsServerNames(edit, before, deps.userDataPath)
   const adding = new Map(
     [...wanted].filter(([name, entry]) => {
       const serverName = mcpHostServerNameOfEntry(name, entry.env, deps.userDataPath) ?? name
@@ -245,7 +237,9 @@ async function syncFileOnce(
     return true
   }
   if (adding.size > 0 && added === null) {
-    deps.log(`[mcp-servers] ${path} has no object to hold EpsilonKit's entries, so it's left as it is`)
+    deps.log(
+      `[mcp-servers] ${path} has no object to hold EpsilonKit's entries, so it's left as it is`
+    )
     return true
   }
   // A file EpsilonKit made goes once nothing of the user's is in it.
@@ -263,7 +257,9 @@ async function syncFileOnce(
   const pendingCleanup =
     record && adding.size === 0 && hasIncompleteMcpAgentBlock(edit, next, deps.userDataPath)
   if (pendingCleanup) {
-    deps.log(`[mcp-servers] An incomplete EpsilonKit block remains in ${path}, so cleanup will retry`)
+    deps.log(
+      `[mcp-servers] An incomplete EpsilonKit block remains in ${path}, so cleanup will retry`
+    )
   }
   await deps.ledger.set(
     path,

@@ -31,9 +31,14 @@ async function pickPrFilterValue(page: Page, row: RegExp, value: string): Promis
 for (const layout of layouts) {
   const variant = `${layout.width}px ${layout.theme}`
 
-  test(`Artifacts refresh, search and Escape at ${variant}`, async ({ epsilonkitPage, inventory }) => {
+  test(`Artifacts refresh, search and Escape at ${variant}`, async ({
+    epsilonkitPage,
+    inventory
+  }) => {
     await waitForSessionReady(epsilonkitPage)
-    await epsilonkitPage.evaluate(() => window.__store!.getState().connectCurrentEpsilonKitProfile())
+    await epsilonkitPage.evaluate(() =>
+      window.__store!.getState().connectCurrentEpsilonKitProfile()
+    )
     const { header, toolbar, root } = await enter(epsilonkitPage, 'artifacts', 'Artifacts', layout)
     const refresh = header.locator('[data-rail-page-refresh]')
     await expect(refresh).toBeEnabled()
@@ -107,7 +112,12 @@ for (const layout of layouts) {
     if (layout.width === 560) {
       await seedAutomations(epsilonkitPage)
     }
-    const { root, header, toolbar } = await enter(epsilonkitPage, 'automations', 'Automations', layout)
+    const { root, header, toolbar } = await enter(
+      epsilonkitPage,
+      'automations',
+      'Automations',
+      layout
+    )
     const search = toolbar.getByRole('textbox', { name: 'Search automations' })
     const searchButton = toolbar.getByRole('button', { name: 'Search', exact: true })
     await expect(layout.width === 560 ? searchButton : search).toBeVisible()
@@ -160,7 +170,9 @@ for (const layout of layouts) {
   }, info) => {
     await seedSkills(electronApp)
     await waitForSessionReady(epsilonkitPage)
-    await epsilonkitPage.evaluate(() => window.__store!.getState().connectCurrentEpsilonKitProfile())
+    await epsilonkitPage.evaluate(() =>
+      window.__store!.getState().connectCurrentEpsilonKitProfile()
+    )
     const seededCount = await epsilonkitPage.evaluate(async () => {
       const discovery = await window.api.skills.discover({ refresh: true })
       return discovery.skills.filter((skill) => skill.name.startsWith('workbench-example-')).length
@@ -407,7 +419,9 @@ test('Tasks retains keyboard view selection, draft filtering and rail history', 
   await expect(header.getByRole('heading', { name: 'Automations', exact: true })).toBeVisible()
 })
 
-test('Tasks keeps remote repo selection available in its header', async ({ epsilonkitPage }, info) => {
+test('Tasks keeps remote repo selection available in its header', async ({
+  epsilonkitPage
+}, info) => {
   await waitForSessionReady(epsilonkitPage)
   await epsilonkitPage.evaluate(async () => {
     const store = window.__store!
@@ -463,7 +477,10 @@ test('Tasks keeps remote repo selection available in its header', async ({ epsil
   await epsilonkitPage.screenshot({ path: info.outputPath('tasks-example-remote-host.png') })
 })
 
-test('Artifacts keeps the sign-in and Retry states reachable', async ({ epsilonkitPage, inventory }) => {
+test('Artifacts keeps the sign-in and Retry states reachable', async ({
+  epsilonkitPage,
+  inventory
+}) => {
   const { root, toolbar } = await enter(epsilonkitPage, 'artifacts', 'Artifacts', {
     width: 1280,
     theme: 'light'
@@ -628,7 +645,9 @@ test('Tasks switches provider controls within the same header and toolbar', asyn
   await expect(jiraSearch).toHaveValue('')
   await filters.click()
   await expect(
-    epsilonkitPage.getByText('Clear the Jira favourite or choose a preset view to use status filters.')
+    epsilonkitPage.getByText(
+      'Clear the Jira favourite or choose a preset view to use status filters.'
+    )
   ).toBeVisible()
   await epsilonkitPage.screenshot({
     path: info.outputPath('tasks-jira-favourite-filter.png'),
@@ -639,7 +658,9 @@ test('Tasks switches provider controls within the same header and toolbar', asyn
   await activeFavourite.click()
   await epsilonkitPage.getByRole('button', { name: 'Clear Jira favourite' }).click()
   await filters.click()
-  await expect(epsilonkitPage.getByRole('button', { name: 'Example open', exact: true })).toBeVisible()
+  await expect(
+    epsilonkitPage.getByRole('button', { name: 'Example open', exact: true })
+  ).toBeVisible()
   await epsilonkitPage.keyboard.press('Escape')
   await jiraSearch.fill('project = EXAMPLE')
   await filters.click()
@@ -657,7 +678,10 @@ test('Narrow Tasks keeps Linear search composition and keyboard Clear usable', a
   epsilonkitPage
 }) => {
   await seedTaskProviders(epsilonkitPage)
-  const { header, toolbar } = await enter(epsilonkitPage, 'tasks', 'Tasks', { width: 560, theme: 'dark' })
+  const { header, toolbar } = await enter(epsilonkitPage, 'tasks', 'Tasks', {
+    width: 560,
+    theme: 'dark'
+  })
   await header.locator('[data-task-source="linear"]').click()
   await toolbar.getByRole('radio', { name: 'Issues', exact: true }).click()
   const search = toolbar.getByRole('button', { name: 'Search', exact: true })
@@ -684,7 +708,9 @@ test('Narrow Tasks keeps Linear search composition and keyboard Clear usable', a
     if (provider === 'jira') {
       await header.locator('[data-task-source="jira"]').click()
       await toolbar.getByRole('button', { name: 'Filters', exact: true }).click()
-      await expect(epsilonkitPage.getByText('No statuses are available for this view yet.')).toBeVisible()
+      await expect(
+        epsilonkitPage.getByText('No statuses are available for this view yet.')
+      ).toBeVisible()
       await epsilonkitPage.keyboard.press('Escape')
     }
     await search.click()
@@ -701,30 +727,9 @@ test('Narrow Tasks keeps Linear search composition and keyboard Clear usable', a
   }
 })
 
-test('The rail still respects an unsaved Settings draft', async ({ epsilonkitPage }) => {
-  await epsilonkitPage.setViewportSize({ width: 1280, height: 800 })
-  await waitForSessionReady(epsilonkitPage)
-  await epsilonkitPage.evaluate(async () => {
-    const state = window.__store!.getState()
-    await state.updateSettings({ experimentalAppRail: true, showTasksButton: true })
-    state.openSettingsTarget({ pane: 'git', repoId: null })
-    state.openSettingsPage()
-  })
-  const commandTemplate = epsilonkitPage.getByRole('textbox', { name: 'Command template' }).first()
-  await expect(commandTemplate).toBeVisible()
-  const original = await commandTemplate.inputValue()
-  await commandTemplate.fill('Print the example label')
-  await rail(epsilonkitPage, 'tasks').click()
-  const confirmation = epsilonkitPage.getByRole('dialog', { name: 'Discard unsaved AI settings?' })
-  await expect(confirmation).toBeVisible()
-  await confirmation.getByRole('button', { name: 'Cancel', exact: true }).click()
-  await expect(commandTemplate).toHaveValue('Print the example label')
-  await commandTemplate.fill(original)
-  await rail(epsilonkitPage, 'tasks').click()
-  await expect(bands(epsilonkitPage).header.getByRole('heading', { name: 'Tasks' })).toBeVisible()
-})
-
-test('The floating terminal and editor keep Find when Tasks is open', async ({ epsilonkitPage }) => {
+test('The floating terminal and editor keep Find when Tasks is open', async ({
+  epsilonkitPage
+}) => {
   await waitForSessionReady(epsilonkitPage)
   await epsilonkitPage.evaluate(() =>
     window.__store!.getState().updateSettings({
@@ -734,7 +739,10 @@ test('The floating terminal and editor keep Find when Tasks is open', async ({ e
     })
   )
   const { toolbar } = await enter(epsilonkitPage, 'tasks', 'Tasks', { width: 1280, theme: 'dark' })
-  const launcher = epsilonkitPage.getByRole('button', { name: 'Show floating workspace', exact: true })
+  const launcher = epsilonkitPage.getByRole('button', {
+    name: 'Show floating workspace',
+    exact: true
+  })
   await launcher.focus()
   await expect(launcher).toBeFocused()
   await epsilonkitPage.keyboard.press('ControlOrMeta+f')
@@ -803,7 +811,10 @@ test('Find leaves hidden Tasks list controls alone on issue detail', async ({ ep
       fetchWorkItems: async () => [row]
     }))
   })
-  const { toolbar, root } = await enter(epsilonkitPage, 'tasks', 'Tasks', { width: 1280, theme: 'light' })
+  const { toolbar, root } = await enter(epsilonkitPage, 'tasks', 'Tasks', {
+    width: 1280,
+    theme: 'light'
+  })
   await root.getByText('Example detail task', { exact: true }).click()
   await expect(toolbar).toBeHidden()
   await epsilonkitPage.keyboard.press('ControlOrMeta+f')

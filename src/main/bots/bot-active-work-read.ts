@@ -14,6 +14,8 @@ import type { EpsilonKitRuntimeService } from '../runtime/epsilonkit-runtime'
 import { type BotActiveWorkSection, botActiveWorkSection } from './bot-active-work'
 import type { BotItemRecord } from './bot-items-schema'
 import { type BotItemAccess, botItemListScope } from './bot-item-access'
+import type { BotActiveWorkItemOptions } from './bot-active-work-read.helper'
+export type { BotActiveWorkItemOptions } from './bot-active-work-read.helper'
 
 const FRESH_MS = 15_000
 const MAX_CACHE_ENTRIES = 128
@@ -29,12 +31,6 @@ const PAGE = 100
 type Listed = Pick<BotItemRecord, 'number' | 'lastActivityAt'> &
   Partial<Pick<BotItemRecord, 'snoozedUntil'>>
 type Shown = Parameters<typeof botActiveWorkSection>[0][number]
-
-export type BotActiveWorkItemOptions = {
-  order?: 'desc' | 'asc'
-  activeAtMost?: number
-  skipCounts?: boolean
-}
 
 export type BotActiveWorkReads<R extends Listed = BotItemRecord> = {
   items: (
@@ -288,7 +284,10 @@ export function createBotActiveWorkReader() {
   }
 }
 
-const readers = new WeakMap<EpsilonKitRuntimeService, ReturnType<typeof createBotActiveWorkReader>>()
+const readers = new WeakMap<
+  EpsilonKitRuntimeService,
+  ReturnType<typeof createBotActiveWorkReader>
+>()
 
 /** What a turn's live work holds: whose items, and whether the bot's workers too. */
 export type BotActiveWorkScope = { items: BotItemAccess; workers: boolean }

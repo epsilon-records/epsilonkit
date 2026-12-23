@@ -15,6 +15,7 @@ import {
 import * as attempts from './agent-cli-auto-update-attempts'
 import { runAgentCliUpdater } from './agent-cli-updater-process'
 import { runAgentCliUpdate } from './agent-cli-update-service'
+import { cli } from './agent-cli-auto-update.test-helper'
 
 const { find, eligible, refresh, policy, pin, run } = vi.hoisted(() => ({
   find: vi.fn(),
@@ -41,7 +42,9 @@ let root: string
 let mode: 'member' | 'off' | 'auto' | 'remind' | 'pending'
 let generation = 0
 let invalidate: (() => void) | undefined
-vi.mock('../epsilonkit-profiles/profile-storage-paths', () => ({ getProfileUserDataPath: () => root }))
+vi.mock('../epsilonkit-profiles/profile-storage-paths', () => ({
+  getProfileUserDataPath: () => root
+}))
 vi.mock('./agent-cli-update-service', () => ({ runAgentCliUpdate: run }))
 vi.mock('./agent-cli-own-install', () => ({ findOwnAgentCli: find }))
 vi.mock('./agent-cli-auto-update-admission', () => ({ isAgentCliAutoUpdateEligible: eligible }))
@@ -66,13 +69,6 @@ vi.mock('../epsilonkit-profiles/cloud-auth/active-team-capabilities', () => ({
   isActiveManagedAuthBlocked: () => false
 }))
 
-const cli = {
-  program: '/bin/claude',
-  realPath: '/versions/1.0.0',
-  env: {},
-  command: 'claude',
-  version: { prefixArgs: [], env: {} }
-}
 const install = { program: cli.program, channel: 'stable' } as const
 const targetVersion = '2.0.0'
 function setup() {

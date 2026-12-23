@@ -1,9 +1,9 @@
 import { botShareScopedView } from '../../../bots/team-share/bot-share-scoped-view'
 import { botToolsEpoch, forgetBotToolsEpoch } from '../../../bots/bot-tools-revision'
 import { join } from 'node:path'
-import { requireLegacyAgentSessionAccountHome } from '../../../../shared/agent-session/lifecycle/accounts/agent-session-account-home'
+
 import type { BotOwnTool, BotToolServer } from '../../../../shared/bot-tools'
-import type { Bot, BotAgent } from '../../../../shared/bot-types'
+import type { Bot } from '../../../../shared/bot-types'
 import {
   BotToolAdd,
   BotToolUpdate,
@@ -32,9 +32,7 @@ import {
   botToolProblems,
   hasBotToolsCli,
   listBotTools,
-  updateBotTool,
-  type BotToolsFolder,
-  type BotToolsHome
+  updateBotTool
 } from '../../../bots/bot-tools-host'
 import { forgetBotTools, removeBotTool } from '../../../bots/bot-tools-removal'
 import {
@@ -49,15 +47,14 @@ import {
 } from '../../../mcp-servers/mcp-host-list-health-checks'
 import { parseBotToolPaste } from '../../../../shared/bot-tool-paste'
 import { readBotToolDetails, resolveBotToolInput } from '../../../bots/bot-tool-details'
-import { claudeConfigDirEnvPatch } from '../../../claude/structured/launch/claude-config-dir-pin'
-import { lazyAgentAccountLaunchContext } from '../../agent-session/launch/structured-agent-account-launch-env'
-import { structuredAgentHostLaunchSources } from '../../agent-session/launch/structured-agent-launch-support'
-import { structuredAgentRuntimeMetadata } from '../../agent-session/installation/structured-agent-runtime-metadata'
+
 import type { EpsilonKitRuntimeService } from '../../epsilonkit-runtime'
 import { appendEpsilonKitChatCard } from '../../epsilonkit-chat-card'
-import { defineMethod, sharedByBot, InvalidArgumentError } from '../core'
+import { defineMethod, sharedByBot } from '../core'
 import { refuseFromLook, targetBot } from './bots-tools-target'
 import { problemsClient } from './problems-client'
+import { toolsHomeFor } from './bots-tools.helper'
+export { toolsHomeFor } from './bots-tools.helper'
 
 const botToolSignInFolder = (botId: string): string =>
   join(getProfileUserDataPath(), 'bot-tool-sign-in', botId)
@@ -80,37 +77,6 @@ export async function botToolsHome(rt: EpsilonKitRuntimeService, bot: Bot, agent
 }
 
 /** A tools folder with the CLI and account a new Claude Code or Codex chat runs; else its env. */
-export async function toolsHomeFor(
-  runtime: EpsilonKitRuntimeService,
-  agent: BotAgent,
-  folder: BotToolsFolder
-): Promise<BotToolsHome> {
-  if (agent !== 'claude' && agent !== 'codex') {
-    return { ...folder, agent, resolveLaunch: lazyAgentAccountLaunchContext(agent, runtime) }
-  }
-  const release = new AbortController()
-  try {
-    const sources = await structuredAgentHostLaunchSources(agent, runtime, release.signal)
-    const program = structuredAgentRuntimeMetadata(agent)?.chatProgram
-    if (!program) {
-      throw new InvalidArgumentError(`${agent} isn't available on this computer.`)
-    }
-    const { command, prefixArgs, env } = await program.resolve(sources.env, sources.commandSettings)
-    const home = requireLegacyAgentSessionAccountHome(sources.accountHome).path
-    // As a chat's launch pins it: only a non-default home; the CLI then reads the config dir its env names.
-    const cliEnv = agent === 'claude' ? { ...env, ...claudeConfigDirEnvPatch(home, { env }) } : env
-    return {
-      ...folder,
-      agent,
-      command,
-      prefixArgs: [...prefixArgs],
-      env: cliEnv,
-      accountHome: agent === 'claude' ? cliEnv.CLAUDE_CONFIG_DIR?.trim() || null : home
-    }
-  } finally {
-    release.abort()
-  }
-}
 
 const scrubs = new WeakMap<EpsilonKitRuntimeService, ClaudeMirrorScrubs>()
 
@@ -118,7 +84,11 @@ const scrubs = new WeakMap<EpsilonKitRuntimeService, ClaudeMirrorScrubs>()
  * Moves saved values an older EpsilonKit left in the bot's tools file, and in the Claude config of the
  * account its CLI runs on now, to the credential store; throws when that can't be done.
  */
-export async function scrubBotToolSecrets(rt: EpsilonKitRuntimeService, bot: Bot, agent = bot.agent) {
+export async function scrubBotToolSecrets(
+  rt: EpsilonKitRuntimeService,
+  bot: Bot,
+  agent = bot.agent
+) {
   await readBotToolServers(botHomeFolder(bot))
   if (agent !== 'claude' || !existsSync(botToolSignInFolder(bot.id))) {
     return
@@ -132,7 +102,10 @@ export async function scrubBotToolSecrets(rt: EpsilonKitRuntimeService, bot: Bot
 }
 
 /** Signs a bot's tools out before the bot is deleted; a CLI that can't run doesn't stop the delete. */
-export async function forgetDeletedBotTools(runtime: EpsilonKitRuntimeService, bot: Bot): Promise<void> {
+export async function forgetDeletedBotTools(
+  runtime: EpsilonKitRuntimeService,
+  bot: Bot
+): Promise<void> {
   const warn = (message: string) => (error: unknown) => console.warn(message, error)
   forgetBotToolSignIns(bot.id)
   forgetBotToolsEpoch(botHomeFolder(bot))

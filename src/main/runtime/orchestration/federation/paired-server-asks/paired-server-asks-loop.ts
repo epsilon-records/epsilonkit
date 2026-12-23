@@ -37,6 +37,8 @@ import {
   type PulledItem
 } from './paired-server-ask-import'
 import { lazyZodSchema } from '../../../../../shared/schema/lazy-zod-schema'
+import type { PairedServerAsksHolder } from './paired-server-asks-loop.helper'
+export type { PairedServerAsksHolder } from './paired-server-asks-loop.helper'
 
 const Answered = lazyZodSchema(() =>
   z.object({ clientAsks: z.object({ seenAs: z.string() }).optional() })
@@ -60,15 +62,6 @@ async function pairedEnvironments(
 }
 
 /** The part of a pull loop that names it to a server that sends this computer asks. */
-export type PairedServerAsksHolder = {
-  db: OrchestrationDb
-  forceOnce?: boolean
-  asks?: PairedServerAsks | null
-  /** The pairing and server answer the current asks were built from. */
-  asksFrom?: string
-  /** Read the server's status afresh before the next pull: it recovered, or an announce came. */
-  asksStale?: boolean
-}
 
 function supportKey(pairing: string, support: ServerAsksSupport | undefined): string | undefined {
   return support === undefined ? undefined : `${pairing}\0${support?.serverInstallationId ?? ''}`
@@ -227,7 +220,10 @@ export function afterPairedServerPull(
 }
 
 /** An approved card is admitted now, connected or not. */
-export function admitPairedServerAsksNow(runtime: EpsilonKitRuntimeService, environmentId: string): void {
+export function admitPairedServerAsksNow(
+  runtime: EpsilonKitRuntimeService,
+  environmentId: string
+): void {
   void admitPairedServerAsks(runtime, environmentId)
 }
 

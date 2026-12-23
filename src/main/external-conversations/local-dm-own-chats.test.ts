@@ -5,11 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { isEpsilonKitSessionId } from '../../shared/agent-session/identity/epsilonkit-session-address'
 import { testEpsilonKitSessionId } from '../../shared/agent-session/identity/epsilonkit-session-address-test-fixture'
 import { agentJournalSubmissionKey } from '../../shared/agent-session/journal/agent-session-journal-item-key'
-import type {
-  AgentJournalMessageItem,
-  AgentJournalRenderItem,
-  AgentJournalSubmission
-} from '../../shared/agent-session/journal/agent-session-journal-types'
+import type * as ns1 from '../../shared/agent-session/journal/agent-session-journal-types'
 import { agentSessionSendBodyFingerprint } from '../../shared/agent-session/requests/structured-agent-session-send-mutation'
 import type { Bot } from '../../shared/bot-types'
 import type { ExternalConversationLink } from '../../shared/connectors/external-conversation-link'
@@ -99,8 +95,8 @@ function createRealSeamHarness(bot: Bot, onFilled: () => void) {
   let nextChatSeq = 1
   let nextTurnSeq = 1
   type SessionState = {
-    items: AgentJournalRenderItem[]
-    submissions: AgentJournalSubmission[]
+    items: ns1.AgentJournalRenderItem[]
+    submissions: ns1.AgentJournalSubmission[]
     seq: number
     lastMessageId?: string
   }
@@ -153,7 +149,7 @@ function createRealSeamHarness(bot: Bot, onFilled: () => void) {
     )
 
   const completionListeners = new Set<CompletionListener>()
-  const admit = (sessionId: string, clientMessageId: string, body: AgentJournalMessageItem) => {
+  const admit = (sessionId: string, clientMessageId: string, body: ns1.AgentJournalMessageItem) => {
     const state = ensureSession(sessionId)
     const epoch = { sessionId, epoch: 'e1' } as const
     journalDb.exec('BEGIN IMMEDIATE')
@@ -193,7 +189,7 @@ function createRealSeamHarness(bot: Bot, onFilled: () => void) {
     state.items.push(item)
     state.seq = Math.max(state.seq, item.sequence)
     state.lastMessageId = clientMessageId
-    const submission: AgentJournalSubmission = {
+    const submission: ns1.AgentJournalSubmission = {
       clientMessageId,
       payloadFingerprint: clientMessageId,
       fence: 1,
@@ -216,7 +212,7 @@ function createRealSeamHarness(bot: Bot, onFilled: () => void) {
       _c: unknown,
       req: {
         envelope: { sessionId: string; clientOperationId: string }
-        body: AgentJournalMessageItem
+        body: ns1.AgentJournalMessageItem
       }
     ) => {
       const { sessionId, clientOperationId } = req.envelope
@@ -825,7 +821,11 @@ describe('Local connectors: own DM chats, bot-chat migration, and worker reports
     expected.push('[Scout] Worker report green')
     await vi.waitFor(() => expect(sentTexts).toEqual(expected))
     imNow += 3_000
-    h.runEpsilonKitTypedTurn(migrated.sessionId, 'local EpsilonKit question', 'Private iMessage EpsilonKit note')
+    h.runEpsilonKitTypedTurn(
+      migrated.sessionId,
+      'local EpsilonKit question',
+      'Private iMessage EpsilonKit note'
+    )
     // 3) Restart between turn end and delivery: send fails -> stop & reopen -> delivers once after restart.
     failSend = true
     imNow += 3_000

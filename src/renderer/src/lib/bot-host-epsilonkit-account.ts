@@ -25,25 +25,10 @@ import {
 import { refreshBotHost } from './bot-host-refresh'
 import { onBotsChanged } from './bots-changed-window-event'
 import { botHostGeneration, onBotHostCameBack } from './bot-host-link-read'
+import type { BotHostSignInView, HostEntry } from './bot-host-epsilonkit-account.helper'
+export type { BotHostSignInView } from './bot-host-epsilonkit-account.helper'
 
 /** The host's sign-in from this window: none, its page waiting on approval, or why it stopped. */
-export type BotHostSignInView =
-  | { phase: 'idle' }
-  | { phase: 'starting' }
-  | { phase: 'waiting'; prompt: EpsilonKitAccountApprovalPrompt }
-  | { phase: 'failed'; error: string }
-
-type HostEntry = {
-  status: EpsilonKitAccountServerStatus | null
-  // A read has finished, so a null status means unknown rather than not read yet.
-  settled: boolean
-  reading: Promise<boolean> | null
-  signIn: BotHostSignInView
-  // The flow this window started; a newer start or a cancel replaces it.
-  flowId: string | null
-  // Bumped on start/cancel so a start reply arriving after cancel is cancelled instead of followed.
-  startAttempt: number
-}
 
 const IDLE: BotHostSignInView = { phase: 'idle' }
 
@@ -187,7 +172,10 @@ export function useBotHostOnOwnAccount(hostId: ExecutionHostId): boolean {
   return hostId === LOCAL_EXECUTION_HOST_ID || isSameAccount(account, ownEmail)
 }
 
-function isSameAccount(account: EpsilonKitAccountServerStatus | null, ownEmail: string | null): boolean {
+function isSameAccount(
+  account: EpsilonKitAccountServerStatus | null,
+  ownEmail: string | null
+): boolean {
   return account?.state === 'signed-in' && !!account.email && account.email === ownEmail
 }
 

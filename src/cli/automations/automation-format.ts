@@ -16,7 +16,7 @@ import { quoteCliCommandArgument } from '../arguments/shell-command-quote'
 import { BOT_CHAT_ID_PREFIX } from '../../shared/bots/bot-chat-row'
 import type { RuntimeRpcSuccess } from '../../shared/remote-runtime/rpc/runtime-rpc-envelope'
 import { printResult } from '../output/command-result-output'
-import { formatLocalTime } from '../output/local-time'
+
 import { terminalSafeLine } from '../../shared/terminal/output/terminal-safe-text'
 import { ruleWarnings, type RuleWarnings } from './automation-rule-omissions'
 import { formatAutomationResultsTo } from './automation-results-to'
@@ -24,6 +24,7 @@ import {
   formatAutomationRunWaiting,
   formatAutomationRunWaitingDetail
 } from './automation-run-waiting-format'
+import { formatOnce } from './automation-format.helper'
 
 /** A column field on one line: a line break leaves the indent after it, which would shift the next column. */
 const columnField = (value: string): string =>
@@ -102,18 +103,6 @@ function formatWhen(automation: Automation): string {
 }
 
 // A wait: one run, then EpsilonKit deletes it.
-function formatOnce(automation: Automation): string {
-  const by = automation.once?.by
-  if (by === undefined) {
-    return automation.bot
-      ? `runs once, on an event or after 7 days if nothing came`
-      : `runs once, only on an event (ends unrun 7 days after it was made)`
-  }
-  // A reminder: no event, so only its time starts it.
-  return (automation.on ?? []).length === 0
-    ? `runs once at ${formatLocalTime(by, true)}`
-    : `runs once, on an event or at ${new Date(by).toISOString()}, whichever comes first`
-}
 
 /** A bot automation that runs in a chosen chat, as --runs-in takes it, with that chat's saved title. */
 function formatRunsInChat(automation: Automation): string | null {
@@ -260,7 +249,13 @@ function formatAutomationRunFollowUp(
   automationId: string,
   target: AutomationRunFollowUpTarget
 ): string {
-  const command = ['epsilonkit', 'automations', 'runs', '--id', quoteCliCommandArgument(automationId)]
+  const command = [
+    'epsilonkit',
+    'automations',
+    'runs',
+    '--id',
+    quoteCliCommandArgument(automationId)
+  ]
   // Windows shells can expand a label even inside double quotes.
   const safeEnvironment =
     target.environment &&

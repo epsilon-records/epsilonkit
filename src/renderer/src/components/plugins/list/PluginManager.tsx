@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react'
 import type { PluginHostListEntry } from '../../../../../shared/plugins/plugin-list-entry'
-import { translate } from '@/i18n/i18n'
-import { useTranslate, type Translate } from '@/i18n/use-translate'
+
+import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../ui/button'
 import { PluginCatalogLayout, type PluginCatalogFilter } from './PluginCatalogLayout'
 import { PluginListGroup } from './PluginListGroup'
@@ -42,16 +42,12 @@ import {
   type PluginListFilter
 } from './plugin-list-filter'
 import { PluginDetailPage } from '../page/PluginDetailPage'
-import { useEpsilonKitVersion, type PluginPageNavigation } from '../state/use-plugin-page-navigation'
+import {
+  useEpsilonKitVersion,
+  type PluginPageNavigation
+} from '../state/use-plugin-page-navigation'
 import type { PluginLogsState } from '../state/use-plugin-logs'
-
-function resultCountLabel(count: number, t: Translate = translate): string {
-  return count === 1
-    ? t('auto.components.settings.PluginManager.resultCountOne', '1 plugin matches')
-    : t('auto.components.settings.PluginManager.resultCount', '{{value0}} plugins match', {
-        value0: count
-      })
-}
+import { resultCountLabel } from './PluginManager.helper'
 
 type PluginManagerProps = {
   plugins: readonly PluginHostListEntry[]

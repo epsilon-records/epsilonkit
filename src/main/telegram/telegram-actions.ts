@@ -6,7 +6,7 @@ import { inlineUntrusted } from '../../shared/quoted-text-fence'
 import { localGroupAllowed, localSenderRole } from '../local-connectors/admission'
 import { abortedLocalAction, type LocalChatActions } from '../local-connectors/chat-actions'
 import { isPrivateTelegramChatId } from './telegram-addressing'
-import type { TelegramBotApiClient } from './telegram-bot-api'
+
 import { handleTelegramRead } from './telegram-action-read-download'
 import { telegramConnectorOn } from './telegram-switch'
 import {
@@ -18,18 +18,8 @@ import {
   type PostableTelegramRef,
   type TelegramActionHost
 } from './telegram-action-refs'
+import type { Dest } from './telegram-actions.helper'
 
-type Dest = {
-  botId: string
-  client: TelegramBotApiClient
-  chatId: number
-  kind: 'owner' | 'member' | 'group'
-  name: string
-  username?: string
-  label: string
-  seen: boolean
-  lastSeenAt: number
-}
 type Failure = Extract<ConnectorActionResponse, { ok: false }>
 
 const FIND_NOTE =
@@ -246,7 +236,11 @@ export const telegramChatActions: LocalChatActions = {
     if (!bots.length) {
       return null
     }
-    const base = { source: 'telegram' as const, tool: 'epsilonkit telegram', actsAs: 'bot' as const }
+    const base = {
+      source: 'telegram' as const,
+      tool: 'epsilonkit telegram',
+      actsAs: 'bot' as const
+    }
     if (!telegramConnectorOn()) {
       return {
         ...base,

@@ -9,7 +9,6 @@ import { OrchestrationError } from '../../../../../orchestration/orchestration-e
 import {
   createPendingWorkerLaunchReceipt,
   formatDroppedInheritedLaunchWarning,
-  joinWorkerStartWarnings,
   parseRecordedWorkerLaunchOptions,
   resolveFederatedWorkerLaunchPreferences,
   type OrchestrationWorkerLaunchReceipt,
@@ -20,9 +19,13 @@ import {
   retryWorkspaceGoneError,
   translateRemoteRetryWorkspaceError
 } from './worker-start-selector-refusal'
+export { withRemoteStartWarning } from './worker-retry-launch-defaults.helper'
 
 type RetryLaunchRuntime = Partial<
-  Pick<EpsilonKitRuntimeService, 'resolveOrchestrationAgentLauncher' | 'resolveOrchestrationWorkerServer'>
+  Pick<
+    EpsilonKitRuntimeService,
+    'resolveOrchestrationAgentLauncher' | 'resolveOrchestrationWorkerServer'
+  >
 >
 
 const REMOTE_LAUNCH_PREFERENCE_MESSAGE =
@@ -209,16 +212,6 @@ export async function callRemoteStartWithRetryLaunchFallback<T>(args: {
       droppedWarning
     }
   }
-}
-
-export function withRemoteStartWarning<T>(answer: T, warning: string | undefined): T {
-  if (!warning || !answer || typeof answer !== 'object') {
-    return answer
-  }
-  const existing =
-    'warning' in answer && typeof answer.warning === 'string' ? answer.warning : undefined
-  const joined = joinWorkerStartWarnings(warning, existing)
-  return joined ? { ...answer, warning: joined } : answer
 }
 
 function isRemoteLaunchRefusal(error: unknown): error is OrchestrationError {

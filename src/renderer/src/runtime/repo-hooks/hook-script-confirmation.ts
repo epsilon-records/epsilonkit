@@ -27,6 +27,10 @@ import {
   raceHookTrustAbort,
   readPairedTrustSnapshot
 } from './hook-trust-prompt-queue'
+import type { HookTrustContext } from './hook-script-confirmation.helper'
+import { usesVersionedHookTrust } from './hook-script-confirmation.helper'
+export type { HookTrustContext } from './hook-script-confirmation.helper'
+export { usesVersionedHookTrust } from './hook-script-confirmation.helper'
 export {
   HOOK_SKIPPED_WARNING_TOAST_MS,
   HOOK_TRUST_ABORTED,
@@ -35,18 +39,7 @@ export {
   showEpsilonKitYamlReviewInspectionError
 } from './hook-trust-prompt-queue'
 
-export type HookTrustContext = 'workspace' | 'vm' | 'automation'
 export type SkippedSetupReview = 'created-branch' | 'automation' | 'deleted-archive' | 'settings'
-
-export function usesVersionedHookTrust(
-  state: Pick<AppState, 'repos'>,
-  repoId: string,
-  context: HookTrustContext,
-  hostId?: ExecutionHostId
-): boolean {
-  const trustRepos = reposForPairedHookTrustHost(state.repos, hostId)
-  return context === 'vm' || isEpsilonKitHookRepoIdOnSeveralHosts(trustRepos, repoId)
-}
 
 function sharedArchiveFolder(
   state: Pick<AppState, 'repos' | 'projectGroups'>,
@@ -214,7 +207,11 @@ export async function confirmScriptContent(
     approvedContentHash: contentHash,
     ...(hashes.length > 0 ? { approvedContentHashes: hashes } : {})
   })
-  const existingHashes = approvedEpsilonKitHookContentHashes(trustedEpsilonKitHooks, repoId, scriptKind)
+  const existingHashes = approvedEpsilonKitHookContentHashes(
+    trustedEpsilonKitHooks,
+    repoId,
+    scriptKind
+  )
   const sharedFolder = sharedArchiveFolder(state, repoId, scriptKind, resolvedHostId)
   // Setup includes command tabs and must match the content the host will run.
   if (
@@ -312,7 +309,8 @@ export async function confirmScriptContent(
       (!pairedHost || Boolean(pairing?.isCurrent())) &&
       (decision === 'trust'
         ? Boolean(savedTrust[repoId]?.all)
-        : !versionOnly || isEpsilonKitHookContentApproved(savedTrust, repoId, scriptKind, contentHash))
+        : !versionOnly ||
+          isEpsilonKitHookContentApproved(savedTrust, repoId, scriptKind, contentHash))
     if (!trustConfirmed) {
       return skipHookApproval('save-failed', { hasSharedScript: true })
     }

@@ -7,18 +7,10 @@ import type {
 import { joinSentences, sentenceStop } from '../../../../../src/shared/text/sentence-joining'
 import type { Translate } from '../../../i18n/mobile-i18n'
 import { mobileAgentSessionFailureSay } from './agent-session-failure-copy'
+import { HOST_UPDATE_SENTENCES } from './agent-session-write-notice-copy.helper'
 
 // The one list of sentences saying the chat's computer needs a newer EpsilonKit: with its shared update line
 // ("Needs a newer EpsilonKit on <computer>") they name it, and a notice holding one offers its Update.
-const HOST_UPDATE_SENTENCES: Partial<
-  Record<AgentSessionWriteNoticeSentence, (t: Translate, update: string) => string>
-> = {
-  capacity: (t, update) =>
-    joinSentences([t('session.writeNotice.requestLimit', 'EpsilonKit hit a request limit.'), update]),
-  unsupported: (_t, update) => update,
-  updateEpsilonKitToKeepUsing: (_t, update) => update,
-  updateEpsilonKitToOpenChat: (_t, update) => update
-}
 
 /** A notice only a newer EpsilonKit on the chat's computer fixes, so it offers the shared notice's Update. */
 export function agentSessionWriteNoticeNeedsHostUpdate(
@@ -109,7 +101,10 @@ function baseWriteNoticeSentences(
     cancelNotSaved: () =>
       t('session.writeNotice.cancelNotSaved', "Couldn't cancel this question or approval."),
     historyUnreadable: () =>
-      t('session.writeNotice.historyUnreadable', "EpsilonKit couldn't read this chat's saved history."),
+      t(
+        'session.writeNotice.historyUnreadable',
+        "EpsilonKit couldn't read this chat's saved history."
+      ),
     historyUnusable: () => t('session.writeNotice.historyUnusable', 'Unable to load this chat.'),
     historyUnavailable: () =>
       t(
@@ -127,7 +122,10 @@ function baseWriteNoticeSentences(
     updateEpsilonKitToKeepUsing: () =>
       t('session.writeNotice.updateEpsilonKitToKeepUsing', 'Update EpsilonKit to keep using them.'),
     chatSavedByNewerEpsilonKit: () =>
-      t('session.writeNotice.chatSavedByNewerEpsilonKit', 'This chat was saved by a newer EpsilonKit.'),
+      t(
+        'session.writeNotice.chatSavedByNewerEpsilonKit',
+        'This chat was saved by a newer EpsilonKit.'
+      ),
     updateEpsilonKitToOpenChat: () =>
       t('session.writeNotice.updateEpsilonKitToOpenChat', 'Update EpsilonKit to open it.'),
     unsupported: () =>
@@ -271,7 +269,10 @@ function baseWriteNoticeSentences(
       ),
     waitMoment: () => t('session.writeNotice.waitMoment', 'Wait a moment.'),
     recordUnreadable: () =>
-      t('session.writeNotice.recordUnreadable', "EpsilonKit couldn't read this chat's saved state."),
+      t(
+        'session.writeNotice.recordUnreadable',
+        "EpsilonKit couldn't read this chat's saved state."
+      ),
     mailOwnerUnconfirmed: () =>
       t(
         'session.writeNotice.mailOwnerUnconfirmed',

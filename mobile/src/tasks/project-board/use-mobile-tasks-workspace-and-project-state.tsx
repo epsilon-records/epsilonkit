@@ -38,6 +38,8 @@ import type {
   WorkspaceCreateDraft,
   WorkspaceSparseDraft
 } from '../mobile-tasks-project-workspace-types'
+import { useMobileTasksMutation } from './use-mobile-tasks-workspace-and-project-state.helper'
+export { useMobileTasksMutation } from './use-mobile-tasks-workspace-and-project-state.helper'
 
 export function useMobileTasksWorkspaceAndProjectState(model: RouteAndItemStateModel) {
   // Jira/Linear issues have no repo; ask for a target instead of choosing the first.
@@ -99,8 +101,10 @@ export function useMobileTasksWorkspaceAndProjectState(model: RouteAndItemStateM
   const [linearSubIssueTitle, setLinearSubIssueTitle] = useState('')
   const [taskStateHydrated, setTaskStateHydrated] = useState(false)
   const [runtimeTaskSettings, setRuntimeTaskSettings] = useState<RuntimeTaskSettings>({})
-  const [trustedEpsilonKitHooks, setTrustedEpsilonKitHooks] = useState<PersistedTrustedEpsilonKitHooks>({})
-  const [epsilonkitYamlTrustPrompt, setEpsilonKitYamlTrustPrompt] = useState<EpsilonKitYamlTrustPrompt | null>(null)
+  const [trustedEpsilonKitHooks, setTrustedEpsilonKitHooks] =
+    useState<PersistedTrustedEpsilonKitHooks>({})
+  const [epsilonkitYamlTrustPrompt, setEpsilonKitYamlTrustPrompt] =
+    useState<EpsilonKitYamlTrustPrompt | null>(null)
   const [githubProjectSettings, setGithubProjectSettings] = useState<GitHubProjectSettings>(
     EMPTY_GITHUB_PROJECT_SETTINGS
   )
@@ -269,7 +273,8 @@ export function useMobileTasksWorkspaceAndProjectState(model: RouteAndItemStateM
     setSetupPrompt,
     // A created workspace's review, including its approved run, keeps its item busy until it settles.
     creatingKey:
-      creatingKey ?? (epsilonkitYamlTrustPrompt?.created ? epsilonkitYamlTrustPrompt.item.key : null),
+      creatingKey ??
+      (epsilonkitYamlTrustPrompt?.created ? epsilonkitYamlTrustPrompt.item.key : null),
     setCreatingKey,
     mutatingStatus,
     tryBeginMutation,
@@ -384,25 +389,3 @@ export function useMobileTasksWorkspaceAndProjectState(model: RouteAndItemStateM
 export type WorkspaceAndProjectStateModel = ReturnType<
   typeof useMobileTasksWorkspaceAndProjectState
 >
-
-export function useMobileTasksMutation() {
-  const inFlight = useRef(false)
-  const [mutatingStatus, setMutatingStatus] = useState(false)
-  const tryBeginMutation = useCallback(() => {
-    if (inFlight.current) {
-      return null
-    }
-    inFlight.current = true
-    setMutatingStatus(true)
-    let finished = false
-    return () => {
-      if (finished) {
-        return
-      }
-      finished = true
-      inFlight.current = false
-      setMutatingStatus(false)
-    }
-  }, [])
-  return { mutatingStatus, tryBeginMutation }
-}

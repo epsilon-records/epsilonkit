@@ -13,9 +13,9 @@ import type { AgentType } from '../../../../../shared/agent-status/contracts/age
 import { formatAgentTypeLabel } from '../../../../../shared/agent-status/presentation/agent-type-label'
 import { structuredChatDisplayName } from '../../../../../shared/agent-session/view/structured-chat-row-name'
 import type { Tab } from '../../../../../shared/workspace-layout/tab-groups/tab-types'
-import type { Bot } from '../../../../../shared/bot-types'
+
 import { homeBotName } from '../../../../bots/bot-session-tabs'
-import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
+
 import type {
   TerminalLayoutSnapshot,
   TerminalTab
@@ -29,6 +29,9 @@ import {
   type AgentSessionRecordReader
 } from '../../addressing/session-lineage/structured-session-lineage'
 import { logWorkerLaunchObservationFailure } from '../../workers/launch/worker-launch-observation'
+import type { SenderNamingStore } from './orchestration-sender-name.helper'
+export type { SenderNamingStore } from './orchestration-sender-name.helper'
+export { readGeneratedTitlesEnabled } from './orchestration-sender-name.helper'
 
 export type SenderHookRow = Pick<
   AgentStatusIpcPayload,
@@ -173,15 +176,8 @@ export type SenderNamingSources = {
 }
 
 /** The host store a sender is named from: its settings and its bots. */
-export type SenderNamingStore = {
-  getSettings?: () => Partial<Pick<GlobalSettings, 'tabAutoGenerateTitle' | 'botsEnabled'>>
-  getBots?: () => readonly Pick<Bot, 'name' | 'folderWorkspaceId'>[]
-}
 
 /** The person's "generate tab titles" setting, which decides whether a generated title names a tab. */
-export function readGeneratedTitlesEnabled(store: SenderNamingStore | null | undefined): boolean {
-  return store?.getSettings?.()?.tabAutoGenerateTitle === true
-}
 
 type Party = AgentMessageSender['party']
 
@@ -205,7 +201,9 @@ export function observeOrchestrationSender(
   const remote = dispatchId ? db?.getFederatedDispatch(dispatchId) : undefined
   const scope = readWorkerTerminalHostScope(role?.host_scope)
   const local = !remote && scope.kind !== 'remote' && scope.kind !== 'unreadable'
-  const sessionId = !local ? null : (role?.assignee_epsilonkit_session_id ?? party.epsilonkitSessionId)
+  const sessionId = !local
+    ? null
+    : (role?.assignee_epsilonkit_session_id ?? party.epsilonkitSessionId)
   const chat = sessionId ? structuredChatNaming(sessionId, sources) : null
   const handle = !local ? null : (role?.assignee_handle ?? party.terminalHandle)
   const candidate = handle ? sources.terminal(handle) : null

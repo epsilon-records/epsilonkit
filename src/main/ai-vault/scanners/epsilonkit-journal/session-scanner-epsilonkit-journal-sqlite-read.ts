@@ -23,12 +23,11 @@ import type { DecodedSessionMessage } from '../../transcripts/session-decoded-me
 import { NO_TRANSCRIPT_MESSAGES } from '../../transcripts/session-transcript-consumers'
 import { resolveEpsilonKitJournalRecordCwd } from './epsilonkit-journal-sqlite-protocol'
 import { decodeStoredJournalMessage } from './session-scanner-epsilonkit-journal-message-decode'
+import { latestContextClearSequence } from './session-scanner-epsilonkit-journal-sqlite-read.helper'
 
 const PREVIEW_TURNS = 12
 export const VISIBLE_MESSAGE_WHERE =
   "session_id = ? AND epoch = ? AND hidden = 0 AND root = 1 AND kind = 'message' AND message_role IN ('user', 'assistant')"
-const CONTEXT_CLEAR_FLOOR_SQL =
-  'SELECT MAX(sequence) AS sequence FROM journal_items WHERE session_id = ? AND epoch = ? AND hidden = 0 AND context_clear = 1'
 
 export type EpsilonKitJournalReadArgs = {
   dbPath: string
@@ -51,22 +50,16 @@ type EpsilonKitJournalHeader = {
   nativeId: string
 }
 
-function latestContextClearSequence(
-  db: SyncDatabase,
-  sessionId: string,
-  epoch: string
-): number | null {
-  const seq = asRecord(db.prepare(CONTEXT_CLEAR_FLOOR_SQL).get(sessionId, epoch))?.sequence
-  return typeof seq === 'number' ? seq : null
-}
-
 function decodedTextParts(message: DecodedSessionMessage): string[] {
   return message.blocks.flatMap((block) => (block.kind === 'text' ? [block.text] : []))
 }
 
 function readEpsilonKitJournalHeader(
   db: SyncDatabase,
-  args: Pick<EpsilonKitJournalReadArgs, 'epsilonkitSessionId' | 'folderWorkspacePathsById' | 'onSnapshot'>
+  args: Pick<
+    EpsilonKitJournalReadArgs,
+    'epsilonkitSessionId' | 'folderWorkspacePathsById' | 'onSnapshot'
+  >
 ): EpsilonKitJournalHeader | null {
   if (
     !tableExists(db, 'agent_session_records') ||
@@ -145,7 +138,10 @@ export type EpsilonKitJournalVisibleMessages = {
 /** Visible messages after the latest /clear; null when the chat has none. */
 export function readEpsilonKitJournalVisibleMessages(
   db: SyncDatabase,
-  args: Pick<EpsilonKitJournalReadArgs, 'epsilonkitSessionId' | 'folderWorkspacePathsById' | 'onSnapshot'>
+  args: Pick<
+    EpsilonKitJournalReadArgs,
+    'epsilonkitSessionId' | 'folderWorkspacePathsById' | 'onSnapshot'
+  >
 ): EpsilonKitJournalVisibleMessages | null {
   const header = readEpsilonKitJournalHeader(db, args)
   if (!header) {
@@ -279,7 +275,9 @@ export function createJournalAccumulator(
   return accumulator
 }
 
-export function parseEpsilonKitJournalSqliteSession(args: EpsilonKitJournalReadArgs): AiVaultSession | null {
+export function parseEpsilonKitJournalSqliteSession(
+  args: EpsilonKitJournalReadArgs
+): AiVaultSession | null {
   if (!existsSync(args.dbPath)) {
     return null
   }

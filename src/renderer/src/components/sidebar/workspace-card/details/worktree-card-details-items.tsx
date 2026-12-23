@@ -12,6 +12,7 @@ import { getWorkspaceAttachmentKey } from '../../../../../../shared/workspace-at
 import { WorktreeCardLineActivity } from './worktree-card-line-activity'
 import { useWorktreeCardDetailsHoverControl } from './worktree-card-details-hover-state'
 import { createIndicatorHoverHandlers } from '../identity/worktree-card-header-items'
+import { canUnlink } from './worktree-card-details-items.helper'
 
 const EMPTY_ATTACHMENTS: readonly WorkspaceAttachment[] = []
 
@@ -116,22 +117,6 @@ export function renderWorktreeCardIndicators(
       )}
     </div>
   )
-}
-
-function canUnlink(card: WorktreeCardController): boolean {
-  if (card.affiliateListMode) {
-    return false
-  }
-  if (card.canUnlinkReview) {
-    return true
-  }
-  const attachments = getReadonlyWorkspaceAttachments(card.worktree)
-  for (let i = 0; i < attachments.length; i += 1) {
-    if (attachments[i].type !== 'issue') {
-      return true
-    }
-  }
-  return false
 }
 
 function linearAttachmentDisplay(
@@ -246,12 +231,17 @@ export function WorktreeCardReferenceDetailsHover({
         }
       }}
       onEditIssue={affiliateListMode ? undefined : card.handleEditIssue}
-      onOpenGitHubIssueInEpsilonKit={canOpenGitHubIssue ? card.handleOpenGitHubIssueInEpsilonKit : undefined}
+      onOpenGitHubIssueInEpsilonKit={
+        canOpenGitHubIssue ? card.handleOpenGitHubIssueInEpsilonKit : undefined
+      }
       onOpenIssueInBrowser={canOpenGitHubIssue ? card.handleOpenIssueInBrowser : undefined}
-      onOpenLinearIssueInEpsilonKit={canOpenLinear ? card.handleOpenLinearIssueInEpsilonKit : undefined}
+      onOpenLinearIssueInEpsilonKit={
+        canOpenLinear ? card.handleOpenLinearIssueInEpsilonKit : undefined
+      }
       onOpenReviewInEpsilonKit={
         repo
-          ? (event, targetReview) => card.handleOpenReviewInEpsilonKit(event, targetReview ?? review)
+          ? (event, targetReview) =>
+              card.handleOpenReviewInEpsilonKit(event, targetReview ?? review)
           : undefined
       }
       onUnlinkReview={onUnlinkReview}
@@ -303,7 +293,9 @@ export function WorktreeCardMetaDetailsHover({
       onOpenIssueInBrowser={
         metaIssue && 'url' in metaIssue && metaIssue.url ? card.handleOpenIssueInBrowser : undefined
       }
-      onOpenLinearIssueInEpsilonKit={card.linearIssue?.url ? card.handleOpenLinearIssueInEpsilonKit : undefined}
+      onOpenLinearIssueInEpsilonKit={
+        card.linearIssue?.url ? card.handleOpenLinearIssueInEpsilonKit : undefined
+      }
       onOpenReviewInEpsilonKit={repo ? card.handleOpenReviewInEpsilonKit : undefined}
       onOpenReviewInBrowser={metaReview?.url ? card.handleOpenReviewInBrowser : undefined}
       onOpenAutomation={affiliateListMode ? undefined : card.handleOpenAutomation}
@@ -402,7 +394,9 @@ export function WorktreeCardIdentityHover({
           ? card.handleOpenIssueInBrowser
           : undefined
       }
-      onOpenLinearIssueInEpsilonKit={card.linearIssue?.url ? card.handleOpenLinearIssueInEpsilonKit : undefined}
+      onOpenLinearIssueInEpsilonKit={
+        card.linearIssue?.url ? card.handleOpenLinearIssueInEpsilonKit : undefined
+      }
       onOpenReviewInEpsilonKit={repo ? card.handleOpenReviewInEpsilonKit : undefined}
       onOpenReviewInBrowser={hoverReview?.url ? card.handleOpenReviewInBrowser : undefined}
       onOpenAutomation={affiliateListMode ? undefined : card.handleOpenAutomation}

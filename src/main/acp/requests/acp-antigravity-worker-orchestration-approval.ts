@@ -4,22 +4,14 @@ import { readdir } from 'node:fs/promises'
 import { posix, resolve, win32 } from 'node:path'
 import type { RequestPermissionRequest } from '../generated/acp-protocol.generated'
 import { tokenizeSimpleCommand } from './acp-simple-command-tokenizer'
+import type { SubcommandFlags } from './acp-antigravity-worker-orchestration-approval.helper'
+import { flags } from './acp-antigravity-worker-orchestration-approval.helper'
 
 const BARE_ORCA_LAUNCHER_POSIX = /^epsilonkit(?:-dev|-ide)?$/
 const BARE_ORCA_LAUNCHER_WIN32 = /^epsilonkit(?:-dev|-ide)?(?:\.exe)?$/i
 
 const COMMAND_INPUT_KEYS = ['CommandLine', 'command_line', 'commandLine', 'command'] as const
 const CWD_INPUT_KEYS = ['Cwd', 'WorkingDirectory', 'working_dir', 'workingDir', 'cwd'] as const
-
-type SubcommandFlags = {
-  readonly valueFlags: ReadonlySet<string>
-  readonly booleanFlags: ReadonlySet<string>
-}
-
-const flags = (value: string, bool = 'json'): SubcommandFlags => ({
-  valueFlags: new Set(value.split(' ')),
-  booleanFlags: new Set(bool.split(' '))
-})
 
 // Closed worker orchestration surface (excludes --to, --on, --on-client, --chat, --item, --file,
 // --body-file, --note-file, --payload, --run, --status, --ack, --pairing-code, --environment).
@@ -316,7 +308,12 @@ export async function hasWindowsCwdShadowingLauncher(
 /** True only when an Antigravity execute permission request runs one safe worker orchestration CLI command. */
 export async function isAllowedAntigravityWorkerOrchestrationCommand(
   request: RequestPermissionRequest,
-  target: { cwd: string; epsilonkitCliCommand?: string; platform?: NodeJS.Platform; pathext?: string }
+  target: {
+    cwd: string
+    epsilonkitCliCommand?: string
+    platform?: NodeJS.Platform
+    pathext?: string
+  }
 ): Promise<boolean> {
   const parsed = parseAllowedAntigravityWorkerOrchestrationCommand(request, target)
   if (!parsed) {

@@ -18,7 +18,7 @@ import { keepSessionPicksOnBot } from '../../../../bots/bot-session-option-picks
 import { assertTeamAllowsBots, botsBlockedByTeam } from '../../../../bots/bot-team-policy'
 import { withoutSendCheckedEffortPicks } from '../../../../native-chat/agent-session-wire/options/send-checked-effort-picks'
 import { isHostOwnPhone } from '../../callers/host-own-phone'
-import { omitChatNamingForNonDesktopCaller } from '../../../client/settings/runtime-client-settings-shape'
+
 import { isAgentRpcCaller } from '../../callers/rpc-caller-identity'
 import {
   NativeChatSessionOptionsMutation,
@@ -39,6 +39,7 @@ import {
   assertTerminalQuickCommandMutationReadableForClient,
   projectTerminalQuickCommandsForClient
 } from '../terminal/terminal-quick-command-client-capabilities'
+import { isPairedDesktopPerson, projectSettingsForCaller } from './client-ui.helper'
 
 function uiForCaller(
   state: PersistedUIState,
@@ -55,17 +56,6 @@ function uiForCaller(
     ? { ...ui, hideWorkspacesFromOtherDevices: state.hideWorkspacesFromOtherDevices === true }
     : ui
 }
-
-const isPairedDesktopPerson = (ctx: RpcContext): boolean =>
-  ctx.callerScope?.kind === 'runtime-paired' &&
-  !ctx.callerScope.browser &&
-  ctx.caller?.kind === 'paired-device' &&
-  isPersonCaller(ctx)
-
-const projectSettingsForCaller = <T extends { chatNaming?: unknown }>(
-  settings: T,
-  ctx: RpcContext
-): T => (isPairedDesktopPerson(ctx) ? settings : omitChatNamingForNonDesktopCaller(settings))
 
 export const CLIENT_UI_METHODS = [
   defineMethod({
@@ -246,7 +236,10 @@ export const CLIENT_UI_METHODS = [
     params: UiUpdate,
     // Keep pairing-local keys in the strict schema for older clients, then strip them here instead of rejecting their whole payload.
     handler: async (params, context) => {
-      if (params.trustedEpsilonKitHooks !== undefined && (context.plugin || !isPersonCaller(context))) {
+      if (
+        params.trustedEpsilonKitHooks !== undefined &&
+        (context.plugin || !isPersonCaller(context))
+      ) {
         throw new InvalidArgumentError('Only a person can change epsilonkit.yaml hook trust.')
       }
       const ownPhoneFilter =

@@ -32,6 +32,8 @@ import {
   readBrowserExtensionWorkerShim
 } from '../api-runtime/browser-extension-worker-shim-source'
 import { copyPath } from '../../../../shared/copy-path'
+import type { PreparedBrowserExtensionDirectory } from './browser-extension-load-directory.helper'
+export type { PreparedBrowserExtensionDirectory } from './browser-extension-load-directory.helper'
 
 /**
  * EpsilonKit loads every extension from a folder it owns, so it can add its worker's shim loading, API shim
@@ -39,14 +41,6 @@ import { copyPath } from '../../../../shared/copy-path'
  */
 
 export type BrowserExtensionLoadSource = Pick<InstalledBrowserExtension, 'source' | 'path'>
-
-export type PreparedBrowserExtensionDirectory = {
-  directory: string
-  extensionId: string
-  /** Changes whenever the worker's scripts change; null means re-register on every load. */
-  workerSignature: string | null
-  hasWorker: boolean
-}
 
 /** Chromium's id for a manifest key: the first 128 bits of SHA-256 over the key, as a–p. */
 export function chromeExtensionIdFromKey(base64Key: string): string {
@@ -205,7 +199,9 @@ export async function refuseEpsilonKitFileCollisions(
   for (const path of [...ORCA_ROOT_FILES, ...workerFiles]) {
     const target = resolveInsideExtensionDirectory(directory, path)
     if (target && (await stat(target).catch(() => null))) {
-      throw new Error(`EpsilonKit can't load this extension: its file ${path} uses a name EpsilonKit reserves`)
+      throw new Error(
+        `EpsilonKit can't load this extension: its file ${path} uses a name EpsilonKit reserves`
+      )
     }
   }
 }

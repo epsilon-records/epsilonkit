@@ -1,12 +1,7 @@
 import { translate } from '../../i18n/mobile-i18n'
-import { useEffect, useMemo, useState, type Dispatch, type SetStateAction } from 'react'
-import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
-import type { BrowserScreencastFrameMetadata } from './browser-screencast-protocol'
-import type { MobileBrowserViewMode } from './browser-screencast-request-parameters'
-import {
-  useSettledBrowserScreencastRequest,
-  type SettledBrowserViewport
-} from './use-settled-browser-screencast-request'
+import { useEffect, useMemo, useState } from 'react'
+
+import { useSettledBrowserScreencastRequest } from './use-settled-browser-screencast-request'
 import {
   MAX_ZOOM,
   MIN_ZOOM,
@@ -16,55 +11,18 @@ import {
 } from './mobile-browser-frame-state'
 import {
   clampBrowserZoomState,
-  computeBrowserFrameGeometry,
-  type BrowserTouchLayout,
-  type BrowserZoomState
+  computeBrowserFrameGeometry
 } from '../page-interaction/browser-touch-geometry'
-import type { MobileBrowserTab } from '../../session/tabs/mobile-session-tabs'
+
 import {
   handleBrowserScreencastEvent,
   readScreencastReady,
-  type BrowserDialogState,
   type ScreencastEvent
 } from './mobile-browser-stream-events'
 import { createBrowserFramePacer } from './browser-frame-pacer'
 import { createBrowserScreencastAckScheduler } from './browser-screencast-ack-scheduler'
 import { useMobileBrowserRequest } from '../page-interaction/use-mobile-browser-request'
-
-type MobileBrowserStreamArgs = {
-  addressFocusedRef: { current: boolean }
-  binaryScreencastGranted: boolean
-  browserViewMode: MobileBrowserViewMode
-  busyRef: { current: boolean }
-  cacheKey: string | null
-  client: RpcClient | null
-  frameMetadata: BrowserScreencastFrameMetadata | null
-  frameMetadataRef: { current: BrowserScreencastFrameMetadata | null }
-  /** Null while the app is away; each return to the foreground is a new value. */
-  foregroundVisit: number | null
-  initialFrameUri: string | null
-  lastStreamCacheKeyRef: { current: string | null }
-  lastZoomResetUrlRef: { current: string }
-  layout: BrowserTouchLayout | null
-  settledViewport: SettledBrowserViewport
-  resetBrowserZoomState: () => void
-  screencastSupported: boolean | null
-  setAddressValue: Dispatch<SetStateAction<string>>
-  setBusy: Dispatch<SetStateAction<boolean>>
-  setDialog: Dispatch<SetStateAction<BrowserDialogState | null>>
-  /** The host streams page prompts and relays their answers (browser.page-prompts.v1). */
-  pagePromptsSupported: boolean
-  /** Takes the stream's prompt and download events; true when it handled one. */
-  handlePageEvent: (payload: unknown) => boolean
-  clearPagePrompt: () => void
-  setError: Dispatch<SetStateAction<string | null>>
-  setFrameMetadata: Dispatch<SetStateAction<BrowserScreencastFrameMetadata | null>>
-  setZoom: Dispatch<SetStateAction<BrowserZoomState>>
-  streamGenerationRef: { current: number }
-  tab: MobileBrowserTab
-  worktreeId: string
-  zoomRef: { current: BrowserZoomState }
-}
+import type { MobileBrowserStreamArgs } from './use-mobile-browser-stream.helper'
 
 export function useMobileBrowserStream(args: MobileBrowserStreamArgs) {
   const {
@@ -188,7 +146,10 @@ export function useMobileBrowserStream(args: MobileBrowserStreamArgs) {
       if (!binaryScreencastGranted) {
         // Check app-local limitation before desktop reply; desktop updates cannot change phone build.
         setError(
-          translate('browser.stream.updateApp', 'Update the EpsilonKit app to stream browser tabs here.')
+          translate(
+            'browser.stream.updateApp',
+            'Update the EpsilonKit app to stream browser tabs here.'
+          )
         )
       } else if (screencastSupported === false) {
         // Every host new enough to pair streams when it has a browser window, so a refusal means it has none.

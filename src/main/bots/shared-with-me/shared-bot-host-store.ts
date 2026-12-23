@@ -12,10 +12,11 @@ import { NODE_PAIRED_E2EE_PRIMITIVES } from '../../../shared/remote-runtime/e2ee
 import nacl from 'tweetnacl'
 import { lazyZodSchema } from '../../../shared/schema/lazy-zod-schema'
 import { isMissingFileError } from '../../runtime/rpc/server/pairing/device-registry-corruption'
+import { Text, SharedBotPhone } from './shared-bot-host-store.helper'
+export type { SharedBotPhone } from './shared-bot-host-store.helper'
 
 export const SHARED_BOT_HOSTS_FILENAME = 'shared-bot-hosts.json'
 
-const Text = lazyZodSchema(() => z.string().min(1))
 const KeyPair = lazyZodSchema(() => z.looseObject({ publicKeyB64: Text, secretKeyB64: Text }))
 
 export const SharedBotHeldMessage = lazyZodSchema(() =>
@@ -58,14 +59,6 @@ export type SharedBotKeptStatus = z.infer<typeof KeptStatus>
 
 // A phone of this computer's that the host gave a key of its own: `removed` once the phone was unpaired
 // here, until the host has ended that key.
-const SharedBotPhone = lazyZodSchema(() =>
-  z.looseObject({
-    phoneDeviceId: Text,
-    hostDeviceId: Text,
-    removed: z.literal(true).optional()
-  })
-)
-export type SharedBotPhone = z.infer<typeof SharedBotPhone>
 
 const SharedBotHostEntry = lazyZodSchema(() =>
   z.looseObject({
@@ -313,7 +306,9 @@ export class SharedBotHostStore {
     this.kept = anyRemoved ? { ...this.kept, shares: unread } : this.kept
     const puts = (changes.put ?? []).filter((entry) => !this.hasUnread(entry.shareId))
     if (puts.length !== (changes.put?.length ?? 0)) {
-      console.warn('[shared-agents] not keeping a second entry for a share this EpsilonKit cannot read')
+      console.warn(
+        '[shared-agents] not keeping a second entry for a share this EpsilonKit cannot read'
+      )
     }
     puts.forEach((entry) => {
       this.removed.delete(entry.environmentId)
@@ -363,7 +358,9 @@ export class SharedBotHostStore {
   private write(entries: SharedBotHostEntry[]): void {
     // Memory follows only what the file keeps: an unsaved entry would pair with keys nothing keeps.
     if (this.unreadable) {
-      console.warn('[shared-agents] not saving shared agents over a file this EpsilonKit cannot read')
+      console.warn(
+        '[shared-agents] not saving shared agents over a file this EpsilonKit cannot read'
+      )
       return
     }
     this.entries = entries

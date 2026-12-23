@@ -8,6 +8,8 @@ import * as EpsilonKitAddress from '../../../shared/agent-session/identity/epsil
 import type { AgentProviderKey } from './agent-provider-key'
 import * as Protocol from './agent-identity-worker-protocol'
 import { installWorkerSendLedger } from '../../worker-threads/worker-send-ledger'
+import type { ReverseLookupColumn } from './agent-identity-worker-entry.helper'
+import { querySql, quoteIdentifier } from './agent-identity-worker-entry.helper'
 
 installWorkerSendLedger('epsilonkit-agent-identity')
 
@@ -35,21 +37,6 @@ const LOOKUP_INDEX_SQL = `CREATE INDEX IF NOT EXISTS provider_links_by_epsilonki
   ON provider_links(epsilonkit_session_id);
 CREATE INDEX IF NOT EXISTS provider_links_by_provider_session
   ON provider_links(provider_session_id);`
-
-type ReverseLookupColumn = 'epsilonkit_session_id' | 'provider_session_id'
-
-const PROVIDER_SESSION_ID_MATCH_LIMIT = 8
-
-function querySql(column: ReverseLookupColumn, index: string): string {
-  const from = `FROM provider_links INDEXED BY ${quoteIdentifier(index)}`
-  return column === 'epsilonkit_session_id'
-    ? `SELECT execution_host, wsl_distro, agent, provider_session_id, locator ${from}
-       WHERE epsilonkit_session_id = ? LIMIT 1`
-    : `SELECT DISTINCT epsilonkit_session_id ${from}
-       WHERE provider_session_id = ? LIMIT ${PROVIDER_SESSION_ID_MATCH_LIMIT}`
-}
-
-const quoteIdentifier = (name: string): string => `"${name.replaceAll('"', '""')}"`
 
 /** The reverse queries a provider-links table can answer by index search, never by a scan of
  *  every link. A candidate leads with the requested ordinary column under BINARY collation, and
@@ -183,7 +170,9 @@ export class AgentIdentityStore {
       }
       const minted = EpsilonKitAddress.createEpsilonKitSessionId(randomUUID)
       this.db
-        .prepare('INSERT INTO identities(epsilonkit_session_id, agent, created_at) VALUES (?, ?, ?)')
+        .prepare(
+          'INSERT INTO identities(epsilonkit_session_id, agent, created_at) VALUES (?, ?, ?)'
+        )
         .run(minted, key.agent, Date.now())
       this.db
         .prepare(
@@ -204,7 +193,8 @@ export class AgentIdentityStore {
   /** Whether this host minted `id`; terminal identities are never chat records. */
   has(id: string): boolean {
     return (
-      this.db.prepare('SELECT 1 FROM identities WHERE epsilonkit_session_id = ?').get(id) !== undefined
+      this.db.prepare('SELECT 1 FROM identities WHERE epsilonkit_session_id = ?').get(id) !==
+      undefined
     )
   }
 
@@ -325,7 +315,11 @@ export function handleAgentIdentityRequest(
       case 'has':
         return { id: request.id, ok: true, value: opened.has(request.epsilonkitSessionId) }
       case 'providerKeyOf':
-        return { id: request.id, ok: true, value: opened.providerKeyOf(request.epsilonkitSessionId) }
+        return {
+          id: request.id,
+          ok: true,
+          value: opened.providerKeyOf(request.epsilonkitSessionId)
+        }
       case 'idsOfProviderSession':
         return {
           id: request.id,

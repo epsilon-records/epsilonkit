@@ -19,6 +19,8 @@ import {
   loadWindowsNativeRegistry,
   type WindowsNativeRegistryValue
 } from '../../windows/windows-native-registry'
+import type { WindowsRegQueryResult } from './managed-policy-reader.helper'
+export type { WindowsRegQueryResult } from './managed-policy-reader.helper'
 
 const OS_TOOL_TIMEOUT_MS = 4_000
 
@@ -132,13 +134,6 @@ function trustedWindowsRegExePath(): string {
   return 'C:\\Windows\\System32\\reg.exe'
 }
 
-export type WindowsRegQueryResult = {
-  code: number | null
-  stdout: string
-  timedOut: boolean
-  outputTruncated?: boolean
-}
-
 export type WindowsNativeRegKeyReader = (
   path: string
 ) => Record<string, WindowsNativeRegistryValue | undefined> | null | undefined
@@ -224,7 +219,9 @@ export async function readWindowsManagedPolicy(
               'Windows StablyAI managed policy key exists but could not be read.'
             )
           }
-          if (!hasWindowsSubkey(vendorKey.stdout, 'EpsilonKit', 'HKLM\\SOFTWARE\\Policies\\StablyAI')) {
+          if (
+            !hasWindowsSubkey(vendorKey.stdout, 'EpsilonKit', 'HKLM\\SOFTWARE\\Policies\\StablyAI')
+          ) {
             return { status: 'none' }
           }
           return invalidWindowsPolicy(

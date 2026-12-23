@@ -37,6 +37,7 @@ import { BOT_APPEND_FIRST_RUN_RULES, BOT_FIRST_RUN_RULES } from './bot-preamble'
 import { botSessionInstructions } from './bot-session-instructions'
 import { createBotTurnContext } from './bot-turn-context'
 import type { BotTurnLists } from './bot-turn-lists'
+import { textMsg } from './bot-resume-context-wiring.test-helper'
 
 const HOME_ID = 'pip-home'
 const BOT_ID = 'bot-pip'
@@ -331,16 +332,6 @@ async function setupWiredBotChat(options?: {
   }
 }
 
-const textMsg = (
-  text: string,
-  extra: Partial<AgentJournalMessageItem> = {}
-): AgentJournalMessageItem => ({
-  kind: 'message',
-  role: 'user',
-  blocks: [{ type: 'text', text }],
-  ...extra
-})
-
 // Provider dispatch can complete before the host persists its context receipt.
 function waitForContextReceipt() {
   return eventually(() =>
@@ -431,10 +422,13 @@ it('delivers first-run rules via launchUpdate for kickoff, takeover, card-answer
   await rig!.dispose()
   rig = undefined
   const takeover = await setupWiredBotChat({ soul: starterSoul('Pip'), firstRun: true })
-  const tookOverTurn = await takeover.deliverAndComplete('EpsilonKit handed you workspace ws-alpha.', {
-    kind: 'took-over',
-    tookOver: { workspace: 'ws-alpha', goal: 'Check CI', home: true }
-  })
+  const tookOverTurn = await takeover.deliverAndComplete(
+    'EpsilonKit handed you workspace ws-alpha.',
+    {
+      kind: 'took-over',
+      tookOver: { workspace: 'ws-alpha', goal: 'Check CI', home: true }
+    }
+  )
   expect(takeover.launchUpdateOrigins).toEqual(['took-over'])
   expect(takeover.planOrigins).toEqual([])
   expect(tookOverTurn).toContain('## First run')

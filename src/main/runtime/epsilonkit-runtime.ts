@@ -63,7 +63,7 @@ import { watchPairedServerAskListening } from './orchestration/federation/paired
 import { createBotHomeTabGuard } from './window-ownership/window-bot-home-tab-lock'
 
 // oxlint-disable-next-line typescript/no-unsafe-declaration-merging -- SAFETY: The existing Linear installer supplies the canonical prototype surface.
-class EpsilonKitRuntimeService extends EpsilonKitRuntimeWithWindowOwnership {
+class RuntimeService extends EpsilonKitRuntimeWithWindowOwnership {
   protected override assertStructuredQueuedMessageAllowed(sessionId: string, messageId: string) {
     BotHosts.assertBotGroupQueuedMessage(this, sessionId, messageId)
   }
@@ -353,12 +353,12 @@ class EpsilonKitRuntimeService extends EpsilonKitRuntimeWithWindowOwnership {
 }
 // Linear installs these methods on the final runtime prototype below.
 // oxlint-disable-next-line typescript/consistent-type-definitions, typescript/no-unsafe-declaration-merging -- SAFETY: This merge models the installed Linear API.
-interface EpsilonKitRuntimeService extends RuntimeLinearCommandSurface {}
+interface RuntimeService extends RuntimeLinearCommandSurface {}
 
-type EpsilonKitRuntimeServiceExport = RuntimeCommandSurfaceHost<EpsilonKitRuntimeService>
+type EpsilonKitRuntimeServiceExport = RuntimeCommandSurfaceHost<RuntimeService>
 const EpsilonKitRuntimeServiceExport: {
-  new (...args: ConstructorParameters<typeof EpsilonKitRuntimeService>): EpsilonKitRuntimeServiceExport
+  new (...args: ConstructorParameters<typeof RuntimeService>): EpsilonKitRuntimeServiceExport
   readonly prototype: EpsilonKitRuntimeServiceExport
-} = EpsilonKitRuntimeService
+} = RuntimeService
 export { EpsilonKitRuntimeServiceExport as EpsilonKitRuntimeService }
 installRuntimeLinearCommandSurface(EpsilonKitRuntimeServiceExport.prototype)

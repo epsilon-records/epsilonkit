@@ -7,7 +7,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type * as Os from 'node:os'
 import type * as HooksJsonWrite from '../agent-hooks/installation/configuration/hooks-json-write'
 
-const home = vi.hoisted(() => ({ dir: '' }))
 vi.mock('node:os', async (original) => {
   const os = await original<typeof Os>()
   return { ...os, homedir: () => home.dir }
@@ -30,6 +29,7 @@ import { localDiskSftp } from '../agent-hooks/installation/remote/local-disk-sft
 import { ANTIGRAVITY_EVENTS } from './hook-events'
 import { MAX_ANTIGRAVITY_HOOK_TIMEOUT_SECONDS } from './hooks-json-bundle'
 import { AntigravityHookService } from './hook-service'
+import { home, seedWindowsLaunchers } from './hook-entry-refresh.test-helper'
 
 const configPath = (): string => join(home.dir, '.gemini', 'config', 'hooks.json')
 const oldCommand = '/old/.orca/agent-hooks/antigravity-hook.sh'
@@ -37,24 +37,6 @@ const oldCommand = '/old/.orca/agent-hooks/antigravity-hook.sh'
 function seed(raw: string): void {
   mkdirSync(dirname(configPath()), { recursive: true })
   writeFileSync(configPath(), raw)
-}
-
-function seedWindowsLaunchers(): void {
-  if (process.platform !== 'win32') {
-    return
-  }
-  const dir = join(home.dir, '.orca', 'agent-hooks')
-  mkdirSync(dir, { recursive: true })
-  for (const name of [
-    'antigravity-hook.cmd',
-    'antigravity-pre-invocation.cmd',
-    'antigravity-post-invocation.cmd',
-    'antigravity-stop.cmd',
-    'antigravity-pre-tool-use.cmd',
-    'antigravity-post-tool-use.cmd'
-  ]) {
-    writeFileSync(join(dir, name), '@echo off\r\n')
-  }
 }
 
 beforeEach(() => {
@@ -230,7 +212,8 @@ describe('Antigravity startup hook refresh', () => {
         writeFileSync(configPath(), `${JSON.stringify(next, null, 2)}\n`)
         await service.refreshManagedScripts()
         expect(
-          JSON.parse(readFileSync(configPath(), 'utf8'))['epsilonkit-status'].PostInvocation[0].timeout,
+          JSON.parse(readFileSync(configPath(), 'utf8'))['epsilonkit-status'].PostInvocation[0]
+            .timeout,
           String(bad)
         ).toBe(30)
       }
@@ -285,7 +268,8 @@ describe('Antigravity startup hook refresh', () => {
       expect(installed['epsilonkit-status'].PreToolUse[0].hooks[0].timeout).toBe(10)
 
       installed['epsilonkit-status'].PreInvocation[0].timeout = 5
-      installed['epsilonkit-status'].PostInvocation[0].timeout = MAX_ANTIGRAVITY_HOOK_TIMEOUT_SECONDS + 1
+      installed['epsilonkit-status'].PostInvocation[0].timeout =
+        MAX_ANTIGRAVITY_HOOK_TIMEOUT_SECONDS + 1
       installed['epsilonkit-status'].Stop[0].timeout = MAX_ANTIGRAVITY_HOOK_TIMEOUT_SECONDS
       installed['epsilonkit-status'].PreToolUse[0].hooks[0].timeout = 35
       writeFileSync(configPath(), `${JSON.stringify(installed, null, 2)}\n`)
@@ -592,12 +576,16 @@ describe('Antigravity startup hook refresh', () => {
       `{"epsilonkit-status":{"Stop":[{"type":"command","command":${JSON.stringify(oldCommand)},"Timeout":15,"TIMEOUT":45,"Timeout":70}]}}\n`
     )
     await service.refreshManagedScripts()
-    expect(JSON.parse(readFileSync(configPath(), 'utf8'))['epsilonkit-status'].Stop[0].timeout).toBe(70)
+    expect(
+      JSON.parse(readFileSync(configPath(), 'utf8'))['epsilonkit-status'].Stop[0].timeout
+    ).toBe(70)
     seed(
       `{"epsilonkit-status":{"Stop":[{"type":"command","command":${JSON.stringify(oldCommand)},"Timeout":15,"TIMEOUT":45,"Timeout":70}]}}\n`
     )
     expect((await service.install()).state).toBe('installed')
-    expect(JSON.parse(readFileSync(configPath(), 'utf8'))['epsilonkit-status'].Stop[0].timeout).toBe(70)
+    expect(
+      JSON.parse(readFileSync(configPath(), 'utf8'))['epsilonkit-status'].Stop[0].timeout
+    ).toBe(70)
   })
 
   it('follows true Go last-key-wins order, case-insensitive Args, and field-level deletion on remove', async () => {
@@ -616,7 +604,8 @@ describe('Antigravity startup hook refresh', () => {
     expect((await service.remove()).state).toBe('not_installed')
     expect(readFileSync(configPath(), 'utf8')).toBe(laterCommandRaw)
     expect((await service.install()).state).toBe('installed')
-    const afterLaterCmdInstall = JSON.parse(readFileSync(configPath(), 'utf8'))['epsilonkit-status'].Stop
+    const afterLaterCmdInstall = JSON.parse(readFileSync(configPath(), 'utf8'))['epsilonkit-status']
+      .Stop
     expect(afterLaterCmdInstall).toHaveLength(2)
     expect(afterLaterCmdInstall[0]).toEqual({ command: oldCommand, Command: 'echo user' })
 
@@ -624,10 +613,14 @@ describe('Antigravity startup hook refresh', () => {
     const laterTimeoutRaw = `{"epsilonkit-status":{"Stop":[{"type":"command","command":${JSON.stringify(oldCommand)},"timeout":15,"Timeout":70}]}}\n`
     seed(laterTimeoutRaw)
     await service.refreshManagedScripts()
-    expect(JSON.parse(readFileSync(configPath(), 'utf8'))['epsilonkit-status'].Stop[0].timeout).toBe(70)
+    expect(
+      JSON.parse(readFileSync(configPath(), 'utf8'))['epsilonkit-status'].Stop[0].timeout
+    ).toBe(70)
     seed(laterTimeoutRaw)
     expect((await service.install()).state).toBe('installed')
-    expect(JSON.parse(readFileSync(configPath(), 'utf8'))['epsilonkit-status'].Stop[0].timeout).toBe(70)
+    expect(
+      JSON.parse(readFileSync(configPath(), 'utf8'))['epsilonkit-status'].Stop[0].timeout
+    ).toBe(70)
 
     // 3. Case-insensitive "Args" on nested hooks is respected across status, refresh, remove, and install.
     const upperArgsRaw = `{"epsilonkit-status":{"PreToolUse":[{"matcher":"*","hooks":[{"type":"command","Command":${JSON.stringify(oldCommand)},"Args":["--custom"]}]}]}}\n`
@@ -641,7 +634,9 @@ describe('Antigravity startup hook refresh', () => {
     expect((await service.remove()).state).toBe('not_installed')
     expect(readFileSync(configPath(), 'utf8')).toBe(upperArgsRaw)
     expect((await service.install()).state).toBe('installed')
-    expect(JSON.parse(readFileSync(configPath(), 'utf8'))['epsilonkit-status'].PreToolUse[0]).toEqual({
+    expect(
+      JSON.parse(readFileSync(configPath(), 'utf8'))['epsilonkit-status'].PreToolUse[0]
+    ).toEqual({
       matcher: '*',
       hooks: [{ type: 'command', Command: oldCommand, Args: ['--custom'] }]
     })
@@ -693,7 +688,9 @@ describe('Antigravity startup hook refresh', () => {
     expect((await service.remove()).state).toBe('not_installed')
     expect(readFileSync(configPath(), 'utf8')).toBe(laterHooksRaw)
     expect((await service.install()).state).toBe('installed')
-    expect(JSON.parse(readFileSync(configPath(), 'utf8'))['epsilonkit-status'].PreToolUse[0]).toEqual({
+    expect(
+      JSON.parse(readFileSync(configPath(), 'utf8'))['epsilonkit-status'].PreToolUse[0]
+    ).toEqual({
       matcher: '*',
       hooks: [{ command: 'echo earlier', Command: oldCommand }],
       Hooks: [{ command: 'echo mine' }]
@@ -704,8 +701,9 @@ describe('Antigravity startup hook refresh', () => {
     seed(nullOverrideRaw)
     expect(service.getStatus()).toMatchObject({ state: 'partial', managedHooksPresent: true })
     await service.refreshManagedScripts()
-    const afterNullOverrideRefresh = JSON.parse(readFileSync(configPath(), 'utf8'))['epsilonkit-status']
-      .Stop[0]
+    const afterNullOverrideRefresh = JSON.parse(readFileSync(configPath(), 'utf8'))[
+      'epsilonkit-status'
+    ].Stop[0]
     expect(afterNullOverrideRefresh.command).not.toBe(oldCommand)
     expect(afterNullOverrideRefresh).not.toHaveProperty('Command')
     expect(afterNullOverrideRefresh.timeout).toBe(65)
@@ -720,8 +718,9 @@ describe('Antigravity startup hook refresh', () => {
 
     seed(nullOverrideRaw)
     expect((await service.install()).state).toBe('installed')
-    const afterNullOverrideInstall = JSON.parse(readFileSync(configPath(), 'utf8'))['epsilonkit-status']
-      .Stop
+    const afterNullOverrideInstall = JSON.parse(readFileSync(configPath(), 'utf8'))[
+      'epsilonkit-status'
+    ].Stop
     expect(afterNullOverrideInstall).toHaveLength(1)
     expect(afterNullOverrideInstall[0].timeout).toBe(65)
   })

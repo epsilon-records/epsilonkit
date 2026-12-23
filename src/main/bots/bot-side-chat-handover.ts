@@ -27,26 +27,18 @@ import {
   unbindFinishedRuns,
   type SideChatRuns
 } from './bot-side-chat-active-runs'
+import { suppressed } from './bot-side-chat-handover.helper'
+export { withoutBotHandover } from './bot-side-chat-handover.helper'
 
 export { BOT_SIDE_CHAT_NOTICE_SENDER, sideChatBoundAutomations, sideChatOwesNoRunsOrAutomations }
 const LIMIT = 10
 const EMPTY = { handedOver: false, targetSessionId: null, notified: false } as const
-const suppressed = new Map<string, number>()
 
 const toEpsilonKitId = (id: string | null | undefined): EpsilonKitSessionId | null =>
   id && isEpsilonKitSessionId(id) ? canonicalEpsilonKitSessionId(id) : null
 const rootOf = (id: string) => toEpsilonKitId(id) ?? id
 
 export const isBotHandoverSuppressed = (botId: string): boolean => suppressed.has(botId)
-export async function withoutBotHandover<T>(botId: string, fn: () => Promise<T>): Promise<T> {
-  suppressed.set(botId, (suppressed.get(botId) ?? 0) + 1)
-  try {
-    return await fn()
-  } finally {
-    const n = (suppressed.get(botId) ?? 1) - 1
-    void (n <= 0 ? suppressed.delete(botId) : suppressed.set(botId, n))
-  }
-}
 
 export function prepareClosingBotSideChatHandover(
   host: StructuredAgentSessionHost,
@@ -132,7 +124,11 @@ export async function handOverBotChatToHome(
   try {
     const raw = input.chatId ? [...input.sessionIds, input.chatId] : input.sessionIds
     const fromIds = [
-      ...new Set(raw.flatMap((id) => (isEpsilonKitSessionId(id) ? [canonicalEpsilonKitSessionId(id), id] : [])))
+      ...new Set(
+        raw.flatMap((id) =>
+          isEpsilonKitSessionId(id) ? [canonicalEpsilonKitSessionId(id), id] : []
+        )
+      )
     ]
     const chatId = input.chatId ? rootOf(input.chatId) : (fromIds[0] ?? '')
     if (suppressed.has(bot.id) || !chatId) {

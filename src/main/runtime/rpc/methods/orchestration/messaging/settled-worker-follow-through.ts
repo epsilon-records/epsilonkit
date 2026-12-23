@@ -28,9 +28,10 @@ import {
   type WorkerFollowUpOutcome
 } from './worker-follow-up'
 import { captureReportedWorkerResumeSession } from '../worker/follow-up/worker-resume-session-capture'
-import { reportedWorkerOutcome } from '../worker/start/worker-start-receipt'
+
 import { afterWorkerStartWait } from '../worker/start/readiness/worker-start-waits'
 import { failedWorkerChatAttachment } from '../../../../orchestration/db/worker-dispatch/restart-cut-worker-start'
+import { custodyOf } from './settled-worker-follow-through.helper'
 
 /** After a report settles (or replays): save the worker's conversation, then continue mail it never read. */
 export function followThroughWorkerReport(
@@ -100,7 +101,11 @@ async function continueUnreadMail(
       return
     }
     // Interrupted before it placed an agent, so nothing runs and the start can be retried.
-    db.failWorkerStart(dispatchId, worker.stage, 'EpsilonKit restarted before this follow-up started.')
+    db.failWorkerStart(
+      dispatchId,
+      worker.stage,
+      'EpsilonKit restarted before this follow-up started.'
+    )
   }
   if (custodyOf(db, dispatchId) === 'reported' && !hasNewUnreadFollowUpMail(db, dispatchId)) {
     // Kept marked, so the coordinator's next send carries it; another short Task would only repeat this one.
@@ -162,16 +167,6 @@ async function continueUnreadMail(
 }
 
 /** Whether a follow-up took over its worker: ready or already reported, failed, or still starting. */
-function custodyOf(
-  db: OrchestrationDb,
-  dispatchId: string
-): 'ready' | 'reported' | 'starting' | 'failed' {
-  const worker = db.getWorkerDispatch(dispatchId)
-  if (reportedWorkerOutcome(worker)) {
-    return 'reported'
-  }
-  return worker?.state === 'ready' || worker?.state === 'starting' ? worker.state : 'failed'
-}
 
 /** Mail held anywhere in a worker's lineage follows its newest follow-up: delivered once that one is ready or
  *  has reported, kept unread on it with one notice when its start failed (so the next send takes it). */

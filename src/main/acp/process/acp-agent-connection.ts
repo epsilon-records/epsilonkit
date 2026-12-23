@@ -28,14 +28,8 @@ import { redactString, redactTextTail } from '../../../shared/observability/reda
 import type { AcpSessionRuntimeOptions } from '../protocol/acp-session-runtime-options'
 import { keptAcpSession, type AcpKeptSession } from './acp-kept-session'
 import type { AcpRelayedProcess } from './acp-kept-agent'
-
-export type AcpSignInWatch = {
-  /** Returns a valid link, null for a malformed sign-in line, or undefined for other output. */
-  read(line: string, source: 'stdout' | 'stderr'): string | null | undefined
-  answered?(signedIn: boolean): void
-  /** Keeps the connection open for sign-in instead of closing it signed out. */
-  link?(link: string): void
-}
+import type { AcpSignInWatch } from './acp-agent-connection.helper'
+export type { AcpSignInWatch } from './acp-agent-connection.helper'
 
 // Allow full sign-in links while keeping the diagnostic tail smaller.
 const SIGN_IN_LINE_MAX_CHARS = 32_768
@@ -202,7 +196,9 @@ export class AcpAgentConnection extends AcpSessionRuntime {
     }
     // A malformed protocol-stream link closes the connection without reporting signed-out status.
     unreadable = () =>
-      super.close(new AcpConnectionClosedError('The agent printed a sign-in link EpsilonKit cannot read'))
+      super.close(
+        new AcpConnectionClosedError('The agent printed a sign-in link EpsilonKit cannot read')
+      )
     child.stderr.on('error', (error) => super.close(error))
     managed.onExit((exit) => {
       const expected = lifecycle.closing

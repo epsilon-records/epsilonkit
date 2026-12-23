@@ -31,13 +31,9 @@ import {
   type BotSlackSetupStep
 } from './slack-setup-step'
 import { openedKey, openedSlackPages, type OpenedSlackPage } from './slack-opened-pages'
+import type { SetupMount } from './use-bot-slack-setup.helper'
 
 /** One open of the dialog, compared by identity. */
-type SetupMount = {
-  readonly openedAt: number
-  readonly admission: AbortController
-  started: boolean
-}
 
 /** `teamId`: finish or update the bot's app in that workspace; none: its first, or another one. */
 export function useBotSlackSetup(
@@ -136,7 +132,10 @@ export function useBotSlackSetup(
         return
       }
       if (sharedAccountId && result.error === CONNECT_ACCOUNT_CHANGED) {
-        void refreshBotHostEpsilonKitAccount(bot.hostId, { fresh: true, signal: mount.admission.signal })
+        void refreshBotHostEpsilonKitAccount(bot.hostId, {
+          fresh: true,
+          signal: mount.admission.signal
+        })
         setStep({ kind: 'token', reconnect: false, error: null })
         return
       }

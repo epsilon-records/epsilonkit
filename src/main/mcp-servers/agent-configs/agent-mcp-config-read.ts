@@ -7,8 +7,7 @@ import { rawEpsilonKitBridgeEntry } from '../../../shared/mcp/agent-mcp-bridge-e
 import {
   agentMcpConfigEntry,
   agentMcpServerMergeKey,
-  isEpsilonKitOwnedAgentMcpServer,
-  type AgentMcpConfigEntry
+  isEpsilonKitOwnedAgentMcpServer
 } from '../../../shared/mcp/agent-mcp-config-entry'
 import type { BotToolServer } from '../../../shared/bot-tools'
 import {
@@ -24,15 +23,8 @@ import {
 } from './agent-mcp-config-locations'
 import { agentMcpEntryState, type AgentMcpEntryState } from './agent-mcp-config-switch'
 import { readAgentConfigText } from './agent-config-file-write'
-
-export type AgentMcpConfigSource = AgentMcpConfigLocation & {
-  /** The key path of the entry itself in the file. */
-  keyPath: string[]
-  projectPath?: string
-  disabled: boolean
-}
-
-export type AgentMcpConfigServer = AgentMcpConfigEntry & { source: AgentMcpConfigSource }
+import type { AgentMcpConfigSource, AgentMcpConfigServer } from './agent-mcp-config-read.helper'
+export type { AgentMcpConfigSource, AgentMcpConfigServer } from './agent-mcp-config-read.helper'
 
 /** A name an agent's file holds, whether or not EpsilonKit can read its entry. */
 export type AgentMcpConfigName = AgentMcpEntryState & {
@@ -232,7 +224,9 @@ export async function readAgentMcpServers(
 ): Promise<AgentMcpConfigServer[]> {
   const locations = await agentMcpConfigLocations(agent, context, options.projectPath)
   const read = await Promise.all(
-    locations.map((location) => readLocation(location, options.skipProject, options.withEpsilonKitOwned))
+    locations.map((location) =>
+      readLocation(location, options.skipProject, options.withEpsilonKitOwned)
+    )
   )
   return read.flat()
 }

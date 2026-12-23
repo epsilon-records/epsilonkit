@@ -1,0 +1,313 @@
+import type { AgentJournalMessageItem } from '../../shared/agent-session/journal/agent-session-journal-types'
+import * as ns1 from './bot-turn-memory-update'
+import { botListKey, botTurnListsUpdate, unknownBotLists, unrunBotLists } from './bot-turn-lists'
+import type { BotTurnNotes } from './bot-turn-notes'
+import { type BotTurnNoteRead, withNoteGiven } from './bot-active-work'
+import * as ns2 from './bot-turn-linked-skills'
+import type { BotTurnContext, BotFirstRun, Held } from './bot-turn-context-types'
+import type { StructuredAgentSessionTurnContextPlan as TurnPlan } from '../native-chat/agent-session-wire/structured-agent-session-turn-context'
+import * as ns3 from './bot-turn-rules-update'
+import * as ns4 from './bot-turn-given'
+import { NO_BOT_CHAT_JOURNAL } from './bot-turn-rows'
+import { endBotTurnMemory } from './bot-turn-end-memory'
+import type { BotAgent } from '../../shared/bot-types'
+import type { ChatAppSource } from '../../shared/connectors/chat-app-registry'
+import { readBotHomeFiles, type BotRulesOwner } from './bot-preamble'
+import { botTurnFirstRunRules, carriesBotFirstRunRules } from './bot-turn-first-run'
+import type { BotHomeFilesystem } from './bot-home'
+import { type BotMemoryRecord, createBotMemoryRecord } from './bot-memory-record'
+export const NO_FIRST_RUN: BotFirstRun = { active: () => false, turnReplied: () => null }
+export function createBotTurnContext(
+  fs: Pick<BotHomeFilesystem, 'readText' | 'replaceText' | 'writeText'> &
+    Partial<Pick<BotHomeFilesystem, 'listNames' | 'statFile' | 'makeDirectory' | 'fileMissing'>>,
+  /** A new bot's first run in a session: its rules ride each turn there, until the owner's turn ends. */
+  firstRun: BotFirstRun = NO_FIRST_RUN,
+  /** Any conversation's rows, so a turn end hears of outside turns still running beside it. */
+  chats = NO_BOT_CHAT_JOURNAL,
+  /** Which worker a turn's conversation handed its code work to. */
+  workNote: (
+    sessionId: string,
+    message: AgentJournalMessageItem
+  ) => Promise<string | null> = async () => null,
+  /** Each bot's MEMORY.md as EpsilonKit last recorded it, which Forget also updates. */
+  record: Pick<
+    BotMemoryRecord,
+    'started' | 'version' | 'changedBesides' | 'removedSince' | 'after' | 'noted' | 'history'
+  > = createBotMemoryRecord(fs),
+  linkedSkills: ns2.BotTurnLinkedSkills = ns2.NO_BOT_TURN_LINKED_SKILLS,
+  /** The chats and live work visible to this turn. */
+  recentChats: BotTurnNotes['recentChats'] = async () => null,
+  /** Idle work for this chat and, outside automation runs, its owner-question reminders. */
+  turnNote: BotTurnNoteRead = async () => null,
+  currentBot: (botId: string) => BotRulesOwner | null = () => null,
+  turnEndWaitMs?: number,
+  /** Current connected chat apps, so connection changes refresh an already-running chat on its next turn. */
+  currentBotChatApps?: (botId: string, agent: BotAgent) => readonly ChatAppSource[] | null
+): BotTurnContext {
+  const readTopics = (dir: string): Promise<ns1.BotMemoryTopics> => ns1.readBotMemoryTopics(fs, dir)
+  // Per session, in memory: after a host restart, `launched` says what the relaunched agent read.
+  const given = new Map<string, ns4.BotTurnGiven>(),
+    compactions = new Map<string, number>()
+  const compactionGeneration = (sessionId: string) => compactions.get(sessionId) ?? 0
+  const turnEnd = ns4.createBotTurnEndWait(given, turnEndWaitMs)
+  const firstRunEnd = ns4.createBotTurnEndWait(given, turnEndWaitMs)
+  const storedAfterTurn = async (sessionId: string) => {
+    await Promise.all([turnEnd.stored(sessionId), firstRunEnd.stored(sessionId)])
+    return given.get(sessionId)
+  }
+  const update = (
+    sessionId: string,
+    fields: Partial<Omit<ns4.BotTurnGiven, 'botId' | 'folder'>>
+  ): void => {
+    const entry = given.get(sessionId)
+    if (entry) {
+      given.set(sessionId, { ...entry, ...fields })
+    }
+  }
+  const recordListInvalidation = (sessionId: string, lists: ns4.BotTurnGiven['lists']) => {
+    update(sessionId, { lists })
+    return { recentChats: botListKey(lists) }
+  }
+  const markTurnActive = (
+    sessionId: string,
+    extra?: Partial<Omit<ns4.BotTurnGiven, 'botId' | 'folder'>>
+  ) => {
+    const entry = given.get(sessionId)
+    if (entry) {
+      update(sessionId, { ...extra, turnEpoch: entry.turnEpoch + 1, turnActive: true })
+    }
+  }
+  const relinked = async (
+    sessionId: string,
+    entry: ns4.BotTurnGiven
+  ): Promise<ns4.BotTurnGiven> => {
+    const next = await ns2.relinkedSkills(linkedSkills, sessionId, entry)
+    if (next) {
+      update(sessionId, next)
+    }
+    return given.get(sessionId) ?? entry
+  }
+  const withEpsilonKitRules = (
+    sessionId: string,
+    entry: ns4.BotTurnGiven,
+    held: Held,
+    plan: TurnPlan | null
+  ) =>
+    ns3.withBotRulesUpdate(
+      ns3.resolvedBotTurnRules(
+        entry.epsilonkitRules,
+        entry.botId,
+        currentBot(entry.botId),
+        currentBotChatApps
+      ),
+      held,
+      plan,
+      (epsilonkitRules) => update(sessionId, { epsilonkitRules })
+    )
+  return {
+    launched: (
+      sessionId,
+      botId,
+      folder,
+      files,
+      delivered,
+      epsilonkitRules,
+      resumed,
+      recordedKeys
+    ) => {
+      if (!resumed) {
+        turnEnd.clear(sessionId)
+        firstRunEnd.clear(sessionId)
+      }
+      record.started(botId, files.memory)
+      given.set(
+        sessionId,
+        ns4.launchedBotTurnGiven({
+          botId,
+          folder,
+          files,
+          delivered,
+          memoryRecord: record.version(botId),
+          skillProjects: ns2.linkedProjectsKey(
+            linkedSkills.launchScanned(sessionId),
+            linkedSkills.launchDisabledSkills?.(sessionId)
+          ),
+          epsilonkitRules,
+          prior: given.get(sessionId),
+          resumed,
+          recordedKeys
+        })
+      )
+      // A resumed conversation keeps the memory/ it saw, so its first turn tells what changed since.
+      // Otherwise what memory/ held at launch is what the agent can have read; a turn before this lands
+      // takes it.
+      if (given.get(sessionId)?.topics) {
+        return
+      }
+      void readTopics(folder).then((topics) => {
+        if (given.get(sessionId)?.topics === null) {
+          update(sessionId, { topics })
+        }
+      })
+    },
+    linkedSkillsLaunched: (sessionId, section, delivered) =>
+      update(sessionId, {
+        skillsNow: section,
+        skills: delivered ? ns1.botTurnFingerprint(section) : null
+      }),
+    // A worker's report or an attachment starts turns too; outside changes to the bot's files and the
+    // skills replacement must not wait for a person's words.
+    launchedInstructions: (sessionId) => {
+      const entry = given.get(sessionId)
+      return entry
+        ? {
+            ...ns3.botLaunchedInstructions(entry.epsilonkitRules),
+            botContextKeys: entry.launchedHomeKeys
+          }
+        : null
+    },
+    providerDisconnected: (sessionId) => update(sessionId, { lists: unknownBotLists() }),
+    compacted: (sessionId) => {
+      compactions.set(sessionId, (compactions.get(sessionId) ?? 0) + 1)
+      const entry = given.get(sessionId)
+      if (entry) {
+        update(sessionId, ns4.clearedBotTurnFiles(entry))
+      }
+    },
+    compactionGeneration,
+    unrun: (sessionId, id) => {
+      const lists = unrunBotLists(given.get(sessionId)?.lists, id)
+      return lists && recordListInvalidation(sessionId, lists)
+    },
+    launchUpdate: async (sessionId, message, held) => {
+      const stored = await storedAfterTurn(sessionId)
+      if (!stored) {
+        return null
+      }
+      const gen = compactions.get(sessionId) ?? 0
+      update(sessionId, ns4.rewoundBotTurnFiles(stored, held))
+      const recorded = given.get(sessionId) ?? stored
+      const [entry, files, topics, unanswered] = await Promise.all([
+        relinked(sessionId, stored),
+        readBotHomeFiles(fs, stored.folder),
+        readTopics(stored.folder),
+        turnNote(sessionId, stored.botId, message, undefined, recorded).catch(() => null)
+      ])
+      const home = ns4.botTurnHomeUpdate(entry, files, topics, record.version(stored.botId), false)
+      update(sessionId, home.atStart)
+      const rules = carriesBotFirstRunRules(message)
+        ? await botTurnFirstRunRules(fs, firstRun, sessionId, entry, files.soul)
+        : null
+      const skillsNow = ns2.linkedSkillsUpdate(entry)
+      const text = [rules, ...home.updates, skillsNow?.text, unanswered?.text].filter(Boolean)
+      const { noteKeys, botContextKeys } = ns4.mergeBotTurnContextKeys(home.contextKeys, unanswered)
+      const taken = withNoteGiven(unanswered, () => {
+        if ((compactions.get(sessionId) ?? 0) !== gen) {
+          return
+        }
+        update(sessionId, {
+          ...home.given(),
+          ...(rules ? { firstRunRulesGiven: true } : {}),
+          ...(skillsNow ? { skills: skillsNow.skills } : {}),
+          ...noteKeys
+        })
+      })
+      const plan =
+        text.length === 0 && !unanswered
+          ? null
+          : {
+              text: text.join('\n\n'),
+              ...(home.note ? { note: home.note } : {}),
+              ...(botContextKeys ? { botContextKeys } : {}),
+              given: taken
+            }
+      return withEpsilonKitRules(sessionId, entry, held, plan)
+    },
+    plan: async (sessionId, message, held, clientMessageId) => {
+      const stored = await storedAfterTurn(sessionId)
+      if (!stored) {
+        return null
+      }
+      const gen = compactions.get(sessionId) ?? 0
+      update(sessionId, ns4.rewoundBotTurnFiles(stored, held))
+      const recorded = given.get(sessionId) ?? stored
+      const [entry, files, work, topics, recent, unanswered] = await Promise.all([
+        relinked(sessionId, stored),
+        readBotHomeFiles(fs, stored.folder),
+        workNote(sessionId, message).catch(() => null),
+        readTopics(stored.folder),
+        recentChats(stored.botId, sessionId).catch(() => null),
+        turnNote(sessionId, stored.botId, message, clientMessageId, recorded).catch(() => null)
+      ])
+      const home = ns4.botTurnHomeUpdate(entry, files, topics, record.version(stored.botId), true)
+      update(sessionId, home.atStart)
+      const skillsNow = ns2.linkedSkillsUpdate(entry)
+      const rules = carriesBotFirstRunRules(message)
+        ? await botTurnFirstRunRules(fs, firstRun, sessionId, entry, files.soul)
+        : null
+      const lists = recent && botTurnListsUpdate(entry.lists, recent, clientMessageId)
+      const { noteKeys, botContextKeys } = ns4.mergeBotTurnContextKeys(
+        home.contextKeys,
+        unanswered,
+        lists ? { recentChats: botListKey(lists.next) } : undefined
+      )
+      const isCurrent = () => {
+        const current = given.get(sessionId)
+        return (
+          compactionGeneration(sessionId) === gen &&
+          current?.launchedHomeKeys === stored.launchedHomeKeys &&
+          current.lists === entry.lists
+        )
+      }
+      const workNotes = [work, unanswered?.text].filter(Boolean)
+      const updates = [...home.updates, skillsNow?.text, lists?.text].filter(Boolean)
+      if (updates.length === 0 && !rules && workNotes.length === 0 && !unanswered) {
+        return withEpsilonKitRules(sessionId, entry, held, null)
+      }
+      return withEpsilonKitRules(sessionId, entry, held, {
+        text: [...(rules ? [rules] : []), ...updates, ...workNotes].join('\n\n'),
+        ...(home.note ? { note: home.note } : {}),
+        ...(botContextKeys ? { botContextKeys } : {}),
+        uncertain: () =>
+          lists && isCurrent() ? recordListInvalidation(sessionId, lists.uncertain) : undefined,
+        given: withNoteGiven(unanswered, () => {
+          if (!isCurrent()) {
+            return
+          }
+          update(sessionId, {
+            ...home.given(),
+            ...(rules ? { firstRunRulesGiven: true } : {}),
+            ...(lists ? { lists: lists.next } : {}),
+            ...(skillsNow ? { skills: skillsNow.skills } : {}),
+            ...noteKeys
+          })
+        })
+      })
+    },
+    handedOver: (sessionId) =>
+      markTurnActive(sessionId, { memoryAtStart: null, topicsAtStart: null, receiptAtStart: null }),
+    turnRunning: (sessionId) => markTurnActive(sessionId),
+    turnReplied: (sessionId, turnId, readItems) => {
+      const entry = given.get(sessionId)
+      const done = entry?.firstRunRulesGiven
+        ? firstRun.turnReplied(entry.botId, sessionId, turnId, readItems)
+        : null
+      if (done) {
+        firstRunEnd.track(sessionId, done)
+      }
+    },
+    turnEnded: (sessionId, turnId, readItems, writeNote, _ended, recordBotContextKeys) => {
+      const done = endBotTurnMemory(
+        { fs, chats, record, given, update, readTopics, compactionGeneration },
+        sessionId,
+        turnId,
+        readItems,
+        writeNote,
+        recordBotContextKeys
+      )
+      if (done) {
+        turnEnd.track(sessionId, done)
+      }
+    }
+  }
+}

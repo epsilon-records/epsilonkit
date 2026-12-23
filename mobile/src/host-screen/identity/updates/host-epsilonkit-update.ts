@@ -1,7 +1,4 @@
-import type {
-  RemoteServerUpdateRestartImpact,
-  RemoteServerUpdaterSnapshot
-} from '../../../../../src/shared/remote-runtime/host-catalog/remote-server-update'
+import type { RemoteServerUpdaterSnapshot } from '../../../../../src/shared/remote-runtime/host-catalog/remote-server-update'
 import {
   downloadRemoteServerUpdate,
   installRemoteServerUpdate,
@@ -17,7 +14,11 @@ import {
   restartImpactShown,
   startImpactRead
 } from './host-epsilonkit-restart-impact'
-import { claimSnapshotRead, snapshotChange, startSnapshotRead } from './host-epsilonkit-update-snapshot'
+import {
+  claimSnapshotRead,
+  snapshotChange,
+  startSnapshotRead
+} from './host-epsilonkit-update-snapshot'
 import { runHostEpsilonKitUpdateRecheck } from './host-epsilonkit-update-recheck'
 import {
   connectedClient,
@@ -29,32 +30,25 @@ import {
 } from './host-epsilonkit-update-transport'
 import { createKeyedUpdateListeners } from './keyed-update-listeners'
 import { PHONE_UPDATE_TIMING, startEntry, withoutInstall } from './host-epsilonkit-update-entry'
-
-export type HostEpsilonKitRestartImpact =
-  | { state: 'loading' }
-  | { state: 'ready'; impact: RemoteServerUpdateRestartImpact }
-  // The host didn't say; the confirm must not read as "nothing stops".
-  | { state: 'unknown' }
+import type {
+  HostEpsilonKitRestartImpact,
+  HostEpsilonKitUpdate
+} from './host-epsilonkit-update.helper'
+import { EMPTY } from './host-epsilonkit-update.helper'
+import type { HostEpsilonKitUpdateOwner } from './host-epsilonkit-update.helper-2'
+import { owners, ownerOf } from './host-epsilonkit-update.helper-2'
+export type {
+  HostEpsilonKitRestartImpact,
+  HostEpsilonKitUpdate
+} from './host-epsilonkit-update.helper'
 
 /** One computer's EpsilonKit update as the phone follows it; kept while the app runs, so Hide never stops it. */
-export type HostEpsilonKitUpdate = {
-  /** The computer's updater as last read. */
-  snapshot: RemoteServerUpdaterSnapshot | null
-  /** The update the phone is running or ran, from Download to back online. */
-  entry: RemoteServerUpdateEntry | null
-  impact: HostEpsilonKitRestartImpact | null
-  /** A stage is in flight; a second tap does nothing. */
-  busy: boolean
-}
-
-const EMPTY: HostEpsilonKitUpdate = { snapshot: null, entry: null, impact: null, busy: false }
 
 const hosts = new Map<string, HostEpsilonKitUpdate>()
 const listeners = createKeyedUpdateListeners()
 // One token per computer in use; work for a removed computer holds an old token and writes nothing.
 /** Identity only: compared by reference, never read. */
-type HostEpsilonKitUpdateOwner = Record<string, never>
-const owners = new Map<string, HostEpsilonKitUpdateOwner>()
+
 function showSnapshot(
   hostId: string,
   owner: HostEpsilonKitUpdateOwner,
@@ -69,15 +63,6 @@ function showSnapshot(
   if (change) {
     write(hostId, (update) => ({ ...update, snapshot }), owner, change === 'steps')
   }
-}
-
-function ownerOf(hostId: string): HostEpsilonKitUpdateOwner {
-  let owner = owners.get(hostId)
-  if (!owner) {
-    owner = {}
-    owners.set(hostId, owner)
-  }
-  return owner
 }
 
 function write(
@@ -101,7 +86,10 @@ const read = (hostId: string): HostEpsilonKitUpdate => hosts.get(hostId) ?? EMPT
 
 /** Reads where the computer's updater stands, as Edit computer opens; never starts a check there.
  *  True once it answered. */
-export async function readHostEpsilonKitUpdate(client: RpcClient, hostId: string): Promise<boolean> {
+export async function readHostEpsilonKitUpdate(
+  client: RpcClient,
+  hostId: string
+): Promise<boolean> {
   const owner = ownerOf(hostId)
   const readNumber = startSnapshotRead(owner)
   try {
@@ -293,7 +281,9 @@ function showVerifiedVersion(
 
 /** Forgets a removed computer, with every server update followed through it; one under way ends. */
 export function forgetHostEpsilonKitUpdate(hostId: string): void {
-  forgetHostEpsilonKitUpdates((key) => hostEpsilonKitUpdateKeyOwnedBy(key, hostId), { evenIfBusy: true })
+  forgetHostEpsilonKitUpdates((key) => hostEpsilonKitUpdateKeyOwnedBy(key, hostId), {
+    evenIfBusy: true
+  })
 }
 
 /** Forgets followed updates that are gone; a server its list dropped keeps an update under way. */

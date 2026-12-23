@@ -5,6 +5,8 @@ import net from 'node:net'
 import { dirname, join } from 'node:path'
 import { resolveDaemonUnixSocketPath } from '../../daemon/endpoint/publication/daemon-socket-endpoint-path'
 import { isRecord } from './rust-pty-wire'
+import type { DetachedRustPtySessionSummary } from './rust-pty-host-endpoint.helper'
+export type { DetachedRustPtySessionSummary } from './rust-pty-host-endpoint.helper'
 
 const HOST_READY_TIMEOUT_MS = 8_000
 const HOST_CONNECT_TIMEOUT_MS = 5_000
@@ -43,19 +45,6 @@ export type DetachedRustPtyHostOptions = {
   isOwnedByAnotherDaemon?: () => Promise<boolean>
   /** True once a host another daemon owned is stopped, so the caller launches a fresh one. */
   retireOrphanedHost?: (hostPid: number, shutdownHost: () => Promise<void>) => Promise<boolean>
-}
-
-export type DetachedRustPtySessionSummary = {
-  ptyId: number
-  pid: number
-  ptsName?: string
-  cols: number
-  rows: number
-  isAlive: boolean
-  fgPgid: number
-  hasJob: boolean
-  usesSystemConpty: boolean
-  meta?: string
 }
 
 export type DetachedRustPtyExitedSummary = {
@@ -126,7 +115,9 @@ function tryConnectSocket(socketPath: string, timeoutMs: number): Promise<net.So
       if (!settled) {
         settled = true
         socket.destroy()
-        reject(new Error(`Timed out connecting to detached epsilonkit-terminal-host (${socketPath})`))
+        reject(
+          new Error(`Timed out connecting to detached epsilonkit-terminal-host (${socketPath})`)
+        )
       }
     }, timeoutMs)
     timer.unref?.()
@@ -189,11 +180,15 @@ async function spawnAndAwaitDetachedRustPtyHost(
     }
     // Exit code 2 means another host won the race and already bound the endpoint.
     if (exitedCode !== null && exitedCode !== 2) {
-      throw new Error(`Detached epsilonkit-terminal-host exited early with code ${String(exitedCode)}`)
+      throw new Error(
+        `Detached epsilonkit-terminal-host exited early with code ${String(exitedCode)}`
+      )
     }
     await new Promise((resolve) => setTimeout(resolve, HOST_READY_POLL_MS))
   }
-  throw new Error(`Timed out waiting for detached epsilonkit-terminal-host at ${endpoint.socketPath}`)
+  throw new Error(
+    `Timed out waiting for detached epsilonkit-terminal-host at ${endpoint.socketPath}`
+  )
 }
 
 export async function ensureDetachedRustPtyHostServer(

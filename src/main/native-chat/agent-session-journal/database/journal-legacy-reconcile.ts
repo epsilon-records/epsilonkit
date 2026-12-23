@@ -29,8 +29,7 @@ import {
 import {
   keepContinuedChat,
   keepForcedCopy,
-  journalLegacyForcedCopies,
-  type JournalLegacyForcedCopy
+  journalLegacyForcedCopies
 } from './journal-legacy-copies'
 import {
   JOURNAL_LEGACY_COMPARE,
@@ -54,6 +53,7 @@ import {
   openReconcilableJournalLegacySource
 } from './journal-legacy-source-damage'
 import { captureJournalLegacySourceReceipt } from './journal-legacy-source-capture'
+import type { Pass } from './journal-legacy-reconcile.helper'
 
 /** Set after a pass absorbed every original chat, so each chat here carries its revision. */
 export const JOURNAL_LEGACY_REVISIONS_KEPT = 'journal.legacy-revisions-kept.v1'
@@ -142,18 +142,6 @@ export function reconcileJournalLegacySource(
 }
 
 /** What one pass knows about the original, and the chats it takes as already shown here. */
-type Pass = {
-  /** Every chat in the original at the copy was given a revision here. */
-  kept: boolean
-  /** Chats that get a copy whatever their revision shows. */
-  forced: ReadonlyMap<string, JournalLegacyForcedCopy>
-  baselines: [string, string][]
-  /** Converted chats with no revision to compare, for the background compare. */
-  compares: [string, string][]
-  claimOwners?: Pick<Adoption['claims'], 'has'>
-  /** Claims the pass kept before adopting any chat, and each chat's claims missing beforehand. */
-  claims?: ReturnType<typeof retainReadClaims>
-}
 
 /**
  * False only when a storage failure stopped the pass. A chat that fails otherwise is recorded with its
@@ -207,7 +195,10 @@ function absorbChats(
         db.isTransaction
       ) {
         retainEnumeratedClaims(db, adoption.claims)
-        console.warn('[agent-session-journal] keeping chats an older EpsilonKit saved paused', error)
+        console.warn(
+          '[agent-session-journal] keeping chats an older EpsilonKit saved paused',
+          error
+        )
         return false
       }
       const failure: JournalLegacyFailure = {
