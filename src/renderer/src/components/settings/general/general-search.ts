@@ -240,7 +240,8 @@ export function getGeneralPaneSearchEntries(
     ...getGeneralEditorSearchEntries(),
     ...getGeneralCliSearchEntries(),
     ...getGeneralUpdateSearchEntries(options),
-    ...getGeneralSupportSearchEntries()
+    ...getGeneralSupportSearchEntries(),
+    getOrcaConfigImportSearchEntry()
   ]
 }
 

@@ -76,7 +76,7 @@ function mergeRecord(
 }
 
 /** What merge adds for a key the target already set: union/merge, or nothing when the target wins. */
-function mergeValue(current: unknown, imported: unknown): unknown | undefined {
+function mergeValue(current: unknown, imported: unknown): unknown {
   if (Array.isArray(current) && Array.isArray(imported)) {
     return mergeArray(current, imported)
   }
