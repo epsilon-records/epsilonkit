@@ -7,12 +7,13 @@ export type AtlasCheckTraceStage =
   | { stage: 'read'; x: number; y: number; result: string }
   | { stage: 'action'; trigger: AtlasCheckTrigger; outcome: string; reads: number; page?: number }
 
+declare global {
+  var __epsilonkitAtlasIntegrityTrace: ((entry: AtlasCheckTraceStage) => void) | undefined
+}
+
 /** Session-only observation hook (unset in normal use); content-free stages. */
 export function trace(entry: AtlasCheckTraceStage): void {
-  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the optional session hook is installed outside the module and checked for callability below.
-  const hook = (
-    globalThis as { __epsilonkitAtlasIntegrityTrace?: (entry: AtlasCheckTraceStage) => void }
-  ).__epsilonkitAtlasIntegrityTrace
+  const hook = globalThis.__epsilonkitAtlasIntegrityTrace
   if (typeof hook === 'function') {
     try {
       hook(entry)

@@ -968,6 +968,10 @@ module.exports = {
         to: 'bin/eki.exe'
       },
       {
+        from: 'native/windows-cli-launcher/.build/eki.exe',
+        to: 'bin/epsilonkit.exe'
+      },
+      {
         from: 'native/windows-cli-launcher/.build/epsilonkit-administrator-restart.exe',
         to: 'bin/epsilonkit-administrator-restart.exe'
       },

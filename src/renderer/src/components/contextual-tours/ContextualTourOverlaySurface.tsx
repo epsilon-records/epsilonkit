@@ -64,26 +64,24 @@ type ContextualTourOverlaySurfaceProps = {
   onOverlayKeyDownCapture: (event: KeyboardEvent<HTMLDivElement>) => void
 }
 
+declare global {
+  var __epsilonkitContextualTourGlobalKeyGuardInstalled: boolean | undefined
+}
+
 function disposeContextualTourGlobalKeyGuard(): void {
   if (typeof window === 'undefined') {
     return
   }
-  const guardedWindow = window as Window & {
-    __epsilonkitContextualTourGlobalKeyGuardInstalled?: boolean
-  }
-  if (!guardedWindow.__epsilonkitContextualTourGlobalKeyGuardInstalled) {
+  if (!globalThis.__epsilonkitContextualTourGlobalKeyGuardInstalled) {
     return
   }
   removeAppKeyListener('keydown', handleContextualTourGlobalKeyDown)
-  delete guardedWindow.__epsilonkitContextualTourGlobalKeyGuardInstalled
+  delete globalThis.__epsilonkitContextualTourGlobalKeyGuardInstalled
 }
 
 if (typeof window !== 'undefined') {
-  const guardedWindow = window as Window & {
-    __epsilonkitContextualTourGlobalKeyGuardInstalled?: boolean
-  }
-  if (!guardedWindow.__epsilonkitContextualTourGlobalKeyGuardInstalled) {
-    guardedWindow.__epsilonkitContextualTourGlobalKeyGuardInstalled = true
+  if (!globalThis.__epsilonkitContextualTourGlobalKeyGuardInstalled) {
+    globalThis.__epsilonkitContextualTourGlobalKeyGuardInstalled = true
     addAppKeyListener('keydown', handleContextualTourGlobalKeyDown)
   }
 }

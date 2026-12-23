@@ -21,12 +21,16 @@ function readSeq(value: unknown): number | undefined {
   return Number.isFinite(raw) ? raw : undefined
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === 'object'
+}
+
 export function readEpsilonKitPushPayload(data: unknown): EpsilonKitPushPayload | null {
-  if (!data || typeof data !== 'object') {
+  if (!isRecord(data)) {
     return null
   }
-  const nested = (data as { epsilonkit?: unknown }).epsilonkit
-  const record = (nested && typeof nested === 'object' ? nested : data) as Record<string, unknown>
+  const nested = data.epsilonkit
+  const record = isRecord(nested) ? nested : data
   // Push and socket alerts use the same paired-host identity.
   const hostFingerprint = readString(record.hostFingerprint)
   if (!hostFingerprint) {

@@ -189,7 +189,7 @@ function stageArtifacts() {
         'chown -R epsilonkit:epsilonkit /artifacts',
         // Use the AppImage runtime's no-FUSE extraction path.
         'cd /artifacts && runuser --user epsilonkit -- ./epsilonkit-linux.AppImage --appimage-extract >/dev/null',
-        'test -x /artifacts/squashfs-root/resources/bin/eki-ide'
+        'test -x /artifacts/squashfs-root/resources/bin/epsilonkit-ide'
       ].join(' && ')
     ],
     { timeoutMs: STAGING_TIMEOUT_MS }

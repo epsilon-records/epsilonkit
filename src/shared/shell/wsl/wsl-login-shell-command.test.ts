@@ -160,7 +160,7 @@ describe('wsl login shell command helpers', () => {
 describe('in-guest wrapper root resolution', () => {
   it('resolves the published root ahead of the legacy path under a real shell', () => {
     const script = buildWslInteractiveLoginShellCommand()
-    const prologue = script.split('_epsilonkit_wsl_shell_name=')[0] as string
+    const [prologue = ''] = script.split('_epsilonkit_wsl_shell_name=')
     const probe = [
       'ORCA_SHELL_READY_ROOT=/mnt/c/ud/shell-wrappers/deadbeefdeadbeef/shell-ready',
       'ORCA_USER_DATA_PATH=/mnt/c/ud',

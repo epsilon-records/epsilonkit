@@ -1,6 +1,27 @@
 import type { SnapshotEntry } from './snapshot-ax-tree-walk'
 import type { CdpCommandSender } from '../debugger/cdp-command-sender'
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === 'object'
+}
+
+function readResultRecord(response: unknown): Record<string, unknown> | null {
+  return isRecord(response) && isRecord(response.result) ? response.result : null
+}
+
+function parseElementSummaries(value: unknown): { text: string; tag: string }[] {
+  if (!Array.isArray(value)) {
+    return []
+  }
+  const summaries: { text: string; tag: string }[] = []
+  for (const entry of value) {
+    if (isRecord(entry) && typeof entry.text === 'string' && typeof entry.tag === 'string') {
+      summaries.push({ text: entry.text, tag: entry.tag })
+    }
+  }
+  return summaries
+}
+
 export const CURSOR_INTERACTIVE_ELEMENTS_EXPRESSION = `(() => {
         const SKIP_ROLES = new Set(['button','link','textbox','checkbox','radio','tab',
           'menuitem','option','switch','slider','combobox','searchbox','spinbutton','treeitem',
@@ -56,28 +77,33 @@ export async function findCursorInteractiveElements(
   const results: SnapshotEntry[] = []
 
   try {
-    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: Runtime.evaluate with returnByValue returns the string the script above builds.
-    const { result } = (await sendCommand('Runtime.evaluate', {
-      expression: CURSOR_INTERACTIVE_ELEMENTS_EXPRESSION,
-      returnByValue: true
-    })) as { result: { value: string } }
-
-    const elements = JSON.parse(result.value) as { text: string; tag: string }[]
+    const evaluated = readResultRecord(
+      await sendCommand('Runtime.evaluate', {
+        expression: CURSOR_INTERACTIVE_ELEMENTS_EXPRESSION,
+        returnByValue: true
+      })
+    )
+    const elements =
+      typeof evaluated?.value === 'string' ? parseElementSummaries(JSON.parse(evaluated.value)) : []
 
     for (let i = 0; i < elements.length; i++) {
       try {
-        const { result: objResult } = (await sendCommand('Runtime.evaluate', {
-          expression: `window.__epsilonkitCursorInteractive[${i}]`
-        })) as { result: { objectId?: string } }
-
-        if (!objResult.objectId) {
+        const objResult = readResultRecord(
+          await sendCommand('Runtime.evaluate', {
+            expression: `window.__epsilonkitCursorInteractive[${i}]`
+          })
+        )
+        if (typeof objResult?.objectId !== 'string') {
           continue
         }
 
-        const { node } = (await sendCommand('DOM.describeNode', {
+        const described = await sendCommand('DOM.describeNode', {
           objectId: objResult.objectId
-        })) as { node: { backendNodeId: number } }
-
+        })
+        const node = isRecord(described) && isRecord(described.node) ? described.node : null
+        if (typeof node?.backendNodeId !== 'number') {
+          continue
+        }
         if (existingNodeIds.has(node.backendNodeId)) {
           continue
         }
@@ -85,7 +111,7 @@ export async function findCursorInteractiveElements(
         results.push({
           ref: '',
           role: 'clickable',
-          name: elements[i].text,
+          name: elements[i]?.text ?? '',
           backendDOMNodeId: node.backendNodeId,
           depth: 0
         })

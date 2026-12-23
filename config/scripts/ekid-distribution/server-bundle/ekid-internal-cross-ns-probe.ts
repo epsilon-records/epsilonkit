@@ -7,7 +7,7 @@ import { EKID_READINESS_MAX_BYTES } from '../../../../src/main/managed-server/in
 import { EKID_RUNTIME_METADATA_MAX_BYTES } from '../../../../src/main/managed-server/install/ekid-runtime-metadata-parse'
 
 const HELLO_PAYLOAD = Buffer.from(
-  '{"type":"e2ee_hello","v":2,"clientPublicKeyB64":"CQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=","clientNonceB64":"AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE=","capabilities":{"framing":[2],"payloadKinds":["text","binary"]},"context":{"protocol":"epsilonkit-mobile-e2ee","initiator":"mobile","responder":"desktop","transport":"direct"}}'
+  '{"type":"e2ee_hello","v":2,"clientPublicKeyB64":"CQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=","clientNonceB64":"AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE=","capabilities":{"framing":[2],"payloadKinds":["text","binary"]},"context":{"protocol":"orca-mobile-e2ee","initiator":"mobile","responder":"desktop","transport":"direct"}}'
 )
 const HELLO_FRAME = Buffer.concat([
   Buffer.from([0x81, 0xfe, HELLO_PAYLOAD.length >> 8, HELLO_PAYLOAD.length & 255, 0, 0, 0, 0]),

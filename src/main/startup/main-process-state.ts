@@ -41,6 +41,10 @@ function createInitialProfileStateStartup(): ProfileStateStartupMetadata | null 
   return null
 }
 
+function nullSlot<T>(): T | null {
+  return null
+}
+
 function createInitialProfileStateAdmission(): ProfileStateRuntimeAdmission | undefined {
   return undefined
 }
@@ -116,7 +120,7 @@ export const mainProcessState = {
   devAgentHookEndpointNamespace: undefined as string | undefined,
   startupDiagnosticsEnabled: false,
   desktopActivationGate: null as ReturnType<typeof createServeDesktopActivationGate> | null,
-  activeEpsilonKitProfile: null as ReturnType<typeof ensureActiveEpsilonKitProfile> | null,
+  activeEpsilonKitProfile: nullSlot<ReturnType<typeof ensureActiveEpsilonKitProfile>>(),
   windowsShellPathHydration: null as ReturnType<typeof createWindowsShellPathHydration> | null,
   shellPathReady: Promise.resolve(),
   hangDetection: null as HangDetectionMarker | null,

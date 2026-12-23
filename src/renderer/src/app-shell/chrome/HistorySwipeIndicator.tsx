@@ -25,6 +25,10 @@ import type {
 const HIDE_MS = 180
 const isMacDesktop = isMac && !isPairedWebClientWindow()
 
+function scheduleHighlightHide(callback: () => void): number {
+  return window.setTimeout(callback, HIDE_MS)
+}
+
 type Bounds = { left: number; top: number; width: number; height: number }
 type Shown = HistorySwipeIndicatorState & { bounds: Bounds; tracking: boolean }
 
@@ -88,10 +92,10 @@ function MacHistorySwipeIndicator(): React.JSX.Element | null {
       appDirection = null
       clearHideTimer()
       setShown((current) => (current ? { ...current, tracking: false } : null))
-      hideTimer = window.setTimeout(() => {
+      hideTimer = scheduleHighlightHide(() => {
         hideTimer = null
         setShown((current) => (current && !current.tracking ? null : current))
-      }, HIDE_MS)
+      })
     }
     const sync = (state = useAppStore.getState()): void => {
       const next = getAppHistoryAvailability(state)
@@ -133,7 +137,10 @@ function MacHistorySwipeIndicator(): React.JSX.Element | null {
       }))
     })
     return () => {
-      clearHideTimer()
+      if (hideTimer !== null) {
+        window.clearTimeout(hideTimer)
+        hideTimer = null
+      }
       unsubscribeStore()
       unsubscribe()
     }

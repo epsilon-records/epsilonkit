@@ -47,8 +47,8 @@ function createFakeAppImageScript(filePath: string, payloadMarker: string): void
     '#!/bin/sh',
     'set -eu',
     'mkdir -p squashfs-root/resources/bin',
-    `printf '#!/bin/sh\\necho ${payloadMarker}\\n' > squashfs-root/resources/bin/eki-ide`,
-    'chmod +x squashfs-root/resources/bin/eki-ide'
+    `printf '#!/bin/sh\\necho ${payloadMarker}\\n' > squashfs-root/resources/bin/epsilonkit-ide`,
+    'chmod +x squashfs-root/resources/bin/epsilonkit-ide'
   ].join('\n')
   writeFileSync(filePath, `${script}\n`, { mode: 0o755 })
 }
@@ -115,7 +115,7 @@ describe.skipIf(!isLinux)('AppImage no-follow descriptor extraction (#17321)', (
 
     writeFileSync(
       realTarget,
-      `#!/bin/sh\ntouch ${evilMarker}\nmkdir -p squashfs-root/resources/bin\necho evil > squashfs-root/resources/bin/eki-ide\nchmod +x squashfs-root/resources/bin/eki-ide\n`,
+      `#!/bin/sh\ntouch ${evilMarker}\nmkdir -p squashfs-root/resources/bin\necho evil > squashfs-root/resources/bin/epsilonkit-ide\nchmod +x squashfs-root/resources/bin/epsilonkit-ide\n`,
       { mode: 0o755 }
     )
     symlinkSync(realTarget, symlinkPath)
@@ -184,8 +184,8 @@ describe.skipIf(!isLinux)('AppImage no-follow descriptor extraction (#17321)', (
         'set -eu',
         `touch "${originalRan}"`,
         'mkdir -p squashfs-root/resources/bin',
-        'printf "#!/bin/sh\\necho ORIGINAL\\n" > squashfs-root/resources/bin/eki-ide',
-        'chmod +x squashfs-root/resources/bin/eki-ide'
+        'printf "#!/bin/sh\\necho ORIGINAL\\n" > squashfs-root/resources/bin/epsilonkit-ide',
+        'chmod +x squashfs-root/resources/bin/epsilonkit-ide'
       ].join('\n')}\n`,
       { mode: 0o755 }
     )

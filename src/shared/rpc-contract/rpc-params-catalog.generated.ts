@@ -54,10 +54,10 @@ import {
   DesktopBrowserBridgeResultParams,
   DesktopBrowserBridgeSetUnroutedStatusParams
 } from '../browser/client-hosting/desktop-browser-bridge-protocol'
-import { MobileWebBundleChunkParamsSchema } from '../mobile-web-bundle/bundle-rpc-contract'
-import { MobileWebBundleLocaleCatalogParamsSchema } from '../mobile-web-bundle/locale-catalog-contract'
 import { EkidMigrationBlobChunkRequestSchema } from '../ekid-migration/ekid-migration-blob-transfer'
 import { EkidMigrationSnapshotChunkRequestSchema } from '../ekid-migration/ekid-migration-scrollback'
+import { MobileWebBundleChunkParamsSchema } from '../mobile-web-bundle/bundle-rpc-contract'
+import { MobileWebBundleLocaleCatalogParamsSchema } from '../mobile-web-bundle/locale-catalog-contract'
 import {
   WorkerDockAcknowledge,
   WorkerDockRead,
@@ -498,6 +498,14 @@ import {
   TypeParams
 } from './emulator/emulator-params'
 import {
+  EpsilonKitAccountSelectOrgParams,
+  EpsilonKitAccountSignInCompleteParams,
+  EpsilonKitAccountSignInFlowParams,
+  EpsilonKitAccountSignInStartParams,
+  EpsilonKitAccountSignInWaitParams,
+  EpsilonKitAccountUnsubscribeParams
+} from './epsilonkit-account-params'
+import {
   FileCommitUpload,
   FileCopy,
   FileDelete,
@@ -672,6 +680,11 @@ import {
   AgentCliUpdateRunParams
 } from './host-management/agent-cli-update-params'
 import { DiagnosticsMemoryParams } from './host-management/diagnostics-memory-params'
+import {
+  EkidMigrationCatalogParams,
+  EkidMigrationCatalogReferenceParams,
+  EkidMigrationCommitCatalogParams
+} from './host-management/ekid-migration-params'
 import { EnvironmentDoctorParams } from './host-management/environment-doctor-params'
 import {
   ManagedRuntimeAgentParams,
@@ -683,11 +696,6 @@ import {
   ManagedServerStatus,
   ManagedServerUpdate
 } from './host-management/managed-server-params'
-import {
-  EkidMigrationCatalogParams,
-  EkidMigrationCatalogReferenceParams,
-  EkidMigrationCommitCatalogParams
-} from './host-management/ekid-migration-params'
 import { RecipeVmWakeParams } from './host-management/recipe-vm-wake-params'
 import { ClientCapabilitiesUpdate } from './host-management/runtime-client-capabilities-params'
 import { StatusGetParams } from './host-management/status-params'
@@ -786,14 +794,6 @@ import {
   NotificationUnsubscribeParams,
   NotificationsSubscribeParams
 } from './notifications/notifications-params'
-import {
-  EpsilonKitAccountSelectOrgParams,
-  EpsilonKitAccountSignInCompleteParams,
-  EpsilonKitAccountSignInFlowParams,
-  EpsilonKitAccountSignInStartParams,
-  EpsilonKitAccountSignInWaitParams,
-  EpsilonKitAccountUnsubscribeParams
-} from './epsilonkit-account-params'
 import { ApprovalAnswerParams } from './orchestration/orchestration-approval-answer-params'
 import {
   FederationDispatchParams,
@@ -1857,6 +1857,14 @@ export const RPC_PARAMS_BY_METHOD = {
   'desktopBrowserBridge.resultChunk': DesktopBrowserBridgeResultChunkParams,
   'desktopBrowserBridge.setUnroutedStatus': DesktopBrowserBridgeSetUnroutedStatusParams,
   'diagnostics.memory': DiagnosticsMemoryParams,
+  'ekid.migration.abortCatalog': EkidMigrationCatalogParams,
+  'ekid.migration.abortCatalogByReference': EkidMigrationCatalogReferenceParams,
+  'ekid.migration.catalogState': EkidMigrationCatalogParams,
+  'ekid.migration.commitCatalog': EkidMigrationCommitCatalogParams,
+  'ekid.migration.stageBlobChunk': EkidMigrationBlobChunkRequestSchema,
+  'ekid.migration.stageCatalog': EkidMigrationCatalogParams,
+  'ekid.migration.stageSnapshotChunk': EkidMigrationSnapshotChunkRequestSchema,
+  'ekid.terminalCensus': EkidTerminalCensusParamsSchema,
   'emulator.attach': AttachParamsOfEmulatorParams,
   'emulator.availability': EmulatorAvailabilityParams,
   'emulator.ax': AxParams,
@@ -1878,6 +1886,15 @@ export const RPC_PARAMS_BY_METHOD = {
   'emulator.type': TypeParams,
   'emulator.unregisterActive': EmulatorUnregisterActiveParams,
   'environment.doctor': EnvironmentDoctorParams,
+  'epsilonkitAccount.selectOrg': EpsilonKitAccountSelectOrgParams,
+  'epsilonkitAccount.signIn.cancel': EpsilonKitAccountSignInFlowParams,
+  'epsilonkitAccount.signIn.complete': EpsilonKitAccountSignInCompleteParams,
+  'epsilonkitAccount.signIn.start': EpsilonKitAccountSignInStartParams,
+  'epsilonkitAccount.signIn.wait': EpsilonKitAccountSignInWaitParams,
+  'epsilonkitAccount.signOut': null,
+  'epsilonkitAccount.status': null,
+  'epsilonkitAccount.subscribe': null,
+  'epsilonkitAccount.unsubscribe': EpsilonKitAccountUnsubscribeParams,
   'files.browseServerDir': ServerDirectoryBrowse,
   'files.commitUpload': FileCommitUpload,
   'files.copy': FileCopy,
@@ -2257,23 +2274,6 @@ export const RPC_PARAMS_BY_METHOD = {
   'notifications.testPush': null,
   'notifications.unregisterPush': null,
   'notifications.unsubscribe': NotificationUnsubscribeParams,
-  'epsilonkitAccount.selectOrg': EpsilonKitAccountSelectOrgParams,
-  'epsilonkitAccount.signIn.cancel': EpsilonKitAccountSignInFlowParams,
-  'epsilonkitAccount.signIn.complete': EpsilonKitAccountSignInCompleteParams,
-  'epsilonkitAccount.signIn.start': EpsilonKitAccountSignInStartParams,
-  'epsilonkitAccount.signIn.wait': EpsilonKitAccountSignInWaitParams,
-  'epsilonkitAccount.signOut': null,
-  'epsilonkitAccount.status': null,
-  'epsilonkitAccount.subscribe': null,
-  'epsilonkitAccount.unsubscribe': EpsilonKitAccountUnsubscribeParams,
-  'ekid.migration.abortCatalog': EkidMigrationCatalogParams,
-  'ekid.migration.abortCatalogByReference': EkidMigrationCatalogReferenceParams,
-  'ekid.migration.catalogState': EkidMigrationCatalogParams,
-  'ekid.migration.commitCatalog': EkidMigrationCommitCatalogParams,
-  'ekid.migration.stageBlobChunk': EkidMigrationBlobChunkRequestSchema,
-  'ekid.migration.stageCatalog': EkidMigrationCatalogParams,
-  'ekid.migration.stageSnapshotChunk': EkidMigrationSnapshotChunkRequestSchema,
-  'ekid.terminalCensus': EkidTerminalCensusParamsSchema,
   'orchestration.approvalAnswer': ApprovalAnswerParams,
   'orchestration.ask': AskParams,
   'orchestration.brief': BriefParams,
@@ -2582,8 +2582,8 @@ export const RPC_PARAMS_BY_METHOD = {
   'ui.get': null,
   'ui.getJiraQuickFilters': null,
   'ui.getJiraSavedFilters': null,
-  'ui.mutateJiraSavedFilters': JiraSavedFilterMutationParam,
   'ui.mutateEpsilonKitHookTrust': UiMutateEpsilonKitHookTrust,
+  'ui.mutateJiraSavedFilters': JiraSavedFilterMutationParam,
   'ui.recordFeatureInteraction': FeatureInteractionIdParam,
   'ui.set': UiUpdate,
   'ui.setCollapsed': SetCollapsedParams,
@@ -2615,9 +2615,9 @@ export const RPC_PARAMS_BY_METHOD = {
   'workspaceCleanup.applyRules': WorkspaceCleanupApplyRulesParams,
   'workspaceCleanup.codexHistoryDiskUsage': WorkspaceCleanupCodexHistoryDiskUsageParams,
   'workspaceCleanup.deleteOldEpsilonKitChats': WorkspaceCleanupDeleteOldEpsilonKitChatsParams,
+  'workspaceCleanup.epsilonkitChatHistoryDiskUsage': null,
   'workspaceCleanup.getCachedScan': null,
   'workspaceCleanup.oldEpsilonKitChats': null,
-  'workspaceCleanup.epsilonkitChatHistoryDiskUsage': null,
   'workspaceCleanup.preview': WorkspaceCleanupPreviewParams,
   'workspaceCleanup.releaseCodexHistoryDiskUsage':
     WorkspaceCleanupReleaseCodexHistoryDiskUsageParams,

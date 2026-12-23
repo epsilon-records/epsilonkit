@@ -16,7 +16,7 @@ export function defaultKnownHostsFiles(): string[] {
 
 /** Path-rejoin stats must stay async: slow NFS/SMB mounts cannot block main while its caller enforces a read deadline. */
 export async function resolveKnownHostsFiles(
-  resolved: SshResolvedConfig | null
+  resolved: Pick<SshResolvedConfig, 'userKnownHostsFiles' | 'globalKnownHostsFiles'> | null
 ): Promise<string[]> {
   const reported = resolved
     ? [...resolved.userKnownHostsFiles, ...resolved.globalKnownHostsFiles]

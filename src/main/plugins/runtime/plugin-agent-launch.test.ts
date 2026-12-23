@@ -24,7 +24,7 @@ function launchFixture({ pauseBeforeSpawn = false, pauseBeforePrompt = false } =
   const writtenPrompts: string[] = []
   let approved = true
 
-  const runtime = {
+  const runtimeFixture = {
     getRuntimeId: () => 'fixture-runtime',
     requireStore: () => ({ getSettings: () => ({ nativeChatProviders: { codex: true } }) }),
     getStructuredAgentSessionCreateSupport: async () => ({ supported: true }),
@@ -65,11 +65,8 @@ function launchFixture({ pauseBeforeSpawn = false, pauseBeforePrompt = false } =
       return { accepted: true }
     }
   }
-  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the fixture supplies the runtime methods reached by terminal launch.
-  const callRuntime = pluginRuntimeRpc(
-    runtime as unknown as EpsilonKitRuntimeService,
-    AGENT_LAUNCH_METHODS
-  )
+  const runtime: EpsilonKitRuntimeService = Object.assign(Object.create(null), runtimeFixture)
+  const callRuntime = pluginRuntimeRpc(runtime, AGENT_LAUNCH_METHODS)
   const services = bindPluginHostServices({
     pluginsDataDir: '',
     delegate: {

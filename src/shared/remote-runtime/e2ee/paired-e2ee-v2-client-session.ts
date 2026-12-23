@@ -75,7 +75,7 @@ export class PairedE2EEV2ClientSession {
           ...(offeredCiphers && offeredCiphers.length > 0 ? { ciphers: offeredCiphers } : {})
         },
         context: {
-          protocol: 'epsilonkit-mobile-e2ee',
+          protocol: 'orca-mobile-e2ee',
           initiator: 'mobile',
           responder: 'desktop',
           transport: args.transport,

@@ -50,11 +50,15 @@ export type RegisterEpsilonKitProfileHandlersOptions = {
   onRelaunchCommitted?: () => void
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === 'object'
+}
+
 function findProjectsByPathArgsFromUnknown(args: unknown): FindEpsilonKitProfileProjectsByPathArgs {
-  if (!args || typeof args !== 'object') {
+  if (!isRecord(args)) {
     throw new Error('invalid_epsilonkit_profile_project_path')
   }
-  const candidate = args as FindEpsilonKitProfileProjectsByPathArgs
+  const candidate = args
   const path = typeof candidate.path === 'string' ? candidate.path.trim() : ''
   if (!path) {
     throw new Error('invalid_epsilonkit_profile_project_path')
@@ -82,10 +86,10 @@ function findProjectsByPathArgsFromUnknown(args: unknown): FindEpsilonKitProfile
 }
 
 function orgIdFromUnknown(args: unknown): string {
-  if (!args || typeof args !== 'object') {
+  if (!isRecord(args)) {
     throw new Error('invalid_epsilonkit_profile_org_selection')
   }
-  const orgId = (args as SelectEpsilonKitProfileOrgArgs).orgId?.trim()
+  const orgId = typeof args.orgId === 'string' ? args.orgId.trim() : ''
   if (!orgId) {
     throw new Error('invalid_epsilonkit_profile_org_selection')
   }
@@ -95,10 +99,10 @@ function orgIdFromUnknown(args: unknown): string {
 function createCloudLinkedProfileArgsFromUnknown(
   args: unknown
 ): CreateCloudLinkedEpsilonKitProfileArgs {
-  if (!args || typeof args !== 'object') {
+  if (!isRecord(args)) {
     return {}
   }
-  const candidate = args as CreateCloudLinkedEpsilonKitProfileArgs
+  const candidate = args
   const orgId = typeof candidate.orgId === 'string' ? candidate.orgId.trim() : undefined
   const name = typeof candidate.name === 'string' ? candidate.name.trim() : undefined
   return {
@@ -123,7 +127,7 @@ async function runBeforeProfileRelaunch(
 }
 
 export function registerEpsilonKitProfileActionHandlers(
-  store: Store,
+  store: Pick<Store, 'getSettings' | 'flushPendingOrThrowAsync' | 'beginProfileMaintenance'>,
   epsilonkitAccount: EpsilonKitAccountService,
   options: RegisterEpsilonKitProfileHandlersOptions = {},
   ipc: IpcHandleRegistrar = ipcMain

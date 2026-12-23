@@ -33,6 +33,53 @@ export function isPlainPersistedRecord(value: unknown): value is Record<string, 
 
 export { isSafePersistedRecordKey }
 
+const TRUSTED_HOOK_KINDS = [
+  'setup',
+  'initialize',
+  'refresh',
+  'commands',
+  'archive',
+  'issueCommand',
+  'vmRecipe'
+] as const
+
+type PersistedTrustedHookEntry = NonNullable<PersistedTrustedEpsilonKitHooks[string]['setup']>
+
+function isPersistedTrustedHookEntry(value: unknown): value is PersistedTrustedHookEntry {
+  if (
+    !isPlainPersistedRecord(value) ||
+    typeof value.contentHash !== 'string' ||
+    typeof value.approvedAt !== 'number' ||
+    !Number.isFinite(value.approvedAt)
+  ) {
+    return false
+  }
+  const previous = value.previousContentHashes
+  return (
+    previous === undefined ||
+    (Array.isArray(previous) && previous.every((hash) => typeof hash === 'string'))
+  )
+}
+
+function isPersistedTrustedHookRepo(
+  value: unknown
+): value is PersistedTrustedEpsilonKitHooks[string] {
+  if (!isPlainPersistedRecord(value)) {
+    return false
+  }
+  if (
+    value.all !== undefined &&
+    (!isPlainPersistedRecord(value.all) ||
+      typeof value.all.approvedAt !== 'number' ||
+      !Number.isFinite(value.all.approvedAt))
+  ) {
+    return false
+  }
+  return TRUSTED_HOOK_KINDS.every(
+    (kind) => value[kind] === undefined || isPersistedTrustedHookEntry(value[kind])
+  )
+}
+
 export function sanitizePersistedRepoIds(value: unknown): string[] {
   if (!Array.isArray(value)) {
     return []
@@ -46,10 +93,10 @@ export function sanitizeTrustedEpsilonKitHooks(trust: unknown): PersistedTrusted
   }
   const next: PersistedTrustedEpsilonKitHooks = {}
   for (const [repoId, entry] of Object.entries(trust)) {
-    if (!isSafePersistedRecordKey(repoId) || !isPlainPersistedRecord(entry)) {
+    if (!isSafePersistedRecordKey(repoId) || !isPersistedTrustedHookRepo(entry)) {
       continue
     }
-    next[repoId] = entry as PersistedTrustedEpsilonKitHooks[string]
+    next[repoId] = entry
   }
   return next
 }

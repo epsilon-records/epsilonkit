@@ -20,6 +20,10 @@ const LazyUnexpectedSignoutCardBody = lazyWithRetry(
   { reloadKey: 'unexpected-signout-card-body' }
 )
 
+function scheduleAuthRetry(callback: () => void): number {
+  return window.setTimeout(callback, 500)
+}
+
 function readPreviewFlag(): boolean {
   if (!import.meta.env.DEV) {
     return false
@@ -69,10 +73,10 @@ export function UnexpectedSignoutCard(): React.JSX.Element | null {
           if (status != null) {
             setAuthRefreshReady(true)
           } else if (attempts < 3) {
-            retryTimer = window.setTimeout(() => {
+            retryTimer = scheduleAuthRetry(() => {
               retryTimer = null
               refresh()
-            }, 500)
+            })
           }
         })
     }

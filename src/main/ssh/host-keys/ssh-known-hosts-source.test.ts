@@ -132,7 +132,7 @@ describe('a known_hosts path containing a space', () => {
     const resolved = await resolveKnownHostsFiles({
       userKnownHostsFiles: [...spaced.split(' '), ordinary],
       globalKnownHostsFiles: []
-    } as never)
+    })
 
     expect(resolved).toEqual([spaced, ordinary])
   })
@@ -145,7 +145,7 @@ describe('a known_hosts path containing a space', () => {
     const resolved = await resolveKnownHostsFiles({
       userKnownHostsFiles: [real, '/tmp/epsilonkit-does-not-exist-known-hosts'],
       globalKnownHostsFiles: []
-    } as never)
+    })
 
     expect(resolved).toEqual([real, '/tmp/epsilonkit-does-not-exist-known-hosts'])
   })

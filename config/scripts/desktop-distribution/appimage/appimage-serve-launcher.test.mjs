@@ -22,7 +22,7 @@ describe.skipIf(process.platform === 'win32')('packaged AppImage serve entrypoin
         mkdirSync(dir, { recursive: true })
       }
       mkdirSync(join(appOutDir, 'resources/bin'), { recursive: true })
-      cpSync('resources/linux/bin/eki', join(appOutDir, 'resources/bin/eki-ide'))
+      cpSync('resources/linux/bin/eki', join(appOutDir, 'resources/bin/epsilonkit-ide'))
       writeFileSync(
         join(appOutDir, 'epsilonkit-ide'),
         `#!/usr/bin/env node

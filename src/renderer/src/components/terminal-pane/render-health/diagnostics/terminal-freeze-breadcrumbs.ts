@@ -70,9 +70,10 @@ if (readRenderDesyncSentinelFlag()) {
 
 // The patched WebGL atlas reports failed ctx.font assignments through this global; upstream coalescing bounds rasterization storms.
 type AtlasFontProbeMismatch = { desired?: string; actual?: string }
-;(globalThis as { __epsilonkitAtlasFontProbe?: (mismatch: AtlasFontProbeMismatch) => void })[
-  '__epsilonkitAtlasFontProbe'
-] = (mismatch) => {
+declare global {
+  var __epsilonkitAtlasFontProbe: ((mismatch: AtlasFontProbeMismatch) => void) | undefined
+}
+globalThis.__epsilonkitAtlasFontProbe = (mismatch) => {
   recordTerminalWebglDiagnostic(ATLAS_FONT_PROBE_MISMATCH, {
     desired: mismatch?.desired ?? null,
     actual: mismatch?.actual ?? null

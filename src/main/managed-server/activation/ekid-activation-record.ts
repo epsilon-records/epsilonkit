@@ -54,6 +54,10 @@ export type EkidActivationReadResult =
   | { state: 'ok'; record: EkidActivationRecord }
   | { state: 'unreadable'; reason: string }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null
+}
+
 export function parseEkidActivationRecord(raw: string | null): EkidActivationReadResult {
   if (raw === null || raw.trim() === '') {
     return { state: 'absent' }
@@ -67,10 +71,10 @@ export function parseEkidActivationRecord(raw: string | null): EkidActivationRea
       reason: `activation record is not JSON: ${error instanceof Error ? error.message : String(error)}`
     }
   }
-  if (typeof parsed !== 'object' || parsed === null) {
+  if (!isRecord(parsed)) {
     return { state: 'unreadable', reason: 'activation record is not an object' }
   }
-  const record = parsed as Partial<EkidActivationRecord>
+  const record = parsed
   if (record.schemaVersion !== EKID_ACTIVATION_SCHEMA_VERSION) {
     return {
       state: 'unreadable',
@@ -132,10 +136,10 @@ export function parseEkidActivationRecordStrict(raw: string): EkidActivationRead
 }
 
 function parseSnapshot(value: unknown): EkidStateSnapshot | null {
-  if (typeof value !== 'object' || value === null) {
+  if (!isRecord(value)) {
     return null
   }
-  const snapshot = value as Partial<EkidStateSnapshot>
+  const snapshot = value
   if (typeof snapshot.dirName !== 'string' || typeof snapshot.takenBeforeVersion !== 'string') {
     return null
   }

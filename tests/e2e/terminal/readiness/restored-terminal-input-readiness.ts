@@ -30,11 +30,14 @@ export async function waitForRestoredTerminalInputReady(
             if (pane?.container?.dataset?.ptyId !== expectedPtyId) {
               continue
             }
-            const container = pane.container as HTMLElement & {
-              __epsilonkitE2eTerminalInputReadinessInstanceId?: string
+            if (!(pane.container instanceof HTMLElement)) {
+              continue
             }
-            container.__epsilonkitE2eTerminalInputReadinessInstanceId ??= crypto.randomUUID()
-            const paneInstanceId = container.__epsilonkitE2eTerminalInputReadinessInstanceId
+            const container = pane.container
+            const paneInstanceId =
+              container.dataset.epsilonkitE2eTerminalInputReadinessInstanceId ??
+              (container.dataset.epsilonkitE2eTerminalInputReadinessInstanceId =
+                crypto.randomUUID())
             const output = pane.serializeAddon?.serialize?.() ?? ''
             if (
               pendingAttempts.some(

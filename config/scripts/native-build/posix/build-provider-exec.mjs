@@ -13,6 +13,7 @@ import {
   readFileSync,
   readSync,
   rmSync,
+  statSync,
   writeFileSync
 } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -40,6 +41,34 @@ const HOST_GLIBC_RUNTIME =
 const SLOT_GLIBC_FLOORS = {
   glibc: glibcVerification.SERVER_SLOT_GLIBC_FLOOR,
   glibc217: glibcVerification.COMPAT_SLOT_GLIBC_FLOOR
+}
+
+function acquireBuildLock(outputDir) {
+  const lockPath = join(outputDir, '.provider-exec-build.lock')
+  const deadline = Date.now() + 300_000
+  for (;;) {
+    try {
+      closeSync(openSync(lockPath, 'wx'))
+      break
+    } catch (error) {
+      if (!error || typeof error !== 'object' || error.code !== 'EEXIST') {
+        throw error
+      }
+      try {
+        if (Date.now() - statSync(lockPath).mtimeMs > 600_000) {
+          rmSync(lockPath, { force: true })
+          continue
+        }
+      } catch {
+        continue
+      }
+      if (Date.now() > deadline) {
+        throw new Error(`Timed out waiting for provider exec build lock at ${lockPath}`)
+      }
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 100)
+    }
+  }
+  return () => rmSync(lockPath, { force: true })
 }
 
 /** `darwin-<arch>`, desktop `linux-<arch>`, or a server slot `linux-<arch>-<libc>`. */
@@ -138,67 +167,83 @@ export function buildProviderExec({
   const nativeDir = join(root, 'native', 'provider-exec')
   const outputDir = join(nativeDir, '.build', target)
   const output = join(outputDir, PROVIDER_EXEC_EXECUTABLE)
-  const fingerprint = providerExecFingerprint(root, target, toolchain)
-  const stamp = `${output}.sha256`
-  if (existsSync(output) && existsSync(stamp) && readFileSync(stamp, 'utf8') === fingerprint) {
-    verifyOutput(output, parsed, outputDir, toolchain)
-    chmodSync(output, 0o755)
-    return output
-  }
   mkdirSync(outputDir, { recursive: true })
-  rmSync(stamp, { force: true })
-  rmSync(output, { force: true })
-  function invoke(command, args) {
-    const result = run(command, args, { stdio: 'inherit', cwd: root })
-    if (result.error) {
-      throw new Error(`Unable to run ${command} to build the provider exec helper.`, {
-        cause: result.error
-      })
+  const releaseLock = acquireBuildLock(outputDir)
+  try {
+    const fingerprint = providerExecFingerprint(root, target, toolchain)
+    const stamp = `${output}.sha256`
+    const existingStamp = existsSync(stamp) ? readFileSync(stamp, 'utf8') : null
+    if (existsSync(output) && existingStamp === fingerprint) {
+      verifyOutput(output, parsed, outputDir, toolchain)
+      chmodSync(output, 0o755)
+      return output
     }
-    if (result.status !== 0) {
-      throw new Error(`Provider exec helper ${command} failed; see the build output above.`)
+    if (
+      toolchain === 'host' &&
+      parsed.platform === 'linux' &&
+      existsSync(output) &&
+      existingStamp === providerExecFingerprint(root, target, 'docker')
+    ) {
+      verifyOutput(output, parsed, outputDir, 'docker')
+      chmodSync(output, 0o755)
+      return output
     }
+    rmSync(stamp, { force: true })
+    rmSync(output, { force: true })
+    function invoke(command, args) {
+      const result = run(command, args, { stdio: 'inherit', cwd: root })
+      if (result.error) {
+        throw new Error(`Unable to run ${command} to build the provider exec helper.`, {
+          cause: result.error
+        })
+      }
+      if (result.status !== 0) {
+        throw new Error(`Provider exec helper ${command} failed; see the build output above.`)
+      }
+    }
+    const source = join(root, SOURCE)
+    if (toolchain === 'xcrun-clang') {
+      invoke('xcrun', [
+        'clang',
+        '-arch',
+        parsed.arch === 'x64' ? 'x86_64' : 'arm64',
+        `-mmacosx-version-min=${MACOS_DEPLOYMENT_TARGET}`,
+        ...WARNINGS,
+        '-fstack-protector-strong',
+        source,
+        '-o',
+        output
+      ])
+    } else if (toolchain === 'host') {
+      invoke(process.env.CC || 'cc', [...WARNINGS, ...hostLinkFlags(parsed), source, '-o', output])
+    } else {
+      const docker = (args) => invoke('docker', args)
+      const image = linuxNativeToolchainImage(root, docker)
+      // Compile against the desktop glibc floor, including when packaging another architecture.
+      docker([
+        'run',
+        '--rm',
+        '--user',
+        `${process.getuid?.() ?? 0}:${process.getgid?.() ?? 0}`,
+        '-v',
+        `${nativeDir}:/source:ro`,
+        '-v',
+        `${outputDir}:/output`,
+        image,
+        'sh',
+        '-ec',
+        `case "$1" in x64) compiler=x86_64-linux-gnu-gcc;; arm64) compiler=aarch64-linux-gnu-gcc;; esac; "$compiler" ${[...WARNINGS, ...LINUX_HARDENING].join(' ')} /source/provider-exec.c -o /output/${PROVIDER_EXEC_EXECUTABLE}`,
+        'build',
+        parsed.arch
+      ])
+    }
+    chmodSync(output, 0o755)
+    verifyOutput(output, parsed, outputDir, toolchain)
+    writeFileSync(stamp, fingerprint)
+    return output
+  } finally {
+    releaseLock()
   }
-  const source = join(root, SOURCE)
-  if (toolchain === 'xcrun-clang') {
-    invoke('xcrun', [
-      'clang',
-      '-arch',
-      parsed.arch === 'x64' ? 'x86_64' : 'arm64',
-      `-mmacosx-version-min=${MACOS_DEPLOYMENT_TARGET}`,
-      ...WARNINGS,
-      '-fstack-protector-strong',
-      source,
-      '-o',
-      output
-    ])
-  } else if (toolchain === 'host') {
-    invoke(process.env.CC || 'cc', [...WARNINGS, ...hostLinkFlags(parsed), source, '-o', output])
-  } else {
-    const docker = (args) => invoke('docker', args)
-    const image = linuxNativeToolchainImage(root, docker)
-    // Compile against the desktop glibc floor, including when packaging another architecture.
-    docker([
-      'run',
-      '--rm',
-      '--user',
-      `${process.getuid?.() ?? 0}:${process.getgid?.() ?? 0}`,
-      '-v',
-      `${nativeDir}:/source:ro`,
-      '-v',
-      `${outputDir}:/output`,
-      image,
-      'sh',
-      '-ec',
-      `case "$1" in x64) compiler=x86_64-linux-gnu-gcc;; arm64) compiler=aarch64-linux-gnu-gcc;; esac; "$compiler" ${[...WARNINGS, ...LINUX_HARDENING].join(' ')} /source/provider-exec.c -o /output/${PROVIDER_EXEC_EXECUTABLE}`,
-      'build',
-      parsed.arch
-    ])
-  }
-  chmodSync(output, 0o755)
-  verifyOutput(output, parsed, outputDir, toolchain)
-  writeFileSync(stamp, fingerprint)
-  return output
 }
 
 /** Unpackaged main resolves native/provider-exec/.build/<platform>-<arch>; any host compiler will do. */

@@ -172,7 +172,7 @@ export function reviewEpsilonKitYamlApproval(
       if (result.status === 'error' || (result.hasHooks && !result.hooks)) {
         return skipHookApproval('inspection-failed')
       }
-      const yamlHooks = (result.hooks as EpsilonKitHooks | null) ?? null
+      const yamlHooks = result.hooks
       scriptContent =
         scriptKind === 'setup'
           ? getSetupTrustContent(yamlHooks)

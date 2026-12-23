@@ -27,6 +27,10 @@ import {
 } from '../session-restore/SessionRestoredBanner'
 import type { SessionRestoredBannerPaneReasons } from '../session-restore/session-restored-banner-pane-state'
 
+function paneTitleStyle(style: CSSProperties, background: string | undefined): CSSProperties {
+  return Object.assign(style, { '--epsilonkit-pane-title-bg': background })
+}
+
 function restoredNotice(reasons: SessionRestoredBannerPaneReasons, paneId: number): string | null {
   const reason = reasons.get(paneId)
   if (!reason) {
@@ -155,7 +159,6 @@ export default function TerminalPaneHeaderOverlay({
     if (!showHeader || !overlayRect) {
       return null
     }
-
     return (
       <TerminalPaneHeaderDropSurface
         destination={{ pane, tabId, worktreeId, cwd, managerRef, paneTransportsRef }}
@@ -178,12 +181,10 @@ export default function TerminalPaneHeaderOverlay({
             : undefined
         }
         onContextMenuCapture={(event) => onPaneTitleContextMenu(event, pane.id)}
-        style={{
-          left: overlayRect.left,
-          top: overlayRect.top,
-          width: overlayRect.width,
-          ['--epsilonkit-pane-title-bg' as string]: chatHeader?.titleBg
-        }}
+        style={paneTitleStyle(
+          { left: overlayRect.left, top: overlayRect.top, width: overlayRect.width },
+          chatHeader?.titleBg
+        )}
       >
         {isEditing ? (
           <ImeInput
@@ -392,11 +393,10 @@ export default function TerminalPaneHeaderOverlay({
     <div
       className="pane-title-overlay-layer"
       data-pane-title-surface={titleUsesLightSurface ? 'light' : 'dark'}
-      style={{
-        display: terminalContentVisible ? undefined : 'none',
-        ['--epsilonkit-pane-title-bg' as string]: paneTitleBackground,
-        ...hiddenStartupStyle
-      }}
+      style={paneTitleStyle(
+        { display: terminalContentVisible ? undefined : 'none', ...hiddenStartupStyle },
+        paneTitleBackground
+      )}
     >
       {panes.map((pane) => (
         <TerminalPaneRecentImages

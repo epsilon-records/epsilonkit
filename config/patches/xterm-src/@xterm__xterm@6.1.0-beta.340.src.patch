@@ -202,7 +202,7 @@ index 18c275ccbe583f48ccb5c5f66cd26d0bd8621e39..2dc0ef346d3ce07b3d0b5f03fd72c4f5
      if (diff !== 0) {
        this._latestYDisp = newRow;
 diff --git a/src/browser/input/CompositionHelper.ts b/src/browser/input/CompositionHelper.ts
-index c9ec396ab66cb966d49aa63bed09cdf9cd6c4246..a6b277a2816dd9f1f875d8951282e51c9da7e5fe 100644
+index c9ec396ab66cb966d49aa63bed09cdf9cd6c4246..4fb930a32f2d59d43422fe13e4b8c0243eeb1427 100644
 --- a/src/browser/input/CompositionHelper.ts
 +++ b/src/browser/input/CompositionHelper.ts
 @@ -1,17 +1,67 @@
@@ -2002,7 +2002,7 @@ index c9ec396ab66cb966d49aa63bed09cdf9cd6c4246..a6b277a2816dd9f1f875d8951282e51c
 +  return node.nodeType === Node.TEXT_NODE;
  }
 diff --git a/src/browser/renderer/dom/DomRenderer.ts b/src/browser/renderer/dom/DomRenderer.ts
-index 70e9c3a6d130d687b7f6c70ca8e8b518a8bee654..7d0ecdbccfb6039475ab1e47b7799da0b97ea78b 100644
+index 70e9c3a6d130d687b7f6c70ca8e8b518a8bee654..8bc8d8e916d1016de91486a92b295eac32554008 100644
 --- a/src/browser/renderer/dom/DomRenderer.ts
 +++ b/src/browser/renderer/dom/DomRenderer.ts
 @@ -236,14 +236,10 @@ export class DomRenderer extends Disposable implements IRenderer {
@@ -2051,7 +2051,7 @@ index 70e9c3a6d130d687b7f6c70ca8e8b518a8bee654..7d0ecdbccfb6039475ab1e47b7799da0
        ` color: ${colors.cursorAccent.css} !important;` +
        `}` +
 diff --git a/src/browser/renderer/dom/DomRendererRowFactory.ts b/src/browser/renderer/dom/DomRendererRowFactory.ts
-index 6ae089a4387de14488f39f5dab7024cffdcd9d10..9deba6019223f2e26bcf7534fc43eae2522b89ae 100644
+index 6ae089a4387de14488f39f5dab7024cffdcd9d10..05a261886f3e791798a9e78cdf83fd4f5d18fa9c 100644
 --- a/src/browser/renderer/dom/DomRendererRowFactory.ts
 +++ b/src/browser/renderer/dom/DomRendererRowFactory.ts
 @@ -15,7 +15,7 @@ import { JoinedCellData } from '../../services/CharacterJoinerService';
@@ -2226,7 +2226,7 @@ index 39d8dd76b638f655f6eddf48391481c7dc835894..47e6ede6a373d7dd37668ddcec4baf05
        start: this._model.finalSelectionStart,
        end: this._model.finalSelectionEnd,
 diff --git a/src/common/CircularList.ts b/src/common/CircularList.ts
-index b773391f9645e157801aa6d6b1c10a08972fc5f3..f6852e5bdde5b91f1470a1c2a58bcde307e1787f 100644
+index b773391f9645e157801aa6d6b1c10a08972fc5f3..6c91b45d70c7b102275b899711707028fd7a80f9 100644
 --- a/src/common/CircularList.ts
 +++ b/src/common/CircularList.ts
 @@ -93,6 +93,11 @@ export class CircularList<T> extends Disposable implements ICircularList<T> {
@@ -2508,7 +2508,7 @@ index b37c1550887d467d8af0c46da96defa296ede197..9569755e6d6b112c4403f424b5d2f394
    }
  }
 diff --git a/src/common/buffer/Buffer.ts b/src/common/buffer/Buffer.ts
-index b3ad14ee041fac933a7f90bf66fe7985eef4beed..3e1b4e3f83231d810d633d3bd9991185da52568a 100644
+index b3ad14ee041fac933a7f90bf66fe7985eef4beed..84ff775d8e3cb89df2d7b7e291b9f8d2a1cbcef1 100644
 --- a/src/common/buffer/Buffer.ts
 +++ b/src/common/buffer/Buffer.ts
 @@ -170,9 +170,9 @@ export class Buffer extends Disposable implements IBuffer {
@@ -3561,7 +3561,7 @@ index d21032f31175f9f6d738b5724e4365e85a2e2a54..49cae3c03b80c4579c5a170453de8c85
      }
    }
 diff --git a/src/common/services/BufferService.ts b/src/common/services/BufferService.ts
-index 3bd1f7e42df645b1a98af7feeb316784f06d754d..6e2988fce69cb4101f5befd7630a1ae2eb410583 100644
+index 3bd1f7e42df645b1a98af7feeb316784f06d754d..8985f10578101e11bb3957ce8acc10b2785caf41 100644
 --- a/src/common/services/BufferService.ts
 +++ b/src/common/services/BufferService.ts
 @@ -86,11 +86,14 @@ export class BufferService extends Disposable implements IBufferService {

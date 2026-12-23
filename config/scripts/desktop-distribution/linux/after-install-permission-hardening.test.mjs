@@ -106,7 +106,10 @@ describe.skipIf(process.platform !== 'linux')('EpsilonKit package CLI', () => {
           '#!/bin/sh\nset -eu\ntest "$ELECTRON_RUN_AS_NODE" = 1\ntest -z "${ORCA_SESSION_ID-}" || exit 1\nprintf "%s\\n" "$@"\n',
           { mode: 0o755 }
         )
-        symlinkSync('/opt/EpsilonKit/resources/bin/eki-ide', join(r, 'usr/bin/epsilonkit-ide'))
+        symlinkSync(
+          '/opt/EpsilonKit/resources/bin/epsilonkit-ide',
+          join(r, 'usr/bin/epsilonkit-ide')
+        )
       })
       const cli = join(root, 'usr/bin/eki')
       const remove = readFileSync(join(scriptPath, '../after-remove.sh'), 'utf8')
@@ -128,7 +131,7 @@ describe.skipIf(process.platform !== 'linux')('EpsilonKit package CLI', () => {
       execFileSync('bash', ['-c', remove, 'postrm', action])
       expect(existsSync(cli)).toBe(false)
       expect(readlinkSync(join(root, 'usr/bin/epsilonkit-ide'))).toBe(
-        '/opt/EpsilonKit/resources/bin/eki-ide'
+        '/opt/EpsilonKit/resources/bin/epsilonkit-ide'
       )
     }
   )

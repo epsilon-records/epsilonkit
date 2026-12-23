@@ -1,7 +1,6 @@
 import type { IpcMainInvokeEvent } from 'electron'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import type { Store } from '../../persistence/loading-store/store'
-import type { EpsilonKitAccountService } from '../../epsilonkit-profiles/epsilonkit-account-service'
+import { EpsilonKitAccountService } from '../../epsilonkit-profiles/epsilonkit-account-service'
 import type { IpcHandleRegistrar } from '../lazy-ipc-handle-group'
 import { registerEpsilonKitProfileActionHandlers } from './epsilonkit-profile-action-handlers'
 
@@ -74,10 +73,15 @@ function registerHandlers(): { handlers: Map<string, Handler>; event: IpcMainInv
       handlers.set(channel, handler)
     }
   }
-  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the handlers only hand the store to mocked flushes.
   registerEpsilonKitProfileActionHandlers(
-    {} as Store,
-    {} as EpsilonKitAccountService,
+    {
+      getSettings: (): never => {
+        throw new Error('unused in relaunch handlers')
+      },
+      flushPendingOrThrowAsync: async () => {},
+      beginProfileMaintenance: async () => ({ resume: async () => {} })
+    },
+    new EpsilonKitAccountService({ openBrowser: async () => {} }),
     {},
     registrar
   )

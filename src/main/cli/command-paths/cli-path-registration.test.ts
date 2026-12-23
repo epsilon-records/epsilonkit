@@ -144,7 +144,7 @@ describe.skipIf(process.platform !== 'linux')('Linux packaged CLI ownership', ()
         const epsilonkit = join(local, 'epsilonkit')
         const ide = join(local, 'epsilonkit-ide')
         symlinkSync('/opt/EpsilonKit/resources/bin/eki', epsilonkit)
-        symlinkSync('/opt/EpsilonKit/resources/bin/eki-ide', ide)
+        symlinkSync('/opt/EpsilonKit/resources/bin/epsilonkit-ide', ide)
         const installer = new CliInstaller({
           platform: 'linux',
           isPackaged: true,
@@ -168,7 +168,7 @@ describe.skipIf(process.platform !== 'linux')('Linux packaged CLI ownership', ()
         expect(readlinkSync(commandPath)).toBe(launcher)
         expect((await installer.remove()).state).toBe(managed ? 'installed' : 'not_installed')
         expect(readlinkSync(epsilonkit)).toBe('/opt/EpsilonKit/resources/bin/eki')
-        expect(readlinkSync(ide)).toBe('/opt/EpsilonKit/resources/bin/eki-ide')
+        expect(readlinkSync(ide)).toBe('/opt/EpsilonKit/resources/bin/epsilonkit-ide')
       } finally {
         removeTreeSync(home)
       }

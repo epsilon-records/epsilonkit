@@ -61,7 +61,7 @@ export async function readHookScriptContentForApproval(args: {
       if ((args.pairing && !args.pairing.isCurrent()) || result.status === 'error') {
         return { ok: false, approval: skipHookApproval('inspection-failed') }
       }
-      yamlHooks = (result.hooks as EpsilonKitHooks | null) ?? null
+      yamlHooks = result.hooks
     }
     const scriptContent =
       args.scriptKind === 'setup'
