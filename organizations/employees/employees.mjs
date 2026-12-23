@@ -32,7 +32,7 @@ export function emailFor(firstName) {
 export function validateEmployee(employee) {
   const errors = [];
   if (!employee || typeof employee !== 'object') return ['employee must be an object'];
-  const allowed = ['id', 'firstName', 'middleName', 'lastName', 'email', 'bot', 'role', 'model', 'status', 'startedAt', 'reportsTo', 'notes'];
+  const allowed = ['id', 'firstName', 'middleName', 'lastName', 'email', 'bot', 'orcaBotId', 'orcaName', 'legacyBot', 'role', 'model', 'status', 'startedAt', 'reportsTo', 'notes'];
   for (const key of Object.keys(employee)) if (!allowed.includes(key)) errors.push(`employee ${employee.id} has unknown field ${key}`);
   if (!ID_RE.test(employee.id || '')) errors.push(`invalid employee id: ${employee.id}`);
   for (const field of ['firstName', 'lastName']) {
@@ -45,6 +45,13 @@ export function validateEmployee(employee) {
     errors.push(`employee ${employee.id}.email must be firstname@${EMAIL_DOMAIN}`);
   }
   if (typeof employee.bot !== 'string' || !employee.bot.trim()) errors.push(`employee ${employee.id}.bot is required`);
+  // bot is the stable Orca bot id (UUID); the old handle is kept in legacyBot.
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(employee.bot)) {
+    errors.push(`employee ${employee.id}.bot must be the Orca bot UUID`);
+  }
+  if (employee.orcaBotId !== undefined && employee.orcaBotId !== employee.bot) {
+    errors.push(`employee ${employee.id}.orcaBotId must match bot`);
+  }
   if (typeof employee.role !== 'string' || !employee.role.trim()) errors.push(`employee ${employee.id}.role is required`);
   if (typeof employee.model !== 'string' || !employee.model.trim()) errors.push(`employee ${employee.id}.model is required`);
   if (!STATUSES.includes(employee.status)) errors.push(`employee ${employee.id}.status must be one of ${STATUSES.join(', ')}`);
@@ -104,6 +111,7 @@ export function hireEmployee(data, input, defaults = {}) {
   const lastName = String(input.lastName || '').trim();
   const id = input.id ? String(input.id) : slugFor(`${firstName}-${lastName}`);
   if (data.employees.some((e) => e.id === id)) throw new Error(`employee already exists: ${id}`);
+  if (!input.bot) throw new Error('hire needs the Orca bot UUID (--bot) assigned when the bot is created');
   const email = input.email || emailFor(firstName);
   if (data.employees.some((e) => e.email === email)) throw new Error(`email already in use: ${email}`);
   const employee = {
@@ -112,7 +120,9 @@ export function hireEmployee(data, input, defaults = {}) {
     ...(input.middleName ? { middleName: String(input.middleName).trim() } : {}),
     lastName,
     email,
-    bot: input.bot || id,
+    bot: input.bot,
+    ...(input.orcaName ? { orcaName: input.orcaName } : {}),
+    ...(input.legacyBot ? { legacyBot: input.legacyBot } : {}),
     role: input.role || defaults.role || 'Engineer',
     model: input.model || defaults.model || 'deepseek 4.1 flash',
     status: input.status || 'hired',
