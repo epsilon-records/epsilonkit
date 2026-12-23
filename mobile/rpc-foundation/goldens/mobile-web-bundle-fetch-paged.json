@@ -71,7 +71,7 @@
         }
       }
     },
-    "573943fdb37d": {
+    "8db9d581abf2": {
       "assets": {
         "assets/app.js": "epsilonkit.boot()",
         "index.html": "<!doctype html><p>epsilonkit</p>"
@@ -267,7 +267,7 @@
           "settlements": {
             "fetch": "c319ae866f13"
           },
-          "state": "573943fdb37d",
+          "state": "8db9d581abf2",
           "effects": ["a8fc2e3f9314", "c37e890da8f5", "823559d1d4b0"]
         }
       }

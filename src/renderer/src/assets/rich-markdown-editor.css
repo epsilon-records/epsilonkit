@@ -1122,11 +1122,11 @@
   background: transparent;
 }
 
-.rich-markdown-code-block-wrapper .orca-hl {
+.rich-markdown-code-block-wrapper .epsilonkit-hl {
   color: var(--epsilonkit-hl-light);
 }
 
-.dark .rich-markdown-code-block-wrapper .orca-hl {
+.dark .rich-markdown-code-block-wrapper .epsilonkit-hl {
   color: var(--epsilonkit-hl-dark);
 }
 

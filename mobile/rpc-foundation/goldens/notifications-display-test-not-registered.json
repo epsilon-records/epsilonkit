@@ -123,7 +123,7 @@
         "Test push delivery, or a local notification when push is unavailable."
       ]
     },
-    "b23af609a818": {
+    "c6186efe7649": {
       "name": "notification.schedule",
       "ordinal": 3,
       "value": {
@@ -189,7 +189,7 @@
             "press": "eb79a9b3682a"
           },
           "state": "933633d0fbce",
-          "effects": ["b23af609a818"]
+          "effects": ["c6186efe7649"]
         }
       }
     ]

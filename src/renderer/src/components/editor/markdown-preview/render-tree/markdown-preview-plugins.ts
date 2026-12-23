@@ -123,7 +123,7 @@ const markdownPreviewSanitizeSchema = {
       ...(defaultSchema.attributes?.details ?? []),
       'open',
       ['className', 'epsilonkit-details'],
-      ['dataEpsilonKitToggle', 'heading-1', 'heading-2', 'heading-3', 'heading-4', 'heading-5']
+      ['dataEpsilonkitToggle', 'heading-1', 'heading-2', 'heading-3', 'heading-4', 'heading-5']
     ],
     h1: [...(defaultSchema.attributes?.h1 ?? []), 'id'],
     h2: [...(defaultSchema.attributes?.h2 ?? []), 'id'],

@@ -1,5 +1,4 @@
-import type { retainReadClaims } from './journal-legacy-adoption'
-import type { Adoption } from './journal-legacy-adoption'
+import type { Adoption, retainReadClaims } from './journal-legacy-adoption'
 import type { JournalLegacyForcedCopy } from './journal-legacy-copies'
 
 export type Pass = {

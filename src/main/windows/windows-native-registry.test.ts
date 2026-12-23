@@ -131,7 +131,7 @@ describe('windows native registry addon error contract', () => {
     }
 
     expect(() => staleRegistry.getRegistryKey(staleRegistry.HK.LM, 'SECURITY')).toThrow(
-      /Stale @epsilonkit\/windows-registry native addon/
+      /Stale @orca\/windows-registry native addon/
     )
     // Repeat call must still fail closed (stale binary must never be cached).
     const policy = await readWindowsManagedPolicy(undefined, regExeBlocked, (path) =>
@@ -210,7 +210,7 @@ describe('windows native registry addon error contract', () => {
     const packagedReleaseDir = join(
       resourcesDir,
       'node_modules',
-      '@epsilonkit',
+      '@orca',
       'windows-registry',
       'build',
       'Release'

@@ -252,7 +252,7 @@ describe('orchestration mutation recovery', () => {
         'win32',
         {}
       )
-    ).toBe('eki orchestration worker-show --dispatch d1 --json')
+    ).toBe('epsilonkit orchestration worker-show --dispatch d1 --json')
     expect(
       renderCommand(
         ['C:\\EpsilonKit\\epsilonkit.cmd', '1e5', '-Dmaven.test=1', 'two words'],

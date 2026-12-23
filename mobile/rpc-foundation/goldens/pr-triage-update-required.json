@@ -12,7 +12,7 @@
         "$rpc": "undefined"
       }
     },
-    "f4cb28c6c51b": {
+    "e8b2db76da63": {
       "launched": {
         "kind": "not-started",
         "message": "Update EpsilonKit on this host to start an agent from your phone."
@@ -30,7 +30,7 @@
           "settlements": {
             "launch": "eb79a9b3682a"
           },
-          "state": "f4cb28c6c51b",
+          "state": "e8b2db76da63",
           "effects": []
         }
       }

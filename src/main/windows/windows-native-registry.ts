@@ -74,7 +74,7 @@ function isModuleNotFound(error: unknown): boolean {
 function loadStagedWindowsRegistry(): WindowsNativeRegistryModule | null {
   if (staged === undefined) {
     try {
-      // An ekid slot ships the binding beside its entry, and no node_modules/@epsilonkit package.
+      // An ekid slot ships the binding beside its entry, and no node_modules/@orca package.
       const path = join(installSiblingDir(__dirname), EKID_WINDOWS_REGISTRY_FILENAME)
       staged = { registry: wrapStagedWindowsRegistry(requireFromMain(path)) }
     } catch (error) {

@@ -49,20 +49,14 @@ describe("the desktop app's registry package", () => {
   )
 
   it('loads from the real resources dir when the app was launched through a link', () => {
-    const resolved = join(
-      real,
-      'app.asar.unpacked',
-      'node_modules',
-      '@epsilonkit',
-      'windows-registry'
-    )
+    const resolved = join(real, 'app.asar.unpacked', 'node_modules', '@orca', 'windows-registry')
     expect(trustedWindowsRegistryPackagePath(join(resolved, 'index.js'), roots)).toBe(
       join(resolved, 'index.js')
     )
   })
 
   it('still refuses a package planted outside the app', () => {
-    const planted = join('/', 'node_modules', '@epsilonkit', 'windows-registry', 'index.js')
+    const planted = join('/', 'node_modules', '@orca', 'windows-registry', 'index.js')
     expect(() => trustedWindowsRegistryPackagePath(planted, roots)).toThrow(/outside the app/)
   })
 })

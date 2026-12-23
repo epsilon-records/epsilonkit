@@ -163,7 +163,7 @@ describe('packaged runtime node_modules prune', () => {
 
   it('prunes stray MSVC .obj build intermediates alongside .pdb/.lib/.exp while keeping .node binaries', () => {
     resourcesDir = realpathSync(mkdtempSync(join(tmpdir(), 'epsilonkit-runtime-prune-')))
-    const addonDir = join(resourcesDir, 'node_modules', '@epsilonkit', 'windows-security')
+    const addonDir = join(resourcesDir, 'node_modules', '@orca', 'windows-security')
     const objDir = join(addonDir, 'build', 'Release', 'obj', 'windows_security')
     mkdirSync(objDir, { recursive: true })
     writeFileSync(join(addonDir, 'package.json'), '{"name":"@orca/windows-security"}')

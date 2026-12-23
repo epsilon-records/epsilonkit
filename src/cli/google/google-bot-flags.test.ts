@@ -137,7 +137,7 @@ describe('eki google bot', () => {
       bots: []
     })
     expect(status).toContain(
-      'me@work.com: Reconnect. Google access ended (revoked, expired, or the password changed). Google said: Token has been expired or revoked. (invalid_grant). Run `eki google connect --account me@work.com`.'
+      'me@work.com: Reconnect. Google access ended (revoked, expired, or the password changed). Google said: Token has been expired or revoked. (invalid_grant). Run `epsilonkit google connect --account me@work.com`.'
     )
   })
 })

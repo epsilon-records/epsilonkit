@@ -775,11 +775,11 @@
   max-height: attr(height px, none);
 }
 
-.markdown-light .orca-hl {
+.markdown-light .epsilonkit-hl {
   color: var(--epsilonkit-hl-light);
 }
 
-.markdown-dark .orca-hl {
+.markdown-dark .epsilonkit-hl {
   color: var(--epsilonkit-hl-dark);
 }
 

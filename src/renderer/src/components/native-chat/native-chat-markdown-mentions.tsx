@@ -47,8 +47,8 @@ export const NativeChatSlackPeopleContext = createContext<SlackPeople | null>(nu
 export const NativeChatMentionEveryoneContext = createContext(true)
 
 // Hast property sanitize must let through to the span renderer.
-const MENTION_PROPERTY = 'dataEpsilonKitMention'
-const BOT_CHAT_PROPERTY = 'dataEpsilonKitBotChat'
+const MENTION_PROPERTY = 'dataEpsilonkitMention'
+const BOT_CHAT_PROPERTY = 'dataEpsilonkitBotChat'
 const SKIPPED = new Set([
   'code',
   'inlineCode',

@@ -102,24 +102,26 @@ function McpTrayContent({ panel }: { panel: MobileStructuredMcpPanel }) {
   const [recheck, setRecheck] = useState(0)
   // Before the agent starts, EpsilonKit checks its own servers and signs in to them itself.
   const problems = useEpsilonKitMcpProblems(
-    panel.orca,
-    panel.orca ? uncheckedEpsilonKitMcpServerIds(state.servers) : '',
+    panel.epsilonkit,
+    panel.epsilonkit ? uncheckedEpsilonKitMcpServerIds(state.servers) : '',
     `${panel.refreshKey}:${recheck}`
   )
   const servers = useMemo(
-    () => withEpsilonKitMcpProblems(state.servers, problems, panel.orca?.agent ?? ''),
-    [panel.orca?.agent, state.servers, problems]
+    () => withEpsilonKitMcpProblems(state.servers, problems, panel.epsilonkit?.agent ?? ''),
+    [panel.epsilonkit?.agent, state.servers, problems]
   )
   const [signingIn, setSigningIn] = useState<McpSignInTarget | null>(null)
   // On a remote workspace server, name that server in the sign-in sheet instead of the paired desktop.
   const workspaceServer = useContext(WorkspaceServerContext)
   const serverName = workspaceServer?.name?.trim() ?? ''
-  const pairedHostName = useMcpHostName(signingIn && !serverName ? (panel.orca?.hostId ?? '') : '')
+  const pairedHostName = useMcpHostName(
+    signingIn && !serverName ? (panel.epsilonkit?.hostId ?? '') : ''
+  )
   const hostName = serverName || pairedHostName
   const readAgain = state.retry
   const signInWithEpsilonKit = useCallback((server: AgentSessionMcpServer) => {
-    if (server.orca?.url) {
-      setSigningIn({ id: server.orca.id, name: server.name, detail: server.orca.url })
+    if (server.epsilonkit?.url) {
+      setSigningIn({ id: server.epsilonkit.id, name: server.name, detail: server.epsilonkit.url })
     }
   }, [])
   const window = useWindowDimensions()
@@ -130,7 +132,7 @@ function McpTrayContent({ panel }: { panel: MobileStructuredMcpPanel }) {
       <MobileNativeChatMcpPanel
         {...state}
         servers={servers}
-        {...(panel.orca ? { signInWithEpsilonKit } : {})}
+        {...(panel.epsilonkit ? { signInWithEpsilonKit } : {})}
         run={(operation) => void state.run(operation)}
         retry={() => void state.retry()}
         openUrl={openExternalLink}
@@ -145,10 +147,10 @@ function McpTrayContent({ panel }: { panel: MobileStructuredMcpPanel }) {
         )}
       />
       <MobileMcpSignInSheet
-        client={panel.orca?.client ?? null}
+        client={panel.epsilonkit?.client ?? null}
         server={signingIn}
         hostName={hostName}
-        online={panel.orca?.online ?? false}
+        online={panel.epsilonkit?.online ?? false}
         onClose={() => setSigningIn(null)}
         onSignedIn={() => {
           setSigningIn(null)

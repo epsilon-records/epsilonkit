@@ -25,7 +25,7 @@ export function readEpsilonKitPushPayload(data: unknown): EpsilonKitPushPayload 
   if (!data || typeof data !== 'object') {
     return null
   }
-  const nested = (data as { epsilonkit?: unknown }).orca
+  const nested = (data as { epsilonkit?: unknown }).epsilonkit
   const record = (nested && typeof nested === 'object' ? nested : data) as Record<string, unknown>
   // Push and socket alerts use the same paired-host identity.
   const hostFingerprint = readString(record.hostFingerprint)

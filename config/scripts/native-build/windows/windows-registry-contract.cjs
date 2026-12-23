@@ -82,12 +82,12 @@ function assertRebuiltWindowsRegistryAddon(
   if (
     rebuildPlatform !== 'win32' ||
     !modulesToRebuild.includes('@orca/windows-registry') ||
-    !existsSync(join(projectDir, 'node_modules', '@epsilonkit', 'windows-registry', 'package.json'))
+    !existsSync(join(projectDir, 'node_modules', '@orca', 'windows-registry', 'package.json'))
   ) {
     return
   }
   assertWindowsRegistryAddonBinary({
-    packageDir: resolve(projectDir, 'node_modules', '@epsilonkit', 'windows-registry'),
+    packageDir: resolve(projectDir, 'node_modules', '@orca', 'windows-registry'),
     platform: rebuildPlatform,
     arch: rebuildArch
   })
@@ -101,7 +101,7 @@ function assertPackagedWindowsRegistryAddon(resourcesDir, electronBuilderArch) {
     )
   }
   assertWindowsRegistryAddonBinary({
-    packageDir: join(resourcesDir, 'node_modules', '@epsilonkit', 'windows-registry'),
+    packageDir: join(resourcesDir, 'node_modules', '@orca', 'windows-registry'),
     platform: 'win32',
     arch
   })

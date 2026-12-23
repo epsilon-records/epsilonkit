@@ -30,7 +30,7 @@ export function createMailboxDeliveryIndexesIfPossible(this: OrchestrationDb): v
         ON messages(to_handle, julianday(created_at), from_handle, sequence) WHERE type <> 'heartbeat';
       CREATE INDEX IF NOT EXISTS idx_messages_chat_request_pair
         ON messages(from_handle, to_handle, created_at DESC, sequence DESC)
-        WHERE type IN ('question', 'handoff') AND substr(from_handle, 1, 16) = 'epsilonkit_session_id:';
+        WHERE type IN ('question', 'handoff') AND substr(from_handle, 1, 22) = 'epsilonkit_session_id:';
       CREATE INDEX IF NOT EXISTS idx_messages_to_handle_sequence
         ON messages(to_handle, sequence DESC);
     `)

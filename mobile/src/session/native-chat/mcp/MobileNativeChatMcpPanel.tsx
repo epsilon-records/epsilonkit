@@ -217,7 +217,7 @@ function McpServerRow({
   const mine = pending !== null && pending.server === server.name ? pending : null
   const signingIn = signIn?.server === server.name ? signIn : null
   const busy = pending !== null
-  const withEpsilonKit = server.orca?.signsIn ? signInWithEpsilonKit : undefined
+  const withEpsilonKit = server.epsilonkit?.signsIn ? signInWithEpsilonKit : undefined
   const action =
     signingIn === null && (server.canSignIn || withEpsilonKit) && server.status === 'needs-auth'
       ? ({ action: 'signIn', server: server.name } as const)

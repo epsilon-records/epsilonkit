@@ -120,7 +120,7 @@
     "5359579cc62d": {
       "running": true
     },
-    "7956587756c3": {
+    "442236c31870": {
       "name": "device-store.setItem",
       "ordinal": 8,
       "value": {
@@ -206,7 +206,7 @@
             "cutover": "eb79a9b3682a"
           },
           "state": "5359579cc62d",
-          "effects": ["7956587756c3", "865d199fe5a5"]
+          "effects": ["442236c31870", "865d199fe5a5"]
         }
       },
       {
@@ -227,7 +227,7 @@
             "stop": "eb79a9b3682a"
           },
           "state": "a0b2bcfcde77",
-          "effects": ["7956587756c3", "865d199fe5a5"]
+          "effects": ["442236c31870", "865d199fe5a5"]
         }
       }
     ]

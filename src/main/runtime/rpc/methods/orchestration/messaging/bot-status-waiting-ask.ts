@@ -102,7 +102,7 @@ function* siblingAsks(
        FROM messages m INDEXED BY idx_messages_chat_request_pair
        CROSS JOIN bot_requests br ON br.message_id = m.id
       WHERE m.from_handle = ?2 AND m.to_handle = ?3
-        AND m.type IN ('question', 'handoff') AND substr(m.from_handle, 1, 16) = 'epsilonkit_session_id:'
+        AND m.type IN ('question', 'handoff') AND substr(m.from_handle, 1, 22) = 'epsilonkit_session_id:'
         AND m.created_at >= datetime(?4) AND (m.created_at, m.sequence) < (?5, ?6)
         AND br.from_bot_id = ?1 AND br.to_bot_id = ?1 AND br.purpose IN ('question', 'handoff')
         AND br.created_at >= datetime(?4)
