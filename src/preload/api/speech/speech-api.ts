@@ -1,4 +1,9 @@
 import type { SecretAtRestProtection } from '../../../shared/secure-storage/secret-at-rest-protection'
+import type {
+  PersonVoiceProfile,
+  VoiceConsentRecord,
+  VoiceSampleUpload
+} from '../../../shared/speech/voice/voice-profile'
 import type { DictationCleanupResult } from '../../../shared/speech/dictation/dictation-cleanup'
 import type {
   DictationContext,
@@ -26,6 +31,30 @@ export type SpeechApi = {
   /** A blank key keeps the saved one while the base URL is unchanged. */
   saveOpenAiCompatibleProvider: (provider: OpenAiCompatibleSpeechProvider) => Promise<void>
   clearOpenAiCompatibleProvider: () => Promise<void>
+  /** Fish Audio key status: never the key itself. */
+  getFishAudioKeyStatus: () => Promise<{
+    configured: boolean
+    protection: SecretAtRestProtection | null
+  }>
+  saveFishAudioKey: (apiKey: string) => Promise<{ configured: boolean }>
+  clearFishAudioKey: () => Promise<{ configured: boolean }>
+  /** Per-person voices, one per bot; a cloned voice always carries its consent record. */
+  listVoiceProfiles: () => Promise<PersonVoiceProfile[]>
+  getVoiceProfile: (botId: string) => Promise<PersonVoiceProfile | null>
+  cloneVoice: (input: {
+    botId: string
+    title: string
+    samples: VoiceSampleUpload[]
+    consent: VoiceConsentRecord
+  }) => Promise<PersonVoiceProfile>
+  refreshVoiceProfile: (botId: string) => Promise<PersonVoiceProfile>
+  removeVoiceProfile: (botId: string) => Promise<boolean>
+  /** A reply spoken in one person's voice; mp3 bytes as base64. */
+  speakAsPerson: (input: { botId: string; text: string }) => Promise<{
+    audioBase64: string
+    contentType: string
+    voiceModelId: string
+  }>
   downloadModel: (modelId: string) => Promise<void>
   cancelDownload: (modelId: string) => Promise<void>
   deleteModel: (modelId: string) => Promise<void>
