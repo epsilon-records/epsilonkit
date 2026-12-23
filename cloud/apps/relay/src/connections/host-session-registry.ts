@@ -2221,15 +2221,17 @@ export class HostSessionRegistry {
       // One line per control close makes reconnect churners attributable by
       // host digest without exposing the raw relay host id.
       console.warn(
-        `[epsilonkit-relay] control closed host=${relayHostLogDigest(session.relayHostId)}` +
-          ` gen=${session.generation} state=${session.state} ageMs=${this.now() - wiredAt}` +
-          ` app=${JSON.stringify(printableCloseReason(appVersion))}` +
-          ` splices=${session.closingCounts?.splices ?? session.activeSplices.size}` +
-          ` pending=${session.closingCounts?.pending ?? session.pendingConns.size}` +
-          ` code=${code} reason=${JSON.stringify(printableCloseReason(reason))}` +
-          (socketError === null
+        [
+          `[epsilonkit-relay] control closed host=${relayHostLogDigest(session.relayHostId)}`,
+          ` gen=${session.generation} state=${session.state} ageMs=${this.now() - wiredAt}`,
+          ` app=${JSON.stringify(printableCloseReason(appVersion))}`,
+          ` splices=${session.closingCounts?.splices ?? session.activeSplices.size}`,
+          ` pending=${session.closingCounts?.pending ?? session.pendingConns.size}`,
+          ` code=${code} reason=${JSON.stringify(printableCloseReason(reason))}`,
+          socketError === null
             ? ''
-            : ` error=${JSON.stringify(printableCloseReason(socketError))}`)
+            : ` error=${JSON.stringify(printableCloseReason(socketError))}`
+        ].join('')
       )
     })
     socket.on('message', (raw, isBinary) => {

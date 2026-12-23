@@ -2,178 +2,178 @@
   "schemaVersion": 3,
   "skills": [
     {
-      "name": "jira-tickets",
-      "sourcePath": "skills/jira-tickets",
-      "packageDigest": "4b6de414b46818864a26006bb2d8f247d6ace24f521ffeaadb864e427382edf0",
-      "files": [
-        {
-          "path": "SKILL.md",
-          "size": 3297,
-          "executable": false,
-          "classification": "text",
-          "exactSha256": "0be31d17b3a504165b231b035600df03769d866ad365b72a869f0ba76cfa3d6a",
-          "textNormalizedSha256": "0be31d17b3a504165b231b035600df03769d866ad365b72a869f0ba76cfa3d6a",
-          "identitySha256": "0be31d17b3a504165b231b035600df03769d866ad365b72a869f0ba76cfa3d6a"
-        }
-      ]
-    },
-    {
-      "name": "linear-tickets",
-      "sourcePath": "skills/linear-tickets",
-      "packageDigest": "dfdfb9b6a1f23314fe899823e98b80dccdaa67ea36511024338d1aa5a7b26269",
-      "files": [
-        {
-          "path": "SKILL.md",
-          "size": 3399,
-          "executable": false,
-          "classification": "text",
-          "exactSha256": "6c915c7fab93d7291bddedb19d9f8cb86db8868dfc37166cbcb41d2b7de1a9fe",
-          "textNormalizedSha256": "6c915c7fab93d7291bddedb19d9f8cb86db8868dfc37166cbcb41d2b7de1a9fe",
-          "identitySha256": "6c915c7fab93d7291bddedb19d9f8cb86db8868dfc37166cbcb41d2b7de1a9fe"
-        }
-      ]
-    },
-    {
       "name": "eki-cli",
       "sourcePath": "skills/eki-cli",
-      "packageDigest": "4df0d371e72223a64ba548dbc9acc54e9c25e67d4b209a0ae331efa0d0640058",
+      "packageDigest": "a675a789c268b1c43be01afd9e58f97da17d9e062e75a8464351ab8a123dff16",
       "files": [
         {
           "path": "SKILL.md",
-          "size": 3797,
+          "size": 3938,
           "executable": false,
           "classification": "text",
-          "exactSha256": "9aa54d4af8bb639986a385e3a20952012b66dfeb6519a4729e3964fc185ab2f2",
-          "textNormalizedSha256": "9aa54d4af8bb639986a385e3a20952012b66dfeb6519a4729e3964fc185ab2f2",
-          "identitySha256": "9aa54d4af8bb639986a385e3a20952012b66dfeb6519a4729e3964fc185ab2f2"
+          "exactSha256": "2316073c782e0907a29b3a92a12114c8a311aabbe2e322bb46fe6967947ba16f",
+          "textNormalizedSha256": "2316073c782e0907a29b3a92a12114c8a311aabbe2e322bb46fe6967947ba16f",
+          "identitySha256": "2316073c782e0907a29b3a92a12114c8a311aabbe2e322bb46fe6967947ba16f"
         }
       ]
     },
     {
       "name": "epsilonkit-computer-use",
       "sourcePath": "skills/epsilonkit-computer-use",
-      "packageDigest": "35d1d2209da660a3d1a6bfd75bf76dcf7c880d7dd9665b0f1f68d3b26d6dcd52",
+      "packageDigest": "28f277c268ec632f070835021d00ffe3af48c5acc7ac4de4a6efc19a7163bc2f",
       "files": [
         {
           "path": "SKILL.md",
-          "size": 3495,
+          "size": 3602,
           "executable": false,
           "classification": "text",
-          "exactSha256": "f15e6e66e1f5e6e1152bc0c9000062d0ed3a696618d25a31a641539492a6a721",
-          "textNormalizedSha256": "f15e6e66e1f5e6e1152bc0c9000062d0ed3a696618d25a31a641539492a6a721",
-          "identitySha256": "f15e6e66e1f5e6e1152bc0c9000062d0ed3a696618d25a31a641539492a6a721"
+          "exactSha256": "80fc03a02db3ea516c7f4f1d83db88fa6e0ef7be4390661762a4f04653214ed5",
+          "textNormalizedSha256": "80fc03a02db3ea516c7f4f1d83db88fa6e0ef7be4390661762a4f04653214ed5",
+          "identitySha256": "80fc03a02db3ea516c7f4f1d83db88fa6e0ef7be4390661762a4f04653214ed5"
         }
       ]
     },
     {
       "name": "epsilonkit-emulator",
       "sourcePath": "skills/epsilonkit-emulator",
-      "packageDigest": "c9e3ed338ce500c663d9d170a1b1c11625dd92188e068afe17398186ebe54ce0",
+      "packageDigest": "927f11099cff68522fe11c91a93057bb4ec491a76e6c2cf9c378402ece735da8",
       "files": [
         {
           "path": "SKILL.md",
-          "size": 3505,
+          "size": 3638,
           "executable": false,
           "classification": "text",
-          "exactSha256": "fd7fc9854ab163a6d2d32727db763fc2ae50896f48530ed8d6846be86be29b33",
-          "textNormalizedSha256": "fd7fc9854ab163a6d2d32727db763fc2ae50896f48530ed8d6846be86be29b33",
-          "identitySha256": "fd7fc9854ab163a6d2d32727db763fc2ae50896f48530ed8d6846be86be29b33"
+          "exactSha256": "3a6647610f8895806b3c50ea8b35260d086018b41a8ca43e8e05862a5c1ffd90",
+          "textNormalizedSha256": "3a6647610f8895806b3c50ea8b35260d086018b41a8ca43e8e05862a5c1ffd90",
+          "identitySha256": "3a6647610f8895806b3c50ea8b35260d086018b41a8ca43e8e05862a5c1ffd90"
         }
       ]
     },
     {
       "name": "epsilonkit-emulator-android",
       "sourcePath": "skills/epsilonkit-emulator-android",
-      "packageDigest": "324cb06969ffdf7e3720f71ab25f340c4898d8f186f0d228705d77954d707078",
+      "packageDigest": "262d00fdec7fa177738eab395405e99ec2f138b77490722e80f9a4e52bbd00d4",
       "files": [
         {
           "path": "SKILL.md",
-          "size": 3402,
+          "size": 3523,
           "executable": false,
           "classification": "text",
-          "exactSha256": "223c934242a48d9fc8f11c60b4311d36f8d1b81a3b402237938b35c7f1c93459",
-          "textNormalizedSha256": "223c934242a48d9fc8f11c60b4311d36f8d1b81a3b402237938b35c7f1c93459",
-          "identitySha256": "223c934242a48d9fc8f11c60b4311d36f8d1b81a3b402237938b35c7f1c93459"
+          "exactSha256": "30dacc5102862889a7621816ecf4e593f0fa51590d710702a2f38fa21ca44ec2",
+          "textNormalizedSha256": "30dacc5102862889a7621816ecf4e593f0fa51590d710702a2f38fa21ca44ec2",
+          "identitySha256": "30dacc5102862889a7621816ecf4e593f0fa51590d710702a2f38fa21ca44ec2"
         }
       ]
     },
     {
       "name": "epsilonkit-jira",
       "sourcePath": "skills/epsilonkit-jira",
-      "packageDigest": "207701c99f3032e6ba4b54acf0180899b92f960785ed9bd5e80cfdc51419ba14",
+      "packageDigest": "b7ddb4ad6742f423e6c0f675815bdf78f6075e4b3c4921cf09ee6db627e3509a",
       "files": [
         {
           "path": "SKILL.md",
-          "size": 3248,
+          "size": 3363,
           "executable": false,
           "classification": "text",
-          "exactSha256": "a71f7a82ec9ca43d2f771b83c585d543b0ee8b9b1f3c690df559cec88fd873b4",
-          "textNormalizedSha256": "a71f7a82ec9ca43d2f771b83c585d543b0ee8b9b1f3c690df559cec88fd873b4",
-          "identitySha256": "a71f7a82ec9ca43d2f771b83c585d543b0ee8b9b1f3c690df559cec88fd873b4"
+          "exactSha256": "196ba7530a8bba57db10b06cdefb4fbfcb9dca37183ac67d6ec19ca72d7b87c5",
+          "textNormalizedSha256": "196ba7530a8bba57db10b06cdefb4fbfcb9dca37183ac67d6ec19ca72d7b87c5",
+          "identitySha256": "196ba7530a8bba57db10b06cdefb4fbfcb9dca37183ac67d6ec19ca72d7b87c5"
         }
       ]
     },
     {
       "name": "epsilonkit-linear",
       "sourcePath": "skills/epsilonkit-linear",
-      "packageDigest": "52fd04d60851f17579deda65bfcf0896e8a0cc742c7d949dbf89d0ead4426a71",
+      "packageDigest": "554ee28273691580c3165e098d42b7060d7a40c4690ca2b62a876af0b384acaa",
       "files": [
         {
           "path": "SKILL.md",
-          "size": 3256,
+          "size": 3371,
           "executable": false,
           "classification": "text",
-          "exactSha256": "9515a4493f105dcd1c61dba175e6a86222fdb71b5a65557205fe8fdb301524eb",
-          "textNormalizedSha256": "9515a4493f105dcd1c61dba175e6a86222fdb71b5a65557205fe8fdb301524eb",
-          "identitySha256": "9515a4493f105dcd1c61dba175e6a86222fdb71b5a65557205fe8fdb301524eb"
+          "exactSha256": "3e72b3c9b5415e5089d95b7366ff8da9500c347dead3578aeac781eae15c19ed",
+          "textNormalizedSha256": "3e72b3c9b5415e5089d95b7366ff8da9500c347dead3578aeac781eae15c19ed",
+          "identitySha256": "3e72b3c9b5415e5089d95b7366ff8da9500c347dead3578aeac781eae15c19ed"
         }
       ]
     },
     {
       "name": "epsilonkit-per-workspace-env",
       "sourcePath": "skills/epsilonkit-per-workspace-env",
-      "packageDigest": "52054c5be98ebc71ce309cca5df2e1d6481c07f05c43f55a42c830e3e9f85eff",
+      "packageDigest": "b5fb9ce9cafdc09b441c8ab8d9783a97cc30e880c5deba4615f8dc3918213c95",
       "files": [
         {
           "path": "SKILL.md",
-          "size": 3425,
+          "size": 3544,
           "executable": false,
           "classification": "text",
-          "exactSha256": "7b449975d16efe714c9a43c1f03e36ca616bf363c128fe381393b6b87c0c9dbe",
-          "textNormalizedSha256": "7b449975d16efe714c9a43c1f03e36ca616bf363c128fe381393b6b87c0c9dbe",
-          "identitySha256": "7b449975d16efe714c9a43c1f03e36ca616bf363c128fe381393b6b87c0c9dbe"
+          "exactSha256": "648825c4dfa618fda594bf1722c4189212636569bca90fcf7864fffbea897583",
+          "textNormalizedSha256": "648825c4dfa618fda594bf1722c4189212636569bca90fcf7864fffbea897583",
+          "identitySha256": "648825c4dfa618fda594bf1722c4189212636569bca90fcf7864fffbea897583"
         }
       ]
     },
     {
       "name": "epsilonkit-plugin-authoring",
       "sourcePath": "skills/epsilonkit-plugin-authoring",
-      "packageDigest": "eb802d947b825b93782720f5a3116a556c50f4e14463571240494e0c1ee1c3aa",
+      "packageDigest": "781912634a981c3a4e13ca2ca7dc3c08ab122ff31fcf49424741dba29c271f4a",
       "files": [
         {
           "path": "SKILL.md",
-          "size": 3488,
+          "size": 3620,
           "executable": false,
           "classification": "text",
-          "exactSha256": "84a130b9b5fcf26b19bd0e146c1110a11ecaba38140ddaab4bef7508449f8cdb",
-          "textNormalizedSha256": "84a130b9b5fcf26b19bd0e146c1110a11ecaba38140ddaab4bef7508449f8cdb",
-          "identitySha256": "84a130b9b5fcf26b19bd0e146c1110a11ecaba38140ddaab4bef7508449f8cdb"
+          "exactSha256": "5744736f3979d59a66697fbc4977132ed6cddf3d4f3d9892e92ce64804659b9f",
+          "textNormalizedSha256": "5744736f3979d59a66697fbc4977132ed6cddf3d4f3d9892e92ce64804659b9f",
+          "identitySha256": "5744736f3979d59a66697fbc4977132ed6cddf3d4f3d9892e92ce64804659b9f"
+        }
+      ]
+    },
+    {
+      "name": "jira-tickets",
+      "sourcePath": "skills/jira-tickets",
+      "packageDigest": "3644a899a874869e84448af0314364a6f796ed4477991af4c6503438a0f45686",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 3387,
+          "executable": false,
+          "classification": "text",
+          "exactSha256": "4959bf43951ae399602ea9c548185a6c30a2050b8e755ba80b027e4de4e03b22",
+          "textNormalizedSha256": "4959bf43951ae399602ea9c548185a6c30a2050b8e755ba80b027e4de4e03b22",
+          "identitySha256": "4959bf43951ae399602ea9c548185a6c30a2050b8e755ba80b027e4de4e03b22"
+        }
+      ]
+    },
+    {
+      "name": "linear-tickets",
+      "sourcePath": "skills/linear-tickets",
+      "packageDigest": "6f557dd9484a083e59f122dbd3eb210ad004004213dc8912c82beec2e3331e30",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 3501,
+          "executable": false,
+          "classification": "text",
+          "exactSha256": "9aa1d3987caede1d6d9e270d319ada466bb8566cb3db402ead716d73e623e08a",
+          "textNormalizedSha256": "9aa1d3987caede1d6d9e270d319ada466bb8566cb3db402ead716d73e623e08a",
+          "identitySha256": "9aa1d3987caede1d6d9e270d319ada466bb8566cb3db402ead716d73e623e08a"
         }
       ]
     },
     {
       "name": "orchestration",
       "sourcePath": "skills/orchestration",
-      "packageDigest": "36500960170bf0ffa91aed78c7a5044bc218b186aa4192d3f075c07407dd5784",
+      "packageDigest": "817a1b016a0c9897c841ac61f32f35fe74b6fd1db810fd0ef985fdd120226982",
       "files": [
         {
           "path": "SKILL.md",
-          "size": 4350,
+          "size": 4492,
           "executable": false,
           "classification": "text",
-          "exactSha256": "ce16ea779956800f0664027cae97ea1df14a75a912d3136c29027bae3c1e63a3",
-          "textNormalizedSha256": "ce16ea779956800f0664027cae97ea1df14a75a912d3136c29027bae3c1e63a3",
-          "identitySha256": "ce16ea779956800f0664027cae97ea1df14a75a912d3136c29027bae3c1e63a3"
+          "exactSha256": "f90c0977bf10f3092cbb653c9b6159c0abead8bcac1d805df4c90acae70cccc4",
+          "textNormalizedSha256": "f90c0977bf10f3092cbb653c9b6159c0abead8bcac1d805df4c90acae70cccc4",
+          "identitySha256": "f90c0977bf10f3092cbb653c9b6159c0abead8bcac1d805df4c90acae70cccc4"
         }
       ]
     }

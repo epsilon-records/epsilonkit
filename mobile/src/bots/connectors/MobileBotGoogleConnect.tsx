@@ -257,7 +257,7 @@ export function MobileBotGoogleConnect(props: {
           accessibilityRole="radio"
         />
         <ListRow
-          title={t('bots.google.hostChoice.orca', 'EpsilonKit hosted')}
+          title={t('bots.google.hostChoice.epsilonkit', 'EpsilonKit hosted')}
           subtitle={t('bots.google.hostChoice.epsilonkitNote', 'Sign in with Google.')}
           value={t('bots.google.hostChoice.soon', 'Soon')}
           disabled

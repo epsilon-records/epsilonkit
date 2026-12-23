@@ -318,7 +318,7 @@ export function HostUpdatesSection(props: {
         {installed ? (
           <ListRow
             key="epsilonkit"
-            title={t('host.updates.orca', 'EpsilonKit')}
+            title={t('host.updates.epsilonkit', 'EpsilonKit')}
             leading={<EpsilonKitLogo size={13} />}
             subtitle={
               epsilonkitDue

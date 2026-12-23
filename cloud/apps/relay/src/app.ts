@@ -2505,13 +2505,15 @@ function logAssignmentRejection(input: {
   retryAfterSeconds?: number
 }): void {
   console.warn(
-    `[epsilonkit-relay] assignment rejected route=${input.route} lane=${input.lane}` +
-      ` hinted=${input.hinted} reason=${input.reason}` +
-      ` host=${relayHostLogDigest(input.relayHostId)}` +
-      (input.retryAfterSeconds === undefined ? '' : ` retryAfter=${input.retryAfterSeconds}`) +
-      (input.cause === undefined ? '' : ` cause=${input.cause}`) +
-      (input.cell === undefined ? '' : ` cell=${input.cell}`) +
-      (input.suppressed === undefined ? '' : ` suppressed=${input.suppressed}`)
+    [
+      `[epsilonkit-relay] assignment rejected route=${input.route} lane=${input.lane}`,
+      ` hinted=${input.hinted} reason=${input.reason}`,
+      ` host=${relayHostLogDigest(input.relayHostId)}`,
+      input.retryAfterSeconds === undefined ? '' : ` retryAfter=${input.retryAfterSeconds}`,
+      input.cause === undefined ? '' : ` cause=${input.cause}`,
+      input.cell === undefined ? '' : ` cell=${input.cell}`,
+      input.suppressed === undefined ? '' : ` suppressed=${input.suppressed}`
+    ].join('')
   )
 }
 

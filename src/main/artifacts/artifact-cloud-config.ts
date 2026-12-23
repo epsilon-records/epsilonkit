@@ -18,7 +18,7 @@ export function resolveArtifactCloudApiUrl(
   const candidate = override?.trim() || env.ORCA_ARTIFACTS_API_URL?.trim()
   const url = new URL(candidate || PRODUCTION_ARTIFACTS_API_URL)
   const loopback = ['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname)
-  const firstParty = ['onepsilonkit.dev', 'epsilonkit.dev'].some(
+  const firstParty = ['onepsilonkit.dev', 'epsilonkit.dev', 'onorca.dev'].some(
     (domain) => url.hostname === domain || url.hostname.endsWith(`.${domain}`)
   )
   if (url.protocol !== 'https:' && !(url.protocol === 'http:' && loopback && !packaged)) {
@@ -26,7 +26,7 @@ export function resolveArtifactCloudApiUrl(
   }
   if (!firstParty && !loopback) {
     throw new Error(
-      'Artifact API URLs must use an onepsilonkit.dev, epsilonkit.dev, or loopback host.'
+      'Artifact API URLs must use an onepsilonkit.dev, epsilonkit.dev, onorca.dev, or loopback host.'
     )
   }
   if (url.username || url.password || url.search || url.hash || url.pathname !== '/') {

@@ -1,9 +1,17 @@
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { afterEach, beforeAll, describe, expect, it } from 'vitest'
+import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import { LAYOUT_OWNER_WRITTEN_SESSION_GOLDEN_PATH } from '../../../../src/shared/__fixtures__/layout-owner-written-session-golden-paths'
+import {
+  getAppEnvironment,
+  type AppEnvironment
+} from '../../../../src/shared/app-lifecycle/app-environment'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../src/shared/execution-host/execution-host'
+import {
+  getSecretStore,
+  type SecretStore
+} from '../../../../src/shared/secure-storage/secret-store'
 import { loadWorkspaceLayout } from '../../../../src/shared/workspace-layout/persistence/workspace-layout-load'
 import { stableJson } from '../../../../src/shared/workspace-layout/persistence/workspace-layout-load-report'
 import { saveWorkspaceLayout } from '../../../../src/shared/workspace-layout/persistence/workspace-layout-save'
@@ -34,12 +42,14 @@ type OpenTopologyStore = (directory: string, seed?: string) => Promise<ReleaseTo
 let releaseParseSalvaging: ParseWorkspaceSessionSalvaging
 let releaseEmptyProfile: EmptyTerminalSessionProfile
 let releaseOpenTopologyStore: OpenTopologyStore
+let releaseSetAppEnvironment: (environment: AppEnvironment) => void
+let releaseSetSecretStore: (store: SecretStore) => void
 
 const directories: string[] = []
 
 beforeAll(async () => {
   const checkout = await materializeReleaseCheckout(RELEASE_REF)
-  const [salvageModule, fixtureModule] = await Promise.all([
+  const [salvageModule, fixtureModule, environmentModule, secretStoreModule] = await Promise.all([
     importReleaseCheckoutModule(
       checkout,
       'src/shared/workspace-session/workspace-session-salvage.ts'
@@ -47,7 +57,9 @@ beforeAll(async () => {
     importReleaseCheckoutModule(
       checkout,
       'src/main/persistence/terminal-topology/testing/terminal-topology-profile-fixture.ts'
-    )
+    ),
+    importReleaseCheckoutModule(checkout, 'src/shared/app-lifecycle/app-environment.ts'),
+    importReleaseCheckoutModule(checkout, 'src/shared/secure-storage/secret-store.ts')
   ])
   releaseParseSalvaging = releaseModuleExport<ParseWorkspaceSessionSalvaging>(
     salvageModule,
@@ -61,7 +73,21 @@ beforeAll(async () => {
     fixtureModule,
     'openTopologyStore'
   )
+  releaseSetAppEnvironment = releaseModuleExport<typeof releaseSetAppEnvironment>(
+    environmentModule,
+    'setAppEnvironment'
+  )
+  releaseSetSecretStore = releaseModuleExport<typeof releaseSetSecretStore>(
+    secretStoreModule,
+    'setSecretStore'
+  )
 }, SUITE_TIMEOUT_MS)
+
+// The release reads its host ports from its own pre-rename global slots.
+beforeEach(() => {
+  releaseSetAppEnvironment(getAppEnvironment())
+  releaseSetSecretStore(getSecretStore())
+})
 
 afterEach(() => {
   for (const directory of directories.splice(0)) {

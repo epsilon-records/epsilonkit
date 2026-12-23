@@ -38,7 +38,7 @@ function formatHelp(specs: CommandSpec[], commandPath: string[]): string {
 }
 
 export function formatCommandHelp(spec: CommandSpec): string {
-  const lines = [`epsilonkit ${spec.path.join(' ')}`, '', `Usage: ${spec.usage}`, '', spec.summary]
+  const lines = [`eki ${spec.path.join(' ')}`, '', `Usage: ${spec.usage}`, '', spec.summary]
   const displayedFlags =
     spec.argumentMode === 'passthrough'
       ? []
@@ -72,13 +72,7 @@ export function formatCommandHelp(spec: CommandSpec): string {
 
 export function formatGroupHelp(specs: CommandSpec[], groupPath: string[]): string {
   const group = groupPath.join(' ')
-  const lines = [
-    `epsilonkit ${group}`,
-    '',
-    `Usage: epsilonkit ${group} <command> [options]`,
-    '',
-    'Commands:'
-  ]
+  const lines = [`eki ${group}`, '', `Usage: eki ${group} <command> [options]`, '', 'Commands:']
   const members = specs.filter(
     (spec) =>
       spec.path.length > groupPath.length &&
@@ -89,7 +83,7 @@ export function formatGroupHelp(specs: CommandSpec[], groupPath: string[]): stri
   for (const spec of visible.length > 0 ? visible : members) {
     lines.push(`  ${spec.path.slice(groupPath.length).join(' ').padEnd(18)} ${spec.summary}`)
   }
-  lines.push('', `Run \`epsilonkit ${group} <command> --help\` for command-specific usage.`)
+  lines.push('', `Run \`eki ${group} <command> --help\` for command-specific usage.`)
   return lines.join('\n')
 }
 

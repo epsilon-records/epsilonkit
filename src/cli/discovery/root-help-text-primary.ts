@@ -1,7 +1,7 @@
 export const ROOT_HELP_TEXT_PRIMARY = [
-  'epsilonkit',
+  'eki',
   '',
-  'Usage: epsilonkit <command> [options]',
+  'Usage: eki <command> [options]',
   '',
   'Startup:',
   '  open                      Launch EpsilonKit and wait for the runtime to be reachable',
