@@ -44,6 +44,13 @@
       "path": "mailbox.md",
       "version": 2,
       "status": "active"
+    },
+    {
+      "id": "engineering-practice",
+      "title": "Engineering practice",
+      "path": "engineering-practice.md",
+      "version": 1,
+      "status": "active"
     }
   ]
 }
