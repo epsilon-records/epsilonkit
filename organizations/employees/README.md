@@ -1,0 +1,23 @@
+# Employee records and hiring
+
+Canonical employee records live in `organizations/employees/employees.json`, validated by `organizations/employees/employees.schema.json` and the dependency-free CLI in `organizations/employees/employees.mjs`. Records are reachable from the GUI, API and CLI, and every mutation appends an auditable event to `employees-events.jsonl`.
+
+Each record has `id`, `firstName`, `middleName?`, `lastName`, `email` (`firstname@madebyepsilon.com`), `bot`, `role`, `model`, `status` (`candidate|hired|active|paused|departed`), `startedAt`, and optional `reportsTo`/`notes`.
+
+## CLI
+
+```sh
+node organizations/employees/employees.mjs validate
+node organizations/employees/employees.mjs list
+node organizations/employees/employees.mjs show caspian-epsilon
+node organizations/employees/employees.mjs hire Ada --last-name Lovelace --role Engineer --model 'fable 5.2'
+node organizations/employees/employees.mjs update caspian-epsilon --status active
+```
+
+Set `EPSILONKIT_EMPLOYEES_FILE` to use another file. `hire` derives the id and email, applies model defaults from `organizations/policies/bot-defaults.md` when `--model` is omitted, and validates the whole registry atomically.
+
+## Hiring flow
+
+1. Hire with `employees.mjs hire` or the GUI/API adapter.
+2. The record is created with `status: hired` and the derived `firstname@madebyepsilon.com` email.
+3. Set `status: active` when setup completes, and keep salary/equity visible only to that worker.
