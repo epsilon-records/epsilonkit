@@ -2,7 +2,7 @@
 
 EpsilonKit is a desktop workspace for building software with AI agents. Start with a conversation, work on a Git project, and review the changes alongside your code and terminal.
 
-[Website](https://epsilonkit.co) · [Development setup](docs/eki-development.md) · [Report an issue](https://github.com/epsilon-records/epsilonkit/issues)
+[Website](https://epsilonkit.co) · [Development setup](docs/epsilonkit-development.md) · [Report an issue](https://github.com/epsilon-records/epsilonkit/issues)
 
 ## Chat first
 
@@ -74,7 +74,7 @@ config/scripts/development/launch/eki.mjs status --json
 
 Look for `result.app.running` set to `true` and `result.runtime.state` set to `ready`.
 
-If you use Codex, install the complete CLI package so the agent can execute commands. The [Linux development guide](docs/eki-development.md) covers execution dependencies, isolated profiles, and offline CLI checks.
+If you use Codex, install the complete CLI package so the agent can execute commands. The [Linux development guide](docs/epsilonkit-development.md) covers execution dependencies, isolated profiles, and offline CLI checks.
 
 ## License and attribution
 
