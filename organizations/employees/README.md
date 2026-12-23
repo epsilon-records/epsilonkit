@@ -9,10 +9,10 @@ Each record has `id`, `firstName`, `middleName?`, `lastName`, `email` (`firstnam
 ```sh
 node organizations/employees/employees.mjs validate
 node organizations/employees/employees.mjs list
-node organizations/employees/employees.mjs show caspian-epsilon
-node organizations/employees/employees.mjs hire Ada --last-name Lovelace --role Engineer --model 'fable 5.2'
-node organizations/employees/employees.mjs update caspian-epsilon --status active
-node organizations/employees/employees.mjs leave caspian-epsilon --type sick --date 2026-12-24
+node organizations/employees/employees.mjs show epsilonkit
+node organizations/employees/employees.mjs hire Ada --last-name Lovelace --role Engineer --model 'fable 5.2' --bot 11111111-2222-3333-4444-555555555555
+node organizations/employees/employees.mjs update epsilonkit --status active
+node organizations/employees/employees.mjs leave epsilonkit --type sick --date 2026-12-24
 ```
 
 Set `EPSILONKIT_EMPLOYEES_FILE` to use another file. `hire` derives the id and email, applies model defaults from `organizations/policies/bot-defaults.md` when `--model` is omitted, and validates the whole registry atomically.

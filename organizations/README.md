@@ -40,4 +40,4 @@ EpsilonKit integrations that create an organization, repo or property should cal
 
 ## Policies
 
-Bot setup policies live in `organizations/policies/` and are indexed from [BOT_POLICIES.md](../../BOT_POLICIES.md).
+Bot setup policies live in `organizations/policies/` and are indexed from [BOT_POLICIES.md](../BOT_POLICIES.md).
