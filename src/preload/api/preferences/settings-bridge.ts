@@ -10,6 +10,10 @@ import type {
   WarpThemeImportPreview,
   WarpThemeImportSource
 } from '../../../shared/terminal-themes/terminal-custom-themes'
+import type {
+  OrcaConfigImportPreview,
+  OrcaConfigImportSource
+} from '../../../shared/epsilonkit-profiles/orca-config-import-types'
 import type { PreloadApi } from '../../api-types'
 
 export const settingsApi = {
@@ -40,6 +44,9 @@ export const settingsApi = {
 
   previewWarpThemeImport: (source: WarpThemeImportSource): Promise<WarpThemeImportPreview> =>
     ipcRenderer.invoke('settings:previewWarpThemeImport', source),
+
+  previewOrcaConfigImport: (source: OrcaConfigImportSource): Promise<OrcaConfigImportPreview> =>
+    ipcRenderer.invoke('settings:previewOrcaConfigImport', source),
 
   onChanged: (callback: (updates: Record<string, unknown>) => void): (() => void) => {
     const listener = (_event: Electron.IpcRendererEvent, updates: Record<string, unknown>): void =>
