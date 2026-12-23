@@ -5979,7 +5979,7 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
   flex-shrink: 0;
 }
 
-.orca-diff-comment-quote {
+.epsilonkit-diff-comment-quote {
   display: flex;
   align-items: flex-start;
   gap: 8px;
@@ -5991,7 +5991,7 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
   line-height: 1.35;
 }
 
-.orca-diff-comment-quote-text {
+.epsilonkit-diff-comment-quote-text {
   flex: 1;
   min-width: 0;
   overflow: hidden;

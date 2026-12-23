@@ -61,6 +61,7 @@ function parseEpsilonKitSessionObject(text: string): Record<string, string | nul
       if (
         (k !== SHARED_TOOL_PROCESS_BOT_FIELD &&
           k !== SHARED_TOOL_PROCESS_VISUALS_PROMPT_FIELD &&
+          !k.startsWith('ORCA_') &&
           !k.startsWith('EPSILONKIT_')) ||
         (typeof v !== 'string' && v !== null)
       ) {
@@ -92,8 +93,9 @@ export async function isRemovableEpsilonKitSessionFile(
       return nowMs - file.mtimeMs >= CLOSED_BOT_MARK_MS
     }
   }
-  const fileUserData = record.ORCA_USER_DATA_PATH
-  const rawToken = record[ORCA_AGENT_SESSION_TOOL_TOKEN_ENV]
+  const fileUserData = record.EPSILONKIT_USER_DATA_PATH ?? record.ORCA_USER_DATA_PATH
+  const rawToken =
+    record.EPSILONKIT_AGENT_SESSION_TOOL_TOKEN ?? record[ORCA_AGENT_SESSION_TOOL_TOKEN_ENV]
   return (
     typeof fileUserData === 'string' &&
     fileUserData.trim().length > 0 &&
