@@ -55,7 +55,8 @@ const repo = (id: string): Repo => ({
   addedAt: 1
 })
 
-const SOUL = '# Bot builder\n\nBuilds and maintains EpsilonKit bots for the team.\n\n- Short answers.\n'
+const SOUL =
+  '# Bot builder\n\nBuilds and maintains EpsilonKit bots for the team.\n\n- Short answers.\n'
 const MEMORY =
   '# Memory\n\n- 2026-11-06 Releases go out on Tuesdays\n- 2026-11-01 Times in Eastern\n'
 const TOPICS = ['archive', 'bots', 'cloud', 'deploys', 'people', 'releases', 'slack'].map(

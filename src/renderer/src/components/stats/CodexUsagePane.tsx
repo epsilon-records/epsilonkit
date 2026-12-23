@@ -22,7 +22,10 @@ const SCOPE_OPTIONS: { value: CodexUsageScope; label: string }[] = [
   {
     value: 'epsilonkit',
     get label() {
-      return translate('auto.components.stats.CodexUsagePane.201766b754', 'EpsilonKit worktrees only')
+      return translate(
+        'auto.components.stats.CodexUsagePane.201766b754',
+        'EpsilonKit worktrees only'
+      )
     }
   },
   {

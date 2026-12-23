@@ -70,9 +70,7 @@ export function assessEkidLiveDaemonCrossing(
     return { state: 'unverifiable' }
   }
   // Every generation must stay reachable; one unattachable daemon strands its terminals.
-  const unattachable = protocols.filter(
-    (protocol) => !ekidBuildCanAttachDaemon(incoming, protocol)
-  )
+  const unattachable = protocols.filter((protocol) => !ekidBuildCanAttachDaemon(incoming, protocol))
   return unattachable.length === 0
     ? { state: 'attachable' }
     : { state: 'strands-live-terminals', unattachable }

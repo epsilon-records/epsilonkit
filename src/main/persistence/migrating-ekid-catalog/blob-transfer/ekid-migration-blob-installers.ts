@@ -41,18 +41,17 @@ type EkidMigrationBlobContentCheck = (file: EkidMigrationStagedBlobFile) => void
 
 const UTF8 = new TextDecoder('utf-8', { fatal: true })
 
-const BLOB_CONTENT_CHECKS: Partial<Record<EkidMigrationBlobKind, EkidMigrationBlobContentCheck>> =
-  {
-    'terminal-restore-hints': ({ path }) => {
-      parseEkidMigrationTerminalRestoreHintsText(decodeUtf8(readFileSync(path)))
-    },
-    'shell-history': ({ key, path, manifest }) => {
-      assertEkidMigrationShellHistoryValid(key, path, manifest.payload)
-    },
-    'terminal-history': ({ key, path, manifest }) => {
-      assertEkidMigrationTerminalHistoryValid(key, path, manifest)
-    }
+const BLOB_CONTENT_CHECKS: Partial<Record<EkidMigrationBlobKind, EkidMigrationBlobContentCheck>> = {
+  'terminal-restore-hints': ({ path }) => {
+    parseEkidMigrationTerminalRestoreHintsText(decodeUtf8(readFileSync(path)))
+  },
+  'shell-history': ({ key, path, manifest }) => {
+    assertEkidMigrationShellHistoryValid(key, path, manifest.payload)
+  },
+  'terminal-history': ({ key, path, manifest }) => {
+    assertEkidMigrationTerminalHistoryValid(key, path, manifest)
   }
+}
 
 /** Reject malformed content before commit while the source still owns everything. */
 export function assertEkidMigrationBlobContentsValid(

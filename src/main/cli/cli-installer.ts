@@ -208,7 +208,9 @@ export class CliInstaller extends CliPathRegistration {
       throw new Error(`Refusing to remove non-EpsilonKit command at ${status.commandPath}.`)
     }
     if (status.state === 'stale' && status.installMethod !== 'symlink') {
-      throw new Error(`Refusing to remove a command not owned by EpsilonKit at ${status.commandPath}.`)
+      throw new Error(
+        `Refusing to remove a command not owned by EpsilonKit at ${status.commandPath}.`
+      )
     }
 
     if (status.state === 'stale' && this.isAppImageRegistrationOwnedBySibling(status)) {

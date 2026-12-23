@@ -78,7 +78,9 @@ export function BotHostSignInBlocked({
   if (why === 'unread') {
     return (
       <div className="flex flex-col gap-1">
-        <p>{t('bots.host.signIn.unread', 'Couldn’t read {{host}}’s EpsilonKit sign-in.', { host })}</p>
+        <p>
+          {t('bots.host.signIn.unread', 'Couldn’t read {{host}}’s EpsilonKit sign-in.', { host })}
+        </p>
         <Button
           variant="outline"
           size="xs"

@@ -171,7 +171,9 @@ export function formatMessageBannerWithContent(
   const payload = msg.payload ? appendField(msg.payload, '[Payload: ', ']') : undefined
 
   if (authority === 'current' && options.followUp) {
-    lines.push(`[${formatReportFollowUpLine(options.followUp, options.cliCommand ?? 'epsilonkit')}]`)
+    lines.push(
+      `[${formatReportFollowUpLine(options.followUp, options.cliCommand ?? 'epsilonkit')}]`
+    )
   } else if (authority === 'current' && offersReplyHint(msg.from_handle)) {
     const explicitFrom =
       msg.to_handle.startsWith('run:') || msg.to_handle.startsWith('dispatch:')
@@ -182,7 +184,9 @@ export function formatMessageBannerWithContent(
     )
   }
   if (authority === 'current' && options.reportItem) {
-    lines.push(`[${formatBotItemReportHint(options.reportItem, options.cliCommand ?? 'epsilonkit')}]`)
+    lines.push(
+      `[${formatBotItemReportHint(options.reportItem, options.cliCommand ?? 'epsilonkit')}]`
+    )
   }
   lines.push(SEPARATOR)
 

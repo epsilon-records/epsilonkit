@@ -106,7 +106,10 @@ it('Claude passes on a refused start as unproven and not to be retried', async (
 it('Codex passes on a refused start as unproven and not to be retried', async () => {
   unprovenPredecessor()
   const open = codexConnectionOpener({ sharedServers: () => false }, SESSION, {}, {}, 'linux')
-  const refused = await open({ command: 'epsilonkit-test-no-such-codex', args: [], cwd: '/' }, {}).then(
+  const refused = await open(
+    { command: 'epsilonkit-test-no-such-codex', args: [], cwd: '/' },
+    {}
+  ).then(
     () => null,
     (error: unknown) => error
   )

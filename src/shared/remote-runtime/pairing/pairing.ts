@@ -120,7 +120,9 @@ export function parsePairingCodeDetailed(input: string): ParsePairingCodeDetaile
     return {
       ok: false,
       reason:
-        isEpsilonKitUrl || /^eyJ[A-Za-z0-9+/_-]{8,}/.test(code) ? 'whitespace-in-code' : 'invalid-input'
+        isEpsilonKitUrl || /^eyJ[A-Za-z0-9+/_-]{8,}/.test(code)
+          ? 'whitespace-in-code'
+          : 'invalid-input'
     }
   }
 
@@ -131,7 +133,9 @@ export function parsePairingCodeDetailed(input: string): ParsePairingCodeDetaile
     return {
       ok: false,
       reason:
-        isEpsilonKitUrl || /^eyJ[A-Za-z0-9+/_-]+={0,2}$/.test(code) ? 'incomplete-code' : 'invalid-input'
+        isEpsilonKitUrl || /^eyJ[A-Za-z0-9+/_-]+={0,2}$/.test(code)
+          ? 'incomplete-code'
+          : 'invalid-input'
     }
   }
 
@@ -143,7 +147,8 @@ export function parsePairingCodeDetailed(input: string): ParsePairingCodeDetaile
   } catch {
     return {
       ok: false,
-      reason: isEpsilonKitUrl || json.trimStart().startsWith('{') ? 'incomplete-code' : 'invalid-input'
+      reason:
+        isEpsilonKitUrl || json.trimStart().startsWith('{') ? 'incomplete-code' : 'invalid-input'
     }
   }
 

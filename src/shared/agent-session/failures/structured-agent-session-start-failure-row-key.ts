@@ -13,5 +13,7 @@ export function structuredAgentSessionStartFailureRowIdentity(
 
 export function isStructuredAgentSessionStartFailureRow(itemId: string): boolean {
   const identity = parseAgentJournalItemKey(itemId)
-  return identity?.provider === 'epsilonkit' && identity.clientMessageId.startsWith(START_FAILURE_ROW)
+  return (
+    identity?.provider === 'epsilonkit' && identity.clientMessageId.startsWith(START_FAILURE_ROW)
+  )
 }

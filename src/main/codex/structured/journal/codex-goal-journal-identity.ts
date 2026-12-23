@@ -87,7 +87,10 @@ export function resolveCodexGoalIdentity(
 ): AgentJournalItemIdentity | null {
   const { thread, signature } = choice
   const newest = newestWithKeyPrefix(
-    agentJournalItemKey({ provider: 'epsilonkit', clientMessageId: `${GOAL_IDENTITY_PREFIX}:${thread}:` })
+    agentJournalItemKey({
+      provider: 'epsilonkit',
+      clientMessageId: `${GOAL_IDENTITY_PREFIX}:${thread}:`
+    })
   )
   const previous = newest ? parseCodexGoalJournalItemId(newest.itemId) : null
   if (previous?.signature === signature) {

@@ -43,7 +43,11 @@ describe('summarizeBundledSkillOutcomes changedCount', () => {
             name: 'epsilonkit-linear',
             status: 'ran',
             ops: [
-              { path: '/fixture-home/.agents/skills/epsilonkit-linear', kind: 'link', status: 'done' }
+              {
+                path: '/fixture-home/.agents/skills/epsilonkit-linear',
+                kind: 'link',
+                status: 'done'
+              }
             ]
           }
         ]

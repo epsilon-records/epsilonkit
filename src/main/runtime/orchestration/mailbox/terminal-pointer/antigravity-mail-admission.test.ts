@@ -768,7 +768,10 @@ it('caps Esc dismissals per PTY incarnation when agy repaints the banner after e
 
 it('does not send Esc to a shell in front of a stale agy banner', async () => {
   vi.useFakeTimers()
-  const { db, runtime, write } = await createBannerRuntime('epsilonkit-agy-mail-dismiss-shell-', 'zsh')
+  const { db, runtime, write } = await createBannerRuntime(
+    'epsilonkit-agy-mail-dismiss-shell-',
+    'zsh'
+  )
   const readForeground = vi.spyOn(runtime, 'readLaunchedAgentForeground').mockResolvedValue('shell')
   try {
     runtime.onPtyData(PTY_ID, announcementScreen(AUTO_MODE_CARD), 1)

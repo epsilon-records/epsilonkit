@@ -5,14 +5,19 @@ import type { EpsilonKitAccountService } from '../../epsilonkit-profiles/epsilon
 import type { IpcHandleRegistrar } from '../lazy-ipc-handle-group'
 import { registerEpsilonKitProfileActionHandlers } from './epsilonkit-profile-action-handlers'
 
-const { quitProcess, transferEpsilonKitProfileProject, pendingMove, showMessageBox, fromWebContents } =
-  vi.hoisted(() => ({
-    quitProcess: vi.fn(),
-    transferEpsilonKitProfileProject: vi.fn(),
-    pendingMove: { value: false },
-    showMessageBox: vi.fn(),
-    fromWebContents: vi.fn()
-  }))
+const {
+  quitProcess,
+  transferEpsilonKitProfileProject,
+  pendingMove,
+  showMessageBox,
+  fromWebContents
+} = vi.hoisted(() => ({
+  quitProcess: vi.fn(),
+  transferEpsilonKitProfileProject: vi.fn(),
+  pendingMove: { value: false },
+  showMessageBox: vi.fn(),
+  fromWebContents: vi.fn()
+}))
 
 vi.mock('electron', () => ({
   app: {},
@@ -70,7 +75,12 @@ function registerHandlers(): { handlers: Map<string, Handler>; event: IpcMainInv
     }
   }
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the handlers only hand the store to mocked flushes.
-  registerEpsilonKitProfileActionHandlers({} as Store, {} as EpsilonKitAccountService, {}, registrar)
+  registerEpsilonKitProfileActionHandlers(
+    {} as Store,
+    {} as EpsilonKitAccountService,
+    {},
+    registrar
+  )
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the handlers only read sender.isDestroyed and sender.send.
   const event = {
     sender: { isDestroyed: () => false, send: vi.fn() }
@@ -96,11 +106,11 @@ it('tells the user to reopen EpsilonKit before quitting a switch whose relaunch 
   showMessageBox.mockReturnValue(new Promise<void>((resolve) => (dismiss = resolve)))
   const { handlers, event } = registerHandlers()
 
-  await expect(handlers.get('epsilonkitProfiles:switch')!(event, { profileId: 'next' })).resolves.toEqual(
-    {
-      status: 'relaunch-failed'
-    }
-  )
+  await expect(
+    handlers.get('epsilonkitProfiles:switch')!(event, { profileId: 'next' })
+  ).resolves.toEqual({
+    status: 'relaunch-failed'
+  })
   expect(event.sender.send).toHaveBeenCalledExactlyOnceWith('app:restart-committed')
   expect(showMessageBox).toHaveBeenCalledExactlyOnceWith(
     visibleWindow,
@@ -118,11 +128,11 @@ it('quits without a notice when no visible window can show it', async () => {
   fromWebContents.mockReturnValue(null)
   const { handlers, event } = registerHandlers()
 
-  await expect(handlers.get('epsilonkitProfiles:switch')!(event, { profileId: 'next' })).resolves.toEqual(
-    {
-      status: 'relaunch-failed'
-    }
-  )
+  await expect(
+    handlers.get('epsilonkitProfiles:switch')!(event, { profileId: 'next' })
+  ).resolves.toEqual({
+    status: 'relaunch-failed'
+  })
   await vi.advanceTimersByTimeAsync(150)
   expect(showMessageBox).not.toHaveBeenCalled()
   expect(quitProcess).toHaveBeenCalledOnce()
@@ -134,7 +144,9 @@ it('tells the user to reopen EpsilonKit after an active project move whose relau
   transferEpsilonKitProfileProject.mockReturnValueOnce({ status: 'transferred', mode: 'move' })
   const { handlers, event } = registerHandlers()
 
-  await expect(handlers.get('epsilonkitProfiles:transferProject')!(event, moveArgs)).resolves.toEqual({
+  await expect(
+    handlers.get('epsilonkitProfiles:transferProject')!(event, moveArgs)
+  ).resolves.toEqual({
     status: 'transferred',
     mode: 'move',
     appExit: 'relaunch-failed'
@@ -155,9 +167,9 @@ it('keeps the transfer error when recovery cannot register a relaunch', async ()
   })
   const { handlers, event } = registerHandlers()
 
-  await expect(handlers.get('epsilonkitProfiles:transferProject')!(event, moveArgs)).rejects.toThrow(
-    'transfer_failed'
-  )
+  await expect(
+    handlers.get('epsilonkitProfiles:transferProject')!(event, moveArgs)
+  ).rejects.toThrow('transfer_failed')
   await vi.advanceTimersByTimeAsync(150)
   expect(showMessageBox).not.toHaveBeenCalled()
   expect(quitProcess).toHaveBeenCalledOnce()

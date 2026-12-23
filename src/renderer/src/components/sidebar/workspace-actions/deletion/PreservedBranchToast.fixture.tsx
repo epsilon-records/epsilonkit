@@ -159,7 +159,9 @@ export const longBranchMenuOpen = defineFixture({
 
 export const shortBranchWorkspace = defineFixture({
   width: 480,
-  render: () => <PreservedBranchToastStage branch="fix/typo" displayName="epsilonkit" isMainWorktree />,
+  render: () => (
+    <PreservedBranchToastStage branch="fix/typo" displayName="epsilonkit" isMainWorktree />
+  ),
   interact: async () => {
     await waitFor(() => document.querySelector('[data-sonner-toast][data-mounted="true"]'))
     await new Promise((resolve) => setTimeout(resolve, 400))

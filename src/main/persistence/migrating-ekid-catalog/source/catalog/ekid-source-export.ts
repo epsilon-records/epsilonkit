@@ -20,10 +20,7 @@ import {
   type EkidMigrationSourceDormantInspection
 } from '../dormancy/ekid-source-dormant-state'
 import { readEkidMigrationSourceScrollbackChunk } from '../scrollback/ekid-source-scrollback-state'
-import {
-  createEkidMigrationDeltaView,
-  type EkidMigrationDeltaView
-} from './ekid-source-delta-view'
+import { createEkidMigrationDeltaView, type EkidMigrationDeltaView } from './ekid-source-delta-view'
 import { syncEkidMigrationScrollbackRetention } from '../scrollback/ekid-source-scrollback-retention'
 import { createEkidMigrationLeaveBehindView } from './ekid-source-leave-behind-view'
 import {

@@ -185,7 +185,8 @@ export const AiVaultVirtualRow = memo(function AiVaultVirtualRow({
   const canOpenLocalSessionPaths =
     row.type === 'session' && canUseLocalAiVaultSessionPathActions(row.session.executionHostId)
   // File viewing needs a conversation resource; Reveal/CWD retain their own path semantics.
-  const canOpenLogInEpsilonKit = row.type === 'session' && canOpenAiVaultSessionLogInEpsilonKit(row.session)
+  const canOpenLogInEpsilonKit =
+    row.type === 'session' && canOpenAiVaultSessionLogInEpsilonKit(row.session)
   const searchResumeAllowed = searchHit ? canResumeAiVaultSearchHit(searchHit) : true
   const searchPathAllowed = searchHit ? hasAiVaultSearchHitPath(searchHit) : true
   const usesLegacyResumeCommand = row.type === 'session' && !row.session.structuredSession

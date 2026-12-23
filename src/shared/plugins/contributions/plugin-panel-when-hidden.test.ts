@@ -59,7 +59,10 @@ describe('panel whenHidden', () => {
 
   it('is read by this build', () => {
     expect(
-      satisfiesEpsilonKitEngineRange(PLUGIN_SCHEMA_NEWEST_SINCE, `>=${PLUGIN_PANEL_WHEN_HIDDEN_SINCE}`)
+      satisfiesEpsilonKitEngineRange(
+        PLUGIN_SCHEMA_NEWEST_SINCE,
+        `>=${PLUGIN_PANEL_WHEN_HIDDEN_SINCE}`
+      )
     ).toBe(true)
   })
 

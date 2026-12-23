@@ -27,7 +27,9 @@ it("shows EpsilonKit's own status move as a plain row, not an avatar card", () =
       />
     </TooltipProvider>
   )
-  expect(screen.getByText('EpsilonKit').parentElement?.textContent).toBe('EpsilonKit moved this to Waiting')
+  expect(screen.getByText('EpsilonKit').parentElement?.textContent).toBe(
+    'EpsilonKit moved this to Waiting'
+  )
   expect(container.querySelector('[data-item-activity-card]')).toBeNull()
 })
 

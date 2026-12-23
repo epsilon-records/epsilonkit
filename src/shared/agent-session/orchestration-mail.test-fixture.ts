@@ -25,7 +25,11 @@ ${body}
           name: 'Review worker',
           agent: 'codex',
           relation: 'worker',
-          party: { address: 'term_worker', terminalHandle: 'term_worker', epsilonkitSessionId: null }
+          party: {
+            address: 'term_worker',
+            terminalHandle: 'term_worker',
+            epsilonkitSessionId: null
+          }
         }
       ],
       orchestration: {
@@ -50,7 +54,11 @@ export function workerMailFixture(
       senders: [
         {
           ...message.from.senders[0]!,
-          party: { address, epsilonkitSessionId: parseEpsilonKitSessionAddress(address), terminalHandle: null }
+          party: {
+            address,
+            epsilonkitSessionId: parseEpsilonKitSessionAddress(address),
+            terminalHandle: null
+          }
         }
       ],
       orchestration: {

@@ -7,10 +7,7 @@ import { PassThrough } from 'node:stream'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import '../../ekid/diagnostics/ekid-host-unavailable'
 import './ekid-stdio-bridge'
-import {
-  ekidPosixStdioBridgeCommand,
-  type EkidStdioBridgeMode
-} from './ekid-stdio-bridge-script'
+import { ekidPosixStdioBridgeCommand, type EkidStdioBridgeMode } from './ekid-stdio-bridge-script'
 import { EkidStdioBridgeBase64Encoder, EkidStdioBridgeDecoder } from './ekid-stdio-bridge-stream'
 import { spawnLocalBridgeChannel, startEchoServer } from './ekid-stdio-bridge-test-channel'
 import { EKID_WINDOWS_HOST_SCRIPT } from '../host-state/ekid-windows-host-script'

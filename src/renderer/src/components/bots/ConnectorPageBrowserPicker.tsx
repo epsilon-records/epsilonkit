@@ -182,7 +182,10 @@ export function ConnectorPageBrowserPicker({
       Icon: Globe
     },
     local: {
-      label: t('bots.connectorBrowser.localEpsilonKitBrowser', 'EpsilonKit browser on this computer'),
+      label: t(
+        'bots.connectorBrowser.localEpsilonKitBrowser',
+        'EpsilonKit browser on this computer'
+      ),
       description: t(
         'bots.connectorBrowser.localEpsilonKitSignIn',
         '{{service}} sign-in in EpsilonKit on this computer.',
@@ -193,7 +196,9 @@ export function ConnectorPageBrowserPicker({
       Icon: Monitor
     },
     paired: {
-      label: t('bots.connectorBrowser.pairedEpsilonKitBrowser', 'EpsilonKit browser on {{host}}', { host }),
+      label: t('bots.connectorBrowser.pairedEpsilonKitBrowser', 'EpsilonKit browser on {{host}}', {
+        host
+      }),
       description: t(
         'bots.connectorBrowser.pairedEpsilonKitSignIn',
         '{{service}} sign-in in EpsilonKit for {{host}}.',

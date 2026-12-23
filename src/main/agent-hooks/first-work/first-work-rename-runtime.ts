@@ -257,7 +257,10 @@ export function firstWorkDismissDeps(
 export function firstWorkRetryDeps(
   store: Parameters<typeof firstWorkRenameDeps>[0],
   runtime: Parameters<typeof firstWorkRenameDeps>[1] &
-    Pick<EpsilonKitRuntimeService, 'listWorkspaceStructuredSessions' | 'openAgentSessionRecordStore'>
+    Pick<
+      EpsilonKitRuntimeService,
+      'listWorkspaceStructuredSessions' | 'openAgentSessionRecordStore'
+    >
 ): FirstWorkRetryDeps {
   const localMeta = (worktreeId: string) =>
     store.getWorktreeMetaForHost?.(worktreeId, LOCAL_EXECUTION_HOST_ID) ??

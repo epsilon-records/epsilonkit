@@ -15,10 +15,7 @@ export function registerEkidRuntimeConversionHandlers(
 ): void {
   ipc.handle(
     'runtimeEnvironments:convertSshHostToManagedEkid',
-    (
-      _event,
-      args: { sshTargetId: string; name: string }
-    ): Promise<EkidManagedConversionResult> => {
+    (_event, args: { sshTargetId: string; name: string }): Promise<EkidManagedConversionResult> => {
       return convertSshTargetToManagedEkid(getUserDataPath(), {
         sshTargetId: requiredString(args?.sshTargetId, 'SSH target'),
         name: requiredString(args?.name, 'Server name'),

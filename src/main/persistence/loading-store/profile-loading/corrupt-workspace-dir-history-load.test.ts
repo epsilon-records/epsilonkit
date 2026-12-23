@@ -61,7 +61,9 @@ describe('loading a corrupt workspace directory history (#14016)', () => {
       validLayout
     )
     expect(() =>
-      buildKnownEpsilonKitWorkspaceLayouts(settings, { path: '\\\\wsl.localhost\\Ubuntu\\home\\me\\app' })
+      buildKnownEpsilonKitWorkspaceLayouts(settings, {
+        path: '\\\\wsl.localhost\\Ubuntu\\home\\me\\app'
+      })
     ).not.toThrow()
   })
 

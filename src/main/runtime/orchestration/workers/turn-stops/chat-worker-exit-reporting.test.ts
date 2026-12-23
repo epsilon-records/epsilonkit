@@ -431,7 +431,12 @@ it('reports distinct quota turns with no coordinator mail and also reports with 
   observeChatWorkerWorking(SESSION, worker.deps)
   await worker.finishAtUsageLimit('manual')
   expect(await worker.readReports()).toMatchObject([
-    { failureKind: 'usageLimitReached', resetsAt, continuesAt: resetsAt, epsilonkitContinues: true },
+    {
+      failureKind: 'usageLimitReached',
+      resetsAt,
+      continuesAt: resetsAt,
+      epsilonkitContinues: true
+    },
     { failureKind: 'usageLimitReached', resetsAt, continuesAt: resetsAt, epsilonkitContinues: true }
   ])
 

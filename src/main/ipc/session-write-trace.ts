@@ -60,7 +60,9 @@ export function resolveFullWindowSender(event: IpcMainInvokeEvent): WindowWriteA
 }
 
 // Window saves cannot shrink main-owned membership; closes must commit explicitly from the owning window.
-export function registerSessionCloseTerminalSurfaceHandler(runtime: EpsilonKitRuntimeService): void {
+export function registerSessionCloseTerminalSurfaceHandler(
+  runtime: EpsilonKitRuntimeService
+): void {
   ipcMain.handle(
     'session:close-terminal-surface',
     (event, args: { worktreeId?: unknown; target?: unknown; reason?: unknown } | undefined) => {

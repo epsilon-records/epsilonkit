@@ -240,7 +240,10 @@ it('does not commit a reuse the installer rejects at once, or carry its readines
   await restart()
   expect(epsilonkit.getUpdateStatus().state).toBe('error')
   expectCommits(0)
-  expect(epsilonkit.quitAndInstall('manual')).toEqual({ accepted: false, reason: 'version-mismatch' })
+  expect(epsilonkit.quitAndInstall('manual')).toEqual({
+    accepted: false,
+    reason: 'version-mismatch'
+  })
 
   squirrel.rejectsAtOnce = false
   listProcesses = () => null

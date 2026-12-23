@@ -37,9 +37,7 @@ export type EkidHostTransport = RemoteInstallTransport & {
   /** Absent on SSH, which detaches with nohup. */
   readonly ekidLaunchDetach?: EkidLaunchDetach
   /** Pass client-only host facts at launch; SSH adds none. */
-  readonly ekidLaunchEnv?: (
-    launch: EkidLaunchEnvRequest
-  ) => Promise<readonly EkidLaunchEnvEntry[]>
+  readonly ekidLaunchEnv?: (launch: EkidLaunchEnvRequest) => Promise<readonly EkidLaunchEnvEntry[]>
   /** The same host with `signal` also cancelling every command; its cleanup transport stays uncancelled. */
   readonly withOperationSignal?: (signal: AbortSignal) => EkidHostTransport
   /** POSIX transport whose every host command first runs the fence statement. */

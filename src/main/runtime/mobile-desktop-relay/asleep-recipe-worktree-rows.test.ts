@@ -129,7 +129,9 @@ describe('MobileRelayHostCatalog sleeping recipe workspaces', () => {
           getWorkspaceSession: () => keptSession,
           recipeEnvironmentsFor: () =>
             new Map([[LIVE_ROW.worktreeId, { name: 'payments', destroys: true }]]),
-          ...createRecipeVmRelayLookups(dir, () => [{ id: 'desktop-repo', displayName: 'epsilonkit' }])
+          ...createRecipeVmRelayLookups(dir, () => [
+            { id: 'desktop-repo', displayName: 'epsilonkit' }
+          ])
         })
       const rowOf = async (c: MobileRelayHostCatalog) =>
         (await c.worktrees('runtime:env-vm')).worktrees?.[0]

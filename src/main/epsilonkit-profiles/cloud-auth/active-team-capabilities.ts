@@ -213,7 +213,9 @@ export function onTeamCapabilitiesInvalidated(listener: () => void): () => void 
   }
 }
 
-export function getActiveManagedAuthGate(now = Date.now()): EpsilonKitManagedAuthGateState | undefined {
+export function getActiveManagedAuthGate(
+  now = Date.now()
+): EpsilonKitManagedAuthGateState | undefined {
   const loadState = getManagedPolicyState()
   if (loadState.status === 'none') {
     return undefined

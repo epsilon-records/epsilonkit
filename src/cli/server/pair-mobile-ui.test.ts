@@ -49,6 +49,8 @@ describe('epsilonkit pair mobile CLI path', () => {
     ])
     const combined = writes.join('\n')
     expect(combined).toContain('prod-box')
-    expect(combined).not.toMatch(/epsilonkit:\/\/|pairingUrl|deviceToken|inviteToken|data:image\/png/i)
+    expect(combined).not.toMatch(
+      /epsilonkit:\/\/|pairingUrl|deviceToken|inviteToken|data:image\/png/i
+    )
   })
 })

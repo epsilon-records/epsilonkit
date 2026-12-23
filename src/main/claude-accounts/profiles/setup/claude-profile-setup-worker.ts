@@ -43,7 +43,10 @@ export async function runClaudeProfileSetupInWorker(
 ): Promise<ClaudeProfileSetupReport> {
   const entry = path ?? (await workerPath())
   return new Promise((resolve, reject) => {
-    const worker = spawnWorkerThread(entry, { name: 'epsilonkit-claude-profile-setup', workerData: job })
+    const worker = spawnWorkerThread(entry, {
+      name: 'epsilonkit-claude-profile-setup',
+      workerData: job
+    })
     // Bound the wait for launches blocked on this setup.
     const timer = setTimeout(() => {
       reject(new Error('Claude account setup timed out'))

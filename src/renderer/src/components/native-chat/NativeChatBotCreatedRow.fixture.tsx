@@ -76,7 +76,9 @@ function text(
 
 function messages(intro: string): NativeChatMessage[] {
   return [
-    text('k1', 'user', 'EpsilonKit: you were just created.', 0, { epsilonkitNotice: 'bot-created' }),
+    text('k1', 'user', 'EpsilonKit: you were just created.', 0, {
+      epsilonkitNotice: 'bot-created'
+    }),
     text('r1', 'reasoning', 'Greet the owner and ask.', 0.02),
     text('a1', 'assistant', intro, 0.05),
     text('u2', 'user', 'Review the open PRs on the parser.', 2),

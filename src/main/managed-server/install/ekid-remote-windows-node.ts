@@ -170,11 +170,7 @@ export async function installEkidWindowsHostScript(
     return
   }
   // Run staged host-script ops rather than inline code.
-  const runOp = async (
-    script: string,
-    op: EkidWindowsHostOp,
-    args: string[]
-  ): Promise<boolean> => {
+  const runOp = async (script: string, op: EkidWindowsHostOp, args: string[]): Promise<boolean> => {
     const command = ekidWindowsNodeCommandLine(ekidWindowsPinnedNodePath(target.host, baseDir), [
       script,
       op,

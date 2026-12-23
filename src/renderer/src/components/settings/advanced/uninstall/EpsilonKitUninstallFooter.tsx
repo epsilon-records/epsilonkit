@@ -146,7 +146,10 @@ function NextStep({
 export function EpsilonKitUninstallFooter({
   model
 }: {
-  model: Pick<EpsilonKitUninstallModel, 'plan' | 'loadFailed' | 'phase' | 'start' | 'reload' | 'finish'>
+  model: Pick<
+    EpsilonKitUninstallModel,
+    'plan' | 'loadFailed' | 'phase' | 'start' | 'reload' | 'finish'
+  >
 }): React.JSX.Element {
   const t = useTranslate()
   const { plan, phase } = model

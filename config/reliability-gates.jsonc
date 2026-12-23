@@ -3356,11 +3356,7 @@
       "protection": "none",
       "owner": "runtime-platform",
       "layer": "websocket-transport-lifecycle",
-      "surfaces": [
-        "headed paired runtime",
-        "headless eki serve",
-        "web and mobile runtime clients"
-      ],
+      "surfaces": ["headed paired runtime", "headless eki serve", "web and mobile runtime clients"],
       "platforms": ["macos", "linux", "windows"],
       "providers": ["remote-runtime"],
       "coveredPlatforms": [],

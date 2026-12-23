@@ -127,7 +127,8 @@ function mapPairingCodeFailure(reason: PairingCodeParseFailureReason): ParseHost
       return {
         ok: false,
         kind: 'mobile-only',
-        message: 'This link grants mobile-only access. Generate a link for another EpsilonKit client.'
+        message:
+          'This link grants mobile-only access. Generate a link for another EpsilonKit client.'
       }
     case 'expired-link':
       return {

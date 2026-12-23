@@ -287,7 +287,10 @@ function agyEpsilonKitHomeSpec(home: AgentSessionAccountHome): AcpLaunchSpec | n
       folder === ANTIGRAVITY_AGY_CHAT_HOME_FOLDER
         ? antigravityAgyEpsilonKitAccount
         : antigravityLegacyEpsilonKitAccount,
-    args: (options) => [...ANTIGRAVITY_AGY_LAUNCH_SPEC.args(options), ...agyEpsilonKitHomeArgs(home)]
+    args: (options) => [
+      ...ANTIGRAVITY_AGY_LAUNCH_SPEC.args(options),
+      ...agyEpsilonKitHomeArgs(home)
+    ]
   }
 }
 
@@ -297,7 +300,8 @@ export const ANTIGRAVITY_LAUNCH_SPEC = {
     antigravityChatNamingHome(ANTIGRAVITY_AGY_ORCA_HOME_LAUNCH_SPEC, chatHome, folder),
   hostBackend: {
     spec: ANTIGRAVITY_AGY_LAUNCH_SPEC,
-    pins: (home) => isAntigravityHostAccountHome(home) || antigravityEpsilonKitHomeFolder(home) !== null,
+    pins: (home) =>
+      isAntigravityHostAccountHome(home) || antigravityEpsilonKitHomeFolder(home) !== null,
     ownLogin: isAntigravityHostAccountHome,
     followsSelectionBeforeFirstTurn: true,
     specFor: agyEpsilonKitHomeSpec,

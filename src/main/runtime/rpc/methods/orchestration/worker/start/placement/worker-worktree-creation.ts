@@ -312,7 +312,9 @@ export async function createWorkerWorktree(args: {
     terminalId: setupTerminalHandle ?? setupTerminal?.id
   })
   return {
-    worktree: created.worktree as Awaited<ReturnType<EpsilonKitRuntimeService['showManagedWorktree']>>,
+    worktree: created.worktree as Awaited<
+      ReturnType<EpsilonKitRuntimeService['showManagedWorktree']>
+    >,
     terminalHandle,
     terminalCreation,
     setupReceipt,

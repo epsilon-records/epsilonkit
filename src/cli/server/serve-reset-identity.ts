@@ -13,7 +13,10 @@ export async function resetServeHostIdentity(userDataPath: string): Promise<void
     await import('../../main/ekid/profile-state/ekid-host-identity-reset.js')
   const result = resetHostIdentityUnderLock(userDataPath)
   if (result.status === 'missing') {
-    throw new RuntimeClientError('not_found', `No EpsilonKit data at ${userDataPath}; nothing to reset.`)
+    throw new RuntimeClientError(
+      'not_found',
+      `No EpsilonKit data at ${userDataPath}; nothing to reset.`
+    )
   }
   if (result.status === 'running') {
     throw new RuntimeClientError(

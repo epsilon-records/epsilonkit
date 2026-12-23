@@ -119,7 +119,9 @@ export function finalizeUnprojectedSearchResponse(
   return {
     ...response,
     hits: response.hits
-      .filter((hit) => !(hit.source.filePath && isEpsilonKitJournalSessionPath(hit.source.filePath)))
+      .filter(
+        (hit) => !(hit.source.filePath && isEpsilonKitJournalSessionPath(hit.source.filePath))
+      )
       .map((hit) => redactForTransport(hit, transport))
   }
 }

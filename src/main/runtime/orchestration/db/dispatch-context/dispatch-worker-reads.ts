@@ -46,7 +46,9 @@ export function readDispatchWorkerListing(
   }
   const rowIds = rows.map((row) => row.dispatchId)
   const chatSessionIds = rows.flatMap((row) => {
-    const chat = row.agentTerminalHandle ? parseEpsilonKitSessionAddress(row.agentTerminalHandle) : null
+    const chat = row.agentTerminalHandle
+      ? parseEpsilonKitSessionAddress(row.agentTerminalHandle)
+      : null
     return chat ? [chat] : []
   })
   return {

@@ -52,7 +52,8 @@ export function listSessionDispatchesForPresentation(
 ): { dispatch: DispatchContextRow; order: number }[] {
   const candidates = readPresentationDispatchCandidates(this, now).filter(
     (row) =>
-      row.assignee_epsilonkit_session_id && (!sessions || sessions.includes(row.assignee_epsilonkit_session_id))
+      row.assignee_epsilonkit_session_id &&
+      (!sessions || sessions.includes(row.assignee_epsilonkit_session_id))
   )
   const newestActiveOrderBySession = new Map<string, number>()
   const selected = new Map<string, (typeof candidates)[number]>()

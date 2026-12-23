@@ -10,10 +10,7 @@ import type { TuiAgent } from '../../../shared/agent-launch/catalog/tui-agent'
 import { parseWslUncPath } from '../../../shared/file-access/wsl-paths'
 import type { ClaudeRuntimeAuthPreparation } from '../../claude-accounts/runtime-auth/runtime-auth-types'
 import { AGENT_SESSION_ACCOUNT_ENV_RUNTIME_CAPABILITY } from '../../../shared/agent-session/lifecycle/operations/agent-session-create-capabilities'
-import {
-  wslEkidHostDistro,
-  type WslEkidHostCapabilityVerdict
-} from './wsl-ekid-host-environments'
+import { wslEkidHostDistro, type WslEkidHostCapabilityVerdict } from './wsl-ekid-host-environments'
 
 export type WslAccountTarget = { runtime: 'wsl'; wslDistro: string }
 
@@ -160,9 +157,7 @@ function envPatchPlan(method: string, params: Record<string, unknown>): EnvPatch
   return callerBuiltLaunch || plainShell ? { field: 'env', agent: launchAgent } : null
 }
 
-export type WslEkidAccountEnvResult =
-  | { ok: true; params: unknown }
-  | { ok: false; message: string }
+export type WslEkidAccountEnvResult = { ok: true; params: unknown } | { ok: false; message: string }
 
 export type WslEkidAccountEnvCall = {
   environmentId: string

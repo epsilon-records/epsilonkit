@@ -242,8 +242,12 @@ export async function markReplacementCaughtUp(
           readWith
         }
       : { kind: 'status', text: '', presentation: 'history-catch-up', readWith }
-  await journal.appendItem({ provider: 'epsilonkit', clientMessageId: catchUp.clientMessageId }, body, {
-    fence,
-    turnScope: AGENT_JOURNAL_THREAD_SCOPE
-  })
+  await journal.appendItem(
+    { provider: 'epsilonkit', clientMessageId: catchUp.clientMessageId },
+    body,
+    {
+      fence,
+      turnScope: AGENT_JOURNAL_THREAD_SCOPE
+    }
+  )
 }

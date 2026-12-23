@@ -21,7 +21,9 @@ const report = {
   execPath: process.execPath,
   cwd: process.cwd(),
   env: Object.fromEntries(
-    Object.entries(process.env).filter(([key]) => key.startsWith('EPSILONKIT_') || key === 'CODEX_HOME')
+    Object.entries(process.env).filter(
+      ([key]) => key.startsWith('EPSILONKIT_') || key === 'CODEX_HOME'
+    )
   ),
   methods: [],
   turnInputs: [],

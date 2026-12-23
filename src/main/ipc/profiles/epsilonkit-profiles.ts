@@ -64,7 +64,8 @@ export function registerEpsilonKitProfileHandlers(
   onEpsilonKitCloudSignInProgressChanged(broadcastEpsilonKitProfileSignInProgressChanged)
 
   registerLazyIpcHandleGroup(ORCA_PROFILE_ACTION_IPC_CHANNELS, async (ipc) => {
-    const { registerEpsilonKitProfileActionHandlers } = await import('./epsilonkit-profile-action-handlers')
+    const { registerEpsilonKitProfileActionHandlers } =
+      await import('./epsilonkit-profile-action-handlers')
     registerEpsilonKitProfileActionHandlers(store, epsilonkitAccount, options, ipc)
   })
 

@@ -1,6 +1,9 @@
 import { z } from 'zod'
 import { lazyZodSchema } from '../../schema/lazy-zod-schema'
-import { ORCA_VM_RECIPE_ID_PATTERN, ORCA_VM_RECIPE_ID_RULE } from '../../workspace-setup/epsilonkit-yaml'
+import {
+  ORCA_VM_RECIPE_ID_PATTERN,
+  ORCA_VM_RECIPE_ID_RULE
+} from '../../workspace-setup/epsilonkit-yaml'
 import type { EpsilonKitVmRecipe } from '../../workspace-setup/epsilonkit-yaml-hook-types'
 
 const recipeCommandSchema = lazyZodSchema(() =>

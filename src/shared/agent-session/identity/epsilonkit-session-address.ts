@@ -28,7 +28,9 @@ export function createEpsilonKitSessionId(randomUuid: () => string): EpsilonKitS
   return id
 }
 
-export function formatEpsilonKitSessionAddress(epsilonkitSessionId: EpsilonKitSessionId): EpsilonKitSessionAddress {
+export function formatEpsilonKitSessionAddress(
+  epsilonkitSessionId: EpsilonKitSessionId
+): EpsilonKitSessionAddress {
   const address = `${ORCA_SESSION_ADDRESS_PREFIX}${epsilonkitSessionId}`
   // Always true for a checked id; the check brands the address without a type assertion.
   if (!isEpsilonKitSessionAddress(address)) {
@@ -38,7 +40,9 @@ export function formatEpsilonKitSessionAddress(epsilonkitSessionId: EpsilonKitSe
 }
 
 /** The bare EpsilonKit session id of an `epsilonkit_session_id:<id>` address; anything else reads as null. */
-export function parseEpsilonKitSessionAddress(address: string | null | undefined): EpsilonKitSessionId | null {
+export function parseEpsilonKitSessionAddress(
+  address: string | null | undefined
+): EpsilonKitSessionId | null {
   if (!address?.startsWith(ORCA_SESSION_ADDRESS_PREFIX)) {
     return null
   }

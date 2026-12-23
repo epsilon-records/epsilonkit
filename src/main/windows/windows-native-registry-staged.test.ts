@@ -49,7 +49,13 @@ describe("the desktop app's registry package", () => {
   )
 
   it('loads from the real resources dir when the app was launched through a link', () => {
-    const resolved = join(real, 'app.asar.unpacked', 'node_modules', '@epsilonkit', 'windows-registry')
+    const resolved = join(
+      real,
+      'app.asar.unpacked',
+      'node_modules',
+      '@epsilonkit',
+      'windows-registry'
+    )
     expect(trustedWindowsRegistryPackagePath(join(resolved, 'index.js'), roots)).toBe(
       join(resolved, 'index.js')
     )

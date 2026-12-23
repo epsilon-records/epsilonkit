@@ -411,11 +411,11 @@ describe('bot side-chat close, delete, and replace handover to Home Chat', () =>
       bot,
       { sessionIds: [SIDE], chatId: SIDE, reason: 'deleted', targetSessionId: HOME }
     )
-    expect([res, currentRunCoordinatorEpsilonKitSessionId(d.getRun(activeRun.id)!), retargeted]).toEqual([
-      { handedOver: true, targetSessionId: HOME, notified: false },
-      HOME,
-      ['auto-keep']
-    ])
+    expect([
+      res,
+      currentRunCoordinatorEpsilonKitSessionId(d.getRun(activeRun.id)!),
+      retargeted
+    ]).toEqual([{ handedOver: true, targetSessionId: HOME, notified: false }, HOME, ['auto-keep']])
     const fallbackSide = testEpsilonKitSessionId('7b0c4c55-1f7e-4c55-9d43-1b1a8c3c1204')
     expect(await attachRig(r.host, fallbackSide, 'thread-fallback', botLocation)).toMatchObject({
       ok: true

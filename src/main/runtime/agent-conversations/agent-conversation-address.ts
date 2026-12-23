@@ -55,7 +55,8 @@ export async function resolveAgentConversation(
   if (asTyped?.kind === 'provider-id') {
     throw providerIdRefusal(text, [asTyped.epsilonkitSessionId], store)
   }
-  const found = store && id ? (id === text ? asTyped : lookupEpsilonKitAgentSession(store, id)) : null
+  const found =
+    store && id ? (id === text ? asTyped : lookupEpsilonKitAgentSession(store, id)) : null
   if (found?.kind === 'found' && store && id) {
     return {
       kind: 'chat',

@@ -71,10 +71,10 @@ async function readInstallManifest(
     const incompatible = pluginManifestCompatibilityError(raw, hostVersion)
     return { ok: false, error: incompatible ?? `invalid manifest: ${parsed.error}` }
   }
-  if (!satisfiesEpsilonKitEngineRange(hostVersion, parsed.manifest.engines.orca)) {
+  if (!satisfiesEpsilonKitEngineRange(hostVersion, parsed.manifest.engines.epsilonkit)) {
     return {
       ok: false,
-      error: `plugin requires EpsilonKit ${parsed.manifest.engines.orca} (this is ${hostVersion})`
+      error: `plugin requires EpsilonKit ${parsed.manifest.engines.epsilonkit} (this is ${hostVersion})`
     }
   }
   return { ok: true, manifest: parsed.manifest }

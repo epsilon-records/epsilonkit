@@ -109,7 +109,10 @@ function pathsOverlap(a, b) {
 
 /** A prior harness install directory carries both the app exe and its uninstaller. */
 function looksLikeHarnessInstall(dir) {
-  return existsSync(path.join(dir, 'EpsilonKit.exe')) && existsSync(path.join(dir, 'Uninstall EpsilonKit.exe'))
+  return (
+    existsSync(path.join(dir, 'EpsilonKit.exe')) &&
+    existsSync(path.join(dir, 'Uninstall EpsilonKit.exe'))
+  )
 }
 
 // Isolated /D must be last/unquoted, spaces-free, disjoint from the real install and not an unrelated nonempty directory.

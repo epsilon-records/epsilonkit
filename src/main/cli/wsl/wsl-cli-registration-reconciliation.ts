@@ -117,7 +117,8 @@ export async function reconcileManagedWslCliRegistrations(
     : null
   const appVersion = options.appVersion ?? ''
   const inspectableDistros = await (
-    options.listEpsilonKitHostDistros ?? (async () => await epsilonkitHostDistros(options.userDataPath))
+    options.listEpsilonKitHostDistros ??
+    (async () => await epsilonkitHostDistros(options.userDataPath))
   )()
   const candidates = await registry.getCandidates(availableDistros, {
     currentTarget,

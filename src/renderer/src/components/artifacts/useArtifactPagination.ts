@@ -12,7 +12,9 @@ import { useAppStore } from '@/store'
 const LOCAL_RUNTIME = { kind: 'local' } as const
 const EMPTY_ARTIFACTS: readonly ArtifactListItem[] = []
 
-export function artifactAccountIdentity(authStatus: EpsilonKitProfileAuthStatus | null): string | null {
+export function artifactAccountIdentity(
+  authStatus: EpsilonKitProfileAuthStatus | null
+): string | null {
   return authStatus?.state === 'connected'
     ? `${authStatus.activeProfileId}:${authStatus.cloud?.userId ?? ''}:${authStatus.cloud?.cloudProfileId ?? ''}:${authStatus.cloud?.activeOrgId ?? ''}`
     : null

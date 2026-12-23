@@ -1,6 +1,9 @@
 const ORCA_JOURNAL_SESSION_MARKER = '#epsilonkit-journal:'
 
-export function buildEpsilonKitJournalSessionPath(dbPath: string, epsilonkitSessionId: string): string {
+export function buildEpsilonKitJournalSessionPath(
+  dbPath: string,
+  epsilonkitSessionId: string
+): string {
   return `${dbPath}${ORCA_JOURNAL_SESSION_MARKER}${epsilonkitSessionId}`
 }
 

@@ -129,7 +129,7 @@ const windowsSnapshot: MemorySnapshot = {
 const typicalPopoverSnapshot: MemorySnapshot = {
   app: {
     cpu: 0.4,
-    memory: typicalOwnerSplit.orca.memory,
+    memory: typicalOwnerSplit.epsilonkit.memory,
     main: { cpu: 0.1, memory: Math.round(1 * GiB) },
     renderer: { cpu: 0.3, memory: Math.round(0.92 * GiB) },
     other: { cpu: 0, memory: 0 },
@@ -176,7 +176,7 @@ const typicalPopoverSnapshot: MemorySnapshot = {
   processMemoryMetric: 'footprint',
   totalCpu: 5.7,
   totalMemory:
-    typicalOwnerSplit.orca.memory +
+    typicalOwnerSplit.epsilonkit.memory +
     typicalOwnerSplit.browsers.memory +
     typicalOwnerSplit.agents.memory +
     typicalOwnerSplit.yourProcesses.memory,

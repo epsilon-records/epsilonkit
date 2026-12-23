@@ -3,7 +3,10 @@ import {
   seedTelemetryOnlyProfileJson
 } from '../../persistence/loading-store/profile-loading/new-profile-cohort-seeds'
 import { migrateProfileStateToSqlite } from '../../persistence/profile-state/startup/profile-state-migration'
-import { getEpsilonKitProfileDataFile, getEpsilonKitProfileStateDatabaseFile } from '../profile-storage-paths'
+import {
+  getEpsilonKitProfileDataFile,
+  getEpsilonKitProfileStateDatabaseFile
+} from '../profile-storage-paths'
 import type { ReadProfileStateResult } from './profile-project-state-file'
 import {
   readProfileProjectTransferState,

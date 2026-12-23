@@ -89,5 +89,11 @@ export async function resolveExternalChromiumProfilePath(
   if (!snapName || (await hasChromiumUsedProfile(stateProfilePath))) {
     return stateProfilePath
   }
-  return join(environment.homePath(), 'snap', snapName, 'common', `epsilonkit-browser-${sessionIdentity}`)
+  return join(
+    environment.homePath(),
+    'snap',
+    snapName,
+    'common',
+    `epsilonkit-browser-${sessionIdentity}`
+  )
 }

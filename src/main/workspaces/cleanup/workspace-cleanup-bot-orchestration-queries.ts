@@ -266,7 +266,10 @@ function collectSenderHandles(
     if (meta?.assignee_handle) {
       handles.add(meta.assignee_handle)
     }
-    if (meta?.assignee_epsilonkit_session_id && isEpsilonKitSessionId(meta.assignee_epsilonkit_session_id)) {
+    if (
+      meta?.assignee_epsilonkit_session_id &&
+      isEpsilonKitSessionId(meta.assignee_epsilonkit_session_id)
+    ) {
       handles.add(formatEpsilonKitSessionAddress(meta.assignee_epsilonkit_session_id))
     }
   }

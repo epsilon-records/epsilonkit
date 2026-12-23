@@ -82,7 +82,9 @@ export async function deriveCodexHookHashes(
       }
     }
     if (!hashes) {
-      return refused(`${describeCodexVersion(codexVersion)} did not recognize EpsilonKit's status hook`)
+      return refused(
+        `${describeCodexVersion(codexVersion)} did not recognize EpsilonKit's status hook`
+      )
     }
     return { kind: 'hashes', codexVersion, hashes }
   } catch (error) {
@@ -101,7 +103,10 @@ export function buildScratchHooksJson(hookCommand: string, positionCopy: boolean
   const hooks = Object.fromEntries(
     CODEX_EVENTS.map((eventName) => {
       const epsilonkit = { hooks: [buildCodexManagedHook(hookCommand, eventName)] }
-      return [eventName, positionCopy ? [epsilonkit, { hooks: [SCRATCH_DUMMY_HOOK] }, epsilonkit] : [epsilonkit]]
+      return [
+        eventName,
+        positionCopy ? [epsilonkit, { hooks: [SCRATCH_DUMMY_HOOK] }, epsilonkit] : [epsilonkit]
+      ]
     })
   )
   return `${JSON.stringify({ hooks }, null, 2)}\n`

@@ -73,7 +73,9 @@ function authContext(
       !cloudCurrent ||
       !isArtifactShareLifecycleCurrent(active.profile.id, userDataPath, lifecycleGeneration)
     ) {
-      throw new Error('The signed-in EpsilonKit account changed while the artifact request was running.')
+      throw new Error(
+        'The signed-in EpsilonKit account changed while the artifact request was running.'
+      )
     }
   }
   // Sign-out fences the session generation before awaiting remote logout, and a revoked

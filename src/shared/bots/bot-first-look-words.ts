@@ -17,7 +17,10 @@ function namesText(names: readonly string[], t: BotChatTranslate): string {
 
 function projectsText(row: FirstLookRow, t: BotChatTranslate): string {
   if (row.state !== 'done') {
-    return t('bots.firstScreen.projectsReading', 'Projects: looking at what you have in EpsilonKit…')
+    return t(
+      'bots.firstScreen.projectsReading',
+      'Projects: looking at what you have in EpsilonKit…'
+    )
   }
   if (row.count === undefined) {
     return t('bots.firstScreen.projectsDone', 'Looked at your projects')

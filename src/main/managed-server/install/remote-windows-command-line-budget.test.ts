@@ -53,10 +53,7 @@ describe('Windows install commands sent inline', () => {
       ...probeRemoteInstallCompleteCommands(
         host,
         `${base}/ekid-0.1.0+0123456789ab`,
-        [
-          ...EKID_INSTALL_MODEL.requiredArtifacts(host),
-          EKID_INSTALL_MODEL.installCompleteFilename
-        ],
+        [...EKID_INSTALL_MODEL.requiredArtifacts(host), EKID_INSTALL_MODEL.installCompleteFilename],
         false,
         `${base}/ekid-0.1.0+0123456789ab.gc-claim`
       ),

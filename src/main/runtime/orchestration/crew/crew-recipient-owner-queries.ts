@@ -14,7 +14,9 @@ import { formerlyOwnedResourceIdSql } from '../db/worker-terminal/worker-termina
 
 const nullable = lazyZodSchema(() => z.string().nullable())
 const sessionId = lazyZodSchema(() =>
-  z.custom<EpsilonKitSessionId>((value) => typeof value === 'string' && isEpsilonKitSessionId(value))
+  z.custom<EpsilonKitSessionId>(
+    (value) => typeof value === 'string' && isEpsilonKitSessionId(value)
+  )
 )
 const Run = lazyZodSchema(() =>
   z.object({

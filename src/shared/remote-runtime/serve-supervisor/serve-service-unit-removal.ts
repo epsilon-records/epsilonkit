@@ -61,13 +61,13 @@ export async function listInstalledServeServiceUnits(
       options.runtimeDir ?? process.env.XDG_RUNTIME_DIR,
       options.run ?? runServeServiceManager
     )
-    return (await listNames(dir, (file) => /^epsilonkit-serve(-[0-9a-f]{8})?\.service$/.test(file))).map(
-      (file): InstalledServeServiceUnit => ({
-        manager: 'systemd',
-        name: file,
-        unitPath: join(dir, file)
-      })
-    )
+    return (
+      await listNames(dir, (file) => /^epsilonkit-serve(-[0-9a-f]{8})?\.service$/.test(file))
+    ).map((file): InstalledServeServiceUnit => ({
+      manager: 'systemd',
+      name: file,
+      unitPath: join(dir, file)
+    }))
   }
   return []
 }

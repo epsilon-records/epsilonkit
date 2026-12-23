@@ -42,7 +42,10 @@ export function clearPendingAgentCliLocks(indexPath: string): void {
   pendingLocks.delete(indexPath)
 }
 
-export function restoreAgentCliLocks(indexPath: string, index: EpsilonKitProfileIndex | null): void {
+export function restoreAgentCliLocks(
+  indexPath: string,
+  index: EpsilonKitProfileIndex | null
+): void {
   for (const profile of index?.profiles ?? []) {
     const cloud = profile.cloud
     const pending = pendingLocks.get(indexPath)?.get(profile.id)

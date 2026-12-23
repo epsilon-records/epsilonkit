@@ -101,7 +101,10 @@ export function httpLinkDestinationLabel(
   t: Translate = translate
 ): string {
   return destination === 'epsilonkit'
-    ? t('auto.components.terminal.pane.TerminalLinkActionPopover.epsilonkitBrowser', 'EpsilonKit Browser')
+    ? t(
+        'auto.components.terminal.pane.TerminalLinkActionPopover.epsilonkitBrowser',
+        'EpsilonKit Browser'
+      )
     : t('auto.components.terminal.pane.TerminalLinkActionPopover.systemBrowser', 'System Browser')
 }
 

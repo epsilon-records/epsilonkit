@@ -30,7 +30,13 @@ describe('codexUnavailableModelRetryPlan', () => {
     expect(retry?.refusedModel).toBe('gpt-5.4-mini')
     expect(retry?.plan.args).toEqual([...BASE_ARGS, '-c', 'model_reasoning_effort=low'])
 
-    const epsilonkitModel = plan([...BASE_ARGS, '--model', 'gpt-5.5', '-c', 'model_reasoning_effort=low'])
+    const epsilonkitModel = plan([
+      ...BASE_ARGS,
+      '--model',
+      'gpt-5.5',
+      '-c',
+      'model_reasoning_effort=low'
+    ])
     const epsilonkitRetry = codexUnavailableModelRetryPlan(
       epsilonkitModel,
       { thinkingLevel: 'low' },

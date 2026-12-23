@@ -71,7 +71,9 @@ const activity: BotActivity = {
       facts({
         id: 'wait-ci',
         name: 'CI on stablyai/epsilonkit#400',
-        on: [{ id: 't2', source: 'github', event: 'ci_failed', subject: 'stablyai/epsilonkit#400' }],
+        on: [
+          { id: 't2', source: 'github', event: 'ci_failed', subject: 'stablyai/epsilonkit#400' }
+        ],
         once: {}
       })
     )

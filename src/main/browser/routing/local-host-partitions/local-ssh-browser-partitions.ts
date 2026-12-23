@@ -68,7 +68,11 @@ export function preparedLocalSshBrowserPartition(
   if (!epsilonkitProfileId) {
     return null
   }
-  const { partition } = deriveLocalSshBrowserPartition(epsilonkitProfileId, targetId, browserProfileId)
+  const { partition } = deriveLocalSshBrowserPartition(
+    epsilonkitProfileId,
+    targetId,
+    browserProfileId
+  )
   return isLocalSshBrowserPartition(partition) ? partition : null
 }
 

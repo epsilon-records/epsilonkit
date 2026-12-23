@@ -3,7 +3,10 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { KimiHomeResolution } from '../../../kimi/kimi-runtime-home'
-import { createEpsilonKitI18n, type EpsilonKitI18n } from '../../../../shared/i18n/epsilonkit-i18n-instance'
+import {
+  createEpsilonKitI18n,
+  type EpsilonKitI18n
+} from '../../../../shared/i18n/epsilonkit-i18n-instance'
 import { formatRateLimitUserFacingError } from '../../../../shared/agent-usage/status-copy/rate-limit-user-facing-error'
 import {
   formatKimiSessionExpired,

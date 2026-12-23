@@ -201,7 +201,9 @@ describe('archive hook warning state machine', () => {
       expect(first.skipArchive).toBe(true)
       expect(first.warn({ archiveHookSkipped: { reason: 'skipped' } })).toBe(true)
       const lastToastCall = toastWarningSpy.mock.calls.at(-1)
-      expect(lastToastCall?.[0]).toBe("Archive script didn't run: epsilonkit.yaml hasn't been approved.")
+      expect(lastToastCall?.[0]).toBe(
+        "Archive script didn't run: epsilonkit.yaml hasn't been approved."
+      )
       const toastOpts = lastToastCall?.[1]
       expect(toastOpts?.description).toBe('Or run the archive script manually from the repository.')
       expect(toastOpts?.action?.label).toBe('Review & approve')
@@ -432,10 +434,13 @@ describe('archive hook warning state machine', () => {
       failCheck = true
       reviewAction?.onClick()
       await vi.waitFor(() => expect(toastErrorSpy).toHaveBeenCalledTimes(1))
-      expect(toastErrorSpy).toHaveBeenLastCalledWith("Couldn't load epsilonkit.yaml for approval.", {
-        description:
-          'Check that the repository host is reachable and epsilonkit.yaml is valid, then try again.'
-      })
+      expect(toastErrorSpy).toHaveBeenLastCalledWith(
+        "Couldn't load epsilonkit.yaml for approval.",
+        {
+          description:
+            'Check that the repository host is reachable and epsilonkit.yaml is valid, then try again.'
+        }
+      )
 
       toastErrorSpy.mockClear()
       const activeAc = new AbortController()

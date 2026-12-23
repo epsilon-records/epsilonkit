@@ -16,7 +16,10 @@ import {
 import { EpsilonKitCloudRequestError } from '../cloud-auth/profile-cloud-client'
 import type { EpsilonKitCloudSession } from '../cloud-session/profile-cloud-session-store'
 import { runWithFreshEpsilonKitCloudSession } from '../cloud-session/profile-cloud-session-refresh'
-import { ensureActiveEpsilonKitProfile, type ActiveEpsilonKitProfileState } from '../profile-index-store'
+import {
+  ensureActiveEpsilonKitProfile,
+  type ActiveEpsilonKitProfileState
+} from '../profile-index-store'
 
 // Body `{ page?, orgId? }`, answer `{ url, expiresAt }` (epsilonkit-cloud apps/auth console-ticket-route.ts).
 export const CLOUD_CONSOLE_TICKET_PATH = '/v1/desktop/console/ticket'
@@ -88,15 +91,20 @@ async function mintTicket(
   }
   const orgId = active.profile.cloud.activeOrgId
   let consoleOrigin: string | null = null
-  const result = await runWithFreshEpsilonKitCloudSession(config, active, userDataPath, (session) => {
-    consoleOrigin = cleanCloudServiceOrigin(session.capabilities.consoleOrigin, false)
-    return requestCloudConsoleTicket(
-      config,
-      session,
-      { page: section, ...(orgId ? { orgId } : {}) },
-      fetchImpl
-    )
-  }).catch(() => null)
+  const result = await runWithFreshEpsilonKitCloudSession(
+    config,
+    active,
+    userDataPath,
+    (session) => {
+      consoleOrigin = cleanCloudServiceOrigin(session.capabilities.consoleOrigin, false)
+      return requestCloudConsoleTicket(
+        config,
+        session,
+        { page: section, ...(orgId ? { orgId } : {}) },
+        fetchImpl
+      )
+    }
+  ).catch(() => null)
   return { url: result?.status === 'ok' ? result.value : null, consoleOrigin, attempted: true }
 }
 

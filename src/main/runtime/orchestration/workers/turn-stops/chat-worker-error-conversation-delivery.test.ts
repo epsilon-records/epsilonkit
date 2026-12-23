@@ -77,7 +77,11 @@ async function workerErrorMail(
   const dispatch = database.createDispatchContext({
     taskId: task.id,
     assigneeHandle: formatEpsilonKitSessionAddress(WORKER),
-    creator: { kind: 'session', epsilonkitSessionId: creator, ...(turnSource ? { turnSource } : {}) },
+    creator: {
+      kind: 'session',
+      epsilonkitSessionId: creator,
+      ...(turnSource ? { turnSource } : {})
+    },
     maxDepth: Number.MAX_SAFE_INTEGER
   })
   const deps = { getDb: () => database, notify: () => {}, isWaitingForMail: () => false }

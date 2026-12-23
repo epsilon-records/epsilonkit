@@ -113,10 +113,13 @@ export async function joinClosingStructuredAgentSessionChild(
     return { ok: true }
   }
   // This refusal is the only visible trace outside Stop’s own failure path.
-  context.deps.logger.warn("the agent's process did not exit after EpsilonKit stopped and killed it", {
-    scope: 'provider-close-unproven',
-    sessionId
-  })
+  context.deps.logger.warn(
+    "the agent's process did not exit after EpsilonKit stopped and killed it",
+    {
+      scope: 'provider-close-unproven',
+      sessionId
+    }
+  )
   return { ok: false, refusal: previousExitUnverifiableRefusal() }
 }
 

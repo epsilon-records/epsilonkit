@@ -27,25 +27,25 @@ Pass `--json` to every `eki plugin` command and branch on `error.code`, not on w
 
 Use the lowest `execution` profile that covers the request; it decides what the user must approve.
 
-| The user asks for                                                                   | Build (manifest)                                                    | Start from                                       |
-| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------ |
-| An app color theme                                                                  | `data`; `contributes.themes`                                        | `--template theme`                               |
-| A terminal color palette                                                            | `data`; `contributes.terminalThemes`                                | `--template terminal-theme`                      |
-| File icons                                                                          | `data`; `contributes.iconThemes`                                    | `--template icon-theme`                          |
+| The user asks for                                                                   | Build (manifest)                                                    | Start from                                             |
+| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------ |
+| An app color theme                                                                  | `data`; `contributes.themes`                                        | `--template theme`                                     |
+| A terminal color palette                                                            | `data`; `contributes.terminalThemes`                                | `--template terminal-theme`                            |
+| File icons                                                                          | `data`; `contributes.iconThemes`                                    | `--template icon-theme`                                |
 | Highlighting for a language                                                         | `data`; `contributes.syntaxes` (TextMate grammar)                   | `--template syntax`; example `epsilonkit-gleam-syntax` |
-| EpsilonKit's UI in another language                                                       | `data`; `contributes.languagePacks`                                 | `--template language-pack`                       |
-| A custom view or editor for a file type                                             | `sandboxed-ui`; `contributes.customEditors`, optionally `newFiles`  | `--template editor`                              |
-| A sidebar panel of lists, forms, buttons, status                                    | `sandboxed-ui`; `panels` entry `.tsx` with `"ui": "components"`     | `--template components`; example `hello-tsx`     |
-| A sidebar panel needing its own HTML, canvas or libraries                           | `sandboxed-ui`; `panels` entry `.html` (or `.ts`/`.tsx`)            | `--template panel`                               |
-| A palette command or shortcut for a built-in EpsilonKit action                            | `declarative`; `commands[].action`, `keybindings`                   | hand-written; fields in `references/manifest.md` |
+| EpsilonKit's UI in another language                                                 | `data`; `contributes.languagePacks`                                 | `--template language-pack`                             |
+| A custom view or editor for a file type                                             | `sandboxed-ui`; `contributes.customEditors`, optionally `newFiles`  | `--template editor`                                    |
+| A sidebar panel of lists, forms, buttons, status                                    | `sandboxed-ui`; `panels` entry `.tsx` with `"ui": "components"`     | `--template components`; example `hello-tsx`           |
+| A sidebar panel needing its own HTML, canvas or libraries                           | `sandboxed-ui`; `panels` entry `.html` (or `.ts`/`.tsx`)            | `--template panel`                                     |
+| A palette command or shortcut for a built-in EpsilonKit action                      | `declarative`; `commands[].action`, `keybindings`                   | hand-written; fields in `references/manifest.md`       |
 | A command that runs code, storage, secrets, terminal text                           | `trusted-worker`; `main`, `commands` (no `action`), `capabilities`  | example `hello-epsilonkit`                             |
-| A panel backed by its own Node code, storage or settings                            | `trusted-worker`; `main`, a panel, `capabilities`, `settings`       | `--template worker-panel`                        |
-| Settings the user edits in EpsilonKit's Settings                                          | `contributes.settings` and `settings:own`                           | `references/manifest.md`                         |
+| A panel backed by its own Node code, storage or settings                            | `trusted-worker`; `main`, a panel, `capabilities`, `settings`       | `--template worker-panel`                              |
+| Settings the user edits in EpsilonKit's Settings                                    | `contributes.settings` and `settings:own`                           | `references/manifest.md`                               |
 | Reacting to workspace or agent status changes                                       | `trusted-worker`; `main`, `contributes.events`, `*:read` capability | example `hello-epsilonkit`                             |
-| Changing or refusing terminal text, workspace creates or agent launches and prompts | `trusted-worker`; `main`, `contributes.hooks`                       | `--template hook`; `references/recipes.md`       |
-| A virtual machine environment recipe                                                | `declarative`; `contributes.vmRecipes`                              | hand-written; fields in `references/manifest.md` |
-| A status bar item (a worker can update it)                                          | `declarative`; `contributes.statusBarItems`                         | `references/recipes.md`                          |
-| An MCP server for agents EpsilonKit launches                                              | `declarative`; `contributes.mcpServers`                             | hand-written; fields in `references/manifest.md` |
+| Changing or refusing terminal text, workspace creates or agent launches and prompts | `trusted-worker`; `main`, `contributes.hooks`                       | `--template hook`; `references/recipes.md`             |
+| A virtual machine environment recipe                                                | `declarative`; `contributes.vmRecipes`                              | hand-written; fields in `references/manifest.md`       |
+| A status bar item (a worker can update it)                                          | `declarative`; `contributes.statusBarItems`                         | `references/recipes.md`                                |
+| An MCP server for agents EpsilonKit launches                                        | `declarative`; `contributes.mcpServers`                             | hand-written; fields in `references/manifest.md`       |
 
 Examples are in `examples/plugins/` of github.com/stablyai/epsilonkit. Sidebar cards, task sources,
 connections and skills are reserved and not buildable yet: say so instead of faking
@@ -133,5 +133,5 @@ need (`--references` lists them; `--full` if `--reference` is rejected).
 | Writing a components panel: components, props, atoms, `host`                         | `references/components.md` |
 | Calling the host from a worker, frame or panel; capabilities                         | `references/host-api.md`   |
 | Subscribing to worker, frame or panel events and their payloads                      | `references/events.md`     |
-| Writing or fixing `epsilonkit-plugin.json`, choosing `engines.orca`                        | `references/manifest.md`   |
-| Running any `eki plugin` command you have not used in this task                     | `references/cli.md`        |
+| Writing or fixing `epsilonkit-plugin.json`, choosing `engines.orca`                  | `references/manifest.md`   |
+| Running any `eki plugin` command you have not used in this task                      | `references/cli.md`        |

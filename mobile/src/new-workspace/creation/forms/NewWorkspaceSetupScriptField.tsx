@@ -43,7 +43,9 @@ export function NewWorkspaceSetupScriptField({
         <Text style={styles.setupLabel}>
           {t('components.newWorkspaceSetupScriptField.label', 'Setup script')}
         </Text>
-        {source === 'epsilonkit.yaml' ? <Text style={styles.setupSource}>epsilonkit.yaml</Text> : null}
+        {source === 'epsilonkit.yaml' ? (
+          <Text style={styles.setupSource}>epsilonkit.yaml</Text>
+        ) : null}
       </View>
       <ListGroup>
         {runPolicy === 'ask' ? (

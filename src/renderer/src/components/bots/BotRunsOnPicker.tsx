@@ -92,9 +92,13 @@ export function BotRunsOnPicker({
       ? botCreateDefaultUnavailableHint(hostChoice.defaultUnavailable, t)
       : null) ??
     (otherAccount
-      ? t('bots.new.computerAccountHint', 'Where the bot runs, signed in to EpsilonKit as {{account}}.', {
-          account: otherAccount
-        })
+      ? t(
+          'bots.new.computerAccountHint',
+          'Where the bot runs, signed in to EpsilonKit as {{account}}.',
+          {
+            account: otherAccount
+          }
+        )
       : null)
   const noAgents = model.state === 'settled' && choices.length === 0
   const computerRef = useRef<HTMLDivElement>(null)

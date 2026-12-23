@@ -110,7 +110,10 @@ export function nativeChatUsageLimitDockCut(
 /** The turn whose pure usage-limit notice the transcript still draws: the current turn, unless the
  *  dock's card already says it. A past turn's notice draws nowhere. */
 export function nativeChatTranscriptUsageLimitTurnItemId(
-  view: Pick<NativeChatEpsilonKitStopView, 'usageLimitCut' | 'usageLimitTurnItemId' | 'currentTurnItemId'>
+  view: Pick<
+    NativeChatEpsilonKitStopView,
+    'usageLimitCut' | 'usageLimitTurnItemId' | 'currentTurnItemId'
+  >
 ): string | null {
   const current = view.currentTurnItemId ?? null
   return current !== null && current !== nativeChatUsageLimitDockCut(view)?.turnItemId

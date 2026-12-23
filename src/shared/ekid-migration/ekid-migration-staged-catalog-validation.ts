@@ -7,9 +7,7 @@ import { isRecord } from './ekid-migration-manifest-fields'
 
 export const MAX_EKID_MIGRATION_STAGED_CATALOGS = 4
 
-export function normalizeEkidMigrationStagedCatalogs(
-  value: unknown
-): EkidMigrationStagedCatalog[] {
+export function normalizeEkidMigrationStagedCatalogs(value: unknown): EkidMigrationStagedCatalog[] {
   if (!Array.isArray(value)) {
     return []
   }

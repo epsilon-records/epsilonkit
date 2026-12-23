@@ -17,7 +17,10 @@ const DIVIDER_STRONG_MIX = 40
 /** Divider line colors for the pane root: the setting at rest, a stronger step on hover and drag. */
 export function terminalDividerColors(
   appearance: Pick<EffectiveTerminalAppearance, 'dividerColor' | 'mode' | 'forcedColors'> | null
-): Record<'--epsilonkit-terminal-divider-color' | '--epsilonkit-terminal-divider-color-strong', string> {
+): Record<
+  '--epsilonkit-terminal-divider-color' | '--epsilonkit-terminal-divider-color-strong',
+  string
+> {
   // Why: forced colors need a system color in every state; a configured color can match the OS canvas.
   if (appearance?.forcedColors) {
     return {

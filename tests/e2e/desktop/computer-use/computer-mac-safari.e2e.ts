@@ -10,7 +10,11 @@ import {
   findRoleIndex,
   type SafariDraftFixture
 } from './computer-driver'
-import { ensureEpsilonKitRuntimeLaunched, parseJsonOutput, runEpsilonKitCli } from './computer-cli-driver'
+import {
+  ensureEpsilonKitRuntimeLaunched,
+  parseJsonOutput,
+  runEpsilonKitCli
+} from './computer-cli-driver'
 
 const isMac = process.platform === 'darwin'
 const e2eOptIn = process.env.ORCA_COMPUTER_E2E === '1'
@@ -212,7 +216,8 @@ describe.skipIf(!isMac || !e2eOptIn)('computer-use macOS e2e (Safari web app)', 
 
 async function safariFixtureWindowTargetArgs(title: string): Promise<string[]> {
   const windows = parseJsonOutput<{ result: ComputerListWindowsResult }>(
-    (await runEpsilonKitCli(['computer', 'list-windows', '--app', 'com.apple.Safari', '--json'])).stdout
+    (await runEpsilonKitCli(['computer', 'list-windows', '--app', 'com.apple.Safari', '--json']))
+      .stdout
   ).result.windows
   const target = windows.find((window) => window.title.includes(title))
   expect(target).toBeTruthy()

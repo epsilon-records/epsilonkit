@@ -275,7 +275,9 @@ export async function prepareScopeScan(
       source.layout,
       {
         rootDirs: args.discoveries
-          .filter((discovery) => discovery.agent === source.layout.agent && !discovery.epsilonkitJournal)
+          .filter(
+            (discovery) => discovery.agent === source.layout.agent && !discovery.epsilonkitJournal
+          )
           .map((discovery) => discovery.rootDir),
         scopePaths,
         limit: args.limit,

@@ -64,7 +64,11 @@ export function subscribeOrchestrationWorkerApprovals(
           ? [
               ...new Set([party, formatEpsilonKitSessionAddress(epsilonkitSessionId)]),
               ...db
-                .runsBoundToCoordinator({ epsilonkitSessionId, paneKey: null, terminalHandle: null })
+                .runsBoundToCoordinator({
+                  epsilonkitSessionId,
+                  paneKey: null,
+                  terminalHandle: null
+                })
                 .map((run) => `run:${run.id}`)
             ]
           : []

@@ -15,10 +15,7 @@ import {
 } from '../../ssh/remote-exec/remote-exec-command'
 import { joinRemotePath, type RemoteHostPlatform } from '../../ssh/remote-host/ssh-remote-platform'
 import type { EkidHostTransport } from './ekid-host-transport'
-import {
-  executablePermissionsCommand,
-  verifyLocalInstallArtifacts
-} from './ekid-install-artifacts'
+import { executablePermissionsCommand, verifyLocalInstallArtifacts } from './ekid-install-artifacts'
 import {
   EkidInstallHolderLostError,
   EkidInstallTakenOverError,

@@ -197,7 +197,9 @@ export type BrowserApi = {
   onPaneFocus: (
     callback: (data: { worktreeId: string | null; browserPageId: string }) => void
   ) => () => void
-  onOpenLinkInEpsilonKitTab: (callback: (event: BrowserOpenLinkInEpsilonKitTabEvent) => void) => () => void
+  onOpenLinkInEpsilonKitTab: (
+    callback: (event: BrowserOpenLinkInEpsilonKitTabEvent) => void
+  ) => () => void
   cancelDownload: (args: { downloadId: string }) => Promise<boolean>
   /** Copies a download a paired server saved into this computer's Downloads; `canceled` only if Cancel stopped it, rejects on failure. */
   copyServerDownload: CopyBrowserServerDownload

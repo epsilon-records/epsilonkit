@@ -45,9 +45,7 @@ async function readLinux(
 }
 
 /** Linux start ticks and boot id never drift; elsewhere the start time is all there is. Null when neither can be read. */
-export async function readEkidCandidateProcess(
-  pid: number
-): Promise<EkidCandidateProcess | null> {
+export async function readEkidCandidateProcess(pid: number): Promise<EkidCandidateProcess | null> {
   if (process.platform !== 'linux') {
     const startedAtMs = await readMacosProcessStartedAtMs(pid)
     return startedAtMs === null ? null : { pid, startedAtMs }

@@ -121,8 +121,8 @@ export function NativeChatMcpTray({
   const hostName = useSettingsHostLabel(host)
   const [signingIn, setSigningIn] = useState<McpSignInServer | null>(null)
   const signInWithEpsilonKit = useCallback((server: AgentSessionMcpServer) => {
-    if (server.orca?.url) {
-      setSigningIn({ id: server.orca.id, name: server.name, detail: server.orca.url })
+    if (server.epsilonkit?.url) {
+      setSigningIn({ id: server.epsilonkit.id, name: server.name, detail: server.epsilonkit.url })
     }
   }, [])
   return (
@@ -393,7 +393,9 @@ function McpTrayList({
                   server={server}
                   runtime={runtime}
                   hostName={hostName}
-                  {...(signInWithEpsilonKit && server.orca?.signsIn && server.orca.url !== null
+                  {...(signInWithEpsilonKit &&
+                  server.epsilonkit?.signsIn &&
+                  server.epsilonkit.url !== null
                     ? { signInWithEpsilonKit: () => signInWithEpsilonKit(server) }
                     : {})}
                   signIn={state.signIn?.server === server.name ? state.signIn : null}

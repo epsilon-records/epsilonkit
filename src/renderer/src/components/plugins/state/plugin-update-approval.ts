@@ -32,7 +32,7 @@ export function requiredNewerEpsilonKit(
   preview: PluginMarketplaceHostInstallPreview,
   epsilonkitVersion: string | null | undefined
 ): string | null {
-  const range = preview.manifest.engines?.orca
+  const range = preview.manifest.engines?.epsilonkit
   if (!range || !epsilonkitVersion || satisfiesEpsilonKitEngineRange(epsilonkitVersion, range)) {
     return null
   }

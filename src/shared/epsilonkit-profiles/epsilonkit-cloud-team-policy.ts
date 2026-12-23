@@ -4,7 +4,10 @@ import type { EpsilonKitProfileAuthStatus } from './epsilonkit-profiles'
 
 import type { EpsilonKitCloudTeamPolicy } from './epsilonkit-cloud-team-policy-schema'
 
-export type { RequiredPluginRule, EpsilonKitCloudTeamPolicy } from './epsilonkit-cloud-team-policy-schema'
+export type {
+  RequiredPluginRule,
+  EpsilonKitCloudTeamPolicy
+} from './epsilonkit-cloud-team-policy-schema'
 
 export const ORCA_CLOUD_TEAM_SETTINGS = 'team_settings'
 export const ORCA_CLOUD_DESKTOP_REPORTING = 'desktop.deviceReporting'

@@ -16,6 +16,8 @@ describe("a session's caller flags", () => {
 
   it('still refuses any other caller name, and the wake name on other commands', () => {
     expect(refuse('send', 'term_other')).toThrow(/would act as a different caller/)
-    expect(refuse('run-create', 'epsilonkit:background-tasks')).toThrow(/would act as a different caller/)
+    expect(refuse('run-create', 'epsilonkit:background-tasks')).toThrow(
+      /would act as a different caller/
+    )
   })
 })

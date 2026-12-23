@@ -54,8 +54,8 @@ EpsilonKit returns a clear message when the SDK is missing
 Use `--json` for agent-driven calls. Unqualified commands target the worktree's active
 device.
 
-| Goal                 | Command                                                                         | Constraint                                                                                                                |
-| -------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Goal                 | Command                                                                        | Constraint                                                                                                                |
+| -------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
 | List devices + AVDs  | `eki emulator devices --json`                                                  | Every backend's devices with a platform column, booted and shutdown.                                                      |
 | Attach / make active | `eki emulator attach <avd-name-or-serial> --json`                              | Given an AVD name, boots it first. Makes the device active for the worktree.                                              |
 | Single tap           | `eki emulator tap <x> <y> --json`                                              | Normalized 0..1 coordinates.                                                                                              |

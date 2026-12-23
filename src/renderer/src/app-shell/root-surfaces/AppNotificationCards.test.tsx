@@ -181,7 +181,9 @@ describe('AppNotificationCards AgentCliUpdateCard', () => {
       'Updating 1 of 1 CLI'
     )
     // Acting on Update persists the offered keys immediately so other windows clear stale offers.
-    const saved = JSON.parse(window.localStorage.getItem('epsilonkit.agentCliUpdateCard.v1') ?? 'null')
+    const saved = JSON.parse(
+      window.localStorage.getItem('epsilonkit.agentCliUpdateCard.v1') ?? 'null'
+    )
     expect(saved?.seen).toEqual(['\ncodex\n0.115.0'])
     expect(screen.getByRole('button', { name: 'Close' })).toBeTruthy()
 

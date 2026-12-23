@@ -4,7 +4,10 @@ import { getRuntimeDesktopSurface } from '../../runtime/construction/runtime-des
 import { evaluateManagedAuthGate } from '../../../shared/epsilonkit-profiles/epsilonkit-managed-auth-gate'
 import type { ActiveEpsilonKitProfileState } from '../profile-index-store'
 import { getManagedPolicyState } from '../managed-policy/managed-policy-state'
-import { getEpsilonKitCloudAuthConfig, isEpsilonKitCloudDevAuthEnabled } from './profile-cloud-auth-config'
+import {
+  getEpsilonKitCloudAuthConfig,
+  isEpsilonKitCloudDevAuthEnabled
+} from './profile-cloud-auth-config'
 import { readCloudSession } from '../cloud-session/profile-cloud-session-owner'
 import { sessionBelongsToProfile } from '../cloud-session/profile-cloud-session-identity'
 

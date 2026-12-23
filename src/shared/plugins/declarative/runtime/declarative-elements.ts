@@ -24,7 +24,11 @@ export function isEpsilonKitElement(value: unknown): value is EpsilonKitElement 
   )
 }
 
-function createElement(type: EpsilonKitElementType, props: EpsilonKitProps, key: unknown): EpsilonKitElement {
+function createElement(
+  type: EpsilonKitElementType,
+  props: EpsilonKitProps,
+  key: unknown
+): EpsilonKitElement {
   return Object.freeze({
     $$typeof: ORCA_ELEMENT,
     type,
@@ -34,7 +38,11 @@ function createElement(type: EpsilonKitElementType, props: EpsilonKitProps, key:
 }
 
 /** Automatic runtime (`jsx`/`jsxs`/`jsxDEV`): children arrive inside `props`. */
-export function jsx(type: EpsilonKitElementType, props: EpsilonKitProps | null, key?: unknown): EpsilonKitElement {
+export function jsx(
+  type: EpsilonKitElementType,
+  props: EpsilonKitProps | null,
+  key?: unknown
+): EpsilonKitElement {
   const { key: propKey, ...rest } = props ?? {}
   return createElement(type, rest, key ?? propKey)
 }

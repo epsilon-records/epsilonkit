@@ -28,7 +28,11 @@ describe('a hook server started with its ingress held', () => {
   it('gives a live agent nowhere to report until it is opened, then takes the same hook', async () => {
     const taken = vi.fn()
     server.subscribeEnrichedStatus(taken)
-    await server.start({ env: 'production', userDataPath: join(root, 'epsilonkit'), holdIngress: true })
+    await server.start({
+      env: 'production',
+      userDataPath: join(root, 'epsilonkit'),
+      holdIngress: true
+    })
 
     // No port and no endpoint file: a running agent's hook has no address to reach.
     expect(server.buildPtyEnv().ORCA_AGENT_HOOK_PORT).toBeUndefined()
@@ -53,7 +57,11 @@ describe('a hook server started with its ingress held', () => {
     const record = `${JSON.stringify({ paneKey: 'tab:queued', source: 'codex', receivedAt: Date.now(), payload: { state: 'done' } })}\n`
     writeFileSync(queued, record)
 
-    await server.start({ env: 'production', userDataPath: join(root, 'epsilonkit'), holdIngress: true })
+    await server.start({
+      env: 'production',
+      userDataPath: join(root, 'epsilonkit'),
+      holdIngress: true
+    })
     expect(dirname(server.endpointFilePath ?? '')).toBe(dirname(spool))
     // A held server that is then stopped must leave the queue for the build that serves next, whatever reads its state.
     await server.readRestoredAgentStatus('tab:queued')
@@ -85,7 +93,11 @@ describe('a hook server started with its ingress held', () => {
 
   it('never binds after a stop that arrived while it was held', async () => {
     const listen = vi.spyOn(Server.prototype, 'listen')
-    await server.start({ env: 'production', userDataPath: join(root, 'epsilonkit'), holdIngress: true })
+    await server.start({
+      env: 'production',
+      userDataPath: join(root, 'epsilonkit'),
+      holdIngress: true
+    })
     // Enabling status hooks must not start listener-bound work on a held server either.
     server.setStatusHooksEnabled(true)
     server.stop()

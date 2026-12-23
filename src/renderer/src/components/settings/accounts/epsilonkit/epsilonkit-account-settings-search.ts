@@ -10,11 +10,23 @@ export const getEpsilonKitAccountSettingsSearchEntries = createLocalizedCatalog(
       'Sign in or out of the account used by Artifacts and EpsilonKit Relay.'
     ),
     keywords: [
-      ...translateSearchKeyword('auto.components.settings.epsilonkitAccount.keywordAccount', 'account'),
+      ...translateSearchKeyword(
+        'auto.components.settings.epsilonkitAccount.keywordAccount',
+        'account'
+      ),
       ...translateSearchKeyword('auto.components.settings.epsilonkitAccount.keywordLogin', 'login'),
-      ...translateSearchKeyword('auto.components.settings.epsilonkitAccount.keywordLogout', 'logout'),
-      ...translateSearchKeyword('auto.components.settings.epsilonkitAccount.keywordSignIn', 'sign in'),
-      ...translateSearchKeyword('auto.components.settings.epsilonkitAccount.keywordSignOut', 'sign out'),
+      ...translateSearchKeyword(
+        'auto.components.settings.epsilonkitAccount.keywordLogout',
+        'logout'
+      ),
+      ...translateSearchKeyword(
+        'auto.components.settings.epsilonkitAccount.keywordSignIn',
+        'sign in'
+      ),
+      ...translateSearchKeyword(
+        'auto.components.settings.epsilonkitAccount.keywordSignOut',
+        'sign out'
+      ),
       ...translateSearchKeyword('auto.components.settings.epsilonkitAccount.keywordRelay', 'relay'),
       ...translateSearchKeyword('auto.components.settings.epsilonkitAccount.keywordCloud', 'cloud')
     ]

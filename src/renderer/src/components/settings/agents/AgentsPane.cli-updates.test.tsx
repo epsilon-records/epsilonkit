@@ -189,7 +189,9 @@ describe('desktop machine consent', () => {
     const { result } = renderHook(() => useConsentFleet(local))
     await advance()
     expect(result.current.current?.consent?.policy).toBe('pending')
-    act(() => useAppStore.setState({ epsilonkitProfileAuthStatus: initial.epsilonkitProfileAuthStatus }))
+    act(() =>
+      useAppStore.setState({ epsilonkitProfileAuthStatus: initial.epsilonkitProfileAuthStatus })
+    )
     await advance()
     expect(result.current.current?.consent?.policy).toBe('member')
     expect(call).toHaveBeenCalledTimes(2)

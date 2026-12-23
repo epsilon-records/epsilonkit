@@ -51,7 +51,9 @@ describe('nativeChatTurnReplyPreviews', () => {
         { role: 'assistant', blocks: [{ type: 'text', text: 'P99 dropped by 40%.' }] },
         {
           role: 'assistant',
-          blocks: [{ type: 'text', text: '::epsilonkit-visual{file="latency.html" title="Latency"}' }]
+          blocks: [
+            { type: 'text', text: '::epsilonkit-visual{file="latency.html" title="Latency"}' }
+          ]
         },
         {
           role: 'assistant',

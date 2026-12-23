@@ -36,7 +36,10 @@ export function showHookSkippedWarningToast(args: {
 
 export function showEpsilonKitYamlReviewInspectionError(): void {
   toast.error(
-    translate('worktree.archiveTrust.inspectionFailed', "Couldn't load epsilonkit.yaml for approval."),
+    translate(
+      'worktree.archiveTrust.inspectionFailed',
+      "Couldn't load epsilonkit.yaml for approval."
+    ),
     {
       description: translate(
         'worktree.archiveTrust.inspectionFailedDescription',

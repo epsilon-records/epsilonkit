@@ -182,7 +182,10 @@ export function TerminalWindowsAdministratorSection(): React.JSX.Element {
           )}
           {restartError ? (
             <DialogError onRetry={() => void restartAsAdministrator()}>
-              {t('settings.terminal.windows.epsilonkitCouldNotRestart', 'EpsilonKit couldn’t restart.')}
+              {t(
+                'settings.terminal.windows.epsilonkitCouldNotRestart',
+                'EpsilonKit couldn’t restart.'
+              )}
             </DialogError>
           ) : null}
           <DialogFooter

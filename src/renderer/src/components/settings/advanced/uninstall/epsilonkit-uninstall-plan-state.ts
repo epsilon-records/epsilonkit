@@ -13,9 +13,9 @@ export function isEpsilonKitUninstallProblem(state: EpsilonKitUninstallEntryStat
 }
 
 export function countEpsilonKitUninstallProblems(plan: EpsilonKitUninstallPlan): number {
-  return ORCA_UNINSTALL_STEPS.flatMap((step) => getEpsilonKitUninstallStepStates(plan, step)).filter(
-    isEpsilonKitUninstallProblem
-  ).length
+  return ORCA_UNINSTALL_STEPS.flatMap((step) =>
+    getEpsilonKitUninstallStepStates(plan, step)
+  ).filter(isEpsilonKitUninstallProblem).length
 }
 
 /** Kept for a reason that can still clear (an agent that failed), not because another EpsilonKit build uses it. */
@@ -23,9 +23,9 @@ export function countEpsilonKitUninstallPendingKept(plan: EpsilonKitUninstallPla
   if (plan.otherEpsilonKitBuildName) {
     return 0
   }
-  return ORCA_UNINSTALL_STEPS.flatMap((step) => getEpsilonKitUninstallStepStates(plan, step)).filter(
-    (state) => state === 'kept-shared'
-  ).length
+  return ORCA_UNINSTALL_STEPS.flatMap((step) =>
+    getEpsilonKitUninstallStepStates(plan, step)
+  ).filter((state) => state === 'kept-shared').length
 }
 
 // An entry the step ran on but the returned plan no longer lists is gone from disk.

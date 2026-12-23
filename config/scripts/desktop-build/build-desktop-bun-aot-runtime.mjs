@@ -37,9 +37,8 @@ function argValue(flag) {
 }
 
 const bunExecutable = process.env.EKID_BUN_EXECUTABLE || 'bun'
-const outDir = resolve(
-  argValue('--out-dir') ?? argValue('--out') ?? join(ROOT, 'out', 'desktop-bun-aot')
-)
+const outFlag = argValue('--out-dir') ?? argValue('--out')
+const outDir = resolve(outFlag ?? join(ROOT, 'out', 'desktop-bun-aot'))
 const shouldSmoke = argv.includes('--smoke')
 const disableTrim = argv.includes('--no-trim')
 const keepFunctionSource = argv.includes('--keep-function-source')
@@ -100,10 +99,7 @@ if (!recordOrder) {
 }
 
 // Stage in a separate temp dir when --smoke or --record-order is enabled so outDir has zero assets until validated.
-const stageDir =
-  shouldSmoke || recordOrder
-    ? mkdtempSync(join(tmpdir(), 'epsilonkit-desktop-bun-aot-stage-'))
-    : null
+const stageDir = shouldSmoke || recordOrder ? mkdtempSync(join(tmpdir(), 'eki-aot-')) : null
 const buildBinPath = stageDir ? join(stageDir, binaryFileName) : runtimeBinPath
 
 const externalModules = ['electron', 'node-pty', '@parcel/watcher', 'fsevents', 'cpu-features']

@@ -10,8 +10,8 @@ A Remote EpsilonKit Server lets one computer do the work while another computer 
 The easiest setup is the EpsilonKit desktop app on both computers, connected through [Tailscale](https://tailscale.com/). You do not need to run `eki serve` for this path.
 
 <Callout title="Beta">
-  Remote EpsilonKit Servers are beta. Keep the server and client on a private network path you control,
-  such as the same Tailscale tailnet or LAN.
+  Remote EpsilonKit Servers are beta. Keep the server and client on a private network path you
+  control, such as the same Tailscale tailnet or LAN.
 </Callout>
 
 ## What runs where
@@ -82,8 +82,8 @@ If the Tailscale address is missing, confirm Tailscale is connected and click th
 />
 
 <Callout title="Keep the access link private">
-  The pairing URL grants access to this EpsilonKit runtime. Treat it like a password and send it only to
-  the client you intend to pair.
+  The pairing URL grants access to this EpsilonKit runtime. Treat it like a password and send it
+  only to the client you intend to pair.
 </Callout>
 
 ### 2. Add the server on your laptop
@@ -140,9 +140,9 @@ Install EpsilonKit and its bundled CLI on the server, then run:
 
 <Callout title="On Linux, start it with eki serve">
   The Linux CLI is named `epsilonkit-ide`, because GNOME EpsilonKit's screen reader already owns
-  `/usr/bin/eki`. A packaged `eki serve` does write a bare `epsilonkit` into `~/.local/bin`, but only
-  while it is starting, so that shim can never be the command that starts the server. Read `epsilonkit
-  serve` as `eki serve` throughout this page when the host is Linux. See [Install →
+  `/usr/bin/eki`. A packaged `eki serve` does write a bare `epsilonkit` into `~/.local/bin`, but
+  only while it is starting, so that shim can never be the command that starts the server. Read
+  `epsilonkit serve` as `eki serve` throughout this page when the host is Linux. See [Install →
   Linux](/docs/install#linux).
 </Callout>
 
@@ -313,7 +313,7 @@ ORCA_SERVE_RUNTIME=ekid eki serve --pairing-address 100.64.1.20
 
 ## Desktop app or `eki serve`?
 
-|               | Desktop app on the server             | `eki serve`                                       |
+|               | Desktop app on the server             | `eki serve`                                        |
 | ------------- | ------------------------------------- | -------------------------------------------------- |
 | Best for      | An old laptop, Mac mini, or desktop   | A headless Linux box, VM, or managed service       |
 | Setup         | Settings and buttons                  | Terminal command and service configuration         |

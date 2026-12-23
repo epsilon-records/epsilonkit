@@ -52,7 +52,10 @@ it('finds host calls in modules relative to the manifest entry directory', async
     join(rootDir, 'panels', 'main %.tsx'),
     "import './helper.js'\nimport '../../ignored.js'"
   )
-  await writeFile(join(rootDir, 'panels', 'helper.js'), "epsilonkit.host.call('workspace.missingHelper')")
+  await writeFile(
+    join(rootDir, 'panels', 'helper.js'),
+    "epsilonkit.host.call('workspace.missingHelper')"
+  )
   await writeFile(join(rootDir, 'ignored.js'), "epsilonkit.host.call('workspace.missingIgnored')")
 
   const { errors } = await validatePluginHostCalls(rootDir, manifest)

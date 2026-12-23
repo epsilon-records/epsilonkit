@@ -124,7 +124,9 @@ export abstract class EpsilonKitRuntimeWithIncrementalWindowGraph extends Epsilo
     rendererGraph: Graph | RuntimeRendererSyncWindowGraph
     graphDelta: ComposedGraphDelta | null
     trackedMainOwned: ReadonlySet<string> | null
-    rendererGeneration: ReturnType<EpsilonKitRuntimeWithIncrementalWindowGraph['admitWindowPublisher']>
+    rendererGeneration: ReturnType<
+      EpsilonKitRuntimeWithIncrementalWindowGraph['admitWindowPublisher']
+    >
     scopedTitleAuthority: ReturnType<
       EpsilonKitRuntimeWithIncrementalWindowGraph['beginScopedSessionTitleAuthority']
     >

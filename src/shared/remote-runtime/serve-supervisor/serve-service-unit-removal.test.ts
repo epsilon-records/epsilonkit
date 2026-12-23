@@ -79,7 +79,9 @@ describe.skipIf(process.platform !== 'linux')('serve service unit discovery', ()
         run: async () => ({ code: 0, out: managerReply(nested) })
       })
 
-      expect(units.map((unit) => unit.unitPath)).toEqual([join(fallback, 'epsilonkit-serve.service')])
+      expect(units.map((unit) => unit.unitPath)).toEqual([
+        join(fallback, 'epsilonkit-serve.service')
+      ])
     } finally {
       rmSync(root, { recursive: true, force: true })
     }
@@ -99,7 +101,9 @@ describe.skipIf(process.platform !== 'linux')('serve service unit discovery', ()
         run: async () => ({ code: 0, out: managerReply(runtimeDir) })
       })
 
-      expect(units.map((unit) => unit.unitPath)).toEqual([join(fallback, 'epsilonkit-serve.service')])
+      expect(units.map((unit) => unit.unitPath)).toEqual([
+        join(fallback, 'epsilonkit-serve.service')
+      ])
     } finally {
       rmSync(root, { recursive: true, force: true })
     }

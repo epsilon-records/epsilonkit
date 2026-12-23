@@ -55,11 +55,15 @@ const assistantMsg = (
 it('recognizes and strips well-delimited EpsilonKit context prefixes on imported Antigravity user rows while failing closed on edits and unbounded updates', () => {
   const stacked = [...STACKED, CONT].join('\n\n')
   expect(isAntigravityEpsilonKitContextPrefix(`${stacked}Ship now`, stacked.length)).toBe(true)
-  expect(isAntigravityEpsilonKitContextPrefix(`${CONT}\n\n${CONT}Ship`, CONT.length * 2 + 2)).toBe(true)
+  expect(isAntigravityEpsilonKitContextPrefix(`${CONT}\n\n${CONT}Ship`, CONT.length * 2 + 2)).toBe(
+    true
+  )
   expect(
     isAntigravityEpsilonKitContextPrefix(`${CONT}\n\nCancel.\n\n${CONT}Ship`, CONT.length * 2 + 11)
   ).toBe(false)
-  expect(isAntigravityEpsilonKitContextPrefix(`${LIVE_WORK}>Ship`, LIVE_WORK.length + 1)).toBe(false)
+  expect(isAntigravityEpsilonKitContextPrefix(`${LIVE_WORK}>Ship`, LIVE_WORK.length + 1)).toBe(
+    false
+  )
   expect(isAntigravityEpsilonKitContextPrefix('[EpsilonKit: ]Ship', 8)).toBe(false)
 
   const item = msg(`${stacked.replaceAll('\n', '\r\n')}\r\n\r\nShip now`)
@@ -317,9 +321,11 @@ it('unwraps echoed Antigravity background-task notices across surfaces while pre
       `${fencedCloseOnly}\n\`\`\``,
       `${fencedCloseOnly}\n\`\`\`ts\nstill streaming`
     ].map((t) => assistantMsg(t)),
-    ...[{ itemId: 'epsilonkit:client-1' }, { itemId: 'claude:sess-1:msg-1' }, { agentId: 'child-1' }].map(
-      (o) => assistantMsg(taskNotice, o)
-    ),
+    ...[
+      { itemId: 'epsilonkit:client-1' },
+      { itemId: 'claude:sess-1:msg-1' },
+      { agentId: 'child-1' }
+    ].map((o) => assistantMsg(taskNotice, o)),
     assistantMsg(taskNotice, undefined, {
       blocks: [{ type: 'text', text: taskNotice, presentation: 'notice' }]
     }),

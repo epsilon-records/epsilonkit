@@ -11,8 +11,10 @@ export const e2eDisableRemoteTerminalStallRecovery =
   rendererE2EQuery?.get('epsilonkitE2EDisableRemoteTerminalStallRecovery') === '1'
 const rendererFallbackE2EConfig = createE2EConfig({
   exposeStore: rendererE2EExposeStore,
-  terminalParkingDelayMs: Number(rendererE2EQuery?.get('epsilonkitE2ETerminalParkingDelayMs')) || null,
-  terminalRetentionLimit: Number(rendererE2EQuery?.get('epsilonkitE2ETerminalRetentionLimit')) || null
+  terminalParkingDelayMs:
+    Number(rendererE2EQuery?.get('epsilonkitE2ETerminalParkingDelayMs')) || null,
+  terminalRetentionLimit:
+    Number(rendererE2EQuery?.get('epsilonkitE2ETerminalRetentionLimit')) || null
 })
 
 // Consume preload’s bridged startup contract rather than renderer env variables.

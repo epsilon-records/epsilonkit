@@ -211,7 +211,10 @@ describe('agent hook server main-path trim', () => {
 
   it('routes only live working events through the cached first-work rename handler', async () => {
     let settingsReads = 0
-    await agentHookServer.start({ env: 'production', userDataPath: join(root, 'epsilonkit-singleton') })
+    await agentHookServer.start({
+      env: 'production',
+      userDataPath: join(root, 'epsilonkit-singleton')
+    })
     const uninstall = installFirstWorkRenameHookSubscription(
       stubFirstWorkDeps(() => {
         settingsReads += 1

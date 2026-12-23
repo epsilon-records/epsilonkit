@@ -107,11 +107,7 @@ export function planWslMoveRetainedMarks(input: {
     }
   }
   const plan: WslMoveRetainedMarkPlan = { marks: [], changed: [] }
-  const visit = (
-    ref: WslMoveRowRef,
-    row: IdentityRow,
-    current: EkidRetainedMarker | undefined
-  ) => {
+  const visit = (ref: WslMoveRowRef, row: IdentityRow, current: EkidRetainedMarker | undefined) => {
     const owner = owners.get(wslMoveRowKey(ref))
     if (!owner) {
       // A dropped move ("Use on this computer again"), or one that never took this row.

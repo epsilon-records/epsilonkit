@@ -17,7 +17,10 @@ import { publishSystemResume, publishSystemSuspend } from '../../power/system-po
 import { renewRelayAuthorization } from '../../runtime/mobile-cloud-relay/session-lifecycle/relay-renewal-origin'
 import { RelaySessionBroker } from '../../runtime/mobile-cloud-relay/session-lifecycle/relay-session-broker'
 import type { MobileSocketWiring } from '../../runtime/rpc/mobile/mobile-socket-wiring'
-import { EpsilonKitCloudRequestError, refreshEpsilonKitCloudSession } from '../cloud-auth/profile-cloud-client'
+import {
+  EpsilonKitCloudRequestError,
+  refreshEpsilonKitCloudSession
+} from '../cloud-auth/profile-cloud-client'
 import {
   getEpsilonKitCloudAuthConfig,
   type EpsilonKitCloudAuthConfig

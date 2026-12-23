@@ -34,7 +34,8 @@ export const epsilonkitProfilesApi = {
   switchProfile: (args) =>
     prepareAndInvokeAppRestart(
       window,
-      (): Promise<SwitchEpsilonKitProfileResult> => ipcRenderer.invoke('epsilonkitProfiles:switch', args),
+      (): Promise<SwitchEpsilonKitProfileResult> =>
+        ipcRenderer.invoke('epsilonkitProfiles:switch', args),
       awaitBeforeUnloadCheckpoint,
       (result) => result.status !== 'already-active'
     ),
@@ -64,5 +65,6 @@ export const epsilonkitProfilesApi = {
   selectOrg: (args) => ipcRenderer.invoke('epsilonkitProfiles:selectOrg', args),
   openCloudConsole: (args) => ipcRenderer.invoke('epsilonkitProfiles:openCloudConsole', args),
   accountDeletionPreview: () => ipcRenderer.invoke('epsilonkitProfiles:accountDeletionPreview'),
-  accountDeletionStart: (args) => ipcRenderer.invoke('epsilonkitProfiles:accountDeletionStart', args)
+  accountDeletionStart: (args) =>
+    ipcRenderer.invoke('epsilonkitProfiles:accountDeletionStart', args)
 } satisfies PreloadApi['epsilonkitProfiles']

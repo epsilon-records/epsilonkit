@@ -14,8 +14,15 @@ import {
   readManagedServerUpdate,
   settleManagedServerUpdate
 } from './host-managed-server-update'
-import { forgetHostEpsilonKitUpdates, readHostEpsilonKitUpdate, settleHostEpsilonKitUpdate } from './host-epsilonkit-update'
-import { hostEpsilonKitUpdateKey, hostEpsilonKitUpdateKeyOwnedBy } from './host-epsilonkit-update-transport'
+import {
+  forgetHostEpsilonKitUpdates,
+  readHostEpsilonKitUpdate,
+  settleHostEpsilonKitUpdate
+} from './host-epsilonkit-update'
+import {
+  hostEpsilonKitUpdateKey,
+  hostEpsilonKitUpdateKeyOwnedBy
+} from './host-epsilonkit-update-transport'
 
 /** The computer forwards a server's `updater.*` to it: one too old to would refuse them. */
 export const relaysServerUpdates = (

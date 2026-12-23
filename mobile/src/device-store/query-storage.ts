@@ -86,7 +86,9 @@ function encodeForStore(query: PersistedQuery): string | null {
   }
 }
 
-export function createEpsilonKitQueryStorage(backend: EpsilonKitQueryStoreBackend): EpsilonKitQueryStorage {
+export function createEpsilonKitQueryStorage(
+  backend: EpsilonKitQueryStoreBackend
+): EpsilonKitQueryStorage {
   // Latest record per key since the last flush; null removes the row.
   const pending = new Map<string, PersistedQuery | null>()
   const written = new Map<string, WrittenRecord>()

@@ -22,7 +22,10 @@ it('keeps the parts a whole-settings write names, and follows an older client’
     deleteChatHistoryWithWorkspace: false
   })
   expect(
-    chatHistoryDeletionUpdates(epsilonkitOnly, { ...epsilonkitOnly, deleteChatHistoryWithWorkspace: true })
+    chatHistoryDeletionUpdates(epsilonkitOnly, {
+      ...epsilonkitOnly,
+      deleteChatHistoryWithWorkspace: true
+    })
   ).toEqual(both)
   // One part changes alone; the combined switch mirrors "both on".
   expect(chatHistoryDeletionUpdates(both, { deleteAgentTranscriptsWithWorkspace: false })).toEqual(

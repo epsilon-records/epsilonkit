@@ -75,15 +75,23 @@ export async function resolveHostPluginFolder(path: string): Promise<string> {
       'invalid_argument',
       `${path} is not an absolute path on the EpsilonKit host.`,
       {
-        nextSteps: ['Pass the plugin folder as an absolute path on the machine that runs EpsilonKit.']
+        nextSteps: [
+          'Pass the plugin folder as an absolute path on the machine that runs EpsilonKit.'
+        ]
       }
     )
   }
   const real = await realpath(path).catch(() => null)
   if (!real || !(await stat(real)).isDirectory()) {
-    throw new PluginCliError('invalid_argument', `${path} is not a folder on the EpsilonKit host.`, {
-      nextSteps: ['Check the path; development folders must be on the machine that runs EpsilonKit.']
-    })
+    throw new PluginCliError(
+      'invalid_argument',
+      `${path} is not a folder on the EpsilonKit host.`,
+      {
+        nextSteps: [
+          'Check the path; development folders must be on the machine that runs EpsilonKit.'
+        ]
+      }
+    )
   }
   return real
 }

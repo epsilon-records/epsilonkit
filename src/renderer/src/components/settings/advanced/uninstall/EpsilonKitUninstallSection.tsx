@@ -10,11 +10,18 @@ import {
   countEpsilonKitUninstallProblems
 } from './epsilonkit-uninstall-plan-state'
 import { EpsilonKitUninstallFooter } from './EpsilonKitUninstallFooter'
-import { describeEpsilonKitUninstallHookTargets, EpsilonKitUninstallRows } from './EpsilonKitUninstallRows'
+import {
+  describeEpsilonKitUninstallHookTargets,
+  EpsilonKitUninstallRows
+} from './EpsilonKitUninstallRows'
 import { useEpsilonKitUninstall, type EpsilonKitUninstallModel } from './use-epsilonkit-uninstall'
 
 // Parts are joined by Intl.ListFormat, so each one is a lowercase fragment.
-function describePlanParts(plan: EpsilonKitUninstallPlan, t: Translate, intlLocale: string): string {
+function describePlanParts(
+  plan: EpsilonKitUninstallPlan,
+  t: Translate,
+  intlLocale: string
+): string {
   const parts: string[] = []
   const hookTargets = describeEpsilonKitUninstallHookTargets(plan, t, intlLocale)
   if (hookTargets) {
@@ -101,7 +108,11 @@ function EpsilonKitUninstallSummary({
 }
 
 /** The disclosure is the confirmation: expanding it lists every part before Uninstall is reachable. */
-export function EpsilonKitUninstallPanel({ model }: { model: EpsilonKitUninstallModel }): React.JSX.Element {
+export function EpsilonKitUninstallPanel({
+  model
+}: {
+  model: EpsilonKitUninstallModel
+}): React.JSX.Element {
   const t = useTranslate()
   return (
     <SettingsGroupDisclosure

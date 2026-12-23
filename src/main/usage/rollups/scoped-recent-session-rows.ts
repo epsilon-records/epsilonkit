@@ -33,7 +33,10 @@ function getScopedSessionPrimaryModel(
   return 'Mixed models'
 }
 
-export function buildScopedUsageSessionRow(session: ScopedRecentSession, scope: 'epsilonkit' | 'all') {
+export function buildScopedUsageSessionRow(
+  session: ScopedRecentSession,
+  scope: 'epsilonkit' | 'all'
+) {
   const scopedLocations =
     scope === 'all'
       ? session.locationBreakdown

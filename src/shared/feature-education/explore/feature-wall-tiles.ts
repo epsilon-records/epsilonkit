@@ -156,7 +156,8 @@ export const FEATURE_WALL_TILES: readonly FeatureWallTile[] = [
     id: 'tile-09',
     kind: 'media',
     title: 'EpsilonKit CLI',
-    caption: 'Agents can drive EpsilonKit too: create workspaces, snapshot screens, click, and fill.',
+    caption:
+      'Agents can drive EpsilonKit too: create workspaces, snapshot screens, click, and fill.',
     gifPath: 'tile-09.webp',
     posterPath: 'tile-09.poster.jpg',
     recordedAtPath: 'tile-09.recorded-at.json',

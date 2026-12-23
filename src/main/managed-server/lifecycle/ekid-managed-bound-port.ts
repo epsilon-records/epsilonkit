@@ -26,10 +26,7 @@ import {
   parseEkidReadinessWaitOutput,
   readEkidReadinessNowCommand
 } from '../install/ekid-remote-readiness-wait'
-import {
-  execEkidRemote,
-  type EkidRemoteExecTarget
-} from '../install/ekid-remote-runtime-control'
+import { execEkidRemote, type EkidRemoteExecTarget } from '../install/ekid-remote-runtime-control'
 import { refreshManagedEkidSshAuthSock } from '../install/ekid-ssh-auth-sock'
 import {
   EKID_RUNTIME_METADATA_MAX_BYTES,
@@ -117,10 +114,7 @@ async function readManagedEkidSlotReadiness(
 ): Promise<ServeReadiness | null> {
   const parsed = parseEkidReadinessWaitOutput(
     target.host,
-    await execEkidRemote(
-      target,
-      readEkidReadinessNowCommand(target.host, target.remoteInstallDir)
-    )
+    await execEkidRemote(target, readEkidReadinessNowCommand(target.host, target.remoteInstallDir))
   )
   return parsed.state === 'ready' ? parsed.readiness : null
 }

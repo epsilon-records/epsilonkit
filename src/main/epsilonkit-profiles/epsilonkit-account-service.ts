@@ -212,7 +212,10 @@ export class EpsilonKitAccountService {
   }
 }
 
-function authPolicyChanged(previous: EpsilonKitProfileAuthStatus, next: EpsilonKitProfileAuthStatus): boolean {
+function authPolicyChanged(
+  previous: EpsilonKitProfileAuthStatus,
+  next: EpsilonKitProfileAuthStatus
+): boolean {
   return (
     agentCliPolicy(previous) !== agentCliPolicy(next) ||
     previous.cloud?.activeOrgId !== next.cloud?.activeOrgId ||

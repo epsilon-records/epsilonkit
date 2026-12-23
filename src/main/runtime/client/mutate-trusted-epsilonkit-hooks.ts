@@ -65,7 +65,10 @@ export function withCommittedStoreTrustedEpsilonKitHooks(
   }
   return {
     ...ui,
-    trustedEpsilonKitHooks: intersectCommittedTrust(inFlight.baseline, ui.trustedEpsilonKitHooks ?? {})
+    trustedEpsilonKitHooks: intersectCommittedTrust(
+      inFlight.baseline,
+      ui.trustedEpsilonKitHooks ?? {}
+    )
   }
 }
 
@@ -195,7 +198,10 @@ async function runDurableUIUpdate(
     if (window.activeCount === 0 && inFlightTrustByStore.get(store) === window) {
       inFlightTrustByStore.delete(store)
     }
-    notifyCommittedTrustListeners(store, withCommittedStoreTrustedEpsilonKitHooks(store, store.getUI()))
+    notifyCommittedTrustListeners(
+      store,
+      withCommittedStoreTrustedEpsilonKitHooks(store, store.getUI())
+    )
   }
 }
 

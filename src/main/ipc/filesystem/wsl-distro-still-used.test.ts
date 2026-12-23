@@ -65,7 +65,9 @@ function storeWith(catalog: Catalog): RuntimeStore & { reads: Record<string, num
 
 it('lists a distro a local project lives in, and drops it once the last one is removed', () => {
   const used = readWslDistrosUsedByProjects(
-    storeWith({ repos: [{ id: 'r0', path: '\\\\wsl.localhost\\EPSILONKIT-QA-F4\\home\\qa\\proj' }] })
+    storeWith({
+      repos: [{ id: 'r0', path: '\\\\wsl.localhost\\EPSILONKIT-QA-F4\\home\\qa\\proj' }]
+    })
   )
   expect(used).toEqual(new Set(['epsilonkit-qa-f4']))
   expect(
@@ -105,5 +107,7 @@ it('keeps indexing past a project whose runtime cannot be resolved or needs repa
   vi.spyOn(console, 'warn').mockImplementation(() => {})
 
   // A repair-pending project still means to run in its distro, so its wait is kept.
-  expect(readWslDistrosUsedByProjects(store)).toEqual(new Set(['epsilonkit-qa-repair', 'epsilonkit-qa-git']))
+  expect(readWslDistrosUsedByProjects(store)).toEqual(
+    new Set(['epsilonkit-qa-repair', 'epsilonkit-qa-git'])
+  )
 })

@@ -7,7 +7,9 @@ import { EpsilonKitJournalSqliteWorkerClient } from './session-scanner-epsilonki
 const dbPath = '/state/epsilonkit-journal.sqlite'
 
 async function discoverIssues(
-  workerFactory: ConstructorParameters<typeof EpsilonKitJournalSqliteWorkerClient>[0]['workerFactory']
+  workerFactory: ConstructorParameters<
+    typeof EpsilonKitJournalSqliteWorkerClient
+  >[0]['workerFactory']
 ): Promise<AiVaultScanIssue[]> {
   const client = new EpsilonKitJournalSqliteWorkerClient({ workerFactory, log: () => {} })
   const issues: AiVaultScanIssue[] = []

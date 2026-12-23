@@ -206,7 +206,10 @@ export function restartIdleAgyChats(target: AntigravityAccountTarget): void {
     const home =
       host.sessionAgent(id) === 'antigravity' ? host.childAccountHome(id, true) : undefined
     // EpsilonKit's homes use agy's Google login too (Enterprise, the retired server's chats).
-    if (home && (isAntigravityHostAccountHome(home) || isAntigravityAgyEpsilonKitAccountHome(home))) {
+    if (
+      home &&
+      (isAntigravityHostAccountHome(home) || isAntigravityAgyEpsilonKitAccountHome(home))
+    ) {
       void host.releaseIdleSession(id, true).catch((error: unknown) => {
         console.warn('[antigravity] an idle chat kept the previous account:', error)
       })

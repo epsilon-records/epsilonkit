@@ -11,10 +11,7 @@ async function packageBootCommands(unrelatedDirs: number, active: boolean): Prom
   await mkdir(join(appRoot, 'out'), { recursive: true })
   await mkdir(join(appRoot, '..', 'ekid-template'), { recursive: true })
   await writeFile(join(appRoot, 'out', 'package.json'), '{"version":"1.4.290"}')
-  await writeFile(
-    join(appRoot, '..', 'ekid-template', 'ekid-template.json'),
-    '{"schemaVersion":3}'
-  )
+  await writeFile(join(appRoot, '..', 'ekid-template', 'ekid-template.json'), '{"schemaVersion":3}')
   for (let i = 0; i < unrelatedDirs; i++) {
     await mkdir(join(profile.userDataPath, '.orca-remote', `ekid-0.0.${i}+aaaaaaaaaaaa`))
   }

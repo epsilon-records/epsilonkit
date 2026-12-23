@@ -154,14 +154,20 @@ it("takes EpsilonKit's text back out of a context file and keeps the user's", as
 it("leaves every byte around EpsilonKit's block as the user wrote it", async () => {
   const path = join(dir, 'GEMINI.md')
   const user = '# Rules\r\n\n```\n    indented code\n```\n  \n'
-  await writeFile(path, `${user}<!-- epsilonkit:begin -->\nbot preamble\n<!-- epsilonkit:end -->\n\tmore\n`)
+  await writeFile(
+    path,
+    `${user}<!-- epsilonkit:begin -->\nbot preamble\n<!-- epsilonkit:end -->\n\tmore\n`
+  )
   await removeFolderContextFile(dir, 'GEMINI.md', 'Gemini')
   expect(await readFile(path, 'utf8')).toBe(`${user}\tmore\n`)
 })
 
 it("leaves a file that isn't UTF-8 as it is", async () => {
   const path = join(dir, 'GEMINI.md')
-  const bytes = Buffer.from('caf\xe9\n\n<!-- epsilonkit:begin -->\nbot\n<!-- epsilonkit:end -->\n', 'latin1')
+  const bytes = Buffer.from(
+    'caf\xe9\n\n<!-- epsilonkit:begin -->\nbot\n<!-- epsilonkit:end -->\n',
+    'latin1'
+  )
   await writeFile(path, bytes)
   await removeFolderContextFile(dir, 'GEMINI.md', 'Gemini')
   expect(await readFile(path)).toEqual(bytes)
@@ -170,15 +176,18 @@ it("leaves a file that isn't UTF-8 as it is", async () => {
 it.each([
   ['a file EpsilonKit wrote', null],
   ['a file the user wrote', 'My own rules.\n']
-])("never replaces a save that lands while EpsilonKit's text is taken out of %s", async (_, user) => {
-  const path = join(dir, 'GEMINI.md')
-  if (user !== null) {
-    await writeFile(path, user)
+])(
+  "never replaces a save that lands while EpsilonKit's text is taken out of %s",
+  async (_, user) => {
+    const path = join(dir, 'GEMINI.md')
+    if (user !== null) {
+      await writeFile(path, user)
+    }
+    await writeFolderContextFile(dir, 'GEMINI.md', 'Gemini', 'bot preamble')
+    const saved = 'Rules saved meanwhile.\n'
+    saveAfterNextRead = () => writeFile(path, saved)
+    await removeFolderContextFile(dir, 'GEMINI.md', 'Gemini')
+    expect(await readFile(path, 'utf8')).toBe(saved)
+    expect(await readdir(dir)).toEqual(['GEMINI.md'])
   }
-  await writeFolderContextFile(dir, 'GEMINI.md', 'Gemini', 'bot preamble')
-  const saved = 'Rules saved meanwhile.\n'
-  saveAfterNextRead = () => writeFile(path, saved)
-  await removeFolderContextFile(dir, 'GEMINI.md', 'Gemini')
-  expect(await readFile(path, 'utf8')).toBe(saved)
-  expect(await readdir(dir)).toEqual(['GEMINI.md'])
-})
+)

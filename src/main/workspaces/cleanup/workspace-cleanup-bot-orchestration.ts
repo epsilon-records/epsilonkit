@@ -286,7 +286,10 @@ function aggregateBotOrchestrationRows(
     if (meta?.assignee_handle) {
       entry.handles.add(meta.assignee_handle)
     }
-    if (meta?.assignee_epsilonkit_session_id && isEpsilonKitSessionId(meta.assignee_epsilonkit_session_id)) {
+    if (
+      meta?.assignee_epsilonkit_session_id &&
+      isEpsilonKitSessionId(meta.assignee_epsilonkit_session_id)
+    ) {
       entry.handles.add(formatEpsilonKitSessionAddress(meta.assignee_epsilonkit_session_id))
     }
   }

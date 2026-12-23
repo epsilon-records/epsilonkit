@@ -149,9 +149,7 @@ describe.skipIf(process.platform === 'win32')('reclaimStaleEkidInstanceLock (#32
     expect(result.message).toContain('nothing answers on this machine')
     expect(result.message).toContain('cannot rule out another machine with the same host name')
     expect(result.message).toContain('no other machine sharing this home runs EpsilonKit')
-    expect(readEkidInstanceLockRecord(join(root, EKID_LOCK_FILE_NAME))?.nonce).toBe(
-      'stale-holder'
-    )
+    expect(readEkidInstanceLockRecord(join(root, EKID_LOCK_FILE_NAME))?.nonce).toBe('stale-holder')
   })
 
   it('refuses while the holder still answers at its endpoint', async () => {
@@ -172,9 +170,7 @@ describe.skipIf(process.platform === 'win32')('reclaimStaleEkidInstanceLock (#32
       exitCode: 1,
       message: expect.stringContaining('Something on this machine answers')
     })
-    expect(readEkidInstanceLockRecord(join(root, EKID_LOCK_FILE_NAME))?.nonce).toBe(
-      'stale-holder'
-    )
+    expect(readEkidInstanceLockRecord(join(root, EKID_LOCK_FILE_NAME))?.nonce).toBe('stale-holder')
   })
 
   it('refuses while the holder answers at a socket relocated for a long data root', async () => {
@@ -197,9 +193,7 @@ describe.skipIf(process.platform === 'win32')('reclaimStaleEkidInstanceLock (#32
       status: 'refused',
       message: expect.stringContaining('Something on this machine answers')
     })
-    expect(readEkidInstanceLockRecord(join(root, EKID_LOCK_FILE_NAME))?.nonce).toBe(
-      'stale-holder'
-    )
+    expect(readEkidInstanceLockRecord(join(root, EKID_LOCK_FILE_NAME))?.nonce).toBe('stale-holder')
   })
 
   // Root reads through mode 000, so the case only exists for an ordinary user.

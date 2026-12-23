@@ -56,7 +56,9 @@ afterEach(async () => {
 async function setup() {
   const userDataPath = mkdtempSync(join(tmpdir(), 'ekid-cutover-coordinator-'))
   directories.push(userDataPath)
-  const store = createSqliteTestStore(Store, { dataFile: join(userDataPath, 'epsilonkit-data.json') })
+  const store = createSqliteTestStore(Store, {
+    dataFile: join(userDataPath, 'epsilonkit-data.json')
+  })
   store.addSshTarget(TARGET)
   store.addRepo({
     id: 'repo-1',

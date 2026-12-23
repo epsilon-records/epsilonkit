@@ -218,7 +218,9 @@ export function registerBackendNativeIpc(options: RegisterBackendNativeIpcOption
   if (registeredWslStubs) {
     registerNonWindowsWslIpcStubs()
   }
-  ipcMain.handle('epsilonkitProfiles:list', () => readEpsilonKitProfileListResult(options.profileUserDataPath))
+  ipcMain.handle('epsilonkitProfiles:list', () =>
+    readEpsilonKitProfileListResult(options.profileUserDataPath)
+  )
   const disposeNativeUI = registerNativeUIHandlers()
   ipcMain.handle('settings:listFonts', async () =>
     (await import('../window/desktop-integration/system-fonts')).listSystemFontFamilies()

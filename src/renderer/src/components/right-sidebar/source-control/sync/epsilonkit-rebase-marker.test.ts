@@ -21,7 +21,9 @@ describe('epsilonkitRebaseMarkerIsRetired', () => {
   })
 
   it('retires an active marker on a detached HEAD, so it cannot match again on return', () => {
-    expect(epsilonkitRebaseMarkerIsRetired({ ...marker, state: 'active' }, '', noUpstreamOid)).toBe(true)
+    expect(epsilonkitRebaseMarkerIsRetired({ ...marker, state: 'active' }, '', noUpstreamOid)).toBe(
+      true
+    )
   })
 })
 

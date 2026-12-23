@@ -125,13 +125,15 @@ test('Source Control split and chat chooser: Cmd+W, Cmd+T, drag tab in, and move
     await expect
       .poll(
         async () =>
-          (await windowGroups(epsilonkitPage, worktreeId)).groups.find((g) => g.id === scGroup)?.tabs ??
-          -1,
+          (await windowGroups(epsilonkitPage, worktreeId)).groups.find((g) => g.id === scGroup)
+            ?.tabs ?? -1,
         { timeout: 30_000 }
       )
       .toBe(1)
     await frameFromMain(source)
-    expect((await windowGroups(epsilonkitPage, worktreeId)).groups.map((g) => g.id)).toContain(scGroup)
+    expect((await windowGroups(epsilonkitPage, worktreeId)).groups.map((g) => g.id)).toContain(
+      scGroup
+    )
 
     // Close the diff tab so only the source group remains.
     await epsilonkitPage.evaluate(
@@ -166,8 +168,9 @@ test('Source Control split and chat chooser: Cmd+W, Cmd+T, drag tab in, and move
     await expect
       .poll(
         async () =>
-          (await windowGroups(epsilonkitPage, worktreeId)).groups.find((g) => g.id === chooserForTerminal)
-            ?.tabs ?? -1,
+          (await windowGroups(epsilonkitPage, worktreeId)).groups.find(
+            (g) => g.id === chooserForTerminal
+          )?.tabs ?? -1,
         { timeout: 30_000 }
       )
       .toBe(1)
@@ -209,7 +212,8 @@ test('Source Control split and chat chooser: Cmd+W, Cmd+T, drag tab in, and move
     await expect
       .poll(
         async () =>
-          (await windowGroups(epsilonkitPage, worktreeId)).groups.find((g) => g.id === source)?.tabs ?? 0,
+          (await windowGroups(epsilonkitPage, worktreeId)).groups.find((g) => g.id === source)
+            ?.tabs ?? 0,
         { timeout: 30_000 }
       )
       .toBeGreaterThanOrEqual(2)
@@ -234,9 +238,13 @@ test('Source Control split and chat chooser: Cmd+W, Cmd+T, drag tab in, and move
     await epsilonkitPage.mouse.move(fromBox.x + fromBox.width / 2, fromBox.y + fromBox.height / 2)
     await epsilonkitPage.mouse.down()
     // Cross dnd-kit's pointer activation threshold first so the pane-body droppable enables.
-    await epsilonkitPage.mouse.move(fromBox.x + fromBox.width / 2 + 12, fromBox.y + fromBox.height / 2, {
-      steps: 4
-    })
+    await epsilonkitPage.mouse.move(
+      fromBox.x + fromBox.width / 2 + 12,
+      fromBox.y + fromBox.height / 2,
+      {
+        steps: 4
+      }
+    )
     await epsilonkitPage.waitForTimeout(200)
     await epsilonkitPage.mouse.move(toBox.x + toBox.width / 2, toBox.y + toBox.height / 2, {
       steps: 12
@@ -264,11 +272,16 @@ test('Source Control split and chat chooser: Cmd+W, Cmd+T, drag tab in, and move
       [worktreeId, source] as const
     )
     const sourceTabEl = epsilonkitPage.locator(`[data-tab-id="${sourceTabId}"]`).first()
-    const dropTargetBody = epsilonkitPage.locator(`[data-tab-group-body-id="${dropTarget}"]`).first()
+    const dropTargetBody = epsilonkitPage
+      .locator(`[data-tab-group-body-id="${dropTarget}"]`)
+      .first()
     await sourceTabEl.scrollIntoViewIfNeeded()
     const sourceBox = (await sourceTabEl.boundingBox())!
     const otherBox = (await dropTargetBody.boundingBox())!
-    await epsilonkitPage.mouse.move(sourceBox.x + sourceBox.width / 2, sourceBox.y + sourceBox.height / 2)
+    await epsilonkitPage.mouse.move(
+      sourceBox.x + sourceBox.width / 2,
+      sourceBox.y + sourceBox.height / 2
+    )
     await epsilonkitPage.mouse.down()
     await epsilonkitPage.mouse.move(
       sourceBox.x + sourceBox.width / 2 + 12,
@@ -441,7 +454,10 @@ test('a chooser outlives a window reload (main holds it), and a reloaded window 
 
 test('app relaunch drops choosers, disk profile stays clean, and released-build downgrade reads it cleanly', async (// oxlint-disable-next-line no-empty-pattern -- owns its launches
 {}, testInfo) => {
-  test.skip(packagedExecutableMissing, `${PACKAGED_EXECUTABLE_ENV} must point at a released EpsilonKit`)
+  test.skip(
+    packagedExecutableMissing,
+    `${PACKAGED_EXECUTABLE_ENV} must point at a released EpsilonKit`
+  )
   const repoPath = readFileSync(TEST_REPO_PATH_FILE, 'utf8').trim()
   test.skip(!repoPath || !existsSync(repoPath), 'no seeded repo')
   test.setTimeout(360_000)

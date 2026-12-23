@@ -58,7 +58,9 @@ export const REPO_COMMAND_SPECS: CommandSpec[] = [
     summary: "Show a hidden project in EpsilonKit's sidebar again",
     usage: 'eki repo unhide --repo <selector> [--host <host>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'repo', 'host'],
-    notes: ["Shows one host's copy again; on a paired EpsilonKit server, for everyone connected to it."]
+    notes: [
+      "Shows one host's copy again; on a paired EpsilonKit server, for everyone connected to it."
+    ]
   },
   {
     path: ['repo', 'set-base-ref'],

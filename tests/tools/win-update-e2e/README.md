@@ -41,15 +41,15 @@ Or directly: `node tests/tools/win-update-e2e/run.mjs --from ... --to ... --expe
 
 ### Flags
 
-| Flag                                          | Meaning                                                     |
-| --------------------------------------------- | ----------------------------------------------------------- |
-| `--from <path>` / `--to <path>`               | Local `epsilonkit-windows-setup.exe` for base (N) / update (N+1)  |
-| `--from-release <tag>` / `--to-release <tag>` | Download the setup asset from a GitHub release tag via `gh` |
-| `--expect cold-restore \| survival`           | Assertion profile (required)                                |
-| `--install-dir <path>`                        | Isolated-install mode (see below) — install into `<path>`   |
-| `--asset-pattern <glob>`                      | gh asset glob (default `*windows-setup.exe`)                |
-| `--soak-seconds <n>`                          | Post-relaunch window-watch soak (default `180`)             |
-| `--keep-install`                              | Skip teardown/uninstall for debugging (ignored in isolated) |
+| Flag                                          | Meaning                                                          |
+| --------------------------------------------- | ---------------------------------------------------------------- |
+| `--from <path>` / `--to <path>`               | Local `epsilonkit-windows-setup.exe` for base (N) / update (N+1) |
+| `--from-release <tag>` / `--to-release <tag>` | Download the setup asset from a GitHub release tag via `gh`      |
+| `--expect cold-restore \| survival`           | Assertion profile (required)                                     |
+| `--install-dir <path>`                        | Isolated-install mode (see below) — install into `<path>`        |
+| `--asset-pattern <glob>`                      | gh asset glob (default `*windows-setup.exe`)                     |
+| `--soak-seconds <n>`                          | Post-relaunch window-watch soak (default `180`)                  |
+| `--keep-install`                              | Skip teardown/uninstall for debugging (ignored in isolated)      |
 
 ### Profiles
 
@@ -203,7 +203,7 @@ powershell -File tests/tools/win-update-e2e/window-enum.ps1
 | `cli-args.mjs`                 | Argument parsing / validation                                                 |
 | `preflight.mjs`                | win32/elevation checks, pre-existing-app refusal, baseline snapshot           |
 | `installer-steps.mjs`          | Silent install/update/uninstall, exe discovery, gh download                   |
-| `registry-shortcut-backup.mjs` | Isolated mode: snapshot/restore the shared HKCU keys + EpsilonKit shortcuts         |
+| `registry-shortcut-backup.mjs` | Isolated mode: snapshot/restore the shared HKCU keys + EpsilonKit shortcuts   |
 | `app-driver.mjs`               | Playwright Electron launch + terminal driving (production-safe DOM selectors) |
 | `interactivity-probes.mjs`     | Sentinel-file echo / heartbeat / Ctrl+C probes                                |
 | `daemon-processes.mjs`         | Daemon PID discovery (command-line marker + pid file), scoped                 |

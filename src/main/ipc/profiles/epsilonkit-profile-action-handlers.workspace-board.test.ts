@@ -63,8 +63,8 @@ function localProfileId(): string {
 }
 
 function savedAvailability(profileId: string): boolean | undefined {
-  return readPersistedState(getEpsilonKitProfileDataFile(profileId, paths.userData), profileId).settings
-    .workspaceBoardAvailable
+  return readPersistedState(getEpsilonKitProfileDataFile(profileId, paths.userData), profileId)
+    .settings.workspaceBoardAvailable
 }
 
 // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the create handlers ignore the event.

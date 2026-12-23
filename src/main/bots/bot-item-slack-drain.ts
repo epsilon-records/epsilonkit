@@ -141,7 +141,11 @@ export class BotItemSlackDrain {
       if (!this.isEnabled()) {
         const hostId = await this.deps.hostId()
         if (hostId && !this.rt.stale(epoch, signal)) {
-          await store.retireSlackIntents({ hostId, all: true }, 'continue_in_epsilonkit', this.rt.now())
+          await store.retireSlackIntents(
+            { hostId, all: true },
+            'continue_in_epsilonkit',
+            this.rt.now()
+          )
         }
       } else {
         await reconcileUnlinkedOpenIntents({ rt: this.rt, store, epoch, signal })
@@ -218,8 +222,11 @@ export class BotItemSlackDrain {
         return
       }
       if (
-        (await store.retireSlackIntents({ hostId, all: true }, 'continue_in_epsilonkit', this.rt.now())) >
-          0 &&
+        (await store.retireSlackIntents(
+          { hostId, all: true },
+          'continue_in_epsilonkit',
+          this.rt.now()
+        )) > 0 &&
         !this.rt.stale(epoch, signal)
       ) {
         this.nudge()

@@ -150,7 +150,9 @@ export function useEpsilonKitUninstall(): EpsilonKitUninstallModel {
         epsilonkitUninstallRetryKey(args.step)
       ]
       setRetrying((prev) => new Set([...prev, ...keys]))
-      const fold = (update: (current: EpsilonKitUninstallPlan) => EpsilonKitUninstallPlan): void => {
+      const fold = (
+        update: (current: EpsilonKitUninstallPlan) => EpsilonKitUninstallPlan
+      ): void => {
         if (mountedRef.current && planRef.current?.planId === planId) {
           // Into the latest plan, since retries can finish out of order.
           applyPlan(update(planRef.current))

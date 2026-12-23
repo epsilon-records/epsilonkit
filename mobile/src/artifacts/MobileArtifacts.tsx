@@ -210,9 +210,13 @@ function ArtifactLibrary({
                 : unavailable === 'unconfigured'
                   ? t('artifacts.unconfigured', 'Artifacts aren’t configured on this computer.')
                   : unavailable === 'reconnect-required'
-                    ? t('artifacts.signInHint', 'Sign in to EpsilonKit on {{host}}, then try again.', {
-                        host: host.name
-                      })
+                    ? t(
+                        'artifacts.signInHint',
+                        'Sign in to EpsilonKit on {{host}}, then try again.',
+                        {
+                          host: host.name
+                        }
+                      )
                     : undefined
           }
           action={{ label: retry, onPress: refresh }}

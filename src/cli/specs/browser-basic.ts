@@ -24,7 +24,9 @@ export const BROWSER_BASIC_COMMAND_SPECS: CommandSpec[] = withBrowserPageTarget(
     summary: 'Open a URL on the paired client that hosts this terminal',
     usage: 'eki open-url --url <url> [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'url', 'worktree'],
-    notes: ['`epsilonkit <http(s) url>` is shorthand, so headless terminals can use epsilonkit as BROWSER.']
+    notes: [
+      '`epsilonkit <http(s) url>` is shorthand, so headless terminals can use epsilonkit as BROWSER.'
+    ]
   },
   {
     path: ['snapshot'],
@@ -201,7 +203,8 @@ export const BROWSER_BASIC_COMMAND_SPECS: CommandSpec[] = withBrowserPageTarget(
   {
     path: ['drag'],
     summary: 'Drag from one element to another',
-    usage: 'epsilonkit drag --from <ref|selector> --to <ref|selector> [--worktree <selector>] [--json]',
+    usage:
+      'epsilonkit drag --from <ref|selector> --to <ref|selector> [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'from', 'to', 'worktree']
   },
   {

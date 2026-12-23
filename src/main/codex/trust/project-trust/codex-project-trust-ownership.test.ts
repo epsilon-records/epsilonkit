@@ -201,7 +201,9 @@ describe('EpsilonKit-created project trust lifecycle', () => {
     )
 
     await Promise.all([
-      ...Array.from({ length: 6 }, (_, i) => removeEpsilonKitCreatedProjectTrustEntries(project(i))),
+      ...Array.from({ length: 6 }, (_, i) =>
+        removeEpsilonKitCreatedProjectTrustEntries(project(i))
+      ),
       ...Array.from({ length: 6 }, (_, i) => markCodexProjectTrusted(project(12 + i), configs))
     ])
 

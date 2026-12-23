@@ -50,7 +50,11 @@ vi.mock('../persistence/profile-state/startup/profile-state-startup-authority', 
   }
 }))
 vi.mock('../epsilonkit-profiles/profile-index-store', () => ({
-  ensureActiveEpsilonKitProfile: () => ({ profile: { id: 'p1' }, dataFile: 'd', stateDatabaseFile: 's' })
+  ensureActiveEpsilonKitProfile: () => ({
+    profile: { id: 'p1' },
+    dataFile: 'd',
+    stateDatabaseFile: 's'
+  })
 }))
 vi.mock('../epsilonkit-profiles/cloud-auth/initialize-team-capabilities', () => ({
   initializeTeamCapabilities: async () => undefined

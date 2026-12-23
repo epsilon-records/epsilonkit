@@ -11,7 +11,13 @@ afterEach(cleanup)
 
 it('shows the same default mark as the project header for a project without an icon', () => {
   const repos: Repo[] = [
-    { id: 'epsilonkit', path: '/projects/epsilonkit', displayName: 'EpsilonKit', badgeColor: '#737373', addedAt: 1 },
+    {
+      id: 'epsilonkit',
+      path: '/projects/epsilonkit',
+      displayName: 'EpsilonKit',
+      badgeColor: '#737373',
+      addedAt: 1
+    },
     {
       id: 'other',
       path: '/projects/other',

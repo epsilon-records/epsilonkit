@@ -29,7 +29,10 @@ export function captureGitHubImageUpload(
       : null
   if (isWebClientLocation() && address.runtime.kind === 'local' && !webEnvironment) {
     throw new Error(
-      translate('web.runtime.pairServerFirst', 'Pair this web client with an EpsilonKit server first.')
+      translate(
+        'web.runtime.pairServerFirst',
+        'Pair this web client with an EpsilonKit server first.'
+      )
     )
   }
   const runtime = webEnvironment

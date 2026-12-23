@@ -69,7 +69,8 @@ export async function initializeMainProcessAccountServices(
   const epsilonkitAccount = core.epsilonkitAccount
   // A paired client may sign this host in too (D3); the desktop keeps its own window sign-in.
   installEpsilonKitServerSignIn(async () => {
-    const { EpsilonKitServerSignIn } = await import('../../epsilonkit-profiles/epsilonkit-server-sign-in')
+    const { EpsilonKitServerSignIn } =
+      await import('../../epsilonkit-profiles/epsilonkit-server-sign-in')
     return new EpsilonKitServerSignIn({ account: epsilonkitAccount })
   })
   installGoogleConnect(async () => {

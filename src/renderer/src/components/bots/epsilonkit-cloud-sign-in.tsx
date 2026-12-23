@@ -29,8 +29,9 @@ function useSignInThen(
   onSignInStart?: (attempt: Promise<void>) => void
 ): { start: () => void; busy: boolean } {
   const connect = appStoreActions.connectCurrentEpsilonKitProfile
-  const signingIn = useAppStoreKey('epsilonkitProfileSignInProgress', (epsilonkitProfileSignInProgress) =>
-    Boolean(epsilonkitProfileSignInProgress)
+  const signingIn = useAppStoreKey(
+    'epsilonkitProfileSignInProgress',
+    (epsilonkitProfileSignInProgress) => Boolean(epsilonkitProfileSignInProgress)
   )
   const [pending, setPending] = useState(false)
   const start = (): void => {
@@ -81,7 +82,9 @@ export function EpsilonKitCloudSignInButton({
 }
 
 /** "<what> connects through EpsilonKit Cloud. Sign in to EpsilonKit to continue." */
-export function epsilonkitCloudSignInReason(what: 'slack' | 'github' | 'linear' | 'discord'): string {
+export function epsilonkitCloudSignInReason(
+  what: 'slack' | 'github' | 'linear' | 'discord'
+): string {
   switch (what) {
     case 'slack':
       return translate(
@@ -214,8 +217,9 @@ export function EpsilonKitCloudSignInLine({
   className?: string
 }): React.JSX.Element {
   const { start, busy } = useSignInThen(onSignedIn)
-  const waiting = useAppStoreKey('epsilonkitProfileSignInProgress', (epsilonkitProfileSignInProgress) =>
-    Boolean(epsilonkitProfileSignInProgress?.link)
+  const waiting = useAppStoreKey(
+    'epsilonkitProfileSignInProgress',
+    (epsilonkitProfileSignInProgress) => Boolean(epsilonkitProfileSignInProgress?.link)
   )
   if (waiting) {
     return <EpsilonKitSignInWaitNotice className={className} />

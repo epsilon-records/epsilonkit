@@ -35,7 +35,9 @@ export type EpsilonKitProfileApi = {
   authStatus: () => Promise<EpsilonKitProfileAuthStatus>
   /** Fires when main changed the stored auth status on its own (e.g. a revoked session). */
   onAuthStatusChanged: (callback: () => void) => () => void
-  createLocal: (args?: CreateLocalEpsilonKitProfileArgs) => Promise<CreateLocalEpsilonKitProfileResult>
+  createLocal: (
+    args?: CreateLocalEpsilonKitProfileArgs
+  ) => Promise<CreateLocalEpsilonKitProfileResult>
   createCloudLinked: (
     args?: CreateCloudLinkedEpsilonKitProfileArgs
   ) => Promise<CreateCloudLinkedEpsilonKitProfileResult>
@@ -56,7 +58,9 @@ export type EpsilonKitProfileApi = {
   signOutCurrent: () => Promise<SignOutCurrentEpsilonKitProfileResult>
   selectOrg: (args: SelectEpsilonKitProfileOrgArgs) => Promise<SelectEpsilonKitProfileOrgResult>
   /** Opens a web console page in the system browser, signed in when auth issues a ticket. */
-  openCloudConsole: (args: EpsilonKitCloudConsoleOpenArgs) => Promise<EpsilonKitCloudConsoleOpenResult>
+  openCloudConsole: (
+    args: EpsilonKitCloudConsoleOpenArgs
+  ) => Promise<EpsilonKitCloudConsoleOpenResult>
   accountDeletionPreview: () => Promise<AccountDeletionPreviewResult>
   accountDeletionStart: (args: AccountDeletionStartArgs) => Promise<AccountDeletionStartResult>
 }

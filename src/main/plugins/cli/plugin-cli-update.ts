@@ -50,7 +50,10 @@ async function updateCandidate(
   const { source } = entry
   switch (source.kind) {
     case 'bundled':
-      return { status: 'pinned', reason: 'It is bundled with EpsilonKit and updates with EpsilonKit.' }
+      return {
+        status: 'pinned',
+        reason: 'It is bundled with EpsilonKit and updates with EpsilonKit.'
+      }
     case 'marketplace':
       return catalogUpdateCandidate(host, deps.catalogs, entry, settleDroppedCatalog)
     case 'local-path':

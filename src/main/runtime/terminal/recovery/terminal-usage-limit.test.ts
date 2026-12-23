@@ -115,7 +115,9 @@ function makeClaudeHarness(options?: {
           onSettled: followup.resolve
         }
         Reflect.apply(
-          EpsilonKitRuntimeWithTerminalCreateDeduplication.prototype['deliverTerminalStartupFollowup'],
+          EpsilonKitRuntimeWithTerminalCreateDeduplication.prototype[
+            'deliverTerminalStartupFollowup'
+          ],
           { deliverStartupFollowup: options?.followup?.deliver ?? (async () => true) },
           [{ handle: nextPtyId }, { startupFollowup }, options?.followup?.adopted ?? false]
         )

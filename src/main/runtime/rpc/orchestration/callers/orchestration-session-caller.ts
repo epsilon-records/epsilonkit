@@ -101,7 +101,9 @@ function declaredSessionAddress(
   }
   const values: Record<string, unknown> = { ...params }
   const declared = values[name]
-  return typeof declared === 'string' && parseEpsilonKitSessionAddress(declared) ? declared : undefined
+  return typeof declared === 'string' && parseEpsilonKitSessionAddress(declared)
+    ? declared
+    : undefined
 }
 
 /** Only for a request `needsOrchestrationCallerResolution` accepts. Throws the refusal, if any. */

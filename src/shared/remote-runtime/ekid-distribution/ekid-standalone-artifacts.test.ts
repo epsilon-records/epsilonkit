@@ -34,9 +34,7 @@ it('standalone slots ship exactly the Node slots’ worker entries', () => {
 // used to declare ripgrep/licenses/COPYING) breaks full artifact hashing at build time.
 it('standalone slots list exactly the staged ripgrep license files', () => {
   expect(
-    ekidStandaloneTemplateCommonFilenames([]).filter((name) =>
-      name.startsWith('ripgrep/licenses/')
-    )
+    ekidStandaloneTemplateCommonFilenames([]).filter((name) => name.startsWith('ripgrep/licenses/'))
   ).toEqual([...EKID_RIPGREP_LICENSE_ARTIFACTS])
 })
 
@@ -69,7 +67,5 @@ it('every Windows slot carries the registry binding, so a build or install witho
     expect(ekidArtifactFilenames(target, [])).toContain(EKID_WINDOWS_REGISTRY_FILENAME)
     expect(ekidStandaloneTargetNativeArtifacts(target)).toContain(EKID_WINDOWS_REGISTRY_FILENAME)
   }
-  expect(ekidArtifactFilenames('linux-x64-glibc', [])).not.toContain(
-    EKID_WINDOWS_REGISTRY_FILENAME
-  )
+  expect(ekidArtifactFilenames('linux-x64-glibc', [])).not.toContain(EKID_WINDOWS_REGISTRY_FILENAME)
 })

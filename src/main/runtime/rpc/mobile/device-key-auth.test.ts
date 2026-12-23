@@ -854,7 +854,10 @@ describe('device-key authentication (host)', () => {
       }
     }
 
-    const pairing = new TestPairing(registry, mkdtempSync(join(tmpdir(), 'epsilonkit-relay-roster-')))
+    const pairing = new TestPairing(
+      registry,
+      mkdtempSync(join(tmpdir(), 'epsilonkit-relay-roster-'))
+    )
 
     // Immediately after registering the fork, the phone still uses its bearer socket so both IDs stay relayed.
     expect(pairing.relayedKeys()).toEqual([fork.deviceId, legacy.deviceId].sort())

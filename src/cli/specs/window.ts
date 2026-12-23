@@ -21,14 +21,17 @@ export const WINDOW_COMMAND_SPECS: CommandSpec[] = [
     notes: [
       'Accepts "main", a window key (or unique prefix), or a unique window title from `epsilonkit window list`.'
     ],
-    examples: ['epsilonkit window focus main', 'epsilonkit window focus acme-api', 'epsilonkit window focus <key>']
+    examples: [
+      'epsilonkit window focus main',
+      'epsilonkit window focus acme-api',
+      'epsilonkit window focus <key>'
+    ]
   },
   {
     path: ['tab', 'move'],
     summary:
       'Move a workspace tab to a window of its own, another window of its workspace, or back',
-    usage:
-      'eki tab move --tab <id> (--new-window | --window <window> | --back) [--focus] [--json]',
+    usage: 'eki tab move --tab <id> (--new-window | --window <window> | --back) [--focus] [--json]',
     allowedFlags: [...LOCAL_COMMAND_FLAGS, 'tab', 'new-window', 'window', 'back', 'focus'],
     booleanFlags: ['new-window', 'back', 'focus'],
     valueFlags: ['tab'],

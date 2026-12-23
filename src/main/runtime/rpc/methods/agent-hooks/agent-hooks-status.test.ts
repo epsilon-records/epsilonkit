@@ -125,8 +125,12 @@ describe('agentHooks.status across managed SSH hosts (#27399)', () => {
     const liveRuntime = new EpsilonKitRuntimeService(
       stubSettingsStore({ agentStatusHooksEnabled: true, disabledTuiAgents: ['gemini'] })
     )
-    const oldRuntime = new EpsilonKitRuntimeService(stubSettingsStore({ agentStatusHooksEnabled: true }))
-    const downRuntime = new EpsilonKitRuntimeService(stubSettingsStore({ agentStatusHooksEnabled: true }))
+    const oldRuntime = new EpsilonKitRuntimeService(
+      stubSettingsStore({ agentStatusHooksEnabled: true })
+    )
+    const downRuntime = new EpsilonKitRuntimeService(
+      stubSettingsStore({ agentStatusHooksEnabled: true })
+    )
 
     const liveServer = new EpsilonKitRuntimeRpcServer({
       runtime: liveRuntime,

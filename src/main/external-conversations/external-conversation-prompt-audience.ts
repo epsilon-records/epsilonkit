@@ -29,7 +29,9 @@ export function promptRaisedBy(
   if (from && from.source === link.source && from.externalId === link.externalId) {
     return 'conversation'
   }
-  return link.bot?.kind === 'bot' && opensConversationReport(body, link) ? 'conversation' : 'epsilonkit'
+  return link.bot?.kind === 'bot' && opensConversationReport(body, link)
+    ? 'conversation'
+    : 'epsilonkit'
 }
 
 /** Who woke the turn: the first sender of the mail that opened it, by name. */

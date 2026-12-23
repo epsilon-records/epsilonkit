@@ -104,7 +104,10 @@
     var(--chat-canvas)
       calc(
         max(
-            var(--epsilonkit-theme-background-surface-opacity, var(--epsilonkit-window-surface-opacity, 1)),
+            var(
+              --epsilonkit-theme-background-surface-opacity,
+              var(--epsilonkit-window-surface-opacity, 1)
+            ),
             0.8
           ) *
           100%

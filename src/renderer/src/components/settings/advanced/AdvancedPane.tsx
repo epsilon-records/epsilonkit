@@ -28,7 +28,8 @@ export function AdvancedPane({ settings, updateSettings }: AdvancedPaneProps): R
   const t = useTranslate()
   const searchQuery = useAppStoreKey('settingsSearchQuery')
   const authStatus = useAppStoreKey('epsilonkitProfileAuthStatus')
-  const showAccountDeletion = !isWebClientLocation() && isEpsilonKitAccountSelfDeleteAvailable(authStatus)
+  const showAccountDeletion =
+    !isWebClientLocation() && isEpsilonKitAccountSelfDeleteAvailable(authStatus)
   useEpsilonKitProfileAuthStatusRefresh()
   const mountedRef = useMountedRef()
   const http1CompatibilityInitialRef = useRef(Boolean(settings.electronHttp1CompatibilityMode))

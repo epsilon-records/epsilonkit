@@ -52,7 +52,9 @@ export function generatedTitleReplacesExisting(entry: TitleStatus): boolean {
 
 /** The text a status's title is derived from: a dispatch's task, not its preamble. */
 export function generatedTitleSourceText(entry: TitleStatus): string {
-  return isEpsilonKitDispatchPrompt(entry.prompt) ? getAgentRowGeneratedTitleText(entry) : entry.prompt
+  return isEpsilonKitDispatchPrompt(entry.prompt)
+    ? getAgentRowGeneratedTitleText(entry)
+    : entry.prompt
 }
 
 export function generatedTabTitleForStatus(

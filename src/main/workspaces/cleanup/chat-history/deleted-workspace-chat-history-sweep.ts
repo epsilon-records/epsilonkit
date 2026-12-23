@@ -237,6 +237,11 @@ export async function sweepDeletedWorkspaceChatHistory(
     codexKept: deps.codexKept
   })
   return transcripts.resumeAfter
-    ? { transcripts, epsilonkitChats: nativePass.result, resumeAfter: transcripts.resumeAfter, telemetry }
+    ? {
+        transcripts,
+        epsilonkitChats: nativePass.result,
+        resumeAfter: transcripts.resumeAfter,
+        telemetry
+      }
     : { transcripts, epsilonkitChats: nativePass.result, telemetry }
 }

@@ -27,7 +27,10 @@ import {
 import { NativeChatOfferActions, useNativeChatOffer } from './NativeChatOfferActions'
 import { NativeChatGoogleOfferCard } from './NativeChatGoogleOfferCard'
 import { notReaching, ServerSignInOffer, SignInOffer } from './NativeChatSignInOffer'
-import { EpsilonKitCloudSignInLine, epsilonkitCloudSignInReason } from '../bots/epsilonkit-cloud-sign-in'
+import {
+  EpsilonKitCloudSignInLine,
+  epsilonkitCloudSignInReason
+} from '../bots/epsilonkit-cloud-sign-in'
 import { useEpsilonKitCloudNeedsSignIn } from '../bots/epsilonkit-cloud-signed-out'
 import { BotConnectorsHostNotice, useServerNoticeState } from '../bots/BotConnectorsHostNotice'
 import { useBotHostLabel } from '../bots/use-bot-host-label'

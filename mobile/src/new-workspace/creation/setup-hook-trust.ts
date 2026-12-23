@@ -164,7 +164,9 @@ export async function persistEpsilonKitHookTrustApproval(
   const confirmed = versionOnly
     ? withEpsilonKitHookScriptConfirmed(args.trust, args.repoId, args.kind, args.contentHash)
     : args.trust
-  const next = args.alwaysTrust ? withEpsilonKitHookRepoAlwaysTrusted(confirmed, args.repoId) : confirmed
+  const next = args.alwaysTrust
+    ? withEpsilonKitHookRepoAlwaysTrusted(confirmed, args.repoId)
+    : confirmed
   if (next === args.trust) {
     return next
   }

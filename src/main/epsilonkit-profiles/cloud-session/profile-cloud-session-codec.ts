@@ -3,7 +3,10 @@ import { getSecretStore, type SecretStore } from '../../../shared/secure-storage
 import { englishTranslate } from '../../../shared/i18n/english-translate'
 import { getRuntimeDesktopSurface } from '../../runtime/construction/runtime-desktop-surface'
 import { allowsPlaintextEpsilonKitCloudSession } from '../cloud-auth/profile-cloud-auth-config'
-import type { EpsilonKitCloudSession, EpsilonKitCloudSessionReadResult } from './profile-cloud-session-store'
+import type {
+  EpsilonKitCloudSession,
+  EpsilonKitCloudSessionReadResult
+} from './profile-cloud-session-store'
 import type { EpsilonKitCloudOrgSummary } from '../../../shared/epsilonkit-profiles/epsilonkit-profiles'
 
 // ekid's host-key seal gets its own tag so a data folder shared with a desktop fails clearly, not as a decrypt error.
@@ -101,7 +104,9 @@ function isEpsilonKitCloudOrganizations(value: unknown): value is EpsilonKitClou
   })
 }
 
-export function decodeStoredEpsilonKitCloudSession(contents: string): EpsilonKitCloudSessionReadResult {
+export function decodeStoredEpsilonKitCloudSession(
+  contents: string
+): EpsilonKitCloudSessionReadResult {
   const translate = getRuntimeDesktopSurface().translateNotification ?? englishTranslate
   const parsed: unknown = JSON.parse(contents)
   if (!isObject(parsed) || parsed.version !== 1) {

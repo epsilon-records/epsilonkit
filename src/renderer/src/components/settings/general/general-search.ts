@@ -274,7 +274,10 @@ export const getGeneralUpdatesTitleSearchEntries = createLocalizedCatalog(() => 
   {
     title: translate('settings.general.about.title', 'Updates'),
     keywords: [
-      ...translateSearchKeyword('settings.general.search.keywords.epsilonkitUpdates', 'EpsilonKit Updates'),
+      ...translateSearchKeyword(
+        'settings.general.search.keywords.epsilonkitUpdates',
+        'EpsilonKit Updates'
+      ),
       ...translateSearchKeyword('settings.general.search.keywords.about', 'about'),
       ...translateSearchKeyword('settings.general.search.keywords.aboutTitle', 'About'),
       ...translateSearchKeyword('settings.general.search.keywords.update', 'update'),

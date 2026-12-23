@@ -167,7 +167,8 @@ it('never keeps a failed foreground command, which only its transcript tool row 
       'claude'
     )
     expect(
-      readWorkerDock(db, { party: `epsilonkit_session_id:${session}`, direction: 'around' }).identities
+      readWorkerDock(db, { party: `epsilonkit_session_id:${session}`, direction: 'around' })
+        .identities
     ).toEqual([])
   } finally {
     db.close()

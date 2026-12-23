@@ -7,7 +7,8 @@ vi.mock('electron', () => ({
 
 const { registerAppWindow, resetAppWindowRegistryForTests } =
   await import('../../window/app-window-registry')
-const { isEpsilonKitAppWindowRenderer, routeAppRestartRequest } = await import('./app-restart-request')
+const { isEpsilonKitAppWindowRenderer, routeAppRestartRequest } =
+  await import('./app-restart-request')
 
 function fakeWindow(id: number, type: ReturnType<WebContents['getType']> = 'window') {
   let destroyed = false

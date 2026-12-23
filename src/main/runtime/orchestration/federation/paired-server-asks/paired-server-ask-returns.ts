@@ -27,7 +27,10 @@ const OWED_SQL = `SELECT DISTINCT c.conversation_id FROM peer_mail_conversations
   ORDER BY c.conversation_id`
 
 /** One page to the server; true when more may be waiting. */
-async function returnPage(runtime: EpsilonKitRuntimeService, asks: PairedServerAsks): Promise<boolean> {
+async function returnPage(
+  runtime: EpsilonKitRuntimeService,
+  asks: PairedServerAsks
+): Promise<boolean> {
   const db = runtime.getOrchestrationDb()
   const conversations = db.db
     .prepare(OWED_SQL)

@@ -41,7 +41,9 @@ export function requireManagedEkidInfrastructure() {
   const targetStore = requireManagedEkidTargetStore()
   const connectionManager = getSshConnectionManager()
   if (!connectionManager) {
-    throw new Error('SSH is unavailable on this client; this host’s EpsilonKit server is unverifiable.')
+    throw new Error(
+      'SSH is unavailable on this client; this host’s EpsilonKit server is unverifiable.'
+    )
   }
   return { connectionManager, targetStore, claims: targetStore.getEkidRuntimeClaims() }
 }
@@ -49,7 +51,9 @@ export function requireManagedEkidInfrastructure() {
 export function requireManagedEkidTargetStore() {
   const targetStore = getSshTargetRegistryStore()
   if (!targetStore) {
-    throw new Error('SSH target state is unavailable; this host’s EpsilonKit server is unverifiable.')
+    throw new Error(
+      'SSH target state is unavailable; this host’s EpsilonKit server is unverifiable.'
+    )
   }
   return targetStore
 }

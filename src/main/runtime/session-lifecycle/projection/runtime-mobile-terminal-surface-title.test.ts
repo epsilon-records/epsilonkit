@@ -232,7 +232,15 @@ describe('phone terminal surface titles', () => {
         isActive: false
       }
     ])
-    expect(titles).toEqual(['epsilonkit', 'epsilonkit · 2', 'epsilonkit · 3', 'web', 'pnpm dev', 'epsilonkit', 'epsilonkit'])
+    expect(titles).toEqual([
+      'epsilonkit',
+      'epsilonkit · 2',
+      'epsilonkit · 3',
+      'web',
+      'pnpm dev',
+      'epsilonkit',
+      'epsilonkit'
+    ])
   })
 
   it('never stamps the tab name or default title on headless split leaves', () => {

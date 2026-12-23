@@ -164,7 +164,9 @@ export class BrowserGrabSessionController {
           const isContextMenu =
             '__epsilonkitContextMenu' in rawRecord && rawRecord.__epsilonkitContextMenu === true
           const isAdditive =
-            !isContextMenu && '__epsilonkitAdditive' in rawRecord && rawRecord.__epsilonkitAdditive === true
+            !isContextMenu &&
+            '__epsilonkitAdditive' in rawRecord &&
+            rawRecord.__epsilonkitAdditive === true
           const payloadSource = isContextMenu || isAdditive ? rawRecord.payload : rawPayload
           const payload = clampGrabPayload(payloadSource, readDocPreviewGuestDocumentUrl(guest))
           if (!payload) {

@@ -39,9 +39,11 @@ export function readEpsilonKitRootTrace(
 }
 
 export const savedEpsilonKitProfileMarkers = (userDataPath: string): string[] =>
-  ['epsilonkit-profile-index.json', 'epsilonkit-profile-index.json.bak', 'epsilonkit-data.json'].map((name) =>
-    join(userDataPath, name)
-  )
+  [
+    'epsilonkit-profile-index.json',
+    'epsilonkit-profile-index.json.bak',
+    'epsilonkit-data.json'
+  ].map((name) => join(userDataPath, name))
 
 export const ORCA_FOLDER_NAMES = ['epsilonkit', 'EpsilonKit', 'eki-dev', 'eki-dev-wt']
 export const ORCA_FOLDER_PARENTS = ['.config', '.local/share', 'Library/Application Support']

@@ -190,7 +190,10 @@ function closeCutStructuredWorkerSession(
     })
 }
 
-type StructuredChatCloseRuntime = Pick<EpsilonKitRuntimeService, 'ensureStructuredAgentSessionHost'> &
+type StructuredChatCloseRuntime = Pick<
+  EpsilonKitRuntimeService,
+  'ensureStructuredAgentSessionHost'
+> &
   StructuredSessionSurfaceRuntime
 
 function canCloseStructuredChat(

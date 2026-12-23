@@ -3,7 +3,10 @@ import type {
   EpsilonKitProfileListState
 } from '../../../shared/epsilonkit-profiles/epsilonkit-profiles'
 import type { ActiveEpsilonKitProfileState } from '../profile-index-store'
-import { createCloudLinkedEpsilonKitProfileRecord, linkEpsilonKitProfileToCloud } from './profile-cloud-index'
+import {
+  createCloudLinkedEpsilonKitProfileRecord,
+  linkEpsilonKitProfileToCloud
+} from './profile-cloud-index'
 import { readCloudSession, signInCloudSession } from '../cloud-session/profile-cloud-session-owner'
 import { createDevEpsilonKitCloudSession } from './profile-cloud-dev-auth'
 

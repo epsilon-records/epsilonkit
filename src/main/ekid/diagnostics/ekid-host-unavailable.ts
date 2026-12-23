@@ -73,8 +73,7 @@ export function isEkidHostUnavailableFixableOnHost(reason: string): boolean {
 
 export function ekidCandidateLaunchFailureCode(error: unknown): string {
   const code = error instanceof Error && 'code' in error ? error.code : undefined
-  return code === EKID_WINDOWS_LAUNCH_REFUSED_CODE ||
-    code === EKID_WINDOWS_COMMAND_LINE_UNSAFE_CODE
+  return code === EKID_WINDOWS_LAUNCH_REFUSED_CODE || code === EKID_WINDOWS_COMMAND_LINE_UNSAFE_CODE
     ? code
     : 'ekid_candidate_launch_failed'
 }

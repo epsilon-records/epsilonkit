@@ -345,7 +345,9 @@ describe('what a bot export may read', () => {
 
   it('treats a folder on another Windows drive as outside', () => {
     expect(within('C:\\epsilonkit\\bots\\a\\skills', 'D:\\elsewhere\\skill', win32)).toBe(false)
-    expect(within('C:\\epsilonkit\\bots\\a\\skills', 'C:\\epsilonkit\\bots\\a\\skills\\x', win32)).toBe(true)
+    expect(
+      within('C:\\epsilonkit\\bots\\a\\skills', 'C:\\epsilonkit\\bots\\a\\skills\\x', win32)
+    ).toBe(true)
   })
 
   it('never follows a directory link out of the bot home', async () => {

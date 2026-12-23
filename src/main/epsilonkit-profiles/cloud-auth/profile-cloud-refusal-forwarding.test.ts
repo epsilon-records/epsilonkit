@@ -75,9 +75,9 @@ describe('an organization-policy refusal keeps its code on the way out', () => {
 
   it('through the desktop browser sign-in', async () => {
     commit.mockResolvedValue(refusal)
-    await expect(connectCurrentEpsilonKitProfile('/user-data', async () => {})).resolves.toMatchObject(
-      failed
-    )
+    await expect(
+      connectCurrentEpsilonKitProfile('/user-data', async () => {})
+    ).resolves.toMatchObject(failed)
   })
 
   it('leaves an uncoded refusal without a code', async () => {

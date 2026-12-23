@@ -6,7 +6,10 @@ import { useTranslate } from '@/i18n/use-translate'
 import type { MobileRelayMintFailure } from '../../../../shared/remote-runtime/relay/mobile-relay-mint-failure'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { cn } from '@/lib/class-names'
-import { EpsilonKitSignInButton, EpsilonKitSignInWaitNotice } from '../epsilonkit-profiles/EpsilonKitSignInProgress'
+import {
+  EpsilonKitSignInButton,
+  EpsilonKitSignInWaitNotice
+} from '../epsilonkit-profiles/EpsilonKitSignInProgress'
 import { relayClockSkewMessage } from './relay-clock-skew-message'
 import { relaySignInPrompt } from './relay-sign-in-prompt'
 
@@ -29,8 +32,9 @@ export function MobileRelayMintFailureNotice({
 }): React.JSX.Element {
   const t = useTranslate()
   const authStatus = useAppStoreKey('epsilonkitProfileAuthStatus')
-  const browserWaiting = useAppStoreKey('epsilonkitProfileSignInProgress', (epsilonkitProfileSignInProgress) =>
-    Boolean(epsilonkitProfileSignInProgress?.link)
+  const browserWaiting = useAppStoreKey(
+    'epsilonkitProfileSignInProgress',
+    (epsilonkitProfileSignInProgress) => Boolean(epsilonkitProfileSignInProgress?.link)
   )
   const providerMissing = failure.stage === 'provider_missing'
   // Why: a signed-out Relay fails every mint; "retry or use LAN" hides the one action that works.
@@ -49,7 +53,10 @@ export function MobileRelayMintFailureNotice({
   }, [busy])
   const visibleBusy = busy && showBusyFeedback
   const title = visibleBusy
-    ? t('auto.components.mobile.MobileRelayMintFailureNotice.retryingTitle', 'Retrying EpsilonKit Relay…')
+    ? t(
+        'auto.components.mobile.MobileRelayMintFailureNotice.retryingTitle',
+        'Retrying EpsilonKit Relay…'
+      )
     : providerMissing
       ? t(
           'auto.components.mobile.MobileRelayMintFailureNotice.unavailableTitle',
@@ -142,7 +149,11 @@ export function MobileRelayMintFailureNotice({
         </p>
         <div className="flex flex-wrap gap-2">
           {canSignIn ? (
-            <EpsilonKitSignInButton size={compact ? 'xs' : 'sm'} onConnected={onRetry} disabled={busy}>
+            <EpsilonKitSignInButton
+              size={compact ? 'xs' : 'sm'}
+              onConnected={onRetry}
+              disabled={busy}
+            >
               {signInPrompt === 'expired'
                 ? t(
                     'auto.components.settings.MobilePairingConnectionOptions.signInAgain',

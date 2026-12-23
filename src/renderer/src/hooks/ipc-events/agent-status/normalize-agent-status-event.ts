@@ -46,7 +46,9 @@ export function normalizeAgentStatusMetadata(
   return {
     ...(authorityRestartId ? { authorityRestartId } : {}),
     ...(data.providerSession ? { providerSession: data.providerSession } : {}),
-    ...(data.epsilonkitSessionId !== undefined ? { epsilonkitSessionId: data.epsilonkitSessionId } : {}),
+    ...(data.epsilonkitSessionId !== undefined
+      ? { epsilonkitSessionId: data.epsilonkitSessionId }
+      : {}),
     ...(data.launchToken ? { launchToken: data.launchToken } : {}),
     ...(data.launchConfig !== undefined ? { launchConfig: data.launchConfig } : {}),
     ...(data.paneOwner ? { paneOwner: data.paneOwner } : {}),

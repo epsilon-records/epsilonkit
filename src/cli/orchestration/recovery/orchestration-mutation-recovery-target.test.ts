@@ -49,7 +49,14 @@ describe('recovery guidance inspects the EpsilonKit the command chose', () => {
   it('names no target when the command chose none', () => {
     expect(recover(SEND).data).toMatchObject({
       recovery: {
-        queryCommand: ['epsilonkit', 'orchestration', 'request-show', '--request', 'request_1', '--json']
+        queryCommand: [
+          'epsilonkit',
+          'orchestration',
+          'request-show',
+          '--request',
+          'request_1',
+          '--json'
+        ]
       }
     })
   })

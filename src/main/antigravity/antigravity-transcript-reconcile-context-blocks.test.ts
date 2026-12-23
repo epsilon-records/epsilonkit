@@ -214,7 +214,10 @@ it('keeps native turns whose EpsilonKit context went to agy as separate blocks',
   await harness.writeTranscript(transcript)
   const reopened = await harness.openAtRest()
   expect(reopened.journal.cursor()).toEqual(cursor)
-  expect(userItemIds(await harness.readItems(reopened.journal))).toEqual(['epsilonkit:op-1', 'epsilonkit:op-2'])
+  expect(userItemIds(await harness.readItems(reopened.journal))).toEqual([
+    'epsilonkit:op-1',
+    'epsilonkit:op-2'
+  ])
 })
 
 const seedTurn = (
@@ -257,7 +260,10 @@ it('preserves pre-#60026 glued EpsilonKit context turns, strips prefixes on impo
   ])
   const opened = await harness.openAtRest()
   expect(opened.journal.cursor()).toEqual(cursorBefore)
-  expect(userItemIds(await harness.readItems(opened.journal))).toEqual(['epsilonkit:op-1', 'epsilonkit:op-2'])
+  expect(userItemIds(await harness.readItems(opened.journal))).toEqual([
+    'epsilonkit:op-1',
+    'epsilonkit:op-2'
+  ])
 
   // An actual edit after an EpsilonKit block rewinds only that turn and strips the prefix on import.
   const edited = [
@@ -421,7 +427,10 @@ it('keeps agent mail whose launch update went to agy under saved history', async
   )
   const reopened = await harness.openAtRest()
   expect(reopened.journal.cursor()).toEqual(cursor)
-  expect(userItemIds(await harness.readItems(reopened.journal))).toEqual(['epsilonkit:op-1', 'epsilonkit:op-2'])
+  expect(userItemIds(await harness.readItems(reopened.journal))).toEqual([
+    'epsilonkit:op-1',
+    'epsilonkit:op-2'
+  ])
 })
 
 it('keeps agent mail apart from the provider handoff and launch update the handover sends', async () => {

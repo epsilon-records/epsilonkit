@@ -41,7 +41,8 @@ export function xtermWebViewSource(start: {
   const shell = fontCss
     ? baseShell.replace(
         '</head>',
-        () => `<style data-epsilonkit-terminal-font="${start.fontStyle.font}">${fontCss}</style>\n</head>`
+        () =>
+          `<style data-epsilonkit-terminal-font="${start.fontStyle.font}">${fontCss}</style>\n</head>`
       )
     : baseShell
   const headValues = `${startValues}${webglInit}`

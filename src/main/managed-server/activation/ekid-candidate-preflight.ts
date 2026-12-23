@@ -16,9 +16,7 @@ export async function preflightEkidCandidate(
     userDataDir: string
   },
   probeDaemons: boolean
-): Promise<
-  { hostDaemonProtocols: readonly number[] | undefined } | EkidCandidatePreflightFailure
-> {
+): Promise<{ hostDaemonProtocols: readonly number[] | undefined } | EkidCandidatePreflightFailure> {
   try {
     const answer = await preflightInstalledEkid({
       ...options,

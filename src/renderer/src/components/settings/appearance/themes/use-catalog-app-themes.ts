@@ -3,7 +3,10 @@ import type { PluginHostListEntry } from '../../../../../../shared/plugins/plugi
 import type { PluginMarketplaceHostListing } from '../../../../../../preload/api/plugins/plugin-host-api'
 import type { PluginThemeRegistration } from '../../../../../../shared/plugins/artifacts/plugin-theme-artifact'
 import { pluginHostVersion } from '../../../../../../shared/plugins/installation/plugin-host-version'
-import { buildPluginListEntries, needsNewerEpsilonKit } from '../../../plugins/list/plugin-list-entries'
+import {
+  buildPluginListEntries,
+  needsNewerEpsilonKit
+} from '../../../plugins/list/plugin-list-entries'
 import { applyPluginAppThemeToSlot } from '../../../plugins/state/plugin-theme-apply'
 import { createPluginPagePreviewCache } from '../../../plugins/state/use-plugin-catalog'
 import { usePluginInstallAction } from '../../../plugins/state/use-plugin-install-action'

@@ -251,7 +251,10 @@ test.describe('paired-server upgrade handover and offline relaunch', () => {
   test('upgrade and downgrade handover (old release -> current -> old release): zero lost tabs or terminals, desktop-only tabs preserved, zero runtime:* writes', async ({
     testRepoPath
   }, testInfo) => {
-    test.skip(packagedExecutableMissing, `${PACKAGED_EXECUTABLE_ENV} must point at a released EpsilonKit`)
+    test.skip(
+      packagedExecutableMissing,
+      `${PACKAGED_EXECUTABLE_ENV} must point at a released EpsilonKit`
+    )
     test.setTimeout(480_000)
 
     const editorFileName = 'upgrade-handover-draft.md'

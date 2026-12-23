@@ -197,7 +197,13 @@ const WORKERS: Record<string, Line[]> = {
       agent: 'claude',
       state: 'working'
     },
-    { id: 'label', title: 'Label new issues', repo: REPOS.epsilonkitHere, agent: 'claude', state: 'done' }
+    {
+      id: 'label',
+      title: 'Label new issues',
+      repo: REPOS.epsilonkitHere,
+      agent: 'claude',
+      state: 'done'
+    }
   ],
   builder: [
     {

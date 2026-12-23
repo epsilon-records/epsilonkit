@@ -73,16 +73,25 @@ const SENTENCES: Record<AgentSessionWriteNoticeSentence, () => string> = {
   savedInOtherFolder: () =>
     translate('components.native-chat.writeNotice.savedInOtherFolder', COPY.savedInOtherFolder),
   savedByNewerEpsilonKit: () =>
-    translate('components.native-chat.writeNotice.savedByNewerEpsilonKit', COPY.savedByNewerEpsilonKit),
+    translate(
+      'components.native-chat.writeNotice.savedByNewerEpsilonKit',
+      COPY.savedByNewerEpsilonKit
+    ),
   updateEpsilonKitToKeepUsing: () =>
     translate(
       'components.native-chat.writeNotice.updateEpsilonKitToKeepUsing',
       COPY.updateEpsilonKitToKeepUsing
     ),
   chatSavedByNewerEpsilonKit: () =>
-    translate('components.native-chat.writeNotice.chatSavedByNewerEpsilonKit', COPY.chatSavedByNewerEpsilonKit),
+    translate(
+      'components.native-chat.writeNotice.chatSavedByNewerEpsilonKit',
+      COPY.chatSavedByNewerEpsilonKit
+    ),
   updateEpsilonKitToOpenChat: () =>
-    translate('components.native-chat.writeNotice.updateEpsilonKitToOpenChat', COPY.updateEpsilonKitToOpenChat),
+    translate(
+      'components.native-chat.writeNotice.updateEpsilonKitToOpenChat',
+      COPY.updateEpsilonKitToOpenChat
+    ),
   unsupported: () => translate('components.native-chat.writeNotice.unsupported', COPY.unsupported),
   notAvailable: () =>
     translate('components.native-chat.writeNotice.notAvailable', COPY.notAvailable),

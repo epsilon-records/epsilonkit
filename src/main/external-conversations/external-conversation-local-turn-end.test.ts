@@ -27,7 +27,10 @@ const SESSION_ID = 'bot-thread-chat-1'
 const PANE_KEY = chatPaneKey(SESSION_ID)
 const FOLDER_ID = 'bot-home-1'
 const WORKTREE_ID = folderWorkspaceKey(FOLDER_ID)
-const THREAD = { source: 'slack' as const, externalId: 'T0TEAM:C0EPSILONKIT:1794827703.256489:U0BOT' }
+const THREAD = {
+  source: 'slack' as const,
+  externalId: 'T0TEAM:C0EPSILONKIT:1794827703.256489:U0BOT'
+}
 const CLOUD_FEATURES = new Set<string>([CONNECTOR_CLOUD_PROMPTS_AUDIENCE_FEATURE])
 const CURSOR = { epoch: 'e1', sequence: 20 }
 const FIXED_NOW = 1_800_000_000_000

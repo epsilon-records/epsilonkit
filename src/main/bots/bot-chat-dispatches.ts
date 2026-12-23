@@ -65,7 +65,8 @@ export class BotDispatchPlacement {
   private collides(link: DispatchCreatorLink): boolean {
     return (
       this.found.has(link.id) ||
-      (!!link.assigneeEpsilonKitSessionId && this.workerSessions.has(link.assigneeEpsilonKitSessionId)) ||
+      (!!link.assigneeEpsilonKitSessionId &&
+        this.workerSessions.has(link.assigneeEpsilonKitSessionId)) ||
       (!!link.assigneePaneKey && this.workerPanes.has(link.assigneePaneKey))
     )
   }
@@ -103,7 +104,10 @@ export class BotDispatchPlacement {
     if (link.reassigned) {
       return
     }
-    if (link.assigneeEpsilonKitSessionId && !this.workerSessions.has(link.assigneeEpsilonKitSessionId)) {
+    if (
+      link.assigneeEpsilonKitSessionId &&
+      !this.workerSessions.has(link.assigneeEpsilonKitSessionId)
+    ) {
       this.workerSessions.set(link.assigneeEpsilonKitSessionId, { chatId, depth: depth + 1 })
       next.epsilonkitSessionIds.push(link.assigneeEpsilonKitSessionId)
     }
@@ -215,7 +219,9 @@ function dispatchOf(link: DispatchCreatorLink, chatId: string | null): BotChatTr
     ...(link.workerHostEnvironmentId ? { hostEnvironmentId: link.workerHostEnvironmentId } : {}),
     ...(link.serverAgent ? { agent: link.serverAgent } : {}),
     ...(link.reassigned ? { reassigned: true as const } : {}),
-    ...(link.assigneeEpsilonKitSessionId ? { workerSessionId: link.assigneeEpsilonKitSessionId } : {})
+    ...(link.assigneeEpsilonKitSessionId
+      ? { workerSessionId: link.assigneeEpsilonKitSessionId }
+      : {})
   }
 }
 

@@ -271,7 +271,9 @@ describe('foreground gone-run pending repair in host memory (Proof #3)', () => {
     const env = await createEnv()
     const home = join(env.root, 'codex')
     vi.stubEnv('CODEX_SQLITE_HOME', '')
-    vi.spyOn(codexHomes, 'resolveEpsilonKitManagedCodexHomePath').mockReturnValue(join(env.root, 'm'))
+    vi.spyOn(codexHomes, 'resolveEpsilonKitManagedCodexHomePath').mockReturnValue(
+      join(env.root, 'm')
+    )
     vi.spyOn(codexHomes, 'getSystemCodexHomePath').mockReturnValue(join(env.root, 's'))
     const v = codexView('chat-cx', home)
     env.store.setView(v)

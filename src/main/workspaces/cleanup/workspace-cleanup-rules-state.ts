@@ -59,7 +59,9 @@ export function enabledChatHistoryCleanupParts(
   >
 ): ReadonlySet<'epsilonkit-chats' | 'transcripts'> {
   return new Set([
-    ...(settings.deleteEpsilonKitChatsWithWorkspace === true ? (['epsilonkit-chats'] as const) : []),
+    ...(settings.deleteEpsilonKitChatsWithWorkspace === true
+      ? (['epsilonkit-chats'] as const)
+      : []),
     ...(settings.deleteAgentTranscriptsWithWorkspace === true ? (['transcripts'] as const) : [])
   ])
 }

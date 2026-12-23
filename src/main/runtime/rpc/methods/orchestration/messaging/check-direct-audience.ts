@@ -55,7 +55,7 @@ export function readAudienceFilteredDirectMessages(args: {
 
   const recordPage = (page: readonly AudienceMetaRow[]): void => {
     const unseen = page.filter(
-      (row) => !cache.conversation.entries.has(row.id) && !cache.orca.entries.has(row.id)
+      (row) => !cache.conversation.entries.has(row.id) && !cache.epsilonkit.entries.has(row.id)
     )
     if (unseen.length === 0) {
       return
@@ -75,7 +75,7 @@ export function readAudienceFilteredDirectMessages(args: {
       ;(classified.get(row.id) ? convEntries : epsilonkitEntries).push(entry)
     }
     insertAudienceCacheEntries(args.db, cache, cache.conversation, convEntries)
-    insertAudienceCacheEntries(args.db, cache, cache.orca, epsilonkitEntries)
+    insertAudienceCacheEntries(args.db, cache, cache.epsilonkit, epsilonkitEntries)
   }
 
   if (args.typeFilter?.length) {

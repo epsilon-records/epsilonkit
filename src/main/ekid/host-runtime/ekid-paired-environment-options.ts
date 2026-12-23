@@ -17,7 +17,9 @@ type PairedEnvironmentRuntimeOptions = Required<
 export function createEkidPairedEnvironmentOptions(): {
   runtimeOptions: PairedEnvironmentRuntimeOptions
   /** RPC owns the device registry and starts after the runtime. */
-  bindRpc: (rpc: Pick<EpsilonKitRuntimeRpcServer, 'pairedDeviceName' | 'pairedDeviceTypist'>) => void
+  bindRpc: (
+    rpc: Pick<EpsilonKitRuntimeRpcServer, 'pairedDeviceName' | 'pairedDeviceTypist'>
+  ) => void
 } {
   let rpc: Pick<EpsilonKitRuntimeRpcServer, 'pairedDeviceName' | 'pairedDeviceTypist'> | null = null
   // A headless host's own profile accepts no shares.

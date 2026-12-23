@@ -90,11 +90,13 @@ type GeneralPaneProps = {
 
 export function GeneralPane(props: GeneralPaneProps): React.JSX.Element {
   const query = useAppStoreKey('settingsSearchQuery')
-  const includeUpdateDelay = useAppStoreKey('epsilonkitProfileAuthStatus', (epsilonkitProfileAuthStatus) =>
-    isUpdateDelaySettingVisible(
-      props.settings,
-      getEpsilonKitCloudTeamCapabilities(epsilonkitProfileAuthStatus)?.teamPolicy
-    )
+  const includeUpdateDelay = useAppStoreKey(
+    'epsilonkitProfileAuthStatus',
+    (epsilonkitProfileAuthStatus) =>
+      isUpdateDelaySettingVisible(
+        props.settings,
+        getEpsilonKitCloudTeamCapabilities(epsilonkitProfileAuthStatus)?.teamPolicy
+      )
   )
   const includeRemoteServerUpdates = useAppStoreKey(
     'remoteServerUpdates',

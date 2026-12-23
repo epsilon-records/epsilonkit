@@ -168,6 +168,10 @@ export function agentMessageSenderReplacedOnHandle(
   )
   return Boolean(
     location &&
-    replacedAt(state, { ...sender, party: { ...sender.party, epsilonkitSessionId: null } }, location)
+    replacedAt(
+      state,
+      { ...sender, party: { ...sender.party, epsilonkitSessionId: null } },
+      location
+    )
   )
 }

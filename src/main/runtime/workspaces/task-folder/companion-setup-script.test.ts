@@ -69,7 +69,10 @@ describe('companion-setup-script', () => {
     await fs.mkdir(apiCheckout, { recursive: true })
     await fs.mkdir(webCheckout, { recursive: true })
     const webScript = 'pnpm install'
-    await fs.writeFile(path.join(webCheckout, 'epsilonkit.yaml'), `scripts:\n  setup: ${webScript}\n`)
+    await fs.writeFile(
+      path.join(webCheckout, 'epsilonkit.yaml'),
+      `scripts:\n  setup: ${webScript}\n`
+    )
 
     const result = await resolveTrustedCompanionSetupSteps({
       anchorRepo: { id: 'r-api', path: '/src/acme-api', displayName: 'acme-api' },

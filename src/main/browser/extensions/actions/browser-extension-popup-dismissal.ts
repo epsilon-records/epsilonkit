@@ -51,7 +51,10 @@ export function watchBrowserExtensionPopupDismissal(
     }
   }
   const onBlur = (): void => {
-    settleTimer ??= setTimeout(dismissUnlessEpsilonKitFocused, BROWSER_EXTENSION_POPUP_FOCUS_SETTLE_MS)
+    settleTimer ??= setTimeout(
+      dismissUnlessEpsilonKitFocused,
+      BROWSER_EXTENSION_POPUP_FOCUS_SETTLE_MS
+    )
   }
   const stopWatchingInput = [...epsilonkitWindowContents(mainWindow)].map((contents) =>
     onBrowserInputPress(contents, () => {

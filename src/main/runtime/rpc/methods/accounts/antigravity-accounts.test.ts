@@ -138,7 +138,10 @@ it("selecting another host account lists the host agy catalog again and leaves E
     throw new Error('select streams')
   }
   await select.handler({ target: { runtime: 'host' }, accountId: host.b }, context)
-  expect([store.shouldRefresh(hostAgy!), store.shouldRefresh('epsilonkit-home')]).toEqual([true, false])
+  expect([store.shouldRefresh(hostAgy!), store.shouldRefresh('epsilonkit-home')]).toEqual([
+    true,
+    false
+  ])
 })
 
 it("selecting a WSL distro's account reads its agy login only as the switch needs", async () => {

@@ -157,7 +157,8 @@ export function createSkillsApi(): NonNullable<Partial<PreloadApi>['skills']> {
     discover: (target) =>
       callRuntimeResult<SkillDiscoveryResult>('skills.discover', target, 15_000),
     // Why: browser clients have no local skill homes; remote hosts plan their own (not here).
-    bundledPlan: () => Promise.reject(new Error('Updating EpsilonKit skills requires the desktop app.')),
+    bundledPlan: () =>
+      Promise.reject(new Error('Updating EpsilonKit skills requires the desktop app.')),
     bundledExecute: () =>
       Promise.reject(new Error('Updating EpsilonKit skills requires the desktop app.')),
     bundledAutoUpdate: () =>

@@ -44,7 +44,9 @@ describe('startup qualification of a standalone slot', () => {
         undefined
       )
     ).toBe(false)
-    expect(await isQualifiableEkidSlot('/opt/epsilonkit-server/ekid', profile, undefined)).toBe(false)
+    expect(await isQualifiableEkidSlot('/opt/epsilonkit-server/ekid', profile, undefined)).toBe(
+      false
+    )
 
     // A data root configured through a link owns the same slots, whichever spelling the slot has.
     const alias = `${userDataPath}-alias`
@@ -59,7 +61,9 @@ describe('startup qualification of a standalone slot', () => {
         undefined
       )
     ).toBe(true)
-    expect(await isQualifiableEkidSlot('/opt/epsilonkit-server/ekid', aliased, undefined)).toBe(false)
+    expect(await isQualifiableEkidSlot('/opt/epsilonkit-server/ekid', aliased, undefined)).toBe(
+      false
+    )
     expect(
       await isQualifiableEkidSlot(
         '/opt/epsilonkit-server/ekid',

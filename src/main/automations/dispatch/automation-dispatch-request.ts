@@ -29,10 +29,7 @@ import {
   automationRunFailure,
   type AutomationRunFailure
 } from '../../../shared/automations/history/automation-run-failure-copy'
-import {
-  isEkidFencedAutomation,
-  EKID_FENCED_AUTOMATION
-} from '../ownership/ekid-fenced-automation'
+import { isEkidFencedAutomation, EKID_FENCED_AUTOMATION } from '../ownership/ekid-fenced-automation'
 import { AutomationDispatchCancelledError } from './automation-dispatch-cancelled-error'
 
 export { AutomationDispatchCancelledError }

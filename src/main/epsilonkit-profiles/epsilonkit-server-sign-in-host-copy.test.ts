@@ -82,7 +82,10 @@ describe('EpsilonKit account sign-in refusals on the wire', () => {
   })
 
   it('keeps an uncoded exchange failure as English only', async () => {
-    const flow = await failedFlowFor({ status: 'failed', error: 'epsilonkit_cloud_request_failed_400' })
+    const flow = await failedFlowFor({
+      status: 'failed',
+      error: 'epsilonkit_cloud_request_failed_400'
+    })
     expect(flow.error).toBe(
       "EpsilonKit Cloud didn't accept that code. It may have expired or already been used. Start again."
     )

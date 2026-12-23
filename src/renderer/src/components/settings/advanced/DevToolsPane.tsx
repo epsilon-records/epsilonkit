@@ -10,7 +10,10 @@ import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import type { AppState } from '@/store/types'
-import { EpsilonKitSignInButton, EpsilonKitSignInWaitNotice } from '../../epsilonkit-profiles/EpsilonKitSignInProgress'
+import {
+  EpsilonKitSignInButton,
+  EpsilonKitSignInWaitNotice
+} from '../../epsilonkit-profiles/EpsilonKitSignInProgress'
 import { appStoreActions } from '@/store/actions'
 
 const LONG_WORKSPACE_NAME = 'feature/dev-toast-layout-with-a-long-workspace-name'
@@ -175,7 +178,10 @@ function EpsilonKitCloudDevSubsection(): React.JSX.Element {
               </Button>
             ) : (
               <EpsilonKitSignInButton variant="outline" size="sm">
-                {t('auto.components.settings.DevToolsPane.epsilonkitCloudConnect', 'Connect profile')}
+                {t(
+                  'auto.components.settings.DevToolsPane.epsilonkitCloudConnect',
+                  'Connect profile'
+                )}
               </EpsilonKitSignInButton>
             )}
             {connected ? null : <EpsilonKitSignInWaitNotice className="basis-full" />}

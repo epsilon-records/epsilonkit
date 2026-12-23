@@ -99,7 +99,10 @@ it('leaves non-Codex, unkeyed, special-presentation, and subagent assistant item
     sessionId: 's',
     recordId: 'r1'
   })
-  const epsilonkitSynthetic = agentJournalItemKey({ provider: 'epsilonkit', clientMessageId: 'msg-1' })
+  const epsilonkitSynthetic = agentJournalItemKey({
+    provider: 'epsilonkit',
+    clientMessageId: 'msg-1'
+  })
   const unkeyed = 'plain-id'
   const codexSubagent = codexKey()
   const codexPresentation = codexKey()

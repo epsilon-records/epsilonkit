@@ -120,7 +120,10 @@ describe('status bar item alignment', () => {
 
   it('requires the alignment engine floor only when declared, covers this build, and forbids runtime patches', () => {
     expect(
-      satisfiesEpsilonKitEngineRange(PLUGIN_SCHEMA_NEWEST_SINCE, `>=${PLUGIN_STATUS_BAR_ALIGNMENT_SINCE}`)
+      satisfiesEpsilonKitEngineRange(
+        PLUGIN_SCHEMA_NEWEST_SINCE,
+        `>=${PLUGIN_STATUS_BAR_ALIGNMENT_SINCE}`
+      )
     ).toBe(true)
     expect(parseItems('>=1.4.248')).toMatchObject({ ok: true })
     expect(parseItems('>=1.4.248', 'left')).toMatchObject({

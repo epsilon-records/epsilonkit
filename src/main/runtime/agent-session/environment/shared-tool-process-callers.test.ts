@@ -99,7 +99,10 @@ describe('SharedToolProcessSession', () => {
   })
 
   it('publishes per-session ORCA_CHAT_SCRATCH_DIR and visuals prompt, or null when visuals are off', async () => {
-    const sealedWithVisuals = { ...SEALED, ORCA_CHAT_SCRATCH_DIR: '/epsilonkit-data/chat-scratch/abc' }
+    const sealedWithVisuals = {
+      ...SEALED,
+      ORCA_CHAT_SCRATCH_DIR: '/epsilonkit-data/chat-scratch/abc'
+    }
     const { session, writes } = launched(sealedWithVisuals, '## Inline visuals\nRead SKILL.md')
     await session.publishFor({ link: { handle: { nativeId: 'hermes-visuals' } } })
     expect(writes[0]).toMatchObject({

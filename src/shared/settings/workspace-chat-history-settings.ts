@@ -35,7 +35,9 @@ export function chatHistoryDeletionUpdates(
   const legacy = names('deleteChatHistoryWithWorkspace') && !mirrored
   const both = legacy ? updates.deleteChatHistoryWithWorkspace === true : undefined
   const epsilonkit =
-    both ?? (updates.deleteEpsilonKitChatsWithWorkspace ?? current.deleteEpsilonKitChatsWithWorkspace) === true
+    both ??
+    (updates.deleteEpsilonKitChatsWithWorkspace ?? current.deleteEpsilonKitChatsWithWorkspace) ===
+      true
   const transcripts =
     both ??
     (updates.deleteAgentTranscriptsWithWorkspace ?? current.deleteAgentTranscriptsWithWorkspace) ===

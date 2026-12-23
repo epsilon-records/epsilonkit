@@ -1,5 +1,8 @@
 import { useSyncExternalStore } from 'react'
-import { EpsilonKitReservedRegions, type ReservedRegions } from '../../modules/epsilonkit-reserved-regions/src'
+import {
+  EpsilonKitReservedRegions,
+  type ReservedRegions
+} from '../../modules/epsilonkit-reserved-regions/src'
 
 const NO_REGIONS: ReservedRegions = { divisions: [], occlusions: [] }
 

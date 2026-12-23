@@ -120,7 +120,9 @@ describe('git-checkpoint capture-time LFS filter metadata (STA-23556)', () => {
         'set',
         '_lfs'
       ])
-    ).toBe(`epsilonkit checkpoint ref=${ref}\n\nEpsilonKit-Checkpoint-Lfs-Filters: ["_lfs","custom+lfs","lfs"]`)
+    ).toBe(
+      `epsilonkit checkpoint ref=${ref}\n\nEpsilonKit-Checkpoint-Lfs-Filters: ["_lfs","custom+lfs","lfs"]`
+    )
 
     expect(parseCheckpointLfsFilters(`epsilonkit checkpoint ref=${ref}`)).toEqual([])
     expect(
@@ -129,13 +131,19 @@ describe('git-checkpoint capture-time LFS filter metadata (STA-23556)', () => {
       )
     ).toEqual(['lfs', 'custom+lfs', '_lfs'])
     expect(
-      parseCheckpointLfsFilters(`feat: spoofed commit\n\nEpsilonKit-Checkpoint-Lfs-Filters: ["lfs"]`)
+      parseCheckpointLfsFilters(
+        `feat: spoofed commit\n\nEpsilonKit-Checkpoint-Lfs-Filters: ["lfs"]`
+      )
     ).toEqual([])
     expect(
-      parseCheckpointLfsFilters(`epsilonkit checkpoint ref=${ref}\n\nEpsilonKit-Checkpoint-Lfs-Filters: {bad`)
+      parseCheckpointLfsFilters(
+        `epsilonkit checkpoint ref=${ref}\n\nEpsilonKit-Checkpoint-Lfs-Filters: {bad`
+      )
     ).toEqual([])
     expect(
-      parseCheckpointLfsFilters(`epsilonkit checkpoint ref=${ref}\n\nEpsilonKit-Checkpoint-Lfs-Filters: "lfs"`)
+      parseCheckpointLfsFilters(
+        `epsilonkit checkpoint ref=${ref}\n\nEpsilonKit-Checkpoint-Lfs-Filters: "lfs"`
+      )
     ).toEqual([])
 
     const signedCommit = [

@@ -9,7 +9,8 @@ import type {
 import type { PreloadApi } from '../../api-types'
 
 export const epsilonkitUninstallApi = {
-  getPlan: (): Promise<EpsilonKitUninstallPlan> => ipcRenderer.invoke('epsilonkitUninstall:getPlan'),
+  getPlan: (): Promise<EpsilonKitUninstallPlan> =>
+    ipcRenderer.invoke('epsilonkitUninstall:getPlan'),
   commitPlan: async (planId, onProgress): Promise<EpsilonKitUninstallCommitPlanResult> => {
     const listener = (
       _event: Electron.IpcRendererEvent,
@@ -29,7 +30,11 @@ export const epsilonkitUninstallApi = {
   },
   runStep: (
     args: EpsilonKitUninstallRunStepArgs & { planId: string }
-  ): Promise<EpsilonKitUninstallCommitPlanResult> => ipcRenderer.invoke('epsilonkitUninstall:runStep', args),
-  finish: (action: EpsilonKitUninstallFinishAction, planId: string): Promise<EpsilonKitUninstallPlan | null> =>
+  ): Promise<EpsilonKitUninstallCommitPlanResult> =>
+    ipcRenderer.invoke('epsilonkitUninstall:runStep', args),
+  finish: (
+    action: EpsilonKitUninstallFinishAction,
+    planId: string
+  ): Promise<EpsilonKitUninstallPlan | null> =>
     ipcRenderer.invoke('epsilonkitUninstall:finish', action, planId)
 } satisfies PreloadApi['epsilonkitUninstall']

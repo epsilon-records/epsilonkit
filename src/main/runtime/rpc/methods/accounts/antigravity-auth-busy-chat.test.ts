@@ -467,7 +467,8 @@ describe('Antigravity key and auth changes let busy chats finish', () => {
     expect(
       afterSwitch.ok &&
         afterSwitch.page.items.some(
-          (item) => item.body.kind === 'status' && item.body.providerFrame?.provider === 'epsilonkit'
+          (item) =>
+            item.body.kind === 'status' && item.body.providerFrame?.provider === 'epsilonkit'
         )
     ).toBe(false)
 

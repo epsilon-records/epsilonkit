@@ -21,7 +21,10 @@ import { teammateViewOwner } from '../../../../shared/workspace/identity/teammat
 afterEach(() => {
   vi.unstubAllEnvs()
   // Test files share this process: leave no signed-in account behind.
-  initializeActiveTeamProfile('/epsilonkit-one-link', createDefaultLocalEpsilonKitProfile(1))(undefined)
+  initializeActiveTeamProfile(
+    '/epsilonkit-one-link',
+    createDefaultLocalEpsilonKitProfile(1)
+  )(undefined)
 })
 
 const credential = { kind: 'token' as const, deviceToken: 'token' }
@@ -51,7 +54,10 @@ function signInWithRelayOneLink(on: boolean): void {
     email: 'r@example.test',
     linkedAt: 1
   }
-  initializeActiveTeamProfile('/epsilonkit-one-link', { ...createDefaultLocalEpsilonKitProfile(1), cloud })({
+  initializeActiveTeamProfile('/epsilonkit-one-link', {
+    ...createDefaultLocalEpsilonKitProfile(1),
+    cloud
+  })({
     accessToken: 'access',
     refreshToken: 'refresh',
     expiresAt: 2,

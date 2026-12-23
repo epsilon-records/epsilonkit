@@ -46,7 +46,10 @@ export function botLinearErrorMessage(code: string, hostName: string | null): st
     case 'linear_unavailable':
       return translate('bots.linear.errors.unavailable', 'Linear did not answer. Try again.')
     case 'signed_out':
-      return translate('bots.linear.errors.signedOut', 'Sign in to EpsilonKit Cloud to connect Linear.')
+      return translate(
+        'bots.linear.errors.signedOut',
+        'Sign in to EpsilonKit Cloud to connect Linear.'
+      )
     case 'cloud_unreachable':
       return translate(
         'bots.linear.errors.unreachable',
@@ -79,10 +82,17 @@ export function linearWorkspaceLabel(name: string, urlKey: string | undefined): 
 /** Who EpsilonKit acts as in Linear, and from where. */
 export function linearActsAs(hostName: string | null): string {
   return hostName
-    ? translate('bots.linear.setup.actsOnHost', 'EpsilonKit acts as that Linear user from {{host}}.', {
-        host: hostName
-      })
-    : translate('bots.linear.setup.actsAsYou', 'EpsilonKit acts as you in Linear from this computer.')
+    ? translate(
+        'bots.linear.setup.actsOnHost',
+        'EpsilonKit acts as that Linear user from {{host}}.',
+        {
+          host: hostName
+        }
+      )
+    : translate(
+        'bots.linear.setup.actsAsYou',
+        'EpsilonKit acts as you in Linear from this computer.'
+      )
 }
 
 /** What to type on a Linear issue to ask the bot. */

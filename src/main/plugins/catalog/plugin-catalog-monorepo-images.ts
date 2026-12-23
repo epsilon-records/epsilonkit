@@ -36,9 +36,10 @@ export async function fillMonorepoReleaseImages(
   ) {
     return { entry, readBlob }
   }
-  const manifestBytes = await readBlob(`${prefix}/epsilonkit-plugin.json`, MANIFEST_MAX_BYTES).catch(
-    () => null
-  )
+  const manifestBytes = await readBlob(
+    `${prefix}/epsilonkit-plugin.json`,
+    MANIFEST_MAX_BYTES
+  ).catch(() => null)
   const manifest = manifestBytes ? parseManifest(manifestBytes, memo?.manifests) : null
   const read = new Map<string, Buffer>()
   const images = await catalogImagesFromManifest({

@@ -223,10 +223,7 @@ export function planEkidTransactionRecovery(
       ? planEkidDecommissionRecovery(transaction, committed)
       : recordChangedRefusal(transaction)
   }
-  if (
-    transaction.recordAfter &&
-    sameEkidActivationRecord(currentRecord, transaction.recordAfter)
-  ) {
+  if (transaction.recordAfter && sameEkidActivationRecord(currentRecord, transaction.recordAfter)) {
     return {
       action: 'stabilize-committed',
       activeVersion: transaction.recordAfter.active

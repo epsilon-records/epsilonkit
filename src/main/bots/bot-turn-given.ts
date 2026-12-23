@@ -84,7 +84,9 @@ export function launchedBotTurnGiven(launch: {
   const launchedHomeKeys = { soul: fingerprint(files.soul), memory: fingerprint(files.memory) }
   // A rewind wipes the record's rules receipt; ignore in-memory `prior` from before the rewind.
   const rewound =
-    prior !== undefined && prior.epsilonkitRules.recorded !== null && launch.epsilonkitRules.recorded === null
+    prior !== undefined &&
+    prior.epsilonkitRules.recorded !== null &&
+    launch.epsilonkitRules.recorded === null
   const kept = resumed && !rewound ? prior : undefined
   const resumedKey = <K extends keyof AgentSessionBotContextKeys & keyof BotTurnGiven>(k: K) =>
     resumed ? (kept ? kept[k] : (recordedKeys?.[k] ?? null)) : null

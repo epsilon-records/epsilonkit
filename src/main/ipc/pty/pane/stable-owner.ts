@@ -72,7 +72,8 @@ export function resolveStablePaneOwner(
     return null
   }
   let resolved: ReturnType<EpsilonKitRuntimeService['resolveTerminalPane']> | null = null
-  let resolvedHandleCandidate: ReturnType<EpsilonKitRuntimeService['resolveTerminalPane']> | null = null
+  let resolvedHandleCandidate: ReturnType<EpsilonKitRuntimeService['resolveTerminalPane']> | null =
+    null
   if (runtime && typeof runtime.resolveTerminalPane === 'function') {
     try {
       const candidate = runtime.resolveTerminalPane(paneKey, worktreeId)

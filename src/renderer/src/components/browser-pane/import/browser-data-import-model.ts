@@ -88,7 +88,10 @@ export function resolveActiveEpsilonKitProfileAccountEmail(state: {
   if (state.epsilonkitProfileAuthStatus) {
     return state.epsilonkitProfileAuthStatus.cloud?.email ?? null
   }
-  return state.epsilonkitProfiles.find((p) => p.id === state.activeEpsilonKitProfileId)?.cloud?.email ?? null
+  return (
+    state.epsilonkitProfiles.find((p) => p.id === state.activeEpsilonKitProfileId)?.cloud?.email ??
+    null
+  )
 }
 
 function normalizeAccountEmail(value: string | null | undefined): string | null {

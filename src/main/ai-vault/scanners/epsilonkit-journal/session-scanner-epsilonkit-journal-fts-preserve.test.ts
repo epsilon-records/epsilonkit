@@ -4,9 +4,9 @@ import { join } from 'node:path'
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 vi.mock('./session-scanner-epsilonkit-journal-worker', async (importOriginal) =>
-  (await import('./session-scanner-epsilonkit-journal-worker.test-fixture')).realEpsilonKitJournalWorker(
-    await importOriginal()
-  )
+  (
+    await import('./session-scanner-epsilonkit-journal-worker.test-fixture')
+  ).realEpsilonKitJournalWorker(await importOriginal())
 )
 import { disposeRealEpsilonKitJournalWorker } from './session-scanner-epsilonkit-journal-worker.test-fixture'
 
@@ -109,7 +109,9 @@ describe('EpsilonKit journal FTS preservation on skipped or non-ENOENT discovery
     seedSingleDevinSession(roots.epsilonkitJournalDbPath, join(root, 'ws-preserve'))
 
     // Skipped or unenumerated journal discovery must not seed an empty enumerated container.
-    expect(sessionSearchEnumeratedContainers([], [], []).has(roots.epsilonkitJournalDbPath)).toBe(false)
+    expect(sessionSearchEnumeratedContainers([], [], []).has(roots.epsilonkitJournalDbPath)).toBe(
+      false
+    )
     expect(
       sessionSearchEnumeratedContainers(
         [],

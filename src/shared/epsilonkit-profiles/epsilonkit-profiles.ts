@@ -46,11 +46,22 @@ export type EpsilonKitCloudOrgSummary = {
   role?: string
 }
 
-export type { EpsilonKitCloudCapabilities, EpsilonKitCloudCapabilityFlags } from './epsilonkit-cloud-capabilities'
+export type {
+  EpsilonKitCloudCapabilities,
+  EpsilonKitCloudCapabilityFlags
+} from './epsilonkit-cloud-capabilities'
 
-export type EpsilonKitCloudSessionPersistence = 'none' | 'encrypted' | 'memory-only' | 'dev-plaintext'
+export type EpsilonKitCloudSessionPersistence =
+  | 'none'
+  | 'encrypted'
+  | 'memory-only'
+  | 'dev-plaintext'
 
-export type EpsilonKitProfileAuthState = 'local' | 'unconfigured' | 'connected' | 'reconnect-required'
+export type EpsilonKitProfileAuthState =
+  | 'local'
+  | 'unconfigured'
+  | 'connected'
+  | 'reconnect-required'
 
 export type EpsilonKitProfileAuthStatus = {
   activeProfileId: string

@@ -109,4 +109,6 @@ async function ownServersEffective(
 const enabledUserServers = (
   effective: ReadonlyMap<string, EffectiveServerState>
 ): BotInheritedTool[] =>
-  [...effective].flatMap(([name, state]) => (state.disabled || state.epsilonkitOwned ? [] : [{ name }]))
+  [...effective].flatMap(([name, state]) =>
+    state.disabled || state.epsilonkitOwned ? [] : [{ name }]
+  )

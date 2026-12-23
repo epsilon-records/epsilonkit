@@ -19,10 +19,7 @@ type ServerRow = {
 
 /** Prefer server-owned groups over retained copies. Without a group catalog, infer from server rows/ancestors but retain ancestors needed by moving rows: the server may lack them. */
 export function serverHeldProjectGroups(
-  payload: Pick<
-    EkidMigrationCatalogPayload,
-    'repositories' | 'folderWorkspaces' | 'projectGroups'
-  >,
+  payload: Pick<EkidMigrationCatalogPayload, 'repositories' | 'folderWorkspaces' | 'projectGroups'>,
   linked: { repositoryIds: ReadonlySet<string>; folderWorkspaceIds: ReadonlySet<string> },
   server: readonly ServerRow[],
   serverGroups: Pick<EkidServerFolderCatalog, 'projectGroups'> | undefined

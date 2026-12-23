@@ -109,8 +109,7 @@ export async function rollBackUnchangedEkidActivation(
         await writeEkidActivationRecord(options, rolledBack)
         return { outcome: 'rolled-back', record: rolledBack }
       },
-      () =>
-        refuse('ekid_boot_rollback_fence_held', 'Another run holds the activation fence.', true)
+      () => refuse('ekid_boot_rollback_fence_held', 'Another run holds the activation fence.', true)
     )
   } catch (error) {
     return refuse(

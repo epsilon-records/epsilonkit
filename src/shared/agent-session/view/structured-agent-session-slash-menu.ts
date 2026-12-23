@@ -83,7 +83,13 @@ export function structuredSessionSlashCommands(
     ? [
         { name: 'plan', description: 'Switch to Plan mode', epsilonkitOwned: true },
         ...(agent === 'codex'
-          ? [{ name: 'default', description: 'Switch to Build mode', epsilonkitOwned: true as const }]
+          ? [
+              {
+                name: 'default',
+                description: 'Switch to Build mode',
+                epsilonkitOwned: true as const
+              }
+            ]
           : [])
       ]
     : []

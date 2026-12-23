@@ -149,7 +149,11 @@ describe('an EpsilonKit chat cleared with /new', () => {
     const dbPath = join(root, 'agent-sessions.sqlite')
     createJournalDb(dbPath)
     const read = (sessionId: string) =>
-      parseEpsilonKitJournalSqliteSession({ dbPath, epsilonkitSessionId: sessionId, platform: 'win32' })
+      parseEpsilonKitJournalSqliteSession({
+        dbPath,
+        epsilonkitSessionId: sessionId,
+        platform: 'win32'
+      })
 
     seedChat({
       dbPath,

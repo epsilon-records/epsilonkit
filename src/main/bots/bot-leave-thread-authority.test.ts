@@ -103,7 +103,11 @@ const cases: [string, ReturnType<typeof running>, ReturnType<typeof leaveThreadR
     'leave_refused_mixed'
   ],
   // EpsilonKit's continue opens the next turn: it never inherits the cut turn's request, or its refusal.
-  ['EpsilonKit continuing a cut-short turn', running(typedInEpsilonKit, [], EPSILONKIT), 'leave_refused_mixed'],
+  [
+    'EpsilonKit continuing a cut-short turn',
+    running(typedInEpsilonKit, [], EPSILONKIT),
+    'leave_refused_mixed'
+  ],
   ['a message EpsilonKit has no send for', running(typedInEpsilonKit), 'leave_refused_mixed'],
   ['two people in this thread', running(fromThread(person()), [fromThread(person('owner'))]), null],
   [

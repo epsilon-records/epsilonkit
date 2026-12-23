@@ -16,7 +16,10 @@ import {
   shareIdOfSharedHostId
 } from '../../../shared/workspace/identity/shared-folder-workspace-id'
 
-export type NotificationWorkspaceRuntime = Pick<EpsilonKitRuntimeService, 'resolveWorkspaceIdentity'>
+export type NotificationWorkspaceRuntime = Pick<
+  EpsilonKitRuntimeService,
+  'resolveWorkspaceIdentity'
+>
 
 export function resolveNotificationWorkspace(
   request: NotificationDispatchRequest | undefined,

@@ -77,7 +77,9 @@ function dshPolicy(
   const patch = JSON.stringify([
     { id: 'tools', config: { mode: 'native' } },
     {
-      insert: [{ id: 'epsilonkit-text-read-policy', name: `${TEXT_TASK_DIRECTORY}/text-task-policy.mjs` }]
+      insert: [
+        { id: 'epsilonkit-text-read-policy', name: `${TEXT_TASK_DIRECTORY}/text-task-policy.mjs` }
+      ]
     },
     { id: 'headless-runner', inject: ['headlessStartup', 'epsilonkitTextReadPolicy'] }
   ])

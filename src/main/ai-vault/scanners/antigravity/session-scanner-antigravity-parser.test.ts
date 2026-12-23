@@ -55,7 +55,8 @@ describe('Antigravity session scanner parser', () => {
       step({
         source: 'USER_EXPLICIT',
         type: 'USER_INPUT',
-        content: '<USER_REQUEST>[EpsilonKit: workspace context updated for this session]</USER_REQUEST>',
+        content:
+          '<USER_REQUEST>[EpsilonKit: workspace context updated for this session]</USER_REQUEST>',
         created_at: '2026-12-01T10:00:00.000Z'
       }),
       step({
@@ -121,7 +122,10 @@ describe('Antigravity session scanner parser', () => {
       if (!session) {
         throw new Error('expected a parsed session')
       }
-      const stale = { ...session, title: '<epsilonkit_context>mentioned /repo/auth.ts</epsilonkit_context>' }
+      const stale = {
+        ...session,
+        title: '<epsilonkit_context>mentioned /repo/auth.ts</epsilonkit_context>'
+      }
       const row = (cached: AiVaultSession): PersistedSessionParseCacheEntry => ({
         mtimeMs: 1,
         sizeBytes: 1,
@@ -138,7 +142,9 @@ describe('Antigravity session scanner parser', () => {
       )
       cache.close()
       const raw = new Database(cachePath)
-      raw.prepare("DELETE FROM meta WHERE key = 'antigravity_epsilonkit_context_rows_version'").run()
+      raw
+        .prepare("DELETE FROM meta WHERE key = 'antigravity_epsilonkit_context_rows_version'")
+        .run()
       raw.close()
 
       const repaired = new SessionParseCacheDatabase(cachePath)

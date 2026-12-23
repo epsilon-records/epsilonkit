@@ -85,7 +85,9 @@ describe('agent-sender-index incremental whole-host and lazy chat tab resolution
       }
     })
 
-    expect(readAgentSender(state2, 'local', 'epsilonkit_session_id:s-4')?.sessionId).toBe('s-4-moved')
+    expect(readAgentSender(state2, 'local', 'epsilonkit_session_id:s-4')?.sessionId).toBe(
+      's-4-moved'
+    )
     expect(readAgentSender(state2, 'local', 'epsilonkit_session_id:s-1')).toBeUndefined()
     expect(readAgentSender(state2, 'local', 'epsilonkit_session_id:s-5')).toBeUndefined()
     expect(readAgentSender(state2, 'local', 'epsilonkit_session_id:s-1-override')?.sessionId).toBe(
@@ -103,7 +105,9 @@ describe('agent-sender-index incremental whole-host and lazy chat tab resolution
     expect(readAgentSender(state3, 'local', 'epsilonkit_session_id:s-1')?.sessionId).toBe('s-1')
     expect(readAgentSender(state3, 'local', 'epsilonkit_session_id:s-5')?.sessionId).toBe('s-5')
     expect(readAgentSender(state3, 'local', 'epsilonkit_session_id:s-1-override')).toBeUndefined()
-    expect(readAgentSender(state3, 'local', 'epsilonkit_session_id:s-6')?.sessionId).toBe('s-6-moved')
+    expect(readAgentSender(state3, 'local', 'epsilonkit_session_id:s-6')?.sessionId).toBe(
+      's-6-moved'
+    )
 
     const moved = movedAgentSenderChannels(state1, state2, [
       `sender\0${JSON.stringify(['local', 'epsilonkit_session_id:s-4'])}`,

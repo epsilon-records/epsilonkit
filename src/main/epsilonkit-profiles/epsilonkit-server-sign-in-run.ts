@@ -40,7 +40,9 @@ const FLOW_TTL_MS = 10 * 60 * 1000
 export type SignInCode = { code: string; state: string; redirectUri: string }
 export type SignInResult = { account: EpsilonKitAccountServerStatus }
 // The flow's kind stays on the host; clients still see only the intent.
-export type SignInProvider = EpsilonKitAccountSignInIntent | `${EpsilonKitAccountSignInIntent}:approve`
+export type SignInProvider =
+  | EpsilonKitAccountSignInIntent
+  | `${EpsilonKitAccountSignInIntent}:approve`
 type SignInChannel = CallerOwnedSignInChannel<EpsilonKitAccountSignInPrompt, SignInCode>
 
 export type EpsilonKitServerSignInDeps = {
@@ -212,7 +214,10 @@ function moveContext(deps: EpsilonKitServerSignInDeps): ServerSignInMoveContext 
 const MOVE_CONTEXT_MAX_OWNERS = 8
 const MOVE_CONTEXT_MAX_BOT_NAMES = 5
 
-function assertMayStart(deps: EpsilonKitServerSignInDeps, intent: EpsilonKitAccountSignInIntent): void {
+function assertMayStart(
+  deps: EpsilonKitServerSignInDeps,
+  intent: EpsilonKitAccountSignInIntent
+): void {
   if (intent === 'sign-in' && deps.account.getAuthStatus().state === 'connected') {
     throw new Error('This server is already signed in. Use Switch account to change it.')
   }

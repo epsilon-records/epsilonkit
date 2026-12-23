@@ -24,7 +24,8 @@ export const PLUGIN_VIEW_COMMAND_SPECS: CommandSpec[] = [
   },
   {
     path: ['plugin', 'shot'],
-    summary: 'Save a PNG of a plugin panel exactly as EpsilonKit draws it, to look at what you built',
+    summary:
+      'Save a PNG of a plugin panel exactly as EpsilonKit draws it, to look at what you built',
     usage:
       "eki plugin shot <plugin-key|dir> [--panel <id> | --editor <file> | --status-bar | --window] [--theme <light|dark>] [--width <px>] [--height <px>] [--act '<json>' [--in-place] | --scenario <name>] [--out <file.png>] [--json]",
     allowedFlags: [

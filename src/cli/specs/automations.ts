@@ -179,8 +179,7 @@ export const AUTOMATION_COMMAND_SPECS: CommandSpec[] = [
   {
     path: ['automations', 'trigger-options'],
     summary: 'List the events a bot automation can start on',
-    usage:
-      'eki automations trigger-options [--bot <name>] [--source slack|github|linear] [--json]',
+    usage: 'eki automations trigger-options [--bot <name>] [--source slack|github|linear] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'source', 'bot'],
     notes: ["Use --bot to see which sources that bot's connectors let it start on."],
     examples: [
@@ -229,8 +228,7 @@ export const AUTOMATION_COMMAND_SPECS: CommandSpec[] = [
   {
     path: ['automations', 'runs'],
     summary: 'List automation run history',
-    usage:
-      'eki automations runs [--id <automation-id>] [--limit <n>] [--cursor <cursor>] [--json]',
+    usage: 'eki automations runs [--id <automation-id>] [--limit <n>] [--cursor <cursor>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'id', 'limit', 'cursor'],
     notes: [
       'Without --limit or --cursor, reads the whole history in pages, so a large history from a paired server still fits in its replies.',

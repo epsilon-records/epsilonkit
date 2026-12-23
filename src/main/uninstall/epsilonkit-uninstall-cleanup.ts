@@ -74,12 +74,16 @@ function isEpsilonKitOwnedCli(status: CliInstallStatus | null): status is CliIns
 }
 
 /** Read-only: lists what EpsilonKit added outside its own folders. */
-export async function buildEpsilonKitUninstallPlan(host: EpsilonKitUninstallHost): Promise<EpsilonKitUninstallPlan> {
+export async function buildEpsilonKitUninstallPlan(
+  host: EpsilonKitUninstallHost
+): Promise<EpsilonKitUninstallPlan> {
   const registryAgents: EpsilonKitUninstallAgentEntry[] = (await getManagedAgentHookStatuses())
     .filter((status) => status.managedHooksPresent)
     .map((status) => ({
       agent: status.agent,
-      paths: getAgentHookConfigPaths(status).map((path) => describeEpsilonKitUninstallPath(path, host)),
+      paths: getAgentHookConfigPaths(status).map((path) =>
+        describeEpsilonKitUninstallPath(path, host)
+      ),
       state: 'present',
       detail: null
     }))
@@ -149,7 +153,9 @@ async function runAgentHooks(
     return plan.agents
   }
   const update = (
-    outcome: (entry: EpsilonKitUninstallAgentEntry) => Pick<EpsilonKitUninstallAgentEntry, 'state' | 'detail'>
+    outcome: (
+      entry: EpsilonKitUninstallAgentEntry
+    ) => Pick<EpsilonKitUninstallAgentEntry, 'state' | 'detail'>
   ): EpsilonKitUninstallAgentEntry[] =>
     plan.agents.map((entry) => (pending.includes(entry) ? { ...entry, ...outcome(entry) } : entry))
   const otherBuild = plan.otherEpsilonKitBuildName

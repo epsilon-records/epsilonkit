@@ -143,7 +143,10 @@ export function EpsilonKitYamlApprovalRow({
       forceVisible={forceVisible}
       keywords={searchKeywords(
         [
-          { key: 'auto.components.settings.repository.search.603c68b68c', fallback: 'epsilonkit.yaml' },
+          {
+            key: 'auto.components.settings.repository.search.603c68b68c',
+            fallback: 'epsilonkit.yaml'
+          },
           {
             key: 'components.settings.RepositoryHooksSection.keywordApprove',
             fallback: 'approve'
@@ -206,7 +209,10 @@ export function EpsilonKitYamlApprovalRow({
                 'Revoke approval of epsilonkit.yaml scripts'
               )}
             >
-              {t('components.settings.RepositoryHooksSection.revokeEpsilonKitYamlApproval', 'Revoke')}
+              {t(
+                'components.settings.RepositoryHooksSection.revokeEpsilonKitYamlApproval',
+                'Revoke'
+              )}
             </Button>
           )}
           {!isApproved && hasSharedScript && (

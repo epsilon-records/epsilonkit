@@ -19,10 +19,7 @@ export const GOOGLE_READ_COMMAND_SPECS: CommandSpec[] = [
       'Lists 20 threads (--limit up to 50) with sender, subject, date and a snippet; the last line gives the next page.',
       CONTENT
     ],
-    examples: [
-      'eki gmail search "from:sam newer_than:7d"',
-      'eki gmail search "is:unread in:inbox"'
-    ]
+    examples: ['eki gmail search "from:sam newer_than:7d"', 'eki gmail search "is:unread in:inbox"']
   },
   {
     path: ['gmail', 'read'],

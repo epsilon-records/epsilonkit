@@ -5,7 +5,10 @@ import { resolvePromotionWriteTarget } from './config-settings-promotion-write-t
 import { ConcurrentFileEditError } from '../../../filesystem/concurrent-file-edit-guard'
 import { writeTomlConfigAtomically } from '../toml/config-toml-atomic-write'
 import { resolvesIntoWslShare } from '../../../wsl/filesystem/wsl-share-path-resolution'
-import { getEpsilonKitManagedCodexHomePath, getSystemCodexHomePath } from '../homes/codex-home-paths'
+import {
+  getEpsilonKitManagedCodexHomePath,
+  getSystemCodexHomePath
+} from '../homes/codex-home-paths'
 import { upsertPromotedSettingsInContent } from './codex-config-settings-upsert'
 import {
   PROMOTED_STRUCTURED_KEYS,

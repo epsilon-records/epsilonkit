@@ -38,7 +38,9 @@ async function undoHide(
   // Removed meanwhile: nothing is left to show, which is not a failure.
   if (rows.every((row) => row === undefined)) {
     toast.info(
-      translate('sidebar.hiddenProjects.undoGone', '{{name}} was removed from EpsilonKit.', { name })
+      translate('sidebar.hiddenProjects.undoGone', '{{name}} was removed from EpsilonKit.', {
+        name
+      })
     )
     return
   }

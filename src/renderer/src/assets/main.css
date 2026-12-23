@@ -1817,7 +1817,8 @@ body[data-modal-overlay-open]
     transparent
   );
   background-image:
-    linear-gradient(var(--epsilonkit-theme-background-veil) 0 0), var(--epsilonkit-theme-background-image);
+    linear-gradient(var(--epsilonkit-theme-background-veil) 0 0),
+    var(--epsilonkit-theme-background-image);
   background-size: auto, var(--epsilonkit-theme-background-size);
   background-repeat: no-repeat, var(--epsilonkit-theme-background-repeat);
   background-position: center, var(--epsilonkit-theme-background-position);

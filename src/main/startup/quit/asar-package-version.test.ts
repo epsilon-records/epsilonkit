@@ -43,7 +43,10 @@ it('reads the version from the archive bytes, not from a cached header', async (
   // Same path, new contents at new offsets: the file on disk decides, as after a package upgrade.
   await writeFile(
     archive,
-    buildAsar({ LICENSE: 'x'.repeat(300), 'package.json': '{"name":"epsilonkit","version":"1.4.256"}' })
+    buildAsar({
+      LICENSE: 'x'.repeat(300),
+      'package.json': '{"name":"epsilonkit","version":"1.4.256"}'
+    })
   )
   expect(await readAsarPackageVersion(archive)).toBe('1.4.256')
 })

@@ -13,7 +13,10 @@ import type { WslDistroHolder } from '../discovery/wsl-distro-holder-types'
 import { deployAndLaunchWslEkid } from './wsl-ekid-deploy'
 
 vi.mock('../../../shared/app-lifecycle/app-environment', () => ({
-  getAppEnvironment: () => ({ getVersion: () => '1.0.0', getPath: () => '/tmp/epsilonkit-user-data' })
+  getAppEnvironment: () => ({
+    getVersion: () => '1.0.0',
+    getPath: () => '/tmp/epsilonkit-user-data'
+  })
 }))
 vi.mock('./wsl-ekid-held-context', () => ({
   holdWslDistroWithContext: async () => ({

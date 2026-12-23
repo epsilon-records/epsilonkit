@@ -21,7 +21,9 @@ export async function resolveExistingWorkerWorkspace(
   runtime: EpsilonKitRuntimeService,
   creationTarget: { repoSelector: string } | undefined,
   existingWorktree: string
-): Promise<Awaited<ReturnType<EpsilonKitRuntimeService['showManagedTerminalWorkspace']>> | undefined> {
+): Promise<
+  Awaited<ReturnType<EpsilonKitRuntimeService['showManagedTerminalWorkspace']>> | undefined
+> {
   if (!creationTarget) {
     return runtime.showManagedTerminalWorkspace(existingWorktree)
   }

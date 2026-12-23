@@ -44,7 +44,11 @@ export function botTurnEnded(
 }
 
 /** A bot session's reply is final: raise its group room and note the reply there. */
-function botTurnReplied(runtime: EpsilonKitRuntimeService, sessionId: string, turnId: string): void {
+function botTurnReplied(
+  runtime: EpsilonKitRuntimeService,
+  sessionId: string,
+  turnId: string
+): void {
   if (!isBotGroupMemberSession(sessionId)) {
     return
   }

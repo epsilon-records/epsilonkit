@@ -37,7 +37,9 @@ export async function resolveEkidStdioBridge(
   }
   const host = await detectRemoteHostPlatform(conn)
   if (!host) {
-    throw new EkidHostUnsupportedError('EpsilonKit’s server doesn’t support this SSH host’s platform.')
+    throw new EkidHostUnsupportedError(
+      'EpsilonKit’s server doesn’t support this SSH host’s platform.'
+    )
   }
   if (!isWindowsRemoteHost(host)) {
     return { command: ekidPosixStdioBridgeCommand(port), mode: 'raw', wrapCommand: true }

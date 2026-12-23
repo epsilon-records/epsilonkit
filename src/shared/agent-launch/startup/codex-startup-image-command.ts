@@ -20,7 +20,8 @@ const POSIX_PREFIX = `/bin/sh -c ${quoteStartupArg(
 const POWERSHELL_PREFIX =
   `& { $epsilonkitKitty = $env:${ORCA_IMAGE_PROTOCOL_ENV} -ceq '${ORCA_IMAGE_PROTOCOL_VALUE}' -and -not (Test-Path Env:KITTY_WINDOW_ID); ` +
   `if ($epsilonkitKitty) { $env:KITTY_WINDOW_ID = '${CODEX_KITTY_WINDOW_ID}' }; try { `
-const POWERSHELL_SUFFIX = ' } finally { if ($epsilonkitKitty) { Remove-Item Env:KITTY_WINDOW_ID } } }'
+const POWERSHELL_SUFFIX =
+  ' } finally { if ($epsilonkitKitty) { Remove-Item Env:KITTY_WINDOW_ID } } }'
 
 /** Bare Codex uses the interactive shell function. Scope the hint for literal targets that bypass it. */
 export function withCodexStartupImageCommand(command: string, shell: AgentStartupShell): string {

@@ -8,7 +8,10 @@ import {
   resolvePluginPanelPathIcon
 } from '../contributions/plugin-panel-path-icon'
 import { stripUnsafeDisplayCharacters } from '../../text/display-text-safety'
-import { epsilonkitEngineRangeSchema, satisfiesEpsilonKitEngineRange } from './plugin-manifest-engine-range'
+import {
+  epsilonkitEngineRangeSchema,
+  satisfiesEpsilonKitEngineRange
+} from './plugin-manifest-engine-range'
 import { isPluginJsonObject } from './plugin-json-object'
 import { PLUGIN_PANEL_PATH_ICON_SINCE } from './plugin-schema-field-docs'
 

@@ -42,9 +42,7 @@ export function hostServerRefusal(code: string | null): RefusalCode {
 }
 
 export function hostServerFailure(code: string | null): FailureCode {
-  return code
-    ? pick(SSH_HOST_SERVER_FAILURE_VALUES, code.replace(/^ekid_/u, ''), 'other')
-    : 'other'
+  return code ? pick(SSH_HOST_SERVER_FAILURE_VALUES, code.replace(/^ekid_/u, ''), 'other') : 'other'
 }
 
 type SshHostServerMoveOutcome = EventProps<'ssh_host_server_move'>['outcome']

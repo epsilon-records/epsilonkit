@@ -4,10 +4,7 @@ import { ekidRemoteBaseDir } from '../install/ekid-remote-windows-node'
 import { randomUUID } from 'node:crypto'
 import type { EkidDeployOptions, EkidDeployResult } from '../install/ekid-remote-deploy'
 import { withActivatedVersion } from './ekid-activation-record'
-import {
-  readEkidActivationRecord,
-  writeEkidActivationRecord
-} from './ekid-activation-record-store'
+import { readEkidActivationRecord, writeEkidActivationRecord } from './ekid-activation-record-store'
 import { launchAndJudgeEkidSlot } from './ekid-candidate-launch-verdict'
 import { recountLostInProcessCount } from './ekid-update-plan'
 import {

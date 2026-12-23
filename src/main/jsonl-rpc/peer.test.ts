@@ -132,7 +132,9 @@ describe('JsonlRpcPeer generation-prefixed ids and ManagedProviderProcess connec
     in2.write(
       `{"id":"epsilonkit-optional-${peer1Prefix}-1","type":"response","data":"${'x'.repeat(600)}"}\n`
     )
-    in2.write(`{"id":"epsilonkit-${peer1Prefix}-2","type":"response","data":"${'x'.repeat(600)}"}\n`)
+    in2.write(
+      `{"id":"epsilonkit-${peer1Prefix}-2","type":"response","data":"${'x'.repeat(600)}"}\n`
+    )
     // Oversized optional reply carrying peer2's own prefix rejects only that request; stream stays open.
     in2.write(`{"id":"${optReq2Id}","type":"response","data":"${'x'.repeat(600)}"}\n`)
     await expect(opt2).rejects.toThrow(/exceeded 512 bytes/)

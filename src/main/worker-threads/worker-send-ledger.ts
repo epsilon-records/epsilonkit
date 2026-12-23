@@ -166,7 +166,9 @@ export function installWorkerSendLedger(role: WorkerThreadRole): void {
 
 /** A shared entry (the foreign SQLite reader) serves several roles; the spawn's own name is exact. */
 function spawnedRole(entryRole: WorkerThreadRole): string {
-  return typeof threadName === 'string' && threadName.startsWith('epsilonkit') ? threadName : entryRole
+  return typeof threadName === 'string' && threadName.startsWith('epsilonkit')
+    ? threadName
+    : entryRole
 }
 
 function recordSend(view: DataView, shape: WorkerMessageShape): void {

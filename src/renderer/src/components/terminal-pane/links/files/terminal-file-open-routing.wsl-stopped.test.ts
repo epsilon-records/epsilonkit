@@ -125,7 +125,9 @@ describe('a terminal link to a stopped distro’s file', () => {
     })
     clickLink()
     await vi.waitFor(() => expect(toastError).toHaveBeenCalled())
-    expect(toastError.mock.calls[0][1]).toMatchObject({ description: 'epsilonkit-qa-g16 is stopped' })
+    expect(toastError.mock.calls[0][1]).toMatchObject({
+      description: 'epsilonkit-qa-g16 is stopped'
+    })
     expect(openFailure).not.toHaveBeenCalled()
   })
 

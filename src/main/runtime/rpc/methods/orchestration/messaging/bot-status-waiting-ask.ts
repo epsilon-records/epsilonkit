@@ -25,7 +25,9 @@ export function itemUidOfRequest(messageId: string | null): string | null {
 }
 
 export function chatHandles(sessionId: string): string[] {
-  const root = isEpsilonKitSessionId(sessionId) ? canonicalEpsilonKitSessionId(sessionId) : sessionId
+  const root = isEpsilonKitSessionId(sessionId)
+    ? canonicalEpsilonKitSessionId(sessionId)
+    : sessionId
   return [...new Set([sessionId, root])].map((id) => `epsilonkit_session_id:${id}`)
 }
 

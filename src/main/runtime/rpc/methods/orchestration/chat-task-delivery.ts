@@ -17,7 +17,10 @@ import { preambleDispatchState } from './structured-workers/orchestration-struct
 /** Handed over in every case: started, still starting its agent, or held as a card. */
 export type ChatTaskDelivery = 'accepted' | 'pending' | 'queued'
 
-type ChatTaskDispatch = Pick<DispatchContextRow, 'id' | 'assignee_epsilonkit_session_id' | 'created_at'>
+type ChatTaskDispatch = Pick<
+  DispatchContextRow,
+  'id' | 'assignee_epsilonkit_session_id' | 'created_at'
+>
 
 /** The host's `<13-digit ms>-<32 hex>` shape, stamped at the Dispatch's creation. */
 export function chatTaskOperationId(

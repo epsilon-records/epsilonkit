@@ -96,7 +96,10 @@ export function SlackReconnectStep({
           { email: ownEmail }
         )
       : unsure
-        ? t('bots.slack.reconnect.whyNeeded', 'EpsilonKit has no working Slack token for this workspace.')
+        ? t(
+            'bots.slack.reconnect.whyNeeded',
+            'EpsilonKit has no working Slack token for this workspace.'
+          )
         : hostName
           ? t(
               'bots.slack.reconnect.whyHost',

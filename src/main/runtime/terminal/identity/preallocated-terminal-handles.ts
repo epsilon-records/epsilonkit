@@ -8,11 +8,15 @@ export abstract class RuntimePreallocatedTerminalHandles extends RuntimeMobileSe
   protected abstract deliverPendingMessagesForPty(ptyId: string): void
 
   protected abstract invalidatePtyIncarnationHandle(
-    ...args: Parameters<EpsilonKitRuntimeWithBindPtyIncarnationHandle['invalidatePtyIncarnationHandle']>
+    ...args: Parameters<
+      EpsilonKitRuntimeWithBindPtyIncarnationHandle['invalidatePtyIncarnationHandle']
+    >
   ): ReturnType<EpsilonKitRuntimeWithBindPtyIncarnationHandle['invalidatePtyIncarnationHandle']>
 
   protected abstract invalidateAllHandlesForPty(
-    ...args: Parameters<EpsilonKitRuntimeWithInvalidateAllHandlesForPty['invalidateAllHandlesForPty']>
+    ...args: Parameters<
+      EpsilonKitRuntimeWithInvalidateAllHandlesForPty['invalidateAllHandlesForPty']
+    >
   ): ReturnType<EpsilonKitRuntimeWithInvalidateAllHandlesForPty['invalidateAllHandlesForPty']>
 
   protected abstract isTerminalHandleAdoptionBlocked(

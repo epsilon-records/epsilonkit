@@ -47,7 +47,10 @@ import {
 } from './bot-linear-copy'
 import { LinkedPeople } from './LinearSetupParts'
 import { botLinearSetupStep, withLinearWorkspace } from './linear-setup-step'
-import { EpsilonKitCloudSignInDialogBody, epsilonkitCloudSignInReason } from '../epsilonkit-cloud-sign-in'
+import {
+  EpsilonKitCloudSignInDialogBody,
+  epsilonkitCloudSignInReason
+} from '../epsilonkit-cloud-sign-in'
 import { copyLinkText } from '@/lib/clipboard/copy-link-text'
 
 export const LINEAR = { id: 'linear', Icon: LinearIcon } as const

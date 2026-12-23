@@ -43,10 +43,7 @@ vi.mock('../../ssh/remote-exec/remote-exec-command', async (original) => {
   }
 })
 
-const ACTIVATION_ROOT = ekidActivationTransactionRoot(
-  getRemoteHostPlatform('linux-x64'),
-  '/home/u'
-)
+const ACTIVATION_ROOT = ekidActivationTransactionRoot(getRemoteHostPlatform('linux-x64'), '/home/u')
 const target = {
   getTarget: () => ({ kind: 'wsl', id: 'wsl:Ubuntu', distro: 'Ubuntu', label: 'Ubuntu' })
 }

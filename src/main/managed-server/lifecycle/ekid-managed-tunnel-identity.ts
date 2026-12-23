@@ -48,11 +48,7 @@ export class EkidManagedIdentityError extends Error {
     this.name = 'EkidManagedIdentityError'
   }
 
-  static foreignPort(
-    remotePort: number,
-    detail: string,
-    sealed = false
-  ): EkidManagedIdentityError {
+  static foreignPort(remotePort: number, detail: string, sealed = false): EkidManagedIdentityError {
     return new EkidManagedIdentityError(
       'foreign-port',
       `the server on remote port ${remotePort} is not this host’s EpsilonKit server ` +
@@ -219,7 +215,10 @@ export function deployedEkidTunnelChecks(
         ? verifyEkidPairingIdentity(pairedRuntimeConnectionFromOffer(pairing), {
             runtimeId: readiness.runtimeId || null
           })
-        : { verdict: 'foreign', detail: 'This host’s EpsilonKit server published an invalid pairing.' }
+        : {
+            verdict: 'foreign',
+            detail: 'This host’s EpsilonKit server published an invalid pairing.'
+          }
     }
   }
 }

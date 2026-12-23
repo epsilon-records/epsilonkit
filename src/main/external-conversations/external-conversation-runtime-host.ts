@@ -12,7 +12,9 @@ export function countClaudeBackgroundTasks(records: readonly AgentChildWorkRecor
   return summarizeLiveBackgroundWork(records).count
 }
 
-export function runtimeConversationHost(runtime: EpsilonKitRuntimeService): ExternalConversationHost {
+export function runtimeConversationHost(
+  runtime: EpsilonKitRuntimeService
+): ExternalConversationHost {
   return {
     chat: runtimeChatHost(runtime),
     bots: runtimeBotConversations(runtime),

@@ -41,7 +41,9 @@ export function PairedServerAgentAccessSwitch({
       title={server}
       detail={
         unsupported
-          ? t('settings.pairedServerAccess.updateServer', 'Update EpsilonKit on {{server}}', { server })
+          ? t('settings.pairedServerAccess.updateServer', 'Update EpsilonKit on {{server}}', {
+              server
+            })
           : sharedAgentName
             ? t('settings.pairedServerAccess.sharedAgent', '{{agent}} (shared)', {
                 agent: sharedAgentName

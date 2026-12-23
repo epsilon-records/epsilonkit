@@ -231,7 +231,10 @@ function commitIntoWrittenPane(
 type SpawnArgs = Parameters<NonNullable<RuntimePtyController['spawn']>>[0]
 
 type PtyControllerRuntimePrototype = {
-  setPtyController: (this: EpsilonKitRuntimeService, controller: RuntimePtyController | null) => void
+  setPtyController: (
+    this: EpsilonKitRuntimeService,
+    controller: RuntimePtyController | null
+  ) => void
 }
 
 const uncommittedControllers = new WeakSet<RuntimePtyController>()

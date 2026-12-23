@@ -70,9 +70,15 @@ export function RequiredUpdateRestartContent({
   }
   const summary =
     restart.phase === 'waiting-for-agents'
-      ? t('updates.teamRequired.waiting', 'EpsilonKit is waiting for active agents before restarting.')
+      ? t(
+          'updates.teamRequired.waiting',
+          'EpsilonKit is waiting for active agents before restarting.'
+        )
       : restart.phase === 'retry-next-launch'
-        ? t('updates.teamRequired.retry', 'EpsilonKit will retry this update the next time it starts.')
+        ? t(
+            'updates.teamRequired.retry',
+            'EpsilonKit will retry this update the next time it starts.'
+          )
         : restart.phase === 'manual'
           ? t(
               'updates.teamRequired.manual',

@@ -130,6 +130,8 @@ export function evaluateManagedAuthGate(
   return { ...base, blocked: false }
 }
 
-export function isManagedAuthBlocked(auth: EpsilonKitProfileAuthStatus | null | undefined): boolean {
+export function isManagedAuthBlocked(
+  auth: EpsilonKitProfileAuthStatus | null | undefined
+): boolean {
   return auth?.managedGate?.blocked === true
 }

@@ -39,15 +39,13 @@ export const EKID_PEER_DESKTOPS_RUNTIME_CAPABILITY = 'ekid.peer-desktops.v1' as 
 
 // A socket whose handshake carries the passive client capability only watches: idle exit ignores it.
 // Advertised so a client can tell whether its passive socket will be ignored; sending it is always safe.
-export const EKID_IDLE_PASSIVE_CLIENTS_RUNTIME_CAPABILITY =
-  'ekid.idle-passive-clients.v1' as const
+export const EKID_IDLE_PASSIVE_CLIENTS_RUNTIME_CAPABILITY = 'ekid.idle-passive-clients.v1' as const
 export const IDLE_PASSIVE_CLIENT_CAPABILITY = 'client.idle-passive.v1' as const
 
 // A desktop control socket that may stay open while its host idles: the socket alone doesn't hold
 // idle exit, but its ordinary requests still count as use (probes, declarations, streams don't).
 // Not the passive capability: older ekids would ignore every request on it.
-export const EKID_IDLE_PASSIVE_CONTROL_RUNTIME_CAPABILITY =
-  'ekid.idle-passive-control.v1' as const
+export const EKID_IDLE_PASSIVE_CONTROL_RUNTIME_CAPABILITY = 'ekid.idle-passive-control.v1' as const
 export const IDLE_PASSIVE_CONTROL_CLIENT_CAPABILITY = 'client.idle-passive-control.v1' as const
 // Streams that mean a person is looking at the host's page or dev server: they hold idle exit for
 // as long as they stay open, on a passive control socket too (a relayed link is always one).

@@ -218,9 +218,7 @@ export function readEkidReadinessCommand(
   remoteInstallDir: string
 ): string {
   assertPosixHost(host)
-  const readiness = quotePosixShell(
-    joinRemotePath(host, remoteInstallDir, EKID_READINESS_FILENAME)
-  )
+  const readiness = quotePosixShell(joinRemotePath(host, remoteInstallDir, EKID_READINESS_FILENAME))
   return `head -c ${EKID_READINESS_MAX_BYTES + 1} ${readiness} 2>/dev/null || true`
 }
 
@@ -234,13 +232,9 @@ export function ekidLivenessProbeCommand(
     return ekidWindowsSlotOpCommand(host, remoteInstallDir, 'liveness', [remoteInstallDir])
   }
   const pidFile = quotePosixShell(joinRemotePath(host, remoteInstallDir, EKID_PID_FILENAME))
-  const readiness = quotePosixShell(
-    joinRemotePath(host, remoteInstallDir, EKID_READINESS_FILENAME)
-  )
+  const readiness = quotePosixShell(joinRemotePath(host, remoteInstallDir, EKID_READINESS_FILENAME))
   const launcher = quotePosixShell(joinRemotePath(host, remoteInstallDir, EKID_LAUNCHER_FILENAME))
-  const server = quotePosixShell(
-    joinRemotePath(host, remoteInstallDir, EKID_SERVER_ENTRY_FILENAME)
-  )
+  const server = quotePosixShell(joinRemotePath(host, remoteInstallDir, EKID_SERVER_ENTRY_FILENAME))
   const standalone = quotePosixShell(
     joinRemotePath(host, remoteInstallDir, EKID_STANDALONE_POSIX_EXECUTABLE)
   )

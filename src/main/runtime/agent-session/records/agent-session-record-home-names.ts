@@ -46,7 +46,8 @@ export function withTeammateHomeName<R extends NamedRecord>(
   if (
     !home ||
     (record.conversationNameSource === 'user' &&
-      (record.conversationName === home.name || !home.epsilonkitNames.has(record.conversationName ?? '')))
+      (record.conversationName === home.name ||
+        !home.epsilonkitNames.has(record.conversationName ?? '')))
   ) {
     return record
   }

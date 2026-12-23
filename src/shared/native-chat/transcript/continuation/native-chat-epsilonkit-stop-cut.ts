@@ -43,7 +43,9 @@ export function epsilonkitShutdownRowClientMessageId(
   return `${STALE_SESSION_ROW_PREFIX}${sessionId}:shutdown-${fence}-${generation}`
 }
 
-export function epsilonkitStopCauseOfRow(item: AgentJournalRenderItem): AgentSessionEpsilonKitStopCause | null {
+export function epsilonkitStopCauseOfRow(
+  item: AgentJournalRenderItem
+): AgentSessionEpsilonKitStopCause | null {
   return item.body.kind === 'status'
     ? (readAgentSessionEpsilonKitStop(item.body.epsilonkitStop)?.cause ?? null)
     : null
@@ -199,7 +201,9 @@ export function nativeChatStatusTurnOutcome(
     ? agentTurnVerdict({ state: request.turnState, outcome: request.outcome })
     : null
   const stop =
-    verdict === 'interruption' ? latestNativeChatEpsilonKitStopCut(items, submissions, bodyOf) : null
+    verdict === 'interruption'
+      ? latestNativeChatEpsilonKitStopCut(items, submissions, bodyOf)
+      : null
   return nativeChatStatusRequestOutcome(request, stop)
 }
 

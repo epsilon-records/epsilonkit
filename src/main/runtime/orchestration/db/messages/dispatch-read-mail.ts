@@ -131,7 +131,8 @@ export function coordinatorRecipients(
   }
   add(dispatch.creator_handle)
   add(
-    dispatch.creator_epsilonkit_session_id && formatEpsilonKitSessionAddress(dispatch.creator_epsilonkit_session_id)
+    dispatch.creator_epsilonkit_session_id &&
+      formatEpsilonKitSessionAddress(dispatch.creator_epsilonkit_session_id)
   )
   const run = db.getRun(dispatch.run_id)
   add(run?.coordinator_handle)

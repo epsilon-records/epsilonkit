@@ -91,10 +91,14 @@ export async function createManagedEkidEnvironment(
     await claims.flush(args.signal)
     const targetGeneration = claimed.generation
     if (targetGeneration === undefined) {
-      throw new Error('The SSH registration for this host’s EpsilonKit server has no durable generation.')
+      throw new Error(
+        'The SSH registration for this host’s EpsilonKit server has no durable generation.'
+      )
     }
     if (registered && getEkidSshDeployment(registered)?.sshTargetGeneration !== targetGeneration) {
-      throw new Error('The saved EpsilonKit server for this host has a stale SSH target generation.')
+      throw new Error(
+        'The saved EpsilonKit server for this host has a stale SSH target generation.'
+      )
     }
     let environmentRegistered = false
     try {
@@ -136,8 +140,7 @@ export async function createManagedEkidEnvironment(
         context = { ...context, activationRecord: await readEkidActivationRecord(slot) }
       }
       const serving: DeployedEkid | EkidManagedDeferral =
-        adopted ??
-        (await deployOwnEkid(context, { ...slot, conn: connection }, localEkidDir, args))
+        adopted ?? (await deployOwnEkid(context, { ...slot, conn: connection }, localEkidDir, args))
       if ('outcome' in serving) {
         return serving
       }

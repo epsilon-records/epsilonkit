@@ -45,12 +45,19 @@ export function hostCopyCodeText(
       )
     case 'epsilonkitAccountOrgPolicyInvalid':
       return typeof params?.error === 'string'
-        ? t('hostCopy.epsilonkitAccountOrgPolicyInvalid', HOST_COPY.epsilonkitAccountOrgPolicyInvalid, {
-            error: params.error
-          })
+        ? t(
+            'hostCopy.epsilonkitAccountOrgPolicyInvalid',
+            HOST_COPY.epsilonkitAccountOrgPolicyInvalid,
+            {
+              error: params.error
+            }
+          )
         : null
     case 'epsilonkitAccountOrgNotApproved':
-      return t('hostCopy.epsilonkitAccountOrgNotApproved', HOST_COPY.epsilonkitAccountOrgNotApproved)
+      return t(
+        'hostCopy.epsilonkitAccountOrgNotApproved',
+        HOST_COPY.epsilonkitAccountOrgNotApproved
+      )
     default:
       return googleHostCopyText(code, t)
   }

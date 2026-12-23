@@ -146,7 +146,8 @@ export function readUnattendedSetupTrustContext(runtime: {
 }): UnattendedSetupTrustContext | undefined {
   try {
     const trustedEpsilonKitHooks =
-      runtime.getCommittedTrustedEpsilonKitHooks?.() ?? runtime.getUIState?.()?.trustedEpsilonKitHooks
+      runtime.getCommittedTrustedEpsilonKitHooks?.() ??
+      runtime.getUIState?.()?.trustedEpsilonKitHooks
     if (!trustedEpsilonKitHooks) {
       return undefined
     }

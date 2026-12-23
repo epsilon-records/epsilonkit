@@ -61,7 +61,9 @@ describe('Windows worker brief pointer sandbox hint (STA-22777)', () => {
       const runtime = new EpsilonKitRuntimeService(null)
       vi.spyOn(runtime, 'requireStore').mockReturnValue(
         // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: test fixture supplies only the store methods read by brief pointer delivery.
-        makeWindowsStore(permission) as unknown as ReturnType<EpsilonKitRuntimeService['requireStore']>
+        makeWindowsStore(permission) as unknown as ReturnType<
+          EpsilonKitRuntimeService['requireStore']
+        >
       )
       runtime.setOrchestrationDb(db)
       const sent: string[] = []
@@ -93,7 +95,9 @@ describe('Windows worker brief pointer sandbox hint (STA-22777)', () => {
       })
       const pointer = `You are a worker started by EpsilonKit, the multi-agent IDE you are running in. Get your task from EpsilonKit by running \`eki orchestration brief --dispatch ${dispatch.id}\`, then follow it.`
       expect(sent).toEqual([
-        hinted ? `${pointer} ${windowsSandboxCliEscalationRule('epsilonkit', 'worker_done')}` : pointer
+        hinted
+          ? `${pointer} ${windowsSandboxCliEscalationRule('epsilonkit', 'worker_done')}`
+          : pointer
       ])
     }
   )

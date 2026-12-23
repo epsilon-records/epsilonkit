@@ -57,7 +57,7 @@ export function attachMcpAppDocumentLink(
         typeof data === 'object' &&
         data !== null &&
         'epsilonkit' in data &&
-        data.orca === MCP_APP_DOCUMENT_HANDSHAKE &&
+        data.epsilonkit === MCP_APP_DOCUMENT_HANDSHAKE &&
         'proof' in data &&
         data.proof === proof
       if (!handshake || event.ports.length !== 1 || !candidate) {

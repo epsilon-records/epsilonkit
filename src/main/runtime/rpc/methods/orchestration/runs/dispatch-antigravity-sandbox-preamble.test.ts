@@ -244,7 +244,9 @@ describe('orchestration.dispatch Antigravity sandbox bypass preamble', () => {
         `from EpsilonKit by running \`eki-dev orchestration brief --dispatch ${agyReceipt.dispatchId}\`, ` +
         'then follow it.'
     )
-    expect(getEpsilonKitDispatchBriefPointerDispatchId(agy.delivered[0])).toBe(agyReceipt.dispatchId)
+    expect(getEpsilonKitDispatchBriefPointerDispatchId(agy.delivered[0])).toBe(
+      agyReceipt.dispatchId
+    )
     // The coordinator still gets the full preamble, bypass wording included.
     expect(agyReceipt.preamble).toContain('=== CLI COMMANDS ===')
     expect(agyReceipt.preamble).toContain('BypassSandbox: true')
@@ -268,7 +270,9 @@ describe('orchestration.dispatch Antigravity sandbox bypass preamble', () => {
     )
 
     expect(codex.delivered).toHaveLength(1)
-    expect(getEpsilonKitDispatchBriefPointerDispatchId(codex.delivered[0])).toBe(codexReceipt.dispatchId)
+    expect(getEpsilonKitDispatchBriefPointerDispatchId(codex.delivered[0])).toBe(
+      codexReceipt.dispatchId
+    )
     expect(codexReceipt.preamble).not.toContain('BypassSandbox')
     expect(
       parseDispatchBriefContext(

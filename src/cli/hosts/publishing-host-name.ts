@@ -33,11 +33,15 @@ export async function publishingHostSignInError(ctx: HandlerContext): Promise<Ru
   if (server == null) {
     return new RuntimeClientError('authentication_required', 'Sign in to EpsilonKit and try again.')
   }
-  return new RuntimeClientError('authentication_required', `${server} isn't signed in to EpsilonKit.`, {
-    nextSteps: [
-      `In EpsilonKit Settings > EpsilonKit Account, select ${server} and sign in, or run \`eki auth login\` on ${server}.`
-    ]
-  })
+  return new RuntimeClientError(
+    'authentication_required',
+    `${server} isn't signed in to EpsilonKit.`,
+    {
+      nextSteps: [
+        `In EpsilonKit Settings > EpsilonKit Account, select ${server} and sign in, or run \`eki auth login\` on ${server}.`
+      ]
+    }
+  )
 }
 
 /** Names the host and the update step when a server too old to publish refuses. */

@@ -57,7 +57,9 @@ function createRun(db: OrchestrationDb, creator?: DispatchCreator) {
     objective: 'o',
     coordinatorHandle: creator?.kind === 'session' ? null : COORDINATOR,
     coordinatorPaneKey: null,
-    ...(creator?.kind === 'session' ? { coordinatorEpsilonKitSessionId: creator.epsilonkitSessionId } : {})
+    ...(creator?.kind === 'session'
+      ? { coordinatorEpsilonKitSessionId: creator.epsilonkitSessionId }
+      : {})
   })
 }
 
@@ -309,12 +311,16 @@ function failOnServer(creator: DispatchCreator, failure: Failure, host: Host = '
 describe("a paired server's start outcome reaches its asker as a local one does", () => {
   const cases = FAILURES.flatMap((failure) =>
     (['this-computer', 'ssh'] as const).flatMap((host) =>
-      (['thread', 'epsilonkit', 'bot-thread'] as const).map((asked) => [failure, host, asked] as const)
+      (['thread', 'epsilonkit', 'bot-thread'] as const).map(
+        (asked) => [failure, host, asked] as const
+      )
     )
   )
 
   it.each(cases)('%s on %s, asked in %s: remote equals local', (failure, host, asked) => {
-    const creator = { thread: THREAD_TURN, epsilonkit: ORCA_TURN, 'bot-thread': BOT_THREAD_TURN }[asked]
+    const creator = { thread: THREAD_TURN, epsilonkit: ORCA_TURN, 'bot-thread': BOT_THREAD_TURN }[
+      asked
+    ]
     expect(failOnServer(creator, failure, host)).toEqual(failLocally(creator, failure, host))
   })
 

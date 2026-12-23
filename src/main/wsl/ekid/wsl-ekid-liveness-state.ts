@@ -21,10 +21,7 @@ export const WSL_EKID_HEARTBEAT_MS = 120_000
 export type WslEkidTimer = { cancel(): void }
 
 export type WslEkidLivenessDependencies = {
-  manager: Pick<
-    WslEkidConnectionManager,
-    'ensure' | 'get' | 'publish' | 'close' | 'retireListener'
-  >
+  manager: Pick<WslEkidConnectionManager, 'ensure' | 'get' | 'publish' | 'close' | 'retireListener'>
   /**
    * A settled read for `distro`: never a list probed while it may still be stopping (E9). With
    * `exitedAt`, also only a probe started once that exit's settle window has passed.

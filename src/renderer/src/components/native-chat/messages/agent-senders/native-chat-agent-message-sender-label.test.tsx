@@ -37,7 +37,11 @@ const workerTab = makeUnifiedTab({
 })
 
 const sender: AgentMessageSender = {
-  party: { address: formatEpsilonKitSessionAddress(WORKER), terminalHandle: null, epsilonkitSessionId: WORKER },
+  party: {
+    address: formatEpsilonKitSessionAddress(WORKER),
+    terminalHandle: null,
+    epsilonkitSessionId: WORKER
+  },
   name: 'Saved Bot',
   bot: true
 }
@@ -205,7 +209,11 @@ it('maps internal epsilonkit:* system sender addresses to plain labels locally a
       name: null
     }
     const pairedSender: AgentMessageSender = {
-      party: { address: `${address} on Studio Mac`, terminalHandle: null, epsilonkitSessionId: null },
+      party: {
+        address: `${address} on Studio Mac`,
+        terminalHandle: null,
+        epsilonkitSessionId: null
+      },
       name: null
     }
     expect(renderHook(() => useAgentMessageSenderName(localSender, HOME)).result.current).toBe(
@@ -284,7 +292,10 @@ it('requires local session evidence before taking a live bot name or avatar', ()
   expect(resolve({ ...peer, bot: undefined }, 'missing').bot).toBeNull()
   const start = (id: string, epsilonkitSessionId: typeof WORKER | null) =>
     resolve(
-      { name: 'Worker', party: { address: `dispatch:${id}`, terminalHandle: null, epsilonkitSessionId } },
+      {
+        name: 'Worker',
+        party: { address: `dispatch:${id}`, terminalHandle: null, epsilonkitSessionId }
+      },
       id
     )
   expect(start('terminal', null).bot).toBeNull()

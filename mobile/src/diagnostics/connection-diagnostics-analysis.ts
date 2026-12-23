@@ -143,7 +143,9 @@ function diagnoseFailure(
         'diagnostics.analysis.relaySessionFailedNextStep',
         'EpsilonKit started Relay recovery; the event history includes the cell close reason.'
       ),
-      failure?.code === 'relay-session-failed' && failure.path === 'relay' ? 'epsilonkit-relay' : 'none'
+      failure?.code === 'relay-session-failed' && failure.path === 'relay'
+        ? 'epsilonkit-relay'
+        : 'none'
     )
   }
 

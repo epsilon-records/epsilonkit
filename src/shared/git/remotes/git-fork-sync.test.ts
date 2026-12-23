@@ -188,9 +188,17 @@ describe('syncForkDefaultBranch', () => {
       'ghes.example.test'
     ],
     // Saved hosts are resolved; an SSH config alias matches through the HostName it expands to.
-    ['https://ghes.example.test/me/orca', 'git@ghe-work:stablyai/epsilonkit.git', 'ghes.example.test'],
+    [
+      'https://ghes.example.test/me/orca',
+      'git@ghe-work:stablyai/epsilonkit.git',
+      'ghes.example.test'
+    ],
     ['git@ghe-work:me/epsilonkit', 'git@ghe-work:stablyai/epsilonkit.git', 'ghes.example.test'],
-    ['ssh://git@github-work/me/epsilonkit', 'ssh://git@github-work/stablyai/epsilonkit.git', 'github.com'],
+    [
+      'ssh://git@github-work/me/epsilonkit',
+      'ssh://git@github-work/stablyai/epsilonkit.git',
+      'github.com'
+    ],
     // The SSH alias on origin does not affect an upstream on the saved host.
     ['git@github-work:me/epsilonkit', 'https://github.com/stablyai/orca.git', 'github.com'],
     ['https://github.com/me/orca', 'https://github.com/StablyAI/Orca.GIT', 'github.com']
@@ -215,10 +223,18 @@ describe('syncForkDefaultBranch', () => {
       { host: 'ghes.example.test' }
     ],
     ['https://github.com/me/orca', 'https://ghes.example.test/stablyai/orca.git', {}],
-    ['git@gitlab.com:me/epsilonkit', 'git@gitlab.com:stablyai/epsilonkit.git', { host: 'github.com' }],
+    [
+      'git@gitlab.com:me/epsilonkit',
+      'git@gitlab.com:stablyai/epsilonkit.git',
+      { host: 'github.com' }
+    ],
     ['git@ghe-other:me/epsilonkit', 'git@ghe-work:stablyai/epsilonkit.git', { host: 'github.com' }],
     // HTTPS never reads ~/.ssh/config, so its host is a real DNS name.
-    ['git@ghe-work:me/epsilonkit', 'https://ghe-work/stablyai/orca.git', { host: 'ghes.example.test' }],
+    [
+      'git@ghe-work:me/epsilonkit',
+      'https://ghe-work/stablyai/orca.git',
+      { host: 'ghes.example.test' }
+    ],
     // Hostless saves predate Enterprise tracking and still never match another server or forge.
     ['https://ghes.example.test/me/orca', 'https://other.example.test/stablyai/orca.git', {}],
     ['git@gitlab.com:me/epsilonkit', 'git@gitlab.com:stablyai/epsilonkit.git', {}],
@@ -245,7 +261,11 @@ describe('syncForkDefaultBranch', () => {
       'git@github.com:stablyai/epsilonkit.git',
       { host: 'ghes.example.test' }
     ],
-    ['git@ghe-other:me/epsilonkit', 'git@ghe-other:stablyai/epsilonkit.git', { host: 'ghes.example.test' }],
+    [
+      'git@ghe-other:me/epsilonkit',
+      'git@ghe-other:stablyai/epsilonkit.git',
+      { host: 'ghes.example.test' }
+    ],
     [
       'git@ghes.example.test:me/epsilonkit',
       'https://ghes.example.test/stablyai/orca.git',
@@ -273,7 +293,12 @@ describe('syncForkDefaultBranch', () => {
       'ghes.example.test',
       'synced'
     ],
-    ['git@ghe-work:me/epsilonkit', 'git@ghe-work:stablyai/epsilonkit.git', 'ghes.example.test', 'synced'],
+    [
+      'git@ghe-work:me/epsilonkit',
+      'git@ghe-work:stablyai/epsilonkit.git',
+      'ghes.example.test',
+      'synced'
+    ],
     [
       'git@ghes.example.test:me/epsilonkit',
       'https://ghes.example.test/stablyai/orca.git',
@@ -287,7 +312,11 @@ describe('syncForkDefaultBranch', () => {
 
       const result = await syncForkDefaultBranch(runGit, {
         expectedUpstream: { owner: 'me', repo: 'epsilonkit', host: 'ghes.example.test' },
-        resolveForkParent: async () => ({ owner: 'StablyAI', repo: 'epsilonkit', host: parentHost }),
+        resolveForkParent: async () => ({
+          owner: 'StablyAI',
+          repo: 'epsilonkit',
+          host: parentHost
+        }),
         resolveSshHost: sshConfig
       })
 

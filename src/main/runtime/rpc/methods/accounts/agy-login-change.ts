@@ -63,7 +63,10 @@ export function forgetAgyLogin(
   }
   const launchHome = sharedAgyLaunchHome(runtime)
   // EpsilonKit's homes list with agy's Google login too (Enterprise, the retired server's chats).
-  const own = [...antigravityHostCatalogFingerprints(), ...antigravityEpsilonKitHomeCatalogFingerprints()]
+  const own = [
+    ...antigravityHostCatalogFingerprints(),
+    ...antigravityEpsilonKitHomeCatalogFingerprints()
+  ]
   agentModelCatalogStore.forgetSeenRows(own)
   agentModelCatalogStore.clearAgentUnavailable('antigravity', 'notSignedIn')
   // A listing started after the change, such as a Refresh, is already the new login's.

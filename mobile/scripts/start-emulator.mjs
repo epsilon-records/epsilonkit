@@ -161,11 +161,14 @@ async function attachEmulator(worktree, device, runtime) {
   logStep('1', `Attaching to emulator: ${device.name}`)
 
   try {
-    await epsilonkit(['emulator', 'attach', device.udid, '--worktree', worktree, '--focus', '--json'], {
-      cwd: worktree,
-      env: runtime?.env || process.env,
-      timeout: 60000
-    })
+    await epsilonkit(
+      ['emulator', 'attach', device.udid, '--worktree', worktree, '--focus', '--json'],
+      {
+        cwd: worktree,
+        env: runtime?.env || process.env,
+        timeout: 60000
+      }
+    )
     logSuccess(`Attached to ${device.name}`)
   } catch (error) {
     logError(`Failed to attach to emulator: ${error.message}`)
@@ -400,7 +403,9 @@ async function startMetro(worktree) {
         }
       }
 
-      const urlMatch = line.match(/exp\+epsilonkit-mobile:\/\/expo-development-client\/\?url=([^\s]+)/)
+      const urlMatch = line.match(
+        /exp\+epsilonkit-mobile:\/\/expo-development-client\/\?url=([^\s]+)/
+      )
       if (urlMatch && !resolved) {
         url = normalizeMetroUrl(decodeURIComponent(urlMatch[1]))
         logInfo(`Found Metro URL: ${url}`)

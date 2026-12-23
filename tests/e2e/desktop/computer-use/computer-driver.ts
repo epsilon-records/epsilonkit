@@ -64,8 +64,15 @@ export async function closeSafariDraftFixture(): Promise<void> {
           windows: { id?: number | null; index: number; title: string }[]
         }
       }>(
-        (await runEpsilonKitCli(['computer', 'list-windows', '--app', 'com.apple.Safari', '--json']))
-          .stdout
+        (
+          await runEpsilonKitCli([
+            'computer',
+            'list-windows',
+            '--app',
+            'com.apple.Safari',
+            '--json'
+          ])
+        ).stdout
       )
       const target = envelope.result.windows.find((window) => window.title.includes(title))
       if (target) {

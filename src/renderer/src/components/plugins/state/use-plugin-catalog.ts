@@ -62,8 +62,9 @@ export function usePluginCatalog({
   const mountedRef = useRef(false)
   const requestRef = useRef(0)
   const [previewCache] = useState(createPluginPagePreviewCache)
-  const teamCapabilities = useAppStoreKey('epsilonkitProfileAuthStatus', (epsilonkitProfileAuthStatus) =>
-    getEpsilonKitCloudTeamCapabilities(epsilonkitProfileAuthStatus)
+  const teamCapabilities = useAppStoreKey(
+    'epsilonkitProfileAuthStatus',
+    (epsilonkitProfileAuthStatus) => getEpsilonKitCloudTeamCapabilities(epsilonkitProfileAuthStatus)
   )
   const catalogPolicy = useMemo(() => {
     const policy = teamCapabilities?.teamPolicy

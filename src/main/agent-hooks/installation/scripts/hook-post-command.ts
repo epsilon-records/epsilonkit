@@ -106,7 +106,10 @@ export function buildPosixAgentHookPostCommand(
   const url = `"http://127.0.0.1:\${ORCA_AGENT_HOOK_PORT}/hook/${source}"`
   const packMetadata = options.cachedMetadata
     ? ['  epsilonkit_hook_pack_metadata && {']
-    : [`  epsilonkit_hook_metadata=$(${PACK_HOOK_METADATA}) &&`, '  [ -n "$epsilonkit_hook_metadata" ] && {']
+    : [
+        `  epsilonkit_hook_metadata=$(${PACK_HOOK_METADATA}) &&`,
+        '  [ -n "$epsilonkit_hook_metadata" ] && {'
+      ]
 
   const rawJsonInvoke = (
     cfgFlags: readonly string[],
@@ -121,7 +124,9 @@ export function buildPosixAgentHookPostCommand(
     `${lineIndent}${indent}-H "Content-Type: application/json" \\`,
     `${lineIndent}${indent}-H "X-EpsilonKit-Agent-Hook-Meta-Encoding: base64" \\`,
     `${lineIndent}${indent}-H "X-EpsilonKit-Agent-Process: \${epsilonkit_agent_process:-}" \\`,
-    ...(tmux ? [`${lineIndent}${indent}-H "X-EpsilonKit-Tmux-Pane: \${epsilonkit_tmux_pane:-}" \\`] : []),
+    ...(tmux
+      ? [`${lineIndent}${indent}-H "X-EpsilonKit-Tmux-Pane: \${epsilonkit_tmux_pane:-}" \\`]
+      : []),
     ...(decisionLine ? [`${lineIndent}${indent}${decisionLine}`] : []),
     `${lineIndent}${indent}--data-binary @-${suffix}`
   ]
@@ -144,7 +149,9 @@ export function buildPosixAgentHookPostCommand(
     `${lineIndent}${indent}--data-urlencode "env=\${ORCA_AGENT_HOOK_ENV}" \\`,
     `${lineIndent}${indent}--data-urlencode "version=\${ORCA_AGENT_HOOK_VERSION}" \\`,
     `${lineIndent}${indent}--data-urlencode "agentProcess=\${epsilonkit_agent_process:-}" \\`,
-    ...(tmux ? [`${lineIndent}${indent}--data-urlencode "tmuxPane=\${epsilonkit_tmux_pane:-}" \\`] : []),
+    ...(tmux
+      ? [`${lineIndent}${indent}--data-urlencode "tmuxPane=\${epsilonkit_tmux_pane:-}" \\`]
+      : []),
     `${lineIndent}${indent}--data-urlencode "payload@-"${suffix}`
   ]
 
@@ -156,9 +163,16 @@ export function buildPosixAgentHookPostCommand(
         '        [ -z "$epsilonkit_hook_token_cfg" ] || epsilonkit_win_tok_cfg=$(wslpath -w "$epsilonkit_hook_token_cfg" 2>/dev/null || true)',
         '        [ -z "${epsilonkit_hook_meta_curl:-}" ] || [ ! -r "$epsilonkit_hook_meta_curl" ] || epsilonkit_win_meta_cfg=$(wslpath -w "$epsilonkit_hook_meta_curl" 2>/dev/null || true)',
         '        if [ -n "$epsilonkit_win_tok_cfg" ] && [ -n "$epsilonkit_win_meta_cfg" ]; then',
-        ...rawJsonInvoke(['-K "$epsilonkit_win_tok_cfg"', '-K "$epsilonkit_win_meta_cfg"'], '          '),
+        ...rawJsonInvoke(
+          ['-K "$epsilonkit_win_tok_cfg"', '-K "$epsilonkit_win_meta_cfg"'],
+          '          '
+        ),
         '        else',
-        ...escapeCurlConfigValueLines('epsilonkit_curl_tok', '"$ORCA_AGENT_HOOK_TOKEN"', '          '),
+        ...escapeCurlConfigValueLines(
+          'epsilonkit_curl_tok',
+          '"$ORCA_AGENT_HOOK_TOKEN"',
+          '          '
+        ),
         '          umask 077',
         '          epsilonkit_win_tmp_cfg=$(mktemp "${TMPDIR:-/tmp}/.orca-hook-curl.XXXXXX" 2>/dev/null) &&',
         `          printf 'header = "X-EpsilonKit-Agent-Hook-Token: %s"\\nheader = "X-EpsilonKit-Agent-Hook-Meta: %s"\\n' "$epsilonkit_curl_tok" "$epsilonkit_hook_metadata" > "$epsilonkit_win_tmp_cfg" 2>/dev/null &&`,
@@ -237,7 +251,11 @@ export function buildPosixAgentHookPostCommand(
   const formPosixIndent = options.windowsCurlFallback ? '      ' : '  '
   const formPosixBody = [
     resolveCurlFdLine(formPosixIndent),
-    ...escapeCurlConfigValueLines('epsilonkit_curl_tok', '"$ORCA_AGENT_HOOK_TOKEN"', formPosixIndent),
+    ...escapeCurlConfigValueLines(
+      'epsilonkit_curl_tok',
+      '"$ORCA_AGENT_HOOK_TOKEN"',
+      formPosixIndent
+    ),
     ...escapeCurlConfigValueLines(
       'epsilonkit_curl_launch',
       '"${ORCA_AGENT_LAUNCH_TOKEN:-}"',

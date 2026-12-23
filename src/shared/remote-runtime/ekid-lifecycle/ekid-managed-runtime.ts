@@ -122,9 +122,7 @@ export type EkidManagedRestartResult =
   | { outcome: 'not-restarted'; reason: string }
 
 /** A dry run, or a confirmation pinned to the lock record that dry run showed. */
-export type EkidManagedStaleLockReclaimRequest =
-  | { yes: false }
-  | { yes: true; expectNonce: string }
+export type EkidManagedStaleLockReclaimRequest = { yes: false } | { yes: true; expectNonce: string }
 
 /** `ekid --reclaim-stale-lock` run on a managed host's active slot (#32177). */
 export type EkidManagedStaleLockReclaimResult =

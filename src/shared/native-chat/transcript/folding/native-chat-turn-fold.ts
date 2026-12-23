@@ -116,7 +116,9 @@ function deriveTurnFoldRow(
     role: message.role,
     rendersProse: nativeChatRowRendersProse(message) && !message.blocks.some(isImageOperation),
     draws:
-      hasReceipt || isNativeChatEpsilonKitCard(message) || nativeChatRowRendersContent(message.blocks),
+      hasReceipt ||
+      isNativeChatEpsilonKitCard(message) ||
+      nativeChatRowRendersContent(message.blocks),
     // Use raw roster blocks: empty rosters render no block, making their plain-text twin the sole spawn record.
     // An MCP App is the call's result the person works in, so it stays out too.
     outlivesTurn:

@@ -135,7 +135,8 @@ function readHomeStatus(
       [...approvals].every(([eventLabel, held]) =>
         held.some(
           (approval) =>
-            approval.enabled !== false && isKnownEpsilonKitHash(known, eventLabel, approval.trustedHash)
+            approval.enabled !== false &&
+            isKnownEpsilonKitHash(known, eventLabel, approval.trustedHash)
         )
       )
     return approved

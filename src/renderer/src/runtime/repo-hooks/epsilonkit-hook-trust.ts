@@ -1,4 +1,7 @@
-import { bytesToHex, hashEpsilonKitHookContent } from '../../../../shared/hashing/epsilonkit-hook-content-hash'
+import {
+  bytesToHex,
+  hashEpsilonKitHookContent
+} from '../../../../shared/hashing/epsilonkit-hook-content-hash'
 
 export async function hashEpsilonKitHookScript(content: string): Promise<string> {
   const normalized = content.trim()

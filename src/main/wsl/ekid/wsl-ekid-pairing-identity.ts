@@ -108,5 +108,8 @@ export async function verifyWslEkidIdentity(
     ? verifyEkidPairingIdentity(pairedRuntimeConnectionFromOffer(offer), {
         runtimeId: readiness.runtimeId || null
       })
-    : { verdict: 'foreign', detail: 'The EpsilonKit server in WSL published an invalid pairing offer.' }
+    : {
+        verdict: 'foreign',
+        detail: 'The EpsilonKit server in WSL published an invalid pairing offer.'
+      }
 }

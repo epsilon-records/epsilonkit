@@ -174,7 +174,10 @@ async function writeV2Session(cliDir: string, title = 'Kiro V2 title'): Promise<
 
 describe('Kiro CLI V2 untitled sessions', () => {
   it('falls back to the first user Prompt text when metadata has no title', async () => {
-    const metadataPath = await writeV2Session(await makeTempDir('epsilonkit-kiro-v2-untitled-'), '   ')
+    const metadataPath = await writeV2Session(
+      await makeTempDir('epsilonkit-kiro-v2-untitled-'),
+      '   '
+    )
     const session = await parseKiroSessionFile(fileAt(metadataPath), 'darwin')
 
     expect(session?.title).toBe('V2 prompt')

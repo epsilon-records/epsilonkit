@@ -87,7 +87,10 @@ async function createHomeFolder(): Promise<HomeReservation> {
     await assertUntouched(reservation)
     return reservation
   } catch (error) {
-    console.warn('[startup] Default projects directory unavailable, trying ~/EpsilonKit Home:', error)
+    console.warn(
+      '[startup] Default projects directory unavailable, trying ~/EpsilonKit Home:',
+      error
+    )
     const reservation: HomeReservation = [await reserveWorkspaceFolder(home, 'EpsilonKit Home')]
     await assertUntouched(reservation)
     return reservation

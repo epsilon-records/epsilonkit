@@ -48,5 +48,6 @@ export function installTerminalFreezeReport(): void {
   if (typeof window === 'undefined') {
     return
   }
-  ;(window as TerminalFreezeReportWindow).__epsilonkitTerminalFreezeReport = buildTerminalFreezeReport
+  ;(window as TerminalFreezeReportWindow).__epsilonkitTerminalFreezeReport =
+    buildTerminalFreezeReport
 }

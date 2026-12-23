@@ -289,11 +289,15 @@ describe('Antigravity CLI settings and ACP user launch args', () => {
     expect(hostVisuals.args).toEqual(['acp', '--add-dir', scratchDir, '--add-dir', '/extra'])
     expect(hostVisuals.additionalDirectories).toEqual([scratchDir])
 
-    const epsilonkitVisuals = await resolveLaunch(antigravityAgyEpsilonKitAccountHome(stateDir), [], {
-      permissionMode: 'ask',
-      commandSettings: () => ({ antigravityChatAuth: { method: 'gemini-api-key' } }),
-      visuals: async () => visuals
-    })
+    const epsilonkitVisuals = await resolveLaunch(
+      antigravityAgyEpsilonKitAccountHome(stateDir),
+      [],
+      {
+        permissionMode: 'ask',
+        commandSettings: () => ({ antigravityChatAuth: { method: 'gemini-api-key' } }),
+        visuals: async () => visuals
+      }
+    )
     expect(epsilonkitVisuals.args).toEqual([
       'acp',
       '--add-dir',

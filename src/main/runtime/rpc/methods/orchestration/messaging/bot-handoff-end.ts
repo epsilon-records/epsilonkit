@@ -16,7 +16,9 @@ export const ACTIVE_DISPATCH_SQL = `SELECT 1 FROM dispatch_contexts INDEXED BY i
 /** Something the chat started still runs: its workers' reports wake it again on its requests.
  *  A turn after /clear runs as the successor session, but its workers' creator is the /clear root. */
 export function botChatWorking(db: OrchestrationDb, sessionId: string): boolean {
-  const root = isEpsilonKitSessionId(sessionId) ? canonicalEpsilonKitSessionId(sessionId) : sessionId
+  const root = isEpsilonKitSessionId(sessionId)
+    ? canonicalEpsilonKitSessionId(sessionId)
+    : sessionId
   return db.db.prepare(ACTIVE_DISPATCH_SQL).get(sessionId, root) !== undefined
 }
 

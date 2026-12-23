@@ -139,10 +139,13 @@ export class ChatHistorySweepSchedule {
     // Listening from the start: a chat skipped early may be copied before the sweep ends.
     try {
       this.listenForCopies()
-      const { transcripts, epsilonkitChats, resumeAfter, telemetry } = await this.runSweep(undefined, {
-        resumeAfter: this.resumeAfter ?? undefined,
-        budgetEndsAt: started + CHAT_HISTORY_SWEEP_BUDGET_MS
-      })
+      const { transcripts, epsilonkitChats, resumeAfter, telemetry } = await this.runSweep(
+        undefined,
+        {
+          resumeAfter: this.resumeAfter ?? undefined,
+          budgetEndsAt: started + CHAT_HISTORY_SWEEP_BUDGET_MS
+        }
+      )
       this.resumeAfter = resumeAfter ?? null
       if (this.resumeAfter === null) {
         this.lastSweptAt = now
@@ -193,7 +196,12 @@ export class ChatHistorySweepSchedule {
       const timer = setTimeout(() => {
         deadline.abort(new ChatHistorySweepTimeout())
       }, CHAT_HISTORY_SWEEP_TIMEOUT_MS)
-      const work = deleteChatHistoryOfDeletedWorkspaces(this.store, signal, onlyEpsilonKitChats, options)
+      const work = deleteChatHistoryOfDeletedWorkspaces(
+        this.store,
+        signal,
+        onlyEpsilonKitChats,
+        options
+      )
       try {
         return await waitForPromiseWithSignal(work, signal)
       } finally {

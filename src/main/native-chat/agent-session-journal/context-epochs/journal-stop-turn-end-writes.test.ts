@@ -165,7 +165,10 @@ describe('a lifecycle batch sizes a failed end as the stopped end it may become'
 })
 
 describe('a usage-limit end a person stopped', () => {
-  const identity: AgentJournalItemIdentity = { provider: 'epsilonkit', clientMessageId: 'claude-turn' }
+  const identity: AgentJournalItemIdentity = {
+    provider: 'epsilonkit',
+    clientMessageId: 'claude-turn'
+  }
   const failureItemId = 'quota-row'
   const quotaRow: AgentJournalRenderItem = {
     itemId: failureItemId,

@@ -80,7 +80,10 @@ export const pluginCatalogEntrySchema = lazyZodSchema(() =>
         .transform((releases) =>
           releases.filter((release) => release !== undefined).slice(0, PLUGIN_CATALOG_RELEASE_LIMIT)
         )
-        .refine((releases) => releases.length > 0, 'needs at least one release this EpsilonKit can read')
+        .refine(
+          (releases) => releases.length > 0,
+          'needs at least one release this EpsilonKit can read'
+        )
         .meta({
           ...pluginFieldDoc(
             `Installable releases, newest first. EpsilonKit installs the first one whose \`minimumEpsilonKit\` it meets, so keep older releases listed when you raise \`engines.orca\`. At most ${PLUGIN_CATALOG_RELEASE_LIMIT}.`,

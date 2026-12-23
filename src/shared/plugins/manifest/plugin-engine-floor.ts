@@ -1,7 +1,10 @@
 import { z, type RefinementCtx } from 'zod'
 import { formatPluginSchemaPath } from './plugin-schema-issues'
 import { PLUGIN_ENUM_SINCE_KEY } from './plugin-engine-floor-keys'
-import { epsilonkitEngineRangeSchema, satisfiesEpsilonKitEngineRange } from './plugin-manifest-engine-range'
+import {
+  epsilonkitEngineRangeSchema,
+  satisfiesEpsilonKitEngineRange
+} from './plugin-manifest-engine-range'
 import { isPluginJsonObject } from './plugin-json-object'
 
 type Floor = { version: string; path: readonly PropertyKey[] }
@@ -97,11 +100,11 @@ export function validatePluginEngineFloor(
   ctx: RefinementCtx
 ): void {
   // Why: an unreadable range already has its own issue; a floor message on top is noise.
-  if (!epsilonkitEngineRangeSchema.safeParse(manifest.engines.orca).success) {
+  if (!epsilonkitEngineRangeSchema.safeParse(manifest.engines.epsilonkit).success) {
     return
   }
   const floor = pluginEngineFloor(schema, manifest)
-  const declared = manifest.engines.orca.slice(2)
+  const declared = manifest.engines.epsilonkit.slice(2)
   if (floor && !satisfiesEpsilonKitEngineRange(declared, `>=${floor.version}`)) {
     ctx.addIssue({
       code: 'custom',

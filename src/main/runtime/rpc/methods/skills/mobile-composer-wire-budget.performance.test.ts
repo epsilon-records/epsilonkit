@@ -101,7 +101,12 @@ function makeHeavySkillDiscovery(): SkillDiscoveryResult {
     for (const owner of ['claude', 'codex', 'opencode', 'cursor', 'kiro', 'omp', null] as const) {
       const f = owner ?? 'agents'
       sources.push(
-        makeSource(`r-${repo}-${f}`, `/Users/dev/epsilonkit/ws/p-${repo}/.${f}/skills`, owner, 'repo')
+        makeSource(
+          `r-${repo}-${f}`,
+          `/Users/dev/epsilonkit/ws/p-${repo}/.${f}/skills`,
+          owner,
+          'repo'
+        )
       )
     }
   }

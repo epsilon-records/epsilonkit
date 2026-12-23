@@ -66,10 +66,7 @@ function sshShutdownTasks(): SshShutdownTask[] {
     {
       // Independent ssh -L children survive app exit and retain ports needed by the next launch.
       targetId: '*forwards',
-      promise: Promise.all([
-        portForwardManager?.closeAll(),
-        loadedManagedEkidTunnels()?.shutdown()
-      ])
+      promise: Promise.all([portForwardManager?.closeAll(), loadedManagedEkidTunnels()?.shutdown()])
     },
     {
       // Plain SSH terminals have no restoration owner and must end with EpsilonKit.

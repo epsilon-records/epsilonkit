@@ -8,7 +8,10 @@ import type { AgentJournalRenderItem } from '../../../agent-session/journal/agen
 import type { AgentJournalCardSubmission } from '../../../agent-session/requests/agent-session-queued-submission'
 import type { AgentSessionUsageLimit } from '../../../agent-session/failures/agent-session-usage-limit'
 import type { UsageLimitContinueIdentity } from '../../../agent-session/lifecycle/stopping/agent-session-usage-limit-continue'
-import { findInNativeChatTurn, latestNativeChatTurnSinceRequest } from './native-chat-epsilonkit-stop-cut'
+import {
+  findInNativeChatTurn,
+  latestNativeChatTurnSinceRequest
+} from './native-chat-epsilonkit-stop-cut'
 
 /** What the agent is sent when a turn its usage limit ended is continued. It asks for the same
  *  models, or agents read the old limit line as one model's quota and switch models or stop. */

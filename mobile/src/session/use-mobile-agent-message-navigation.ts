@@ -112,7 +112,8 @@ export function useMobileAgentMessageNavigation(
           return
         }
         const known = sessionTabsRef.current.find(
-          (tab) => tab.type === 'agent-session' && tab.sessionId === sender.party.epsilonkitSessionId
+          (tab) =>
+            tab.type === 'agent-session' && tab.sessionId === sender.party.epsilonkitSessionId
         )
         const result = await openMobileStructuredSession({
           client,

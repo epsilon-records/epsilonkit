@@ -6,10 +6,13 @@ import type { ChatUiLaunchTipVariant } from '../../../../shared/feature-educatio
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 
 export type EpsilonKitCliFeatureTipSource = EventProps<'epsilonkit_cli_feature_tip_shown'>['source']
-export type EpsilonKitCliFeatureTipSetupResult = EventProps<'epsilonkit_cli_feature_tip_setup_result'>['result']
+export type EpsilonKitCliFeatureTipSetupResult =
+  EventProps<'epsilonkit_cli_feature_tip_setup_result'>['result']
 export type CmdJPaletteFeatureTipSource = EventProps<'cmd_j_palette_feature_tip_shown'>['source']
 
-export function getEpsilonKitCliFeatureTipTelemetrySource(value: unknown): EpsilonKitCliFeatureTipSource {
+export function getEpsilonKitCliFeatureTipTelemetrySource(
+  value: unknown
+): EpsilonKitCliFeatureTipSource {
   return value === 'app_open' ? 'app_open' : 'manual'
 }
 
@@ -17,7 +20,9 @@ export function trackEpsilonKitCliFeatureTipShown(source: EpsilonKitCliFeatureTi
   track('epsilonkit_cli_feature_tip_shown', { source })
 }
 
-export function trackEpsilonKitCliFeatureTipSetupClicked(source: EpsilonKitCliFeatureTipSource): void {
+export function trackEpsilonKitCliFeatureTipSetupClicked(
+  source: EpsilonKitCliFeatureTipSource
+): void {
   track('epsilonkit_cli_feature_tip_setup_clicked', { source })
 }
 

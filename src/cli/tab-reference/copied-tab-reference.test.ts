@@ -63,15 +63,17 @@ describe('normalizeBrowserPageReference', () => {
         `epsilonkitTabId: ${BROWSER_TAB}\ntabKind: browser\nbrowserPageId: page-9\n`
       )
     ).toBe('page-9')
-    expect(normalizeBrowserPageReference(`epsilonkitTabId: ${BROWSER_TAB}\r\ntabKind: browser`)).toBe(
-      BROWSER_TAB
-    )
+    expect(
+      normalizeBrowserPageReference(`epsilonkitTabId: ${BROWSER_TAB}\r\ntabKind: browser`)
+    ).toBe(BROWSER_TAB)
     const { client } = clientReturning(inventory)
     await expect(
       resolveTerminalReference(client, `epsilonkitTabId: ${TERMINAL_TAB}\ntabKind: terminal`)
     ).resolves.toBe('term_one')
     expect(
-      chatSessionForTabId(`epsilonkitTabId: agent-chat-tab-v1-1\ntabKind: chat\nepsilonkitSessionId: sess-42`)
+      chatSessionForTabId(
+        `epsilonkitTabId: agent-chat-tab-v1-1\ntabKind: chat\nepsilonkitSessionId: sess-42`
+      )
     ).toBe('sess-42')
   })
 })

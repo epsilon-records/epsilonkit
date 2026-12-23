@@ -97,11 +97,14 @@ describe('Linux durable daemon scope TasksMax invariants', () => {
     const root = makeTempDir('epsilonkit-cgroup-parse-')
     const procRoot = join(root, 'proc')
     const cgroupRoot = join(root, 'cgroup')
-    const v2ScopeRel = 'user.slice/user-1000.slice/user@1000.service/app.slice/epsilonkit-daemon-v2.scope'
-    const v1ScopeRel = 'user.slice/user-1000.slice/user@1000.service/app.slice/epsilonkit-daemon-v1.scope'
+    const v2ScopeRel =
+      'user.slice/user-1000.slice/user@1000.service/app.slice/epsilonkit-daemon-v2.scope'
+    const v1ScopeRel =
+      'user.slice/user-1000.slice/user@1000.service/app.slice/epsilonkit-daemon-v1.scope'
     const hybridRel =
       'user.slice/user-1000.slice/user@1000.service/app.slice/epsilonkit-daemon-hybrid.scope'
-    const legacyRel = 'user.slice/user-1000.slice/user@1000.service/app.slice/app-epsilonkit-123.scope'
+    const legacyRel =
+      'user.slice/user-1000.slice/user@1000.service/app.slice/app-epsilonkit-123.scope'
 
     mkdirSync(join(procRoot, '4242'), { recursive: true })
     writeFileSync(join(procRoot, '4242', 'cgroup'), `0::/${v2ScopeRel}\n`)

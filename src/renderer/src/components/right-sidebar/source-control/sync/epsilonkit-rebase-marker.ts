@@ -99,5 +99,7 @@ export function epsilonkitRebaseMarkerIsRetired(
   if (remoteStatus.upstreamOid !== undefined && remoteStatus.upstreamOid !== marker.upstreamOid) {
     return true
   }
-  return marker.state === 'active' && !epsilonkitRebaseMarkerMatches(marker, branchName, remoteStatus)
+  return (
+    marker.state === 'active' && !epsilonkitRebaseMarkerMatches(marker, branchName, remoteStatus)
+  )
 }

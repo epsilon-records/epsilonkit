@@ -89,7 +89,8 @@ export async function epsilonkitJournalDiscoveries(
   streamedPaths?: ReadonlyMap<AiVaultAgent, readonly string[]>,
   prepared?: PreparedEpsilonKitJournalDiscovery | null
 ): Promise<SessionFileDiscovery[]> {
-  const resolved = prepared === undefined ? await prepareEpsilonKitJournalDiscovery(options) : prepared
+  const resolved =
+    prepared === undefined ? await prepareEpsilonKitJournalDiscovery(options) : prepared
   if (!resolved) {
     return []
   }
@@ -173,7 +174,13 @@ export async function epsilonkitJournalDiscoveries(
     })
   }
   if (discoveries.length === 0) {
-    discoveries.push({ agent: 'devin', rootDir, epsilonkitJournal: true, sqliteContainer, files: [] })
+    discoveries.push({
+      agent: 'devin',
+      rootDir,
+      epsilonkitJournal: true,
+      sqliteContainer,
+      files: []
+    })
   }
   return discoveries
 }

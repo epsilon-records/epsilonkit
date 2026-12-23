@@ -37,7 +37,9 @@ export function getEpsilonKitProfilesDirectory(userDataPath = getProfileUserData
 }
 
 /** Durable cross-profile move intents live outside either profile database. */
-export function getEpsilonKitProfileMoveIntentDirectory(userDataPath = getProfileUserDataPath()): string {
+export function getEpsilonKitProfileMoveIntentDirectory(
+  userDataPath = getProfileUserDataPath()
+): string {
   return join(userDataPath, PROFILE_MOVE_INTENT_DIRECTORY_NAME)
 }
 

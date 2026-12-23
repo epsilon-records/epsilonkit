@@ -195,7 +195,10 @@ export const ORCHESTRATION_SCENARIOS: OrchestrationScenario[] = [
   },
   {
     id: 'result-pickup',
-    turns: [{ message: 'fix the flaky test in epsilonkit' }, { message: WOKEN, mail: FLAKY_DONE_MAIL }],
+    turns: [
+      { message: 'fix the flaky test in epsilonkit' },
+      { message: WOKEN, mail: FLAKY_DONE_MAIL }
+    ],
     state: EMPTY_WORLD,
     checks: [[startsIn([ORCA_REPO]), handsOffFirst], readsResult]
   },

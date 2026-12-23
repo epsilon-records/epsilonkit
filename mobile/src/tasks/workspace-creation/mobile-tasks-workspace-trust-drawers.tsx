@@ -294,7 +294,8 @@ export function renderMobileTasksEpsilonKitYamlTrustDrawer(model: ConnectionPres
       busy={
         epsilonkitYamlTrustPrompt != null &&
         (epsilonkitYamlTrustPrompt.approving === true ||
-          (!epsilonkitYamlTrustPrompt.created && creatingKey === epsilonkitYamlTrustPrompt.item.key))
+          (!epsilonkitYamlTrustPrompt.created &&
+            creatingKey === epsilonkitYamlTrustPrompt.item.key))
       }
       zIndex={TASK_SECONDARY_DRAWER_Z_INDEX + 1}
       onRunOnce={() => approve(false)}

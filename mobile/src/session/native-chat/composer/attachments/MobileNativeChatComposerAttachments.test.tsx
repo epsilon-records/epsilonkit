@@ -333,7 +333,11 @@ describe('MobileNativeChatComposerAttachments', () => {
 
     const images: PendingNativeChatImage[] = [
       { id: 'img-1', path: '/tmp/epsilonkit-pasted-1.png', previewUri: '' },
-      { id: 'img-2', path: '/tmp/epsilonkit-pasted-2.jpg', previewUri: '/tmp/epsilonkit-pasted-2.jpg' }
+      {
+        id: 'img-2',
+        path: '/tmp/epsilonkit-pasted-2.jpg',
+        previewUri: '/tmp/epsilonkit-pasted-2.jpg'
+      }
     ]
     const overlays = overlaysWith(openImage, { client, worktreeId: 'wt-home' })
 

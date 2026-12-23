@@ -55,10 +55,10 @@ Or: `node config/scripts/diagnostics/remote-freeze/live-remote-realistic-freeze-
 
 ### Scenarios
 
-| `ORCA_FREEZE_SCENARIO`        | Models                                                                                        |
-| ----------------------------- | --------------------------------------------------------------------------------------------- |
-| `idle-backlog-open`           | User away while agents stream; returns and opens sessions                                     |
-| `idle-backlog-reconnect-open` | Same + parallel status/worktree/terminal refresh (wake/reconnect client storm)                |
+| `ORCA_FREEZE_SCENARIO`        | Models                                                                                       |
+| ----------------------------- | -------------------------------------------------------------------------------------------- |
+| `idle-backlog-open`           | User away while agents stream; returns and opens sessions                                    |
+| `idle-backlog-reconnect-open` | Same + parallel status/worktree/terminal refresh (wake/reconnect client storm)               |
 | `restart-proxy`               | `eki open` + refresh storm + open (post-restart discovery; no process kill)                  |
 | `lockup-storm`                | Idle + flood + reconnect + **concurrent** open fan-out + **mid-storm `eki status` watchdog** |
 
@@ -77,11 +77,11 @@ Or: `node config/scripts/diagnostics/remote-freeze/live-remote-realistic-freeze-
 
 ### Lab results (2026-07-31, client 1.4.163 / remote 1.4.163-rc.0)
 
-| Scenario                                           | create | idle   | open           | peak                                                 | Signal                                                                    |
-| -------------------------------------------------- | ------ | ------ | -------------- | ---------------------------------------------------- | ------------------------------------------------------------------------- |
-| idle-backlog-open                                  | 6      | 45s    | 24             | **1.7s** max open                                    | none (&lt; soft)                                                          |
-| **idle-backlog-reconnect-open**                    | 10     | 60s    | 40             | **11.0s** max open; reconnect refresh **3.6s**       | **HARD (recovered)**                                                      |
-| **restart-proxy**                                  | 0      | 20s    | 30             | **11.2s** max open                                   | **HARD (recovered)**                                                      |
+| Scenario                                           | create | idle   | open           | peak                                                 | Signal                                                                   |
+| -------------------------------------------------- | ------ | ------ | -------------- | ---------------------------------------------------- | ------------------------------------------------------------------------ |
+| idle-backlog-open                                  | 6      | 45s    | 24             | **1.7s** max open                                    | none (&lt; soft)                                                         |
+| **idle-backlog-reconnect-open**                    | 10     | 60s    | 40             | **11.0s** max open; reconnect refresh **3.6s**       | **HARD (recovered)**                                                     |
+| **restart-proxy**                                  | 0      | 20s    | 30             | **11.2s** max open                                   | **HARD (recovered)**                                                     |
 | **lockup-storm** (parallel open + overlap refresh) | 12–16  | 45–60s | 64–80 @ p20–32 | **27–35s** batches; some `Terminal reveal timed out` | **HARD stalls + reveal timeouts; app still answers `eki status` ~150ms** |
 
 ### Full-app forever freeze?
@@ -96,7 +96,7 @@ Latest lockup-storm with watchdog (2026-07-31):
 | Mid-storm status samples    | **95**, max **~631ms**, **0 hangs** |
 | Peak open/batch             | **~34s** (recovered hard stall)     |
 | `Terminal reveal timed out` | yes (under fan-out)                 |
-| Post-storm `eki status`    | **~113ms**                          |
+| Post-storm `eki status`     | **~113ms**                          |
 | Force Quit required         | **no**                              |
 
 Bar for full-app freeze in the harness: continuous **≥30s** window where `eki status` hangs/fails or stays ≥15s slow (`evaluateFullAppFreeze` / `foreverUiLockupObserved`).
@@ -162,7 +162,7 @@ Generation-aware **latest-wins single-flight** for exclusive host focus:
 
 | Layer    | Module                                                                             |
 | -------- | ---------------------------------------------------------------------------------- |
-| Runtime  | `TerminalFocusNavigationCoalescer` via `EpsilonKitRuntimeService.focusTerminal`          |
+| Runtime  | `TerminalFocusNavigationCoalescer` via `EpsilonKitRuntimeService.focusTerminal`    |
 | Contract | `RuntimeTerminalFocus.navigated?: boolean` — `false` when superseded / nav skipped |
 
 **In scope:** concurrent `terminal.focus` / bulk-switch storms.

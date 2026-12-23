@@ -117,7 +117,9 @@ function transcript(
 ): { docked: string | null; rows: { id: string; shown: string; copied: string | null }[] } {
   const view = stopView(items, submissions)
   const wrapper = ({ children }: { children: ReactNode }) => (
-    <NativeChatEpsilonKitStopContext.Provider value={view}>{children}</NativeChatEpsilonKitStopContext.Provider>
+    <NativeChatEpsilonKitStopContext.Provider value={view}>
+      {children}
+    </NativeChatEpsilonKitStopContext.Provider>
   )
   const messages = items.flatMap((entry): NativeChatMessage[] =>
     entry.body.kind === 'status'

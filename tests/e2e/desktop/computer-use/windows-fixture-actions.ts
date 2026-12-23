@@ -13,8 +13,16 @@ import type {
 
 export async function treeText(app: string): Promise<string> {
   return parseJsonOutput<{ result: ComputerSnapshotResult }>(
-    (await runEpsilonKitCli(['computer', 'get-app-state', '--app', app, '--no-screenshot', '--json']))
-      .stdout
+    (
+      await runEpsilonKitCli([
+        'computer',
+        'get-app-state',
+        '--app',
+        app,
+        '--no-screenshot',
+        '--json'
+      ])
+    ).stdout
   ).result.snapshot.treeText
 }
 

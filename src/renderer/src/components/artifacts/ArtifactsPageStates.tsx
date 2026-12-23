@@ -1,7 +1,10 @@
 import { ArrowRight, Files, Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
-import { EpsilonKitSignInButton, EpsilonKitSignInWaitNotice } from '../epsilonkit-profiles/EpsilonKitSignInProgress'
+import {
+  EpsilonKitSignInButton,
+  EpsilonKitSignInWaitNotice
+} from '../epsilonkit-profiles/EpsilonKitSignInProgress'
 
 export function ArtifactsPageErrorBanner({
   error,
@@ -42,7 +45,10 @@ export function ArtifactsPageAuthState({
       <div className="space-y-1">
         <h2 className="text-sm font-semibold">
           {needsReconnect
-            ? t('auto.components.artifacts.ArtifactsPage.reconnectHeading', 'Sign in to EpsilonKit again')
+            ? t(
+                'auto.components.artifacts.ArtifactsPage.reconnectHeading',
+                'Sign in to EpsilonKit again'
+              )
             : t(
                 'auto.components.artifacts.ArtifactsPage.shareSignInHeading',
                 'Sign in to share artifacts'

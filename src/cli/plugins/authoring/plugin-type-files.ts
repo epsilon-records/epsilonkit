@@ -70,7 +70,9 @@ async function readEpsilonKitPluginTypings(typingsRoot: string): Promise<string>
 /** Every typings file `eki plugin types` writes, keyed by its `.orca/types` folder. */
 export async function readEpsilonKitAuthorTypings(): Promise<Record<string, string>> {
   const typingsRoot = defaultTypingsRoot()
-  const typings: Record<string, string> = { epsilonkit: await readEpsilonKitPluginTypings(typingsRoot) }
+  const typings: Record<string, string> = {
+    epsilonkit: await readEpsilonKitPluginTypings(typingsRoot)
+  }
   for (const { dir, file } of PLUGIN_SURFACE_TYPINGS) {
     typings[dir] = await readFile(join(typingsRoot, 'types', file), 'utf8')
   }

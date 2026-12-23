@@ -47,14 +47,19 @@ export function listDispatchesCreatedByAny(
   }
   const rows = this.db
     .prepare(DISPATCHES_CREATED_BY_ANY_SQL)
-    .all(JSON.stringify(creators.epsilonkitSessionIds), JSON.stringify(creators.paneKeys), recentLimit)
+    .all(
+      JSON.stringify(creators.epsilonkitSessionIds),
+      JSON.stringify(creators.paneKeys),
+      recentLimit
+    )
   return rows.flatMap((row) =>
     typeof row === 'object' && row !== null && 'id' in row && typeof row.id === 'string'
       ? [
           {
             id: row.id,
             creatorEpsilonKitSessionId:
-              'creator_epsilonkit_session_id' in row && typeof row.creator_epsilonkit_session_id === 'string'
+              'creator_epsilonkit_session_id' in row &&
+              typeof row.creator_epsilonkit_session_id === 'string'
                 ? row.creator_epsilonkit_session_id
                 : null,
             creatorPaneKey:

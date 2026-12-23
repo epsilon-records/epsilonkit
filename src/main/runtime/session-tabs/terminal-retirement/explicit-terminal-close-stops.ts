@@ -67,7 +67,9 @@ export abstract class EpsilonKitRuntimeWithStopExplicitlyClosedTabPtys extends E
       stop: (ptyIds: string[], addressed: string) =>
         this.stopExplicitlyClosedTabPtys(ptyIds, addressed),
       describe: (
-        ...args: Parameters<EpsilonKitRuntimeWithStopExplicitlyClosedTabPtys['describeTerminalClose']>
+        ...args: Parameters<
+          EpsilonKitRuntimeWithStopExplicitlyClosedTabPtys['describeTerminalClose']
+        >
       ) => this.describeTerminalClose(...args)
     }
   }

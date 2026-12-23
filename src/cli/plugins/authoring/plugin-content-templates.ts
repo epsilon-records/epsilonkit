@@ -169,14 +169,18 @@ export function languagePack(input: PluginTemplateInput): PluginTemplate {
   return {
     description: 'Interface translation (data only, no approval needed)',
     files: {
-      'epsilonkit-plugin.json': manifest(input, 'Translates EpsilonKit into Brazilian Portuguese.', {
-        execution: 'data',
-        contributes: {
-          languagePacks: [
-            { locale: 'pt-BR', path: 'locales/pt-BR.json', displayName: 'Português (Brasil)' }
-          ]
+      'epsilonkit-plugin.json': manifest(
+        input,
+        'Translates EpsilonKit into Brazilian Portuguese.',
+        {
+          execution: 'data',
+          contributes: {
+            languagePacks: [
+              { locale: 'pt-BR', path: 'locales/pt-BR.json', displayName: 'Português (Brasil)' }
+            ]
+          }
         }
-      }),
+      ),
       'locales/pt-BR.json': json({ common: { cancel: 'Cancelar', retry: 'Tentar novamente' } }),
       'README.md': readme(
         input,

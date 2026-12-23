@@ -78,7 +78,10 @@ function getCommandSourcePolicyOptions(
   return [
     {
       policy: 'shared-only',
-      label: t('auto.components.settings.RepositoryHooksSection.d88b6ff88f', 'epsilonkit.yaml only'),
+      label: t(
+        'auto.components.settings.RepositoryHooksSection.d88b6ff88f',
+        'epsilonkit.yaml only'
+      ),
       description: t(
         'auto.components.settings.RepositoryHooksSection.29397e8bbc',
         'Run only committed repo commands; ignore local commands.'

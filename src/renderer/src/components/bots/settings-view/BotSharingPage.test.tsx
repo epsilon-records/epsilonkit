@@ -22,7 +22,11 @@ vi.mock('../team-share/bot-team-share-rpc', () => ({
   resendBotTeamShare
 }))
 vi.mock('@/lib/bot-host-epsilonkit-account', () => ({
-  useBotHostEpsilonKitAccount: () => ({ state: 'signed-in', email: 'jo@acme.co', displayName: 'Jo' })
+  useBotHostEpsilonKitAccount: () => ({
+    state: 'signed-in',
+    email: 'jo@acme.co',
+    displayName: 'Jo'
+  })
 }))
 vi.mock('@/runtime/hosts/shared-bot-hosts/shared-bot-host-catalog', () => ({
   useTeamSharingOffered: () => true

@@ -91,8 +91,12 @@ describe('findOrphanedEpsilonKitSshForward', () => {
       expect(findOrphanedEpsilonKitSshForward([preKeepAlive], forwardArgs(target), platform)).toBe(
         preKeepAlive
       )
-      expect(findOrphanedEpsilonKitSshForward([otherKeepAlive], forwardArgs(target), platform)).toBeNull()
-      expect(findOrphanedEpsilonKitSshForward([duplicatedPair], forwardArgs(target), platform)).toBeNull()
+      expect(
+        findOrphanedEpsilonKitSshForward([otherKeepAlive], forwardArgs(target), platform)
+      ).toBeNull()
+      expect(
+        findOrphanedEpsilonKitSshForward([duplicatedPair], forwardArgs(target), platform)
+      ).toBeNull()
     }
   })
 
@@ -100,9 +104,9 @@ describe('findOrphanedEpsilonKitSshForward', () => {
     for (const platform of PLATFORMS) {
       const preKeepAlive = parentlessSsh(PRE_KEEPALIVE_PROXY_ARGS, platform)
 
-      expect(findOrphanedEpsilonKitSshForward([preKeepAlive], forwardArgs(proxyTarget), platform)).toBe(
-        preKeepAlive
-      )
+      expect(
+        findOrphanedEpsilonKitSshForward([preKeepAlive], forwardArgs(proxyTarget), platform)
+      ).toBe(preKeepAlive)
     }
   })
 })

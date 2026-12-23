@@ -171,7 +171,9 @@ export function acpEffortAvailability(
   if (effortOption) {
     const offers = Boolean(
       dialect.clampsUnlistedEffort ||
-      acpSelectChoices(effortOption).some((choice) => toEpsilonKitEffort(dialect, choice.value) === value)
+      acpSelectChoices(effortOption).some(
+        (choice) => toEpsilonKitEffort(dialect, choice.value) === value
+      )
     )
     return { offers, refuses: !offers }
   }

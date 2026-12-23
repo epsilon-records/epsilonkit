@@ -10,10 +10,7 @@ import {
   setEkidLaunchBlockClockForTests
 } from '../activation/ekid-launch-blocked'
 import type { EkidHostTransport } from '../install/ekid-host-transport'
-import {
-  ensureManagedEkidServing,
-  forgetManagedEkidServingVerdict
-} from './ekid-managed-serving'
+import { ensureManagedEkidServing, forgetManagedEkidServingVerdict } from './ekid-managed-serving'
 
 const transport = {
   getTarget: () => ({ id: 'ssh-1', label: 'box' }),

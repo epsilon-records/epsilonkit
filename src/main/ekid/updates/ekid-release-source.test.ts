@@ -20,10 +20,7 @@ import { setImmediate } from 'node:timers/promises'
 import { gunzipSync, gzipSync, zstdCompressSync } from 'node:zlib'
 import { create as createTar, Header, Pax } from 'tar'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import {
-  cleanupStaleEkidStagingDirs,
-  downloadAndExtractEkidRelease
-} from './ekid-release-archive'
+import { cleanupStaleEkidStagingDirs, downloadAndExtractEkidRelease } from './ekid-release-archive'
 import {
   fetchWithVerifiedRedirects,
   EKID_UPDATE_RELEASE_BASE_URL_TEST_ENV,
@@ -213,11 +210,7 @@ describe.skipIf(process.platform === 'win32')('ekid release archive', () => {
   })
 
   it.each([
-    [
-      'incomplete standalone-bun',
-      'runtime standalone-bun',
-      /missing executable ekid\/ekid|ENOENT/
-    ],
+    ['incomplete standalone-bun', 'runtime standalone-bun', /missing executable ekid\/ekid|ENOENT/],
     ['malformed VERSION', 'unexpected line', /invalid VERSION/]
   ] as const)('validates %s before offering a candidate', async (_label, runtimeLine, error) => {
     const fixture = await stageFixture(await buildSampleTarball('x64', { runtimeLine }))
@@ -540,9 +533,10 @@ describe('ekid release source', () => {
       available: true,
       release: { tag: 'v1.4.299', expectedSha256: 'c'.repeat(64) }
     })
-    await expect(resolveEkidReleaseTarget({ ...options, targetTag: 'v1.4.301' })).resolves.toEqual(
-      { available: false, reason: 'not-published' }
-    )
+    await expect(resolveEkidReleaseTarget({ ...options, targetTag: 'v1.4.301' })).resolves.toEqual({
+      available: false,
+      reason: 'not-published'
+    })
     await expect(resolveEkidReleaseTarget({ ...options, targetTag: '../evil' })).rejects.toThrow(
       /Invalid release tag/
     )

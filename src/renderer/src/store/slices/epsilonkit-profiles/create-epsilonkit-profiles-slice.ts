@@ -114,11 +114,12 @@ const createAuthStatusReader: StateCreator<
   }
 }
 
-export const createEpsilonKitProfilesSlice: StateCreator<AppState, [], [], EpsilonKitProfilesSlice> = (
-  set,
-  get,
-  api
-) => ({
+export const createEpsilonKitProfilesSlice: StateCreator<
+  AppState,
+  [],
+  [],
+  EpsilonKitProfilesSlice
+> = (set, get, api) => ({
   epsilonkitProfiles: [],
   activeEpsilonKitProfileId: null,
   epsilonkitProfileAuthStatus: null,

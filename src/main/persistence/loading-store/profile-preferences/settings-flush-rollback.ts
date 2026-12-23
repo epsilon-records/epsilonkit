@@ -23,7 +23,8 @@ export type SwitchWrites = Partial<Record<(typeof trackedSwitches)[number], numb
 export function recordSwitchWrites(writes: SwitchWrites, updates: Partial<GlobalSettings>): void {
   for (const key of trackedSwitches) {
     const legacyHistoryWrite =
-      (key === 'deleteEpsilonKitChatsWithWorkspace' || key === 'deleteAgentTranscriptsWithWorkspace') &&
+      (key === 'deleteEpsilonKitChatsWithWorkspace' ||
+        key === 'deleteAgentTranscriptsWithWorkspace') &&
       'deleteChatHistoryWithWorkspace' in updates
     if (key in updates || legacyHistoryWrite) {
       writes[key] = (writes[key] ?? 0) + 1

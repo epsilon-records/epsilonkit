@@ -113,6 +113,8 @@ export function demoteRuntimeMobileAgentStatus(
     ...(status.orchestration ? { orchestration: status.orchestration } : {}),
     ...completedTurnFields(status),
     ...(status.providerSession ? { providerSession: status.providerSession } : {}),
-    ...(status.epsilonkitSessionId !== undefined ? { epsilonkitSessionId: status.epsilonkitSessionId } : {})
+    ...(status.epsilonkitSessionId !== undefined
+      ? { epsilonkitSessionId: status.epsilonkitSessionId }
+      : {})
   }
 }

@@ -12,7 +12,9 @@ export function pluginManifestCompatibilityError(raw: unknown, hostVersion: stri
   }
   const engines = 'engines' in raw ? raw.engines : undefined
   const range =
-    typeof engines === 'object' && engines !== null && 'epsilonkit' in engines ? engines.orca : undefined
+    typeof engines === 'object' && engines !== null && 'epsilonkit' in engines
+      ? engines.epsilonkit
+      : undefined
   // Why only the leading floor: a later range grammar (`>=1.6.0 <2`) must still name the gap here.
   const floor = typeof range === 'string' ? /^\s*(>=\d+\.\d+\.\d+)/.exec(range)?.[1] : undefined
   if (typeof range === 'string' && floor && !satisfiesEpsilonKitEngineRange(hostVersion, floor)) {

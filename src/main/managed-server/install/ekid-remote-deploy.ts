@@ -154,8 +154,7 @@ export async function deployEkid(
     () =>
       withEkidActivationLock(
         options,
-        (lock) =>
-          activateInstalledEkid({ ...options, censusRecord }, fullVersion, remoteDir, lock),
+        (lock) => activateInstalledEkid({ ...options, censusRecord }, fullVersion, remoteDir, lock),
         held
       ),
     ['installed-and-activated', 'already-active']

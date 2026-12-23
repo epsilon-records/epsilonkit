@@ -123,8 +123,7 @@ describe('managed stop admission', () => {
     // Other shutdown tests exercise process-wide exit admission. Use a fresh host instance here.
     vi.resetModules()
     const { bindEkidStopTerminalAdmission } = await import('./ekid-stop-terminal-admission')
-    const { installEkidStopRequestListeners: listen } =
-      await import('./ekid-stop-request-listener')
+    const { installEkidStopRequestListeners: listen } = await import('./ekid-stop-request-listener')
     vi.useFakeTimers()
     const admission = new TerminalUpdateAdmission(async () => [])
     bindEkidStopTerminalAdmission(admission)

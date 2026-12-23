@@ -90,7 +90,10 @@ export function useGlobalKeybindings(args: {
         terminalShortcutPolicy
       }: Pick<AppShortcutState, 'keybindings' | 'terminalShortcutPolicy'>
     ): void => {
-      if (context !== 'terminal' || (terminalShortcutPolicy ?? 'epsilonkit-first') !== 'epsilonkit-first') {
+      if (
+        context !== 'terminal' ||
+        (terminalShortcutPolicy ?? 'epsilonkit-first') !== 'epsilonkit-first'
+      ) {
         return
       }
       showTerminalShortcutCaptureNotification({

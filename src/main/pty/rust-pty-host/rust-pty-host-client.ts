@@ -94,7 +94,9 @@ export class RustPtyHostClient {
       onError: failClosed
     })
     this.writable.on('error', failClosed)
-    this.writable.once('close', () => failClosed(new Error('epsilonkit-terminal-host transport closed')))
+    this.writable.once('close', () =>
+      failClosed(new Error('epsilonkit-terminal-host transport closed'))
+    )
 
     this.exitHook = () => {
       try {

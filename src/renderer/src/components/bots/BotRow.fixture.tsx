@@ -305,7 +305,9 @@ const CASES: [string, number, React.ReactNode][] = [
     280,
     row(docs, {
       home: home(docs, {
-        externalConversations: [thread('github-docs', 'github', 'Typo in README', 'epsilonkit#3412')]
+        externalConversations: [
+          thread('github-docs', 'github', 'Typo in README', 'epsilonkit#3412')
+        ]
       })
     })
   ],

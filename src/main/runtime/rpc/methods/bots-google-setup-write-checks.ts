@@ -185,7 +185,9 @@ export function requireCurrentAnswer(
 ): void {
   const latest = run && googleSetupAnswerCopy(run, card, values)
   if (copy === undefined && latest && card === 'step' && values[0] === 'take-over') {
-    throw new InvalidArgumentError('Update EpsilonKit to hand this replacement step back to the bot.')
+    throw new InvalidArgumentError(
+      'Update EpsilonKit to hand this replacement step back to the bot.'
+    )
   }
   if (
     copy === undefined &&
@@ -216,7 +218,9 @@ export async function requireGoogleSetupRun(
     throw new InvalidArgumentError('This Google setup card changed. Use the latest card in Home.')
   }
   if (!runId && run.restarted) {
-    throw new InvalidArgumentError('Update EpsilonKit to answer cards after restarting Google setup.')
+    throw new InvalidArgumentError(
+      'Update EpsilonKit to answer cards after restarting Google setup.'
+    )
   }
   return run.id
 }

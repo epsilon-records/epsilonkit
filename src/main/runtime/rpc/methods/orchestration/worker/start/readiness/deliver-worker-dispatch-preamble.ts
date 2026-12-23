@@ -79,7 +79,9 @@ export async function deliverWorkerDispatchPreamble(args: {
     // Its mailbox stays keyed by the handle; its commands name its EpsilonKit session ID, which binds to it.
     workerHandle:
       structuredSession && isEpsilonKitSessionId(structuredSession.identity.sessionId)
-        ? formatEpsilonKitSessionAddress(canonicalEpsilonKitSessionId(structuredSession.identity.sessionId))
+        ? formatEpsilonKitSessionAddress(
+            canonicalEpsilonKitSessionId(structuredSession.identity.sessionId)
+          )
         : chat
           ? formatEpsilonKitSessionAddress(chat)
           : terminalHandle,

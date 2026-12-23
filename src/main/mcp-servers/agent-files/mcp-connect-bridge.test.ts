@@ -547,7 +547,11 @@ describe('HttpBridge reply routing', () => {
     ).run(shutdown.promise)
 
     await clientSide.send(INIT_REQUEST)
-    await clientSide.send({ jsonrpc: '2.0', id: 'epsilonkit-reconnect-client', method: 'tools/list' })
+    await clientSide.send({
+      jsonrpc: '2.0',
+      id: 'epsilonkit-reconnect-client',
+      method: 'tools/list'
+    })
     await answered.promise
 
     expect(answers.at(-1)).toEqual({

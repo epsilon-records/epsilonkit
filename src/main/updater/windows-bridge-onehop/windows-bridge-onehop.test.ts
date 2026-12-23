@@ -89,7 +89,9 @@ class FakeAutoUpdater extends EventEmitter implements OneHopAutoUpdater<FakeToke
   }
   checkForUpdatesImpl: () => ReturnType<OneHopAutoUpdater<FakeToken>['checkForUpdates']> =
     async () => null
-  downloadUpdateImpl: (token?: FakeToken) => Promise<string[]> = async () => ['C:\\tmp\\epsilonkit.exe']
+  downloadUpdateImpl: (token?: FakeToken) => Promise<string[]> = async () => [
+    'C:\\tmp\\epsilonkit.exe'
+  ]
   quitAndInstallImpl: (isSilent?: boolean, isForceRunAfter?: boolean) => void = () => {}
 
   checkForUpdates(): ReturnType<OneHopAutoUpdater<FakeToken>['checkForUpdates']> {
@@ -335,7 +337,9 @@ describe('runWindowsBridgeOneHop', () => {
       const result = await runWindowsBridgeOneHop(h.deps)
       expect(result).toEqual({ action: 'installing', targetVersion: '1.4.308' })
       expect(h.updater.feedOptions).toMatchObject({ provider: 'generic', channel: expectedChannel })
-      expect(h.updater.installDirectory).toBe('C:\\Users\\Alice\\AppData\\Local\\Programs\\EpsilonKit')
+      expect(h.updater.installDirectory).toBe(
+        'C:\\Users\\Alice\\AppData\\Local\\Programs\\EpsilonKit'
+      )
       expect(h.updater.receivedDownloadToken).toBe(h.token)
       expect(h.updater.quitAndInstallCalls).toEqual([[false, true]])
       expect(h.fakeWindow.progress).toEqual([
@@ -607,7 +611,10 @@ describe('runWindowsBridgeOneHop', () => {
 
 describe('NSIS installer hook contract', () => {
   it('deletes stale origin file unconditionally before writing on --updated installs', async () => {
-    const nshPath = resolve(import.meta.dirname, '../../../../config/nsis/epsilonkit-installer-hooks.nsh')
+    const nshPath = resolve(
+      import.meta.dirname,
+      '../../../../config/nsis/epsilonkit-installer-hooks.nsh'
+    )
     const nsh = await readFile(nshPath, 'utf8')
     expect(nsh).toContain('!macro customInit')
     expect(nsh).toContain('"DisplayVersion"')

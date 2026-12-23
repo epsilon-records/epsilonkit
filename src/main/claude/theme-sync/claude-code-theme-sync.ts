@@ -233,7 +233,9 @@ export async function syncClaudeCodeThemeConfigDirs(
   const result: ClaudeCodeThemeSyncResult = { replaced: [], restorePending: false }
   const owned = await readClaudeThemeOwnership()
   if (!owned) {
-    console.warn('[claude-theme] Skipping sync: EpsilonKit cannot read its record of replaced themes')
+    console.warn(
+      '[claude-theme] Skipping sync: EpsilonKit cannot read its record of replaced themes'
+    )
     return { ...result, restorePending: !target.enabled }
   }
   if (target.enabled) {

@@ -62,7 +62,9 @@ describe('wrapProviderOwnerInTerminalScope (app side)', () => {
       `--slice=${APP_PROVIDER_SLICE}`
     ])
     expect(launch.args[6]).toMatch(
-      new RegExp(`^--unit=epsilonkit_provider_epsilonkit_daemon_1234_abcd_${process.pid}_\\d+\\.scope$`)
+      new RegExp(
+        `^--unit=epsilonkit_provider_epsilonkit_daemon_1234_abcd_${process.pid}_\\d+\\.scope$`
+      )
     )
     // systemd-run execs in place (same pid); the owner argv follows unchanged, with no terminal limits.
     expect(launch.args.slice(launch.args.indexOf('--') + 1)).toEqual([OWNER, ...OWNER_ARGS])
@@ -95,7 +97,9 @@ describe('wrapProviderOwnerInTerminalScope (app side)', () => {
 
   it('ignores legacy or missing daemon scopes and a missing systemd-run', async () => {
     expect(await wrap({ readDaemonScopeUnit: async () => null })).toEqual(direct)
-    expect(await wrap({ readDaemonScopeUnit: async () => 'app-epsilonkit-42.scope' })).toEqual(direct)
+    expect(await wrap({ readDaemonScopeUnit: async () => 'app-epsilonkit-42.scope' })).toEqual(
+      direct
+    )
     expect(await wrap({ findExecutable: async () => null })).toEqual(direct)
   })
 

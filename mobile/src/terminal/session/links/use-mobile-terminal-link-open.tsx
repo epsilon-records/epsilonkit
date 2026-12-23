@@ -22,7 +22,9 @@ export function useMobileTerminalLinkOpen(
       if (handle !== activeHandleRef.current) {
         return
       }
-      openMobileWebLink(url, linkOpenMode, openInEpsilonKit, (link) => setAsked({ url: link, tabId }))
+      openMobileWebLink(url, linkOpenMode, openInEpsilonKit, (link) =>
+        setAsked({ url: link, tabId })
+      )
     },
     [activeHandleRef, linkOpenMode, openInEpsilonKit, tabId]
   )

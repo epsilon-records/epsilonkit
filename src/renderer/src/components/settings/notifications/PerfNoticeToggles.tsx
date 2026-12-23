@@ -36,7 +36,10 @@ export function PerfNoticeToggles({ settings }: { settings: GlobalSettings }): R
       />
       <NotificationSettingToggle
         icon={<History className="size-4" />}
-        label={t('settings.notifications.perfNotices.epsilonkitChatHistory.label', 'Large chat history')}
+        label={t(
+          'settings.notifications.perfNotices.epsilonkitChatHistory.label',
+          'Large chat history'
+        )}
         description={t(
           'settings.notifications.perfNotices.epsilonkitChatHistory.description',
           'Suggest deleting chats with their workspace when history takes up too much space.'

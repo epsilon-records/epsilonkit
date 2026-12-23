@@ -53,7 +53,10 @@ function humanizePermission(permission: string, t: Translate = translate): strin
     case 'keyboardLock':
       return t('browser.notices.permission.keyboardLock', 'permission to capture keyboard input')
     case 'openExternal':
-      return t('browser.notices.permission.openExternal', 'permission to open a link outside EpsilonKit')
+      return t(
+        'browser.notices.permission.openExternal',
+        'permission to open a link outside EpsilonKit'
+      )
     case 'fileSystem':
       return t('browser.notices.permission.fileSystem', 'access to your files or folders')
     case 'hid':

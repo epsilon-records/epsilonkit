@@ -287,7 +287,10 @@ export function MobileBotWebhookSecret(props: {
       {choosesMode ? (
         <MobileSegmentedControl
           segments={[
-            { value: 'generate', label: t('bots.webhooks.secret.modeGenerate', 'EpsilonKit makes one') },
+            {
+              value: 'generate',
+              label: t('bots.webhooks.secret.modeGenerate', 'EpsilonKit makes one')
+            },
             { value: 'paste', label: t('bots.webhooks.secret.modePaste', 'Paste the sender’s') }
           ]}
           selected={mode}

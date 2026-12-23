@@ -470,7 +470,13 @@ describe('RewindCheckpointService', () => {
       })
 
     // Trigger an ordinary Git failure so the real repository enters workspace backoff.
-    await seed('sess-fail', 'epsilonkit:send:f1', 'refs/epsilonkit/checkpoints/invalid..ref', 'deleting', 1)
+    await seed(
+      'sess-fail',
+      'epsilonkit:send:f1',
+      'refs/epsilonkit/checkpoints/invalid..ref',
+      'deleting',
+      1
+    )
     await service.drainDeletingCheckpoints()
     expect(warnings).toHaveLength(1)
 
@@ -612,10 +618,16 @@ describe('RewindCheckpointService', () => {
     // Prune c2 via its canonical provider item id
     await service.pruneAfterRewind('sess-alias', ['provider-msg-2'])
     expect(
-      await hasGitCheckpointRef({ cwd: repo }, turnCheckpointRef('sess-alias', 'epsilonkit:send:c2'))
+      await hasGitCheckpointRef(
+        { cwd: repo },
+        turnCheckpointRef('sess-alias', 'epsilonkit:send:c2')
+      )
     ).toBe(false)
     expect(
-      await hasGitCheckpointRef({ cwd: repo }, turnCheckpointRef('sess-alias', 'epsilonkit:send:c1'))
+      await hasGitCheckpointRef(
+        { cwd: repo },
+        turnCheckpointRef('sess-alias', 'epsilonkit:send:c1')
+      )
     ).toBe(true)
 
     // Delete session -> removes remaining refs, leftover pre-rewind ref, SQLite rows, and kept capture index
@@ -623,7 +635,10 @@ describe('RewindCheckpointService', () => {
     expect((await readdir(indexRoot)).length).toBeGreaterThan(0)
     await service.deleteSessionCheckpoints('sess-alias')
     expect(
-      await hasGitCheckpointRef({ cwd: repo }, turnCheckpointRef('sess-alias', 'epsilonkit:send:c1'))
+      await hasGitCheckpointRef(
+        { cwd: repo },
+        turnCheckpointRef('sess-alias', 'epsilonkit:send:c1')
+      )
     ).toBe(false)
     expect(await hasGitCheckpointRef({ cwd: repo }, leftoverPreRef)).toBe(false)
     expect(

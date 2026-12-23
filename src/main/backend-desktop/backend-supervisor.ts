@@ -231,7 +231,9 @@ export class BackendSupervisor {
       throw new Error('EpsilonKit is shutting down.')
     }
     if (explicit && this.disposeFailedStartup && !this.disposeFailedStartup()) {
-      throw new Error('Previous EpsilonKit backend process is still shutting down. Try again shortly.')
+      throw new Error(
+        'Previous EpsilonKit backend process is still shutting down. Try again shortly.'
+      )
     }
     if (this.ready) {
       return this.ready

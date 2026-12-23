@@ -27,7 +27,9 @@ export abstract class EpsilonKitRuntimeWithResolveKnownWorkspaceFileTarget exten
     ...args: Parameters<
       EpsilonKitRuntimeWithListManagedWorktrees['buildRuntimeVisibilitySourceMatchersByRepoId']
     >
-  ): ReturnType<EpsilonKitRuntimeWithListManagedWorktrees['buildRuntimeVisibilitySourceMatchersByRepoId']>
+  ): ReturnType<
+    EpsilonKitRuntimeWithListManagedWorktrees['buildRuntimeVisibilitySourceMatchersByRepoId']
+  >
 
   protected abstract isRuntimeWorktreeVisible(
     ...args: Parameters<EpsilonKitRuntimeWithListManagedWorktrees['isRuntimeWorktreeVisible']>

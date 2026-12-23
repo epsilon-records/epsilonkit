@@ -48,10 +48,7 @@ export class EkidWindowsLaunchFailedError extends Error {
 }
 
 /** Resolve pinned slot runtime and remove stale instance-stop intent before launch. */
-export function windowsEkidLaunchRuntimeCommand(
-  host: RemoteHostPlatform,
-  slotDir: string
-): string {
+export function windowsEkidLaunchRuntimeCommand(host: RemoteHostPlatform, slotDir: string): string {
   return ekidWindowsSlotOpCommand(host, slotDir, 'slot-runtime', [slotDir, 'clear-stop-request'])
 }
 

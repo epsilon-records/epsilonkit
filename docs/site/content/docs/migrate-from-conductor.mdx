@@ -10,27 +10,27 @@ Conductor and EpsilonKit share the same model: every task gets its own git workt
 Timeline: Conductor Cloud shuts down on November 20, 2026, and the Conductor desktop app is supported until early 2027.
 
 <Callout title="Used Conductor Cloud?">
-  Cloud workspaces aren't on your Mac, so EpsilonKit can't see them yet. Before the steps below, save that
-  work with [Move your Conductor Cloud work](#move-your-conductor-cloud-work) at the end of this
-  page. Conductor Cloud becomes read-only on **November 13, 2026** and starts deleting cloud data on
-  **November 20, 2026**.
+  Cloud workspaces aren't on your Mac, so EpsilonKit can't see them yet. Before the steps below,
+  save that work with [Move your Conductor Cloud work](#move-your-conductor-cloud-work) at the end
+  of this page. Conductor Cloud becomes read-only on **November 13, 2026** and starts deleting cloud
+  data on **November 20, 2026**.
 </Callout>
 
 ## At a glance
 
 | Conductor                                  | EpsilonKit                                                                                                                                          |
-| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Workspace                                  | [Worktree](/docs/model/worktrees) — its own branch, files, and agent terminals                                                                |
-| `~/conductor/workspaces/<repo>/<name>`     | Shown in EpsilonKit where they are (hidden by default); new EpsilonKit workspaces go in EpsilonKit's workspace folder                                           |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Workspace                                  | [Worktree](/docs/model/worktrees) — its own branch, files, and agent terminals                                                                      |
+| `~/conductor/workspaces/<repo>/<name>`     | Shown in EpsilonKit where they are (hidden by default); new EpsilonKit workspaces go in EpsilonKit's workspace folder                               |
 | `conductor.json` setup and archive scripts | `scripts.setup` and `scripts.archive` in `epsilonkit.yaml`                                                                                          |
-| Run button and actions                     | [Quick Commands](/docs/terminal#quick-commands) — one click opens a terminal tab and runs it                                                  |
+| Run button and actions                     | [Quick Commands](/docs/terminal#quick-commands) — one click opens a terminal tab and runs it                                                        |
 | `CONDUCTOR_ROOT_PATH`                      | `ORCA_ROOT_PATH` — EpsilonKit still sets `CONDUCTOR_ROOT_PATH` for setup and archive scripts                                                        |
-| `CONDUCTOR_WORKSPACE_PATH`                 | `ORCA_WORKTREE_PATH`                                                                                                                          |
-| `CONDUCTOR_WORKSPACE_NAME`                 | `ORCA_WORKSPACE_NAME`                                                                                                                         |
+| `CONDUCTOR_WORKSPACE_PATH`                 | `ORCA_WORKTREE_PATH`                                                                                                                                |
+| `CONDUCTOR_WORKSPACE_NAME`                 | `ORCA_WORKSPACE_NAME`                                                                                                                               |
 | `CONDUCTOR_PORT`                           | None — EpsilonKit doesn't assign ports                                                                                                              |
-| Archive workspace                          | Delete the worktree                                                                                                                           |
-| Diff, PRs, and checks                      | [Diff viewer](/docs/review/diff-viewer), [Commit & push](/docs/review/commit-push), [GitHub](/docs/review/github)                             |
-| Chat                                       | [Chat UI](/docs/agents/native-chat) — turn it on in **Settings → Agents → Open agents as → Chat**                                             |
+| Archive workspace                          | Delete the worktree                                                                                                                                 |
+| Diff, PRs, and checks                      | [Diff viewer](/docs/review/diff-viewer), [Commit & push](/docs/review/commit-push), [GitHub](/docs/review/github)                                   |
+| Chat                                       | [Chat UI](/docs/agents/native-chat) — turn it on in **Settings → Agents → Open agents as → Chat**                                                   |
 | Conductor Cloud                            | A [Remote EpsilonKit Server](/docs/remote-servers) or [Cloud VMs](/docs/ways-to-run#4-cloud-vms-per-workspace-environments) on machines you control |
 | iOS app                                    | [EpsilonKit mobile](/docs/mobile) for iOS and Android                                                                                               |
 
@@ -58,8 +58,8 @@ Each one keeps its path, branch, and uncommitted changes. EpsilonKit doesn't run
 If a workspace is missing from the list, run `git worktree list` in the checkout from step 1 to confirm it belongs to that repo.
 
 <Callout title="Don't archive these in Conductor">
-  Archiving a workspace in Conductor deletes its folder, which is now also your EpsilonKit worktree. Quit
-  Conductor instead.
+  Archiving a workspace in Conductor deletes its folder, which is now also your EpsilonKit worktree.
+  Quit Conductor instead.
 </Callout>
 
 ## 3. Move your scripts
@@ -99,10 +99,11 @@ scripts:
 Merge `epsilonkit.yaml` to your default branch and pull it into the checkout from step 1. New worktrees read `setup` from the branch they start from, and deletes read `archive` from that checkout. See [Worktrees](/docs/model/worktrees) for the full lifecycle.
 
 <Callout title="Did both?">
-  If you saved the card before adding `epsilonkit.yaml`, the project's **Command source & epsilonkit.yaml**
-  setting (**Settings → Repository**) is **Local only**, which ignores `epsilonkit.yaml` scripts. Set it
-  to **epsilonkit.yaml only**. Avoid **Run both** here — it runs the local commands and the `epsilonkit.yaml`
-  scripts back to back, so the same migrated commands would run twice.
+  If you saved the card before adding `epsilonkit.yaml`, the project's **Command source &
+  epsilonkit.yaml** setting (**Settings → Repository**) is **Local only**, which ignores
+  `epsilonkit.yaml` scripts. Set it to **epsilonkit.yaml only**. Avoid **Run both** here — it runs
+  the local commands and the `epsilonkit.yaml` scripts back to back, so the same migrated commands
+  would run twice.
 </Callout>
 
 ### Run button and actions: Quick Commands
@@ -141,9 +142,9 @@ To keep a copy of every Conductor chat, use Conductor's **Settings → Account �
 1. After the last old worktree is gone, run `git worktree prune` in each repo. Then you can delete `~/conductor/workspaces/` and any `.conductor/` folders.
 
 <Callout title="Check before deleting ~/conductor/">
-  If a project you added in EpsilonKit lives under `~/conductor/` (common after **Transfer to local**),
-  that folder is the repository every one of its worktrees depends on. Keep it, or move your work to
-  another clone first.
+  If a project you added in EpsilonKit lives under `~/conductor/` (common after **Transfer to
+  local**), that folder is the repository every one of its worktrees depends on. Keep it, or move
+  your work to another clone first.
 </Callout>
 
 ## Move your Conductor Cloud work

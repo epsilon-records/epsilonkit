@@ -124,7 +124,9 @@ function assertArtifactCloudCleanupReady(
     marker?.phase === 'prepared' &&
     marker.targetIdentity === artifactCloudIdentity(currentCloud)
   ) {
-    throw new Error('The EpsilonKit profile transition must be retried before publishing artifacts.')
+    throw new Error(
+      'The EpsilonKit profile transition must be retried before publishing artifacts.'
+    )
   }
 }
 

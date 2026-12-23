@@ -29,7 +29,10 @@ import {
 } from './profile-project-move-intent'
 import type { ProfileProjectMoveIntent } from './profile-project-move-record'
 
-function assertKnownProfiles(args: TransferEpsilonKitProfileProjectArgs, userDataPath: string): void {
+function assertKnownProfiles(
+  args: TransferEpsilonKitProfileProjectArgs,
+  userDataPath: string
+): void {
   const profiles = getEpsilonKitProfileListState(userDataPath).profiles
   const ids = new Set(profiles.map((profile) => profile.id))
   if (!ids.has(args.sourceProfileId)) {
@@ -49,7 +52,9 @@ export function transferEpsilonKitProfileProject(
 ): TransferEpsilonKitProfileProjectResult {
   // Refuse a linked move before the profile lookup, recovery or storage migration can write anything.
   const indexedIds = new Set(
-    readProfileIndex(getEpsilonKitProfileIndexPath(userDataPath))?.profiles.map((profile) => profile.id)
+    readProfileIndex(getEpsilonKitProfileIndexPath(userDataPath))?.profiles.map(
+      (profile) => profile.id
+    )
   )
   if (
     indexedIds.has(args.sourceProfileId) &&

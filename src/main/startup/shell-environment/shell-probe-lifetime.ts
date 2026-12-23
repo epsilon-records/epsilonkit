@@ -71,6 +71,8 @@ export function keepEpsilonKitPathEntries(
   captured: NodeJS.ProcessEnv,
   epsilonkitEnv: NodeJS.ProcessEnv
 ): NodeJS.ProcessEnv {
-  const segments = [captured.PATH, epsilonkitEnv.PATH].flatMap((value) => value?.split(delimiter) ?? [])
+  const segments = [captured.PATH, epsilonkitEnv.PATH].flatMap(
+    (value) => value?.split(delimiter) ?? []
+  )
   return { ...captured, PATH: [...new Set(segments.filter(Boolean))].join(delimiter) }
 }

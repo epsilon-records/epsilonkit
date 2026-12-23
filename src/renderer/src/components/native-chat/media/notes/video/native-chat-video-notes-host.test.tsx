@@ -106,6 +106,8 @@ it('a video opens in the viewer, loading, once it is known not to be a folder', 
     await read.promise
   })
   await vi.waitFor(() =>
-    expect(root.querySelector('[data-viewer]')?.getAttribute('data-src')).toBe('epsilonkit-media://demo')
+    expect(root.querySelector('[data-viewer]')?.getAttribute('data-src')).toBe(
+      'epsilonkit-media://demo'
+    )
   )
 })

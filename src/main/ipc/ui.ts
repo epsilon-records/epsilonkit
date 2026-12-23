@@ -74,7 +74,10 @@ export function registerUIHandlers(
   options?: { windowUIStore?: SecondaryWindowUIStore }
 ): void {
   const windowUIStore = options?.windowUIStore ?? appWindowList.ui
-  let lastBroadcastUI: PersistedUIState = withCommittedStoreTrustedEpsilonKitHooks(store, store.getUI())
+  let lastBroadcastUI: PersistedUIState = withCommittedStoreTrustedEpsilonKitHooks(
+    store,
+    store.getUI()
+  )
 
   const broadcastUI = (rawUI: PersistedUIState): void => {
     const ui = withCommittedStoreTrustedEpsilonKitHooks(store, rawUI)

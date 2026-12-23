@@ -114,7 +114,8 @@ describe('upsertHookTrustEntries', () => {
   })
 
   it('collapses duplicate blocks for the same hook key while preserving unrelated hook state', () => {
-    const sourcePath = 'C:\\Users\\me\\AppData\\Roaming\\epsilonkit\\codex-runtime-home\\home\\hooks.json'
+    const sourcePath =
+      'C:\\Users\\me\\AppData\\Roaming\\epsilonkit\\codex-runtime-home\\home\\hooks.json'
     const key = `${sourcePath}:session_start:0:0`
     const unrelatedSourcePath =
       'C:\\Users\\me\\AppData\\Roaming\\epsilonkit\\codex-runtime-home\\home\\hooks.json'

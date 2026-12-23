@@ -93,7 +93,9 @@ async function otherWindowsBuild(
   return null
 }
 
-async function homebrewCask(input: Required<EpsilonKitInstallIdentityInput>): Promise<string | null> {
+async function homebrewCask(
+  input: Required<EpsilonKitInstallIdentityInput>
+): Promise<string | null> {
   for (const cask of ORCA_CASKS) {
     for (const root of CASKROOMS) {
       if (await input.exists(posix.join(root, cask))) {
@@ -104,7 +106,9 @@ async function homebrewCask(input: Required<EpsilonKitInstallIdentityInput>): Pr
   return null
 }
 
-async function hasLinuxPackage(input: Required<EpsilonKitInstallIdentityInput>): Promise<string | null> {
+async function hasLinuxPackage(
+  input: Required<EpsilonKitInstallIdentityInput>
+): Promise<string | null> {
   return (await input.exists(LINUX_PACKAGE_EXECUTABLE)) ? 'EpsilonKit (system package)' : null
 }
 

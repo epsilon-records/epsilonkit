@@ -105,7 +105,10 @@ describe('floating workspace default cohort', () => {
     await closeTestStores()
     expect(await loadedCohort()).toEqual([false, false])
     await initializeNewEpsilonKitProfileState('created', undefined, testState.dir)
-    const created = readPersistedState(getEpsilonKitProfileDataFile('created', testState.dir), 'created')
+    const created = readPersistedState(
+      getEpsilonKitProfileDataFile('created', testState.dir),
+      'created'
+    )
     expect(created.settings.floatingWorkspaceInSettings).toBe(false)
     expect(created.settings.floatingTerminalEnabled).toBe(false)
   })
@@ -230,7 +233,10 @@ describe('floating workspace default cohort', () => {
 
   it('seeds new worktree cards and suppresses card notices when creating a new profile', async () => {
     await initializeNewEpsilonKitProfileState('created', undefined, testState.dir)
-    const created = readPersistedState(getEpsilonKitProfileDataFile('created', testState.dir), 'created')
+    const created = readPersistedState(
+      getEpsilonKitProfileDataFile('created', testState.dir),
+      'created'
+    )
     expect(created.settings.experimentalNewWorktreeCardStyle).toBe(true)
     expect(created.ui.worktreeCardsIntroNoticeSeen).toBe(true)
     expect(created.ui.worktreeCardsUpdateNoticeSeen).toBe(true)
@@ -299,7 +305,10 @@ describe('floating workspace default cohort', () => {
     migrateProfileProjectTransferParticipant('target', testState.dir, {
       state: normalizeProfileProjectState({})
     })
-    const target = readPersistedState(getEpsilonKitProfileDataFile('target', testState.dir), 'target')
+    const target = readPersistedState(
+      getEpsilonKitProfileDataFile('target', testState.dir),
+      'target'
+    )
     expect(target.settings.floatingWorkspaceInSettings).toBe(false)
     expect(target.settings.floatingTerminalEnabled).toBe(false)
 

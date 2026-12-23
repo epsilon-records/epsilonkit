@@ -39,7 +39,10 @@ const AGENTS: [string, string[]][] = [
 
 type HostKind = 'connected' | 'offline'
 
-function makeHost(kind: HostKind, state: EpsilonKitUninstallEntryState): EpsilonKitUninstallHostEntry {
+function makeHost(
+  kind: HostKind,
+  state: EpsilonKitUninstallEntryState
+): EpsilonKitUninstallHostEntry {
   const connected = kind === 'connected'
   return {
     hostId: connected ? 'openclaw' : 'gpu-box',
@@ -61,7 +64,9 @@ function makePlan(
     agents: AGENTS.map(([agent, paths]) => ({
       agent,
       paths:
-        agent === 'codex' ? [CODEX_ACCOUNT_HOOKS] : paths.map((path) => ({ path, epsilonkitData: null })),
+        agent === 'codex'
+          ? [CODEX_ACCOUNT_HOOKS]
+          : paths.map((path) => ({ path, epsilonkitData: null })),
       state: state(`agent:${agent}`),
       detail: state(`agent:${agent}`) === 'error' ? 'Permission denied' : null
     })),

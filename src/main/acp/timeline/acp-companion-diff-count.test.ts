@@ -25,7 +25,10 @@ import { AcpTimelineTranslator } from './acp-timeline-translator'
 // An ACP edit's completion can repeat each file as a diff item, a Diff row beside the call's row.
 // Rows carry their real journal keys, which is how a reader pairs the two.
 const rows = new ProviderTimelineRows({
-  scheme: createLegacyProviderTimelineIdentityScheme({ agent: 'antigravity', sessionId: 'epsilonkit' }),
+  scheme: createLegacyProviderTimelineIdentityScheme({
+    agent: 'antigravity',
+    sessionId: 'epsilonkit'
+  }),
   generation: 'g',
   namespace: 'provider-session'
 })

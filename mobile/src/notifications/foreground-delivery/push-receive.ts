@@ -5,7 +5,10 @@ import { shouldSuppressNotificationWhileViewing } from '../delivery-policy/notif
 import { loadPushNotificationsEnabled } from '../../storage/preferences'
 import { loadHostCatalog } from '../../host-catalog/host-store'
 import { resolveHostIdForFingerprint } from '../payload-identity/push-host-fingerprint'
-import { readEpsilonKitPushPayload, type EpsilonKitPushPayload } from '../payload-identity/push-payload'
+import {
+  readEpsilonKitPushPayload,
+  type EpsilonKitPushPayload
+} from '../payload-identity/push-payload'
 import type { NotificationBehavior } from 'expo-notifications'
 import { Platform } from 'react-native'
 import { readNativeNotificationData } from '../payload-identity/native-notification-data'

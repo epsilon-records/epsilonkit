@@ -51,7 +51,11 @@ describe('profile index store', () => {
     const profileDirectory = join(testState.dir, 'profiles', profileId)
     const profileData = { schemaVersion: 1, repos: [{ id: 'profile-repo' }] }
     mkdirSync(profileDirectory, { recursive: true })
-    writeFileSync(join(profileDirectory, 'epsilonkit-data.json'), JSON.stringify(profileData), 'utf-8')
+    writeFileSync(
+      join(profileDirectory, 'epsilonkit-data.json'),
+      JSON.stringify(profileData),
+      'utf-8'
+    )
     writeFileSync(
       join(testState.dir, 'epsilonkit-data.json'),
       JSON.stringify({ schemaVersion: 1, repos: [{ id: 'legacy-repo' }] }),
@@ -72,7 +76,11 @@ describe('profile index store', () => {
         }
       ]
     }
-    writeFileSync(join(testState.dir, 'epsilonkit-profile-index.json'), JSON.stringify(index), 'utf-8')
+    writeFileSync(
+      join(testState.dir, 'epsilonkit-profile-index.json'),
+      JSON.stringify(index),
+      'utf-8'
+    )
 
     const { ensureActiveEpsilonKitProfile } = await loadProfileIndexStore()
     const activeProfile = ensureActiveEpsilonKitProfile()
@@ -147,7 +155,8 @@ describe('profile index store', () => {
   })
 
   it('supersedes a sign-in still in flight before the switch is published', async () => {
-    const { createLocalEpsilonKitProfile, setActiveEpsilonKitProfile } = await loadProfileIndexStore()
+    const { createLocalEpsilonKitProfile, setActiveEpsilonKitProfile } =
+      await loadProfileIndexStore()
     const attempts = await import('./cloud-auth/profile-cloud-connect-attempts')
     const created = await createLocalEpsilonKitProfile({ name: 'Work' })
     const attempt = attempts.beginCloudConnectAttempt()
@@ -212,7 +221,9 @@ describe('profile index store', () => {
     mkdirSync(testState.dir, { recursive: true })
     writeFileSync(indexPath, JSON.stringify(index), 'utf-8')
 
-    expect(() => store.ensureActiveEpsilonKitProfile()).toThrow('Could not read active profile index')
+    expect(() => store.ensureActiveEpsilonKitProfile()).toThrow(
+      'Could not read active profile index'
+    )
     expect(readJson(indexPath)).toEqual(index)
   })
 
@@ -287,7 +298,9 @@ describe('profile index store', () => {
       profiles: [{ ...externalProfile, name: 'External' }]
     }
     writeFileSync(indexPath, JSON.stringify(externalIndex), 'utf-8')
-    expect(unownedStore.getEpsilonKitProfileListState(testState.dir).profiles[0]?.name).toBe('External')
+    expect(unownedStore.getEpsilonKitProfileListState(testState.dir).profiles[0]?.name).toBe(
+      'External'
+    )
 
     const updatedExternal: EpsilonKitProfileIndex = {
       ...externalIndex,
@@ -326,8 +339,7 @@ describe('profile index store', () => {
     const { acquireDesktopProfileInstanceLock } =
       await import('../startup/profile-startup/desktop-profile-instance-lock')
     const { acquireEkidInstanceLock } = await import('../ekid/instance-lock/ekid-instance-lock')
-    const { EKID_LOCK_HEARTBEAT_MS } =
-      await import('../ekid/instance-lock/ekid-lock-clone-machine')
+    const { EKID_LOCK_HEARTBEAT_MS } = await import('../ekid/instance-lock/ekid-lock-clone-machine')
     vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] })
     onTestFinished(() => {
       vi.useRealTimers()

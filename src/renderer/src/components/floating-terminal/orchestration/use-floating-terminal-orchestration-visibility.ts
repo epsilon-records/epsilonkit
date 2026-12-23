@@ -31,7 +31,9 @@ export function useFloatingTerminalOrchestrationVisibility({
       if (mountedRef.current) {
         const cliRegistrationUnavailable =
           status?.state === 'unsupported' && status.unsupportedReason === 'launch_mode_unavailable'
-        setShowOrchestrationSetup(!cliRegistrationUnavailable && !isEpsilonKitCliAvailableOnPath(status))
+        setShowOrchestrationSetup(
+          !cliRegistrationUnavailable && !isEpsilonKitCliAvailableOnPath(status)
+        )
       }
     } catch {
       if (mountedRef.current) {

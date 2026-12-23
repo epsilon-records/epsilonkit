@@ -20,7 +20,10 @@ const SCOPE_OPTIONS: { value: OpenCodeUsageScope; label: string }[] = [
   {
     value: 'epsilonkit',
     get label() {
-      return translate('auto.components.stats.OpenCodeUsagePane.e04c58327c', 'EpsilonKit worktrees only')
+      return translate(
+        'auto.components.stats.OpenCodeUsagePane.e04c58327c',
+        'EpsilonKit worktrees only'
+      )
     }
   },
   {

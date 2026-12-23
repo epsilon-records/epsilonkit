@@ -80,7 +80,11 @@ function teammateOf(asker: BotRequestAsker): BotTurnTeammate | null {
     return null
   }
   const accountId =
-    asker.source === 'epsilonkit' ? asker.userId : asker.source === 'slack' ? asker.viaAccount : undefined
+    asker.source === 'epsilonkit'
+      ? asker.userId
+      : asker.source === 'slack'
+        ? asker.viaAccount
+        : undefined
   return accountId ? { accountId, name: asker.name ?? accountId } : null
 }
 
@@ -119,7 +123,9 @@ export function createBotTurnAudience(
 ): (sessionId: string) => BotTurnAudience {
   const known = new Map<string, BotTurnAudience>()
   const recorded = (sessionId: string): BotTurnAudience => {
-    const root = isEpsilonKitSessionId(sessionId) ? canonicalEpsilonKitSessionId(sessionId) : sessionId
+    const root = isEpsilonKitSessionId(sessionId)
+      ? canonicalEpsilonKitSessionId(sessionId)
+      : sessionId
     const hit = known.get(root)
     if (hit) {
       return hit

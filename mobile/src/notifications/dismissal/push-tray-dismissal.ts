@@ -2,7 +2,10 @@ import { sha256 } from '@noble/hashes/sha256'
 import { bytesToHex } from '@noble/hashes/utils'
 import { readNativeNotificationData } from '../payload-identity/native-notification-data'
 import * as Notifications from 'expo-notifications'
-import { readEpsilonKitPushPayload, type EpsilonKitPushPayload } from '../payload-identity/push-payload'
+import {
+  readEpsilonKitPushPayload,
+  type EpsilonKitPushPayload
+} from '../payload-identity/push-payload'
 import { rememberPushDismissals, wasPushDismissed } from './push-dismissal-watermarks'
 
 const REDACTED_PUSH_ID_PATTERN = /^redacted:[0-9a-f]{64}$/

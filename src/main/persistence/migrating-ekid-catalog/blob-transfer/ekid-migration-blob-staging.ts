@@ -132,10 +132,7 @@ export function inspectEkidMigrationBlobUploads(
   return uploads.length > 0 ? uploads : undefined
 }
 
-export function assertEkidMigrationBlobsReady(
-  manifest: EkidMigrationManifest,
-  root: string
-): void {
+export function assertEkidMigrationBlobsReady(manifest: EkidMigrationManifest, root: string): void {
   for (const upload of inspectEkidMigrationBlobUploads(manifest, root) ?? []) {
     const label = `${upload.blobKind}:${upload.key}`
     const finalStatus = inspectReceivedBlob(root, manifest, upload)

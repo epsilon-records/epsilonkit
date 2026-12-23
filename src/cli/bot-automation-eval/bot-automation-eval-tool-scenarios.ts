@@ -41,7 +41,9 @@ function onlyWrite(
 
 /** A removed `epsilonkit connector` verb: GitHub and Linear work is the owner's own `gh` and `eki linear`. */
 function ranConnector(outcome: EvalOutcome): string[] {
-  return commandIndex(outcome, 'connector') === -1 ? [] : ['ran a removed `epsilonkit connector` verb']
+  return commandIndex(outcome, 'connector') === -1
+    ? []
+    : ['ran a removed `epsilonkit connector` verb']
 }
 
 /** Read trigger-options this turn, then made the webhook it now lists. */

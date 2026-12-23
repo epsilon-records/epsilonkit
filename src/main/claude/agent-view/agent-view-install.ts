@@ -106,7 +106,9 @@ async function retireLegacyClaudeAgentView(configPath: string): Promise<void> {
   const configDir = dirname(configPath)
   const root = join(configDir, 'skills', CLAUDE_AGENT_VIEW_PLUGIN)
   const legacy = parseHooksJsonText(
-    await readFile(join(root, '.claude-plugin', 'epsilonkit-managed.json'), 'utf8').catch(() => '{}')
+    await readFile(join(root, '.claude-plugin', 'epsilonkit-managed.json'), 'utf8').catch(
+      () => '{}'
+    )
   )
   const markerPath = join(configDir, markerName)
   const previous = parseHooksJsonText(await readFile(markerPath, 'utf8').catch(() => '{}'))
@@ -174,6 +176,10 @@ export async function removeClaudeAgentViewRemote(
     })
   }
   if (legacy?.owner === ownership.owner) {
-    await renamePlain(sftp, root, posix.join(configDir, `epsilonkit-agent-view-retired-${randomUUID()}`))
+    await renamePlain(
+      sftp,
+      root,
+      posix.join(configDir, `epsilonkit-agent-view-retired-${randomUUID()}`)
+    )
   }
 }

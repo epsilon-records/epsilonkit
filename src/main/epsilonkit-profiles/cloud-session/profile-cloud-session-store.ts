@@ -40,7 +40,11 @@ export type EpsilonKitCloudSession = {
 export type EpsilonKitCloudSessionIdentity = { userId: string; cloudProfileId: string }
 
 export type EpsilonKitCloudSessionReadResult =
-  | { status: 'found'; session: EpsilonKitCloudSession; persistence: EpsilonKitCloudSessionPersistence }
+  | {
+      status: 'found'
+      session: EpsilonKitCloudSession
+      persistence: EpsilonKitCloudSessionPersistence
+    }
   | { status: 'missing'; persistence: 'none' }
   | { status: 'decrypt-failed'; persistence: 'none'; error: string }
   /** Unlike decrypt-failed, unreadable proves nothing and must not authorize replacement. */

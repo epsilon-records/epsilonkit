@@ -46,7 +46,8 @@ describe.skipIf(process.platform === 'win32')('ensureLinuxTerminalEpsilonKitCliS
     }
 
     // Every PTY spawn re-ensures the shims; an unchanged one must not be republished.
-    const inodes = () => ['epsilonkit', 'epsilonkit-ide'].map((name) => statSync(join(shimDir, name)).ino)
+    const inodes = () =>
+      ['epsilonkit', 'epsilonkit-ide'].map((name) => statSync(join(shimDir, name)).ino)
     const before = inodes()
     expect(ensureLinuxTerminalEpsilonKitCliShimDir(options)).toBe(shimDir)
     expect(inodes()).toEqual(before)

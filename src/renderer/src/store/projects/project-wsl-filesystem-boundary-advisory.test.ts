@@ -86,7 +86,9 @@ describe('WSL filesystem boundary advisory on add', () => {
       )
       const [, options] = warning.mock.calls[0]
       expect(options.action).toBeUndefined()
-      expect(options.description).toContain('Add it from \\\\wsl.localhost\\epsilonkit-qa-g16 instead')
+      expect(options.description).toContain(
+        'Add it from \\\\wsl.localhost\\epsilonkit-qa-g16 instead'
+      )
     })
 
     it('unclassified, or mapped to another machine, keeps today’s advisory', async () => {
@@ -177,7 +179,9 @@ describe('WSL filesystem boundary advisory on add', () => {
       }
       const [first, next] = warning.mock.calls
       expect(first[0]).toBe("app is epsilonkit-qa-g16's own files, opened through a drive letter")
-      expect(next[0]).toBe("mapapp4 is epsilonkit-qa-g16's own files, opened through a drive letter")
+      expect(next[0]).toBe(
+        "mapapp4 is epsilonkit-qa-g16's own files, opened through a drive letter"
+      )
       expect(first[1].id).not.toBe(next[1].id)
       // The older toast's button moves the project it names, not the newer one.
       first[1].action.onClick()

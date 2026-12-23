@@ -43,7 +43,9 @@ vi.mock('./bot-chat-session', () => ({
     })
   })
 }))
-vi.mock('../epsilonkit-profiles/profile-storage-paths', () => ({ getProfileUserDataPath: () => '/tmp' }))
+vi.mock('../epsilonkit-profiles/profile-storage-paths', () => ({
+  getProfileUserDataPath: () => '/tmp'
+}))
 vi.mock('../runtime/hosts/platform-probe/host-descriptor', () => ({
   knownHostInstallationId: () => 'host-1',
   loadOrCreateHostInstallationId: async () => 'host-1'

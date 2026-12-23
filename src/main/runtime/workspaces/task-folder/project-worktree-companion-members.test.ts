@@ -39,7 +39,9 @@ afterEach(async () => {
 
 describe('materializeCompanionMembersForWorktree', () => {
   it('copies gitignored .worktreeinclude entries into companion checkouts', async () => {
-    const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'epsilonkit-companion-')))
+    const root = await fs.realpath(
+      await fs.mkdtemp(path.join(os.tmpdir(), 'epsilonkit-companion-'))
+    )
     tempDirs.push(root)
     const apiPath = path.join(root, 'api')
     const webPath = path.join(root, 'web')
@@ -71,7 +73,9 @@ describe('materializeCompanionMembersForWorktree', () => {
   })
 
   it('resolves a slashed member base override that exists only as a remote-tracking branch', async () => {
-    const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'epsilonkit-companion-')))
+    const root = await fs.realpath(
+      await fs.mkdtemp(path.join(os.tmpdir(), 'epsilonkit-companion-'))
+    )
     tempDirs.push(root)
     const apiPath = path.join(root, 'api')
     const upstreamPath = path.join(root, 'web-upstream')
@@ -105,7 +109,9 @@ describe('materializeCompanionMembersForWorktree', () => {
   })
 
   it('rejects an unresolvable member base override and rolls back created companions', async () => {
-    const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'epsilonkit-companion-')))
+    const root = await fs.realpath(
+      await fs.mkdtemp(path.join(os.tmpdir(), 'epsilonkit-companion-'))
+    )
     tempDirs.push(root)
     const apiPath = path.join(root, 'api')
     const webPath = path.join(root, 'web')

@@ -91,7 +91,10 @@ export function MobilePairingConnectionOptions({
 
   const relayCell = relayStatus.cellUrl ? relayCellLabel(relayStatus.cellUrl) : null
   const relayDescription = relayBlocked
-    ? t('settings.mobile.teamDisabledRelay', 'EpsilonKit Relay is turned off by your team. Use LAN.')
+    ? t(
+        'settings.mobile.teamDisabledRelay',
+        'EpsilonKit Relay is turned off by your team. Use LAN.'
+      )
     : relayUnavailable
       ? t(
           'auto.components.settings.MobilePairingConnectionOptions.relayUnavailable',

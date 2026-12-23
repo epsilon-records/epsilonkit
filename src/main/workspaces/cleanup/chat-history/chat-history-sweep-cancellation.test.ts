@@ -58,7 +58,9 @@ it('makes the next hourly sweep due when a targeted retry times out', async () =
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'performance'] })
   const abort = new AbortController()
   const copied = Promise.withResolvers<(id: string) => void>()
-  const store = partialRuntimeStore({ getSettings: () => ({ deleteEpsilonKitChatsWithWorkspace: true }) })
+  const store = partialRuntimeStore({
+    getSettings: () => ({ deleteEpsilonKitChatsWithWorkspace: true })
+  })
   const schedule = new ChatHistorySweepSchedule(store, abort.signal, (listener) => {
     copied.resolve(listener)
     return () => {}

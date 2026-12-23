@@ -4,10 +4,7 @@ import type {
   EkidManagedStopRequest
 } from '../../../../shared/remote-runtime/ekid-lifecycle/ekid-stop-request'
 import { claimEkidManagedStopDecision } from './ekid-managed-stop-decision'
-import {
-  ekidManagedStopRequestPath,
-  readEkidManagedStopRequest
-} from './ekid-managed-stop-request'
+import { ekidManagedStopRequestPath, readEkidManagedStopRequest } from './ekid-managed-stop-request'
 
 /** Dispatched stops cannot be canceled; their completion verdict remains authoritative. */
 export function cancelEkidManagedStop(

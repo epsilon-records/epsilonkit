@@ -16,7 +16,9 @@ import type {
 export type EpsilonKitStatusLine = { body: AgentJournalPlainStatusItem; messageId: string }
 
 // One card per started worker or agent launch, per saved version of an automation, and per added tool.
-function epsilonkitCardMessageId(entry: AgentJournalEpsilonKitCardItem | EpsilonKitStatusLine): string {
+function epsilonkitCardMessageId(
+  entry: AgentJournalEpsilonKitCardItem | EpsilonKitStatusLine
+): string {
   if ('messageId' in entry) {
     return entry.messageId
   }

@@ -11,7 +11,9 @@ it('imports Ghostty split opacity without hiding an inactive pane', () => {
     ['', 0.7],
     ['" "', 0.7]
   ] as const) {
-    expect(mapGhosttyToEpsilonKit(parseGhosttyConfig(`unfocused-split-opacity = ${input}`))).toEqual({
+    expect(
+      mapGhosttyToEpsilonKit(parseGhosttyConfig(`unfocused-split-opacity = ${input}`))
+    ).toEqual({
       diff: { terminalInactivePaneOpacity: opacity },
       unsupportedKeys: []
     })

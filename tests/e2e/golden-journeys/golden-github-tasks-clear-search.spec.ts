@@ -2,7 +2,9 @@ import { expect } from '@stablyai/playwright-test'
 import { test } from '../desktop/electron-fixtures/epsilonkit-app'
 import { waitForSessionReady } from '../desktop/renderer-probes/store'
 
-test('@golden clears the GitHub Tasks search on the first pointer click', async ({ epsilonkitPage }) => {
+test('@golden clears the GitHub Tasks search on the first pointer click', async ({
+  epsilonkitPage
+}) => {
   await epsilonkitPage.setViewportSize({ width: 1280, height: 800 })
   await waitForSessionReady(epsilonkitPage)
   await epsilonkitPage.evaluate(async () => {

@@ -109,7 +109,10 @@ export function DiscordTwoStepView({
     const label =
       discordAwait === 'unchanged'
         ? t('bots.discord.setup.stillWaiting', 'Still waiting for Discord install…')
-        : t('bots.discord.setup.waitingInstall', 'Finish adding EpsilonKit to your server in Discord…')
+        : t(
+            'bots.discord.setup.waitingInstall',
+            'Finish adding EpsilonKit to your server in Discord…'
+          )
     return (
       <div className="space-y-4">
         <ConnectWaiting

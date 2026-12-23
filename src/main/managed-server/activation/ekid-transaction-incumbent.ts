@@ -38,10 +38,7 @@ import {
   type EkidSlotIdentity,
   type EkidSlotOptions
 } from './ekid-recovery-slot'
-import {
-  recoverEkidIncumbent,
-  type EkidIncumbentRecoveryOptions
-} from './ekid-incumbent-recovery'
+import { recoverEkidIncumbent, type EkidIncumbentRecoveryOptions } from './ekid-incumbent-recovery'
 import { errorMessage } from '../../../shared/errors/error-message'
 import { isUnconfirmedSshCommandTermination } from '../../ssh/remote-exec/remote-exec-command'
 
@@ -230,9 +227,7 @@ export async function restoreAfterRejectedCandidate(
     if (!cleared) {
       return 'data-root-held'
     }
-    const finalLiveness = parseEkidLiveness(
-      await execEkidRemote(cleanOptions, blockedProbeCommand)
-    )
+    const finalLiveness = parseEkidLiveness(await execEkidRemote(cleanOptions, blockedProbeCommand))
     return ekidLivenessProvenExited(finalLiveness) ? 'already-exited' : finalLiveness.toLowerCase()
   }
   const canStopVerifiedCandidate =

@@ -28,9 +28,7 @@ function countedCatalog(wslLast: boolean): { catalog: never; visits: () => numbe
     name: `Server ${index}`,
     endpoints: [],
     preferredEndpointId: null,
-    ...(wslLast && index === HOSTS - 1
-      ? { ekidDeployment: { kind: 'wsl', distro: 'Ubuntu' } }
-      : {})
+    ...(wslLast && index === HOSTS - 1 ? { ekidDeployment: { kind: 'wsl', distro: 'Ubuntu' } } : {})
   }))
   let visits = 0
   const catalog: unknown[] = []

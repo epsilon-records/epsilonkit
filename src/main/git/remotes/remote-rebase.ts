@@ -27,7 +27,10 @@ import {
 } from '../source-control/mutations/rebase-continue'
 import type { RebaseFromBaseResult } from '../../../shared/git/status/git-status-types'
 import { addWslEnvKeys } from '../../../shared/shell/wsl/wsl-env'
-import { headMovedOnlyByRebaseRun, newEpsilonKitRebaseReflogAction } from './epsilonkit-rebase-reflog'
+import {
+  headMovedOnlyByRebaseRun,
+  newEpsilonKitRebaseReflogAction
+} from './epsilonkit-rebase-reflog'
 
 export async function gitPullRebaseFromBase(
   worktreePath: string,

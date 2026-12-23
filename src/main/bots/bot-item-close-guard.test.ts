@@ -270,7 +270,9 @@ describe('bot item close guard', () => {
     expect(h.refreshPr).not.toHaveBeenCalled()
     expect(store.getStatus(mergedItem.uid)).toBe('done')
 
-    const auditItem = h.addItem('Review-only audit', [{ kind: 'pr', ref: 'stablyai/epsilonkit#202' }])
+    const auditItem = h.addItem('Review-only audit', [
+      { kind: 'pr', ref: 'stablyai/epsilonkit#202' }
+    ])
     await expect(
       doneMethod.handler({ item: String(auditItem.number), force: true }, h.context)
     ).rejects.toMatchObject({ code: 'invalid_argument' })

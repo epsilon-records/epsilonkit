@@ -259,7 +259,8 @@ export function takeFollowUpMail(
 /** A chat worker, assigned by session or started by EpsilonKit, gets mail whole rather than a pointer at `check`. */
 export function receivesMailWhole(assigneeHandle: string | null | undefined): boolean {
   return (
-    parseEpsilonKitSessionAddress(assigneeHandle) !== null || isStructuredWorkerHandle(assigneeHandle)
+    parseEpsilonKitSessionAddress(assigneeHandle) !== null ||
+    isStructuredWorkerHandle(assigneeHandle)
   )
 }
 

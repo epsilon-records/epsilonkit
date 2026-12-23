@@ -130,11 +130,11 @@ async function readManifestDir(
   )
   const pluginKey = qualifiedPluginKey(manifest)
   logPluginManifestWarnings(rootDir, pluginKey, parsed.warnings ?? [])
-  if (!satisfiesEpsilonKitEngineRange(hostVersion, manifest.engines.orca)) {
+  if (!satisfiesEpsilonKitEngineRange(hostVersion, manifest.engines.epsilonkit)) {
     return {
       pluginKey,
       rootDir,
-      error: `requires EpsilonKit ${manifest.engines.orca} (this is ${hostVersion})`,
+      error: `requires EpsilonKit ${manifest.engines.epsilonkit} (this is ${hostVersion})`,
       isDev
     }
   }

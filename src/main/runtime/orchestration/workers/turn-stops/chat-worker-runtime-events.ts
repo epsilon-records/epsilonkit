@@ -67,7 +67,9 @@ async function chatWorkerRunLiveness(sessionId: string): Promise<RunVerdict> {
 
 export abstract class RuntimeChatWorkerEvents extends RuntimeStructuredAgentHost {
   abstract onStructuredSessionStatusForMail(
-    ...args: Parameters<EpsilonKitRuntimeWithGetPtyRecordForPaneKey['onStructuredSessionStatusForMail']>
+    ...args: Parameters<
+      EpsilonKitRuntimeWithGetPtyRecordForPaneKey['onStructuredSessionStatusForMail']
+    >
   ): ReturnType<EpsilonKitRuntimeWithGetPtyRecordForPaneKey['onStructuredSessionStatusForMail']>
 
   abstract onStructuredSessionTabHidden(

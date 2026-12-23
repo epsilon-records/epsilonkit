@@ -75,12 +75,12 @@ node tests/tools/win-crash-survival-e2e/run.mjs --expect survival --exe-path "C:
 
 ### Flags
 
-| Flag                 | Meaning                                                                                        |
-| -------------------- | ---------------------------------------------------------------------------------------------- |
-| `--expect <profile>` | Assertion profile (required): `survival` or `orphaned` (see below)                             |
+| Flag                 | Meaning                                                                                                    |
+| -------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `--expect <profile>` | Assertion profile (required): `survival` or `orphaned` (see below)                                         |
 | `--exe-path <path>`  | Installed `EpsilonKit.exe` to drive (default: per-user install under `%LOCALAPPDATA%\Programs\EpsilonKit`) |
-| `--soak-seconds <n>` | Post-crash observation window before relaunch (default `8`)                                    |
-| `--keep-profile`     | Skip temp-profile cleanup (debugging)                                                          |
+| `--soak-seconds <n>` | Post-crash observation window before relaunch (default `8`)                                                |
+| `--keep-profile`     | Skip temp-profile cleanup (debugging)                                                                      |
 
 ### Profiles
 

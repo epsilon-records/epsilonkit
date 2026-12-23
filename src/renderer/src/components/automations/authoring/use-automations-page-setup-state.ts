@@ -100,7 +100,8 @@ export function useAutomationsPageSetupState({
           : Promise.reject(new Error('The project host is unknown.'))
       )
         .then((result) => ({
-          hooks: result.status === 'error' ? null : ((result.hooks as EpsilonKitHooks | null) ?? null),
+          hooks:
+            result.status === 'error' ? null : ((result.hooks as EpsilonKitHooks | null) ?? null),
           ok: result.status !== 'error'
         }))
         .catch(() => ({ hooks: null, ok: false }))

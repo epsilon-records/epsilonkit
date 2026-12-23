@@ -259,7 +259,11 @@ it('keeps retrying a refused escalation addressed to an active creator when the 
   runtime.report(db, dispatch)
   await vi.waitFor(() => expect(runtime.pendingRetries()).toBe(1))
   db.unbindOtherRunsForCoordinator(
-    { epsilonkitSessionId: testEpsilonKitSessionId(HOST_TEST_SESSION), terminalHandle: null, paneKey: null },
+    {
+      epsilonkitSessionId: testEpsilonKitSessionId(HOST_TEST_SESSION),
+      terminalHandle: null,
+      paneKey: null
+    },
     ''
   )
   await expectOneWake()
@@ -472,7 +476,11 @@ it('offers a failed escalation to the replacement coordinator on takeover after 
   runtime.report(db, { ...dispatch, creator_dispatch_id: null })
   await vi.waitFor(() => expect(send).toHaveBeenCalledTimes(1))
   db.unbindOtherRunsForCoordinator(
-    { epsilonkitSessionId: testEpsilonKitSessionId(HOST_TEST_SESSION), terminalHandle: null, paneKey: null },
+    {
+      epsilonkitSessionId: testEpsilonKitSessionId(HOST_TEST_SESSION),
+      terminalHandle: null,
+      paneKey: null
+    },
     ''
   )
   await vi.waitFor(() => expect(runtime.pendingRetries()).toBe(0), { timeout: 3_000 })

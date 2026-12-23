@@ -116,7 +116,9 @@ export class PluginOverlayManager {
       this.piExtensionSources.pi = withEpsilonKitManagedPiExtensionMarker(sources.piExtensionSource)
     }
     if (typeof sources.ompExtensionSource === 'string') {
-      this.piExtensionSources.omp = withEpsilonKitManagedPiExtensionMarker(sources.ompExtensionSource)
+      this.piExtensionSources.omp = withEpsilonKitManagedPiExtensionMarker(
+        sources.ompExtensionSource
+      )
     }
     if (typeof sources.primeAgentExtensionSource === 'string') {
       this.piExtensionSources['prime-agent'] = withEpsilonKitManagedPiExtensionMarker(

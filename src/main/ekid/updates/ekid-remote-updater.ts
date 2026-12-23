@@ -204,10 +204,7 @@ export async function createEkidRemoteUpdaterController(
   }
 
   /** Resolves once the intent is durable; terminal admission then stays closed until this process exits. */
-  const runInstall = async (
-    candidate: StagedEkidCandidate,
-    fromVersion: string
-  ): Promise<void> => {
+  const runInstall = async (candidate: StagedEkidCandidate, fromVersion: string): Promise<void> => {
     let admission: { release: () => void } | null = null
     try {
       await assertEkidInstallAllowed(fromVersion, candidate.appVersion, options.fetch, signal)

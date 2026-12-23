@@ -328,7 +328,9 @@ describe('paired host epsilonkit.yaml hook trust isolation and persistence (#723
 
     store.setState({ trustedEpsilonKitHooks: { [repoId]: { all: { approvedAt: 5 } } } })
     await store.getState().clearEpsilonKitHookTrustForRepo(repoId, pairedHost)
-    expect(store.getState().trustedEpsilonKitHooks).toEqual({ [repoId]: { all: { approvedAt: 5 } } })
+    expect(store.getState().trustedEpsilonKitHooks).toEqual({
+      [repoId]: { all: { approvedAt: 5 } }
+    })
     expect(uiSetSpy).not.toHaveBeenCalled()
 
     store.setState({
@@ -389,7 +391,11 @@ describe('paired host epsilonkit.yaml hook trust isolation and persistence (#723
         const pairing = modalPairing(data)
         const persistence = store
           .getState()
-          .markEpsilonKitHookRepoAlwaysTrusted(repoId, pairedHost, pairing ? { pairing } : undefined)
+          .markEpsilonKitHookRepoAlwaysTrusted(
+            repoId,
+            pairedHost,
+            pairing ? { pairing } : undefined
+          )
         resolveModal(data, 'trust', persistence ?? undefined)
       }),
       closeModal: vi.fn()
@@ -447,7 +453,11 @@ describe('paired host epsilonkit.yaml hook trust isolation and persistence (#723
         const pairing = modalPairing(data)
         const persistence = store
           .getState()
-          .markEpsilonKitHookRepoAlwaysTrusted(repoId, pairedHost, pairing ? { pairing } : undefined)
+          .markEpsilonKitHookRepoAlwaysTrusted(
+            repoId,
+            pairedHost,
+            pairing ? { pairing } : undefined
+          )
         resolveModal(data, 'trust', persistence ?? undefined)
         ac.abort()
       })

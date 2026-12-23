@@ -36,10 +36,7 @@ import { EKID_MACHINE_BOOT_COMMAND } from '../lifecycle/ekid-managed-crash-loop'
 import { remoteEkidBuildHashCommand } from './ekid-remote-build-hash'
 import { EKID_LAUNCHER_FILENAME } from '../../../shared/remote-runtime/ekid-distribution/ekid-artifacts'
 import { EKID_BUILD_HASH_FILENAME } from '../../../shared/remote-runtime/ekid-distribution/ekid-build-identity'
-import {
-  ekidLaunchExitedDuringWait,
-  ekidReadinessWaitCommand
-} from './ekid-remote-readiness-wait'
+import { ekidLaunchExitedDuringWait, ekidReadinessWaitCommand } from './ekid-remote-readiness-wait'
 import {
   ekidSnapshotSpaceCommand,
   parseEkidSnapshotSpace
@@ -352,7 +349,9 @@ describeOnPosix('state snapshot commands, run for real', () => {
         sh(restoreEkidStateSnapshotCommand(host, nasty, snapshotDir, baseDir()))
       )
     ).toBe('restored')
-    expect(readFileSync(join(nasty, 'epsilonkit-profile-index.json'), 'utf8')).toBe('{"v":"quoted"}')
+    expect(readFileSync(join(nasty, 'epsilonkit-profile-index.json'), 'utf8')).toBe(
+      '{"v":"quoted"}'
+    )
   })
 })
 
@@ -380,13 +379,13 @@ describeOnPosix('liveness and stop commands, run for real', () => {
       )
       try {
         writeFileSync(join(versionDir, EKID_PID_FILENAME), String(stranger.pid))
-        expect(
-          parseEkidLiveness(sh(`${noPs} ${ekidLivenessProbeCommand(host, versionDir)}`))
-        ).toBe('DEAD')
+        expect(parseEkidLiveness(sh(`${noPs} ${ekidLivenessProbeCommand(host, versionDir)}`))).toBe(
+          'DEAD'
+        )
         writeFileSync(join(versionDir, EKID_PID_FILENAME), String(slot.pid))
-        expect(
-          parseEkidLiveness(sh(`${noPs} ${ekidLivenessProbeCommand(host, versionDir)}`))
-        ).toBe('LIVE')
+        expect(parseEkidLiveness(sh(`${noPs} ${ekidLivenessProbeCommand(host, versionDir)}`))).toBe(
+          'LIVE'
+        )
       } finally {
         stranger.kill('SIGKILL')
         slot.kill('SIGKILL')
@@ -405,18 +404,16 @@ describeOnPosix('liveness and stop commands, run for real', () => {
     ])('is DEAD when kill answers like %s', (_shell, message) => {
       writeFileSync(join(versionDir, EKID_PID_FILENAME), exitedPid())
       expect(
-        parseEkidLiveness(
-          sh(`${killSays(message)} ${ekidLivenessProbeCommand(host, versionDir)}`)
-        )
+        parseEkidLiveness(sh(`${killSays(message)} ${ekidLivenessProbeCommand(host, versionDir)}`))
       ).toBe('DEAD')
     })
 
     it('stays UNKNOWN when kill is denied rather than told the PID is gone', () => {
       writeFileSync(join(versionDir, EKID_PID_FILENAME), exitedPid())
       const denied = killSays('zsh:kill:1: kill 4242 failed: operation not permitted')
-      expect(
-        parseEkidLiveness(sh(`${denied} ${ekidLivenessProbeCommand(host, versionDir)}`))
-      ).toBe('UNKNOWN')
+      expect(parseEkidLiveness(sh(`${denied} ${ekidLivenessProbeCommand(host, versionDir)}`))).toBe(
+        'UNKNOWN'
+      )
     })
 
     it.runIf(existsSync('/bin/zsh'))('is DEAD when the login shell is zsh', () => {
@@ -635,10 +632,7 @@ describeOnPosix('commands on a distro without awk or ps (#65477)', () => {
           .poll(() => readFileSync(`/proc/${zombie}/stat`, 'utf8').split(') ').at(-1)?.[0])
           .toBe('Z')
         writeFileSync(join(versionDir, EKID_PID_FILENAME), zombie)
-        writeFileSync(
-          join(versionDir, EKID_PID_MACHINE_FILENAME),
-          sh(EKID_LAUNCH_MACHINE_COMMAND)
-        )
+        writeFileSync(join(versionDir, EKID_PID_MACHINE_FILENAME), sh(EKID_LAUNCH_MACHINE_COMMAND))
         for (const shadow of ['', WITHOUT_AWK_OR_PS]) {
           const output = sh(`${shadow} ${ekidReadinessWaitCommand(host, versionDir, 5)}`)
           expect(ekidLaunchExitedDuringWait(host, output)).toBe(true)

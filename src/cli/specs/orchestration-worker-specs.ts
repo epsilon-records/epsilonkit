@@ -91,8 +91,7 @@ export const ORCHESTRATION_WORKER_COMMAND_SPECS: CommandSpec[] = [
     path: ['orchestration', 'worker-stop'],
     destructive: true,
     summary: 'Fence one Dispatch and stop its supervised agent terminal and its helpers',
-    usage:
-      'eki orchestration worker-stop --dispatch <dispatch_id> [--retry-request <id>] [--json]',
+    usage: 'eki orchestration worker-stop --dispatch <dispatch_id> [--retry-request <id>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'dispatch', 'retry-request'],
     notes: [
       'A Dispatch created by orchestration dispatch is fenced without closing its unsupervised terminal process.',

@@ -235,7 +235,10 @@ describe('adoptSessionToolCaller', () => {
     try {
       await mkdir(join(appDataDir, 'epsilonkit-sessions'))
       for (const [id, publishedCommand] of [
-        ['conv-path', 'C:\\Users\\alice\\AppData\\Local\\Programs\\epsilonkit\\resources\\bin\\epsilonkit.exe'],
+        [
+          'conv-path',
+          'C:\\Users\\alice\\AppData\\Local\\Programs\\epsilonkit\\resources\\bin\\epsilonkit.exe'
+        ],
         ['conv-null', null]
       ] as const) {
         await writeFile(

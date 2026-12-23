@@ -88,7 +88,9 @@ export function openRustPtyClientStream(
       clearTimeout(forceKillTimer)
       forceKillTimer = null
     }
-    onFatal(new Error(`epsilonkit-terminal-host exited (code=${String(code)}, signal=${String(signal)})`))
+    onFatal(
+      new Error(`epsilonkit-terminal-host exited (code=${String(code)}, signal=${String(signal)})`)
+    )
   })
   return {
     readable: stdout,

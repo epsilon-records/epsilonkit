@@ -18,7 +18,10 @@ export function resolveCompatibilityCliCommand(): 'epsilonkit' | 'epsilonkit-ide
   )
 }
 
-export function resolvePackagedWindowsCompatibilityCommand(): 'epsilonkit' | 'epsilonkit-ide' | undefined {
+export function resolvePackagedWindowsCompatibilityCommand():
+  | 'epsilonkit'
+  | 'epsilonkit-ide'
+  | undefined {
   if (process.env.ORCA_WINDOWS_PACKAGED_CLI_LAUNCHER !== '1') {
     return undefined
   }

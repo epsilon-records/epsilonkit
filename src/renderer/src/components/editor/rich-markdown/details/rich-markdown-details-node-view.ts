@@ -2,7 +2,9 @@ import type { NodeViewRenderer } from '@tiptap/core'
 import { parseToggleHeadingVariant } from './details-markdown-html'
 
 /** Upstream's details node view with the toggle's heading variant kept in sync. */
-export function wrapEpsilonKitDetailsNodeView(createParentView: NodeViewRenderer): NodeViewRenderer {
+export function wrapEpsilonKitDetailsNodeView(
+  createParentView: NodeViewRenderer
+): NodeViewRenderer {
   return (props) => {
     const view = createParentView(props)
     const { dom } = view

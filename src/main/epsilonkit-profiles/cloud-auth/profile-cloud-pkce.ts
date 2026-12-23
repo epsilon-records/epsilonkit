@@ -89,7 +89,10 @@ export function beginEpsilonKitCloudPkceFlow(
       const translate = getRuntimeDesktopSurface().translateNotification ?? englishTranslate
       const invalid = {
         kind: 'stray',
-        message: translate('auth.callback.invalidEpsilonKitResponse', 'Invalid EpsilonKit sign-in response.')
+        message: translate(
+          'auth.callback.invalidEpsilonKitResponse',
+          'Invalid EpsilonKit sign-in response.'
+        )
       } as const
       // Stray loopback probes must not cancel the user’s login.
       if (url.searchParams.get('state') !== state) {
@@ -100,12 +103,17 @@ export function beginEpsilonKitCloudPkceFlow(
         return {
           kind: 'reject',
           message: cancelled
-            ? translate('auth.callback.epsilonkitCancelledMessage', 'EpsilonKit sign-in was cancelled.')
+            ? translate(
+                'auth.callback.epsilonkitCancelledMessage',
+                'EpsilonKit sign-in was cancelled.'
+              )
             : translate(
                 'auth.callback.epsilonkitFailedTryAgain',
                 'EpsilonKit sign-in failed. Return to EpsilonKit and try again.'
               ),
-          error: new Error(cancelled ? 'epsilonkit_cloud_auth_denied' : 'epsilonkit_cloud_auth_callback_failed')
+          error: new Error(
+            cancelled ? 'epsilonkit_cloud_auth_denied' : 'epsilonkit_cloud_auth_callback_failed'
+          )
         }
       }
       const code = url.searchParams.get('code')
@@ -133,7 +141,9 @@ export function beginEpsilonKitCloudPkceFlow(
       try {
         await options.openBrowser(authorizeUrl.toString())
       } catch (error) {
-        throw error instanceof Error ? error : new Error('epsilonkit_cloud_auth_browser_open_failed')
+        throw error instanceof Error
+          ? error
+          : new Error('epsilonkit_cloud_auth_browser_open_failed')
       }
     }
   })

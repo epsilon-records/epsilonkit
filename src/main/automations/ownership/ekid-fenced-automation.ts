@@ -6,7 +6,8 @@ import { isManagedEkidSshTarget } from '../../ssh/targets/ssh-target-runtime-own
 import { moveProjectToManagedHostFirst } from '../../../shared/remote-runtime/ssh/managed-ekid-ssh-owner'
 import { listEkidMigrationCutoverChainForTarget } from '../../persistence/migrating-ekid-catalog/cutover-journals/ekid-migration-cutover-journal'
 
-export const EKID_FENCED_AUTOMATION = "This automation now runs on its SSH host's EpsilonKit server."
+export const EKID_FENCED_AUTOMATION =
+  "This automation now runs on its SSH host's EpsilonKit server."
 
 /** While a move is in flight, or once it took this row, any desktop write would break or duplicate it. Rows Move anyway left behind stay listed, skipped by managedEkidHostOf. */
 export function isEkidFencedAutomation(

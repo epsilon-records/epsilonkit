@@ -6,7 +6,9 @@ import type * as EpsilonKitJournalWorker from './session-scanner-epsilonkit-jour
 let client: EpsilonKitJournalWorker.EpsilonKitJournalSqliteWorkerClient | null = null
 
 /** Mock factory body: route the journal worker API to a real reader thread running the source entry. */
-export function realEpsilonKitJournalWorker(actual: typeof EpsilonKitJournalWorker): typeof EpsilonKitJournalWorker {
+export function realEpsilonKitJournalWorker(
+  actual: typeof EpsilonKitJournalWorker
+): typeof EpsilonKitJournalWorker {
   const require = createRequire(import.meta.url)
   const loader = require.resolve('tsx/cjs')
   const entry = resolve('src/main/foreign-sqlite-readers/foreign-sqlite-reader-entry.ts')

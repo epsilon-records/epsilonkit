@@ -248,10 +248,7 @@ function targetHolder(
   return environmentId ? { kind: 'managed-server', environmentId } : null
 }
 
-export function ekidTargetBlockerMessage(
-  targetId: string,
-  blocker: EkidMigrationBlocker
-): string {
+export function ekidTargetBlockerMessage(targetId: string, blocker: EkidMigrationBlocker): string {
   switch (blocker.code) {
     case 'ekid_migration_target_not_found':
       return `SSH target "${targetId}" not found.`

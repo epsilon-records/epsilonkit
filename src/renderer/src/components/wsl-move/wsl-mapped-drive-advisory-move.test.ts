@@ -43,7 +43,10 @@ describe('the move the mapped-drive advisory offers', () => {
     expect(action?.distro).toBe('epsilonkit-qa-g16')
     expect(openWslMoveDialogFor).not.toHaveBeenCalled()
     action?.open()
-    expect(openWslMoveDialogFor).toHaveBeenCalledWith('epsilonkit-qa-g16', { kind: 'repo', id: 'r1' })
+    expect(openWslMoveDialogFor).toHaveBeenCalledWith('epsilonkit-qa-g16', {
+      kind: 'repo',
+      id: 'r1'
+    })
   })
 
   it('offers no move without server files, with hosts not taking new work, or with no host for the distro', () => {

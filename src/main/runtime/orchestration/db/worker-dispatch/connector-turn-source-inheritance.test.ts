@@ -195,7 +195,12 @@ describe('direct connector creator_turn_source inheritance', () => {
     })
     expect(epsilonkitFollowUp.dispatch.creator_turn_source).toBeNull()
     expect(
-      reportWorkerDoneToThread(db, run.id, epsilonkitFollowUp.dispatch.id, epsilonkitFollowUp.task.id)
+      reportWorkerDoneToThread(
+        db,
+        run.id,
+        epsilonkitFollowUp.dispatch.id,
+        epsilonkitFollowUp.task.id
+      )
     ).toBe(false)
     expect(
       readConnectorWorkerCandidates(db, [BOT_SESSION], NOW).candidates.map(

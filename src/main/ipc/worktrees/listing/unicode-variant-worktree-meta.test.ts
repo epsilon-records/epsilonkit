@@ -60,7 +60,11 @@ describe('worktree metadata saved under another Unicode spelling of a listed pat
     const store = createStore()
     const repo = makeRepo({ id: 'repo-1', path: '/v/repo', externalWorktreeVisibility: 'hide' })
     store.addRepo(repo)
-    store.setWorktreeMeta(local(nfdId), { displayName: 'Old task', epsilonkitCreatedAt: 1, sortOrder: 7 })
+    store.setWorktreeMeta(local(nfdId), {
+      displayName: 'Old task',
+      epsilonkitCreatedAt: 1,
+      sortOrder: 7
+    })
     return { store, repo }
   }
 

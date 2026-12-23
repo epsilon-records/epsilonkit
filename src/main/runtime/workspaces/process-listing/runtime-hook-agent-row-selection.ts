@@ -193,7 +193,9 @@ export function selectFreshAgentRowForMobileTab(args: {
     ...pickHostTurnEnd(match),
     updatedAt: match.receivedAt,
     ...(match.providerSession ? { providerSession: match.providerSession } : {}),
-    ...(match.epsilonkitSessionId !== undefined ? { epsilonkitSessionId: match.epsilonkitSessionId } : {}),
+    ...(match.epsilonkitSessionId !== undefined
+      ? { epsilonkitSessionId: match.epsilonkitSessionId }
+      : {}),
     ...(match.programStatus ? { programStatus: match.programStatus } : {}),
     ...(match.evidenceObservedAt !== undefined
       ? { evidenceObservedAt: match.evidenceObservedAt }

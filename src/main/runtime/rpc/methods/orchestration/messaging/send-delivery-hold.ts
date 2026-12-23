@@ -24,7 +24,10 @@ type HoldRuntime = Pick<
   'readTerminalMailHold' | 'getTerminalOrchestrationCliTarget'
 > &
   Partial<
-    Pick<EpsilonKitRuntimeService, 'readSleepingMailHold' | 'notifyMessageArrived' | 'getOrchestrationDb'>
+    Pick<
+      EpsilonKitRuntimeService,
+      'readSleepingMailHold' | 'notifyMessageArrived' | 'getOrchestrationDb'
+    >
   >
 
 /** The receipt line for mail the delivery gate would hold right now; null when it would deliver.

@@ -1,4 +1,5 @@
-export const ORCA_RUNTIME_RPC_FEATURE_INTERACTION_SOURCE_KEY = '__epsilonkitFeatureInteractionSource'
+export const ORCA_RUNTIME_RPC_FEATURE_INTERACTION_SOURCE_KEY =
+  '__epsilonkitFeatureInteractionSource'
 
 export const ORCA_RUNTIME_RPC_BROWSER_UI_SOURCE = 'browser-pane-ui'
 

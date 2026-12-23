@@ -122,7 +122,9 @@ it('keeps Slack earlierOwn file placeholder lines byte-identical while sharing t
 
   expect(
     formatConnectorFileLine({ id: 'img_1', kind: 'image' }, 'lark:cli_1:oc_1:omt_1:om_1', 'lark')
-  ).toBe('[image img_1; `epsilonkit lark read lark:cli_1:oc_1:omt_1:om_1 --download img_1` saves it]')
+  ).toBe(
+    '[image img_1; `epsilonkit lark read lark:cli_1:oc_1:omt_1:om_1 --download img_1` saves it]'
+  )
   expect(formatConnectorFileLine({ kind: 'file', name: 'spec.pdf' }, null, 'lark')).toBe(
     '[file: spec.pdf]'
   )

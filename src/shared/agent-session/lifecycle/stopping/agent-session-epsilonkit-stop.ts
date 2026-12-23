@@ -7,7 +7,9 @@ export const AGENT_SESSION_ORCA_STOP_PRESENTATION = 'epsilonkit-stop'
 export type AgentSessionEpsilonKitStopCause = (typeof AGENT_SESSION_ORCA_STOP_CAUSES)[number]
 export type AgentSessionEpsilonKitStop = { cause: AgentSessionEpsilonKitStopCause }
 
-export function isAgentSessionEpsilonKitStopCause(value: unknown): value is AgentSessionEpsilonKitStopCause {
+export function isAgentSessionEpsilonKitStopCause(
+  value: unknown
+): value is AgentSessionEpsilonKitStopCause {
   return AGENT_SESSION_ORCA_STOP_CAUSES.some((cause) => cause === value)
 }
 
@@ -19,7 +21,9 @@ export function isUnplannedAgentSessionEpsilonKitStop(
 }
 
 /** The stop a row states, when this build knows its cause. */
-export function readAgentSessionEpsilonKitStop(value: unknown): AgentSessionEpsilonKitStop | undefined {
+export function readAgentSessionEpsilonKitStop(
+  value: unknown
+): AgentSessionEpsilonKitStop | undefined {
   const cause =
     typeof value === 'object' && value !== null && 'cause' in value ? value.cause : undefined
   return isAgentSessionEpsilonKitStopCause(cause) ? { cause } : undefined

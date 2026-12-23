@@ -179,7 +179,8 @@ export async function launchPairedElectronClient(
 ): Promise<PairedElectronClient> {
   const reusedProfile = options.reuseUserDataDir !== undefined
   const userDataDir =
-    options.reuseUserDataDir ?? mkdtempSync(path.join(os.tmpdir(), 'epsilonkit-e2e-paired-desktop-'))
+    options.reuseUserDataDir ??
+    mkdtempSync(path.join(os.tmpdir(), 'epsilonkit-e2e-paired-desktop-'))
   const directSshProbePath = path.join(userDataDir, 'forbidden-local-ssh-connects.jsonl')
   if (!reusedProfile) {
     const completed = getE2ECompletedOnboardingProfile()
@@ -191,7 +192,10 @@ export async function launchPairedElectronClient(
       ...completed,
       ui: { ...completed.ui, contextualToursSeenIds: seenContextualTourIds }
     }
-    writeFileSync(path.join(userDataDir, 'epsilonkit-data.json'), `${JSON.stringify(profile, null, 2)}\n`)
+    writeFileSync(
+      path.join(userDataDir, 'epsilonkit-data.json'),
+      `${JSON.stringify(profile, null, 2)}\n`
+    )
   }
   const { ELECTRON_RUN_AS_NODE: _unused, ...cleanEnv } = process.env
   void _unused

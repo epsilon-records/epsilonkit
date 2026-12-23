@@ -97,7 +97,8 @@ function App(): React.JSX.Element {
     'epsilonkitProfileAuthStatus',
     (epsilonkitProfileAuthStatus) =>
       isManagedAuthBlocked(epsilonkitProfileAuthStatus) ||
-      (window.api.epsilonkitProfiles?.initialManagedDevice === true && epsilonkitProfileAuthStatus === null)
+      (window.api.epsilonkitProfiles?.initialManagedDevice === true &&
+        epsilonkitProfileAuthStatus === null)
   )
   const nativeControls = useWindowControlsOverlay()
   // A native overlay was fixed at window creation; tiling's close-only chrome applies to frameless windows only.

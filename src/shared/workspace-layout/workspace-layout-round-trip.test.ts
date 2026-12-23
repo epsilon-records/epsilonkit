@@ -85,7 +85,9 @@ describe('workspace layout Loader and Serializer', () => {
     Object.assign(file!, { isUntitled: true, deleteUntouchedOnClose: false })
     const { loaded, saved } = roundTrip(LOCAL_EXECUTION_HOST_ID, stored)
     expect(loaded.changes).toEqual([])
-    expect(loaded.layout.workspaces['repo-1::/Users/dev/epsilonkit']?.editorFiles?.[0]).toMatchObject({
+    expect(
+      loaded.layout.workspaces['repo-1::/Users/dev/epsilonkit']?.editorFiles?.[0]
+    ).toMatchObject({
       isUntitled: true,
       deleteUntouchedOnClose: false
     })

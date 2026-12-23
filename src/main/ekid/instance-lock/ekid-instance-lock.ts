@@ -31,11 +31,7 @@ import {
   ekidLockHolderLocality,
   ekidLockHolderUnverifiableError
 } from './ekid-lock-holder-locality'
-import {
-  ekidLockPeer,
-  ekidLockSelf,
-  ekidPeerIsLiveCloneMachine
-} from './ekid-lock-clone-machine'
+import { ekidLockPeer, ekidLockSelf, ekidPeerIsLiveCloneMachine } from './ekid-lock-clone-machine'
 import {
   MAX_EKID_LOCK_BYTES,
   readBoundedLockFile,

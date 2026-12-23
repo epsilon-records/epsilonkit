@@ -1,22 +1,13 @@
 /** Reclaim this desktop's exited-holder lock early only with unchanged token/instance and three quiet heartbeats (BUG-23). sshd can outlive the desktop: fence takeover also requires an absent mutation lock, holds it during the steal, and makes admitted mutations recheck ownership. */
-import {
-  EKID_FENCE_OWNER_FILENAME,
-  posixEkidFenceOwnedTest
-} from './ekid-activation-fence-scope'
-import {
-  forgetHeldEkidFence,
-  ekidFenceTokensHeldByExitedProcesses
-} from './ekid-held-fence-tokens'
+import { EKID_FENCE_OWNER_FILENAME, posixEkidFenceOwnedTest } from './ekid-activation-fence-scope'
+import { forgetHeldEkidFence, ekidFenceTokensHeldByExitedProcesses } from './ekid-held-fence-tokens'
 import {
   eligibleAbandonedInstallLockTokens,
   forgetAbandonedInstallLock,
   getAbandonedInstallLockRevision
 } from './ekid-abandoned-install-locks'
 import { readBoundedEkidRemoteRecord } from '../install/ekid-remote-record-file'
-import {
-  execEkidRemote,
-  type EkidRemoteExecTarget
-} from '../install/ekid-remote-runtime-control'
+import { execEkidRemote, type EkidRemoteExecTarget } from '../install/ekid-remote-runtime-control'
 import {
   installEkidWindowsHostScript,
   ekidWindowsHostOpCommand

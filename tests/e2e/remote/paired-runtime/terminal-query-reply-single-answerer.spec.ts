@@ -103,7 +103,9 @@ test('a host terminal answers each query once while a paired desktop views it', 
   // Two app launches, each allowed a cold start, plus five probes.
   test.setTimeout(300_000)
   await waitForActivePanePtyId(epsilonkitPage, 60_000)
-  const worktreeId = await epsilonkitPage.evaluate(() => window.__store!.getState().activeWorktreeId!)
+  const worktreeId = await epsilonkitPage.evaluate(
+    () => window.__store!.getState().activeWorktreeId!
+  )
   const probePath = path.join(testRepoPath, '.orca-da1-probe.cjs')
   writeFileSync(probePath, PROBE)
   expect(await probeReplies(epsilonkitPage, probePath, 'ALONE')).toBe('ALONE_REPLIES=1,1,1')
@@ -152,7 +154,10 @@ test('a host terminal answers each query once while a paired desktop views it', 
       state.setActiveWorktree(other!.id)
     }, worktreeId)
     expect(await probeReplies(client.page, probePath, 'HOST_AWAY')).toBe('HOST_AWAY_REPLIES=1,1,1')
-    await epsilonkitPage.evaluate((id) => window.__store!.getState().setActiveWorktree(id), worktreeId)
+    await epsilonkitPage.evaluate(
+      (id) => window.__store!.getState().setActiveWorktree(id),
+      worktreeId
+    )
   } finally {
     await client.dispose()
   }

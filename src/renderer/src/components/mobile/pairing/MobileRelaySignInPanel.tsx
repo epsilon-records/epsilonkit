@@ -1,6 +1,9 @@
 import { useTranslate } from '../../../i18n/use-translate'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
-import { EpsilonKitSignInButton, EpsilonKitSignInWaitNotice } from '../../epsilonkit-profiles/EpsilonKitSignInProgress'
+import {
+  EpsilonKitSignInButton,
+  EpsilonKitSignInWaitNotice
+} from '../../epsilonkit-profiles/EpsilonKitSignInProgress'
 
 export function MobileRelaySignInPanel({
   reconnectRequired
@@ -8,8 +11,9 @@ export function MobileRelaySignInPanel({
   reconnectRequired: boolean
 }): React.JSX.Element {
   const t = useTranslate()
-  const browserWaiting = useAppStoreKey('epsilonkitProfileSignInProgress', (epsilonkitProfileSignInProgress) =>
-    Boolean(epsilonkitProfileSignInProgress?.link)
+  const browserWaiting = useAppStoreKey(
+    'epsilonkitProfileSignInProgress',
+    (epsilonkitProfileSignInProgress) => Boolean(epsilonkitProfileSignInProgress?.link)
   )
 
   return (

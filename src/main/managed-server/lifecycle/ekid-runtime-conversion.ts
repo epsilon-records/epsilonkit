@@ -100,10 +100,8 @@ export async function convertSshTargetToManagedEkid(
   const destination = args.destinationFor(marked)
   const serverRepositoriesFor = args.serverRepositoriesFor
   const serverFolderCatalogFor = args.serverFolderCatalogFor
-  let linked: Pick<
-    EkidMigrationSourceCutover,
-    'linkedRepositoryIds' | 'linkedFolderWorkspaceIds'
-  > = {}
+  let linked: Pick<EkidMigrationSourceCutover, 'linkedRepositoryIds' | 'linkedFolderWorkspaceIds'> =
+    {}
   const committed = await runTargetLifecycle(fenced.sshTargetId, async () => {
     const journaled = requireJournaledCutover(userDataPath, fenced)
     const cutover = serverRepositoriesFor
@@ -197,7 +195,11 @@ async function fenceOrResume(
     (environment) => getEkidSshDeployment(environment)?.sshTargetId === target.id
   )
   if (converted) {
-    return refuse('live', 'ekid_migration_already_managed', 'EpsilonKit already runs on this SSH host.')
+    return refuse(
+      'live',
+      'ekid_migration_already_managed',
+      'EpsilonKit already runs on this SSH host.'
+    )
   }
   // Source fencing rechecks leases after acquisition.
   const terminalProof = await source.assessTerminals()

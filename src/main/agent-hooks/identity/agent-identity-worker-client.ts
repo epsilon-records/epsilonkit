@@ -97,7 +97,12 @@ export class AgentIdentityWorkerClient implements AgentIdentityClient {
     path: string,
     epsilonkitSessionId: string
   ): Promise<{ key: AgentProviderKey | null } | ReverseLookupUnavailable | undefined> {
-    const value = await this.request((id) => ({ id, kind: 'providerKeyOf', path, epsilonkitSessionId }))
+    const value = await this.request((id) => ({
+      id,
+      kind: 'providerKeyOf',
+      path,
+      epsilonkitSessionId
+    }))
     if (value === null) {
       return { key: null }
     }

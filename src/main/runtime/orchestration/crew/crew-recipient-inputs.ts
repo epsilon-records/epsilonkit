@@ -95,12 +95,19 @@ export function createCrewRecipientInputs(
       : input.epsilonkitSessionId
         ? keyFor(input.epsilonkitSessionId)
         : input
-  const paneFor = (key: Key) => (key.epsilonkitSessionId ? livePane(key) : (key.paneKey ?? undefined))
+  const paneFor = (key: Key) =>
+    key.epsilonkitSessionId ? livePane(key) : (key.paneKey ?? undefined)
   const prepare = (ids: Recipient[], viewer?: Key) => {
     const sessions = ids.flatMap((input) =>
-      typeof input === 'string' ? [input] : input.epsilonkitSessionId ? [input.epsilonkitSessionId] : []
+      typeof input === 'string'
+        ? [input]
+        : input.epsilonkitSessionId
+          ? [input.epsilonkitSessionId]
+          : []
     )
-    prepareIdentities(viewer?.epsilonkitSessionId ? [...sessions, viewer.epsilonkitSessionId] : sessions)
+    prepareIdentities(
+      viewer?.epsilonkitSessionId ? [...sessions, viewer.epsilonkitSessionId] : sessions
+    )
     const actual = viewer?.epsilonkitSessionId ? keyFor(viewer.epsilonkitSessionId) : viewer
     const caller = actual
       ? {
@@ -222,9 +229,12 @@ export function createCrewRecipientInputs(
         }
         return [...ids].sort()
       },
-      chatRecipient: key.terminalHandle === null && Boolean(key.epsilonkitSessionId) && records !== null,
+      chatRecipient:
+        key.terminalHandle === null && Boolean(key.epsilonkitSessionId) && records !== null,
       fallback: () => {
-        const reachable = key.epsilonkitSessionId ? fallback(key.epsilonkitSessionId) : Boolean(key.paneKey)
+        const reachable = key.epsilonkitSessionId
+          ? fallback(key.epsilonkitSessionId)
+          : Boolean(key.paneKey)
         if (reachable === undefined) {
           throw new Error('Crew recipient source is unavailable')
         }

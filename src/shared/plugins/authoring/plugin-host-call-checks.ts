@@ -239,7 +239,7 @@ export async function pluginHostCallFindings(
   read: PluginCodeReader
 ): Promise<PluginHostCallFindings> {
   const { calls, guarded, detects, notes } = await scanHostCalls(manifest, read)
-  const declared = manifest.engines.orca.slice(2)
+  const declared = manifest.engines.epsilonkit.slice(2)
   // Why: on EpsilonKit before `host.has`, the guard throws, so it protects nothing.
   const guardWorks = satisfiesEpsilonKitEngineRange(declared, `>=${PLUGIN_HOST_HAS_SINCE}`)
   const errors: string[] = []

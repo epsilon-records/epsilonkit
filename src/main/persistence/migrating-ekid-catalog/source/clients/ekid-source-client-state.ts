@@ -83,9 +83,7 @@ function collectMobileSelections(
   state: PersistedState,
   scope: ReturnType<typeof createEkidMigrationExportScope>,
   session: WorkspaceSessionState | undefined
-):
-  | NonNullable<EkidMigrationClientStatePayload['mobileClientTabSelectionsByDeviceId']>
-  | undefined {
+): NonNullable<EkidMigrationClientStatePayload['mobileClientTabSelectionsByDeviceId']> | undefined {
   const eligible = session ? collectEligibleSessionIdentity(session, scope) : null
   const result: NonNullable<
     EkidMigrationClientStatePayload['mobileClientTabSelectionsByDeviceId']

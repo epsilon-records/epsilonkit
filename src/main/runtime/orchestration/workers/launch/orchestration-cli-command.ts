@@ -204,9 +204,8 @@ export function resolveRuntimeTerminalOrchestrationCliTarget(
     runsOnNativeWindows:
       process.platform === 'win32' &&
       !pty.connectionId &&
-      (cliCommand === 'eki-dev'
-        ? resolveTerminalOrchestrationCliCommand(terminal)
-        : cliCommand) === 'epsilonkit',
+      (cliCommand === 'eki-dev' ? resolveTerminalOrchestrationCliCommand(terminal) : cliCommand) ===
+        'epsilonkit',
     ...(terminalAgent
       ? { agent: terminalAgent, runsInAntigravity: terminalAgent === 'antigravity' }
       : {})

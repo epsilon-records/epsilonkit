@@ -105,7 +105,10 @@ it('clears the refusal when the account connects by another route', async () => 
 })
 
 it('keeps a newer refusal when a superseded attempt ends later without its own failure', async () => {
-  let finishFirst: (result: { status: 'cancelled'; auth: EpsilonKitProfileAuthStatus }) => void = () => {}
+  let finishFirst: (result: {
+    status: 'cancelled'
+    auth: EpsilonKitProfileAuthStatus
+  }) => void = () => {}
   connectCurrent.mockReturnValueOnce(
     new Promise((resolve) => {
       finishFirst = resolve

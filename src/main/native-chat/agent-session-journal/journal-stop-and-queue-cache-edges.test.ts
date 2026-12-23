@@ -306,7 +306,12 @@ describe('journal stop cache and waiting-card gate edge transitions', () => {
       })
       const turn = await source.appendItem(
         { provider: 'claude', sessionId: sourceSessionId, uuid: 'src-turn-1' },
-        { kind: 'turn', turnId: 'src-turn-1', state: 'running', userItemId: 'epsilonkit:src-msg-1' },
+        {
+          kind: 'turn',
+          turnId: 'src-turn-1',
+          state: 'running',
+          userItemId: 'epsilonkit:src-msg-1'
+        },
         { fence: sourceFence, ownerFence: sourceFence, turnScope: AGENT_JOURNAL_THREAD_SCOPE }
       )
       const assistant = await source.appendItem(
@@ -446,7 +451,12 @@ describe('journal stop cache and waiting-card gate edge transitions', () => {
       })
       await journal.appendItem(
         { provider: 'claude', sessionId, uuid: 'turn-running' },
-        { kind: 'turn', turnId: 'turn-running', state: 'running', userItemId: 'epsilonkit:msg-running' },
+        {
+          kind: 'turn',
+          turnId: 'turn-running',
+          state: 'running',
+          userItemId: 'epsilonkit:msg-running'
+        },
         { fence, ownerFence: fence, turnScope: AGENT_JOURNAL_THREAD_SCOPE }
       )
       const unopenedPrompt = {
@@ -525,7 +535,12 @@ describe('journal stop cache and waiting-card gate edge transitions', () => {
     })
     await journal.appendItem(
       { provider: 'claude', sessionId, uuid: `turn-${name}` },
-      { kind: 'turn', turnId: `turn-${name}`, state: 'running', userItemId: `epsilonkit:msg-${name}` },
+      {
+        kind: 'turn',
+        turnId: `turn-${name}`,
+        state: 'running',
+        userItemId: `epsilonkit:msg-${name}`
+      },
       { fence, ownerFence: fence, turnScope: AGENT_JOURNAL_THREAD_SCOPE }
     )
   }

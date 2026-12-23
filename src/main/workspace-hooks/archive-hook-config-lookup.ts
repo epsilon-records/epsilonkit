@@ -11,12 +11,19 @@ import { epsilonkitYamlPath } from './epsilonkit-yaml-path'
 
 const MAX_CACHED_ORCA_YAML_ENTRIES = 128
 
-const cachedEpsilonKitYamlHooks = new Map<string, { fingerprint: string; hooks: EpsilonKitHooks | null }>()
+const cachedEpsilonKitYamlHooks = new Map<
+  string,
+  { fingerprint: string; hooks: EpsilonKitHooks | null }
+>()
 const inFlightEpsilonKitYamlLoads = new Map<string, Promise<EpsilonKitHooks | null>>()
 
 const statFingerprint = (s: Stats): string => `${s.mtimeMs}:${s.ctimeMs}:${s.size}:${s.ino}`
 
-function rememberEpsilonKitYamlHooks(path: string, fingerprint: string, hooks: EpsilonKitHooks | null): void {
+function rememberEpsilonKitYamlHooks(
+  path: string,
+  fingerprint: string,
+  hooks: EpsilonKitHooks | null
+): void {
   cachedEpsilonKitYamlHooks.delete(path)
   cachedEpsilonKitYamlHooks.set(path, { fingerprint, hooks })
   if (cachedEpsilonKitYamlHooks.size > MAX_CACHED_ORCA_YAML_ENTRIES) {

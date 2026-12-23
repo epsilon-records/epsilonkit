@@ -54,9 +54,7 @@ export function registerEkidDeltaMoveHandlers(
         target,
         environment,
         connectDestination: async () =>
-          ekidMigrationDestinationFor(
-            await ensureEkidManagedTunnel(userDataPath, environment.id)
-          ),
+          ekidMigrationDestinationFor(await ensureEkidManagedTunnel(userDataPath, environment.id)),
         censusHost: censusHostRelayTerminalsFor(target),
         runTargetLifecycle
       })

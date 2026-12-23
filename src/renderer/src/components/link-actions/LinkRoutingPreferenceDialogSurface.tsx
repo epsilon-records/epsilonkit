@@ -74,8 +74,14 @@ export function LinkRoutingPreferenceDialogSurface({
           </Button>
           <Button size="sm" autoFocus onClick={() => settle(true)}>
             {openLinksInAppDefault
-              ? t('auto.components.link.routing.preference.dialog.keep.orca.button', 'Keep EpsilonKit')
-              : t('auto.components.link.routing.preference.dialog.orca.button', 'Open in EpsilonKit')}
+              ? t(
+                  'auto.components.link.routing.preference.dialog.keep.orca.button',
+                  'Keep EpsilonKit'
+                )
+              : t(
+                  'auto.components.link.routing.preference.dialog.orca.button',
+                  'Open in EpsilonKit'
+                )}
           </Button>
         </DialogFooter>
       </DialogContent>

@@ -129,7 +129,9 @@ export async function publishEkidRuntimeGraph(runtime: EpsilonKitRuntimeService)
   })
 }
 
-export async function startEkidManagedRuntimeReleases(runtime: EpsilonKitRuntimeService): Promise<void> {
+export async function startEkidManagedRuntimeReleases(
+  runtime: EpsilonKitRuntimeService
+): Promise<void> {
   const { reclaimManagedRuntimeReleasesAtLaunch, startManagedRuntimeAutoUpdates } =
     await import('../../runtime/rpc/methods/host-management/managed-runtime-install')
   reclaimManagedRuntimeReleasesAtLaunch(runtime)

@@ -54,7 +54,10 @@ export function TasksGitHubUpdateNotice(props: {
       <HostUpdateNotice
         variant="row"
         {...(desktop ? { computer: true } : serverName ? { serverName } : {})}
-        feature={t('tasks.github.needsNewerEpsilonKit', 'Editing GitHub items needs a newer version.')}
+        feature={t(
+          'tasks.github.needsNewerEpsilonKit',
+          'Editing GitHub items needs a newer version.'
+        )}
       />
     </ListGroup>
   )

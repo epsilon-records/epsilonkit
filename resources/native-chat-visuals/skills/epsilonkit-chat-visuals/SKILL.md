@@ -1,6 +1,7 @@
 ---
 name: epsilonkit-chat-visuals
-description: Show a chart, diagram, table, report or mockup inline in this EpsilonKit chat as an HTML
+description:
+  Show a chart, diagram, table, report or mockup inline in this EpsilonKit chat as an HTML
   page. Use when a visual would help the user understand your answer. Only available when the
   ORCA_CHAT_SCRATCH_DIR environment variable is set.
 user-invocable: false

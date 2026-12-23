@@ -164,7 +164,10 @@ it.each([
     'at _i (file:///Users/alice/EpsilonKit.app/out/renderer/assets/Terminal-CHo8p2a1.js:1:7269)'
   ],
   ['linux', 'at _i (file:///home/alice/.local/share/orca/assets/client-CXJwj0PF.js:8:27510)'],
-  ['win32 URL', 'at _i (file:///C:/Users/alice/AppData/epsilonkit/assets/Terminal-CHo8p2a1.js:1:7269)'],
+  [
+    'win32 URL',
+    'at _i (file:///C:/Users/alice/AppData/epsilonkit/assets/Terminal-CHo8p2a1.js:1:7269)'
+  ],
   ['win32 backslash', 'at _i (C:\\Users\\alice\\AppData\\epsilonkit\\Terminal-CHo8p2a1.js:1:7269)']
 ])('redacts a %s stack frame whole', (_platform, frame) => {
   expect(sanitizeCrashReportString(frame, 4_000)).toBe('at _i ([redacted-path])')

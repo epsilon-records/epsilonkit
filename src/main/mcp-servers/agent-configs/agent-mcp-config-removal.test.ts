@@ -90,7 +90,9 @@ afterEach(() => {
 
 describe('agent MCP config discovery and move', () => {
   it('lists every agent’s own servers, merged by name and URL, without EpsilonKit’s own entries', async () => {
-    const found = await discoverAgentMcpServers(context(), (path) => path.startsWith('/epsilonkit-data/'))
+    const found = await discoverAgentMcpServers(context(), (path) =>
+      path.startsWith('/epsilonkit-data/')
+    )
     expect(
       found.map((row) => [
         row.server.name,

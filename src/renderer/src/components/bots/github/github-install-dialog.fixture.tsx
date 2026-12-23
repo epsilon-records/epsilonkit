@@ -100,9 +100,15 @@ export const done = defineFixture({
         {
           installationId: '1',
           accountLogin: 'stablyai',
-          repositories: ['epsilonkit', 'website', 'handbook', 'api', 'plugins', 'devex', 'widgets'].map(
-            (name) => ({ fullName: `stablyai/${name}` })
-          )
+          repositories: [
+            'epsilonkit',
+            'website',
+            'handbook',
+            'api',
+            'plugins',
+            'devex',
+            'widgets'
+          ].map((name) => ({ fullName: `stablyai/${name}` }))
         }
       ]
     }),

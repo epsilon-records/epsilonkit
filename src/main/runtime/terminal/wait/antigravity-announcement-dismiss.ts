@@ -13,7 +13,9 @@ export type AntigravityAnnouncementDismissRuntime = Pick<
   EpsilonKitRuntimeService,
   'readTerminal' | 'sendTerminal'
 > &
-  Partial<Pick<EpsilonKitRuntimeService, 'subscribeToTerminalData' | 'getTerminalPtyIdForHandle'>> & {
+  Partial<
+    Pick<EpsilonKitRuntimeService, 'subscribeToTerminalData' | 'getTerminalPtyIdForHandle'>
+  > & {
     readLaunchedAgentForeground?: (
       ptyId: string,
       agent: 'antigravity'

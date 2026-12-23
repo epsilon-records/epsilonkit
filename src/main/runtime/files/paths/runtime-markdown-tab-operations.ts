@@ -18,7 +18,9 @@ export abstract class RuntimeMarkdownTabOperations extends RuntimeMobileSessionT
     ...args: Parameters<
       EpsilonKitRuntimeWithScheduleMobileSessionTabsChanged['resolveMobileMarkdownWorktreeId']
     >
-  ): ReturnType<EpsilonKitRuntimeWithScheduleMobileSessionTabsChanged['resolveMobileMarkdownWorktreeId']>
+  ): ReturnType<
+    EpsilonKitRuntimeWithScheduleMobileSessionTabsChanged['resolveMobileMarkdownWorktreeId']
+  >
 
   async readMobileMarkdownTab(
     worktreeSelector: string,

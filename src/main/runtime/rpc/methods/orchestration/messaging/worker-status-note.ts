@@ -49,7 +49,10 @@ export function formatWorkerStatusNote(subject: string, body?: string): string {
   return boundProgressNote(combined)
 }
 
-function sameEpsilonKitSession(a: string | null | undefined, b: string | null | undefined): boolean {
+function sameEpsilonKitSession(
+  a: string | null | undefined,
+  b: string | null | undefined
+): boolean {
   if (!a || !b) {
     return false
   }

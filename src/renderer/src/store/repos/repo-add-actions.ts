@@ -122,7 +122,9 @@ export function createRepoAddActions(
         const repoIdentity = getRepoHostIdentity(repo)
         const alreadyAdded = get().repos.some((r) => getRepoHostIdentity(r) === repoIdentity)
         if (alreadyAdded) {
-          get().clearEpsilonKitHookTrustForRepo(repo.id, getRepoExecutionHostId(repo), { silent: true })
+          get().clearEpsilonKitHookTrustForRepo(repo.id, getRepoExecutionHostId(repo), {
+            silent: true
+          })
         }
         set((s) => {
           const existing = s.repos.find((r) => getRepoHostIdentity(r) === repoIdentity)

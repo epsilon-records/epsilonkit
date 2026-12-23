@@ -56,7 +56,10 @@ export async function listenEkidStdioBridge(
     try {
       opened = await openChannel()
     } catch (error) {
-      console.warn(`[ssh] epsilonkit stdio bridge channel open failed for ${options.connectionId}`, error)
+      console.warn(
+        `[ssh] epsilonkit stdio bridge channel open failed for ${options.connectionId}`,
+        error
+      )
       socket.destroy()
       release()
       return
@@ -65,7 +68,9 @@ export async function listenEkidStdioBridge(
     channel.once('close', release)
     if (closed || socket.destroyed) {
       if (!closed) {
-        console.warn(`[ssh] epsilonkit stdio bridge closed before piping for ${options.connectionId}`)
+        console.warn(
+          `[ssh] epsilonkit stdio bridge closed before piping for ${options.connectionId}`
+        )
       }
       discardChannel(channel)
       return

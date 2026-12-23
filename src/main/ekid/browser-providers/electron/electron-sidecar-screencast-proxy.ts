@@ -9,10 +9,7 @@ import { registerBrowserScreencastFrameCredit } from '../../../runtime/browser/s
 import { mintBrowserScreencastSubscriptionId } from '../../../runtime/browser/screencast/browser-screencast-subscription-id'
 import { SCREENCAST_PENDING_FRAME_RETRY_MS } from '../../../runtime/browser/screencast/browser-screencast-subscriber-frame-delivery'
 import type { RpcBinarySender } from '../../../runtime/rpc/transports/rpc-binary-sender'
-import {
-  openEkidSidecarStream,
-  type EkidSidecarStreamHandle
-} from '../ekid-sidecar-runtime-client'
+import { openEkidSidecarStream, type EkidSidecarStreamHandle } from '../ekid-sidecar-runtime-client'
 import type {
   ElectronSidecarPage,
   ElectronSidecarTabRegistry

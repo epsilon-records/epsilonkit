@@ -79,7 +79,9 @@ function diffHeaders(diff: string): string[] {
 }
 
 it('diffs a bracketed path literally instead of as a glob', async () => {
-  const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'epsilonkit-companion-diff-')))
+  const root = await fs.realpath(
+    await fs.mkdtemp(path.join(os.tmpdir(), 'epsilonkit-companion-diff-'))
+  )
   tempDirs.push(root)
   const pagesDir = path.join(root, 'pages')
   await fs.mkdir(pagesDir)
@@ -141,7 +143,9 @@ it.skipIf(process.platform === 'win32')(
 it.skipIf(process.platform === 'win32')(
   'diffs a POSIX file name containing a literal backslash',
   async () => {
-    const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'epsilonkit-companion-diff-')))
+    const root = await fs.realpath(
+      await fs.mkdtemp(path.join(os.tmpdir(), 'epsilonkit-companion-diff-'))
+    )
     tempDirs.push(root)
     git(root, 'init', '-q', '-b', 'main')
     const literalName = 'docs\\guide.ts'
@@ -165,7 +169,9 @@ it.each([
   // `rev-parse --abbrev-ref HEAD` prints `heads/release` here.
   { name: 'a branch a tag shares its name with', tag: 'release' }
 ])('pushes $name to the remote branch of the same name', async ({ tag }) => {
-  const parent = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'epsilonkit-companion-push-')))
+  const parent = await fs.realpath(
+    await fs.mkdtemp(path.join(os.tmpdir(), 'epsilonkit-companion-push-'))
+  )
   tempDirs.push(parent)
   const remote = path.join(parent, 'remote.git')
   const root = path.join(parent, 'web')
@@ -222,7 +228,9 @@ it.each([
     expected: 'https://dev.azure.com/contoso/Fabrikam/_git/web/pullrequestcreate?sourceRef=release'
   }
 ])('opens the create-PR page for $name', async ({ remoteUrl, expected }) => {
-  const parent = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'epsilonkit-companion-push-')))
+  const parent = await fs.realpath(
+    await fs.mkdtemp(path.join(os.tmpdir(), 'epsilonkit-companion-push-'))
+  )
   tempDirs.push(parent)
   const remote = path.join(parent, 'remote.git')
   const root = path.join(parent, 'web')

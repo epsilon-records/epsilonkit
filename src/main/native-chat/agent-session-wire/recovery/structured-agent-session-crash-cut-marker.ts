@@ -120,7 +120,8 @@ export function crashCutResumeMarker(input: {
   const provenCut =
     settled.some(
       (item) =>
-        inTurn(item, turnItem.itemId) && isUnplannedAgentSessionEpsilonKitStop(epsilonkitStopCauseOfRow(item))
+        inTurn(item, turnItem.itemId) &&
+        isUnplannedAgentSessionEpsilonKitStop(epsilonkitStopCauseOfRow(item))
     ) ||
     (settled.includes(turnItem) && turn.state === 'interrupted')
   // No proof its agent exited: it may still be running, so only a person may continue it.

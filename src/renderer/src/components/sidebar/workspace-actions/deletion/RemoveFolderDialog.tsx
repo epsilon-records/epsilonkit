@@ -103,7 +103,8 @@ const RemoveFolderDialog = React.memo(function RemoveFolderDialog() {
           '{{count}} workspaces in this project will also be removed from EpsilonKit.',
           {
             count: linkedWorkspaceCount,
-            defaultValue_one: '{{count}} workspace in this project will also be removed from EpsilonKit.'
+            defaultValue_one:
+              '{{count}} workspace in this project will also be removed from EpsilonKit.'
           }
         )
 

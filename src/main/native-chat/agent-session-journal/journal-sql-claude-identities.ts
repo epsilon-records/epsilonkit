@@ -120,7 +120,8 @@ export function readJournalDomainClaudeIdentities(
         : undefined
     try {
       return (
-        typeof row?.input === 'string' && isEpsilonKitWorkerStartTool(row.name, JSON.parse(row.input))
+        typeof row?.input === 'string' &&
+        isEpsilonKitWorkerStartTool(row.name, JSON.parse(row.input))
       )
     } catch {
       return false

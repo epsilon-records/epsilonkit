@@ -47,7 +47,9 @@ vi.mock('node:fs', async (importOriginal) => {
     })
   }
 })
-vi.mock('electron', () => ({ app: { getPath: () => 'C:\\Users\\me\\AppData\\Roaming\\EpsilonKit' } }))
+vi.mock('electron', () => ({
+  app: { getPath: () => 'C:\\Users\\me\\AppData\\Roaming\\EpsilonKit' }
+}))
 vi.mock('../../../workspaces/catalog/repo-worktrees', () => ({
   listRepoWorktreeGraph: vi.fn(async () => [])
 }))

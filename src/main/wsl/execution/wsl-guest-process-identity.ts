@@ -69,9 +69,7 @@ export function parseWslGuestIdentity(output: string): WslGuestIdentity | null {
 }
 
 /** The asked-for PID's identity in the form ekid's instance lock records; null when it is gone. */
-export function wslGuestEkidIncarnation(
-  identity: WslGuestIdentity
-): EkidProcessIncarnation | null {
+export function wslGuestEkidIncarnation(identity: WslGuestIdentity): EkidProcessIncarnation | null {
   const linuxStartTicks = identity.ekid?.split(':')[1]
   const bootId = identity.distroInstance.split(':')[0]
   return linuxStartTicks && bootId ? { linuxStartTicks, bootId } : null

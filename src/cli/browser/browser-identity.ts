@@ -71,7 +71,9 @@ export const BROWSER_IDENTITY_HANDLERS: Record<string, CommandHandler> = {
       throw new RuntimeClientError(result.result.error.code, result.result.error.message)
     }
     // A remote host's mode applies when that host's EpsilonKit restarts, not this machine's.
-    const restart = context.client.isRemote ? 'restart EpsilonKit on that host' : 'restart EpsilonKit'
+    const restart = context.client.isRemote
+      ? 'restart EpsilonKit on that host'
+      : 'restart EpsilonKit'
     printResult(result, context.json, (value) =>
       withClientHostedPagesNote(
         value.identity.restartRequired

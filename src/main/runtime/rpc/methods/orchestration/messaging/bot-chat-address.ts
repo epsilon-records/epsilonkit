@@ -141,7 +141,12 @@ async function chatForItem(
   return (await botChatTakingMail(runtime, bot, record.chatId)) ? record.chatId : undefined
 }
 
-function addressedBot(runtime: EpsilonKitRuntimeService, to: string, flag: string, item?: string): Bot {
+function addressedBot(
+  runtime: EpsilonKitRuntimeService,
+  to: string,
+  flag: string,
+  item?: string
+): Bot {
   const name = parseBotAddress(to)
   if (name === null) {
     const terminal = flag === '--item' ? terminalWorkerTargetOfRef(to) : null

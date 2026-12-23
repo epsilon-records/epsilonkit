@@ -22,7 +22,10 @@ const isServerHost = (hostId: string | null | undefined): boolean =>
   parseExecutionHostId(hostId)?.kind === 'runtime'
 
 // Model unstamped server catalog responses, including an ungrouped copy of the grouped EpsilonKit project.
-const SERVER_EPSILONKIT = repo('epsilonkit-srv', 'epsilonkit', { path: '/srv/epsilonkit', upstream: ORCA_UPSTREAM })
+const SERVER_EPSILONKIT = repo('epsilonkit-srv', 'epsilonkit', {
+  path: '/srv/epsilonkit',
+  upstream: ORCA_UPSTREAM
+})
 const SERVER_ANSWERS = {
   'repo.list': { repos: [repo('api', 'api'), SERVER_EPSILONKIT] },
   'projectGroup.list': {

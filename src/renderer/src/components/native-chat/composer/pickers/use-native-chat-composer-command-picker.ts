@@ -111,7 +111,11 @@ export function useNativeChatComposerCommandPicker(
   const completeItem = useCallback(
     (item: NativeChatPickerItem) => {
       complete(item)
-      if (item.kind === 'command' && item.epsilonkitOwned && isNativeChatSideChatCommand(item.name)) {
+      if (
+        item.kind === 'command' &&
+        item.epsilonkitOwned &&
+        isNativeChatSideChatCommand(item.name)
+      ) {
         textareaRef.current?.pillSideChatCommand?.()
       }
     },

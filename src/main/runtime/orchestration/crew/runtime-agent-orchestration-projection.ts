@@ -108,7 +108,9 @@ export class RuntimeAgentOrchestrationProjection {
             ...new Set([
               ...terminals.keys(),
               ...[...source.rows()].flatMap((row) =>
-                row.assignee_epsilonkit_session_id ? [scope.resolve(row.assignee_epsilonkit_session_id)] : []
+                row.assignee_epsilonkit_session_id
+                  ? [scope.resolve(row.assignee_epsilonkit_session_id)]
+                  : []
               )
             ])
           ].flatMap((pane) => deps.getAgentStatusForPaneKey!(pane, withoutDispatchBinding))

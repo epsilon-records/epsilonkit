@@ -95,7 +95,10 @@ export type CreatorTurnSourcePredecessor = {
 
 function sameCreatorParty(
   creator: Pick<RecordedCreatorIdentity, 'creatorHandle' | 'creatorEpsilonKitSessionId'>,
-  predecessor: Pick<CreatorTurnSourcePredecessor, 'creator_handle' | 'creator_epsilonkit_session_id'>
+  predecessor: Pick<
+    CreatorTurnSourcePredecessor,
+    'creator_handle' | 'creator_epsilonkit_session_id'
+  >
 ): boolean {
   if (creator.creatorEpsilonKitSessionId && predecessor.creator_epsilonkit_session_id) {
     if (!isEpsilonKitSessionId(predecessor.creator_epsilonkit_session_id)) {

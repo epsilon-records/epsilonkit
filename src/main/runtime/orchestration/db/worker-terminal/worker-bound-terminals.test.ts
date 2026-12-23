@@ -256,7 +256,10 @@ describe('terminals bound to a worker', () => {
   })
 
   it("decides a paired server's worker from this host's coordinator", () => {
-    const party = (epsilonkitSessionId: string | null, creatorDispatchId: string | null = null) => ({
+    const party = (
+      epsilonkitSessionId: string | null,
+      creatorDispatchId: string | null = null
+    ) => ({
       epsilonkitSessionId,
       creatorDispatchId
     })

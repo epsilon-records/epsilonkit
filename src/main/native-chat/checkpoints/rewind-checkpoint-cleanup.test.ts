@@ -254,7 +254,12 @@ describe('RewindCheckpoint cleanup admission tier, absence classification, and n
         }
       })
 
-    await seed('sess-missing', missingDir, null, turnCheckpointRef('sess-missing', 'epsilonkit:send:1'))
+    await seed(
+      'sess-missing',
+      missingDir,
+      null,
+      turnCheckpointRef('sess-missing', 'epsilonkit:send:1')
+    )
     await seed(
       'sess-missing-common',
       missingDir,

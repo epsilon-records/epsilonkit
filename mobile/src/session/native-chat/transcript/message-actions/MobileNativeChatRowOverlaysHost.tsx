@@ -127,7 +127,11 @@ export function MobileNativeChatRowOverlaysHost({
         onClose={close}
       />
     ) : shown?.link ? (
-      <MobileLinkActionSheet url={shown.link} onClose={close} openInEpsilonKit={onOpenUrlInEpsilonKit} />
+      <MobileLinkActionSheet
+        url={shown.link}
+        onClose={close}
+        openInEpsilonKit={onOpenUrlInEpsilonKit}
+      />
     ) : null
   }, [shown, setShown, images, onOpenUrlInEpsilonKit, unavailableLine])
   return (

@@ -60,7 +60,9 @@ export function useEpsilonKitChatDeleteHostReason(hostId: ExecutionHostId): stri
 }
 
 /** Confirms, unless the owner chose not to be asked, then deletes on the chat's host. True once deleted. */
-export function useDeleteEpsilonKitChat(): (target: EpsilonKitChatDeleteTarget) => Promise<boolean> {
+export function useDeleteEpsilonKitChat(): (
+  target: EpsilonKitChatDeleteTarget
+) => Promise<boolean> {
   const confirm = useConfirmationDialog()
   return useCallback(
     async (target) => {

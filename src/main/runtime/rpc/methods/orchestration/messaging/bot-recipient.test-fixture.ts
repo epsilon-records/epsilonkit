@@ -171,7 +171,9 @@ export function setupBotMail(h: ReturnType<typeof createOrchestrationRpcHarness>
     conversationTurn: vi.fn((_chats: unknown, _sessionId: string) => false)
   }
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the bot path reads only replyTarget and conversationTurn from the seam.
-  const seamStub = seam as unknown as ReturnType<EpsilonKitRuntimeService['getExternalConversationSeam']>
+  const seamStub = seam as unknown as ReturnType<
+    EpsilonKitRuntimeService['getExternalConversationSeam']
+  >
   vi.spyOn(runtime, 'getExternalConversationSeam').mockReturnValue(seamStub)
   vi.spyOn(runtime, 'notifyMessageArrived').mockImplementation(() => {})
   // A `--chat new` chat's tab, shown in the bot's home.

@@ -68,7 +68,11 @@ export async function confirmWorkspaceSetupDecision<T extends SetupDecision | un
       isEpsilonKitHookRepoTrusted(state.trustedEpsilonKitHooks, state.repos, repoId))
   ) {
     // Send no approval. The bundled host checks committed trust against the created workspace.
-    const hashes = approvedEpsilonKitHookContentHashes(state.trustedEpsilonKitHooks, repoId, 'setup')
+    const hashes = approvedEpsilonKitHookContentHashes(
+      state.trustedEpsilonKitHooks,
+      repoId,
+      'setup'
+    )
     // Leave issue commands to their own inspection and consent check.
     return { setupDecision: hashes.length ? decision : 'skip' }
   }

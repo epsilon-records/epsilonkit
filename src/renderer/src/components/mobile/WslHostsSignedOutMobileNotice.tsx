@@ -9,7 +9,10 @@ import {
   type PublicKnownRuntimeEnvironment
 } from '../../../../shared/remote-runtime/host-catalog/runtime-environments'
 import { useTranslate } from '@/i18n/use-translate'
-import { useBotHostEpsilonKitAccount, useBotHostEpsilonKitAccounts } from '@/lib/bot-host-epsilonkit-account'
+import {
+  useBotHostEpsilonKitAccount,
+  useBotHostEpsilonKitAccounts
+} from '@/lib/bot-host-epsilonkit-account'
 import { useAppStoreFields } from '@/store/use-app-store-keys'
 import {
   useWslHostServerFilesMissing,
@@ -25,7 +28,10 @@ import {
 
 const EMPTY_DISTROS: PublicKnownRuntimeEnvironment[] = []
 
-export type WslHostMobileAccountRowItem = Omit<WslHostEpsilonKitAccountNoticeViewProps, 'variant'> & {
+export type WslHostMobileAccountRowItem = Omit<
+  WslHostEpsilonKitAccountNoticeViewProps,
+  'variant'
+> & {
   id: string
   hostName: string
 }

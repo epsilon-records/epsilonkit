@@ -21,7 +21,8 @@ export function useDueHostEpsilonKitUpdateKeys(
   keys: readonly string[],
   due: (update: HostEpsilonKitUpdate) => boolean
 ): string {
-  const dueKeys = (): string => keys.filter((key) => due(readHostEpsilonKitUpdateState(key))).join('\n')
+  const dueKeys = (): string =>
+    keys.filter((key) => due(readHostEpsilonKitUpdateState(key))).join('\n')
   return useSyncExternalStore(subscribeHostEpsilonKitUpdates, dueKeys, dueKeys)
 }
 

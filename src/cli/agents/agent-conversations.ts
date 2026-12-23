@@ -161,7 +161,9 @@ function formatAgentRead(result: AgentReadResult): string {
       : formatEntry(entry)
   )
   if (result.limited) {
-    lines.push('[Some conversation content was omitted or shortened; open it in EpsilonKit to see more.]')
+    lines.push(
+      '[Some conversation content was omitted or shortened; open it in EpsilonKit to see more.]'
+    )
   } else if (lines.length === 0) {
     lines.push('Nothing new.')
   }

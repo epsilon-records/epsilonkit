@@ -71,7 +71,10 @@ export function automationWontFire<B extends ListedBot>(
           'automations.webhooksOffScheduled',
           'Runs on its schedule only: EpsilonKit Cloud doesn’t support webhooks yet'
         )
-      : translate('automations.webhooksOff', 'Won’t run: EpsilonKit Cloud doesn’t support webhooks yet')
+      : translate(
+          'automations.webhooksOff',
+          'Won’t run: EpsilonKit Cloud doesn’t support webhooks yet'
+        )
     return { bot, label, needsConnector: false }
   }
   const connectors = new Intl.ListFormat(getIntlLocale(), { type: 'disjunction' }).format(names)

@@ -38,7 +38,12 @@ describe.skipIf(process.platform !== 'linux')('app uninstall background service'
     const reply = JSON.stringify({ type: 'as', data: [`${managerDir}.control`, managerDir] })
     const host = (run: ServeServiceRun) =>
       // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: runBackgroundService reads only these fields.
-      ({ platform: 'linux', homeDir: home, uid: 1000, runServiceManager: run }) as EpsilonKitUninstallHost
+      ({
+        platform: 'linux',
+        homeDir: home,
+        uid: 1000,
+        runServiceManager: run
+      }) as EpsilonKitUninstallHost
     return { root, unit, reply, host }
   }
 

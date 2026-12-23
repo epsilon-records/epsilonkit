@@ -2,10 +2,7 @@
 import { EkidUnexpectedExitSchema } from '../../../shared/remote-runtime/ekid-lifecycle/ekid-unexpected-exit'
 import { RemoteRuntimeClientError } from '../../../shared/remote-runtime/remote-runtime-client-error'
 import type { EkidHealth } from '../../ekid/diagnostics/ekid-health'
-import {
-  isEkidLaunchFailure,
-  ekidLaunchFailureRanProcess
-} from '../activation/ekid-launch-failure'
+import { isEkidLaunchFailure, ekidLaunchFailureRanProcess } from '../activation/ekid-launch-failure'
 import type { EkidSlotOptions } from '../activation/ekid-recovery-slot'
 import { isWindowsRemoteHost, joinRemotePath } from '../../ssh/remote-host/ssh-remote-platform'
 import { EKID_LOG_FILENAME } from '../install/ekid-remote-host-support'
@@ -200,11 +197,7 @@ async function wakeUnlessEngaged(
   try {
     // The brake refuses only a new launch, at the decision itself; live servers are reported as they are.
     const { wakeStoppedManagedEkid } = await import('./ekid-managed-wake')
-    const wake = await wakeStoppedManagedEkid(
-      slot,
-      onStarting,
-      () => !brake.engaged(environmentId)
-    )
+    const wake = await wakeStoppedManagedEkid(slot, onStarting, () => !brake.engaged(environmentId))
     if (wake.outcome === 'launch-refused') {
       return {
         outcome: 'crash-loop',
@@ -323,12 +316,11 @@ async function crashLoopDetail(
     crashLoopMessage(hostLabel, `the active server's ${EKID_LOG_FILENAME}`)
   )
   try {
-    const [{ readEkidActivationRecord }, { ekidSlotDir }, { withEkidLogTail }] =
-      await Promise.all([
-        import('../activation/ekid-activation-record-store'),
-        import('../activation/ekid-recovery-slot'),
-        import('../install/ekid-remote-log-tail')
-      ])
+    const [{ readEkidActivationRecord }, { ekidSlotDir }, { withEkidLogTail }] = await Promise.all([
+      import('../activation/ekid-activation-record-store'),
+      import('../activation/ekid-recovery-slot'),
+      import('../install/ekid-remote-log-tail')
+    ])
     const active = (await readEkidActivationRecord(slot)).active
     if (active) {
       const slotDir = ekidSlotDir(slot, active)

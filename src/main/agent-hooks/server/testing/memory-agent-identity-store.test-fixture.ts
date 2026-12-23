@@ -27,7 +27,9 @@ export class MemoryAgentIdentityClient implements AgentIdentityClient {
 
   async has(path: string, epsilonkitSessionId: string): Promise<boolean> {
     const pathPrefix = JSON.stringify([path]).slice(0, -1)
-    return [...this.ids].some(([key, id]) => id === epsilonkitSessionId && key.startsWith(pathPrefix))
+    return [...this.ids].some(
+      ([key, id]) => id === epsilonkitSessionId && key.startsWith(pathPrefix)
+    )
   }
 
   async providerKeyOf(
@@ -41,7 +43,10 @@ export class MemoryAgentIdentityClient implements AgentIdentityClient {
     return { key: linked ? (JSON.parse(linked[0]) as [string, AgentProviderKey])[1] : null }
   }
 
-  async idsOfProviderSession(path: string, providerSessionId: string): Promise<EpsilonKitSessionId[]> {
+  async idsOfProviderSession(
+    path: string,
+    providerSessionId: string
+  ): Promise<EpsilonKitSessionId[]> {
     const pathPrefix = JSON.stringify([path]).slice(0, -1)
     return [...this.ids]
       .filter(

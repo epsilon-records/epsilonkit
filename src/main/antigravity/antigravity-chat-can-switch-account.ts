@@ -30,7 +30,8 @@ export async function antigravityChatCanSwitchAccount(
   const home = record.accountHome
   const onAgyLogin =
     (isAntigravityHostAccountHome(home) && !savedChatAuthOverridesAgyHost(sources.savedChatAuth)) ||
-    (isAntigravityAgyEpsilonKitAccountHome(home) && savedChatAuthUsesAgyLogin(sources.savedChatAuth))
+    (isAntigravityAgyEpsilonKitAccountHome(home) &&
+      savedChatAuthUsesAgyLogin(sources.savedChatAuth))
   if (!onAgyLogin || sources.signInRunning()) {
     return false
   }

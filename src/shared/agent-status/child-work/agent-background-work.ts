@@ -39,7 +39,8 @@ export function summarizeLiveBackgroundWork(
     blocking = true
     if (
       r.kind === 'agent' ||
-      (!runsEpsilonKitOrchestrationWait(r.operation?.input) && !runsEpsilonKitOrchestrationWait(r.description))
+      (!runsEpsilonKitOrchestrationWait(r.operation?.input) &&
+        !runsEpsilonKitOrchestrationWait(r.description))
     ) {
       count += 1
     }

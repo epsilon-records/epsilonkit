@@ -49,7 +49,9 @@ export function NativeChatStructuredPaneMenuItems({
             <NativeChatProviderSessionIdMenuItem sessionId={providerSessionId} />
           ) : null}
           {resolveEpsilonKitSessionId ? (
-            <NativeChatCopyEpsilonKitSessionIdMenuItem resolveEpsilonKitSessionId={resolveEpsilonKitSessionId} />
+            <NativeChatCopyEpsilonKitSessionIdMenuItem
+              resolveEpsilonKitSessionId={resolveEpsilonKitSessionId}
+            />
           ) : null}
         </>
       ) : null}

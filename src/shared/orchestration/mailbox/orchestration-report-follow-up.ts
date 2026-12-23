@@ -14,7 +14,10 @@ export type ReportFollowUpAction =
 
 type FollowUpCommandAction = Exclude<ReportFollowUpAction, { kind: 'information' }>
 
-export function formatReportFollowUpCommand(action: FollowUpCommandAction, cli = 'epsilonkit'): string {
+export function formatReportFollowUpCommand(
+  action: FollowUpCommandAction,
+  cli = 'epsilonkit'
+): string {
   switch (action.kind) {
     case 'send':
       return `${cli} orchestration send --to dispatch:${action.dispatchId} --subject '...' --body '...'`

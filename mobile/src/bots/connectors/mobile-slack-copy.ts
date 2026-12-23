@@ -40,9 +40,13 @@ export function slackErrorMessage(
         }
       )
     case 'account_changed':
-      return t('bots.host.errors.accountChanged', '{{host}}’s EpsilonKit sign-in changed. Start again.', {
-        host: hostName
-      })
+      return t(
+        'bots.host.errors.accountChanged',
+        '{{host}}’s EpsilonKit sign-in changed. Start again.',
+        {
+          host: hostName
+        }
+      )
     case 'invalid_request':
       return t(
         'bots.slack.errors.notAToken',

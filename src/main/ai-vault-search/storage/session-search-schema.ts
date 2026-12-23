@@ -137,7 +137,11 @@ const FILES_REPAIR_SQL =
     '*#epsilonkit-journal:*'
   ) +
   // EpsilonKit journal rows indexed before /clear filtering kept pre-clear turns and empty cleared shells.
-  sessionFilesRepairSql('epsilonkit_journal_context_clear_files_version', '1 = 1', '*#epsilonkit-journal:*') +
+  sessionFilesRepairSql(
+    'epsilonkit_journal_context_clear_files_version',
+    '1 = 1',
+    '*#epsilonkit-journal:*'
+  ) +
   // Codex titles that kept the context Codex puts before the typed request.
   sessionFilesRepairSql(
     'codex_request_context_files_version',

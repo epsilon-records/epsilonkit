@@ -88,7 +88,9 @@ it('falls back when local activation cannot distinguish twins until detection re
         repoId: 'app',
         authoritative: true,
         source: 'git',
-        worktrees: [{ ...local, ownership: 'epsilonkit-managed', selectedCheckout: true, visible: true }]
+        worktrees: [
+          { ...local, ownership: 'epsilonkit-managed', selectedCheckout: true, visible: true }
+        ]
       }
     }
   })

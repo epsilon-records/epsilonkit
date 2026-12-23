@@ -306,7 +306,10 @@ function withHostProgramStatus(
 
 /** Only the host names its agents: for the same conversation its stamp wins, including no stamp
  *  (a settled miss clearing a pending null); the client never mints or keeps one across keys. */
-function withHostEpsilonKitSessionId(next: AgentStatusEntry, host: AgentStatusEntry): AgentStatusEntry {
+function withHostEpsilonKitSessionId(
+  next: AgentStatusEntry,
+  host: AgentStatusEntry
+): AgentStatusEntry {
   if (
     !host.providerSession ||
     !agentProviderSessionsEqual(host.agentType, host.providerSession, next.providerSession)
@@ -314,5 +317,7 @@ function withHostEpsilonKitSessionId(next: AgentStatusEntry, host: AgentStatusEn
     return next
   }
   const { epsilonkitSessionId: _client, ...rest } = next
-  return host.epsilonkitSessionId !== undefined ? { ...rest, epsilonkitSessionId: host.epsilonkitSessionId } : rest
+  return host.epsilonkitSessionId !== undefined
+    ? { ...rest, epsilonkitSessionId: host.epsilonkitSessionId }
+    : rest
 }

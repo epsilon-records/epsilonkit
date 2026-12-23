@@ -44,7 +44,8 @@ describe('connector.act reply card', () => {
       CONNECTOR_ACT_METHOD.handler(cardReply, context(['actions']))
     ).rejects.toMatchObject({
       code: 'cloud_lacks_reply_card',
-      message: "EpsilonKit Cloud can't post cards yet; nothing was posted. Put it in --text instead."
+      message:
+        "EpsilonKit Cloud can't post cards yet; nothing was posted. Put it in --text instead."
     })
     expect(postConnectorAction).not.toHaveBeenCalled()
   })

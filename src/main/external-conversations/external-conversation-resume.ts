@@ -41,7 +41,9 @@ export async function chatAwaitsResume(
       return false
     }
     // A send admitted during that read moved the chat on.
-    return !(await busy()) && (await journal.reads.epsilonkitStopCut())?.turnItemId === cut.turnItemId
+    return (
+      !(await busy()) && (await journal.reads.epsilonkitStopCut())?.turnItemId === cut.turnItemId
+    )
   } catch {
     return false
   }

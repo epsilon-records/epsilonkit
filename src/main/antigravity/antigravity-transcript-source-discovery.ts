@@ -198,7 +198,9 @@ export async function findAntigravityTranscriptSource(
     if (record.sessionId) {
       addLogsDir(resolveAntigravitySessionSlot(userDataPath, record.sessionId, trimmed).slotDir)
     }
-    const primary = isAntigravityAgyEpsilonKitAccountHome(home) ? ANTIGRAVITY_ACP_HOME : AGY_CLI_HOME
+    const primary = isAntigravityAgyEpsilonKitAccountHome(home)
+      ? ANTIGRAVITY_ACP_HOME
+      : AGY_CLI_HOME
     const fallback = primary === ANTIGRAVITY_ACP_HOME ? AGY_CLI_HOME : ANTIGRAVITY_ACP_HOME
     for (const appDataDir of [primary, fallback]) {
       addLogsDir(join(trimmed, appDataDir))

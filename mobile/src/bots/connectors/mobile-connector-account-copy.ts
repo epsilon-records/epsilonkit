@@ -26,9 +26,13 @@ export function connectorAccountErrorMessage(
         { host: hostName, service }
       )
     case 'account_changed':
-      return t('bots.host.errors.accountChanged', '{{host}}’s EpsilonKit sign-in changed. Start again.', {
-        host: hostName
-      })
+      return t(
+        'bots.host.errors.accountChanged',
+        '{{host}}’s EpsilonKit sign-in changed. Start again.',
+        {
+          host: hostName
+        }
+      )
     case CONNECT_NOT_ROUTED:
       return t(
         'bots.host.errors.notRouted',
@@ -42,10 +46,14 @@ export function connectorAccountErrorMessage(
         { service }
       )
     case CONNECT_ON_HOST:
-      return t('bots.connect.finishOnHost', 'Finish connecting {{service}} in EpsilonKit on {{host}}.', {
-        service,
-        host: hostName
-      })
+      return t(
+        'bots.connect.finishOnHost',
+        'Finish connecting {{service}} in EpsilonKit on {{host}}.',
+        {
+          service,
+          host: hostName
+        }
+      )
     case BOT_LINEAR_OFF:
       return t('bots.linear.errors.off', 'Linear is coming soon.')
     case BOT_GITHUB_OFF:

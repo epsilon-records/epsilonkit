@@ -148,9 +148,13 @@ function settledView(
           })
         : t('components.managed-runtime.reinstall', 'Reinstall {{agent}}', { agent })
     return view(
-      t('components.managed-runtime.installedByEpsilonKit', 'Installed by EpsilonKit · {{version}}', {
-        version: state.installedVersion
-      }),
+      t(
+        'components.managed-runtime.installedByEpsilonKit',
+        'Installed by EpsilonKit · {{version}}',
+        {
+          version: state.installedVersion
+        }
+      ),
       null,
       null,
       menu

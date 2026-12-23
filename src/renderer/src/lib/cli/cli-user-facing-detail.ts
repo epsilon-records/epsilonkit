@@ -64,12 +64,14 @@ const KNOWN_CLI_DETAILS: {
   {
     test: 'WSL Windows interop is unavailable; EpsilonKit cannot launch the Windows CLI from WSL.',
     key: 'auto.lib.cli.detail.wslInteropUnavailable',
-    fallback: 'WSL Windows interop is unavailable; EpsilonKit cannot launch the Windows CLI from WSL.'
+    fallback:
+      'WSL Windows interop is unavailable; EpsilonKit cannot launch the Windows CLI from WSL.'
   },
   {
     test: 'The EpsilonKit launcher exists, but EpsilonKit could not check your Windows user PATH.',
     key: 'auto.lib.cli.detail.windowsPathCheckFailed',
-    fallback: 'The EpsilonKit launcher exists, but EpsilonKit could not check your Windows user PATH.'
+    fallback:
+      'The EpsilonKit launcher exists, but EpsilonKit could not check your Windows user PATH.'
   },
   {
     test: /WSL command timed out after (\d+)ms\.?/i,

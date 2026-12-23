@@ -77,7 +77,10 @@ export async function placeCursorOpeningRule(
   const cursorDir = join(cwd, '.cursor')
   const rulesDir = join(cursorDir, 'rules')
   const bytes = `---\ndescription: EpsilonKit's standing instructions for this chat\nalwaysApply: true\n---\n${text}\n`
-  const path = join(rulesDir, `epsilonkit-standing-instructions-${bytesHash(bytes)}-${randomUUID()}.mdc`)
+  const path = join(
+    rulesDir,
+    `epsilonkit-standing-instructions-${bytesHash(bytes)}-${randomUUID()}.mdc`
+  )
   const made: string[] = []
   try {
     if (!(await exists(cursorDir))) {

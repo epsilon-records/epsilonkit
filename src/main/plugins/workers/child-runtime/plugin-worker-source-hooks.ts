@@ -6,7 +6,10 @@ import { fileURLToPath } from 'node:url'
 import { isPluginWorkerSourcePath } from '../../../../shared/plugins/frames/plugin-frame-source-modules'
 import { pluginModuleCandidatePaths } from '../../source-loading/plugin-module-candidate-paths'
 import { transformPluginSource } from '../../source-loading/plugin-source-sucrase-transform'
-import { isEpsilonKitSpecifier, pluginWorkerEpsilonKitImportMessage } from './plugin-worker-epsilonkit-import'
+import {
+  isEpsilonKitSpecifier,
+  pluginWorkerEpsilonKitImportMessage
+} from './plugin-worker-epsilonkit-import'
 
 // Plain-Node entry code: runs in the plugin host process, so no Electron imports.
 

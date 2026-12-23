@@ -48,7 +48,8 @@ function resolveAgyStoreContext(
     geminiDir,
     canonicalAppDataDir: antigravityCanonicalAppDataDir(geminiDir, isEpsilonKitOwnedHome),
     isGoogleLogin: !antigravityChatAuth || savedChatAuthUsesAgyLogin(antigravityChatAuth),
-    clearOverrideAuthState: !isEpsilonKitOwnedHome && !savedChatAuthOverridesAgyHost(antigravityChatAuth)
+    clearOverrideAuthState:
+      !isEpsilonKitOwnedHome && !savedChatAuthOverridesAgyHost(antigravityChatAuth)
   }
 }
 

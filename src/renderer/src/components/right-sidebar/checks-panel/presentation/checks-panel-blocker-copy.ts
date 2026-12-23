@@ -80,7 +80,8 @@ const SAFETY_COPY: Record<
     },
     body: {
       key: 'auto.components.right.sidebar.checks.panel.review.unsupported.body',
-      fallback: 'This repository provider does not support creating a {{reviewLabel}} from EpsilonKit.'
+      fallback:
+        'This repository provider does not support creating a {{reviewLabel}} from EpsilonKit.'
     }
   }
 }

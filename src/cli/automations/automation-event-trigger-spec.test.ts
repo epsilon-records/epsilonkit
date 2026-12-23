@@ -342,7 +342,9 @@ describe('--on trigger specs', () => {
     expect(older).toContain(
       "This computer isn't signed in to EpsilonKit Cloud, and Slack, GitHub, Linear and webhook events reach Scout through EpsilonKit Cloud"
     )
-    expect(older).toContain('On a server with no EpsilonKit window, `eki auth login` on it signs it in.')
+    expect(older).toContain(
+      'On a server with no EpsilonKit window, `eki auth login` on it signs it in.'
+    )
     const server = formatAutomationTriggerOptions(undefined, {
       name: 'Scout',
       cloudSignedOut: true,

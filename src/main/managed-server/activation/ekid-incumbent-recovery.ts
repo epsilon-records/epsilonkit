@@ -5,10 +5,7 @@ import type { ServeReadiness } from '../../server/serve-readiness'
 import { RELAY_REMOTE_DIR } from '../install/remote-install-root'
 import { EKID_STATE_SNAPSHOT_DIR, type EkidActivationRecord } from './ekid-activation-record'
 import type { EkidSnapshotVerdict } from './ekid-activation-transaction'
-import type {
-  EkidCandidateProcess,
-  EkidCandidateStop
-} from './ekid-foreground-candidate-process'
+import type { EkidCandidateProcess, EkidCandidateStop } from './ekid-foreground-candidate-process'
 import {
   clearEkidStateSnapshotMembersCommand,
   compareEkidStateSnapshotCommand,

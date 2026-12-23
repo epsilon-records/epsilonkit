@@ -95,9 +95,7 @@ export async function abortStagedEkidMigrationCatalogByReferenceDurably(args: {
 }
 
 export function getEkidMigrationCatalogState(args: {
-  store: Partial<
-    Pick<Store, 'getEkidMigrationCatalogState' | 'installEkidMigrationReceivedBlobs'>
-  >
+  store: Partial<Pick<Store, 'getEkidMigrationCatalogState' | 'installEkidMigrationReceivedBlobs'>>
   manifest: EkidMigrationManifest
   worktreeHasLiveShells?: WorktreeHasLiveShells
 }): EkidMigrationCatalogState {

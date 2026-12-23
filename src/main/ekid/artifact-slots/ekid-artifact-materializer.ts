@@ -196,9 +196,7 @@ function templateMobileWebAssets(manifest: EkidTemplateManifest): string[] {
     (filename) => filename.startsWith(prefix) && filename !== EKID_MOBILE_WEB_MANIFEST
   )
   // Asset names become slot copy destinations; reject paths that escape.
-  const unsafe = assets.find(
-    (filename) => !isEkidMobileWebAssetPath(filename.slice(prefix.length))
-  )
+  const unsafe = assets.find((filename) => !isEkidMobileWebAssetPath(filename.slice(prefix.length)))
   if (unsafe) {
     throw new Error(`Packaged ekid template names an unsafe page asset: ${unsafe}`)
   }
@@ -219,8 +217,7 @@ async function verifyTemplateMarkers(
   const resolvedTarget = resolveManifestTarget(manifest, target)
   const targetDir = join(templateDir, EKID_TEMPLATE_TARGETS_DIR, resolvedTarget)
   if (
-    (await readFile(join(targetDir, EKID_SERVER_TARGET_FILENAME), 'utf8')).trim() !==
-    resolvedTarget
+    (await readFile(join(targetDir, EKID_SERVER_TARGET_FILENAME), 'utf8')).trim() !== resolvedTarget
   ) {
     throw new Error(`Packaged ekid template target identity does not match ${resolvedTarget}`)
   }

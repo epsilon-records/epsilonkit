@@ -9,7 +9,11 @@ import {
   findRoleIndex,
   killTextEdit
 } from './computer-driver'
-import { ensureEpsilonKitRuntimeLaunched, parseJsonOutput, runEpsilonKitCli } from './computer-cli-driver'
+import {
+  ensureEpsilonKitRuntimeLaunched,
+  parseJsonOutput,
+  runEpsilonKitCli
+} from './computer-cli-driver'
 import {
   clickCapturedTextEditOpenDialog,
   doubleClickTextEditWord

@@ -84,7 +84,8 @@ it('reaches old-history retirement at serving on empty profiles through both hos
   vi.spyOn(console, 'warn').mockImplementation(() => {})
   const runtime = {
     recordStoreLocation: () => startupOpen.localAgentSessionRecordStoreLocation([], () => []),
-    openAgentSessionRecordStore: EpsilonKitRuntimeWithGetWorktreePs.prototype.openAgentSessionRecordStore,
+    openAgentSessionRecordStore:
+      EpsilonKitRuntimeWithGetWorktreePs.prototype.openAgentSessionRecordStore,
     startPullRequestWatches: () => {},
     bots: { enabled: () => false, list: () => [] },
     listOrchestrationWorkerServers: async () => [],

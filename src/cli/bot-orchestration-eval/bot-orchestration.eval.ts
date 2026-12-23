@@ -117,7 +117,9 @@ it('hands code work to workers and reports back', { timeout: 4 * 60 * 60 * 1000 
   const scenarios = chosen.filter((scenario) => !scenario.pending)
   // Without it the eki project has no files: a bot can't dig in, or read before handing off.
   if (!process.env.ORCA_BOT_EVAL_ORCA_CHECKOUT) {
-    throw new Error('Set ORCA_BOT_EVAL_ORCA_CHECKOUT to a clean epsilonkit checkout the bots may read.')
+    throw new Error(
+      'Set ORCA_BOT_EVAL_ORCA_CHECKOUT to a clean epsilonkit checkout the bots may read.'
+    )
   }
   const version = await agentVersion(agent)
   const standIn = await prepareStandIn()

@@ -5,7 +5,11 @@ import type {
   ComputerSnapshotResult
 } from '../../../../src/shared/computer/computer-use-runtime-types'
 import { ensureGeditLaunched, findRoleIndex, killGedit, openGeditWindow } from './computer-driver'
-import { ensureEpsilonKitRuntimeLaunched, parseJsonOutput, runEpsilonKitCli } from './computer-cli-driver'
+import {
+  ensureEpsilonKitRuntimeLaunched,
+  parseJsonOutput,
+  runEpsilonKitCli
+} from './computer-cli-driver'
 
 const isLinux = process.platform === 'linux'
 const e2eOptIn = process.env.ORCA_COMPUTER_E2E === '1'

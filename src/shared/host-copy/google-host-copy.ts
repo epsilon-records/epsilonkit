@@ -9,7 +9,8 @@ export const GOOGLE_HOST_COPY = {
   googleSignInRefused: 'Google didn’t finish the sign-in. Start again in EpsilonKit.',
   googleSignInNoAccount: 'Google didn’t say which account signed in. Try again.',
   googleSignInNoRefreshToken: 'Google didn’t return a lasting sign-in. Try again.',
-  googleSignInSaveFailed: 'EpsilonKit couldn’t save the Google account on this computer. Try again.',
+  googleSignInSaveFailed:
+    'EpsilonKit couldn’t save the Google account on this computer. Try again.',
   googleSignInExpired: 'The Google sign-in expired. Start again in EpsilonKit.',
   googleSignInCancelled: 'The Google sign-in was cancelled.',
   googleSignInPortUnavailable: "EpsilonKit couldn't open a local port for Google to return to.",

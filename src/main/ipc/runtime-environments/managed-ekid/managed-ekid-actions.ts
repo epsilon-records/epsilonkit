@@ -41,9 +41,7 @@ export type ManagedEkidActionOptions = {
   store: RemovedServerStore
 }
 
-export function createManagedEkidActions(
-  options: ManagedEkidActionOptions
-): ManagedServerActions {
+export function createManagedEkidActions(options: ManagedEkidActionOptions): ManagedServerActions {
   const userDataPath = options.getUserDataPath
   const unlinkPolicy = {
     isActiveEnvironment: (environmentId: string) =>

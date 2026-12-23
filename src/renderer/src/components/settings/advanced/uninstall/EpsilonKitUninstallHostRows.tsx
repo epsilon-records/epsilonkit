@@ -12,7 +12,12 @@ import { HostListOverflowNote } from '../../../host-picker/HostListOverflowNote'
 import { SETTINGS_GROUP_SCROLL_ROW_LIMIT } from '../../section-layout/SettingsGroup'
 import { isEpsilonKitUninstallProblem } from './epsilonkit-uninstall-plan-state'
 import { getEpsilonKitUninstallSlotKind } from './EpsilonKitUninstallStatus'
-import { PATH_CLASS, SUB_ROW_CLASS, SubRowSlot, type RowsModel } from './EpsilonKitUninstallRowLayout'
+import {
+  PATH_CLASS,
+  SUB_ROW_CLASS,
+  SubRowSlot,
+  type RowsModel
+} from './EpsilonKitUninstallRowLayout'
 import { epsilonkitUninstallRetryKey } from './use-epsilonkit-uninstall'
 
 /** Sub-rows of the hooks row: on a host, uninstall only turns that host's agent hooks off. */
@@ -30,7 +35,9 @@ export function EpsilonKitUninstallHostSubRows({
   const problemIds = useMemo(
     () =>
       new Set(
-        hosts.filter((entry) => isEpsilonKitUninstallProblem(entry.state)).map((entry) => entry.hostId)
+        hosts
+          .filter((entry) => isEpsilonKitUninstallProblem(entry.state))
+          .map((entry) => entry.hostId)
       ),
     [hosts]
   )

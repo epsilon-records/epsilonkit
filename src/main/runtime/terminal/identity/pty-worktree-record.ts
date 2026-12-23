@@ -259,8 +259,9 @@ export abstract class EpsilonKitRuntimeWithRecordPtyWorktree extends RuntimeWork
 
   /** Moves agent status keyed by a re-homed terminal's exported pane key to the pane it is in. */
   protected followExportedPaneKeys(): void {
-    let paneOf: ReturnType<EpsilonKitRuntimeWithRecordPtyWorktree['captureTerminalPaneReader']> | null =
-      null
+    let paneOf: ReturnType<
+      EpsilonKitRuntimeWithRecordPtyWorktree['captureTerminalPaneReader']
+    > | null = null
     followExportedPaneKeys(this.ptysById.values(), (pty) => {
       paneOf ??= this.captureTerminalPaneReader()
       return paneOf(pty).paneKey

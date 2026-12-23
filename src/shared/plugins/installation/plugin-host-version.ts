@@ -53,7 +53,9 @@ export const PLUGIN_SCHEMA_NEWEST_SINCE = [
   PLUGIN_HOST_API_1_9_SINCE,
   PLUGIN_HOST_API_1_10_SINCE,
   PLUGIN_MCP_SERVERS_SINCE
-].reduce((newest, version) => (satisfiesEpsilonKitEngineRange(version, `>=${newest}`) ? version : newest))
+].reduce((newest, version) =>
+  satisfiesEpsilonKitEngineRange(version, `>=${newest}`) ? version : newest
+)
 
 /**
  * The version plugins are gated against. Why not the app version alone: development and local

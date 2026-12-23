@@ -184,7 +184,9 @@ export async function setRendererUiLanguage(language: UiLanguage): Promise<void>
 /** Active UI language as a BCP-47 tag: plugin pack resources map to the pack’s declared tag. */
 export function getUiLanguageTag(): string {
   const active = i18n.language
-  const pack = epsilonkitI18n.getPluginLanguagePacks().find((entry) => entry.resourceLanguage === active)
+  const pack = epsilonkitI18n
+    .getPluginLanguagePacks()
+    .find((entry) => entry.resourceLanguage === active)
   return pack?.locale ?? active
 }
 

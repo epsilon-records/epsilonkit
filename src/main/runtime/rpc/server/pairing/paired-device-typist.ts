@@ -8,7 +8,10 @@ export function pairedDeviceTypistOf(
   deviceId: string,
   getDevice: (deviceId: string) => DeviceEntry | null,
   connectionClaim: DeviceEpsilonKitAccount | null,
-  claimOfInstance: (ownerDeviceId: string, clientInstanceId: string) => DeviceEpsilonKitAccount | null
+  claimOfInstance: (
+    ownerDeviceId: string,
+    clientInstanceId: string
+  ) => DeviceEpsilonKitAccount | null
 ): PairedDeviceTypist | null {
   const device = getDevice(deviceId)
   if (!device) {
@@ -38,7 +41,10 @@ export function pairedDeviceTypistOf(
 // Pairing names desktops "Runtime <date>" or "CLI <date>", which say nothing about the computer.
 const DATED_PAIRING_NAME = /^(Runtime|CLI) \d/
 
-function withComputer(account: DeviceEpsilonKitAccount, device: DeviceEntry): DeviceEpsilonKitAccount {
+function withComputer(
+  account: DeviceEpsilonKitAccount,
+  device: DeviceEntry
+): DeviceEpsilonKitAccount {
   const computer =
     account.computer || (DATED_PAIRING_NAME.test(device.name) ? undefined : device.name)
   return { id: account.id, name: account.name, ...(computer ? { computer } : {}) }

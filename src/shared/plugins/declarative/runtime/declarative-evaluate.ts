@@ -12,7 +12,10 @@ export type EpsilonKitWireNode = {
   children: (EpsilonKitWireNode | string)[]
 }
 export type EpsilonKitCallback = (...args: unknown[]) => unknown
-export type EpsilonKitEvaluation = { tree: EpsilonKitWireNode | null; callbacks: Map<string, EpsilonKitCallback> }
+export type EpsilonKitEvaluation = {
+  tree: EpsilonKitWireNode | null
+  callbacks: Map<string, EpsilonKitCallback>
+}
 
 // Why: a clean error beats a guest stack overflow from a self-rendering component.
 const MAX_EVALUATION_DEPTH = 512

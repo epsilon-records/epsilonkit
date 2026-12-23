@@ -24,7 +24,10 @@ const getFeatureTipCopyById = createLocalizedCatalog(
       ctaLabel: translate('featureTips.sessionSearch.cta', 'Enable session search')
     },
     'eki-cli': {
-      title: translate('featureTips.epsilonkitCli.title', 'Let agents drive EpsilonKit with the EpsilonKit CLI'),
+      title: translate(
+        'featureTips.epsilonkitCli.title',
+        'Let agents drive EpsilonKit with the EpsilonKit CLI'
+      ),
       description: translate(
         'featureTips.epsilonkitCli.description',
         'Enable agents to coordinate child worktrees and communicate between worktrees.'

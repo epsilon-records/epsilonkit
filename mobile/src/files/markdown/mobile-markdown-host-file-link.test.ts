@@ -442,12 +442,16 @@ describe('Mobile Markdown host file link resolution', () => {
 describe('Mobile rich markdown editor link classification security boundary', () => {
   it('routes file:// and host paths to file opener, web links externally, and blocks unsafe schemes', () => {
     expect(
-      classifyRichMarkdownEditorLink('file:///home/user/epsilonkit/workspaces/repo-a/docs/README.md#L10')
+      classifyRichMarkdownEditorLink(
+        'file:///home/user/epsilonkit/workspaces/repo-a/docs/README.md#L10'
+      )
     ).toEqual({
       kind: 'file',
       pathText: 'file:///home/user/epsilonkit/workspaces/repo-a/docs/README.md#L10'
     })
-    expect(classifyRichMarkdownEditorLink('/home/user/epsilonkit/workspaces/repo-a/README.md')).toEqual({
+    expect(
+      classifyRichMarkdownEditorLink('/home/user/epsilonkit/workspaces/repo-a/README.md')
+    ).toEqual({
       kind: 'file',
       pathText: '/home/user/epsilonkit/workspaces/repo-a/README.md'
     })

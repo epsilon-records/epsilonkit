@@ -433,21 +433,34 @@ describe('Antigravity TUI readiness (issue #54349)', () => {
       evaluateAgentStateRules('antigravity', { readScreenLines: () => lines })
 
     // 1 to 3 custom status rows below `? for shortcuts`, including xhigh effort, narrow bare hint, and decorative dividers.
-    expect(rule(['⣷ build saved', RULE, modePrompt, RULE, hint, '📁 epsilonkit · main'])).toMatchObject({
+    expect(
+      rule(['⣷ build saved', RULE, modePrompt, RULE, hint, '📁 epsilonkit · main'])
+    ).toMatchObject({
       state: 'idle',
       ruleId: 'composer_ready'
     })
     expect(
       rule([RULE, '>', RULE, xhighHint, '📁 epsilonkit · main', '────────────', '42% context'])
     ).toMatchObject({ state: 'idle', ruleId: 'composer_ready' })
-    expect(rule([RULE, modePrompt, RULE, '? for shortcuts', '📁 epsilonkit · main'])).toMatchObject({
-      state: 'idle',
-      ruleId: 'composer_ready'
-    })
+    expect(rule([RULE, modePrompt, RULE, '? for shortcuts', '📁 epsilonkit · main'])).toMatchObject(
+      {
+        state: 'idle',
+        ruleId: 'composer_ready'
+      }
+    )
 
     // 1 to 6 running background tasks with 1 to 3 stacked custom rows.
     expect(
-      rule([RULE, '>', RULE, ...tasks.slice(0, 6), RULE, bgHint, '📁 epsilonkit · main', '42% context'])
+      rule([
+        RULE,
+        '>',
+        RULE,
+        ...tasks.slice(0, 6),
+        RULE,
+        bgHint,
+        '📁 epsilonkit · main',
+        '42% context'
+      ])
     ).toMatchObject({ state: 'idle', ruleId: 'composer_ready_background_tasks' })
 
     // Stacked statusLine still blocks on announcement banners, busy turns, drafts (including xhigh/max), 4+ rows, 7 tasks, and superseded footers.
@@ -478,7 +491,9 @@ describe('Antigravity TUI readiness (issue #54349)', () => {
         )
       )
     ).toEqual({ kind: 'blocked', reason: 'agent-startup-menu-prompt' })
-    expect(rule([RULE, '>', RULE, busyHint, '📁 epsilonkit · main'])).toMatchObject({ state: 'hold' })
+    expect(rule([RULE, '>', RULE, busyHint, '📁 epsilonkit · main'])).toMatchObject({
+      state: 'hold'
+    })
     expect(
       rule([RULE, '> dark mode: fix toggle', RULE, 'auto · Gemini 4 Neon · xhigh', '📁 epsilonkit'])
     ).toMatchObject({ state: 'hold' })

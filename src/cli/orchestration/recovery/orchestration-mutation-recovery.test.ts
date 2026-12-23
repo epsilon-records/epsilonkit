@@ -89,12 +89,27 @@ describe('orchestration mutation recovery', () => {
   it.each([
     [
       'split',
-      ['epsilonkit', 'orchestration', 'send', '--pairing-code', 'split-secret', '--subject', 'status'],
+      [
+        'epsilonkit',
+        'orchestration',
+        'send',
+        '--pairing-code',
+        'split-secret',
+        '--subject',
+        'status'
+      ],
       'split-secret'
     ],
     [
       'equals',
-      ['epsilonkit', 'orchestration', 'send', '--pairing-code=equals-secret', '--subject', 'status'],
+      [
+        'epsilonkit',
+        'orchestration',
+        'send',
+        '--pairing-code=equals-secret',
+        '--subject',
+        'status'
+      ],
       'equals-secret'
     ],
     [
@@ -150,7 +165,15 @@ describe('orchestration mutation recovery', () => {
         'This mail is still being delivered on devB; nothing more was applied.',
         {
           orchestrationRequestId: 'request_slow',
-          originalCommand: ['epsilonkit', 'orchestration', 'send', '--on', 'devB', '--subject', 'hi']
+          originalCommand: [
+            'epsilonkit',
+            'orchestration',
+            'send',
+            '--on',
+            'devB',
+            '--subject',
+            'hi'
+          ]
         }
       )
     )
@@ -231,7 +254,11 @@ describe('orchestration mutation recovery', () => {
       )
     ).toBe('eki orchestration worker-show --dispatch d1 --json')
     expect(
-      renderCommand(['C:\\EpsilonKit\\epsilonkit.cmd', '1e5', '-Dmaven.test=1', 'two words'], 'win32', {})
+      renderCommand(
+        ['C:\\EpsilonKit\\epsilonkit.cmd', '1e5', '-Dmaven.test=1', 'two words'],
+        'win32',
+        {}
+      )
     ).toBe("& 'C:\\EpsilonKit\\epsilonkit.cmd' '1e5' '-Dmaven.test=1' 'two words'")
   })
 })

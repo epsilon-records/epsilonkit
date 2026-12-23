@@ -67,7 +67,9 @@ export const telemetryOptedOutSchema = lazyZodSchema(() =>
   z.object({ via: optInViaSchema }).strict()
 )
 
-export const epsilonkitCliFeatureTipSourceSchema = lazyZodSchema(() => z.enum(['app_open', 'manual']))
+export const epsilonkitCliFeatureTipSourceSchema = lazyZodSchema(() =>
+  z.enum(['app_open', 'manual'])
+)
 export const epsilonkitCliFeatureTipShownSchema = lazyZodSchema(() =>
   z
     .object({

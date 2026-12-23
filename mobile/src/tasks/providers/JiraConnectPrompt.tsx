@@ -28,7 +28,10 @@ export function JiraConnectPrompt({
     return (
       <HostUpdateNotice
         variant="screen"
-        feature={t('components.jiraConnectPrompt.needsNewerEpsilonKit', 'Jira needs a newer version.')}
+        feature={t(
+          'components.jiraConnectPrompt.needsNewerEpsilonKit',
+          'Jira needs a newer version.'
+        )}
         recheck={
           disabled
             ? null

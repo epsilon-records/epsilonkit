@@ -56,7 +56,9 @@ export class CdpDebuggerChannel {
         string | undefined
       ]
       // Hide EpsilonKit-owned frame sessions that the client did not request.
-      if (isEpsilonKitFrameSessionTraffic(this.webContents, method, params, sessionId || undefined)) {
+      if (
+        isEpsilonKitFrameSessionTraffic(this.webContents, method, params, sessionId || undefined)
+      ) {
         return
       }
       const client = this.getClient()

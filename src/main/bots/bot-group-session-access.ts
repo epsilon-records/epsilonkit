@@ -12,7 +12,10 @@ export function botGroupSessionMembershipCurrent(
 }
 
 /** Any caller, a person or an agent, may operate a group member session while it is still a member. */
-export function assertBotGroupSessionAccess(runtime: EpsilonKitRuntimeService, sessionId: string): void {
+export function assertBotGroupSessionAccess(
+  runtime: EpsilonKitRuntimeService,
+  sessionId: string
+): void {
   if (!botGroupSessionMembershipCurrent(runtime, sessionId)) {
     throw new Error('This bot is no longer a member of the group.')
   }

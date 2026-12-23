@@ -248,8 +248,7 @@ export const ORCHESTRATION_COMMAND_SPECS: CommandSpec[] = [
     path: ['orchestration', 'reset'],
     destructive: true,
     summary: 'Reset one explicit orchestration state scope',
-    usage:
-      'eki orchestration reset (--all | --tasks | --messages) [--retry-request <id>] [--json]',
+    usage: 'eki orchestration reset (--all | --tasks | --messages) [--retry-request <id>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'all', 'tasks', 'messages', 'retry-request']
   }
 ]

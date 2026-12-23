@@ -280,12 +280,10 @@ export async function loadSupervisedEkidUpdate(options: {
   ) {
     return null
   }
-  const mod = await import('../updates/serve-ekid-update-controller.js').catch(
-    (error: unknown) => {
-      process.stderr.write(`[serve] remote update controller unavailable: ${String(error)}\n`)
-      return null
-    }
-  )
+  const mod = await import('../updates/serve-ekid-update-controller.js').catch((error: unknown) => {
+    process.stderr.write(`[serve] remote update controller unavailable: ${String(error)}\n`)
+    return null
+  })
   if (!mod) {
     return null
   }

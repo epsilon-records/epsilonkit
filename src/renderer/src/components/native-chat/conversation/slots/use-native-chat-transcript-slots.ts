@@ -65,7 +65,8 @@ export function useNativeChatTranscriptSlots(
   const epsilonkitStopView = useNativeChatEpsilonKitStopView()
   const transcriptUsageLimitTurn = nativeChatTranscriptUsageLimitTurnItemId(epsilonkitStopView)
   const hasStopView =
-    epsilonkitStopView.usageLimitCut !== undefined || epsilonkitStopView.currentTurnItemId !== undefined
+    epsilonkitStopView.usageLimitCut !== undefined ||
+    epsilonkitStopView.currentTurnItemId !== undefined
   const usageLimitCutTurnId = epsilonkitStopView.usageLimitCut?.turnItemId
   const {
     usageLimitTurnItemId,

@@ -30,7 +30,10 @@ const SCOPE_OPTIONS: { value: ClaudeUsageScope; label: string }[] = [
   {
     value: 'epsilonkit',
     get label() {
-      return translate('auto.components.stats.ClaudeUsagePane.4f8368c272', 'EpsilonKit worktrees only')
+      return translate(
+        'auto.components.stats.ClaudeUsagePane.4f8368c272',
+        'EpsilonKit worktrees only'
+      )
     }
   },
   {

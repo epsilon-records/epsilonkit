@@ -41,7 +41,8 @@ export function agentMessageActivitySender(
   if (!sender) {
     return undefined
   }
-  const session = sender.party.epsilonkitSessionId ?? parseEpsilonKitSessionAddress(sender.party.address)
+  const session =
+    sender.party.epsilonkitSessionId ?? parseEpsilonKitSessionAddress(sender.party.address)
   const address = session
     ? `epsilonkit_session_id:${session}`
     : dispatchId

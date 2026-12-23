@@ -360,7 +360,9 @@ function useSecondClock(active: boolean): number {
 
 /** The chat's address its workers report to, when it can coordinate: an EpsilonKit session on its host. */
 export function nativeChatWorkerApprovalParty(pane: { sessionId: string }): string | null {
-  return isEpsilonKitSessionId(pane.sessionId) ? formatEpsilonKitSessionAddress(pane.sessionId) : null
+  return isEpsilonKitSessionId(pane.sessionId)
+    ? formatEpsilonKitSessionAddress(pane.sessionId)
+    : null
 }
 
 /** A coordinator chat's closed worker prompts, each in its transcript at the time the worker

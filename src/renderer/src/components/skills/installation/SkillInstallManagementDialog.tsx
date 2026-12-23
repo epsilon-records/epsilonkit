@@ -316,7 +316,10 @@ export function SkillInstallManagementDialog({
     } catch (cause) {
       console.warn('[skills] managed removal failed:', cause)
       setError(
-        t('auto.components.skills.install.removeFailed', 'EpsilonKit could not safely remove this skill.')
+        t(
+          'auto.components.skills.install.removeFailed',
+          'EpsilonKit could not safely remove this skill.'
+        )
       )
     } finally {
       setBusy(false)

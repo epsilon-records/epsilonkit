@@ -131,7 +131,8 @@ export function useModalReturnFocus(
       : null
     // Capture from onOpenAutoFocus before Radix changes focus, preserving address-bar/editor/simulator identity.
     const browserTarget =
-      tabType === 'browser' && activeElement?.closest('[data-epsilonkit-browser-address-bar="true"]')
+      tabType === 'browser' &&
+      activeElement?.closest('[data-epsilonkit-browser-address-bar="true"]')
         ? 'address-bar'
         : 'webview'
     capturedElementRef.current = isRestorableFocusedElement(activeElement) ? activeElement : null

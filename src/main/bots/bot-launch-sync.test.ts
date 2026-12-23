@@ -171,7 +171,10 @@ describe('bot launch settings apply on the next turn', () => {
       db.createDispatchContext({
         taskId: db.createTask({ runId: 'run_legacy_local', spec: 'worker' }).id,
         assigneeHandle: formatEpsilonKitSessionAddress(workerId),
-        creator: { kind: 'session', epsilonkitSessionId: testEpsilonKitSessionId('bot-home-creator') },
+        creator: {
+          kind: 'session',
+          epsilonkitSessionId: testEpsilonKitSessionId('bot-home-creator')
+        },
         maxDepth: Number.MAX_SAFE_INTEGER
       })
       const listSpy = vi.spyOn(cur.store, 'listRecords')
@@ -445,7 +448,11 @@ describe('bot launch settings apply on the next turn', () => {
       await cur.settleAccepted(cur.dispatch.mock.calls[n]![0].clientMessageId, id)
     }
     const mail = (text: string, n: number) => {
-      const party = { address: `epsilonkit_session_id:w-${n}`, terminalHandle: null, epsilonkitSessionId: null }
+      const party = {
+        address: `epsilonkit_session_id:w-${n}`,
+        terminalHandle: null,
+        epsilonkitSessionId: null
+      }
       const o = { message: 'mail-notice' as const, mailbox: sid, dispatchId: null, messages: [] }
       const senders = [{ name: `w-${n}`, party }]
       const from = { kind: 'agent' as const, senders, orchestration: o }

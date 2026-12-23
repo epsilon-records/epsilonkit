@@ -2,7 +2,10 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { callRuntimeRpc } from '@/runtime/rpc/calls/runtime-rpc-call'
-import { refreshBotHostEpsilonKitAccount, useBotHostEpsilonKitAccount } from '@/lib/bot-host-epsilonkit-account'
+import {
+  refreshBotHostEpsilonKitAccount,
+  useBotHostEpsilonKitAccount
+} from '@/lib/bot-host-epsilonkit-account'
 import { translate } from '@/i18n/i18n'
 import { encodePairingQrDataUrl } from '@/lib/remote-pairing/pairing-qr-data-url'
 import { useMobilePairingDevicePolling } from '../../../mobile/pairing/mobile-pairing-device-polling'

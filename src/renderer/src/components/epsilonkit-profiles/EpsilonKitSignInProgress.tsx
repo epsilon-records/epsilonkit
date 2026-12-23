@@ -26,8 +26,9 @@ export function EpsilonKitSignInButton({
 }): React.JSX.Element {
   const t = useTranslate()
   const connect = appStoreActions.connectCurrentEpsilonKitProfile
-  const signingIn = useAppStoreKey('epsilonkitProfileSignInProgress', (epsilonkitProfileSignInProgress) =>
-    Boolean(epsilonkitProfileSignInProgress)
+  const signingIn = useAppStoreKey(
+    'epsilonkitProfileSignInProgress',
+    (epsilonkitProfileSignInProgress) => Boolean(epsilonkitProfileSignInProgress)
   )
   const mountedRef = useMountedRef()
   return (
@@ -79,7 +80,10 @@ export function EpsilonKitSignInWaitNotice({
       )}
     >
       <span className="pr-2">
-        {t('auto.components.EpsilonKitSignInProgress.waiting', 'Waiting for sign-in in your browser')}
+        {t(
+          'auto.components.EpsilonKitSignInProgress.waiting',
+          'Waiting for sign-in in your browser'
+        )}
       </span>
       <span aria-hidden>·</span>
       <CopyTextButton

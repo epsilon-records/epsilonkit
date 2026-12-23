@@ -261,7 +261,11 @@ describe('removePluginHookFiles', () => {
       const profileBashPi = join(homeDir, 'bash-profile-pi')
       const dotProfileBashPi = join(homeDir, 'dot-profile-pi')
       const profileBashFile = seedPiExtension(profileBashPi, 'epsilonkit-agent-status.ts', true)
-      const dotProfileBashFile = seedPiExtension(dotProfileBashPi, 'epsilonkit-agent-status.ts', true)
+      const dotProfileBashFile = seedPiExtension(
+        dotProfileBashPi,
+        'epsilonkit-agent-status.ts',
+        true
+      )
       const dotOmpFile = seedPiExtension(join(homeDir, 'agent'), 'epsilonkit-agent-status.ts', true)
       writeFileSync(
         join(homeDir, '.bash_profile'),
@@ -337,7 +341,13 @@ describe('removePluginHookFiles', () => {
 
       // Symlinked OpenCode config dir: tui.json registered under the alias href is still unregistered.
       const realXdg = join(root, 'dotfiles-config')
-      const realTui = join(realXdg, 'opencode', 'plugins', 'epsilonkit-opencode-status-tui', 'tui.js')
+      const realTui = join(
+        realXdg,
+        'opencode',
+        'plugins',
+        'epsilonkit-opencode-status-tui',
+        'tui.js'
+      )
       mkdirSync(join(realXdg, 'opencode', 'plugins', 'epsilonkit-opencode-status-tui'), {
         recursive: true
       })
@@ -354,7 +364,14 @@ describe('removePluginHookFiles', () => {
         {
           agent: 'opencode',
           paths: [
-            join(homeDir, '.config', 'opencode', 'plugins', 'epsilonkit-opencode-status-tui', 'tui.js')
+            join(
+              homeDir,
+              '.config',
+              'opencode',
+              'plugins',
+              'epsilonkit-opencode-status-tui',
+              'tui.js'
+            )
           ],
           error: null
         }
@@ -367,10 +384,16 @@ describe('removePluginHookFiles', () => {
     const root = mkdtempSync(join(tmpdir(), 'epsilonkit-invalid-env-hook-files-'))
     dirs.push(root)
     const homeDir = join(root, 'home')
-    const defaultPiFile = seedPiExtension(join(homeDir, '.pi', 'agent'), 'epsilonkit-agent-status.ts')
+    const defaultPiFile = seedPiExtension(
+      join(homeDir, '.pi', 'agent'),
+      'epsilonkit-agent-status.ts'
+    )
     const relativeTargetDir = join(root, 'relative-pi-target')
     const relativeTargetFile = seedPiExtension(relativeTargetDir, 'epsilonkit-agent-status.ts')
-    const escapedFile = seedPiExtension(join(root, 'outside', 'agent'), 'epsilonkit-agent-status.ts')
+    const escapedFile = seedPiExtension(
+      join(root, 'outside', 'agent'),
+      'epsilonkit-agent-status.ts'
+    )
     const relativeOverride = relative(process.cwd(), relativeTargetDir)
     const env = {
       // Cross-drive Windows runners (D: cwd vs C: tmpdir) return an absolute path from relative().

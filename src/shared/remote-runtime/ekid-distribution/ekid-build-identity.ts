@@ -41,9 +41,7 @@ export function hashEkidLauncher(entryPath: string): string {
     entryName === EKID_STANDALONE_POSIX_EXECUTABLE ||
     entryName === EKID_STANDALONE_WINDOWS_EXECUTABLE
   const launcher =
-    entryName === EKID_SERVER_ENTRY_FILENAME
-      ? join(dirname(entry), EKID_LAUNCHER_FILENAME)
-      : entry
+    entryName === EKID_SERVER_ENTRY_FILENAME ? join(dirname(entry), EKID_LAUNCHER_FILENAME) : entry
   const hashFile = join(dirname(entry), EKID_BUILD_HASH_FILENAME)
   const filesToRead = isStandalone ? [hashFile, launcher] : [launcher]
   for (const file of filesToRead) {

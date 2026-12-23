@@ -1,8 +1,5 @@
 /** One in-memory connection per distro: C4 launch, C5 stdio bridge and loopback-rewritten pairing. Rebind when ekid moves ports; C7 persists onChange results. */
-import type {
-  WslEkidConnection,
-  WslEkidConnectionDependencies
-} from './wsl-ekid-connection-types'
+import type { WslEkidConnection, WslEkidConnectionDependencies } from './wsl-ekid-connection-types'
 import {
   assertWslDistroMayStart,
   isQuietConnectFailure,
@@ -15,10 +12,7 @@ import type { WslHostUpdateIntent } from '../../../shared/remote-runtime/wsl-hos
 import { parsePairingCode } from '../../../shared/remote-runtime/pairing/pairing'
 import type { PairingOffer } from '../../../shared/remote-runtime/pairing/mobile-relay-pairing-offer'
 import type { StartedPortForward } from '../../ssh/port-forwarding/ssh-port-forward-provider'
-import {
-  wslAddProgressReporter,
-  type WslEkidConnectionStatus
-} from './wsl-ekid-connection-status'
+import { wslAddProgressReporter, type WslEkidConnectionStatus } from './wsl-ekid-connection-status'
 import { wslDistroHolderKey } from '../discovery/wsl-distro-holder-record'
 import { defaultWslEkidEnvironmentId, deployAndLaunchWslEkid } from './wsl-ekid-deploy'
 import type { WslEkidLaunch } from './wsl-ekid-launch-contract'

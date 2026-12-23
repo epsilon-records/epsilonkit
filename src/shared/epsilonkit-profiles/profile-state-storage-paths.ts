@@ -10,6 +10,9 @@ export function getEpsilonKitProfileDataFile(profileId: string, userDataPath: st
   return join(userDataPath, 'profiles', profileId, 'epsilonkit-data.json')
 }
 
-export function getEpsilonKitProfileStateDatabaseFile(profileId: string, userDataPath: string): string {
+export function getEpsilonKitProfileStateDatabaseFile(
+  profileId: string,
+  userDataPath: string
+): string {
   return profileStateDatabaseFile(join(userDataPath, 'profiles', profileId))
 }

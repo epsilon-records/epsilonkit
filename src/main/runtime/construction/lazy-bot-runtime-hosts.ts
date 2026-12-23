@@ -27,7 +27,10 @@ export function botHostInstaller(runtime: EpsilonKitRuntimeService) {
 }
 
 /** The database can open during construction, so check ownership when the scheduled work runs. */
-export function restoreBotGroups(runtime: EpsilonKitRuntimeService, isCurrent: () => boolean): void {
+export function restoreBotGroups(
+  runtime: EpsilonKitRuntimeService,
+  isCurrent: () => boolean
+): void {
   whenBotSubsystemsLoaded((bots) => bots.startBotGroupsSoon(runtime, isCurrent))
 }
 

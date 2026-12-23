@@ -263,7 +263,11 @@ export type GitHubPrStartPoint = {
   maintainerCanModify?: boolean
 }
 
-export type WorktreeOwnership = 'epsilonkit-managed' | 'external' | 'unknown-legacy' | 'agent-scratch'
+export type WorktreeOwnership =
+  | 'epsilonkit-managed'
+  | 'external'
+  | 'unknown-legacy'
+  | 'agent-scratch'
 
 export type DetectedWorktreeListSource = 'git' | 'metadata-fallback' | 'session-fallback'
 

@@ -242,9 +242,9 @@ describe('orchestration.check audience isolation on bound external conversations
     expect(db.getMessageById(connectorMsg.id)?.read).toBe(1)
     expect(db.getMessageById(epsilonkitMsg.id)?.read).toBe(0)
     expect(withdrawn.map((w) => w.operationId)).toEqual(['op-card-connector'])
-    expect(db.getStructuredMailSends(mailbox).some((row) => row.message_id === epsilonkitMsg.id)).toBe(
-      true
-    )
+    expect(
+      db.getStructuredMailSends(mailbox).some((row) => row.message_id === epsilonkitMsg.id)
+    ).toBe(true)
 
     const second = await callCheck({ run: run.id, terminal: SESSION_HANDLE }, ctx)
     expect(second.count).toBe(0)

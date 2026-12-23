@@ -59,7 +59,9 @@ export function runEkidNativePreflightVerdict(
       reason: 'load_failed',
       detail: 'rust_pty_host_unavailable'
     })
-    fail('ekid: rust_pty_host_unavailable — bundled epsilonkit-terminal-host failed its readiness probe')
+    fail(
+      'ekid: rust_pty_host_unavailable — bundled epsilonkit-terminal-host failed its readiness probe'
+    )
     exit(EKID_EXIT_CONFIGURATION)
     return 'blocked'
   }

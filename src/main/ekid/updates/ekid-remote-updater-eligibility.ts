@@ -102,8 +102,7 @@ export async function classifyStandaloneEkidInstall(
   const real = (path: string): Promise<string> => realpath(path).catch(() => path)
   // The package's serve unpacks its server to <data>/ekid-artifacts/<target>/<build>.
   if (
-    (await real(dirname(parentDir))) ===
-    (await real(resolve(join(userDataPath, 'ekid-artifacts'))))
+    (await real(dirname(parentDir))) === (await real(resolve(join(userDataPath, 'ekid-artifacts'))))
   ) {
     return (await stat(join(installRoot, EKID_STANDALONE_POSIX_EXECUTABLE)).catch(() => null))
       ? 'standalone-bun'

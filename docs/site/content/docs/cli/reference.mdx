@@ -12,10 +12,11 @@ The `eki` CLI talks to a running EpsilonKit runtime. Use it when a shell script 
 Register the CLI under [Settings → General → EpsilonKit CLI](/docs/settings), then check that it can reach EpsilonKit.
 
 <Callout title="On Linux the command is epsilonkit-ide">
-  GNOME EpsilonKit — the screen reader that ships with most GNOME desktops — already owns `/usr/bin/eki`,
-  so EpsilonKit's Linux CLI installs as `epsilonkit-ide`. Do not check for it with `command -v epsilonkit`: that
-  succeeds on a GNOME desktop and resolves to the screen reader, not to EpsilonKit. This page writes
-  `eki` throughout — read it as `epsilonkit-ide` on Linux. See [Install → Linux](/docs/install#linux).
+  GNOME EpsilonKit — the screen reader that ships with most GNOME desktops — already owns
+  `/usr/bin/eki`, so EpsilonKit's Linux CLI installs as `epsilonkit-ide`. Do not check for it with
+  `command -v epsilonkit`: that succeeds on a GNOME desktop and resolves to the screen reader, not
+  to EpsilonKit. This page writes `eki` throughout — read it as `epsilonkit-ide` on Linux. See
+  [Install → Linux](/docs/install#linux).
 </Callout>
 
 On macOS and Windows:
@@ -260,9 +261,9 @@ close returns a failing `unverifiable` result rather than claiming the processes
 
 <Callout title="Terminal handles">
   `eki terminal create --json` returns the handle in `result.terminal.handle`. Pass that value to
-  `--terminal` on the same host. The handle belongs to that EpsilonKit runtime. If EpsilonKit restarts or
-  reports a stale handle, run `eki terminal list --json` on that host. Check that the terminal is
-  still there before using its current handle.
+  `--terminal` on the same host. The handle belongs to that EpsilonKit runtime. If EpsilonKit
+  restarts or reports a stale handle, run `eki terminal list --json` on that host. Check that the
+  terminal is still there before using its current handle.
 </Callout>
 
 `terminal list` reports each terminal's `executionHostId` when EpsilonKit can verify it, plus a result-level `hostScope` with covered and omitted host IDs. Treat a missing host identity or scope as **unverifiable**, not local. A missing terminal is evidence that it exited only when its execution host is listed in `hostScope.hostIds`.

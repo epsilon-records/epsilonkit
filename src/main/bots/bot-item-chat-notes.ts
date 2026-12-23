@@ -54,7 +54,9 @@ export async function appendBotItemNote(
   sessionId: string,
   note: AgentJournalBotItemNoteItem | null
 ): Promise<boolean> {
-  return note ? appendEpsilonKitChatCard(sessionId, note, 'showing an item change in its chat') : true
+  return note
+    ? appendEpsilonKitChatCard(sessionId, note, 'showing an item change in its chat')
+    : true
 }
 
 /** The events one write made on one item: those up to `lastId` sharing its time and author. */

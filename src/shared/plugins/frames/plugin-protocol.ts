@@ -104,7 +104,11 @@ export const pluginEnvelopeSchema = lazyZodSchema(() =>
       event: nameSchema,
       payload: z.unknown().optional()
     }),
-    z.object({ epsilonkit: z.literal(PLUGIN_PROTOCOL_VERSION), kind: z.literal('cancel'), id: idSchema })
+    z.object({
+      epsilonkit: z.literal(PLUGIN_PROTOCOL_VERSION),
+      kind: z.literal('cancel'),
+      id: idSchema
+    })
   ])
 )
 

@@ -63,8 +63,7 @@ async function readLiveLockHolder(
   preRead?: WslEkidInstanceLockRead
 ): Promise<LockHolder | null> {
   const lockPath = joinRemotePath(slot.host, slot.userDataDir, EKID_LOCK_FILE_NAME)
-  const read =
-    preRead ?? (await readBoundedEkidRemoteRecord(slot, lockPath, LOCK_RECORD_MAX_BYTES))
+  const read = preRead ?? (await readBoundedEkidRemoteRecord(slot, lockPath, LOCK_RECORD_MAX_BYTES))
   const lock = read.state === 'present' ? parseEkidInstanceLockRecord(read.raw) : null
   // Desktop-role or malformed locks identify no ekid to adopt.
   if (!lock || lock.role === 'desktop') {
@@ -132,13 +131,10 @@ async function proveHolderServesItsSlot(slot: EkidSlotOptions, holder: LockHolde
     slot.host,
     await execEkidRemote(slot, readEkidReadinessNowCommand(slot.host, identity.remoteDir))
   )
-  const verdict = evaluateEkidActivation(
-    readiness.state === 'ready' ? readiness.readiness : null,
-    {
-      buildHash: identity.buildHash,
-      fullVersion: identity.version
-    }
-  )
+  const verdict = evaluateEkidActivation(readiness.state === 'ready' ? readiness.readiness : null, {
+    buildHash: identity.buildHash,
+    fullVersion: identity.version
+  })
   if (verdict.decision === 'reject') {
     throw new WslEkidUnrecordedInstanceError(`${label}, and ${verdict.reason}`)
   }

@@ -66,7 +66,9 @@ function doctorRecipe(repoPath: string, recipeId: string): DoctorResult {
   const parseCheck: EphemeralVmRecipeDoctorCheck = {
     id: 'epsilonkit_yaml.parse',
     status: hooks ? 'pass' : 'fail',
-    message: hooks ? 'epsilonkit.yaml parsed successfully.' : 'epsilonkit.yaml has no supported EpsilonKit config.',
+    message: hooks
+      ? 'epsilonkit.yaml parsed successfully.'
+      : 'epsilonkit.yaml has no supported EpsilonKit config.',
     ...(hooks ? {} : { remediation: 'Add an environmentRecipes entry to epsilonkit.yaml.' })
   }
   const result = doctorEphemeralVmRecipe({

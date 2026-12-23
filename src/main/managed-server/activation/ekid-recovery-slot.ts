@@ -22,10 +22,7 @@ import {
   stopEkidCommand,
   type EkidStopOutcome
 } from '../install/ekid-remote-process-control'
-import {
-  execEkidRemote,
-  type EkidRemoteExecTarget
-} from '../install/ekid-remote-runtime-control'
+import { execEkidRemote, type EkidRemoteExecTarget } from '../install/ekid-remote-runtime-control'
 import { ekidActivationTransactionRoot } from './ekid-activation-transaction'
 import { heldDataRootOwnerFromEkidLog } from '../../../shared/remote-runtime/ekid-lifecycle/ekid-startup-failure'
 import {

@@ -475,7 +475,9 @@ it('retains receipt progress, queued prompts, nested cards and first-agent/last-
   const codex = await readCodexHistoryJournalView(journal, THREAD, signal, false, true)
   expect([...codex.known]).toEqual(['remote', 'receipt'])
   expect(codex.workingHelpers).toEqual(new Map([['nested', 'a']]))
-  expect(codex.nativePromptKeys).toEqual(new Set(['epsilonkit:accepted', 'epsilonkit:queued', 'epsilonkit:missing']))
+  expect(codex.nativePromptKeys).toEqual(
+    new Set(['epsilonkit:accepted', 'epsilonkit:queued', 'epsilonkit:missing'])
+  )
   expect([...(codex.unresolvedIds ?? [])]).toEqual(['queued', 'missing'])
   row(
     db,

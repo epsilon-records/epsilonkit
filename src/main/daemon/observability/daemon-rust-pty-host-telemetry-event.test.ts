@@ -85,9 +85,9 @@ describe('observeDaemonRustPtyHostLaunch', () => {
     })
     expect(classifyRustPtyHostLaunchError(spawnEnoent)).toBe('spawn_failed')
     expect(classifyRustPtyHostLaunchError(new Error('connect ECONNREFUSED'))).toBe('connect_failed')
-    expect(classifyRustPtyHostLaunchError(new Error('epsilonkit-terminal-host bridge is closed'))).toBe(
-      'connect_failed'
-    )
+    expect(
+      classifyRustPtyHostLaunchError(new Error('epsilonkit-terminal-host bridge is closed'))
+    ).toBe('connect_failed')
     expect(classifyRustPtyHostLaunchError(new Error('exited (code=1)'))).toBe('exited_early')
     expect(classifyRustPtyHostLaunchError(Object.create(null))).toBe('other')
 

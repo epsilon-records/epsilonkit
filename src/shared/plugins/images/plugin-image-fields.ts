@@ -123,7 +123,10 @@ export const pluginManifestImageFields = {
             .enum(['light', 'dark'])
             .optional()
             .meta(
-              pluginFieldDoc('Show this screenshot only with a light or dark EpsilonKit theme.', NEXT)
+              pluginFieldDoc(
+                'Show this screenshot only with a light or dark EpsilonKit theme.',
+                NEXT
+              )
             )
         })
         .meta({ id: 'Screenshot', description: 'One screenshot of the plugin in use.' })
@@ -155,7 +158,9 @@ const catalogImageSchema = lazyZodSchema(() =>
       sha256: z
         .string()
         .regex(/^[0-9a-f]{64}$/, 'must be a lowercase SHA-256 hex digest')
-        .meta(pluginFieldDoc("SHA-256 of the file's bytes; EpsilonKit refuses bytes that differ.", NEXT)),
+        .meta(
+          pluginFieldDoc("SHA-256 of the file's bytes; EpsilonKit refuses bytes that differ.", NEXT)
+        ),
       width: z
         .number()
         .int()

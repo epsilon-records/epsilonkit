@@ -296,7 +296,10 @@ export class MuseHookService {
     }
     // Builds before the env-var cleanup dropped only the pointer; finish those too.
     const pointer = source.config.managed_hooks_path
-    if (pointer === managedHooksPath || (pointer === undefined && hasEpsilonKitEnvVars(source.config))) {
+    if (
+      pointer === managedHooksPath ||
+      (pointer === undefined && hasEpsilonKitEnvVars(source.config))
+    ) {
       writeHooksJson(configPath, source.config, {
         serialized: serializeMuseSettings(source.text, undefined)
       })

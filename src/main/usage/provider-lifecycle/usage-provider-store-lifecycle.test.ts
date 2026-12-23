@@ -176,7 +176,10 @@ describe('createUsageService lazy store loading', () => {
         lastScanError: null
       }
     }
-    writeFileSync(join(dir, 'epsilonkit-claude-usage.json'), serializeClaudeUsageReport(claudeState))
+    writeFileSync(
+      join(dir, 'epsilonkit-claude-usage.json'),
+      serializeClaudeUsageReport(claudeState)
+    )
     writeFileSync(
       join(dir, 'epsilonkit-codex-usage.json'),
       JSON.stringify({

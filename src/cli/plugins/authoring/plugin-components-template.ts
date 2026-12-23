@@ -59,21 +59,25 @@ export function components(input: PluginTemplateInput): PluginTemplate {
     description:
       'Right-sidebar panel written in TSX with EpsilonKit components, no build step (needs --approve to load)',
     files: {
-      'epsilonkit-plugin.json': manifest(input, 'A sidebar panel built from EpsilonKit components.', {
-        execution: 'sandboxed-ui',
-        pluginApi: 1,
-        contributes: {
-          panels: [
-            {
-              id: input.id,
-              title: input.name,
-              icon: 'blocks',
-              entry: 'src/panel.tsx',
-              ui: 'components'
-            }
-          ]
+      'epsilonkit-plugin.json': manifest(
+        input,
+        'A sidebar panel built from EpsilonKit components.',
+        {
+          execution: 'sandboxed-ui',
+          pluginApi: 1,
+          contributes: {
+            panels: [
+              {
+                id: input.id,
+                title: input.name,
+                icon: 'blocks',
+                entry: 'src/panel.tsx',
+                ui: 'components'
+              }
+            ]
+          }
         }
-      }),
+      ),
       'src/panel.tsx': PANEL_TSX,
       'src/panel.test.tsx': PANEL_TEST_TSX,
       'tsconfig.json': json({ extends: `./${PLUGIN_TYPES_DIR}/tsconfig.json`, include: ['src'] }),

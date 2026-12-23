@@ -49,7 +49,11 @@ function useSenderLocation(
     () =>
       address
         ? {
-            party: { address, epsilonkitSessionId: sessionId ?? null, terminalHandle: handle ?? null },
+            party: {
+              address,
+              epsilonkitSessionId: sessionId ?? null,
+              terminalHandle: handle ?? null
+            },
             name: null,
             ...(savedAgent ? { agent: savedAgent } : {})
           }

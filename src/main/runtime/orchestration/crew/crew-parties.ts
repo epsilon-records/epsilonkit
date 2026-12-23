@@ -170,7 +170,8 @@ export function createCrewPartyRegistry({
           }
         }
       },
-      commandCanonical: (id: EpsilonKitSessionId) => canonicalEpsilonKitSessionFromEdges(id, clearedFrom),
+      commandCanonical: (id: EpsilonKitSessionId) =>
+        canonicalEpsilonKitSessionFromEdges(id, clearedFrom),
       fork: (identity?: CrewIdentityRead) => build(lookup, identity)
     }
   }

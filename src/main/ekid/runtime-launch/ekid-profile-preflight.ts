@@ -121,12 +121,7 @@ async function runStartupPreflightChild(directory: string, identity: string): Pr
     throw new Failure(`The bundled EpsilonKit runtime failed readiness: ${result.stderr}`)
   }
   try {
-    parseEkidProfilePreflight(
-      result.stdout,
-      nonce,
-      currentEkidPreflightRuntimeIdentity(),
-      identity
-    )
+    parseEkidProfilePreflight(result.stdout, nonce, currentEkidPreflightRuntimeIdentity(), identity)
   } catch (cause) {
     throw new EkidBundledRuntimeError('The bundled runtime returned invalid readiness identity', {
       cause
@@ -157,9 +152,12 @@ export async function runEkidProfilePreflight(
     try {
       artifactVersion = await readEkidArtifactIdentity(directory)
     } catch (cause) {
-      throw new EkidBundledRuntimeError('The bundled EpsilonKit artifacts are incomplete or altered', {
-        cause
-      })
+      throw new EkidBundledRuntimeError(
+        'The bundled EpsilonKit artifacts are incomplete or altered',
+        {
+          cause
+        }
+      )
     }
     const result = await preflightProfileStateRuntime()
     if (bundled) {

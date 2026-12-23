@@ -14,7 +14,9 @@ import {
 
 const cleanups: (() => Promise<void>)[] = []
 afterEach(() => Promise.all(cleanups.splice(0).map((fn) => fn())))
-const ua = (version: string) => ({ userAgent: `epsilonkit_desktop/${version} (Windows 11; x86_64)` })
+const ua = (version: string) => ({
+  userAgent: `epsilonkit_desktop/${version} (Windows 11; x86_64)`
+})
 const re = (sessionId: string, relayId: string) => ({ sessionId, reattached: true, relayId })
 async function makeHarness(initialDisk: string | null) {
   const dir = await mkdtemp(join(tmpdir(), 'epsilonkit-codex-freshness-'))

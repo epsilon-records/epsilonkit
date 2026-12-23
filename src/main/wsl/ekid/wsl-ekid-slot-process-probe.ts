@@ -44,10 +44,7 @@ export function wslEkidSlotProcessProbeCommand(
 }
 
 /** True unless both the server's pid file and a process scan prove nothing runs from the slot. */
-export async function isWslEkidSlotInUse(
-  slot: EkidSlotOptions,
-  slotDir: string
-): Promise<boolean> {
+export async function isWslEkidSlotInUse(slot: EkidSlotOptions, slotDir: string): Promise<boolean> {
   if (await isEkidInstallDirLive(slot, slotDir)) {
     return true
   }

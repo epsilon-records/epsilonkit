@@ -142,7 +142,9 @@ export function installWindowTitleCoordinator(source: WindowTitleSource): {
   }
 }
 
-export function installWindowTitleStatusSync(runtime: EpsilonKitRuntimeService): { dispose(): void } {
+export function installWindowTitleStatusSync(runtime: EpsilonKitRuntimeService): {
+  dispose(): void
+} {
   const core = installWindowTitleCoordinator(runtime.windowOwnership)
   const { coordinator } = core
 

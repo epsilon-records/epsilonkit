@@ -206,7 +206,9 @@ export class RustPtyRpcChannel {
     } else {
       pending.reject(
         new Error(
-          typeof errorMessage === 'string' ? errorMessage : 'epsilonkit-terminal-host command failed'
+          typeof errorMessage === 'string'
+            ? errorMessage
+            : 'epsilonkit-terminal-host command failed'
         )
       )
     }

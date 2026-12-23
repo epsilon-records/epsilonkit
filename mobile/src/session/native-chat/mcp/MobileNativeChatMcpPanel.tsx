@@ -175,9 +175,13 @@ function McpHostUpdateNotice({ t }: { t: Translate }) {
   const target = useHostUpdateNoticeTarget()
   return (
     <Notice
-      text={t('chat.mcp.needsNewerEpsilonKit', 'Update EpsilonKit on {{host}} to manage MCP servers here.', {
-        host: target.name
-      })}
+      text={t(
+        'chat.mcp.needsNewerEpsilonKit',
+        'Update EpsilonKit on {{host}} to manage MCP servers here.',
+        {
+          host: target.name
+        }
+      )}
       action={
         target.action ? (
           <McpButton label={target.action.label} tone="secondary" onPress={target.action.onPress} />
@@ -293,7 +297,9 @@ function McpServerRow({
                 busy={mine?.action === action.action}
                 disabled={busy}
                 onPress={() =>
-                  withEpsilonKit && action.action === 'signIn' ? withEpsilonKit(server) : run(action)
+                  withEpsilonKit && action.action === 'signIn'
+                    ? withEpsilonKit(server)
+                    : run(action)
                 }
               />
             ) : null}

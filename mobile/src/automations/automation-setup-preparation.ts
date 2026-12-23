@@ -156,7 +156,8 @@ export async function prepareAutomationSetup(args: {
     return null
   }
   // A runtime host or multi-host repo can't save repo-wide trust, so later runs stay pinned to the approved content.
-  return approved === 'run' && (runtimeHost || usesVersionedEpsilonKitHookTrust(repos, setup.repoId))
+  return approved === 'run' &&
+    (runtimeHost || usesVersionedEpsilonKitHookTrust(repos, setup.repoId))
     ? { ...draft, setupDecision: 'run', setupTrustHash: setupTrust.contentHash }
     : { ...draft, setupDecision: approved, setupTrustHash: undefined }
 }

@@ -123,7 +123,9 @@ export function collectWorktreeBotItemsCleanupQuery(args: {
 }
 
 export function readWorktreeBotItemsCleanupHolds(
-  args: Parameters<typeof collectWorktreeBotItemsCleanupQuery>[0] & { runtime: EpsilonKitRuntimeService }
+  args: Parameters<typeof collectWorktreeBotItemsCleanupQuery>[0] & {
+    runtime: EpsilonKitRuntimeService
+  }
 ): Promise<BotItemsCleanupHolds> {
   const botItemsHost = args.runtime.botItems
   return readBotItemsCleanupHolds({

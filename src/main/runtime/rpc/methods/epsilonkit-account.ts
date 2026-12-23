@@ -17,7 +17,9 @@ let subscriptionSeq = 0
 async function server(): Promise<EpsilonKitServerSignIn> {
   const installed = await resolveEpsilonKitServerSignIn()
   if (!installed) {
-    throw new Error('Signing in to EpsilonKit is not available on this host. Update EpsilonKit on it.')
+    throw new Error(
+      'Signing in to EpsilonKit is not available on this host. Update EpsilonKit on it.'
+    )
   }
   return installed
 }

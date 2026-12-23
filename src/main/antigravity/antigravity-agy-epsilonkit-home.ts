@@ -54,7 +54,9 @@ export const ANTIGRAVITY_AGY_CHAT_HOME_FOLDER = 'antigravity-agy-chat'
 const VARIABLE = 'GEMINI_HOME'
 const ORCA_HOME_FOLDERS = [ANTIGRAVITY_AGY_CHAT_HOME_FOLDER, ANTIGRAVITY_CHAT_HOME_FOLDER]
 
-export function antigravityAgyEpsilonKitAccountHome(stateDirectory: string): AgentSessionAccountHome {
+export function antigravityAgyEpsilonKitAccountHome(
+  stateDirectory: string
+): AgentSessionAccountHome {
   return { variable: VARIABLE, path: join(stateDirectory, ANTIGRAVITY_AGY_CHAT_HOME_FOLDER) }
 }
 
@@ -133,7 +135,10 @@ function failListingBoundary(purpose: 'chat' | 'listing', error: unknown): never
 /** An EpsilonKit home's binding: before every start or listing, settings.json for the saved method and
  *  that method's credential. A key chat without a key is refused: agy would fall back to its own
  *  saved login. A Google method uses agy's login; gcloud's ADC is agy's to find. */
-function epsilonkitHomeAccount(folderName: string, role: 'chat' | 'naming' = 'chat'): AcpAccountBinding {
+function epsilonkitHomeAccount(
+  folderName: string,
+  role: 'chat' | 'naming' = 'chat'
+): AcpAccountBinding {
   const folder = hostFolderAccountBinding(VARIABLE, folderName, [ANTIGRAVITY_ACP_HOME])
   return {
     ...folder,
@@ -234,10 +239,14 @@ function epsilonkitHomeAccount(folderName: string, role: 'chat' | 'naming' = 'ch
   }
 }
 
-export const antigravityAgyEpsilonKitAccount = epsilonkitHomeAccount(ANTIGRAVITY_AGY_CHAT_HOME_FOLDER)
+export const antigravityAgyEpsilonKitAccount = epsilonkitHomeAccount(
+  ANTIGRAVITY_AGY_CHAT_HOME_FOLDER
+)
 
 /** Chats EpsilonKit's retired server started; agy resumes them in place. */
-export const antigravityLegacyEpsilonKitAccount = epsilonkitHomeAccount(ANTIGRAVITY_CHAT_HOME_FOLDER)
+export const antigravityLegacyEpsilonKitAccount = epsilonkitHomeAccount(
+  ANTIGRAVITY_CHAT_HOME_FOLDER
+)
 
 /** A chat-naming run's own home, removed with everything agy kept there once agy exits: the chat's
  *  sign-in method, login and installation_id, without its skills, rules or account restore. */

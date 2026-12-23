@@ -145,10 +145,7 @@ export function pruneEkidMigrationStagingDirectories(
   root: string,
   stagedManifests: readonly EkidMigrationManifest[]
 ): void {
-  pruneEkidMigrationKeyedDirectories(
-    join(root, EKID_MIGRATION_STAGING_DIRECTORY),
-    stagedManifests
-  )
+  pruneEkidMigrationKeyedDirectories(join(root, EKID_MIGRATION_STAGING_DIRECTORY), stagedManifests)
 }
 
 export function pruneEkidMigrationKeyedDirectories(

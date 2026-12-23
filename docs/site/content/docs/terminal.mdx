@@ -106,9 +106,9 @@ EpsilonKit desktop terminals render 24-bit color, OSC 8 hyperlinks, and inline r
 
 | Signal                      | Meaning                                                                                                                                       |
 | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `TERM_PROGRAM=EpsilonKit`         | Identity of the direct EpsilonKit terminal. Preserve it when launching tools.                                                                       |
+| `TERM_PROGRAM=EpsilonKit`   | Identity of the direct EpsilonKit terminal. Preserve it when launching tools.                                                                 |
 | `COLORTERM=truecolor`       | Programs can emit 24-bit color.                                                                                                               |
-| `FORCE_HYPERLINK=1`         | EpsilonKit can open OSC 8 hyperlinks. Tools that honor this environment variable can emit them.                                                     |
+| `FORCE_HYPERLINK=1`         | EpsilonKit can open OSC 8 hyperlinks. Tools that honor this environment variable can emit them.                                               |
 | `ORCA_IMAGE_PROTOCOL=kitty` | Startup hint for newly opened terminals with inline images enabled and a supporting viewer. Kitty is the preferred encoder for raster images. |
 
 Prefer a Kitty graphics query for live image detection. Send the direct `a=q` query before a primary-device-attributes query, and wait for the graphics reply within a bounded deadline. EpsilonKit advertises Sixel in its primary device attributes when the renderer is ready. Terminal settings and the viewer can change after launch.

@@ -80,13 +80,18 @@ export function renderMobileTasksProjectMissingRepoDrawer(
           ) : (
             <View style={styles.sheetHeader}>
               <Text style={styles.sheetTitle}>
-                {t('tasks.projectDetailDrawer.repositoryNotInEpsilonKit', 'Repository not in EpsilonKit')}
+                {t(
+                  'tasks.projectDetailDrawer.repositoryNotInEpsilonKit',
+                  'Repository not in EpsilonKit'
+                )}
               </Text>
               <Text style={styles.sheetSubtitle}>
                 {t(
                   'tasks.projectDetailDrawer.addRepositoryFromDesktop',
                   '{{repository}} is not added to EpsilonKit. Add this repository from the desktop app, then refresh mobile Tasks.',
-                  { repository: `${projectRepoNotInEpsilonKit.owner}/${projectRepoNotInEpsilonKit.repo}` }
+                  {
+                    repository: `${projectRepoNotInEpsilonKit.owner}/${projectRepoNotInEpsilonKit.repo}`
+                  }
                 )}
               </Text>
             </View>

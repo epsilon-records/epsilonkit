@@ -16,7 +16,10 @@ import { resolveSkillDiscoveryTarget } from '../../skills/discovery/skill-discov
 import { handleMainWindowSkillIpc } from '../skills/skill-ipc-main-window'
 
 /** Local IPC only: remote scan/delete use renderer runtime RPC, so their capability checks stay on that transport. */
-export function registerSkillDeleteIpcHandlers(store: Store, runtime?: EpsilonKitRuntimeService): void {
+export function registerSkillDeleteIpcHandlers(
+  store: Store,
+  runtime?: EpsilonKitRuntimeService
+): void {
   const dependencies: SkillDeleteRequestDependencies = {
     repos: () => store.getRepos(),
     ...(runtime

@@ -54,9 +54,7 @@ export type EkidMigrationDestinationCatalog = {
   ) => Promise<EkidMigrationSnapshotChunkResult>
   /** Read fresh before blobs are sent: each blob kind needs its own capability. */
   readCapabilities: () => Promise<readonly string[]>
-  stageBlobChunk: (
-    request: EkidMigrationBlobChunkRequest
-  ) => Promise<EkidMigrationBlobChunkResult>
+  stageBlobChunk: (request: EkidMigrationBlobChunkRequest) => Promise<EkidMigrationBlobChunkResult>
 }
 
 export type EkidMigrationCutoverContext = {

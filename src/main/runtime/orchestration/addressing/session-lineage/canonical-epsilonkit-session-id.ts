@@ -47,7 +47,9 @@ export function createCanonicalEpsilonKitSessionResolver(
   }
   if (store.listClearedFrom) {
     return (id) =>
-      canonicalEpsilonKitSessionFromPredecessor(id, (session) => store.listClearedFrom!(session).at(-1))
+      canonicalEpsilonKitSessionFromPredecessor(id, (session) =>
+        store.listClearedFrom!(session).at(-1)
+      )
   }
   const revision = store.lineageRevision?.()
   let clearedFrom = revision ? clearEdgesByRevision.get(revision) : undefined

@@ -128,7 +128,9 @@ describe("Stage 2's own failures", () => {
         const state = { kind: 'parked' as const, reason }
         const forGood = !parkedMayStart(state, true, attempts < WSL_MOVE_ORCHESTRATOR_MAX_ATTEMPTS)
         const notice = wslMoveNeedsAttention(record({}), record({ state, attempts }))
-        expect(notice !== null, `${reason} at ${attempts}`).toBe(forGood && !notEpsilonKits.has(reason))
+        expect(notice !== null, `${reason} at ${attempts}`).toBe(
+          forGood && !notEpsilonKits.has(reason)
+        )
         if (notice) {
           told.push(`${reason}@${attempts}`)
         }

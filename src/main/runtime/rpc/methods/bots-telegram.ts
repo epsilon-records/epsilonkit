@@ -1,5 +1,8 @@
 // Host RPC methods for Telegram one-tap Managed Bots setup, pasted tokens, privacy check, people lookup & disconnect.
-import { diagnosticsJson, resolveEpsilonKitVersion } from '../../../connector-cloud/connector-diagnostics'
+import {
+  diagnosticsJson,
+  resolveEpsilonKitVersion
+} from '../../../connector-cloud/connector-diagnostics'
 import { BOT_TELEGRAM_OFF } from '../../../../shared/connector-bot-telegram-contract'
 import {
   BotTelegramConnectToken,

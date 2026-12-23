@@ -93,7 +93,9 @@ describe('wsl login shell command helpers', () => {
     }
 
     // Fence interactive rc/motd stdout before comparing command output byte-for-byte.
-    const captured = buildWslCapturedLoginShellCommand('epsilonkit_value=ok; printf "<%s>" "$epsilonkit_value"')
+    const captured = buildWslCapturedLoginShellCommand(
+      'epsilonkit_value=ok; printf "<%s>" "$epsilonkit_value"'
+    )
 
     expect(
       captured.readStdout(

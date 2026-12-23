@@ -182,9 +182,9 @@ describe('commitExchangedCloudSession', () => {
         sessionFromExchange(exchangeFor('user-a', 'a-token'))
       )
       expect(storedRefreshToken()).toBeNull()
-      expect(ensureActiveEpsilonKitProfile(userDataPath).profile.cloud?.lastAgentCliLock?.mode).toBe(
-        'off'
-      )
+      expect(
+        ensureActiveEpsilonKitProfile(userDataPath).profile.cloud?.lastAgentCliLock?.mode
+      ).toBe('off')
     }
   )
 
@@ -290,7 +290,9 @@ describe('commitExchangedCloudSession', () => {
       { ...exchange, refreshToken: 'new', capabilities: caps('auto') }
     )
     expect(next).toMatchObject({ refreshToken: 'new', capabilities: off })
-    expect(ensureActiveEpsilonKitProfile(userDataPath).profile.cloud?.lastAgentCliLock?.mode).toBe('off')
+    expect(ensureActiveEpsilonKitProfile(userDataPath).profile.cloud?.lastAgentCliLock?.mode).toBe(
+      'off'
+    )
   })
 
   it('decodes legacy and malformed receipts without trusting the numeric timestamp', () => {
@@ -365,7 +367,9 @@ describe('commitExchangedCloudSession', () => {
     expect(storedRefreshToken()).toBe('b-token')
     expect(await revokedTokens()).toEqual(['a-token'])
     const active = ensureActiveEpsilonKitProfile(userDataPath)
-    await expect(readFreshEpsilonKitCloudSession(config, active, userDataPath)).resolves.toMatchObject({
+    await expect(
+      readFreshEpsilonKitCloudSession(config, active, userDataPath)
+    ).resolves.toMatchObject({
       status: 'found',
       session: { refreshToken: 'b-token' }
     })
@@ -552,9 +556,9 @@ describe('commitExchangedCloudSession', () => {
     expect(
       signOutRevokedCloudSession(profileId, userDataPath, sessionFromExchange(expiredExchange))
     ).toBe(true)
-    expect(getCurrentEpsilonKitProfileAuthStatus(userDataPath).cloud?.unexpectedSignoutEventId).toBe(
-      firstEventId
-    )
+    expect(
+      getCurrentEpsilonKitProfileAuthStatus(userDataPath).cloud?.unexpectedSignoutEventId
+    ).toBe(firstEventId)
 
     // Signing back in clears the marker; a later revocation mints a distinct event id.
     await expect(commit(exchangeFor('user-a', 'a-token-2'))).resolves.toMatchObject({

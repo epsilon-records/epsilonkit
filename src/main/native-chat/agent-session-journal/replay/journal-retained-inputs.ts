@@ -142,7 +142,9 @@ export function restoreRetainedJournalInputs(
       continue
     }
     const admission =
-      identity?.provider === 'epsilonkit' ? state.inputs.sources.get(identity.clientMessageId) : undefined
+      identity?.provider === 'epsilonkit'
+        ? state.inputs.sources.get(identity.clientMessageId)
+        : undefined
     const sequence = journalInputSourceSequence(admission)
     const item = state.items.get(native)
     if (sequence === undefined || !item) {

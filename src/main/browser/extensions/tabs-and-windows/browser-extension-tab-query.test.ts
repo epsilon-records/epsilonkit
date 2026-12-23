@@ -1,6 +1,9 @@
 /// <reference types="chrome" />
 import { describe, expect, it } from 'vitest'
-import { matchesDiscardedTabNativeQuery, matchesEpsilonKitTabQuery } from './browser-extension-tab-query'
+import {
+  matchesDiscardedTabNativeQuery,
+  matchesEpsilonKitTabQuery
+} from './browser-extension-tab-query'
 
 const sleepingTab: chrome.tabs.Tab = {
   id: 12,

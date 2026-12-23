@@ -79,7 +79,10 @@ function catalogStore(wslDistro: string): RuntimeStore & { reads: Record<string,
 
 it('prunes 30 waits over a 300-project catalog with one catalog read per pass', async () => {
   const store = catalogStore('epsilonkit-qa-kept')
-  const distros = ['epsilonkit-qa-kept', ...Array.from({ length: 9 }, (_, i) => `epsilonkit-qa-gone${i}`)]
+  const distros = [
+    'epsilonkit-qa-kept',
+    ...Array.from({ length: 9 }, (_, i) => `epsilonkit-qa-gone${i}`)
+  ]
   for (const distro of distros) {
     for (const key of ['fs-read', 'git-status', 'preflight-refused']) {
       await broadcastWhenRefusedWslDistroRuns(new WslDistroStoppedError(distro), {

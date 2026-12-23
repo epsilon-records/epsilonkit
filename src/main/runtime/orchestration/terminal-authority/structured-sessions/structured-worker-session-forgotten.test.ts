@@ -38,7 +38,8 @@ function installStore(store: {
         isSessionUnreadable: (id: string) => id === SESSION && store.unreadable === true
       },
       journalDatabase: {
-        stateDirectory: store.olderEpsilonKitChats === 'unabsorbed' ? UNABSORBED_ORIGINAL : NO_ORIGINAL,
+        stateDirectory:
+          store.olderEpsilonKitChats === 'unabsorbed' ? UNABSORBED_ORIGINAL : NO_ORIGINAL,
         readers: {
           database: async () => {
             if (store.olderEpsilonKitChats === 'unreadable') {

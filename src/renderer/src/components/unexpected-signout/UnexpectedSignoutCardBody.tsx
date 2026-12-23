@@ -6,7 +6,10 @@ import { Button } from '../ui/button'
 import { Card } from '../ui/card'
 import { NoticeCloseButton } from '../ui/notice-close-button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../ui/collapsible'
-import { EpsilonKitSignInButton, EpsilonKitSignInWaitNotice } from '../epsilonkit-profiles/EpsilonKitSignInProgress'
+import {
+  EpsilonKitSignInButton,
+  EpsilonKitSignInWaitNotice
+} from '../epsilonkit-profiles/EpsilonKitSignInProgress'
 
 function FeatureRow({
   icon: Icon,
@@ -117,7 +120,12 @@ export function UnexpectedSignoutCardBody({
           </Collapsible>
 
           <div className="mt-0.5 flex gap-2">
-            <EpsilonKitSignInButton variant="default" size="sm" className="flex-1" disabled={!canConnect}>
+            <EpsilonKitSignInButton
+              variant="default"
+              size="sm"
+              className="flex-1"
+              disabled={!canConnect}
+            >
               {t('auto.components.UnexpectedSignoutCard.c5b3e8a17d', 'Sign in to EpsilonKit')}
             </EpsilonKitSignInButton>
           </div>

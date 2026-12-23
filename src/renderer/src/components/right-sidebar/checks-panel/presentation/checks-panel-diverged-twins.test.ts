@@ -15,7 +15,10 @@ const twins: GitUpstreamStatus = {
   headOid: 'h1',
   upstreamOid: 'u1'
 }
-const marker = epsilonkitRebaseMarkerFromResult('topic', { integratedUpstreamOid: 'u1', headOid: 'h1' })
+const marker = epsilonkitRebaseMarkerFromResult('topic', {
+  integratedUpstreamOid: 'u1',
+  headOid: 'h1'
+})
 const t = (_key: string, fallback: string, vars?: Record<string, unknown>): string =>
   fallback.replace(/\{\{(\w+)\}\}/g, (_m, name: string) => String(vars?.[name] ?? ''))
 

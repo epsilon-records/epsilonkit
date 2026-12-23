@@ -15,7 +15,10 @@ export const NATIVE_CHAT_ORCA_STOP_COPY = {
 } as const
 
 export type NativeChatEpsilonKitStopCopyId = keyof typeof NATIVE_CHAT_ORCA_STOP_COPY
-export type NativeChatEpsilonKitStopSay = (id: NativeChatEpsilonKitStopCopyId, machine?: string) => string
+export type NativeChatEpsilonKitStopSay = (
+  id: NativeChatEpsilonKitStopCopyId,
+  machine?: string
+) => string
 
 export const sayNativeChatEpsilonKitStopEnglish: NativeChatEpsilonKitStopSay = (id, machine) =>
   machine === undefined

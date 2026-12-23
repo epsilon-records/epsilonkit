@@ -197,7 +197,10 @@ describe('history GC live owners', () => {
     seedDir('orphan', { 'meta.json': meta(DEAD_WORKTREE_ID, OLD) })
     const fishDir = join(userDataDir, 'fish')
     mkdirSync(fishDir)
-    const fishFile = join(fishDir, `epsilonkit_${hashWorktreeId(FLOATING_TERMINAL_WORKTREE_ID)}_history`)
+    const fishFile = join(
+      fishDir,
+      `epsilonkit_${hashWorktreeId(FLOATING_TERMINAL_WORKTREE_ID)}_history`
+    )
     writeFileSync(fishFile, 'f')
     const old = new Date(Date.now() - OLD)
     utimesSync(fishFile, old, old)

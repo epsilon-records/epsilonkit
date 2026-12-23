@@ -23,11 +23,7 @@ import {
   buildPosixOwnerAdmissionProbeScript,
   parseInitialEkidActivationAdmission
 } from './ekid-initial-activation-admission'
-import {
-  ensureEkidSlotServing,
-  launchEkidSlot,
-  type EkidSlotOptions
-} from './ekid-recovery-slot'
+import { ensureEkidSlotServing, launchEkidSlot, type EkidSlotOptions } from './ekid-recovery-slot'
 
 // Host answers in order: slot liveness before the launch, then the data-root owner probe after it failed.
 const host = vi.hoisted((): { exec: string[]; log: string } => ({ exec: [], log: '' }))

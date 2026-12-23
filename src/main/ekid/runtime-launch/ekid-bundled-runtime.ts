@@ -83,7 +83,9 @@ export function assertEkidServerRuntime(): void {
   const directory = resolveBundledEkidSlot()
   const runtime = resolveBundledEkidRuntime(directory)
   if (runtime && !isRunningAsBundledEkidRuntime(directory)) {
-    throw new EkidBundledRuntimeError('Start the EpsilonKit server with its bundled Node.js runtime')
+    throw new EkidBundledRuntimeError(
+      'Start the EpsilonKit server with its bundled Node.js runtime'
+    )
   }
   if (runtime && process.versions.node !== NODE_RUNTIME_PIN.version) {
     throw new EkidBundledRuntimeError(

@@ -125,7 +125,10 @@ describe('agent-home session file cleanup ownership boundary', () => {
     }
 
     // Sibling files (agent's own sign-ins, settings, conversations, transcripts)
-    writeFileSync(join(hermesHome, 'config.yaml'), 'plugins:\n  epsilonkit-status:\n    enabled: true\n')
+    writeFileSync(
+      join(hermesHome, 'config.yaml'),
+      'plugins:\n  epsilonkit-status:\n    enabled: true\n'
+    )
     writeFileSync(join(hermesHome, 'auth.json'), '{"token":"hermes-own-login"}')
     writeFileSync(join(hermesHome, 'profiles', 'work', 'config.yaml'), 'profile: work\n')
     writeFileSync(join(agyHome, 'oauth_creds.json'), '{"refresh_token":"agy-own-login"}')

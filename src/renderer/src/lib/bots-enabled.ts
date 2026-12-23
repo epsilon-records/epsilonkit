@@ -11,6 +11,9 @@ export function selectBotsEnabled(
 ): boolean {
   return (
     state.settings?.botsEnabled !== false &&
-    !isEpsilonKitCloudTeamFeatureBlocked(state.epsilonkitProfileAuthStatus, ORCA_CLOUD_TEAM_POLICY_FLAGS.bots)
+    !isEpsilonKitCloudTeamFeatureBlocked(
+      state.epsilonkitProfileAuthStatus,
+      ORCA_CLOUD_TEAM_POLICY_FLAGS.bots
+    )
   )
 }

@@ -54,7 +54,9 @@ describe('openEpsilonKitCloudConsole', () => {
     installFakeAppEnvironment({ isPackaged: () => true })
     setMainHttpClient({ fetch: sessionFetch, proxySession: () => null })
     const openBrowser = vi.fn(async () => undefined)
-    await expect(openEpsilonKitCloudConsole('/tmp/epsilonkit', 'home', openBrowser)).resolves.toEqual({
+    await expect(
+      openEpsilonKitCloudConsole('/tmp/epsilonkit', 'home', openBrowser)
+    ).resolves.toEqual({
       status: 'opened',
       signedIn: true
     })

@@ -51,7 +51,9 @@ export function startedForBot(
     }
     const session =
       context.creator_epsilonkit_session_id ??
-      (context.creator_dispatch_id ? null : db.getRun(context.run_id)?.coordinator_epsilonkit_session_id)
+      (context.creator_dispatch_id
+        ? null
+        : db.getRun(context.run_id)?.coordinator_epsilonkit_session_id)
     if (session && isBotChat(session)) {
       return true
     }

@@ -29,25 +29,29 @@ vi.mock('../../../native-chat/transcript-filesystem/wsl-transcript-fs-access', a
   return { ...actual, wslGatedReaddir }
 })
 
-vi.mock('../epsilonkit-journal/session-scanner-epsilonkit-journal-worker', async (importOriginal) => {
-  const actual = await importOriginal<typeof EpsilonKitJournalWorker>()
-  const { handleEpsilonKitJournalSqliteRequest } =
-    await import('../epsilonkit-journal/session-scanner-epsilonkit-journal-sqlite-dispatch')
-  const { inProcessWorker } = await import('../../../worker-threads/in-process-worker.test-fixture')
-  const client = new actual.EpsilonKitJournalSqliteWorkerClient({
-    workerFactory: inProcessWorker(handleEpsilonKitJournalSqliteRequest).factory
-  })
-  return {
-    ...actual,
-    getEpsilonKitJournalSqliteClient: async () => client,
-    discoverEpsilonKitJournalRowsViaWorker: (args: Parameters<typeof client.discover>[0]) =>
-      client.discover(args),
-    parseEpsilonKitJournalSessionViaWorker: (args: Parameters<typeof client.parse>[0]) =>
-      client.parse(args),
-    captureEpsilonKitJournalSessionViaWorker: (args: Parameters<typeof client.capture>[0]) =>
-      client.capture(args)
+vi.mock(
+  '../epsilonkit-journal/session-scanner-epsilonkit-journal-worker',
+  async (importOriginal) => {
+    const actual = await importOriginal<typeof EpsilonKitJournalWorker>()
+    const { handleEpsilonKitJournalSqliteRequest } =
+      await import('../epsilonkit-journal/session-scanner-epsilonkit-journal-sqlite-dispatch')
+    const { inProcessWorker } =
+      await import('../../../worker-threads/in-process-worker.test-fixture')
+    const client = new actual.EpsilonKitJournalSqliteWorkerClient({
+      workerFactory: inProcessWorker(handleEpsilonKitJournalSqliteRequest).factory
+    })
+    return {
+      ...actual,
+      getEpsilonKitJournalSqliteClient: async () => client,
+      discoverEpsilonKitJournalRowsViaWorker: (args: Parameters<typeof client.discover>[0]) =>
+        client.discover(args),
+      parseEpsilonKitJournalSessionViaWorker: (args: Parameters<typeof client.parse>[0]) =>
+        client.parse(args),
+      captureEpsilonKitJournalSessionViaWorker: (args: Parameters<typeof client.capture>[0]) =>
+        client.capture(args)
+    }
   }
-})
+)
 
 vi.mock('../opencode/reader-transport/session-scanner-opencode-sqlite-shared-client', async () => {
   const { OpenCodeSqliteWorkerClient } =

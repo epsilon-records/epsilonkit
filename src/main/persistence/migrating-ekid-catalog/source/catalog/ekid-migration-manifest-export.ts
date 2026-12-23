@@ -42,10 +42,7 @@ import { hasDormantState } from '../dormancy/ekid-migration-dormant-state'
 
 export type EkidMigrationExportStore = Pick<
   Store,
-  | 'collectEkidMigrationSourceDormantState'
-  | 'getFolderWorkspaces'
-  | 'getProjectGroups'
-  | 'getRepos'
+  'collectEkidMigrationSourceDormantState' | 'getFolderWorkspaces' | 'getProjectGroups' | 'getRepos'
 > & {
   /** Groups the server's record wins for: still read for row ownership, never exported. */
   serverOwnedProjectGroupIds?: ReadonlySet<string>

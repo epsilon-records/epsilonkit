@@ -2103,7 +2103,10 @@ async function performLocalWorktreeCreate(
       createdYamlHooks,
       args.setupDecision,
       args,
-      { trustedEpsilonKitHooks: getCommittedStoreTrustedEpsilonKitHooks(store), repos: store.getRepos() }
+      {
+        trustedEpsilonKitHooks: getCommittedStoreTrustedEpsilonKitHooks(store),
+        repos: store.getRepos()
+      }
     )
     if (lacksApproval) {
       setupApprovalWarning =

@@ -360,9 +360,8 @@ async function loadNodeRuntimePin() {
 
 async function pinnedDarwinNode(arch) {
   const { ensurePinnedNodeExecutable } = await import(
-    pathToFileURL(
-      resolve(__dirname, '../../ekid-distribution/prebuilds/pinned-node-downloads.mjs')
-    ).href
+    pathToFileURL(resolve(__dirname, '../../ekid-distribution/prebuilds/pinned-node-downloads.mjs'))
+      .href
   )
   return ensurePinnedNodeExecutable({ target: `darwin-${arch}` })
 }

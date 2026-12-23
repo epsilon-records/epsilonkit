@@ -6,8 +6,8 @@
   "author": "stablyai",
   "bin": {
     "eki": "./config/scripts/development/launch/eki.mjs",
-    "epsilonkit": "./config/scripts/development/launch/eki.mjs",
-    "eki-dev": "./config/scripts/development/launch/eki.mjs"
+    "eki-dev": "./config/scripts/development/launch/eki.mjs",
+    "epsilonkit": "./config/scripts/development/launch/eki.mjs"
   },
   "main": "./out/main/index.js",
   "scripts": {

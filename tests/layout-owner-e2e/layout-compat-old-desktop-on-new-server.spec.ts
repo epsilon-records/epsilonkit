@@ -64,7 +64,10 @@ async function focusPane(page: Page, leafId: string): Promise<void> {
 }
 
 test.describe('layout compat: released desktop and CLI on the current server', () => {
-  test.skip(packagedExecutableMissing, `${PACKAGED_EXECUTABLE_ENV} must point at a released EpsilonKit`)
+  test.skip(
+    packagedExecutableMissing,
+    `${PACKAGED_EXECUTABLE_ENV} must point at a released EpsilonKit`
+  )
 
   for (const server of SERVERS) {
     test(`old-desktop-on-${server.name}: split, close pane, server restart`, async ({
@@ -259,7 +262,9 @@ test.describe('layout compat: released desktop and CLI on the current server', (
     epsilonkitPage
   }, testInfo) => {
     test.setTimeout(300_000)
-    const worktreeId = await epsilonkitPage.evaluate(() => window.__store!.getState().activeWorktreeId)
+    const worktreeId = await epsilonkitPage.evaluate(
+      () => window.__store!.getState().activeWorktreeId
+    )
     expect(worktreeId).not.toBeNull()
     const offer = await epsilonkitPage.evaluate(() =>
       window.api.mobile.getRuntimePairingUrl({ address: '127.0.0.1', reach: 'this-computer' })

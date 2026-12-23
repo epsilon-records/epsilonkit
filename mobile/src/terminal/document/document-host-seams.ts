@@ -167,7 +167,10 @@ export function windowStart(): TerminalDocumentStart {
   const scale = window.__epsilonkitTerminalTextScale
   return {
     textScale: typeof scale === 'number' && scale > 0 ? scale : 1,
-    fontStyle: readTerminalFontStyle(window.__epsilonkitTerminalFontStyle, DEFAULT_TERMINAL_FONT_STYLE),
+    fontStyle: readTerminalFontStyle(
+      window.__epsilonkitTerminalFontStyle,
+      DEFAULT_TERMINAL_FONT_STYLE
+    ),
     shown: window.__epsilonkitTerminalShown !== false
   }
 }

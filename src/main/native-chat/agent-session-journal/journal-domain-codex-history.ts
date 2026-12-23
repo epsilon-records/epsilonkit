@@ -116,7 +116,10 @@ export function readJournalDomainCodexHistory(
     if (row.outside === 1) {
       outsidePos = newer(outsidePos, position)
     }
-    if (row.message_role === 'user' && parseAgentJournalItemKey(itemId)?.provider === 'epsilonkit') {
+    if (
+      row.message_role === 'user' &&
+      parseAgentJournalItemKey(itemId)?.provider === 'epsilonkit'
+    ) {
       nativePromptKeys.add(itemId)
       nativePos = newer(nativePos, position)
     }

@@ -25,7 +25,9 @@ export function resolveArtifactCloudApiUrl(
     throw new Error('Artifact API URLs must use HTTPS; local development may use loopback HTTP.')
   }
   if (!firstParty && !loopback) {
-    throw new Error('Artifact API URLs must use an onepsilonkit.dev, epsilonkit.dev, or loopback host.')
+    throw new Error(
+      'Artifact API URLs must use an onepsilonkit.dev, epsilonkit.dev, or loopback host.'
+    )
   }
   if (url.username || url.password || url.search || url.hash || url.pathname !== '/') {
     throw new Error('Artifact API URL must be an origin without credentials, paths, or parameters.')

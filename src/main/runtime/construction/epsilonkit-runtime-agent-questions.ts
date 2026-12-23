@@ -18,9 +18,10 @@ import { isMailboxTerminalTakingInput } from '../orchestration/mailbox/routing/m
 import { publishTerminalAgentAttention } from '../client/events/terminal-agent-attention-events'
 import { isOwnerWorkPane } from '../../bots/team-share/work-person'
 
-const EpsilonKitRuntimeSidebarBase: typeof EpsilonKitRuntimeWithAgentTransitions = ORCA_SIDEBAR_INPUTS_IS_MAIN
-  ? EpsilonKitRuntimeWithSidebarTemporal
-  : EpsilonKitRuntimeWithAgentTransitions
+const EpsilonKitRuntimeSidebarBase: typeof EpsilonKitRuntimeWithAgentTransitions =
+  ORCA_SIDEBAR_INPUTS_IS_MAIN
+    ? EpsilonKitRuntimeWithSidebarTemporal
+    : EpsilonKitRuntimeWithAgentTransitions
 
 export abstract class EpsilonKitRuntimeWithAgentQuestions extends EpsilonKitRuntimeSidebarBase {
   /** Decides when an agent question's asker is told its taker stopped without answering. */

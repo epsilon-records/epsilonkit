@@ -177,7 +177,11 @@ describe("EpsilonKit's servers in agents' own MCP files", () => {
     expect(read(paths.grok)).toMatch(/\[mcp_servers\.postgres-epsilonkit-[0-9a-f]+\]\r\n/)
 
     // Another profile, whose folder is also called `eki`, keeps its own same-named server beside.
-    const other = instance(tempDir('mcp-agent-files-other-'), homeDir, join(homeDir, 'two', 'epsilonkit'))
+    const other = instance(
+      tempDir('mcp-agent-files-other-'),
+      homeDir,
+      join(homeDir, 'two', 'epsilonkit')
+    )
     await addMcpServers(
       [{ name: 'postgres', command: 'npx', args: ['-y', 'postgres'] }],
       { nameGiven: true },
@@ -204,7 +208,9 @@ describe("EpsilonKit's servers in agents' own MCP files", () => {
     const after = parse(read(paths.cursor))
     const left = serverKeys(after, 'postgres')
     expect(left).toHaveLength(1)
-    expect(after.mcpServers[left[0]!].env.ORCA_USER_DATA_PATH).toBe(join(homeDir, 'two', 'epsilonkit'))
+    expect(after.mcpServers[left[0]!].env.ORCA_USER_DATA_PATH).toBe(
+      join(homeDir, 'two', 'epsilonkit')
+    )
     expect(after.editor).toBe('vim')
 
     await setMcpAgentFileAllowed('cursor', false, other.folder)
@@ -364,17 +370,20 @@ describe("EpsilonKit's servers in agents' own MCP files", () => {
       '"mcpServers": {\n    // keep: my token lives in ~/.factory/env',
       '{\n  "mcpServers": {\n    // keep: my token lives in ~/.factory/env\n  }\n}\n'
     ]
-  ])('keeps a file EpsilonKit made once the user writes a comment after %s', async (at, noted, left) => {
-    const { homeDir, folder, paths } = await setUp()
-    const app = instance(folder, homeDir, join(homeDir, 'epsilonkit'))
-    await setMcpAgentFileAllowed('droid', true, folder)
-    await syncMcpAgentFiles(app)
-    writeFileSync(paths.droid, read(paths.droid).replace(at, noted))
+  ])(
+    'keeps a file EpsilonKit made once the user writes a comment after %s',
+    async (at, noted, left) => {
+      const { homeDir, folder, paths } = await setUp()
+      const app = instance(folder, homeDir, join(homeDir, 'epsilonkit'))
+      await setMcpAgentFileAllowed('droid', true, folder)
+      await syncMcpAgentFiles(app)
+      writeFileSync(paths.droid, read(paths.droid).replace(at, noted))
 
-    await setMcpAgentFileAllowed('droid', false, folder)
-    await syncMcpAgentFiles(app)
-    expect(read(paths.droid)).toBe(left)
-  })
+      await setMcpAgentFileAllowed('droid', false, folder)
+      await syncMcpAgentFiles(app)
+      expect(read(paths.droid)).toBe(left)
+    }
+  )
 
   // After the sync's own read, or after the read that decides the removal.
   it.each([1, 2])(

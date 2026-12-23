@@ -119,9 +119,13 @@ export function googleSetupBlockerText(
         { services: googleServicesList(t, locale, blocker.services) }
       )
     case 'check-failed':
-      return t('chat.botCards.google.blocker.checkFailed', 'EpsilonKit couldn’t check {{services}}.', {
-        services: googleServicesList(t, locale, blocker.services)
-      })
+      return t(
+        'chat.botCards.google.blocker.checkFailed',
+        'EpsilonKit couldn’t check {{services}}.',
+        {
+          services: googleServicesList(t, locale, blocker.services)
+        }
+      )
   }
 }
 

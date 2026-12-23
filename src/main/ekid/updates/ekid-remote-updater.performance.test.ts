@@ -130,9 +130,9 @@ describe('ekid remote updater performance contracts', () => {
           }
         }
 
-        await expect(
-          extractVerifiedEkidTar(archive, tar, extractDir, host.signal)
-        ).rejects.toThrow(/abort/i)
+        await expect(extractVerifiedEkidTar(archive, tar, extractDir, host.signal)).rejects.toThrow(
+          /abort/i
+        )
         expect(interrupted?.closed).toBe(true)
         expect(interrupted?.bytesRead).toBeLessThan(totalBytes)
       } finally {

@@ -1,6 +1,8 @@
 import type { TransferEpsilonKitProfileProjectArgs } from '../../../shared/epsilonkit-profiles/epsilonkit-profiles'
 
-export function transferProjectArgsFromUnknown(args: unknown): TransferEpsilonKitProfileProjectArgs {
+export function transferProjectArgsFromUnknown(
+  args: unknown
+): TransferEpsilonKitProfileProjectArgs {
   if (
     typeof args !== 'object' ||
     args === null ||

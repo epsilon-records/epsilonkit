@@ -40,7 +40,8 @@ const CONVERSATION_ID = /^[A-Za-z0-9][A-Za-z0-9-]{0,127}$/
 
 const isAgyHome = (path: string) => isAntigravityHostAccountHome({ variable: 'GEMINI_HOME', path })
 const isAgyEpsilonKitChatHome = (path: string) =>
-  antigravityEpsilonKitHomeFolder({ variable: 'GEMINI_HOME', path }) === ANTIGRAVITY_AGY_CHAT_HOME_FOLDER
+  antigravityEpsilonKitHomeFolder({ variable: 'GEMINI_HOME', path }) ===
+  ANTIGRAVITY_AGY_CHAT_HOME_FOLDER
 
 async function findTranscriptInStore(store: string, id: string): Promise<string | null> {
   if (!CONVERSATION_ID.test(id)) {

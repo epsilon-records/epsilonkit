@@ -47,7 +47,11 @@ it.each([
     store,
     own,
     [own, peer],
-    { nestWorkspaces: false, workspaceDir: 'C:\\epsilonkit\\workspaces', wslMirrorDistro: 'Ubuntu' },
+    {
+      nestWorkspaces: false,
+      workspaceDir: 'C:\\epsilonkit\\workspaces',
+      wslMirrorDistro: 'Ubuntu'
+    },
     { passive: true }
   )
 

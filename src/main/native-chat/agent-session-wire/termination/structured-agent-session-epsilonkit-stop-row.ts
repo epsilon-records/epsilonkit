@@ -30,7 +30,10 @@ export function epsilonkitStopRowBody(
     }),
     tone: 'error',
     ...(isAgentSessionEpsilonKitStopCause(epsilonkitEnd)
-      ? { presentation: AGENT_SESSION_ORCA_STOP_PRESENTATION, epsilonkitStop: { cause: epsilonkitEnd } }
+      ? {
+          presentation: AGENT_SESSION_ORCA_STOP_PRESENTATION,
+          epsilonkitStop: { cause: epsilonkitEnd }
+        }
       : {})
   }
 }

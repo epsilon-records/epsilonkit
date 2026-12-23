@@ -42,7 +42,9 @@ type AgentHookHandlerDependencies = {
 export function registerAgentHookHandlers(
   ipc: AgentHookIpcRegistrar,
   runtime?: AgentStatusRuntimeEnrichment &
-    Partial<Pick<EpsilonKitRuntimeService, 'terminalWorkerRestartOffers' | 'resolveWorkspaceIdentity'>> &
+    Partial<
+      Pick<EpsilonKitRuntimeService, 'terminalWorkerRestartOffers' | 'resolveWorkspaceIdentity'>
+    > &
     Partial<OwnerWindowAgentStatusRuntime>,
   dependencies: AgentHookHandlerDependencies = {}
 ): void {

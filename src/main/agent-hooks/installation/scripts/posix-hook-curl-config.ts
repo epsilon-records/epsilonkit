@@ -72,7 +72,11 @@ export function buildPosixFormHookPostCommand(options: PosixFormHookPostOptions)
       '  else',
       resolveCurlFdLine('    '),
       ...escapeCurlConfigValueLines('epsilonkit_curl_tok', '"$ORCA_AGENT_HOOK_TOKEN"', '    '),
-      ...escapeCurlConfigValueLines('epsilonkit_curl_launch', '"${ORCA_AGENT_LAUNCH_TOKEN:-}"', '    '),
+      ...escapeCurlConfigValueLines(
+        'epsilonkit_curl_launch',
+        '"${ORCA_AGENT_LAUNCH_TOKEN:-}"',
+        '    '
+      ),
       ...curlLines(
         ['-K "$epsilonkit_curl_fd"'],
         '    ',

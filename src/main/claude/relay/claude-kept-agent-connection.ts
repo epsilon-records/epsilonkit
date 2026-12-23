@@ -59,7 +59,10 @@ export function noteClaudeAgentReplaced(session: {
   acquisitionGeneration: string
 }): void {
   session.events?.appendItem(
-    { provider: 'epsilonkit', clientMessageId: `kept-agent-replaced:${session.acquisitionGeneration}` },
+    {
+      provider: 'epsilonkit',
+      clientMessageId: `kept-agent-replaced:${session.acquisitionGeneration}`
+    },
     {
       kind: 'status',
       tone: 'neutral',

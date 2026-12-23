@@ -218,7 +218,11 @@ describe('offline recovery excludes runtime admission', () => {
         for (let revision = 1; revision <= 5; revision++) {
           expect(
             readFileSync(
-              join(profile.directory, archive, `epsilonkit-data.json.sqlite-export.${revision}.json`),
+              join(
+                profile.directory,
+                archive,
+                `epsilonkit-data.json.sqlite-export.${revision}.json`
+              ),
               'utf8'
             )
           ).toBe(retained[revision - 1].content)

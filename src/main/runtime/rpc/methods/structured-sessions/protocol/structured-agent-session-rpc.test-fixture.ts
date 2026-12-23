@@ -175,9 +175,9 @@ export function dispatcher(
     chatTabPerson: vi.fn(() => 'owner' as const),
     chatTabPeople: vi.fn(() => ['owner' as const]),
     closeChatTabs: vi.fn(async () => ({ hostList: true })),
-    publishStructuredAgentSessionTab: vi.fn<EpsilonKitRuntimeService['publishStructuredAgentSessionTab']>(
-      async (input) => input.capture?.({ tableId: null, presentation: { raw: null, saved: [] } })
-    )
+    publishStructuredAgentSessionTab: vi.fn<
+      EpsilonKitRuntimeService['publishStructuredAgentSessionTab']
+    >(async (input) => input.capture?.({ tableId: null, presentation: { raw: null, saved: [] } }))
   })
   const runtime = {
     structuredAgentModelCatalog: async () => getStructuredAgentSessionHost()?.deps.modelCatalog,

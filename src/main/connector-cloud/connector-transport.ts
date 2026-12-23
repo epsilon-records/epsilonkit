@@ -61,7 +61,8 @@ export function connectorSessionMatches(
   connectorAccount: string | null | undefined
 ): boolean {
   return (
-    connectorAccount === expectedAccountId && getActiveEpsilonKitSessionAccount() === expectedAccountId
+    connectorAccount === expectedAccountId &&
+    getActiveEpsilonKitSessionAccount() === expectedAccountId
   )
 }
 

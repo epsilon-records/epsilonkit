@@ -96,7 +96,10 @@ function workerStartedBy(epsilonkitSessionId: typeof HOME): string {
 describe('worker dock source of a cleared chat', () => {
   it('shows the workers its earlier session started in the session its pane shows now', () => {
     const dispatchId = workerStartedBy(HOME)
-    const live = readWorkerDock(db, { party: formatEpsilonKitSessionAddress(LIVE), direction: 'around' })
+    const live = readWorkerDock(db, {
+      party: formatEpsilonKitSessionAddress(LIVE),
+      direction: 'around'
+    })
     expect(live.identities.map((row) => row.dispatchId)).toEqual([dispatchId])
     const other = readWorkerDock(db, {
       party: formatEpsilonKitSessionAddress(OTHER),
@@ -173,7 +176,8 @@ describe('worker dock source of a cleared chat', () => {
       settlements: [{ dispatchId: failure.dispatchId, settlement: failure.settlement! }]
     })
     expect(
-      readWorkerDock(db, { party: formatEpsilonKitSessionAddress(HOME), direction: 'around' }).identities
+      readWorkerDock(db, { party: formatEpsilonKitSessionAddress(HOME), direction: 'around' })
+        .identities
     ).toEqual([])
   })
 

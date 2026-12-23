@@ -5,8 +5,7 @@ export const VM_COMMAND_SPECS: CommandSpec[] = [
   {
     path: ['vm', 'recipe', 'doctor'],
     summary: 'Validate a per-workspace environment recipe without provisioning by default',
-    usage:
-      'eki vm recipe doctor <recipe-id> [--repo-path <path>] [--provision|--connect] [--json]',
+    usage: 'eki vm recipe doctor <recipe-id> [--repo-path <path>] [--provision|--connect] [--json]',
     allowedFlags: [...LOCAL_COMMAND_FLAGS, 'recipe-id', 'repo-path', 'provision', 'connect'],
     positionalArgs: ['recipe-id'],
     notes: [

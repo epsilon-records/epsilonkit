@@ -108,9 +108,7 @@ function text(fields: Map<string, unknown>, key: string, pattern = /\S/u): strin
   return typeof value === 'string' && pattern.test(value) ? value : null
 }
 
-export function parseEkidPendingActivationIntent(
-  raw: string
-): EkidPendingActivationIntent | null {
+export function parseEkidPendingActivationIntent(raw: string): EkidPendingActivationIntent | null {
   const fields = parseRecord(raw)
   if (!fields || fields.get('schemaVersion') !== 1) {
     return null

@@ -6,10 +6,7 @@ import {
   type EkidActivationTransaction
 } from './ekid-activation-transaction'
 import { readEkidActivationTransaction } from './ekid-activation-transaction-store'
-import {
-  readEkidActivationRecord,
-  writeEkidActivationRecord
-} from './ekid-activation-record-store'
+import { readEkidActivationRecord, writeEkidActivationRecord } from './ekid-activation-record-store'
 import {
   ekidActivationFenceExists,
   withStaleEkidActivationRecoveryLock
@@ -23,10 +20,7 @@ import {
 } from './ekid-recovery-slot'
 import { reconcileEkidDecommission } from '../lifecycle/ekid-decommission-recovery'
 import { recoverFencedEkidStop } from '../lifecycle/ekid-decommission-stop'
-import {
-  recoverEkidIncumbent,
-  type EkidIncumbentRecoveryOptions
-} from './ekid-incumbent-recovery'
+import { recoverEkidIncumbent, type EkidIncumbentRecoveryOptions } from './ekid-incumbent-recovery'
 import type { EkidManagedRefusal } from '../../../shared/remote-runtime/ekid-lifecycle/ekid-managed-runtime'
 import { resumeInterruptedEkidCandidate } from './ekid-interrupted-candidate-resume'
 import { errorMessage } from '../../../shared/errors/error-message'

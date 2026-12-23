@@ -41,7 +41,10 @@ function copyFor(code: BotShareErrorCode): string {
         'This link was updated somewhere else. Open Share bot again to see it.'
       )
     case BOT_SHARE_ERRORS.unavailable:
-      return translate('bots.share.error.unavailable', 'EpsilonKit Cloud doesn’t accept bot shares yet.')
+      return translate(
+        'bots.share.error.unavailable',
+        'EpsilonKit Cloud doesn’t accept bot shares yet.'
+      )
     case BOT_SHARE_ERRORS.avatarRefused:
       return translate(
         'bots.share.error.avatarRefused',

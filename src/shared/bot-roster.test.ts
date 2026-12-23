@@ -8,15 +8,22 @@ const names = ['New bot', 'Ops $HOME `echo X`', '@ops', 'a\\b', "it's"]
 
 // The argv sh hands `eki` for a pasted command line.
 function shArgv(commandLine: string): string[] {
-  const out = spawnSync('/bin/sh', ['-c', `epsilonkit() { printf '%s\\n' "$@"; }; ${commandLine}`], {
-    encoding: 'utf8'
-  })
+  const out = spawnSync(
+    '/bin/sh',
+    ['-c', `epsilonkit() { printf '%s\\n' "$@"; }; ${commandLine}`],
+    {
+      encoding: 'utf8'
+    }
+  )
   return out.stdout.split('\n').slice(0, -1)
 }
 
 describe.skipIf(process.platform === 'win32')('bot names in pasted commands', () => {
   it.each(names)('keeps %s one literal argument', (name) => {
-    expect(shArgv(`epsilonkit --bot ${quotePosixDoubleQuotedUnlessPlain(name)}`)).toEqual(['--bot', name])
+    expect(shArgv(`epsilonkit --bot ${quotePosixDoubleQuotedUnlessPlain(name)}`)).toEqual([
+      '--bot',
+      name
+    ])
     expect(shArgv(`epsilonkit --to ${botAddressArgument(name)}`)).toEqual(['--to', `bot:${name}`])
     expect(shArgv(`epsilonkit ${botSendTarget('bot:x', { name, on: name })}`)).toEqual([
       '--on',

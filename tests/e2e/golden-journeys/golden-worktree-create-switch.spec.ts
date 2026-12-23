@@ -44,7 +44,9 @@ test('creates a worktree, keeps its terminal isolated, and switches back @golden
   try {
     await createWorkspace(epsilonkitPage, workspaceName)
     await expect(
-      epsilonkitPage.locator('[role="option"][aria-current="page"]').filter({ hasText: workspaceName })
+      epsilonkitPage
+        .locator('[role="option"][aria-current="page"]')
+        .filter({ hasText: workspaceName })
     ).toBeVisible({ timeout: 30_000 })
     childWorktreeId = await waitForActiveWorktree(epsilonkitPage)
     // Why: the cleanup force-removes childWorktreeId, so it must never resolve to the original.
@@ -61,7 +63,9 @@ test('creates a worktree, keeps its terminal isolated, and switches back @golden
     await execInTerminal(epsilonkitPage, childPtyId, splitMarkerEchoCommand('worktree', '-b'))
     await waitForTerminalOutput(epsilonkitPage, 'worktree-b')
 
-    await epsilonkitPage.locator(`[role="option"][data-worktree-id="${originalWorktreeId}"]`).click()
+    await epsilonkitPage
+      .locator(`[role="option"][data-worktree-id="${originalWorktreeId}"]`)
+      .click()
     await expect(
       epsilonkitPage.locator(`[role="option"][data-worktree-id="${originalWorktreeId}"]`)
     ).toHaveAttribute('aria-current', 'page', { timeout: 20_000 })

@@ -41,7 +41,10 @@ export function applyThemeBackground(
   }
   const [size, repeat, videoFit] = SIZE[background.size ?? 'cover']
   // Why JSON quoting: registration only admits epsilonkit-plugin-image URLs, and a quoted CSS string cannot break out.
-  root.style.setProperty('--epsilonkit-theme-background-image', `url(${JSON.stringify(background.url)})`)
+  root.style.setProperty(
+    '--epsilonkit-theme-background-image',
+    `url(${JSON.stringify(background.url)})`
+  )
   root.style.setProperty('--epsilonkit-theme-background-size', size)
   root.style.setProperty('--epsilonkit-theme-background-repeat', repeat)
   root.style.setProperty('--epsilonkit-theme-background-video-fit', videoFit)

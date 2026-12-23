@@ -82,7 +82,8 @@ export function useMobileWorkerApprovals({
     useOptionalHostProtocolGates()?.hostCapabilities.includes(
       ORCHESTRATION_PAIRED_WORKER_APPROVALS_RUNTIME_CAPABILITY
     ) === true
-  const party = sessionId && isEpsilonKitSessionId(sessionId) ? formatEpsilonKitSessionAddress(sessionId) : null
+  const party =
+    sessionId && isEpsilonKitSessionId(sessionId) ? formatEpsilonKitSessionAddress(sessionId) : null
   const [received, setReceived] = useState<readonly MobileWorkerApproval[]>(NONE)
   // Kept through a reconnect, so the transcript's lines don't blink; only this party's show.
   const [receipts, setReceipts] = useState<{

@@ -150,7 +150,9 @@ const folded = (
   <div className="space-y-2">
     {row({ run: waitRun })}
     {row({ run: quoteRun })}
-    {row({ run: { ...quoteRun, runId: 'run-2', event: github('comment', 'stablyai/epsilonkit#41760') } })}
+    {row({
+      run: { ...quoteRun, runId: 'run-2', event: github('comment', 'stablyai/epsilonkit#41760') }
+    })}
     {row({ run: deadlineRun })}
     {row({ run: scheduledRun })}
     {row({ run: hookRun })}

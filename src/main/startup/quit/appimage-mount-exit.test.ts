@@ -219,7 +219,9 @@ describe('installAppImageMountExit', () => {
 
   it('closes unrelated descriptors through epsilonkit-provider-exec while keeping the keepalive pipe off stdin', async () => {
     vi.spyOn(process, 'kill').mockReturnValue(true)
-    vi.mocked(resolveLinuxFdClosingExec).mockResolvedValueOnce('/opt/epsilonkit/bin/epsilonkit-provider-exec')
+    vi.mocked(resolveLinuxFdClosingExec).mockResolvedValueOnce(
+      '/opt/epsilonkit/bin/epsilonkit-provider-exec'
+    )
 
     ;(await installExitHook(true))?.()
 
@@ -237,7 +239,9 @@ describe('installAppImageMountExit', () => {
   })
 
   it('does not hook exit under extract-and-run, whose dir is shared across launches', async () => {
-    expect(await installExitHook(true, '/tmp/appimage_extracted_0123abcd/epsilonkit-ide')).toBeUndefined()
+    expect(
+      await installExitHook(true, '/tmp/appimage_extracted_0123abcd/epsilonkit-ide')
+    ).toBeUndefined()
   })
 })
 

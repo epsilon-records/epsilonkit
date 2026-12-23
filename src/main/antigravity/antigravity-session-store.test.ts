@@ -56,7 +56,9 @@ const installationIdPlatforms =
 
 describe('antigravity per-chat session store', () => {
   it('copies only the login slot agy reads on a file-store host, with its flag, and never leaves the other slot behind', async () => {
-    const { dataDir, userHome, geminiDir, canonical } = await makeRoot('epsilonkit-agy-unified-slot-')
+    const { dataDir, userHome, geminiDir, canonical } = await makeRoot(
+      'epsilonkit-agy-unified-slot-'
+    )
     await mkdir(canonical, { recursive: true })
     const prepare = () =>
       prepareAntigravitySessionStore({
@@ -241,7 +243,9 @@ describe('antigravity per-chat session store', () => {
   it.each(installationIdPlatforms)(
     'links every slot to the home installation_id, seeding one only in an existing home (%s)',
     async (platform) => {
-      const { dataDir, userHome, geminiDir, canonical } = await makeRoot('epsilonkit-agy-install-id-')
+      const { dataDir, userHome, geminiDir, canonical } = await makeRoot(
+        'epsilonkit-agy-install-id-'
+      )
       const prepare = (sessionId: string) =>
         prepareAntigravitySessionStore({
           dataDirectory: dataDir,
@@ -293,7 +297,9 @@ describe('antigravity per-chat session store', () => {
   it.each(installationIdPlatforms)(
     'links concurrent first slots in a fresh home to one seeded installation_id (%s)',
     async (platform) => {
-      const { dataDir, userHome, geminiDir, canonical } = await makeRoot('epsilonkit-agy-install-race-')
+      const { dataDir, userHome, geminiDir, canonical } = await makeRoot(
+        'epsilonkit-agy-install-race-'
+      )
       await mkdir(canonical, { recursive: true })
       const sessionIds = Array.from({ length: 10 }, (_, i) => `chat-${i}`)
       await Promise.all(
@@ -754,7 +760,9 @@ describe('antigravity per-chat session store', () => {
   })
 
   it('guards aliased canonical plugin_bin from deletion and strips only real slot copies and swap backups at rest', async () => {
-    const { dataDir, userHome, geminiDir, canonical } = await makeRoot('epsilonkit-agy-plugin-bin-guard-')
+    const { dataDir, userHome, geminiDir, canonical } = await makeRoot(
+      'epsilonkit-agy-plugin-bin-guard-'
+    )
     await mkdir(canonical, { recursive: true })
     const prepare = (sessionId: string) =>
       prepareAntigravitySessionStore({

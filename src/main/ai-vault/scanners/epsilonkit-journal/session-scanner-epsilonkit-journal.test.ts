@@ -4,9 +4,9 @@ import { join } from 'node:path'
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 vi.mock('./session-scanner-epsilonkit-journal-worker', async (importOriginal) =>
-  (await import('./session-scanner-epsilonkit-journal-worker.test-fixture')).realEpsilonKitJournalWorker(
-    await importOriginal()
-  )
+  (
+    await import('./session-scanner-epsilonkit-journal-worker.test-fixture')
+  ).realEpsilonKitJournalWorker(await importOriginal())
 )
 import { disposeRealEpsilonKitJournalWorker } from './session-scanner-epsilonkit-journal-worker.test-fixture'
 import {

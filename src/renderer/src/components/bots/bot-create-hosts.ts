@@ -191,7 +191,9 @@ export function useBotCreateHost(
   const wslHostStatuses = useAppStoreKey('wslHostStatuses')
   const settings = useAppStoreKey('settings', (settings) => settings?.hostSettingOverrides)
   const ownEmail = useAppStoreKey('epsilonkitProfileAuthStatus', (epsilonkitProfileAuthStatus) =>
-    epsilonkitProfileAuthStatus?.state === 'connected' ? epsilonkitProfileAuthStatus.cloud?.email : undefined
+    epsilonkitProfileAuthStatus?.state === 'connected'
+      ? epsilonkitProfileAuthStatus.cloud?.email
+      : undefined
   )
   const onlyKey = only?.join('\n')
   const t = useTranslate()

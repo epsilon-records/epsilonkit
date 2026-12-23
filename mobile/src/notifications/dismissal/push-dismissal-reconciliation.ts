@@ -3,7 +3,10 @@ import { pushMissedSinceRead, type MobilePushDismissalRpcSender } from './push-d
 import { loadHostCatalog } from '../../host-catalog/host-store'
 import { resolveHostIdForFingerprint } from '../payload-identity/push-host-fingerprint'
 import { readNativeNotificationData } from '../payload-identity/native-notification-data'
-import { readEpsilonKitPushPayload, type EpsilonKitPushPayload } from '../payload-identity/push-payload'
+import {
+  readEpsilonKitPushPayload,
+  type EpsilonKitPushPayload
+} from '../payload-identity/push-payload'
 import { dismissRememberedPushNotifications } from './push-tray-dismissal'
 import { rememberPushDismissals } from './push-dismissal-watermarks'
 import {

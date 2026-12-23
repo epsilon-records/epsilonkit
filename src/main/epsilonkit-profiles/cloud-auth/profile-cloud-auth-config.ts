@@ -41,7 +41,9 @@ export function getEpsilonKitCloudAuthConfig(
   env: NodeJS.ProcessEnv = process.env,
   packaged: boolean = isPackagedEpsilonKitBuild(),
   managed: boolean = isDeviceManaged()
-): { configured: true; config: EpsilonKitCloudAuthConfig } | { configured: false; setupMessage: string } {
+):
+  | { configured: true; config: EpsilonKitCloudAuthConfig }
+  | { configured: false; setupMessage: string } {
   // Packaged managed builds pin first-party endpoints so local env vars cannot spoof epsilonkit-cloud.
   const effectiveEnv: NodeJS.ProcessEnv = packaged && managed ? {} : env
   // Plain HTTP token endpoints are development-only.

@@ -8,10 +8,7 @@ import {
   joinRemotePath,
   type RemoteHostPlatform
 } from '../../ssh/remote-host/ssh-remote-platform'
-import {
-  ekidWindowsSlotOpCommand,
-  readEkidWindowsEncodedAnswer
-} from './ekid-remote-windows-node'
+import { ekidWindowsSlotOpCommand, readEkidWindowsEncodedAnswer } from './ekid-remote-windows-node'
 import { EKID_WINDOWS_LOG_TAIL_MARKER } from '../host-state/ekid-windows-host-script'
 import type { EkidRemoteExecTarget } from './ekid-remote-runtime-control'
 

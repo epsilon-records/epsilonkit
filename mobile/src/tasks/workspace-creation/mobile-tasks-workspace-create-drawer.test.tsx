@@ -47,7 +47,12 @@ const linearItem: Extract<ActionableTaskItem, { provider: 'linear' }> = {
   }
 }
 
-const gitRepo: RepoSummary = { id: 'repo-git', displayName: 'epsilonkit', path: '/r/epsilonkit', kind: 'git' }
+const gitRepo: RepoSummary = {
+  id: 'repo-git',
+  displayName: 'epsilonkit',
+  path: '/r/epsilonkit',
+  kind: 'git'
+}
 const folderProject: RepoSummary = {
   id: 'project-folder',
   displayName: 'Multi-Repo Project',

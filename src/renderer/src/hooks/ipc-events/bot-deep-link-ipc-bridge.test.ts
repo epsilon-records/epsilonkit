@@ -66,7 +66,10 @@ describe('the "Open EpsilonKit" fallback of Sign in with Slack', () => {
     await openConnectorLink('slack')
     expect(mocks.redeem).toHaveBeenCalledWith('slack', 't')
     expect(mocks.success).toHaveBeenCalledWith('Slack linked.')
-    expect(mocks.openSettingsTarget).toHaveBeenCalledWith({ pane: 'epsilonkit-account', repoId: null })
+    expect(mocks.openSettingsTarget).toHaveBeenCalledWith({
+      pane: 'epsilonkit-account',
+      repoId: null
+    })
   })
 
   it("explains Slack's own failure, never GitHub's", async () => {

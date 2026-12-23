@@ -39,7 +39,12 @@ export function mapBodyLinks(
           ? { usageLimitTurnItemId: link(block.usageLimitTurnItemId) }
           : {}),
         ...(block.epsilonkitStop?.turnItemId !== undefined
-          ? { epsilonkitStop: { ...block.epsilonkitStop, turnItemId: link(block.epsilonkitStop.turnItemId) } }
+          ? {
+              epsilonkitStop: {
+                ...block.epsilonkitStop,
+                turnItemId: link(block.epsilonkitStop.turnItemId)
+              }
+            }
           : {})
       }
     })

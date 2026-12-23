@@ -33,7 +33,8 @@ describe('resolveBundledBunAotWorkerPath', () => {
     expect(
       resolveBundledBunAotWorkerPath('foreign-sqlite-reader-entry.js', {
         hasBundledWorkers: true,
-        bunMain: '\\\\?\\B:\\~BUN\\root\\config\\scripts\\desktop-build\\epsilonkit-runtime-bun-entry.ts'
+        bunMain:
+          '\\\\?\\B:\\~BUN\\root\\config\\scripts\\desktop-build\\epsilonkit-runtime-bun-entry.ts'
       })
     ).toBe(
       '\\\\?\\B:\\~BUN\\root\\src\\main\\foreign-sqlite-readers\\foreign-sqlite-reader-entry.js'

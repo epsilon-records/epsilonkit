@@ -54,7 +54,10 @@ function context(
 ): RpcContext {
   return {
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the migration methods call only the runtime members stubbed here.
-    runtime: { stageEkidMigrationCatalog, ...runtimeOverrides } as unknown as EpsilonKitRuntimeService,
+    runtime: {
+      stageEkidMigrationCatalog,
+      ...runtimeOverrides
+    } as unknown as EpsilonKitRuntimeService,
     clientKind: 'runtime',
     pairedDeviceId: 'paired-desktop',
     ...overrides

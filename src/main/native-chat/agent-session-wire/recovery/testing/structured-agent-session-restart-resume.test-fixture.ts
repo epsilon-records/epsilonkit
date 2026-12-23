@@ -187,6 +187,7 @@ export function resumableSet(input: {
     supportsRecord: () => true,
     latestPrompt: () => 'fix the auth bug',
     movedOn: () => false,
-    savedByNewerEpsilonKit: (sessionId) => input.savedByNewerEpsilonKit?.includes(sessionId) === true
+    savedByNewerEpsilonKit: (sessionId) =>
+      input.savedByNewerEpsilonKit?.includes(sessionId) === true
   })
 }

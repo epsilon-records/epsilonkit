@@ -82,7 +82,10 @@ it("selecting another account drops only the rows seen under that login; other h
     write(FULL, 'live', fp)
   }
   store.forgetSeenRows(['host-fp'])
-  expect([store.shouldRefresh('host-fp'), store.shouldRefresh('epsilonkit-fp')]).toEqual([true, false])
+  expect([store.shouldRefresh('host-fp'), store.shouldRefresh('epsilonkit-fp')]).toEqual([
+    true,
+    false
+  ])
   write(DEGRADED, 'discovery', 'host-fp')
   write(DEGRADED, 'discovery', 'epsilonkit-fp')
   expect(ids('host-fp')).toEqual(DEGRADED.map((model) => model.id))

@@ -18,7 +18,11 @@ vi.mock('./bot-team-share-rpc', () => ({
   resendBotTeamShare: vi.fn(async () => ({ emailed: true }))
 }))
 vi.mock('@/lib/bot-host-epsilonkit-account', () => ({
-  useBotHostEpsilonKitAccount: () => ({ state: 'signed-in', email: 'jo@acme.co', displayName: 'Jo' }),
+  useBotHostEpsilonKitAccount: () => ({
+    state: 'signed-in',
+    email: 'jo@acme.co',
+    displayName: 'Jo'
+  }),
   useBotHostOnOwnAccount: () => true
 }))
 // A Slack workspace with a member and a search that finds people: none of it may reach the dialog.

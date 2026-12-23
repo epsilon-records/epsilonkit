@@ -1,5 +1,8 @@
 import type { EpsilonKitCloudAuthConfig } from '../cloud-auth/profile-cloud-auth-config'
-import { EpsilonKitCloudRequestError, selectEpsilonKitCloudOrg } from '../cloud-auth/profile-cloud-client'
+import {
+  EpsilonKitCloudRequestError,
+  selectEpsilonKitCloudOrg
+} from '../cloud-auth/profile-cloud-client'
 import { forceRefreshEpsilonKitCloudSession } from '../cloud-session/profile-cloud-session-refresh'
 import type { ActiveEpsilonKitProfileState } from '../profile-index-store'
 import type { EpsilonKitProfileListState } from '../../../shared/epsilonkit-profiles/epsilonkit-profiles'

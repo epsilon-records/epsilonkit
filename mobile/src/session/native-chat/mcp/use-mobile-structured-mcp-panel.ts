@@ -130,7 +130,15 @@ export function useMobileStructuredMcpPanel<TCommands extends object>(
   const mcpPanel = useMemo(
     () =>
       offered
-        ? { open, close, request, refreshKey, manage: canManage ? manage : null, agentLabel, epsilonkit }
+        ? {
+            open,
+            close,
+            request,
+            refreshKey,
+            manage: canManage ? manage : null,
+            agentLabel,
+            epsilonkit
+          }
         : null,
     [agentLabel, canManage, close, manage, offered, open, epsilonkit, refreshKey, request]
   )

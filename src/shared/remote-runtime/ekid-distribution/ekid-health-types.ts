@@ -12,11 +12,7 @@ export type PairingOfferUnavailableReason =
   | 'relay_mint_failed'
   | 'network_exposure_failed'
 
-export type EkidDaemonHealthVerdict =
-  | 'healthy'
-  | 'unreachable'
-  | 'rejected'
-  | 'pty-spawn-unhealthy'
+export type EkidDaemonHealthVerdict = 'healthy' | 'unreachable' | 'rejected' | 'pty-spawn-unhealthy'
 
 export type EkidProfileStateAuthoritySelection = {
   backend: 'sqlite'

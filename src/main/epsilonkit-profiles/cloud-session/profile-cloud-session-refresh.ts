@@ -1,6 +1,9 @@
 import type { EpsilonKitCloudAuthConfig } from '../cloud-auth/profile-cloud-auth-config'
 import type { ActiveEpsilonKitProfileState } from '../profile-index-store'
-import { epsilonkitCloudSessionKey, type EpsilonKitCloudSession } from './profile-cloud-session-store'
+import {
+  epsilonkitCloudSessionKey,
+  type EpsilonKitCloudSession
+} from './profile-cloud-session-store'
 import { sessionBelongsToProfile } from './profile-cloud-session-identity'
 import {
   isAmbiguousCloudRequestFailure,

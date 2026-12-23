@@ -160,7 +160,8 @@ export function creatorSession(
   return {
     sessionId: dispatch.creator_epsilonkit_session_id,
     dispatchId,
-    terminalCreated: dispatch.creator_epsilonkit_session_id === null && dispatch.creator_handle !== null
+    terminalCreated:
+      dispatch.creator_epsilonkit_session_id === null && dispatch.creator_handle !== null
   }
 }
 

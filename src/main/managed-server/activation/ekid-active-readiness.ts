@@ -96,10 +96,7 @@ export async function probeActiveEkidReadiness(
   )
   const readiness = activeEkidReadinessFromOutput(
     target.host,
-    await execEkidRemote(
-      target,
-      readEkidReadinessNowCommand(target.host, target.remoteInstallDir)
-    ),
+    await execEkidRemote(target, readEkidReadinessNowCommand(target.host, target.remoteInstallDir)),
     expectation
   )
   // The active slot is live and ready: an earlier run of launch refusals on this host is over.

@@ -10,9 +10,7 @@ export const EKID_MIGRATION_REQUEST_PARAMS_BUDGET_BYTES =
   REMOTE_RUNTIME_MAX_INBOUND_REQUEST_JSON_BYTES - REMOTE_RUNTIME_REQUEST_ENVELOPE_RESERVE_BYTES
 
 /** Reject oversized manifest requests before fencing: stage/state/full abort would all exceed the sealed frame and close its socket. */
-export function assertEkidMigrationRequestFits(params: {
-  manifest: EkidMigrationManifest
-}): void {
+export function assertEkidMigrationRequestFits(params: { manifest: EkidMigrationManifest }): void {
   if (!ekidMigrationRequestFits(params)) {
     throw new Error(
       describeOversizedEkidMigrationPayload(

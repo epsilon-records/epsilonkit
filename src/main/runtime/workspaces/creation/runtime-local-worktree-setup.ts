@@ -29,7 +29,10 @@ import type { RuntimeStore } from '../../construction/runtime-store-contract'
 
 /** Build committed host setup trust from a RuntimeStore for callers that omit approval hashes. */
 export function storeSetupTrustContext(store: RuntimeStore): UnattendedSetupTrustContext {
-  return { trustedEpsilonKitHooks: getCommittedStoreTrustedEpsilonKitHooks(store), repos: store.getRepos() }
+  return {
+    trustedEpsilonKitHooks: getCommittedStoreTrustedEpsilonKitHooks(store),
+    repos: store.getRepos()
+  }
 }
 
 /** Share setup decision between pre-add admission and post-add execution so allowed creates cannot fail after making the worktree. */

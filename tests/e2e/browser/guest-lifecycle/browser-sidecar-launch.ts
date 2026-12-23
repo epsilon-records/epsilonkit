@@ -15,7 +15,10 @@ export function launchOwnedBrowserForE2E(profile: string): ReturnType<typeof spa
   return spawnProcess({
     program: resolveElectronExecutable(process.cwd()),
     args: [
-      ...getEpsilonKitElectronLaunchArgs(path.join(process.cwd(), 'out', 'main', 'index.js'), false),
+      ...getEpsilonKitElectronLaunchArgs(
+        path.join(process.cwd(), 'out', 'main', 'index.js'),
+        false
+      ),
       '--serve',
       '--serve-port',
       '0',

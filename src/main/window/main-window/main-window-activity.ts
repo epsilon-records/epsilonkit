@@ -1,8 +1,5 @@
 import { BrowserWindow, ipcMain } from 'electron'
-import {
-  isEkidSidecarLaunch,
-  isWindowlessLaunch
-} from '../activation/foreground-activation-policy'
+import { isEkidSidecarLaunch, isWindowlessLaunch } from '../activation/foreground-activation-policy'
 
 const ACTIVE_CHANGED_CHANNEL = 'window:active-changed'
 const IS_ACTIVE_CHANNEL = 'window:isActive'

@@ -279,7 +279,10 @@ export const ORCHESTRATION_DISPATCH_METHODS = [
         // Only a pre-dispatch preview may use the inspecting caller as a stand-in.
         const coordinatorHandle = ctx?.creator_epsilonkit_session_id
           ? formatEpsilonKitSessionAddress(ctx.creator_epsilonkit_session_id)
-          : epsilonkitSessionIdOrHandle((ctx ? ctx.creator_handle : params.from) ?? 'coordinator', db)
+          : epsilonkitSessionIdOrHandle(
+              (ctx ? ctx.creator_handle : params.from) ?? 'coordinator',
+              db
+            )
         const preamble = buildDispatchPreamble({
           taskId: task.id,
           // Use the real Dispatch id for matching previews; use a placeholder before dispatch.

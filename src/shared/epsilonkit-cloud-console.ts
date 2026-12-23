@@ -16,12 +16,16 @@ export type EpsilonKitCloudConsoleOpenResult =
   | { status: 'unconfigured' }
   | { status: 'failed'; error: string }
 
-export function isEpsilonKitCloudConsoleSection(value: unknown): value is EpsilonKitCloudConsoleSection {
+export function isEpsilonKitCloudConsoleSection(
+  value: unknown
+): value is EpsilonKitCloudConsoleSection {
   return ORCA_CLOUD_CONSOLE_SECTIONS.some((section) => section === value)
 }
 
 /** UI only: the console re-checks access server side. */
-export function isEpsilonKitCloudConsoleAvailable(auth: EpsilonKitProfileAuthStatus | null): boolean {
+export function isEpsilonKitCloudConsoleAvailable(
+  auth: EpsilonKitProfileAuthStatus | null
+): boolean {
   return (
     auth?.state === 'connected' && auth.capabilities?.flags[ORCA_CLOUD_CONSOLE_CAPABILITY] === true
   )

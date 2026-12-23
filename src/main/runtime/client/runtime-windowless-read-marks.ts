@@ -25,7 +25,9 @@ export abstract class EpsilonKitRuntimeWithWindowlessReadMarks extends EpsilonKi
     return getCommittedStoreTrustedEpsilonKitHooks(this.store)
   }
 
-  async mutateEpsilonKitHookTrust(params: UiMutateEpsilonKitHookTrustParams): Promise<PersistedUIState> {
+  async mutateEpsilonKitHookTrust(
+    params: UiMutateEpsilonKitHookTrustParams
+  ): Promise<PersistedUIState> {
     if (!this.store) {
       throw new Error('runtime_unavailable')
     }

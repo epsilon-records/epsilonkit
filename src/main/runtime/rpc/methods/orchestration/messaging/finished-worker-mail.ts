@@ -14,7 +14,10 @@ import type { MessageRouting } from '../routing'
 
 /** A terminal also proves its process, so a new process in the same pane is not taken for the old worker;
  *  a session caller is already bound to its own identity. */
-type FinishedSender = Pick<OrchestrationCallerIdentity, 'address' | 'paneKey' | 'epsilonkitSessionId'> & {
+type FinishedSender = Pick<
+  OrchestrationCallerIdentity,
+  'address' | 'paneKey' | 'epsilonkitSessionId'
+> & {
   processIncarnation: () => string | undefined
 }
 

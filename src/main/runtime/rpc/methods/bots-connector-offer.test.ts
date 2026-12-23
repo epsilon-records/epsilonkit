@@ -38,7 +38,9 @@ const BOT = {
 
 vi.mock('../../../bots/bot-session-tabs', () => ({ botOfSession: () => BOT }))
 vi.mock('../../../bots/bot-group-session-access', () => ({ refuseBotGroupRoomCard: () => {} }))
-vi.mock('../../../bots/epsilonkit-sign-in-server', () => ({ epsilonkitSignInServer: () => undefined }))
+vi.mock('../../../bots/epsilonkit-sign-in-server', () => ({
+  epsilonkitSignInServer: () => undefined
+}))
 vi.mock('../../../bots/bot-google-access', () => ({
   hostGoogleBotState: async () => ({ allowed: true, host: 'connected' })
 }))

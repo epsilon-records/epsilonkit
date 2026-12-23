@@ -16,7 +16,9 @@ export function formatCliStatus(status: CliStatusResult): string {
     `runtimeId: ${status.runtime.runtimeId ?? 'none'}`,
     `graphState: ${status.graph.state}`,
     ...(status.runtime.degradations ?? []).map((degradation) => `degraded: ${degradation.message}`),
-    ...(status.caller === undefined ? [] : [`epsilonkitSessionId: ${formatStatusCaller(status.caller)}`])
+    ...(status.caller === undefined
+      ? []
+      : [`epsilonkitSessionId: ${formatStatusCaller(status.caller)}`])
   ].join('\n')
 }
 

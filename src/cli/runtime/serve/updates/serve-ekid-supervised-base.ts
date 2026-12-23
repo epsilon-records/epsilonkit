@@ -71,7 +71,9 @@ async function readPackageBase(
   const pkg: unknown = JSON.parse(await readFile(join(appRoot, 'out', 'package.json'), 'utf8'))
   const appVersion = pkg && typeof pkg === 'object' && 'version' in pkg ? pkg.version : null
   if (typeof appVersion !== 'string' || !isValidAppVersion(appVersion)) {
-    throw new Error(`the installed EpsilonKit package names no valid version (${String(appVersion)}).`)
+    throw new Error(
+      `the installed EpsilonKit package names no valid version (${String(appVersion)}).`
+    )
   }
   const manifest = await readFile(
     join(dirname(appRoot), 'ekid-template', EKID_TEMPLATE_MANIFEST_FILENAME),

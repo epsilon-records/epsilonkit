@@ -64,7 +64,10 @@ describe('a chat-lineage worker start', () => {
       chatLineage: true
     })
     const fallback = await resolveWorkerStartModeOnHost(runtime, lineage, place, 'hermes')
-    expect(fallback).toMatchObject({ mode: 'terminal', reason: 'chat_cannot_run_epsilonkit_commands' })
+    expect(fallback).toMatchObject({
+      mode: 'terminal',
+      reason: 'chat_cannot_run_epsilonkit_commands'
+    })
     expect(fallback.detail).toBe(
       `Workers started from a persistent agent's home, and their workers, run as structured chat sessions, but ${gap}, so its chats here can't run EpsilonKit commands as themselves; started a terminal agent worker instead.`
     )

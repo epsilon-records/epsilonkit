@@ -258,7 +258,10 @@ async function launches() {
   const userDataDir = mkdtempSync(path.join(work, 'profile-'))
   let session = null
   try {
-    session = await launchInstalledApp({ exePath: path.join(INSTALL_DIR, 'EpsilonKit.exe'), userDataDir })
+    session = await launchInstalledApp({
+      exePath: path.join(INSTALL_DIR, 'EpsilonKit.exe'),
+      userDataDir
+    })
     return true
   } catch (error) {
     log(`launch failed: ${error.message.split('\n')[0]}`)

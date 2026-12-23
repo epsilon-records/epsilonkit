@@ -154,7 +154,11 @@ it('rejects a preview after its expiresAt deadline passes', async () => {
   const { store, signal } = selectedChatsFixture()
   const readSettings = store.getSettings
   store.getSettings = () => ({ ...readSettings(), deleteEpsilonKitChatsWithWorkspace: false })
-  const oldChats = new OldEpsilonKitChats(store, signal, new ChatHistorySweepSchedule(store, signal))
+  const oldChats = new OldEpsilonKitChats(
+    store,
+    signal,
+    new ChatHistorySweepSchedule(store, signal)
+  )
   const preview = await oldChats.preview()
   expect(preview).not.toBeNull()
   vi.spyOn(Date, 'now').mockReturnValue(preview!.expiresAt)

@@ -11,7 +11,10 @@ const WORKTREE_ID = 'repo::/scan'
 const WINDOW_ID = 7
 const LEAF = { tabId: 'tab', worktreeId: WORKTREE_ID, leafId: 'leaf' }
 
-function focusRuntime(notifier: Partial<RuntimeNotifier>, livePty = false): EpsilonKitRuntimeService {
+function focusRuntime(
+  notifier: Partial<RuntimeNotifier>,
+  livePty = false
+): EpsilonKitRuntimeService {
   setRuntimeDesktopSurface({
     showNotification: () => false,
     hasWindow: (id) => id === WINDOW_ID,

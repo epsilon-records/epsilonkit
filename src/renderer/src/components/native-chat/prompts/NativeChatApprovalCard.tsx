@@ -379,7 +379,10 @@ export function NativeChatApprovalCard({
                     />
                   ) : null}
                   {newerSubject ? (
-                    <p data-native-chat-approval-needs-newer-epsilonkit="true" className="break-words">
+                    <p
+                      data-native-chat-approval-needs-newer-epsilonkit="true"
+                      className="break-words"
+                    >
                       {t(
                         'components.native-chat.approval.needsNewerEpsilonKit',
                         'This request needs a newer version of EpsilonKit.'

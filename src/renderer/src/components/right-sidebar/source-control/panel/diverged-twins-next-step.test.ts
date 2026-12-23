@@ -16,7 +16,10 @@ const twins: GitUpstreamStatus = {
 const base = {
   conflictOperation: 'unknown' as const,
   remoteStatus: twins,
-  epsilonkitRebase: epsilonkitRebaseMarkerFromResult('topic', { integratedUpstreamOid: 'u1', headOid: 'h1' }),
+  epsilonkitRebase: epsilonkitRebaseMarkerFromResult('topic', {
+    integratedUpstreamOid: 'u1',
+    headOid: 'h1'
+  }),
   branchName: 'topic',
   pushTarget: undefined,
   statusHead: 'h1',

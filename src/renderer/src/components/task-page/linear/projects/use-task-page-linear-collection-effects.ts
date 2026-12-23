@@ -9,7 +9,9 @@ import { useTaskSearchDebouncedApply } from '../../use-task-search-debounced-app
 import { clampLinearIssueListLimit } from '../../../../../../shared/linear/issue-read-limits'
 import { useTaskPageLinearCustomViewEffects } from '../views/use-task-page-linear-custom-view-effects'
 
-export function useTaskPageLinearCollectionEffectsPrelude(model: TaskPageLinearInEpsilonKitEffectsModel) {
+export function useTaskPageLinearCollectionEffectsPrelude(
+  model: TaskPageLinearInEpsilonKitEffectsModel
+) {
   const {
     setTaskResumeState,
     getCachedLinearProjects,

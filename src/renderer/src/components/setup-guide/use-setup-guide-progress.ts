@@ -80,7 +80,9 @@ export function useSetupGuideProgress(
     readSetupScriptProbeCache,
     readSetupScriptProbeCache
   )
-  const computerUseBlocked = useEpsilonKitTeamFeatureBlocked(ORCA_CLOUD_TEAM_POLICY_FLAGS.computerUse)
+  const computerUseBlocked = useEpsilonKitTeamFeatureBlocked(
+    ORCA_CLOUD_TEAM_POLICY_FLAGS.computerUse
+  )
   const browserUseBlocked = useEpsilonKitTeamFeatureBlocked(ORCA_CLOUD_TEAM_POLICY_FLAGS.browserUse)
   const skillOptions = {
     enabled: shouldRefreshCoreState && activeSkillRuntime.enabled,

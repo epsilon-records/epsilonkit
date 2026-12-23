@@ -105,7 +105,9 @@ export function buildNativeChatPickerItems(
   const available = commandAvailable
     ? commands.filter(({ name }) => commandAvailable(name))
     : commands
-  const epsilonkitNames = new Set(available.filter((c) => c.epsilonkitOwned).map((command) => command.name))
+  const epsilonkitNames = new Set(
+    available.filter((c) => c.epsilonkitOwned).map((command) => command.name)
+  )
   const resolvedCommands = available.filter(
     (command) =>
       command.epsilonkitOwned ||

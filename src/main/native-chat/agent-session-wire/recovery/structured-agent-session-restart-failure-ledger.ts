@@ -248,7 +248,8 @@ export function createStructuredAgentSessionRestartFailureLedger(deps: {
         }
         await beforeClearAll()
         // Dismiss only shown records; newer chats belong to compatible builds.
-        const keep = (marker: AgentSessionResumeMarker) => deps.savedByNewerEpsilonKit(marker.sessionId)
+        const keep = (marker: AgentSessionResumeMarker) =>
+          deps.savedByNewerEpsilonKit(marker.sessionId)
         return (await deps.capsule?.clearAll(deps.now(), keep)) ?? NO_RECOVERY_DISMISSAL
       })
   }

@@ -84,7 +84,11 @@ it('keeps restart attribution through replay without changing agent bytes or hid
       page: { ...page, direction: 'before', items: [item(1, 'epsilonkit:older', body)] }
     })
   )
-  expect(older.items.map((row) => row.itemId)).toEqual(['epsilonkit:older', 'epsilonkit:resume', note.itemId])
+  expect(older.items.map((row) => row.itemId)).toEqual([
+    'epsilonkit:older',
+    'epsilonkit:resume',
+    note.itemId
+  ])
   const retained = reduce(
     older,
     wire({

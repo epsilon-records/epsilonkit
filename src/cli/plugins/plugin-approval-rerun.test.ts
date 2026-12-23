@@ -8,7 +8,9 @@ it.each([
   ['plugin install a.b --approve --environment prod', 'plugin install a.b --environment prod'],
   ['--approve plugin install a.b', 'plugin install a.b']
 ])('preserves non-approval arguments in %s', (input, kept) => {
-  expect(rerun.approvalRerunCommand(input.split(' '), 'ap1')).toBe(`epsilonkit ${kept} --approve ap1`)
+  expect(rerun.approvalRerunCommand(input.split(' '), 'ap1')).toBe(
+    `epsilonkit ${kept} --approve ap1`
+  )
 })
 
 it('keeps the plugin command when a bare --approve precedes it in dev watch', () => {

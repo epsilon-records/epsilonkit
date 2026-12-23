@@ -170,7 +170,9 @@ function seedCodexOpen(size: number, withRunningTurn: boolean, io: ReturnType<ty
   const readSpy = vi
     .spyOn(foreignReads, 'readCodexGoneRunRolloutFromWorker')
     .mockImplementation(io.wrap('sql', async () => ({ status: 'absent' as const })))
-  const managedSpy = vi.spyOn(homes, 'resolveEpsilonKitManagedCodexHomePath').mockReturnValue(codexHome)
+  const managedSpy = vi
+    .spyOn(homes, 'resolveEpsilonKitManagedCodexHomePath')
+    .mockReturnValue(codexHome)
   const systemSpy = vi.spyOn(homes, 'getSystemCodexHomePath').mockReturnValue(codexHome)
   const statusPublished = Promise.withResolvers<void>()
   const unsubStatus = host.subscribeStatus({

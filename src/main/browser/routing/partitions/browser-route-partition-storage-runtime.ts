@@ -61,7 +61,10 @@ export async function collectOrphanedBrowserRoutePartitionStorage(
   )
   const liveStorageScopes = new Set(
     (await listEnvironments(getRuntimeEnvironmentRegistryRoot())).map((environment) =>
-      deriveBrowserRoutePartitionStorageScope({ epsilonkitProfileId, environmentId: environment.id })
+      deriveBrowserRoutePartitionStorageScope({
+        epsilonkitProfileId,
+        environmentId: environment.id
+      })
     )
   )
   if (!listLocalSshTargetIds) {

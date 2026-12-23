@@ -139,7 +139,9 @@ async function assertBoundaryRetryGuard(page: Page): Promise<void> {
   ).toHaveCount(0)
   expect(await page.evaluate(() => window.api.onboarding.get())).toEqual(before)
 
-  await page.evaluate(() => window.__store!.setState({ activeEpsilonKitProfileId: 'other-test-profile' }))
+  await page.evaluate(() =>
+    window.__store!.setState({ activeEpsilonKitProfileId: 'other-test-profile' })
+  )
   await expect(page.getByText('Pick where new agents open.', { exact: true })).toBeVisible()
   await page.evaluate(
     (activeEpsilonKitProfileId) => window.__store!.setState({ activeEpsilonKitProfileId }),
@@ -181,7 +183,9 @@ async function assertLiveHomeTerminal(electronApp: ElectronApplication, epsilonk
   await ensureTerminalVisible(epsilonkitPage, 30_000)
   await waitForActiveTerminalManager(epsilonkitPage, 30_000)
   const ptyId = await waitForActivePanePtyId(epsilonkitPage, 30_000)
-  await expect.poll(() => epsilonkitPage.evaluate((id) => window.api.pty.hasPty(id), ptyId)).toBe(true)
+  await expect
+    .poll(() => epsilonkitPage.evaluate((id) => window.api.pty.hasPty(id), ptyId))
+    .toBe(true)
   await waitForTerminalOutput(epsilonkitPage, GOLDEN_STUB_READY_MARKER, 30_000)
   await focusActiveTerminalInput(epsilonkitPage)
   await epsilonkitPage.keyboard.type('exit')
@@ -228,7 +232,10 @@ for (const arm of ['control', 'treatment'] as const) {
   test.describe(arm, () => {
     test.use({ epsilonkitAppExtraEnv: { ORCA_E2E_ONBOARDING_AGENT_SURFACE_ARM: arm } })
 
-    test('fresh profile opens a live Home terminal @golden', async ({ electronApp, epsilonkitPage }) => {
+    test('fresh profile opens a live Home terminal @golden', async ({
+      electronApp,
+      epsilonkitPage
+    }) => {
       await waitForSessionReady(epsilonkitPage)
       const modal = epsilonkitPage.locator('[data-onboarding-modal]')
       const title = modal.getByRole('heading', { name: 'How do you want to work with agents?' })
@@ -266,7 +273,9 @@ for (const arm of ['control', 'treatment'] as const) {
         await assertPreferenceWriteFailure(epsilonkitPage)
         await chooseOnboardingAgentSurface(epsilonkitPage, 'chat')
         expect(
-          await epsilonkitPage.evaluate(async () => (await window.api.settings.get()).agentDefaultSurface)
+          await epsilonkitPage.evaluate(
+            async () => (await window.api.settings.get()).agentDefaultSurface
+          )
         ).toBe(surfaceBefore)
         // Jumping back keeps focus on the step bar.
         const surfaceStep = modal.getByRole('button', {
@@ -279,7 +288,9 @@ for (const arm of ['control', 'treatment'] as const) {
       }
       await chooseOnboardingAgentSurface(epsilonkitPage)
       expect(
-        await epsilonkitPage.evaluate(async () => (await window.api.settings.get()).agentDefaultSurface)
+        await epsilonkitPage.evaluate(
+          async () => (await window.api.settings.get()).agentDefaultSurface
+        )
       ).toBe(surfaceBefore)
       await configureGoldenStubAgent(epsilonkitPage)
       await modal.getByRole('button', { name: /^Codex\b/ }).click()

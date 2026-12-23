@@ -69,7 +69,8 @@ export class CodexAccountHistoryPasses {
       this.censusHomes = (homes ?? []).map((home) => normalizeHome(home))
       return homes && this.censusHomes
     },
-    markerPath: () => join(getEpsilonKitUserDataPath(), 'codex-account-history', 'move-status-sent.json')
+    markerPath: () =>
+      join(getEpsilonKitUserDataPath(), 'codex-account-history', 'move-status-sent.json')
   })
 
   /**

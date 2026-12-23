@@ -60,9 +60,7 @@ async function observeInstance(
   // macOS reads start time by forking setuid ps: run it async so polls never block this loop.
   // Linux procfs, Windows kernel reads and recorded incarnations stay with the sync readers.
   const startedAtMs =
-    process.platform !== 'darwin' ||
-    options.startedAtMs ||
-    recordedEkidProcessIncarnation(recorded)
+    process.platform !== 'darwin' || options.startedAtMs || recordedEkidProcessIncarnation(recorded)
       ? undefined
       : ((await getPsProcessIdentityAsync(instance.pid))?.startedAtMs ?? null)
   // Wall-clock drift alone cannot prove PID reuse.

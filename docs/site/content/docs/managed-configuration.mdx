@@ -14,14 +14,14 @@ For enterprise control over plugin sources, see [Centrally managed catalogs](/do
 | Platform    | Location                                                                                       |
 | ----------- | ---------------------------------------------------------------------------------------------- |
 | **macOS**   | `/Library/Managed Preferences/com.stablyai.orca.plist` (preference domain `com.stablyai.orca`) |
-| **Windows** | `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\StablyAI\EpsilonKit`                                           |
-| **Linux**   | `/etc/epsilonkit/managed-policy.json` (owned by `root:root`, mode `0644`, no symlinks)               |
+| **Windows** | `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\StablyAI\EpsilonKit`                                     |
+| **Linux**   | `/etc/epsilonkit/managed-policy.json` (owned by `root:root`, mode `0644`, no symlinks)         |
 
 ## Configuration keys
 
 | Key                 | Type                                 | Default                            | Behavior                                                                                                  |
 | ------------------- | ------------------------------------ | ---------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `requireSignIn`     | Boolean (or DWORD `1`)               | `true` when `allowedOrgIds` is set | Requires signing in with an approved organization before using EpsilonKit Desktop, `ekid`, or `eki` CLI.      |
+| `requireSignIn`     | Boolean (or DWORD `1`)               | `true` when `allowedOrgIds` is set | Requires signing in with an approved organization before using EpsilonKit Desktop, `ekid`, or `eki` CLI.  |
 | `allowedOrgIds`     | `string[]` or comma-separated string | _Optional_                         | Restricts sign-in and organization switching to specific organization IDs (`org_...`).                    |
 | `ssoDomainHint`     | Hostname string                      | _Optional_                         | Passed as `domain_hint` during sign-in to route directly to your identity provider.                       |
 | `offlineGraceHours` | Integer (`1`–`720`)                  | `72`                               | Hours a signed-in device may continue working offline before requiring an online refresh.                 |

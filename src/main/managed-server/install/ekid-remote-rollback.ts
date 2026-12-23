@@ -60,9 +60,7 @@ export async function rollbackEkid(input: EkidRollbackOptions): Promise<EkidRoll
       withEkidActivationLock(
         options,
         async (lock) => {
-          if (
-            !sameEkidActivationRecord(await readEkidActivationRecord(options), options.record)
-          ) {
+          if (!sameEkidActivationRecord(await readEkidActivationRecord(options), options.record)) {
             return {
               outcome: 'refused',
               code: 'ekid_rollback_record_changed',

@@ -104,8 +104,16 @@ describe.skipIf(!isWindows || !e2eOptIn)('computer-use Windows e2e (Notepad)', (
   test('click and type-text send synthetic input to the document', async () => {
     const app = getNotepadAppSelector()
     const before = parseJsonOutput<{ result: ComputerSnapshotResult }>(
-      (await runEpsilonKitCli(['computer', 'get-app-state', '--app', app, '--no-screenshot', '--json']))
-        .stdout
+      (
+        await runEpsilonKitCli([
+          'computer',
+          'get-app-state',
+          '--app',
+          app,
+          '--no-screenshot',
+          '--json'
+        ])
+      ).stdout
     )
     const documentIndex = findRoleIndex(before.result.snapshot.treeText, editableRolePattern)
     expect(documentIndex).toBeGreaterThanOrEqual(0)

@@ -85,9 +85,13 @@ describe('extension load directories', () => {
       '/epsilonkit-original-worker.js'
     ])
     // Under an older build's wrapper (a downgrade), whose own shim already ran.
-    expect(importedScripts(worker, '/epsilonkit-background.js')).toEqual(['/epsilonkit-original-worker.js'])
+    expect(importedScripts(worker, '/epsilonkit-background.js')).toEqual([
+      '/epsilonkit-original-worker.js'
+    ])
     expect(readFileSync(join(directory, 'epsilonkit-original-worker.js'), 'utf8')).toBe(WORKER)
-    expect(readFileSync(join(directory, 'epsilonkit-extension-api.js'), 'utf8')).toBe('/* shim v1 */')
+    expect(readFileSync(join(directory, 'epsilonkit-extension-api.js'), 'utf8')).toBe(
+      '/* shim v1 */'
+    )
     expect(readJson(join(directory, 'epsilonkit-extension-api-token.json'))).toEqual({
       token: getBrowserExtensionWorkerToken(first.extensionId)
     })
@@ -100,7 +104,9 @@ describe('extension load directories', () => {
     const updated = await prepareBrowserExtensionDirectory({ source: 'webstore', path: directory })
     mocks.shim = '/* shim v1 */'
     expect(updated.workerSignature).not.toBe(first.workerSignature)
-    expect(readFileSync(join(directory, 'epsilonkit-extension-api.js'), 'utf8')).toBe('/* shim v2 */')
+    expect(readFileSync(join(directory, 'epsilonkit-extension-api.js'), 'utf8')).toBe(
+      '/* shim v2 */'
+    )
     // Preparing in place again must never move the wrapper over the extension's own script.
     expect(readFileSync(join(directory, 'epsilonkit-original-worker.js'), 'utf8')).toBe(WORKER)
     expect(readFileSync(worker, 'utf8')).toBe(wrapper)
@@ -132,7 +138,9 @@ describe('extension load directories', () => {
       '/epsilonkit-extension-api.js',
       '/js/epsilonkit-original-worker.js'
     ])
-    expect(readFileSync(join(directory, 'js', 'epsilonkit-original-worker.js'), 'utf8')).toBe(WORKER)
+    expect(readFileSync(join(directory, 'js', 'epsilonkit-original-worker.js'), 'utf8')).toBe(
+      WORKER
+    )
   })
 
   it('loads an unpacked folder from a stable EpsilonKit copy and never touches the folder', async () => {
@@ -205,7 +213,11 @@ describe('extension load directories', () => {
 
   it('never lists the worker token as web-accessible, in any spelling', async () => {
     const directory = join(mocks.userData, 'browser-extensions', 'store-war', '1.0')
-    const resources = ['EPSILONKIT-EXTENSION-API-TOKEN.JSON', 'epsilonkit-extension-api-token.json', '*']
+    const resources = [
+      'EPSILONKIT-EXTENSION-API-TOKEN.JSON',
+      'epsilonkit-extension-api-token.json',
+      '*'
+    ]
     writeExtension(directory, {
       manifest_version: 3,
       name: 'Vault',

@@ -93,7 +93,12 @@ describe('cuts of a turn whose turn row predates the loaded tail', () => {
 
   it('reads the EpsilonKit-stop cut from the host latestTurn', () => {
     expect(
-      latestNativeChatEpsilonKitStopCut(tail(epsilonkitStopRow), [], undefined, latestTurn('interruption'))
+      latestNativeChatEpsilonKitStopCut(
+        tail(epsilonkitStopRow),
+        [],
+        undefined,
+        latestTurn('interruption')
+      )
     ).toEqual({ turnItemId: TURN, cause: 'update' })
   })
 

@@ -121,7 +121,10 @@ describe('scanRepoWorktreeRows transient failure fallback', () => {
     // Transient failure preserves live stored worktrees and omits archived ones.
     const live = await resolveScopedWorktreeIdRow(deps, `${repo.id}::/work/epsilonkit/wt-live`)
     expect(live?.path).toBe('/work/epsilonkit/wt-live')
-    const archived = await resolveScopedWorktreeIdRow(deps, `${repo.id}::/work/epsilonkit/wt-archived`)
+    const archived = await resolveScopedWorktreeIdRow(
+      deps,
+      `${repo.id}::/work/epsilonkit/wt-archived`
+    )
     expect(archived).toBeNull()
 
     // Confirmed true-empty repo stays empty and does not resurrect stored rows.
@@ -129,11 +132,15 @@ describe('scanRepoWorktreeRows transient failure fallback', () => {
     const emptyScan = await scanRepoWorktreeRows(deps, repo, new Map())
     expect(emptyScan.ok).toBe(false)
     expect(emptyScan.worktrees).toEqual([])
-    expect(await resolveScopedWorktreeIdRow(deps, `${repo.id}::/work/epsilonkit/wt-live`)).toBeNull()
+    expect(
+      await resolveScopedWorktreeIdRow(deps, `${repo.id}::/work/epsilonkit/wt-live`)
+    ).toBeNull()
 
     // Authoritative scan confirming wt-live was removed drops it.
     nextResult = { ok: true, worktrees: [checkout('/work/epsilonkit', 'refs/heads/main', true)] }
-    expect(await resolveScopedWorktreeIdRow(deps, `${repo.id}::/work/epsilonkit/wt-live`)).toBeNull()
+    expect(
+      await resolveScopedWorktreeIdRow(deps, `${repo.id}::/work/epsilonkit/wt-live`)
+    ).toBeNull()
     expect((await resolveScopedWorktreeIdRow(deps, `${repo.id}::/work/epsilonkit`))?.path).toBe(
       '/work/epsilonkit'
     )
@@ -164,7 +171,9 @@ describe('scanRepoWorktreeRows while a checkout is being created', () => {
       const { deps } = createHarness(options)
       const scan = await scanRepoWorktreeRows(deps, repo, new Map())
       expect(scan.worktrees.map((w) => w.path)).toEqual(['/work/epsilonkit'])
-      expect(await resolveScopedWorktreeIdRow(deps, `${repo.id}::/work/epsilonkit/wt-new`)).toBeNull()
+      expect(
+        await resolveScopedWorktreeIdRow(deps, `${repo.id}::/work/epsilonkit/wt-new`)
+      ).toBeNull()
     } finally {
       release()
     }

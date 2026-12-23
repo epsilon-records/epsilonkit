@@ -24,7 +24,11 @@ function retireCoordinatorRuns(
 
 export function retireCoordinatorChatRuns(db: OrchestrationDb, sessionId: string): void {
   if (isEpsilonKitSessionId(sessionId)) {
-    retireCoordinatorRuns(db, { epsilonkitSessionId: sessionId, paneKey: null, terminalHandle: null })
+    retireCoordinatorRuns(db, {
+      epsilonkitSessionId: sessionId,
+      paneKey: null,
+      terminalHandle: null
+    })
   }
 }
 

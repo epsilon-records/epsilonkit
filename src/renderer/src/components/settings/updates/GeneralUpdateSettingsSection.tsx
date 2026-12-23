@@ -57,7 +57,8 @@ export function GeneralUpdateSettingsSection({
   )
   const teamPolicy = useAppStoreKey(
     'epsilonkitProfileAuthStatus',
-    (epsilonkitProfileAuthStatus) => getEpsilonKitCloudTeamCapabilities(epsilonkitProfileAuthStatus)?.teamPolicy
+    (epsilonkitProfileAuthStatus) =>
+      getEpsilonKitCloudTeamCapabilities(epsilonkitProfileAuthStatus)?.teamPolicy
   )
   const teamDelayDays = teamPolicy?.updateDelayDays
   const updatesDisabledByTeam = teamDisablesUpdatesFor(teamPolicy, appVersion)

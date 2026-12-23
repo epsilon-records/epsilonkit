@@ -16,7 +16,9 @@ export type AutomaticPaneMoveDeps = {
   phaseOf: (paneKey: string) => AgentPhase
   restartRefusalBeforeStop: (pty: RuntimePtyWorktreeRecord) => string | null
   restartAgentPaneInPlace: (
-    ...args: Required<Parameters<EpsilonKitRuntimeWithRestartAgentPaneInPlace['restartAgentPaneInPlace']>>
+    ...args: Required<
+      Parameters<EpsilonKitRuntimeWithRestartAgentPaneInPlace['restartAgentPaneInPlace']>
+    >
   ) => ReturnType<EpsilonKitRuntimeWithRestartAgentPaneInPlace['restartAgentPaneInPlace']>
 }
 

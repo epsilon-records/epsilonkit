@@ -228,12 +228,13 @@ export function acpStructuredLaunchPart(
       backgroundCompaction: deps.backgroundCompaction,
       inherited
     })
-    const { mcpServers, epsilonkitMcpServerNames, toolsKey } = await launchMcp.resolveAcpLaunchMcpServers(
-      spec,
-      deps.dataDirectory,
-      mcp,
-      { cwd, env: launched.env, envToDelete: launched.envToDelete, inherited }
-    )
+    const { mcpServers, epsilonkitMcpServerNames, toolsKey } =
+      await launchMcp.resolveAcpLaunchMcpServers(spec, deps.dataDirectory, mcp, {
+        cwd,
+        env: launched.env,
+        envToDelete: launched.envToDelete,
+        inherited
+      })
     const head = agentSessionProviderHandleChainHead(record.providerHandleChain)
     // A load restores the conversation's own model, and a stale role there would stop the agent
     // before it opens; resumed chats apply their model through the session instead.

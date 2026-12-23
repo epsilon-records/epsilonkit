@@ -134,7 +134,9 @@ function Section({
       id="servers"
       forceVisible
       title="Remote EpsilonKit servers"
-      description={web ? 'Connect to a saved EpsilonKit server.' : 'Work on another machine from here.'}
+      description={
+        web ? 'Connect to a saved EpsilonKit server.' : 'Work on another machine from here.'
+      }
       fullWidthDescriptionOnNarrow
     >
       <div className="space-y-6">

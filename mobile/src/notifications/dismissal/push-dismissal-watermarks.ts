@@ -55,7 +55,9 @@ async function readEntries(): Promise<Entry[]> {
   }
 }
 
-export async function rememberPushDismissals(payloads: readonly EpsilonKitPushPayload[]): Promise<void> {
+export async function rememberPushDismissals(
+  payloads: readonly EpsilonKitPushPayload[]
+): Promise<void> {
   const valid = payloads.flatMap((payload) => {
     const key = eventKey(payload)
     return key === null ? [] : [{ key, payload }]

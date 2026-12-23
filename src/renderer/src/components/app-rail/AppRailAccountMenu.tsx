@@ -27,9 +27,11 @@ const LazyAppRailAccountMenuContent = lazyWithRetry(
 
 const LazyEpsilonKitProfileSignOutConfirmDialog = lazyWithRetry(
   () =>
-    import('@/components/epsilonkit-profiles/EpsilonKitProfileSignOutConfirmDialog').then((module) => ({
-      default: module.EpsilonKitProfileSignOutConfirmDialog
-    })),
+    import('@/components/epsilonkit-profiles/EpsilonKitProfileSignOutConfirmDialog').then(
+      (module) => ({
+        default: module.EpsilonKitProfileSignOutConfirmDialog
+      })
+    ),
   { reloadKey: 'epsilonkit-profile-sign-out-confirm-dialog' }
 )
 

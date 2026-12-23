@@ -132,7 +132,9 @@ describe('reuseSavedCloneTarget', () => {
 
   it('refuses a finished clone of a different local path, which does not normalize', async () => {
     const project = saved(checkout('/srv/other/epsilonkit'))
-    await expect(decide(project, '/srv/mine/epsilonkit')).rejects.toThrow('already an EpsilonKit project')
+    await expect(decide(project, '/srv/mine/epsilonkit')).rejects.toThrow(
+      'already an EpsilonKit project'
+    )
   })
 
   it('does not reuse a clone that was killed before it finished', async () => {

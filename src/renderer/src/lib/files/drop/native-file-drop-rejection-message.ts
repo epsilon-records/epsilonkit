@@ -15,7 +15,10 @@ export function getNativeFileDropRejectionMessage(data: NativeFileDropRejectedPa
       title: translate(
         'auto.hooks.useGlobalFileDrop.nativeDropTempCopyFailed',
         "EpsilonKit couldn't copy {{count}} dropped files.",
-        { count: data.pathCount, defaultValue_one: "EpsilonKit couldn't copy {{count}} dropped file." }
+        {
+          count: data.pathCount,
+          defaultValue_one: "EpsilonKit couldn't copy {{count}} dropped file."
+        }
       )
     }
   }

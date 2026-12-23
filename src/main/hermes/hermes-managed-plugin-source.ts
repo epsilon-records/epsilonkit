@@ -16,7 +16,8 @@ import {
 export { HERMES_VISUALS_PROMPT_SECTION_ID }
 
 export const HERMES_PLUGIN_NAME = 'epsilonkit-status'
-export const HERMES_PLUGIN_MARKER = 'Managed by EpsilonKit. Do not edit; changes may be overwritten.'
+export const HERMES_PLUGIN_MARKER =
+  'Managed by EpsilonKit. Do not edit; changes may be overwritten.'
 
 export const HERMES_EVENTS = [
   'on_session_start',

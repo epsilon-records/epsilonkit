@@ -40,7 +40,9 @@ function openCleanupSetting(): void {
   openSettingsPage()
 }
 
-export async function requestOldEpsilonKitChatDeletion(previewId: string): Promise<OldEpsilonKitChatsDeletion> {
+export async function requestOldEpsilonKitChatDeletion(
+  previewId: string
+): Promise<OldEpsilonKitChatsDeletion> {
   const timeoutMs = DELETE_OLD_ORCA_CHATS_REPLY_MS
   return withTimeout(
     callRuntimeRpc<OldEpsilonKitChatsDeletion>(
@@ -124,11 +126,14 @@ async function deleteOldChats(previewId: string): Promise<void> {
     'Chats from deleted workspaces will now be cleaned up automatically.'
   )
   if (result.status === 'still-deleting') {
-    toast.info(translate('perfNotices.epsilonkitChatHistory.stillDeleting', 'Still deleting old chats'), {
-      ...changeSetting,
-      icon: <Clock className="size-4" />,
-      description: `${translate('perfNotices.epsilonkitChatHistory.takingLonger', 'This is taking longer than expected and continues in the background.')} ${automatic}`
-    })
+    toast.info(
+      translate('perfNotices.epsilonkitChatHistory.stillDeleting', 'Still deleting old chats'),
+      {
+        ...changeSetting,
+        icon: <Clock className="size-4" />,
+        description: `${translate('perfNotices.epsilonkitChatHistory.takingLonger', 'This is taking longer than expected and continues in the background.')} ${automatic}`
+      }
+    )
     return
   }
   const noneDeleted = translate(
@@ -167,10 +172,14 @@ async function deleteOldChats(previewId: string): Promise<void> {
       toast.info(noneDeleted, { ...changeSetting, description })
     } else {
       toast.success(
-        translate('perfNotices.epsilonkitChatHistory.deleted', 'Deleted {{count, number}} old chats', {
-          count: result.deleted,
-          defaultValue_one: 'Deleted {{count, number}} old chat'
-        }),
+        translate(
+          'perfNotices.epsilonkitChatHistory.deleted',
+          'Deleted {{count, number}} old chats',
+          {
+            count: result.deleted,
+            defaultValue_one: 'Deleted {{count, number}} old chat'
+          }
+        ),
         { ...changeSetting, description }
       )
     }

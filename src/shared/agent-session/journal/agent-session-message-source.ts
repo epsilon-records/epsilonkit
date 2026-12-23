@@ -2,7 +2,10 @@
 
 import * as z from 'zod'
 import { normalizeAgentSessionConversationName } from '../conversation-naming/agent-session-conversation-name'
-import { isEpsilonKitSessionId, type EpsilonKitSessionId } from '../identity/epsilonkit-session-address'
+import {
+  isEpsilonKitSessionId,
+  type EpsilonKitSessionId
+} from '../identity/epsilonkit-session-address'
 import type { OrchestrationPartyIdentity } from '../../orchestration/mailbox/orchestration-party-identity'
 import type { AgentType } from '../../agent-status/contracts/agent-status-types'
 import { AGENT_TYPE_MAX_LENGTH } from '../../agent-status/contracts/agent-status-field-normalization'
@@ -113,7 +116,9 @@ export function agentMessageSenderName(value: unknown): string | null {
 }
 
 const epsilonkitSessionIdSchema = lazyZodSchema(() =>
-  z.custom<EpsilonKitSessionId>((value) => typeof value === 'string' && isEpsilonKitSessionId(value))
+  z.custom<EpsilonKitSessionId>(
+    (value) => typeof value === 'string' && isEpsilonKitSessionId(value)
+  )
 )
 
 const contentRangeSchema = lazyZodSchema(() =>

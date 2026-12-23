@@ -46,7 +46,8 @@ export function useMobileWorkerDock({
   sessionId: string | null
   presence: WorkerDockPresence | undefined
 }): readonly WorkerDockEntry[] {
-  const party = sessionId && isEpsilonKitSessionId(sessionId) ? formatEpsilonKitSessionAddress(sessionId) : null
+  const party =
+    sessionId && isEpsilonKitSessionId(sessionId) ? formatEpsilonKitSessionAddress(sessionId) : null
   const connected = connState === 'connected'
   const [rows, setRows] = useState<{ party: string; list: readonly WorkerDockEntry[] } | null>(null)
   // Bumped to reopen a stream that ended other than by refusal.

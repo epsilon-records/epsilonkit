@@ -64,10 +64,7 @@ export async function readEkidArtifactVerificationRecord(
   targetRoot: string
 ): Promise<EkidArtifactVerificationRecord | null> {
   try {
-    const raw = await readFile(
-      join(targetRoot, EKID_ARTIFACT_VERIFICATION_RECORD_FILENAME),
-      'utf8'
-    )
+    const raw = await readFile(join(targetRoot, EKID_ARTIFACT_VERIFICATION_RECORD_FILENAME), 'utf8')
     const parsed = RecordSchema.safeParse(JSON.parse(raw))
     return parsed.success ? parsed.data : null
   } catch {

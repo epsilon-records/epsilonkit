@@ -104,7 +104,9 @@ export function installedElectronCandidates(
       ...(environment.LOCALAPPDATA
         ? [joinPath(environment.LOCALAPPDATA, 'Programs', 'EpsilonKit', 'EpsilonKit.exe')]
         : []),
-      ...(environment.ProgramFiles ? [joinPath(environment.ProgramFiles, 'EpsilonKit', 'EpsilonKit.exe')] : [])
+      ...(environment.ProgramFiles
+        ? [joinPath(environment.ProgramFiles, 'EpsilonKit', 'EpsilonKit.exe')]
+        : [])
     ]
   }
   const servedAppImage = environment[ORCA_SERVE_APPIMAGE_ENV]

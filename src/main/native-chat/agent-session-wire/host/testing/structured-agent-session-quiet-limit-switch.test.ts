@@ -334,7 +334,8 @@ it('resolves an in-flight committed switch to moved even if switching turns off 
 })
 
 it('keeps published status working while switching, folds Failed after into Moved to, and restores failure on stays', async () => {
-  const userKey = (id: string) => agentJournalItemKey({ provider: 'epsilonkit', clientMessageId: id })
+  const userKey = (id: string) =>
+    agentJournalItemKey({ provider: 'epsilonkit', clientMessageId: id })
   const ctx = await setupQuietSwitchRig('claude')
   const addUser = (id: string) =>
     ctx.rig.journal().appendItem(

@@ -169,6 +169,8 @@ export function formerLeavesBesideKeep(
   return former.leaves.filter(
     (stale) =>
       stale.reason !== 'other' &&
-      (besideAgentFiles || stale.reason !== 'edited' || former.epsilonkitTextBesideFiles.has(stale.path))
+      (besideAgentFiles ||
+        stale.reason !== 'edited' ||
+        former.epsilonkitTextBesideFiles.has(stale.path))
   )
 }

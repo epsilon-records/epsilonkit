@@ -26,7 +26,10 @@ import {
 } from '../../../../shared/bots/bot-connector-offer'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../shared/execution-host/execution-host'
 import { EpsilonKitCloudSignInLine } from '../bots/epsilonkit-cloud-sign-in'
-import { readEpsilonKitCloudSignedOut, useEpsilonKitCloudNeedsSignIn } from '../bots/epsilonkit-cloud-signed-out'
+import {
+  readEpsilonKitCloudSignedOut,
+  useEpsilonKitCloudNeedsSignIn
+} from '../bots/epsilonkit-cloud-signed-out'
 import type { EpsilonKitProfileAuthStatus } from '../../../../shared/epsilonkit-profiles/epsilonkit-profiles'
 import { BotConnectorsHostNotice, useServerNoticeState } from '../bots/BotConnectorsHostNotice'
 import { useBotHostLabel } from '../bots/use-bot-host-label'
@@ -71,12 +74,17 @@ function SignedInRow({
 }
 
 function tellBot(answering: ReturnType<typeof useNativeChatOffer>): void {
-  answering.send(translate('bots.cloudSignIn.toldBot', 'I’m signed in to EpsilonKit Cloud now.'), [])
+  answering.send(
+    translate('bots.cloudSignIn.toldBot', 'I’m signed in to EpsilonKit Cloud now.'),
+    []
+  )
 }
 
 // This computer's sign-in as far as its link goes: who, and whether signed in. A change starts the
 // link's count again, so nothing acts on a read from before it.
-function localSignInKey(state: { epsilonkitProfileAuthStatus: EpsilonKitProfileAuthStatus | null }): string {
+function localSignInKey(state: {
+  epsilonkitProfileAuthStatus: EpsilonKitProfileAuthStatus | null
+}): string {
   const status = state.epsilonkitProfileAuthStatus
   return `${status?.state ?? ''}|${status?.cloud?.userId ?? ''}`
 }

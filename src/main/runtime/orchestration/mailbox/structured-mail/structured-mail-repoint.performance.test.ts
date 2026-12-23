@@ -22,7 +22,8 @@ describe('in-doubt pointer memory performance contract', () => {
       const ids = Array.from(
         { length: count },
         (_, at) =>
-          db.insertMessage({ from: 'epsilonkit_session_id:peer', to: MAILBOX, subject: `m${at}` }).id
+          db.insertMessage({ from: 'epsilonkit_session_id:peer', to: MAILBOX, subject: `m${at}` })
+            .id
       )
       const authority = new StructuredMailAuthority({ getDb: () => db, resolve: () => null })
       const prepare = vi.spyOn(db.db, 'prepare')

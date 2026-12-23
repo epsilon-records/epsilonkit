@@ -45,7 +45,9 @@ export function CopyEpsilonKitIdMenuItem({
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <DropdownMenuItem onSelect={() => void copyEpsilonKitId(resolveEpsilonKitSessionId, copy, onSettled)}>
+        <DropdownMenuItem
+          onSelect={() => void copyEpsilonKitId(resolveEpsilonKitSessionId, copy, onSettled)}
+        >
           <Copy />
           {copy.label}
         </DropdownMenuItem>
@@ -68,7 +70,10 @@ export function NativeChatCopyEpsilonKitSessionIdMenuItem({
     <CopyEpsilonKitIdMenuItem
       resolveEpsilonKitSessionId={resolveEpsilonKitSessionId}
       copy={{
-        label: t('components.native-chat.contextMenu.copyEpsilonKitSessionId', 'Copy EpsilonKit Session ID'),
+        label: t(
+          'components.native-chat.contextMenu.copyEpsilonKitSessionId',
+          'Copy EpsilonKit Session ID'
+        ),
         tooltip: t(
           'components.native-chat.contextMenu.epsilonkitSessionIdTooltip',
           "EpsilonKit's ID for this chat, separate from the agent CLI's own session ID. Agents use it to refer to each other through EpsilonKit."

@@ -73,7 +73,9 @@ export class EkidManagedTunnelTransportProvider implements SshPortForwardProvide
       rememberEkidTunnelTransport(options.connectionId, 'tcp_forward')
       return outcome
     }
-    console.warn(`[ssh] Managed EpsilonKit server tunnel takes the stdio bridge: ${outcome.failure}`)
+    console.warn(
+      `[ssh] Managed EpsilonKit server tunnel takes the stdio bridge: ${outcome.failure}`
+    )
     return this.startBridge(conn, options, generation, outcome.failure)
   }
 

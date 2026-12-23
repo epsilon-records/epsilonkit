@@ -183,7 +183,9 @@ export class PiTitlebarExtensionService {
     const materializeDefaultHome = options?.materializeDefaultHome !== false
     if (!materializeDefaultHome && (options?.cliOnPath === false || !existsSync(sourceAgentDir))) {
       if (kind === 'omp') {
-        const statusSource = withEpsilonKitManagedExtensionMarker(getPiAgentStatusExtensionSource(kind))
+        const statusSource = withEpsilonKitManagedExtensionMarker(
+          getPiAgentStatusExtensionSource(kind)
+        )
         const statusExtensionPath = this.writeOmpFallbackStatusExtension(statusSource)
         return statusExtensionPath
           ? { ...freshConfigEnv, ORCA_OMP_STATUS_EXTENSION: statusExtensionPath }

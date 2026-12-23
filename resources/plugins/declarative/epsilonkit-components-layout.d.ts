@@ -2,7 +2,15 @@
 // Part of the `epsilonkit` module with epsilonkit.d.ts, epsilonkit-components.d.ts and epsilonkit-components-data.d.ts.
 
 declare module 'epsilonkit' {
-  import type { Align, Gap, IconName, Leaf, EpsilonKitComponent, Tone, WithChildren } from 'epsilonkit'
+  import type {
+    Align,
+    Gap,
+    IconName,
+    Leaf,
+    EpsilonKitComponent,
+    Tone,
+    WithChildren
+  } from 'epsilonkit'
 
   /** Holds only `Tab`; EpsilonKit draws the selected tab's children. */
   export type TabsProps = WithChildren & {

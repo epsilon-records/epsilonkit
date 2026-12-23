@@ -12,18 +12,29 @@ export function epsilonkitAccountRefusalText(
   switch (code) {
     case 'epsilonkitAccountCertificateFailed':
       return typeof params?.code === 'string'
-        ? t('hostCopy.epsilonkitAccountCertificateFailed', HOST_COPY.epsilonkitAccountCertificateFailed, {
-            code: params.code
-          })
+        ? t(
+            'hostCopy.epsilonkitAccountCertificateFailed',
+            HOST_COPY.epsilonkitAccountCertificateFailed,
+            {
+              code: params.code
+            }
+          )
         : null
     case 'epsilonkitAccountOrgPolicyInvalid':
       return typeof params?.error === 'string'
-        ? t('hostCopy.epsilonkitAccountOrgPolicyInvalid', HOST_COPY.epsilonkitAccountOrgPolicyInvalid, {
-            error: params.error
-          })
+        ? t(
+            'hostCopy.epsilonkitAccountOrgPolicyInvalid',
+            HOST_COPY.epsilonkitAccountOrgPolicyInvalid,
+            {
+              error: params.error
+            }
+          )
         : null
     case 'epsilonkitAccountOrgNotApproved':
-      return t('hostCopy.epsilonkitAccountOrgNotApproved', HOST_COPY.epsilonkitAccountOrgNotApproved)
+      return t(
+        'hostCopy.epsilonkitAccountOrgNotApproved',
+        HOST_COPY.epsilonkitAccountOrgNotApproved
+      )
     default:
       return null
   }

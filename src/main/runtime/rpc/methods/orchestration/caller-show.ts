@@ -89,7 +89,9 @@ export const ORCHESTRATION_CALLER_METHODS = [
       caller:
         orchestrationCaller && orchestrationCaller.kind !== 'peer'
           ? {
-              epsilonkitSessionId: formatEpsilonKitSessionAddress(orchestrationCaller.epsilonkitSessionId),
+              epsilonkitSessionId: formatEpsilonKitSessionAddress(
+                orchestrationCaller.epsilonkitSessionId
+              ),
               live: true
             }
           : null,

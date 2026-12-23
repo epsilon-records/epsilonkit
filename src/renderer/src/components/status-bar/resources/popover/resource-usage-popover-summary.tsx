@@ -210,7 +210,7 @@ function safeBytes(value: number | undefined): number {
 }
 
 function getResourceMemoryBar(split: ResourceOwnerSplit, hostTotalMemory?: number) {
-  const epsilonkit = safeBytes(split.orca.memory)
+  const epsilonkit = safeBytes(split.epsilonkit.memory)
   const browsers = safeBytes(split.browsers?.memory)
   const agents = safeBytes(split.agents.memory)
   const yourProcesses = safeBytes(split.yourProcesses.memory)

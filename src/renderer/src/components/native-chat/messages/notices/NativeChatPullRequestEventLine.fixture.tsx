@@ -3,7 +3,8 @@ import { NativeChatPullRequestEventLine } from './NativeChatPullRequestEventLine
 import { NativeChatOpenedPullRequestCard } from '../../tools/pull-requests/NativeChatOpenedPullRequestCard'
 
 // Journal keys percent-encode the line's client message id, as the host writes them.
-const MESSAGE_ID = 'epsilonkit:pr-event%3Agithub.com%2Fstablyai%2Fepsilonkit%233%3A8d5f74b3c0e1d2f3%3A1'
+const MESSAGE_ID =
+  'epsilonkit:pr-event%3Agithub.com%2Fstablyai%2Fepsilonkit%233%3A8d5f74b3c0e1d2f3%3A1'
 const AT = Date.parse('2026-11-18T18:20:00Z')
 const LONG_MESSAGE_ID =
   'epsilonkit:pr-event%3Agithub.com%2Fstablyai%2Fsome-very-long-repository-name%2312345%3Aabc1234def5678%3A1'

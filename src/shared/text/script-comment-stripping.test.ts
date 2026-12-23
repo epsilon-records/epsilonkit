@@ -53,6 +53,7 @@ it('blanks HTML style bodies without letting style raw text swallow or corrupt s
   expect(stripScriptComments("<style>/* epsilonkit.host.call('workspace.obsolete') */", true)).toBe(
     '<style> '
   )
-  const svgSelfClosingStyle = "<svg><style/></svg><script>epsilonkit.host.call('workspace.live')</script>"
+  const svgSelfClosingStyle =
+    "<svg><style/></svg><script>epsilonkit.host.call('workspace.live')</script>"
   expect(stripScriptComments(svgSelfClosingStyle, true)).toBe(svgSelfClosingStyle)
 })

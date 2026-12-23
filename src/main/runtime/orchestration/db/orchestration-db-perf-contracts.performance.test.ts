@@ -536,7 +536,12 @@ describe('orchestration db perf contracts', () => {
     db.db.exec('BEGIN IMMEDIATE')
     for (let i = 0; i < 2_000; i += 1) {
       const id = `msg_settled_${i}`
-      insertMessage.run(id, run.id, 'epsilonkit_session_id:chat_hot', 'epsilonkit_session_id:chat_target')
+      insertMessage.run(
+        id,
+        run.id,
+        'epsilonkit_session_id:chat_hot',
+        'epsilonkit_session_id:chat_target'
+      )
       insertRequest.run(id, 'bot_hot', 'bot_target', JSON.stringify({ answersRequest: 'parent_x' }))
       insertOutcome.run(id)
     }

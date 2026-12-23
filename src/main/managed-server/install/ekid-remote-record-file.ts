@@ -20,9 +20,7 @@ type EkidRemoteRecordRead = { state: 'absent' } | { state: 'present'; raw: strin
 
 function windowsBaseDir(target: EkidRemoteExecTarget): string {
   if (!target.remoteHome) {
-    throw new Error(
-      'ekid host records on Windows need the remote home to find the pinned node.exe'
-    )
+    throw new Error('ekid host records on Windows need the remote home to find the pinned node.exe')
   }
   return ekidRemoteBaseDir(target.host, target.remoteHome)
 }

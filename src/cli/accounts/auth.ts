@@ -93,10 +93,13 @@ export async function runAuthLogin(
   }
   // Hosts from before approve-in-browser would show a paste prompt this command no longer reads.
   await assertHostSupportsSignIn(ctx, ORCA_ACCOUNT_APPROVE_IN_BROWSER_RUNTIME_CAPABILITY)
-  const started = await ctx.client.call<EpsilonKitAccountSignInStatus>('epsilonkitAccount.signIn.start', {
-    switchAccount: ctx.flags.get('switch') === true,
-    approveInBrowser: true
-  })
+  const started = await ctx.client.call<EpsilonKitAccountSignInStatus>(
+    'epsilonkitAccount.signIn.start',
+    {
+      switchAccount: ctx.flags.get('switch') === true,
+      approveInBrowser: true
+    }
+  )
   const done = await driveHostSignIn(ctx, {
     flow: started.result,
     methods: { wait: 'epsilonkitAccount.signIn.wait', cancel: 'epsilonkitAccount.signIn.cancel' },
@@ -107,7 +110,9 @@ export async function runAuthLogin(
       if (!isEpsilonKitAccountApprovalPrompt(prompt)) {
         return
       }
-      const before = (await ctx.client.call<EpsilonKitAccountServerStatus>('epsilonkitAccount.status')).result
+      const before = (
+        await ctx.client.call<EpsilonKitAccountServerStatus>('epsilonkitAccount.status')
+      ).result
       const warning = describeStorageWarning(before)
       process.stderr.write(
         [

@@ -205,7 +205,8 @@ it('preserves full buffered text when coalescer eviction drops the oldest stream
   const run = harness()
   const oldest = { provider: 'epsilonkit' as const, clientMessageId: 'stream-0' }
   for (let i = 0; i < 256; i += 1) {
-    const id = i === 0 ? oldest : { provider: 'epsilonkit' as const, clientMessageId: `stream-${i}` }
+    const id =
+      i === 0 ? oldest : { provider: 'epsilonkit' as const, clientMessageId: `stream-${i}` }
     run.checkpoints.append(id, 'x'.repeat(64))
   }
   run.checkpoints.flush()

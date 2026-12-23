@@ -56,10 +56,7 @@ export type EkidMigrationSourceDormantInspection = {
 }
 
 /** Confirmed "Move anyway" permits retaining unsupported state; unsaved-draft blockers still apply. */
-export function ekidMigrationLeavesBehind(
-  state: PersistedState,
-  targetId: string | null
-): boolean {
+export function ekidMigrationLeavesBehind(state: PersistedState, targetId: string | null): boolean {
   // A local WSL move has no "Move anyway": what can't move blocks it.
   return (
     targetId !== null &&

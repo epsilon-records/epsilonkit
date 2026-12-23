@@ -23,7 +23,10 @@ export function changedFileOpenLabel(
 ): string {
   if (target === 'epsilonkit-browser') {
     return placement === 'side'
-      ? t('files.changedFile.openInEpsilonKitBrowserToSide', 'Open in EpsilonKit Browser to the Side')
+      ? t(
+          'files.changedFile.openInEpsilonKitBrowserToSide',
+          'Open in EpsilonKit Browser to the Side'
+        )
       : t('auto.components.right.sidebar.FileExplorerRow.dd112c81d2', 'Open in EpsilonKit Browser')
   }
   if (target === 'markdown-preview') {

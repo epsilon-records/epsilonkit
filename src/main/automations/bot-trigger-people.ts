@@ -234,7 +234,9 @@ async function person(
   const query = written.replace(/^@/, '').trim()
   const found = await search(source, query)
   if (found === null) {
-    throw new Error(`EpsilonKit Cloud couldn't look up "${written}" right now. Try again in a moment.`)
+    throw new Error(
+      `EpsilonKit Cloud couldn't look up "${written}" right now. Try again in a moment.`
+    )
   }
   // One id is one person, however many of the bot's workspaces list them (a Slack Enterprise Grid user).
   const exact = found.filter((listed) => matchesPersonName(source, listed, query))

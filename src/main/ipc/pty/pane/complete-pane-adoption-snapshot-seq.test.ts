@@ -24,7 +24,11 @@ function createRuntime(): EpsilonKitRuntimeService {
   return runtime
 }
 
-function establishProviderOffset(runtime: EpsilonKitRuntimeService, ptyId: string, offset: number): void {
+function establishProviderOffset(
+  runtime: EpsilonKitRuntimeService,
+  ptyId: string,
+  offset: number
+): void {
   runtime.onPtyData(ptyId, 'x'.repeat(offset), 1)
   runtime.synchronizePtyOutputSequenceFromProvider(ptyId, { value: 0, generation: 'reset' }, offset)
 }

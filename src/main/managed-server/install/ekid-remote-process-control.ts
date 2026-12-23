@@ -43,9 +43,7 @@ export function stopEkidCommand(
     ])
   }
   const pidFile = quotePosixShell(joinRemotePath(host, remoteInstallDir, EKID_PID_FILENAME))
-  const readiness = quotePosixShell(
-    joinRemotePath(host, remoteInstallDir, EKID_READINESS_FILENAME)
-  )
+  const readiness = quotePosixShell(joinRemotePath(host, remoteInstallDir, EKID_READINESS_FILENAME))
   const requestFile = quotePosixShell(
     joinRemotePath(host, remoteInstallDir, EKID_STOP_REQUEST_FILENAME)
   )

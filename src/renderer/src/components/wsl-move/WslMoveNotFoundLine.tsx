@@ -161,7 +161,10 @@ export function WslMoveNotFoundLine({
         <DialogContent className="sm:max-w-[440px]">
           <DialogHeader>
             <DialogTitle>
-              {t('wslMove.orchestrator.removeNotFoundTitle', 'Remove these projects from EpsilonKit?')}
+              {t(
+                'wslMove.orchestrator.removeNotFoundTitle',
+                'Remove these projects from EpsilonKit?'
+              )}
             </DialogTitle>
             <DialogDescription>
               {t(

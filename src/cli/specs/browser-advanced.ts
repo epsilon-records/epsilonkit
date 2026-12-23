@@ -182,7 +182,8 @@ export const BROWSER_ADVANCED_COMMAND_SPECS: CommandSpec[] = withBrowserPageTarg
   {
     path: ['set', 'credentials'],
     summary: 'Set HTTP auth credentials',
-    usage: 'epsilonkit set credentials --user <user> --pass <pass> [--worktree <selector>] [--json]',
+    usage:
+      'epsilonkit set credentials --user <user> --pass <pass> [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'user', 'pass', 'worktree']
   },
   {
@@ -226,7 +227,8 @@ export const BROWSER_ADVANCED_COMMAND_SPECS: CommandSpec[] = withBrowserPageTarg
   {
     path: ['storage', 'local', 'set'],
     summary: 'Set a localStorage value',
-    usage: 'epsilonkit storage local set --key <key> --value <value> [--worktree <selector>] [--json]',
+    usage:
+      'epsilonkit storage local set --key <key> --value <value> [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'key', 'value', 'worktree']
   },
   {
@@ -245,7 +247,8 @@ export const BROWSER_ADVANCED_COMMAND_SPECS: CommandSpec[] = withBrowserPageTarg
   {
     path: ['storage', 'session', 'set'],
     summary: 'Set a sessionStorage value',
-    usage: 'epsilonkit storage session set --key <key> --value <value> [--worktree <selector>] [--json]',
+    usage:
+      'epsilonkit storage session set --key <key> --value <value> [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'key', 'value', 'worktree']
   },
   {

@@ -93,7 +93,9 @@ it('offers a switch only for a host chat on agy’s Google login with another sa
 })
 
 it('offers a switch for an EpsilonKit-home chat only while its saved method uses agy’s Google login', async () => {
-  const epsilonkitHome = chat({ accountHome: antigravityAgyEpsilonKitAccountHome('/data/epsilonkit') })
+  const epsilonkitHome = chat({
+    accountHome: antigravityAgyEpsilonKitAccountHome('/data/epsilonkit')
+  })
   const method = async (savedChatAuth: unknown) =>
     antigravityChatCanSwitchAccount(epsilonkitHome, sources(twoAccounts, savedChatAuth).sources)
 

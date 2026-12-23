@@ -8,10 +8,7 @@ import {
   disconnectDaemon,
   replaceDaemonProvider
 } from '../../daemon/providers/lifecycle/daemon-provider-state'
-import {
-  collectEkidTerminalCensus,
-  listEkidDaemonWork
-} from '../diagnostics/ekid-terminal-census'
+import { collectEkidTerminalCensus, listEkidDaemonWork } from '../diagnostics/ekid-terminal-census'
 import { createRelayCensusDaemon } from './ekid-relay-census.test-fixture'
 import { countLiveEkidDaemonSessions } from './ekid-daemon-retirement'
 import { DaemonClient } from '../../daemon/transport/client/daemon-client'
@@ -295,9 +292,7 @@ it.skipIf(process.platform === 'win32')(
         }
         return reply
       })
-      await expect(
-        listEkidDaemonWork(current.adapter, undefined, abort.signal)
-      ).resolves.toBeNull()
+      await expect(listEkidDaemonWork(current.adapter, undefined, abort.signal)).resolves.toBeNull()
       expect(heldBudget).toBeGreaterThan(0)
       expect(heldBudget).toBeLessThanOrEqual(5_000)
       expect([...probes].filter((probe) => probe.isConnected())).toHaveLength(0)

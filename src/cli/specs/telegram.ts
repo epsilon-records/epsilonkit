@@ -36,7 +36,8 @@ export const TELEGRAM_COMMAND_SPECS: CommandSpec[] = buildChatAppCommandSpecs({
     },
     post: {
       summary: 'Post a message in Telegram to the owner or an allowed person or group as this bot',
-      usage: 'epsilonkit telegram post <place|owner|@person> (<text> | --text-file <path|->) [--json]',
+      usage:
+        'epsilonkit telegram post <place|owner|@person> (<text> | --text-file <path|->) [--json]',
       notes: [
         AS_BOT,
         PLACE,

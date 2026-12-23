@@ -50,7 +50,10 @@ import {
   type PostToOwnerResult
 } from '../local-connectors/post-to-owner'
 import { epsilonkitSignInServer } from './epsilonkit-sign-in-server'
-import { epsilonkitCloudNeedsSignIn, type EpsilonKitSignInServer } from '../../shared/bots/host-epsilonkit-sign-in'
+import {
+  epsilonkitCloudNeedsSignIn,
+  type EpsilonKitSignInServer
+} from '../../shared/bots/host-epsilonkit-sign-in'
 
 export type BotRunCompletion = Awaited<NonNullable<AutomationLaunch['completion']>>
 

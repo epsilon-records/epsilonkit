@@ -15,7 +15,13 @@ const WS_IDENTITY = workspaceIdentityForRenderer(WT, LOCAL_EXECUTION_HOST_ID)
 
 const store = {
   repos: [
-    { id: 'repo-epsilonkit', path: '/repo/epsilonkit', displayName: 'epsilonkit', badgeColor: '#737373', addedAt: 0 }
+    {
+      id: 'repo-epsilonkit',
+      path: '/repo/epsilonkit',
+      displayName: 'epsilonkit',
+      badgeColor: '#737373',
+      addedAt: 0
+    }
   ],
   worktreesByRepo: {
     'repo-epsilonkit': [

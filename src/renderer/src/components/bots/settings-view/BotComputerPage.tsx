@@ -2,7 +2,10 @@
 import { Folder, Laptop, Server, UserRound } from 'lucide-react'
 import { CopyTextButton } from '@/components/clipboard/CopyTextButton'
 import { useTranslate } from '@/i18n/use-translate'
-import { useBotHostEpsilonKitAccount, useBotHostEpsilonKitAccountSettled } from '@/lib/bot-host-epsilonkit-account'
+import {
+  useBotHostEpsilonKitAccount,
+  useBotHostEpsilonKitAccountSettled
+} from '@/lib/bot-host-epsilonkit-account'
 import { useBotHostOffline } from '@/lib/bot-host-views'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { copyPathText } from '@/lib/clipboard/copy-path-text'

@@ -116,14 +116,18 @@ describe('captureLinuxPackageArtifact', () => {
   it('refuses a digest that cannot decode to 64 bytes', () => {
     // Invalid release metadata must not arm recovery that blames the downloaded file.
     capture({
-      files: [{ url: 'epsilonkit.deb', sha512: createHash('sha256').update(PAYLOAD).digest('base64') }]
+      files: [
+        { url: 'epsilonkit.deb', sha512: createHash('sha256').update(PAYLOAD).digest('base64') }
+      ]
     })
     expect(recovery.getTrackedLinuxPackageArtifact()).toBeNull()
   })
 
   it('refuses a digest with characters outside the base64 alphabet', () => {
     // Buffer.from silently drops invalid characters unless checked by a round trip.
-    capture({ files: [{ url: 'epsilonkit.deb', sha512: `${SHA512.slice(0, 4)}!${SHA512.slice(4)}` }] })
+    capture({
+      files: [{ url: 'epsilonkit.deb', sha512: `${SHA512.slice(0, 4)}!${SHA512.slice(4)}` }]
+    })
     expect(recovery.getTrackedLinuxPackageArtifact()).toBeNull()
   })
 
@@ -197,7 +201,9 @@ describePosix('pending-directory anchoring', () => {
   it('accepts a pending directory reached through a symlink that stays in the cache', async () => {
     await writePackage('epsilonkit.deb')
     await fsp.symlink(updaterDir, path.join(cacheRoot, 'link-to-updater'))
-    capture({ downloadedFile: path.join(cacheRoot, 'link-to-updater', 'pending', 'epsilonkit.deb') })
+    capture({
+      downloadedFile: path.join(cacheRoot, 'link-to-updater', 'pending', 'epsilonkit.deb')
+    })
     await expect(recovery.resolveLinuxPackageInstallInstructions(recoveryFor())).resolves.toEqual({
       ok: true,
       command: 'installed command',

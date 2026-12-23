@@ -231,7 +231,11 @@ export function mockEditorHost(
   if (!isMockEditorFrameApi(epsilonkit)) {
     throw new Error('epsilonkit/testing: the frame shell did not define window.orca')
   }
-  Object.defineProperty(globalThis, 'epsilonkit', { value: epsilonkit, configurable: true, writable: true })
+  Object.defineProperty(globalThis, 'epsilonkit', {
+    value: epsilonkit,
+    configurable: true,
+    writable: true
+  })
 
   const host: MockEditorHost = {
     epsilonkit,

@@ -191,7 +191,11 @@ const extraMetadata = buildElectronBuilderExtraMetadata({
   windowsSigningProvider: process.env.ORCA_WINDOWS_SIGNING_PROVIDER
 })
 // Separate dev-channel repos: 24 hourly tags/day would evict stable/RC from the ten-entry release feed; isolate adhoc from hourly subscribers too.
-const devChannelRepo = isHourlyChannel ? 'epsilonkit-hourly' : isAdhocChannel ? 'epsilonkit-adhoc' : null
+const devChannelRepo = isHourlyChannel
+  ? 'epsilonkit-hourly'
+  : isAdhocChannel
+    ? 'epsilonkit-adhoc'
+    : null
 const appId = 'com.epsilonrecords.epsilonkit'
 const featureWallResources = {
   from: 'resources/onboarding/feature-wall',
@@ -569,7 +573,13 @@ module.exports = {
               ({ buildWorktreeCowClone }) => {
                 const arch = normalizeElectronArchitecture(context.arch)
                 buildWorktreeCowClone(
-                  join(__dirname, '..', worktreeCowCloneBuildDir, arch, 'epsilonkit-worktree-cow-clone'),
+                  join(
+                    __dirname,
+                    '..',
+                    worktreeCowCloneBuildDir,
+                    arch,
+                    'epsilonkit-worktree-cow-clone'
+                  ),
                   arch,
                   {
                     glibcFloor: context.electronPlatformName === 'linux' ? 'desktop' : false
@@ -579,25 +589,29 @@ module.exports = {
             )
           ]
         : []),
-      import('./scripts/native-build/build-epsilonkit-sidecar.mjs').then(({ buildEpsilonKitSidecar }) => {
-        const sidecarName =
-          context.electronPlatformName === 'win32' ? 'epsilonkit-sidecar.exe' : 'epsilonkit-sidecar'
-        const arch = normalizeElectronArchitecture(context.arch)
-        buildEpsilonKitSidecar(
-          join(
-            __dirname,
-            '..',
-            epsilonkitSidecarBuildDir,
-            `${context.electronPlatformName}-${arch}`,
-            sidecarName
-          ),
-          arch,
-          {
-            platform: context.electronPlatformName,
-            optional: true
-          }
-        )
-      }),
+      import('./scripts/native-build/build-epsilonkit-sidecar.mjs').then(
+        ({ buildEpsilonKitSidecar }) => {
+          const sidecarName =
+            context.electronPlatformName === 'win32'
+              ? 'epsilonkit-sidecar.exe'
+              : 'epsilonkit-sidecar'
+          const arch = normalizeElectronArchitecture(context.arch)
+          buildEpsilonKitSidecar(
+            join(
+              __dirname,
+              '..',
+              epsilonkitSidecarBuildDir,
+              `${context.electronPlatformName}-${arch}`,
+              sidecarName
+            ),
+            arch,
+            {
+              platform: context.electronPlatformName,
+              optional: true
+            }
+          )
+        }
+      ),
       import('./scripts/native-build/build-epsilonkit-terminal-host.mjs').then(
         ({ buildEpsilonKitTerminalHost }) => {
           const binName =
@@ -843,7 +857,9 @@ module.exports = {
     const packagedTerminalHostBin = join(
       resourcesDir,
       'bin',
-      context.electronPlatformName === 'win32' ? 'epsilonkit-terminal-host.exe' : 'epsilonkit-terminal-host'
+      context.electronPlatformName === 'win32'
+        ? 'epsilonkit-terminal-host.exe'
+        : 'epsilonkit-terminal-host'
     )
     if (!existsSync(packagedTerminalHostBin)) {
       throw new Error(`Missing required packaged binary: ${packagedTerminalHostBin}`)
@@ -866,7 +882,10 @@ module.exports = {
       await signMacStandaloneHelper(packagedTerminalHostBin, 'eki terminal host', context.packager)
       // Strip unreachable foreign CPU slices from host-macOS fat binaries before signing.
       thinMacFatResourceBinaries(resourcesDir, macSliceArch(context.arch, 'macOS binary thinning'))
-      await signMacComputerUseHelper(join(resourcesDir, 'EpsilonKit Computer Use.app'), context.packager)
+      await signMacComputerUseHelper(
+        join(resourcesDir, 'EpsilonKit Computer Use.app'),
+        context.packager
+      )
       const menuBarApp = join(resourcesDir, 'EpsilonKit Menu Bar.app')
       if (!existsSync(join(menuBarApp, 'Contents', 'MacOS', 'epsilonkit-menu-bar'))) {
         throw new Error('Missing EpsilonKit Menu Bar helper app')

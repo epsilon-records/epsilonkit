@@ -15,7 +15,10 @@ import {
 let notificationsSubscriptionSeq = 0
 
 type DesktopPresenceReportContext = Pick<RpcContext, 'clientKind' | 'connectionId' | 'signal'> & {
-  runtime: Pick<EpsilonKitRuntimeService, 'reportDesktopClientPresence' | 'registerSubscriptionCleanup'>
+  runtime: Pick<
+    EpsilonKitRuntimeService,
+    'reportDesktopClientPresence' | 'registerSubscriptionCleanup'
+  >
 }
 
 /** Only a paired desktop's own socket speaks for a desktop; the report lives as long as it. */

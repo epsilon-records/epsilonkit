@@ -50,7 +50,10 @@ describe('supervised pairing redaction', () => {
       written.push(String(chunk))
       return true
     })
-    redactingSpawn(spawn)({ program: 'epsilonkit', stdio: ['inherit', 'inherit', 'inherit', 'ipc'] })
+    redactingSpawn(spawn)({
+      program: 'epsilonkit',
+      stdio: ['inherit', 'inherit', 'inherit', 'ipc']
+    })
     expect(spawn).toHaveBeenCalledWith({
       program: 'epsilonkit',
       stdio: ['inherit', 'pipe', 'inherit', 'ipc']

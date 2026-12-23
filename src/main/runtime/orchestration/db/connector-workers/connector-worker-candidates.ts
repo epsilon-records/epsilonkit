@@ -109,7 +109,9 @@ function readChatParties(
   return readSessionPartyRows.call(
     connection,
     candidates.flatMap(({ row }) => {
-      const chat = row.agentTerminalHandle ? parseEpsilonKitSessionAddress(row.agentTerminalHandle) : null
+      const chat = row.agentTerminalHandle
+        ? parseEpsilonKitSessionAddress(row.agentTerminalHandle)
+        : null
       return chat ? [chat] : []
     })
   )

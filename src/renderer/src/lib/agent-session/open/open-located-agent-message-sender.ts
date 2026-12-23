@@ -185,7 +185,10 @@ export function showLookupFailure(
 ): void {
   if (failure === 'unreachable') {
     toast.error(
-      translate('components.native-chat.writeNotice.unreachable', "EpsilonKit couldn't reach the agent.")
+      translate(
+        'components.native-chat.writeNotice.unreachable',
+        "EpsilonKit couldn't reach the agent."
+      )
     )
   } else {
     feedback.hostCannotOpen(name)

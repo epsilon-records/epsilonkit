@@ -69,7 +69,9 @@ describe('agent hook token auth and argv isolation', () => {
         req.on('end', () => {
           const body = Buffer.concat(chunks).toString('utf8')
           received.push({ url: req.url ?? '', headers: req.headers, body })
-          if (!isMatchingAgentHookToken(req.headers['x-epsilonkit-agent-hook-token'], SECRET_TOKEN)) {
+          if (
+            !isMatchingAgentHookToken(req.headers['x-epsilonkit-agent-hook-token'], SECRET_TOKEN)
+          ) {
             res.writeHead(403).end()
             return
           }
@@ -292,7 +294,9 @@ describe('agent hook token auth and argv isolation', () => {
           writeFileSync(argvLog, '')
           const before = received.length
           if (testCase.name === 'statusline') {
-            rmSync(join(workDir, 'epsilonkit-claude-statusline-last-pane-argv-test'), { force: true })
+            rmSync(join(workDir, 'epsilonkit-claude-statusline-last-pane-argv-test'), {
+              force: true
+            })
           }
           const runResult = await new Promise<{ code: number | null; stdout: string }>(
             (resolve) => {

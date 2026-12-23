@@ -294,7 +294,11 @@ describe('R1490 real-start Codex resume routing', () => {
 
     // Legacy shared runtime home resolves owner from selected host account, not unknown.
     expect(
-      resolveCodexHostHomeOwner(getEpsilonKitManagedCodexHomePath(), env.systemHome, env.getSettings())
+      resolveCodexHostHomeOwner(
+        getEpsilonKitManagedCodexHomePath(),
+        env.systemHome,
+        env.getSettings()
+      )
     ).toBe('acc-b')
   })
 

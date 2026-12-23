@@ -74,7 +74,11 @@ export function disposeCodexServerRequest(
       connection.respond(request.id, { decision: 'abort' })
       break
     case CODEX_AUTH_TOKEN_REFRESH_METHOD:
-      connection.respondWithError(request.id, -32001, 'EpsilonKit cannot refresh app-server auth tokens')
+      connection.respondWithError(
+        request.id,
+        -32001,
+        'EpsilonKit cannot refresh app-server auth tokens'
+      )
       break
     case CODEX_ATTESTATION_METHOD:
       connection.respondWithError(request.id, -32001, 'EpsilonKit did not negotiate attestation')

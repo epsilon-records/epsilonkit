@@ -194,7 +194,9 @@ export function agentSessionPastedImageName(
   unique: string,
   extension: AgentSessionPastedImageExtension | null = 'png'
 ): string {
-  return extension ? `epsilonkit-paste-${now}-${unique}.${extension}` : `epsilonkit-paste-${now}-${unique}`
+  return extension
+    ? `epsilonkit-paste-${now}-${unique}.${extension}`
+    : `epsilonkit-paste-${now}-${unique}`
 }
 
 /** `epsilonkit-paste-…txt`, the name a long text paste saved as a file gets, so it reads as "Pasted text". */

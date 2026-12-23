@@ -70,7 +70,10 @@ const ROWS_REPAIR_ENTRIES: readonly [versionKey: string, rowFilter: string][] = 
     `instr(rows.session, '"agent":"codex"') > 0 AND instr(rows.session, '<environment_context> <cwd>') > 0`
   ],
   // EpsilonKit context turns also counted toward messageCount, which no cached field reveals.
-  ['antigravity_epsilonkit_context_rows_version', `instr(rows.session, '"agent":"antigravity"') > 0`],
+  [
+    'antigravity_epsilonkit_context_rows_version',
+    `instr(rows.session, '"agent":"antigravity"') > 0`
+  ],
   // Copilot rows that counted subagent turns; their resume points drop as orphans on open.
   ['copilot_subagent_rows_version', `instr(rows.session, '"agent":"copilot"') > 0`],
   // Droid rows that counted user_only/llm_only messages; their resume points drop as orphans on open.

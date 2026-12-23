@@ -142,4 +142,6 @@ export function useTaskPageLinearInEpsilonKitEffects(model: TaskPageLinearListEf
   ])
   return model
 }
-export type TaskPageLinearInEpsilonKitEffectsModel = ReturnType<typeof useTaskPageLinearInEpsilonKitEffects>
+export type TaskPageLinearInEpsilonKitEffectsModel = ReturnType<
+  typeof useTaskPageLinearInEpsilonKitEffects
+>

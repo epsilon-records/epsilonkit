@@ -111,7 +111,9 @@ describe("a background job's exit wake to the bot chat that started it", () => {
       )
     )
     const other = h.db.listRuns().runs.find((entry) => `run:${entry.id}` !== run && !entry.legacy)
-    expect(await wake({ from: 'epsilonkit-bg-wake', to: `run:${other?.id}` }, SESSION_X)).toMatchObject({
+    expect(
+      await wake({ from: 'epsilonkit-bg-wake', to: `run:${other?.id}` }, SESSION_X)
+    ).toMatchObject({
       ok: false,
       error: { message: expect.stringContaining('cannot act as') }
     })

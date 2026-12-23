@@ -15,6 +15,9 @@ describe('chatPersonOf without an orchestration database', () => {
         throw new Error('gone')
       }
     }
-    expect(chatPersonOf(sources, [], 'epsilonkit-session-1')).toEqual({ starter: 'owner', tab: 'owner' })
+    expect(chatPersonOf(sources, [], 'epsilonkit-session-1')).toEqual({
+      starter: 'owner',
+      tab: 'owner'
+    })
   })
 })

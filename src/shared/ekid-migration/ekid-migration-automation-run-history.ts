@@ -13,9 +13,7 @@ import { requiredRecord } from './ekid-migration-dormant-value-validation'
 const EKID_MIGRATION_AUTOMATION_RUN_HISTORY_VERSION = 1
 
 /** Canonical, so a re-export of an unchanged source reproduces the journaled digest. */
-export function serializeEkidMigrationAutomationRunHistory(
-  runs: readonly AutomationRun[]
-): string {
+export function serializeEkidMigrationAutomationRunHistory(runs: readonly AutomationRun[]): string {
   return serializeEkidMigrationValue({
     version: EKID_MIGRATION_AUTOMATION_RUN_HISTORY_VERSION,
     runs

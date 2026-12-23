@@ -4,7 +4,8 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { NativeChatPullRequestEventLine } from './NativeChatPullRequestEventLine'
 
-const MESSAGE_ID = 'epsilonkit:pr-event%3Agithub.com%2Fstablyai%2Fepsilonkit%233%3A8d5f74b3c0e1d2f3%3A1'
+const MESSAGE_ID =
+  'epsilonkit:pr-event%3Agithub.com%2Fstablyai%2Fepsilonkit%233%3A8d5f74b3c0e1d2f3%3A1'
 
 afterEach(() => {
   cleanup()

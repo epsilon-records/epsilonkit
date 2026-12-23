@@ -158,7 +158,9 @@ export function MobileSlackPostAsPage(props: {
           <ListRow
             key={choice}
             leading={face(choice)}
-            title={t('bots.slack.postAs.viaEpsilonKit', '{{name}} (via EpsilonKit)', { name: names[choice] })}
+            title={t('bots.slack.postAs.viaEpsilonKit', '{{name}} (via EpsilonKit)', {
+              name: names[choice]
+            })}
             subtitle={t('bots.slack.postAs.sample', 'Ship it after that')}
             selected={choice === (waiting ?? current)}
             disabled={!props.online}

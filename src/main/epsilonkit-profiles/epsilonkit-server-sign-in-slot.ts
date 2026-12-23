@@ -4,7 +4,9 @@ import {
 } from '../../shared/epsilonkit-account-runtime-capabilities'
 import type { EpsilonKitServerSignIn } from './epsilonkit-server-sign-in'
 
-export type EpsilonKitServerSignInSource = EpsilonKitServerSignIn | (() => Promise<EpsilonKitServerSignIn>)
+export type EpsilonKitServerSignInSource =
+  | EpsilonKitServerSignIn
+  | (() => Promise<EpsilonKitServerSignIn>)
 
 let installedSource: EpsilonKitServerSignInSource | null = null
 let resolvedInstance: EpsilonKitServerSignIn | null = null

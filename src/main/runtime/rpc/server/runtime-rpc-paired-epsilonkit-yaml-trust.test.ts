@@ -239,7 +239,10 @@ it('durably persists paired desktop ui.mutateEpsilonKitHookTrust over WebSocket 
   expect(MOBILE_RPC_METHOD_ROUTES.get('ui.mutateEpsilonKitHookTrust')).toBe(
     MOBILE_RPC_METHOD_ROUTES.get('ui.set')
   )
-  let indeterminateUi: ReturnType<Store['getUI']> = { ...first.store.getUI(), trustedEpsilonKitHooks: {} }
+  let indeterminateUi: ReturnType<Store['getUI']> = {
+    ...first.store.getUI(),
+    trustedEpsilonKitHooks: {}
+  }
   const indeterminateRuntime = {
     profileStateAuthority: { asynchronous: true, assertWritable() {} },
     writeGeneration: 0,

@@ -30,7 +30,12 @@ export const ORCA_UNINSTALL_STEPS: readonly EpsilonKitUninstallStep[] = [
  * `kept-shared`: another EpsilonKit build still uses it, so it stays.
  * `needs-user`: EpsilonKit can't do it from here (an offline SSH host); the entry names what to run.
  */
-export type EpsilonKitUninstallEntryState = 'present' | 'removed' | 'kept-shared' | 'needs-user' | 'error'
+export type EpsilonKitUninstallEntryState =
+  | 'present'
+  | 'removed'
+  | 'kept-shared'
+  | 'needs-user'
+  | 'error'
 
 /** A file EpsilonKit changes; `epsilonkitData` is set when it sits in EpsilonKit's own data folder. */
 export type EpsilonKitUninstallPath = {

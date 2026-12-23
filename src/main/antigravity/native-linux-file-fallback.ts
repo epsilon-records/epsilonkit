@@ -64,7 +64,9 @@ export async function observeLinuxFallbackCredential(
       platform: 'linux'
     })
     if (appFlag === 'unreadable') {
-      throw new Error('EpsilonKit cannot tell which Antigravity login agy uses; refresh before retrying.')
+      throw new Error(
+        'EpsilonKit cannot tell which Antigravity login agy uses; refresh before retrying.'
+      )
     }
     if (appFlag === 'present') {
       const unified = await observeAntigravityTokenFile(appDataDir, 'unified')

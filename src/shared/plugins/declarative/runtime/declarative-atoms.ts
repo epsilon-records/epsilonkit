@@ -124,7 +124,11 @@ function stored<T>(inner: AtomState<T>): Stored<T> {
  * named (unique per plugin) and may persist across runs for the plugin or the workspace.
  */
 export function atom<T>(initial: T): EpsilonKitAtom<T>
-export function atom<T>(key: string, initial: T, options?: EpsilonKitAtomOptions<T>): EpsilonKitAtom<T>
+export function atom<T>(
+  key: string,
+  initial: T,
+  options?: EpsilonKitAtomOptions<T>
+): EpsilonKitAtom<T>
 export function atom<T>(...args: [T] | [string, T, EpsilonKitAtomOptions<T>?]): EpsilonKitAtom<T> {
   if (args.length === 1) {
     return create(args[0])
@@ -262,7 +266,9 @@ export function persistedEntry(target: EpsilonKitAtom<unknown>): EpsilonKitPersi
 }
 
 /** Called with each persisted atom that changes from plugin code (not from hydration). */
-export function watchPersistedAtoms(listener: ((atom: EpsilonKitAtom<unknown>) => void) | null): void {
+export function watchPersistedAtoms(
+  listener: ((atom: EpsilonKitAtom<unknown>) => void) | null
+): void {
   onPersistedChange = listener
 }
 

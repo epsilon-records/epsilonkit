@@ -213,7 +213,9 @@ it('leaves the tier’s refusals of the host’s own screen in place', async () 
   }
   expect(ran).toEqual([])
   // The host-window check refuses an unclassified method on its own too, for either tier.
-  expect(reachesHostWindow('test.unclassified', {}, callerOf(new EpsilonKitRuntimeService()))).toBe(true)
+  expect(reachesHostWindow('test.unclassified', {}, callerOf(new EpsilonKitRuntimeService()))).toBe(
+    true
+  )
 })
 
 it('admits a teammate’s emulator attach, which streams to their own tab and opens nothing on the host', async () => {

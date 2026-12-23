@@ -10,7 +10,8 @@ export function getStatusPluginFactorySource(options: {
 }): string[] {
   const expectedAgent = options.expectedAgent ?? (options.emitNextEvents ? 'opencode2' : 'opencode')
   // Both variants share a config directory; duplicate plugin IDs would disable one.
-  const pluginID = expectedAgent === 'opencode2' ? 'epsilonkit-opencode2-status' : 'epsilonkit-opencode-status'
+  const pluginID =
+    expectedAgent === 'opencode2' ? 'epsilonkit-opencode2-status' : 'epsilonkit-opencode-status'
   return [
     ...(options.emitNextEvents ? getOpenCode2EventNormalizationSource() : []),
     'const managedShellEnvHook = async (_input, output) => {',

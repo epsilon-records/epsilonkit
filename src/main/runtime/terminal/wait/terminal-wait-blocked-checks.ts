@@ -32,14 +32,18 @@ export abstract class EpsilonKitRuntimeWithScheduleWaitBlockedCheck extends Epsi
   >
 
   protected abstract emitTerminalSideEffectBatch(
-    ...args: Parameters<EpsilonKitRuntimeWithEmitDaemonPtyTransientFact['emitTerminalSideEffectBatch']>
+    ...args: Parameters<
+      EpsilonKitRuntimeWithEmitDaemonPtyTransientFact['emitTerminalSideEffectBatch']
+    >
   ): ReturnType<EpsilonKitRuntimeWithEmitDaemonPtyTransientFact['emitTerminalSideEffectBatch']>
 
   protected abstract getOrCreatePtyTitleTrackerEntry(
     ...args: Parameters<
       EpsilonKitRuntimeWithGetUnpersistedTrackedTitleForPty['getOrCreatePtyTitleTrackerEntry']
     >
-  ): ReturnType<EpsilonKitRuntimeWithGetUnpersistedTrackedTitleForPty['getOrCreatePtyTitleTrackerEntry']>
+  ): ReturnType<
+    EpsilonKitRuntimeWithGetUnpersistedTrackedTitleForPty['getOrCreatePtyTitleTrackerEntry']
+  >
 
   protected scheduleWaitBlockedCheck(ptyId: string, appendedText: string, at: number): void {
     let state = this.waitBlockedCheckStateByPtyId.get(ptyId)

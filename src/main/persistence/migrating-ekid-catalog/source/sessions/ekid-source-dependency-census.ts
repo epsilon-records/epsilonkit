@@ -41,10 +41,7 @@ export function collectEkidMigrationUntransferredDependencyCensus(
   const sessions = inspectEkidMigrationSourceSessions(state, {
     hostId: scope.hostId,
     ownerMatches: (ownerKey, partitionHostId) =>
-      ekidMigrationOwnerMatchesScope(
-        ownerKey,
-        ekidMigrationPartitionScope(scope, partitionHostId)
-      )
+      ekidMigrationOwnerMatchesScope(ownerKey, ekidMigrationPartitionScope(scope, partitionHostId))
   })
   const dormant = collectEkidMigrationSourceDormantState(
     state,

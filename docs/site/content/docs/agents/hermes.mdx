@@ -31,11 +31,11 @@ The model and reasoning effort pickers list what Hermes reports for its current 
 
 Permission modes map onto Hermes' own approval settings:
 
-| EpsilonKit mode        | What Hermes does                                                                                         |
+| EpsilonKit mode  | What Hermes does                                                                                         |
 | ---------------- | -------------------------------------------------------------------------------------------------------- |
 | Ask for approval | Asks before every file edit, and before commands its approval rules flag.                                |
 | Accept edits     | Allows edits inside the workspace and temp folders; still asks for sensitive paths and flagged commands. |
-| Full access      | Allows file edits, and EpsilonKit approves every request Hermes still sends.                                   |
+| Full access      | Allows file edits, and EpsilonKit approves every request Hermes still sends.                             |
 
 Which commands need approval is a Hermes profile setting (`approvals.mode` in `config.yaml`), not a per-chat one. EpsilonKit never starts Hermes with `--yolo`, so switching a chat back to **Ask for approval** asks again.
 

@@ -111,7 +111,9 @@ export function upgradeFolderScanGroupToMultiRepoProject(
   }
   if (!options.allowCustomHooks) {
     const subtreeGroups = localGroups.filter((entry) => subtreeIds.has(entry.id))
-    if (subtreeGroups.some((entry) => folderScanGroupHasCustomHooks(entry, trustedEpsilonKitHooks))) {
+    if (
+      subtreeGroups.some((entry) => folderScanGroupHasCustomHooks(entry, trustedEpsilonKitHooks))
+    ) {
       return { upgraded: false }
     }
   }

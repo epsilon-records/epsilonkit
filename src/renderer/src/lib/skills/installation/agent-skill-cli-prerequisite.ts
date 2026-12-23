@@ -8,7 +8,9 @@ type EnsureEpsilonKitCliAvailableOptions = {
   registrationPromptDelayMs?: number
 }
 
-export function isEpsilonKitCliAvailableOnPath(status: CliInstallStatus | null | undefined): boolean {
+export function isEpsilonKitCliAvailableOnPath(
+  status: CliInstallStatus | null | undefined
+): boolean {
   return status?.state === 'installed' && status.pathConfigured === true
 }
 

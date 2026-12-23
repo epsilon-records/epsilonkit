@@ -92,10 +92,7 @@ const UNSIGNED_DIGEST = '0'.repeat(64)
 
 export type WslMoveManifestExportStore = Pick<
   Store,
-  | 'getRepos'
-  | 'getFolderWorkspaces'
-  | 'getProjectGroups'
-  | 'inspectEkidMigrationSourceDormantState'
+  'getRepos' | 'getFolderWorkspaces' | 'getProjectGroups' | 'inspectEkidMigrationSourceDormantState'
 >
 
 const DORMANT_KIND_WORDS: Record<string, string> = {
@@ -277,10 +274,7 @@ function referencedGroups(
 }
 
 /** Every worktree id in scope the store names: each repo's main worktree and any saved for it. */
-function scopedWorktreeIds(
-  repos: readonly Repo[],
-  payload: EkidMigrationCatalogPayload
-): string[] {
+function scopedWorktreeIds(repos: readonly Repo[], payload: EkidMigrationCatalogPayload): string[] {
   const repoIds = new Set(repos.map((repo) => repo.id))
   const ids = new Set(repos.map((repo) => getRepoMainWorktreeId(repo)))
   const dormant = payload.dormantState

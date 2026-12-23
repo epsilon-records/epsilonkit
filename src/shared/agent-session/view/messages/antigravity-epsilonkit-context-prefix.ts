@@ -130,7 +130,11 @@ function consumeEpsilonKitContextBlock(text: string, pos: number, end: number): 
   return first === 84 ? consumeContinuationContext(text, pos, end) : -1
 }
 
-function matchesEpsilonKitContextPrefix(text: string, end: number, allowOpenNoteTail: boolean): boolean {
+function matchesEpsilonKitContextPrefix(
+  text: string,
+  end: number,
+  allowOpenNoteTail: boolean
+): boolean {
   if (end <= 0 || end > text.length) {
     return false
   }

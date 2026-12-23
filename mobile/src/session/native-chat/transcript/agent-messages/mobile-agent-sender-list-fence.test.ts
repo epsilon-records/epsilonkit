@@ -38,7 +38,11 @@ function pub(
   return { associations, principals: [], attachments: [], revision }
 }
 
-function chatTab(id: EpsilonKitSessionId, title: string, agent: 'claude' | 'gemini'): MobileSessionTab {
+function chatTab(
+  id: EpsilonKitSessionId,
+  title: string,
+  agent: 'claude' | 'gemini'
+): MobileSessionTab {
   return {
     type: 'agent-session',
     id: `chat-${id}`,

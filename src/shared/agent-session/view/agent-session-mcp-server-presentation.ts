@@ -89,7 +89,9 @@ export function agentSessionMcpRowFailure(
  *  one key (empty when there are none). */
 export function uncheckedEpsilonKitMcpServerIds(servers: readonly AgentSessionMcpServer[]): string {
   return servers
-    .flatMap((server) => (server.orca && server.status === 'not-started' ? [server.orca.id] : []))
+    .flatMap((server) =>
+      server.epsilonkit && server.status === 'not-started' ? [server.epsilonkit.id] : []
+    )
     .sort()
     .join(',')
 }
@@ -110,9 +112,10 @@ export function withEpsilonKitMcpProblems(
     return servers
   }
   return servers.map((server) => {
-    const problem = server.orca && server.status === 'not-started' && problems[server.orca.id]
+    const problem =
+      server.epsilonkit && server.status === 'not-started' && problems[server.epsilonkit.id]
     // EpsilonKit's own sign-in state is the truth for a server it signs in to, as in its settings.
-    const notTheirs = server.orca?.signsIn || (agent !== 'claude' && agent !== 'codex')
+    const notTheirs = server.epsilonkit?.signsIn || (agent !== 'claude' && agent !== 'codex')
     return !problem || problem.kind === 'unconfirmed' || (problem.kind === 'sign-in' && notTheirs)
       ? server
       : { ...server, status: problem.kind === 'sign-in' ? 'needs-auth' : 'failed' }

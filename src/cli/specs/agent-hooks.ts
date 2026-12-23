@@ -11,7 +11,8 @@ export const AGENT_HOOK_COMMAND_SPECS: CommandSpec[] = [
   },
   {
     path: ['agent', 'hooks', 'status'],
-    summary: 'Show whether EpsilonKit-managed agent status hooks are enabled locally and on SSH hosts',
+    summary:
+      'Show whether EpsilonKit-managed agent status hooks are enabled locally and on SSH hosts',
     usage: 'eki agent hooks status [--environment <name>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS],
     examples: [

@@ -9,7 +9,9 @@
   "pluginApi": 1,
   "main": "main.mjs",
   "contributes": {
-    "panels": [{ "id": "hello", "title": "Hello EpsilonKit", "icon": "plug", "entry": "panel.html" }],
+    "panels": [
+      { "id": "hello", "title": "Hello EpsilonKit", "icon": "plug", "entry": "panel.html" }
+    ],
     "commands": [{ "id": "hello-ping", "title": "Hello: Ping" }],
     "events": [{ "on": "workspace.created" }, { "on": "agent.status.changed" }]
   },

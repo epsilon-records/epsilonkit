@@ -217,7 +217,10 @@ export function FileExplorerRowContextMenu({
       {!node.isDirectory && activeWorktreeId && canOpenInEpsilonKitBrowser && (
         <ContextMenuItem onSelect={handleOpenInEpsilonKitBrowser}>
           <Globe />
-          {t('auto.components.right.sidebar.FileExplorerRow.dd112c81d2', 'Open in EpsilonKit Browser')}
+          {t(
+            'auto.components.right.sidebar.FileExplorerRow.dd112c81d2',
+            'Open in EpsilonKit Browser'
+          )}
         </ContextMenuItem>
       )}
       {!node.isDirectory && activeWorktreeId && detectLanguage(node.path) === 'markdown' && (

@@ -5,11 +5,14 @@ export const TOGGLE_TERMINAL_PANE_EXPAND_EVENT = 'epsilonkit-toggle-terminal-pan
 export const FOCUS_TERMINAL_PANE_EVENT = 'epsilonkit-focus-terminal-pane'
 export const PASTE_TERMINAL_TEXT_EVENT = 'epsilonkit-paste-terminal-text'
 export const SPLIT_TERMINAL_PANE_EVENT = 'epsilonkit-split-terminal-pane'
-export const REQUEST_ACTIVE_TERMINAL_PANE_SPLIT_EVENT = 'epsilonkit-request-active-terminal-pane-split'
+export const REQUEST_ACTIVE_TERMINAL_PANE_SPLIT_EVENT =
+  'epsilonkit-request-active-terminal-pane-split'
 export const CLOSE_TERMINAL_PANE_EVENT = 'epsilonkit-close-terminal-pane'
 export const SET_TERMINAL_PANE_TITLE_EVENT = 'epsilonkit-set-terminal-pane-title'
-export const REQUEST_ACTIVE_TERMINAL_PANE_CLOSE_EVENT = 'epsilonkit-request-active-terminal-pane-close'
-export const BACKGROUND_MOUNT_TERMINAL_WORKTREE_EVENT = 'epsilonkit-background-mount-terminal-worktree'
+export const REQUEST_ACTIVE_TERMINAL_PANE_CLOSE_EVENT =
+  'epsilonkit-request-active-terminal-pane-close'
+export const BACKGROUND_MOUNT_TERMINAL_WORKTREE_EVENT =
+  'epsilonkit-background-mount-terminal-worktree'
 
 // Mobile wake must fan out by worktree to mounted hidden panes, whose instance-owned bindings can resume without a desktop reveal.
 

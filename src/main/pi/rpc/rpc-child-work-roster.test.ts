@@ -144,7 +144,9 @@ describe('PiRpcDialogCallbacks background command roster', () => {
       { providerId: 'command:proc_1', kind: 'command', state: 'working', description: 'pnpm dev' }
     ])
 
-    h.dialogs.receive(statusFrame('epsilonkit-background-commands', JSON.stringify({ commands: [] })))
+    h.dialogs.receive(
+      statusFrame('epsilonkit-background-commands', JSON.stringify({ commands: [] }))
+    )
 
     expect(h.delivered[1]).toMatchObject([
       { type: 'ended', handle: { idKind: 'task_id', id: 'command:proc_1' }, outcome: 'unknown' }
@@ -238,7 +240,9 @@ describe('PiRpcDialogCallbacks background command roster', () => {
         state: 'working'
       }))
     ]
-    h.dialogs.receive(statusFrame('epsilonkit-background-commands', JSON.stringify({ commands: many })))
+    h.dialogs.receive(
+      statusFrame('epsilonkit-background-commands', JSON.stringify({ commands: many }))
+    )
     expect(h.runningViews()).toHaveLength(256)
     expect(h.openChildWork.handles(h.sessionId)).toBeDefined()
     expect([...(h.openChildWork.handles(h.sessionId) ?? [])]).not.toContain('command:bad\nid')

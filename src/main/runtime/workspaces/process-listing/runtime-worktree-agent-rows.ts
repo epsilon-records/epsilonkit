@@ -45,7 +45,9 @@ function agentAddress(source: RuntimeWorktreeAgentSource): string | undefined {
   }
   const sessionId =
     source.structuredHost && source.tabId ? structuredAgentSessionIdFromTabId(source.tabId) : null
-  return sessionId && isEpsilonKitSessionId(sessionId) ? formatEpsilonKitSessionAddress(sessionId) : undefined
+  return sessionId && isEpsilonKitSessionId(sessionId)
+    ? formatEpsilonKitSessionAddress(sessionId)
+    : undefined
 }
 
 const UNLISTED: AgentListVerdict = { listed: false }

@@ -262,41 +262,43 @@ export function registerBrowserStateIpcBridge(
   )
   unsubs.push(
     // Why no runtime guard: only guests in this process ask, so SSH-routed pages in a server-owned workspace open here too.
-    window.api.browser.onOpenLinkInEpsilonKitTab(({ browserPageId, url, activate, referrerToken }) => {
-      const store = useAppStore.getState()
-      const sourcePage = Object.values(store.browserPagesByWorkspace)
-        .flat()
-        .find((page) => page.id === browserPageId)
-      if (!sourcePage) {
-        return
-      }
-      // Client-hosted guests live on this desktop, so a paired worktree must not drop their popups.
-      if (isClientHostedBrowserSourcePage(browserPageId)) {
-        openClientHostedUrlBesideBrowserPage({
+    window.api.browser.onOpenLinkInEpsilonKitTab(
+      ({ browserPageId, url, activate, referrerToken }) => {
+        const store = useAppStore.getState()
+        const sourcePage = Object.values(store.browserPagesByWorkspace)
+          .flat()
+          .find((page) => page.id === browserPageId)
+        if (!sourcePage) {
+          return
+        }
+        // Client-hosted guests live on this desktop, so a paired worktree must not drop their popups.
+        if (isClientHostedBrowserSourcePage(browserPageId)) {
+          openClientHostedUrlBesideBrowserPage({
+            sourcePageId: browserPageId,
+            worktreeId: sourcePage.worktreeId,
+            url,
+            activate: activate ?? true,
+            onOpened: markBrowserPageOpenedByPage
+          })
+          return
+        }
+        const placement = findVisibleBrowserLinkTarget(store, sourcePage.worktreeId)
+        const openedPageId = openUrlInTabBesideBrowserPage({
           sourcePageId: browserPageId,
           worktreeId: sourcePage.worktreeId,
           url,
           activate: activate ?? true,
-          onOpened: markBrowserPageOpenedByPage
+          placement,
+          referrerToken
         })
-        return
-      }
-      const placement = findVisibleBrowserLinkTarget(store, sourcePage.worktreeId)
-      const openedPageId = openUrlInTabBesideBrowserPage({
-        sourcePageId: browserPageId,
-        worktreeId: sourcePage.worktreeId,
-        url,
-        activate: activate ?? true,
-        placement,
-        referrerToken
-      })
-      if (openedPageId) {
-        markBrowserPageOpenedByPage(openedPageId)
-        if (placement && activate !== false) {
-          store.focusGroup(sourcePage.worktreeId, placement.targetGroupId)
+        if (openedPageId) {
+          markBrowserPageOpenedByPage(openedPageId)
+          if (placement && activate !== false) {
+            store.focusGroup(sourcePage.worktreeId, placement.targetGroupId)
+          }
         }
       }
-    })
+    )
   )
   unsubs.push(
     window.api.browser.onSessionProfilesChanged(() => {

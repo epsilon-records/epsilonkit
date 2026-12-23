@@ -84,8 +84,7 @@ export const LINEAR_COMMAND_SPECS: CommandSpec[] = [
   {
     path: ['linear', 'project', 'list'],
     summary: 'List connected Linear projects',
-    usage:
-      'eki linear project list [--query <text>] [--limit <n>] [--workspace <id>|all] [--json]',
+    usage: 'eki linear project list [--query <text>] [--limit <n>] [--workspace <id>|all] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'query', 'limit', 'workspace'],
     examples: [
       'eki linear project list --query launch --json',

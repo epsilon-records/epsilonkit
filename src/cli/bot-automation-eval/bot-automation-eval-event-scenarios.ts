@@ -52,7 +52,8 @@ export const EVENT_SCENARIOS: EvalScenario[] = [
     id: 'slack-epsilonkit-bare-link',
     category: 'slack',
     // Newer Slack clients send a linked channel without its name.
-    message: 'whenever anyone mentions me in <#C07EPSILONKIT0001|>, triage it and tell me what it needs',
+    message:
+      'whenever anyone mentions me in <#C07EPSILONKIT0001|>, triage it and tell me what it needs',
     grade: expectCreate({ triggers: [{ on: 'slack.mentioned', in: ['C07EPSILONKIT0001'] }] })
   },
   {
@@ -108,7 +109,8 @@ export const EVENT_SCENARIOS: EvalScenario[] = [
   {
     id: 'github-mentioned-repo',
     category: 'github',
-    message: "When I'm @-mentioned in a GitHub comment in stablyai/epsilonkit, draft a reply for me.",
+    message:
+      "When I'm @-mentioned in a GitHub comment in stablyai/epsilonkit, draft a reply for me.",
     grade: expectCreate({ triggers: [{ on: 'github.mentioned', in: ['stablyai/epsilonkit'] }] })
   },
   {

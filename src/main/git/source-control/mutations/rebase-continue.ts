@@ -121,7 +121,11 @@ async function continueRebaseUnlocked(
     if (!exitedCleanly) {
       return { outcome: 'failed', message: output, branch }
     }
-    const integratedUpstreamOid = takeEpsilonKitRebaseProvenance(worktreePath, branch, before.incarnation)
+    const integratedUpstreamOid = takeEpsilonKitRebaseProvenance(
+      worktreePath,
+      branch,
+      before.incarnation
+    )
     const headOid = integratedUpstreamOid ? await readHead(worktreePath, options) : null
     const autostashConflict = AUTOSTASH_REAPPLY_CONFLICT.test(output)
     return {

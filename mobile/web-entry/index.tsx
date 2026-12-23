@@ -154,7 +154,10 @@ function renderShellTooOldPanel(container: HTMLElement): void {
     'justify-content:center;gap:8px;padding:24px;text-align:center'
   const title = document.createElement('div')
   title.style.cssText = 'font-weight:600'
-  title.textContent = translate('webShell.shellTooOld.title', 'Update EpsilonKit to open this workspace')
+  title.textContent = translate(
+    'webShell.shellTooOld.title',
+    'Update EpsilonKit to open this workspace'
+  )
   const body = document.createElement('div')
   body.style.cssText = 'color:#9a9a9a;font-size:14px'
   body.textContent = translate(

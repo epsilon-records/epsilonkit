@@ -150,7 +150,9 @@ describe('native-chat paste folder on disk', () => {
       symlinkSync(path.join(sub, 'deeper'), path.join(folder, 'link'))
       symlinkSync(secret, path.join(folder, 'epsilonkit-paste-y.png'))
       const restored = `${folder}/link/../epsilonkit-paste-y.png`
-      expect(realpathSync.native(restored)).toBe(realpathSync(path.join(sub, 'epsilonkit-paste-y.png')))
+      expect(realpathSync.native(restored)).toBe(
+        realpathSync(path.join(sub, 'epsilonkit-paste-y.png'))
+      )
 
       await expect(restoreNativeChatPastes([restored])).resolves.toEqual([
         { path: restored, kept: true, exists: true }
@@ -168,8 +170,10 @@ describe('native-chat paste folder on disk', () => {
     rmSync(folder, { recursive: true })
     symlinkSync(outside, folder, 'junction')
 
-    await expect(restoreNativeChatPastes([path.join(folder, 'epsilonkit-paste-1.png')])).resolves.toEqual(
-      [{ path: path.join(folder, 'epsilonkit-paste-1.png'), kept: false, exists: false }]
-    )
+    await expect(
+      restoreNativeChatPastes([path.join(folder, 'epsilonkit-paste-1.png')])
+    ).resolves.toEqual([
+      { path: path.join(folder, 'epsilonkit-paste-1.png'), kept: false, exists: false }
+    ])
   })
 })

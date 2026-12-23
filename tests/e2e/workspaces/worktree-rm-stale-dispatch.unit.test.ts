@@ -68,7 +68,9 @@ async function setupFixture() {
 
   const db = new OrchestrationDb(':memory:')
   const provider = new LocalPtyProvider()
-  const runtime = new EpsilonKitRuntimeService(store, undefined, { getLocalProvider: () => provider })
+  const runtime = new EpsilonKitRuntimeService(store, undefined, {
+    getLocalProvider: () => provider
+  })
   runtime.setOrchestrationDb(db)
 
   const rpc = new RpcDispatcher({ runtime, methods: WORKTREE_METHODS })

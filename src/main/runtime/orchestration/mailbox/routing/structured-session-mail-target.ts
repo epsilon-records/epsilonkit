@@ -139,7 +139,10 @@ export function structuredSessionOwnedMailboxes(sessionId: string, db: Orchestra
   }
   const mailboxes = db.runsBoundToCoordinator(party).map((run) => `run:${run.id}`)
   // Direct mail can name any session of the lineage (item mail names the live one), not only its root.
-  const lineage = resolveLineageRunningSession(readAgentSessionRecordStore(), party.epsilonkitSessionId)
+  const lineage = resolveLineageRunningSession(
+    readAgentSessionRecordStore(),
+    party.epsilonkitSessionId
+  )
   const members = lineage.lineage.filter(isEpsilonKitSessionId).map(formatEpsilonKitSessionAddress)
   const addresses = new Set<string>([party.address, ...members])
   for (const address of addresses) {

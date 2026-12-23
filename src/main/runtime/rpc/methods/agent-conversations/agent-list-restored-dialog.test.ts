@@ -48,7 +48,8 @@ async function listAfterRestart(state: 'waiting' | 'working', screen: string) {
   const store = partialRuntimeStore({
     getRepos: () => [fake(REPO)],
     getRepo: () => fake(REPO),
-    getSettings: () => fake({ workspaceDir: '/home/user/epsilonkit/workspaces', nestWorkspaces: true }),
+    getSettings: () =>
+      fake({ workspaceDir: '/home/user/epsilonkit/workspaces', nestWorkspaces: true }),
     getAllWorktreeMeta: () => ({}),
     getWorktreeMeta: () => undefined,
     getFolderWorkspaces: () => []

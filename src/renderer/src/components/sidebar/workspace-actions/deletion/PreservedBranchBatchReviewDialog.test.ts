@@ -26,7 +26,11 @@ describe('splitBranchNameForMiddleTruncation', () => {
 describe('formatPreservedBranchMeta', () => {
   it('omits the short SHA when the branch name already ends with it', () => {
     expect(
-      formatPreservedBranchMeta('epsilonkit', 'detached-agent-a11834fc8161cd0f1-821508b', '821508bc91a2')
+      formatPreservedBranchMeta(
+        'epsilonkit',
+        'detached-agent-a11834fc8161cd0f1-821508b',
+        '821508bc91a2'
+      )
     ).toBe('epsilonkit')
   })
 

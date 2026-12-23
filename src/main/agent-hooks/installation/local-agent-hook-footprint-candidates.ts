@@ -81,7 +81,11 @@ const AGENT_SPECS: Record<AgentHookTarget, AgentFootprintSpec> = {
   },
   'command-code': { homeDir: '.commandcode', configFiles: [SETTINGS] },
   grok: { homeDir: '.grok', epsilonkitNamedFiles: GROK_FILES, homeEnv: ['GROK_HOME'] },
-  copilot: { homeDir: '.copilot', epsilonkitNamedFiles: ['hooks/epsilonkit.json'], homeEnv: ['COPILOT_HOME'] },
+  copilot: {
+    homeDir: '.copilot',
+    epsilonkitNamedFiles: ['hooks/epsilonkit.json'],
+    homeEnv: ['COPILOT_HOME']
+  },
   hermes: {
     homeDir: '.hermes',
     configFiles: ['config.yaml'],

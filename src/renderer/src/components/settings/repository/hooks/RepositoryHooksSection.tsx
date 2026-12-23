@@ -86,7 +86,10 @@ export function RepositoryHooksSection({
   const selectedHostId = getRepoExecutionHostId(repo)
   const isRepoIdOnSeveralHosts = useMemo(
     () =>
-      isEpsilonKitHookRepoIdOnSeveralHosts(reposForPairedHookTrustHost(repos, selectedHostId), repo.id),
+      isEpsilonKitHookRepoIdOnSeveralHosts(
+        reposForPairedHookTrustHost(repos, selectedHostId),
+        repo.id
+      ),
     [repos, repo.id, selectedHostId]
   )
   const repoHostIdentity = `${selectedHostId}\0${repo.id}`

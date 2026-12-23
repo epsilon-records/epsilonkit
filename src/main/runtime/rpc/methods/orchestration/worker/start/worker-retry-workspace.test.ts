@@ -36,7 +36,8 @@ const COORDINATOR_WORKSPACE = 'folder:coord-home'
 const WORKER_WORKSPACE = '32a0226d-0000-4000-8000-000000000001::/workspaces/epsilonkit/feature-wt'
 const WORKER_FOLDER_WORKSPACE = 'folder:worker-project'
 const OTHER_WORKSPACE = '32a0226d-0000-4000-8000-000000000002::/workspaces/epsilonkit/other-branch'
-const TERMINAL_WORKSPACE = '32a0226d-0000-4000-8000-000000000003::/workspaces/epsilonkit/terminal-wt'
+const TERMINAL_WORKSPACE =
+  '32a0226d-0000-4000-8000-000000000003::/workspaces/epsilonkit/terminal-wt'
 
 function requireStartReceipt(value: unknown): {
   dispatchId: string

@@ -50,9 +50,7 @@ export function ekidProfilePreflightCommand(
     joinRemotePath(host, directory, EKID_STANDALONE_POSIX_EXECUTABLE)
   )
   // New candidates use either a standalone binary or pinned Node; host Node fallback could mask an incomplete slot.
-  const marker = quotePosixShell(
-    joinRemotePath(host, directory, EKID_NODE_RUNTIME_MARKER_FILENAME)
-  )
+  const marker = quotePosixShell(joinRemotePath(host, directory, EKID_NODE_RUNTIME_MARKER_FILENAME))
   const launch = [
     'ORCA_BACKGROUND_LAUNCH=1',
     ...(recordStartupQualification ? [`${EKID_RECORD_STARTUP_QUALIFICATION_ENV}=1`] : []),

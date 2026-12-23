@@ -11,7 +11,11 @@ import {
   type UpdateCandidate
 } from '../review/PluginUpdateCandidate'
 import { PluginUpdateReview } from '../review/PluginUpdateReview'
-import { installUpdates, loadUpdate, requiredNewerEpsilonKit } from '../state/plugin-update-approval'
+import {
+  installUpdates,
+  loadUpdate,
+  requiredNewerEpsilonKit
+} from '../state/plugin-update-approval'
 import type { PluginListEntry } from '../list/plugin-list-entries'
 
 /** Updates that change access or repository; they land only through their own review. */
@@ -84,7 +88,13 @@ export function PluginUpdateAllDialog({
           }
         } catch (cause) {
           console.warn('[plugins] update preview failed:', cause)
-          return { entry, preview: null, error: true, needsEpsilonKit: null, installedManifest: null }
+          return {
+            entry,
+            preview: null,
+            error: true,
+            needsEpsilonKit: null,
+            installedManifest: null
+          }
         }
       })
     ).then((next) => {

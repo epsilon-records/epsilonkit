@@ -238,9 +238,7 @@ async function rollBackUnusableSlot(
     : { kind: 'base', reason: 'rolled-back' }
 }
 
-export async function selectSupervisedEkidBoot(
-  options: BootOptions
-): Promise<SupervisedEkidBoot> {
+export async function selectSupervisedEkidBoot(options: BootOptions): Promise<SupervisedEkidBoot> {
   rememberSupervisorFenceTokens(options.userDataPath)
   const base = await readBootBase(options.appRoot, options.userDataPath)
   if (!base || base.kind === 'blocked') {

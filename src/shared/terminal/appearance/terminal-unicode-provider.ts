@@ -53,7 +53,9 @@ class EpsilonKitUnicodeProvider implements IUnicodeVersionProvider {
   }
 }
 
-export function activateEpsilonKitTerminalUnicodeProvider(terminal: XtermTerminalWithUnicodeCore): void {
+export function activateEpsilonKitTerminalUnicodeProvider(
+  terminal: XtermTerminalWithUnicodeCore
+): void {
   const { unicode } = terminal
   if (unicode.activeVersion === ORCA_UNICODE_VERSION) {
     return

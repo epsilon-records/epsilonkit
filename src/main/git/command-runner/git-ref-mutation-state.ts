@@ -6,7 +6,10 @@ import { beginGitRefMutation } from '../refs/git-ref-change-signal'
 
 const CHECKPOINT_REFS_PREFIX = 'refs/epsilonkit/checkpoints/'
 
-function isEpsilonKitCheckpointUpdateRef(flags: readonly string[], stdin: string | undefined): boolean {
+function isEpsilonKitCheckpointUpdateRef(
+  flags: readonly string[],
+  stdin: string | undefined
+): boolean {
   if (flags.includes('--stdin')) {
     if (!stdin) {
       return false

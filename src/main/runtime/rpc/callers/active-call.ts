@@ -22,7 +22,9 @@ export function runWithActiveRpcCaller<T>(
 ): T {
   // Only this host's CLI can name a chat here; as in the handoff card, other callers act for a person.
   const agentSessionId =
-    caller?.kind === 'local-cli' && claimedAgentSessionId && isEpsilonKitSessionId(claimedAgentSessionId)
+    caller?.kind === 'local-cli' &&
+    claimedAgentSessionId &&
+    isEpsilonKitSessionId(claimedAgentSessionId)
       ? claimedAgentSessionId
       : undefined
   return activeCall.run(

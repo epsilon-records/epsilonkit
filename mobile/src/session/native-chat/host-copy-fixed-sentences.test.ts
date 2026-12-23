@@ -50,7 +50,9 @@ describe('phone fixed journal and command sentences', () => {
       }
     }
     expect(nativeChatNoticeBlock([fallback])).toBeUndefined()
-    expect(quietNoticeText([fallback], zhHant)).toBe('Claude 傳送了 EpsilonKit 目前還無法顯示的內容')
+    expect(quietNoticeText([fallback], zhHant)).toBe(
+      'Claude 傳送了 EpsilonKit 目前還無法顯示的內容'
+    )
     expect(quietNoticeText([{ ...fallback, text: 'Claude used a new tool' }], zhHant)).toBe(
       'Claude used a new tool'
     )

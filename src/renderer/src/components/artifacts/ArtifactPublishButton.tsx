@@ -15,7 +15,10 @@ import {
   type ArtifactRequestSource,
   type PreparedArtifactRequest
 } from './artifact-publish-flow'
-import { EpsilonKitSignInButton, EpsilonKitSignInWaitNotice } from '../epsilonkit-profiles/EpsilonKitSignInProgress'
+import {
+  EpsilonKitSignInButton,
+  EpsilonKitSignInWaitNotice
+} from '../epsilonkit-profiles/EpsilonKitSignInProgress'
 import { appStoreActions } from '@/store/actions'
 
 type PublishedLinkLookup = {

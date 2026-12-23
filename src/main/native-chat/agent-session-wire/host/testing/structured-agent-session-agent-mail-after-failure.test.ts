@@ -242,7 +242,10 @@ it.each(['resume', 'relay'])(
       expect(await publishedCards()).toMatchObject([{ messageId: followUp, hold: 'queue-paused' }])
     } else {
       await journal().appendItem(
-        { provider: 'epsilonkit', clientMessageId: automationResultNoteClientMessageId('previous') },
+        {
+          provider: 'epsilonkit',
+          clientMessageId: automationResultNoteClientMessageId('previous')
+        },
         automationResultNoteBody({
           automationId: 'daily',
           automationName: 'Daily',
@@ -264,7 +267,9 @@ it.each(['resume', 'relay'])(
     const second = await rig.handoffId(next)
     const update = await received(second)
     expect(update).toContain(
-      release === 'relay' ? 'EpsilonKit sent this automation run' : 'EpsilonKit sent this background update'
+      release === 'relay'
+        ? 'EpsilonKit sent this automation run'
+        : 'EpsilonKit sent this background update'
     )
     expect(update).not.toContain('reports are ready')
     expect(update).not.toContain('withdrawn before handover')

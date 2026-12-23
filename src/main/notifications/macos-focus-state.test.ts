@@ -107,8 +107,16 @@ describe('isAppSilencedByMacosFocus', () => {
   })
 
   it.each([
-    ['allows EpsilonKit for all notifications', { listType: 0, allowed: { [EPSILONKIT]: 2 } }, false],
-    ['allows EpsilonKit for time-sensitive only', { listType: 0, allowed: { [EPSILONKIT]: 1 } }, true],
+    [
+      'allows EpsilonKit for all notifications',
+      { listType: 0, allowed: { [EPSILONKIT]: 2 } },
+      false
+    ],
+    [
+      'allows EpsilonKit for time-sensitive only',
+      { listType: 0, allowed: { [EPSILONKIT]: 1 } },
+      true
+    ],
     ['allows only other apps', { listType: 0, allowed: { 'com.example.chat': 2 } }, true],
     ['silences only other apps', { listType: 1, silenced: ['com.example.chat'] }, false],
     ['silences EpsilonKit', { listType: 1, silenced: ['com.example.chat', EPSILONKIT] }, true],

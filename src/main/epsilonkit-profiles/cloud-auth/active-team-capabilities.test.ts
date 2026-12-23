@@ -86,22 +86,24 @@ it('discovers new policies on a connected account and cancels discovery at sign-
     teamPolicy: { orgIds: ['org_a'] },
     refreshedAt: 2
   }
-  const refreshAuth = vi.fn<EpsilonKitAccountService['refreshAuth']>().mockImplementation(async () => {
-    observeActiveTeamSession('/epsilonkit', profile.id, { ...session, capabilities: governed })
-    return {
-      status: 'refreshed',
-      activeProfileId: profile.id,
-      profiles: [profile],
-      auth: {
+  const refreshAuth = vi
+    .fn<EpsilonKitAccountService['refreshAuth']>()
+    .mockImplementation(async () => {
+      observeActiveTeamSession('/epsilonkit', profile.id, { ...session, capabilities: governed })
+      return {
+        status: 'refreshed',
         activeProfileId: profile.id,
-        configured: true,
-        state: 'connected',
-        persistence: 'encrypted',
-        cloud,
-        capabilities: governed
+        profiles: [profile],
+        auth: {
+          activeProfileId: profile.id,
+          configured: true,
+          state: 'connected',
+          persistence: 'encrypted',
+          cloud,
+          capabilities: governed
+        }
       }
-    }
-  })
+    })
   const stop = scheduleTeamPolicyRefresh({ refreshAuth })
   try {
     connect(session)
@@ -142,22 +144,27 @@ it('refreshes personal account capabilities 15 s after start, then hourly', asyn
     flags: { 'feature.example': true },
     refreshedAt: 2
   }
-  const refreshAuth = vi.fn<EpsilonKitAccountService['refreshAuth']>().mockImplementation(async () => {
-    observeActiveTeamSession('/epsilonkit-personal', profile.id, { ...session, capabilities: updated })
-    return {
-      status: 'refreshed',
-      activeProfileId: profile.id,
-      profiles: [profile],
-      auth: {
-        activeProfileId: profile.id,
-        configured: true,
-        state: 'connected',
-        persistence: 'encrypted',
-        cloud,
+  const refreshAuth = vi
+    .fn<EpsilonKitAccountService['refreshAuth']>()
+    .mockImplementation(async () => {
+      observeActiveTeamSession('/epsilonkit-personal', profile.id, {
+        ...session,
         capabilities: updated
+      })
+      return {
+        status: 'refreshed',
+        activeProfileId: profile.id,
+        profiles: [profile],
+        auth: {
+          activeProfileId: profile.id,
+          configured: true,
+          state: 'connected',
+          persistence: 'encrypted',
+          cloud,
+          capabilities: updated
+        }
       }
-    }
-  })
+    })
   const stop = scheduleTeamPolicyRefresh({ refreshAuth })
   try {
     connect(session)

@@ -207,9 +207,7 @@ async function orphanRetainedFence(
     forgetHeldEkidFence(fence.token)
   } catch (error) {
     // Failed orphan marking keeps the fence held until its normal stale window expires.
-    console.warn(
-      `[ekid] Could not mark a retained activation fence as ownerless: ${String(error)}`
-    )
+    console.warn(`[ekid] Could not mark a retained activation fence as ownerless: ${String(error)}`)
   }
 }
 

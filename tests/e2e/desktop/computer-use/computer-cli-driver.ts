@@ -111,7 +111,10 @@ async function waitForEpsilonKitRuntimeReady(): Promise<void> {
       await access(metadataPath)
       const status = parseJsonOutput<{
         result: { runtime: { reachable: boolean } }
-      }>((await runEpsilonKitCli(['status', '--json'], { retryMissingRuntimeMetadata: false })).stdout)
+      }>(
+        (await runEpsilonKitCli(['status', '--json'], { retryMissingRuntimeMetadata: false }))
+          .stdout
+      )
       if (status.result.runtime.reachable) {
         return
       }

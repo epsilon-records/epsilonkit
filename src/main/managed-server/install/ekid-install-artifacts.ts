@@ -116,7 +116,9 @@ export async function verifyLocalInstallArtifacts(
   )) {
     const result = await execCommand(conn, command, { signal })
     if (result.trim() !== 'OK') {
-      throw new Error(`The installed EpsilonKit bundle at ${directory} is missing required artifacts.`)
+      throw new Error(
+        `The installed EpsilonKit bundle at ${directory} is missing required artifacts.`
+      )
     }
   }
 }

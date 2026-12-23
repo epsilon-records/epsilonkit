@@ -95,9 +95,13 @@ export function PluginCardAction({
   if (needsEpsilonKit) {
     return (
       <span className="text-xs whitespace-nowrap text-status-warning-text">
-        {t('auto.components.settings.PluginManagerRows.needsEpsilonKit', 'Needs EpsilonKit {{value0}}', {
-          value0: needsEpsilonKit
-        })}
+        {t(
+          'auto.components.settings.PluginManagerRows.needsEpsilonKit',
+          'Needs EpsilonKit {{value0}}',
+          {
+            value0: needsEpsilonKit
+          }
+        )}
       </span>
     )
   }

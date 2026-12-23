@@ -49,7 +49,9 @@ export function renderEpsilonKitAccountSettingsSection(
       ) : (
         <SettingsGroup bodyClassName="py-4">
           {model.settingsHostScope.target.kind === 'environment' ? (
-            <ServerEpsilonKitAccountPane environmentId={model.settingsHostScope.target.environmentId} />
+            <ServerEpsilonKitAccountPane
+              environmentId={model.settingsHostScope.target.environmentId}
+            />
           ) : (
             <EpsilonKitAccountSettingsPane />
           )}

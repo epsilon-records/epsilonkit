@@ -13,7 +13,10 @@ import {
   worktreeCreateCapabilityRead,
   worktreeRunApprovedSetupRun
 } from './mobile-workspace-create-operations'
-import { usesVersionedEpsilonKitHookTrust, wasEpsilonKitHookPreviouslyApproved } from './setup-hook-trust'
+import {
+  usesVersionedEpsilonKitHookTrust,
+  wasEpsilonKitHookPreviouslyApproved
+} from './setup-hook-trust'
 
 /** The create's reply when the host skipped setup because the created branch's differs from the approved one. */
 export function readSetupTrustMismatch(result: unknown): SetupTrustMismatch | undefined {

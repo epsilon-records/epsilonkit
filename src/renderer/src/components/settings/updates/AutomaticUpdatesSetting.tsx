@@ -28,7 +28,8 @@ export function AutomaticUpdatesSetting({
   const mode = useAppStoreKey('settings', (settings) => resolveAutomaticUpdateMode(settings))
   const teamPolicy = useAppStoreKey(
     'epsilonkitProfileAuthStatus',
-    (epsilonkitProfileAuthStatus) => getEpsilonKitCloudTeamCapabilities(epsilonkitProfileAuthStatus)?.teamPolicy
+    (epsilonkitProfileAuthStatus) =>
+      getEpsilonKitCloudTeamCapabilities(epsilonkitProfileAuthStatus)?.teamPolicy
   )
   const settingsLoaded = useAppStoreKey('settings', (settings) => settings !== null)
   const updateSettings = appStoreActions.updateSettingsOrThrow

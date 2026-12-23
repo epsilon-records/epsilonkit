@@ -156,7 +156,8 @@ export function findOrphanedEpsilonKitSshForward(
   return (
     rows.find(
       (row) =>
-        isEpsilonKitForward(row.command, expectedArgs, platform) && parentIsGone(row, byPid, platform)
+        isEpsilonKitForward(row.command, expectedArgs, platform) &&
+        parentIsGone(row, byPid, platform)
     ) ?? null
   )
 }
@@ -192,7 +193,11 @@ export async function stopOrphanedEpsilonKitSshForward(
 ): Promise<boolean> {
   const find = async (): Promise<SshForwardProcessRow | null> => {
     try {
-      return findOrphanedEpsilonKitSshForward(await deps.listProcesses(), expectedArgs, deps.platform)
+      return findOrphanedEpsilonKitSshForward(
+        await deps.listProcesses(),
+        expectedArgs,
+        deps.platform
+      )
     } catch {
       return null
     }

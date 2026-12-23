@@ -18,7 +18,9 @@ const claimKey = (row: CrewParentClaim) => JSON.stringify([row.family, row.home,
 function sameWorker(a: CrewParentClaim, b: CrewParentClaim, registry: Registry): boolean {
   if (a.session && b.session) {
     const identity = registry.addressOf(`epsilonkit_session_id:${a.session}`)
-    return Boolean(identity && identity === registry.addressOf(`epsilonkit_session_id:${b.session}`))
+    return Boolean(
+      identity && identity === registry.addressOf(`epsilonkit_session_id:${b.session}`)
+    )
   }
   return Boolean(
     a.process &&
@@ -150,7 +152,12 @@ export function crewParentRelations(
   for (const row of maximal.sort((a, b) => claimKey(a).localeCompare(claimKey(b)))) {
     if (row.family === 'remote') {
       const address = `run:${row.run}`
-      const parent: Party = { address, terminalHandle: null, epsilonkitSessionId: null, paneKey: null }
+      const parent: Party = {
+        address,
+        terminalHandle: null,
+        epsilonkitSessionId: null,
+        paneKey: null
+      }
       const key = JSON.stringify([row.home, address])
       managers.set(key, { parent, address, key })
       continue

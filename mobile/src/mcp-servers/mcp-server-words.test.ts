@@ -46,7 +46,11 @@ describe('toggleMcpWorkspace', () => {
 
     const only = { later: false, on: ['epsilonkit'], off: [] }
     expect(toggleMcpWorkspace(only, 'epsilonkit')).toEqual({ later: false, on: [], off: [] })
-    expect(toggleMcpWorkspace(only, 'app')).toEqual({ later: false, on: ['epsilonkit', 'app'], off: [] })
+    expect(toggleMcpWorkspace(only, 'app')).toEqual({
+      later: false,
+      on: ['epsilonkit', 'app'],
+      off: []
+    })
   })
 })
 
@@ -63,7 +67,9 @@ describe('setMcpWorkspacesLater', () => {
       on: ['epsilonkit', 'app'],
       off: []
     })
-    expect(setMcpWorkspacesLater({ later: false, on: ['epsilonkit'], off: [] }, known, true)).toEqual({
+    expect(
+      setMcpWorkspacesLater({ later: false, on: ['epsilonkit'], off: [] }, known, true)
+    ).toEqual({
       later: true,
       on: [],
       off: ['docs', 'app']

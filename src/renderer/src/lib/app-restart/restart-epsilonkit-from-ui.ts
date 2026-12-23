@@ -10,14 +10,19 @@ export function restartEpsilonKitFromUi(
   t: Translate,
   options: { canReport?: () => boolean; onFailed?: () => void } = {}
 ): void {
-  toast.info(t('auto.components.sidebar.SidebarSettingsHelpMenu.5161eef55d', 'Restarting EpsilonKit…'))
+  toast.info(
+    t('auto.components.sidebar.SidebarSettingsHelpMenu.5161eef55d', 'Restarting EpsilonKit…')
+  )
   void window.api.app.restart().catch((error) => {
     if (options.canReport && !options.canReport()) {
       return
     }
     options.onFailed?.()
     toast.error(
-      t('auto.components.sidebar.SidebarSettingsHelpMenu.4e8f5710d3', "Couldn't restart EpsilonKit."),
+      t(
+        'auto.components.sidebar.SidebarSettingsHelpMenu.4e8f5710d3',
+        "Couldn't restart EpsilonKit."
+      ),
       { description: readIpcErrorDetail(error) }
     )
   })

@@ -489,7 +489,9 @@ describe('projectSessionTabs', () => {
       panes: { [apiTab]: { activeLeafId: apiSplit, expandedLeafId: null } },
       editorDrafts: {
         [WS]: {
-          [editorFileKey({ filePath: '/Users/dev/epsilonkit/README.md' })]: { dirtyDraftContent: 'x' }
+          [editorFileKey({ filePath: '/Users/dev/epsilonkit/README.md' })]: {
+            dirtyDraftContent: 'x'
+          }
         }
       }
     })

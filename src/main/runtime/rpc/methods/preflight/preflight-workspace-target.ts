@@ -20,7 +20,9 @@ export async function resolveQualifiedAgentDetectionHost(
     configuredWindowsRuntime?: true
   },
   selectedWorktree?: Awaited<ReturnType<EpsilonKitRuntimeService['showManagedWorktree']>>,
-  selectedFolder?: NonNullable<ReturnType<EpsilonKitRuntimeService['resolveManagedFolderWorkspace']>>
+  selectedFolder?: NonNullable<
+    ReturnType<EpsilonKitRuntimeService['resolveManagedFolderWorkspace']>
+  >
 ) {
   if (params.configuredWindowsRuntime) {
     return resolveConfiguredWindowsAgentDetectionHost(runtime.requireStore())

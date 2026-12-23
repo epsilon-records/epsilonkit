@@ -82,7 +82,9 @@ describe('bot preamble size, placement and safety budget', () => {
       expect(full).toContain(`--agent ${agent}`)
 
       // Woken-place identity rule.
-      expect(full).toContain('you speak as yourself, the bot; GitHub and Linear show the EpsilonKit app')
+      expect(full).toContain(
+        'you speak as yourself, the bot; GitHub and Linear show the EpsilonKit app'
+      )
       expect(full).toContain(
         "Never comment, review or post there with `gh`, `eki linear`, `eki slack` or an MCP server: that answers twice, the second time under your owner's name."
       )

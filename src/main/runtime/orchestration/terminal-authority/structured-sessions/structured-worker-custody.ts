@@ -183,7 +183,9 @@ export function structuredChatHasActiveDispatch(
   if (!db || db.isClosed) {
     return false
   }
-  const rootSessionId = isEpsilonKitSessionId(sessionId) ? canonicalEpsilonKitSessionId(sessionId) : sessionId
+  const rootSessionId = isEpsilonKitSessionId(sessionId)
+    ? canonicalEpsilonKitSessionId(sessionId)
+    : sessionId
   try {
     return (
       db.db

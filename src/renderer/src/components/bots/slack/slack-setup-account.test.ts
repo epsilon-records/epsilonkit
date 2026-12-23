@@ -38,7 +38,10 @@ const signedIn: EpsilonKitAccountServerStatus = {
   email,
   storage: { kind: 'os-keychain' }
 }
-const signedOut: EpsilonKitAccountServerStatus = { state: 'signed-out', storage: { kind: 'os-keychain' } }
+const signedOut: EpsilonKitAccountServerStatus = {
+  state: 'signed-out',
+  storage: { kind: 'os-keychain' }
+}
 const desktopAuth: EpsilonKitProfileAuthStatus = {
   state: 'connected',
   configured: true,

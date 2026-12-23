@@ -78,8 +78,15 @@ export function useNativeChatComposerSubmit(args: {
   const { caret, disabled, draft, draftScopeKey, imageAttachments, sendPty, sendStructured } = args
   const held = args.held === true
   const heldReason = args.heldReason
-  const { agent, epsilonkitCommands, setCaret, setDraft, structuredTransport, submitEmpty, textareaRef } =
-    args
+  const {
+    agent,
+    epsilonkitCommands,
+    setCaret,
+    setDraft,
+    structuredTransport,
+    submitEmpty,
+    textareaRef
+  } = args
   const reportedMentionHold = useRef(false)
   useEffect(() => {
     if (!held && reportedMentionHold.current) {

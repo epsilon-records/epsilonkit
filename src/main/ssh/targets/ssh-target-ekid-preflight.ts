@@ -9,10 +9,7 @@ import {
   createEkidMigrationManifest,
   type EkidMigrationExportStore
 } from '../../persistence/migrating-ekid-catalog/source/catalog/ekid-migration-manifest-export'
-import {
-  collectTargetCatalogBlockers,
-  resolveEkidPreflightTarget
-} from './ssh-target-ekid-claims'
+import { collectTargetCatalogBlockers, resolveEkidPreflightTarget } from './ssh-target-ekid-claims'
 import { collectUntransferredDependentBlockers } from './ssh-target-ekid-dependents'
 import {
   preservesEkidMigrationBridgedPanes,

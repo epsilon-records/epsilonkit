@@ -36,7 +36,10 @@ import { HostEpsilonKitUpdateSheet } from './HostEpsilonKitUpdateSheet'
 import { HostServerUpdateFailedRow } from './HostServerUpdateFailedRow'
 import { hostEpsilonKitUpdateKey } from './host-epsilonkit-update-transport'
 import { offeredEpsilonKitVersion } from './host-epsilonkit-update-snapshot'
-import { useDueHostEpsilonKitUpdateKeys, useHostEpsilonKitUpdate } from './use-host-epsilonkit-update'
+import {
+  useDueHostEpsilonKitUpdateKeys,
+  useHostEpsilonKitUpdate
+} from './use-host-epsilonkit-update'
 import {
   environmentIdOf,
   relaysServerUpdates,
@@ -399,7 +402,9 @@ export function useHostServerUpdates(props: {
         clientVersion={props.computerVersion}
         clientName={props.computerName}
         onClose={close}
-        onDownload={() => open && void downloadHostEpsilonKitUpdate(connections, open.key, open.name)}
+        onDownload={() =>
+          open && void downloadHostEpsilonKitUpdate(connections, open.key, open.name)
+        }
         onRecheck={() => open && void recheckHostEpsilonKitUpdate(connections, open.key, open.name)}
         onRestart={() => open && void restartHostEpsilonKitUpdate(connections, open.key)}
       />

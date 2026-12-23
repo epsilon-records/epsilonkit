@@ -69,7 +69,9 @@ it('re-runs only the branch compare that distro refused once it runs', async () 
   getRuntimeGitBranchCompare.mockImplementation((context: { worktreePath: string }) =>
     Promise.reject(
       new Error(
-        wslDistroStoppedMessage(context.worktreePath.includes('Ubuntu') ? 'Ubuntu' : 'epsilonkit-qa-f4')
+        wslDistroStoppedMessage(
+          context.worktreePath.includes('Ubuntu') ? 'Ubuntu' : 'epsilonkit-qa-f4'
+        )
       )
     )
   )

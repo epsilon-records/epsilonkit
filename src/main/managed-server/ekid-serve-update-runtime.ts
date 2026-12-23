@@ -4,10 +4,7 @@ export {
   resolveEkidActivationReadinessTimeout,
   withEkidActivationLock
 } from './activation/ekid-activation-lock'
-export {
-  EKID_ACTIVATION_FILENAME,
-  withActivatedVersion
-} from './activation/ekid-activation-record'
+export { EKID_ACTIVATION_FILENAME, withActivatedVersion } from './activation/ekid-activation-record'
 export { EKID_ACTIVATION_TRANSACTION_DIRNAME } from './activation/ekid-activation-transaction'
 export { captureEkidActivationSnapshot } from './activation/ekid-activation-snapshot-capture'
 export {

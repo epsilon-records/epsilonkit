@@ -114,7 +114,9 @@ describe('account-deletion-service', () => {
         }
       })
     )
-    await expect(previewCurrentEpsilonKitAccountDeletion('/tmp/epsilonkit', okFetch)).resolves.toEqual({
+    await expect(
+      previewCurrentEpsilonKitAccountDeletion('/tmp/epsilonkit', okFetch)
+    ).resolves.toEqual({
       status: 'ok',
       preview: {
         email: 'jane@example.com',
@@ -125,12 +127,16 @@ describe('account-deletion-service', () => {
     })
 
     const limitedFetch = vi.fn<typeof fetch>(async () => jsonReply(429, { error: 'rate_limited' }))
-    await expect(previewCurrentEpsilonKitAccountDeletion('/tmp/epsilonkit', limitedFetch)).resolves.toEqual({
+    await expect(
+      previewCurrentEpsilonKitAccountDeletion('/tmp/epsilonkit', limitedFetch)
+    ).resolves.toEqual({
       status: 'rate-limited'
     })
 
     state.session = null
-    await expect(previewCurrentEpsilonKitAccountDeletion('/tmp/epsilonkit', okFetch)).resolves.toEqual({
+    await expect(
+      previewCurrentEpsilonKitAccountDeletion('/tmp/epsilonkit', okFetch)
+    ).resolves.toEqual({
       status: 'reconnect-required'
     })
   })
@@ -138,7 +144,12 @@ describe('account-deletion-service', () => {
   it('attaches stored refreshToken and maps 202 deleting and started_with_problem', async () => {
     const deletingFetch = vi.fn<typeof fetch>(async () => jsonReply(202, { status: 'deleting' }))
     await expect(
-      startCurrentEpsilonKitAccountDeletion('/tmp/epsilonkit', 'jane@example.com', 'usr_1', deletingFetch)
+      startCurrentEpsilonKitAccountDeletion(
+        '/tmp/epsilonkit',
+        'jane@example.com',
+        'usr_1',
+        deletingFetch
+      )
     ).resolves.toEqual({ status: 'deleting' })
     expect(JSON.parse(String(deletingFetch.mock.calls[0][1]?.body))).toEqual({
       email: 'jane@example.com',
@@ -149,7 +160,12 @@ describe('account-deletion-service', () => {
       jsonReply(202, { status: 'started_with_problem' })
     )
     await expect(
-      startCurrentEpsilonKitAccountDeletion('/tmp/epsilonkit', 'jane@example.com', 'usr_1', problemFetch)
+      startCurrentEpsilonKitAccountDeletion(
+        '/tmp/epsilonkit',
+        'jane@example.com',
+        'usr_1',
+        problemFetch
+      )
     ).resolves.toEqual({ status: 'started_with_problem' })
   })
 
@@ -158,12 +174,22 @@ describe('account-deletion-service', () => {
       jsonReply(409, { error: 'blocked', blockerReason: 'team' })
     )
     await expect(
-      startCurrentEpsilonKitAccountDeletion('/tmp/epsilonkit', 'jane@example.com', 'usr_1', blockedFetch)
+      startCurrentEpsilonKitAccountDeletion(
+        '/tmp/epsilonkit',
+        'jane@example.com',
+        'usr_1',
+        blockedFetch
+      )
     ).resolves.toEqual({ status: 'blocked', blockerReason: 'team' })
 
     const frozenFetch = vi.fn<typeof fetch>(async () => jsonReply(409, { error: 'already_frozen' }))
     await expect(
-      startCurrentEpsilonKitAccountDeletion('/tmp/epsilonkit', 'jane@example.com', 'usr_1', frozenFetch)
+      startCurrentEpsilonKitAccountDeletion(
+        '/tmp/epsilonkit',
+        'jane@example.com',
+        'usr_1',
+        frozenFetch
+      )
     ).resolves.toEqual({
       status: 'failed',
       error: 'already_frozen',
@@ -174,7 +200,12 @@ describe('account-deletion-service', () => {
       jsonReply(401, { error: 'invalid_grant' })
     )
     await expect(
-      startCurrentEpsilonKitAccountDeletion('/tmp/epsilonkit', 'jane@example.com', 'usr_1', invalidGrantFetch)
+      startCurrentEpsilonKitAccountDeletion(
+        '/tmp/epsilonkit',
+        'jane@example.com',
+        'usr_1',
+        invalidGrantFetch
+      )
     ).resolves.toEqual({
       status: 'failed',
       error: 'invalid_grant',
@@ -201,7 +232,12 @@ describe('account-deletion-service', () => {
 
     const fetchMock = vi.fn<typeof fetch>(async () => jsonReply(202, { status: 'deleting' }))
     await expect(
-      startCurrentEpsilonKitAccountDeletion('/tmp/epsilonkit', 'jane@example.com', 'usr_1', fetchMock)
+      startCurrentEpsilonKitAccountDeletion(
+        '/tmp/epsilonkit',
+        'jane@example.com',
+        'usr_1',
+        fetchMock
+      )
     ).resolves.toEqual({
       status: 'failed',
       error: 'reconnect_required',
@@ -224,7 +260,12 @@ describe('account-deletion-service', () => {
       throw new Error('network_timeout')
     })
     await expect(
-      startCurrentEpsilonKitAccountDeletion('/tmp/epsilonkit', 'jane@example.com', 'usr_1', droppedFetch)
+      startCurrentEpsilonKitAccountDeletion(
+        '/tmp/epsilonkit',
+        'jane@example.com',
+        'usr_1',
+        droppedFetch
+      )
     ).resolves.toEqual({
       status: 'failed',
       error: 'network_timeout',
@@ -239,7 +280,12 @@ describe('account-deletion-service', () => {
         })
     )
     await expect(
-      startCurrentEpsilonKitAccountDeletion('/tmp/epsilonkit', 'jane@example.com', 'usr_1', infra502Fetch)
+      startCurrentEpsilonKitAccountDeletion(
+        '/tmp/epsilonkit',
+        'jane@example.com',
+        'usr_1',
+        infra502Fetch
+      )
     ).resolves.toEqual({
       status: 'failed',
       error: 'epsilonkit_cloud_request_failed_502',

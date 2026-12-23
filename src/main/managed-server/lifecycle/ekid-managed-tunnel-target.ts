@@ -62,7 +62,10 @@ async function wakeStoppedManagedEkidForTunnel(input: EkidTunnelPortInput): Prom
     )
   } catch (error) {
     // Failed wake does not settle identity; reread and validate the resulting forward.
-    console.warn('[ssh] Could not start the managed EpsilonKit server behind a foreign answer:', error)
+    console.warn(
+      '[ssh] Could not start the managed EpsilonKit server behind a foreign answer:',
+      error
+    )
     return
   }
   // The crash-loop reason beats the foreign-port mismatch the reread would report.
@@ -91,10 +94,7 @@ type VerifiedEkidForwardArgs = {
   stillCurrent: () => boolean | Promise<() => boolean>
 }
 
-export type EkidTunnelStartChecks = Pick<
-  VerifiedEkidForwardArgs,
-  'rereadRemotePort' | 'verify'
-> & {
+export type EkidTunnelStartChecks = Pick<VerifiedEkidForwardArgs, 'rereadRemotePort' | 'verify'> & {
   /** Persisted preferred port when the server bound elsewhere. */
   preferredPort?: number
 }

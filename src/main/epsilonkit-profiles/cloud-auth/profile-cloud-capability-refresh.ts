@@ -1,5 +1,8 @@
 import type { RefreshCurrentEpsilonKitProfileAuthResult } from '../../../shared/epsilonkit-profiles/epsilonkit-profiles'
-import { getEpsilonKitCloudAuthConfig, isEpsilonKitCloudDevAuthEnabled } from './profile-cloud-auth-config'
+import {
+  getEpsilonKitCloudAuthConfig,
+  isEpsilonKitCloudDevAuthEnabled
+} from './profile-cloud-auth-config'
 import { getEpsilonKitProfileAuthStatusFromProfile } from './profile-cloud-auth-status'
 import {
   refreshEpsilonKitCloudCapabilities,
@@ -19,7 +22,10 @@ export async function refreshCurrentEpsilonKitProfileAuth(
 ): Promise<RefreshCurrentEpsilonKitProfileAuthResult> {
   const active = ensureActiveEpsilonKitProfile(userDataPath)
   const auth = () =>
-    getEpsilonKitProfileAuthStatusFromProfile(ensureActiveEpsilonKitProfile(userDataPath), userDataPath)
+    getEpsilonKitProfileAuthStatusFromProfile(
+      ensureActiveEpsilonKitProfile(userDataPath),
+      userDataPath
+    )
   if (!active.profile.cloud) {
     return { status: 'local', auth: auth() }
   }
@@ -56,7 +62,10 @@ export async function refreshCurrentEpsilonKitProfileAuth(
         }
         // Take the ticket after refresh because refreshing may relink the session.
         ticket = takeCloudSessionTicket(active.profile.id, userDataPath)
-        return { session, refresh: await refreshEpsilonKitCloudCapabilities(configState.config, session) }
+        return {
+          session,
+          refresh: await refreshEpsilonKitCloudCapabilities(configState.config, session)
+        }
       }
     )
     if (operation.status !== 'ok' || !ticket) {

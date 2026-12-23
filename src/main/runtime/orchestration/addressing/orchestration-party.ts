@@ -93,7 +93,9 @@ export function resolveOrchestrationParty(
     terminalHandle: address,
     paneKey: worker?.paneKey ?? null,
     epsilonkitSessionId:
-      worker && isEpsilonKitSessionId(worker.sessionId) ? canonicalEpsilonKitSessionId(worker.sessionId) : null
+      worker && isEpsilonKitSessionId(worker.sessionId)
+        ? canonicalEpsilonKitSessionId(worker.sessionId)
+        : null
   }
 }
 
@@ -103,7 +105,9 @@ export function epsilonkitSessionIdOrHandle(
   db: OrchestrationDb | null | undefined
 ): string {
   const { epsilonkitSessionId } = resolveOrchestrationParty(address, db)
-  return epsilonkitSessionId === null ? address : formatEpsilonKitSessionAddress(epsilonkitSessionId)
+  return epsilonkitSessionId === null
+    ? address
+    : formatEpsilonKitSessionAddress(epsilonkitSessionId)
 }
 
 /** A caller named by a param: naming a chat's address proves nothing, unlike its own session id. */

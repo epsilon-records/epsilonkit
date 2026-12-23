@@ -25,10 +25,7 @@ import { wakeAlreadyActiveEkid } from '../../managed-server/lifecycle/ekid-alrea
 import { EkidActiveReadinessError } from '../../managed-server/activation/ekid-active-readiness'
 import { WslDistroNotRunningError } from './wsl-ekid-connection-errors'
 import { refuseUninstalled } from './wsl-ekid-install-refusal'
-import {
-  deployEkid,
-  type EkidDeployOptions
-} from '../../managed-server/install/ekid-remote-deploy'
+import { deployEkid, type EkidDeployOptions } from '../../managed-server/install/ekid-remote-deploy'
 import { isWslMoveUnderwayOnHost } from '../../persistence/moving-wsl-projects/orchestration/wsl-move-running-moves'
 import { readLocalFullVersion } from '../../managed-server/install/remote-versioned-install'
 import { createWslDistroHolder } from '../discovery/wsl-distro-holder'
@@ -40,11 +37,7 @@ import { createWslEkidHostTransport } from './wsl-ekid-host-transport'
 import { holdWslDistroWithContext } from './wsl-ekid-held-context'
 import { deployWslEkidWithOneFence } from './wsl-ekid-one-fence-deploy'
 import { removeFailedFreshWslEkidInstall } from './wsl-ekid-failed-install-removal'
-import {
-  probeWslActiveEkid,
-  readWslEkidPid,
-  type WslEkidLaunchMode
-} from './wsl-ekid-active-probe'
+import { probeWslActiveEkid, readWslEkidPid, type WslEkidLaunchMode } from './wsl-ekid-active-probe'
 import { relaunchAsWslHost } from './wsl-ekid-host-relaunch'
 import { wslEkidConnectStateHints } from './wsl-ekid-connect-state-snapshot'
 import { readWslEkidIncumbent, type WslEkidIncumbent } from './wsl-ekid-incumbent'

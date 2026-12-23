@@ -1,7 +1,9 @@
 import type { RemoteServerUpdaterSnapshot } from '../../../../../src/shared/remote-runtime/host-catalog/remote-server-update'
 
 /** The version the computer's updater offers, has downloading or has ready, if any. */
-export function offeredEpsilonKitVersion(snapshot: RemoteServerUpdaterSnapshot | null): string | null {
+export function offeredEpsilonKitVersion(
+  snapshot: RemoteServerUpdaterSnapshot | null
+): string | null {
   const status = snapshot?.status
   return status?.state === 'available' ||
     status?.state === 'downloading' ||

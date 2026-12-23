@@ -163,7 +163,10 @@ function* evaluate({
   } catch (error) {
     // A missing ownership marker disproves trust; an unreadable one leaves it unknown.
     if (isDefinitiveAbsence(error)) {
-      return { kind: 'untrusted', reason: 'Managed Codex home is missing EpsilonKit ownership marker.' }
+      return {
+        kind: 'untrusted',
+        reason: 'Managed Codex home is missing EpsilonKit ownership marker.'
+      }
     }
     return { kind: 'indeterminate', error }
   }

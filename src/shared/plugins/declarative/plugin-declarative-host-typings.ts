@@ -30,6 +30,8 @@ export function spliceEpsilonKitHostTypings(file: string): string {
     throw new Error('epsilonkit.d.ts lacks the generated host-method markers')
   }
   return (
-    file.slice(0, begin) + renderEpsilonKitHostTypings() + file.slice(end + ORCA_HOST_TYPINGS_END.length)
+    file.slice(0, begin) +
+    renderEpsilonKitHostTypings() +
+    file.slice(end + ORCA_HOST_TYPINGS_END.length)
   )
 }

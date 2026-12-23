@@ -51,7 +51,9 @@ it('rereads an Antigravity search row indexed with its EpsilonKit context block 
     await indexAndReadTitles()
     harness.write((db) => {
       db.prepare('UPDATE sessions SET title = ?').run(V1_4_308_TITLE)
-      db.prepare('DELETE FROM meta WHERE key = ?').run('antigravity_epsilonkit_context_files_version')
+      db.prepare('DELETE FROM meta WHERE key = ?').run(
+        'antigravity_epsilonkit_context_files_version'
+      )
     })
 
     expect(await indexAndReadTitles()).toEqual([{ title: 'Investigate login timeout' }])

@@ -58,7 +58,9 @@ describe('resolveUnattendedSetupLaunch', () => {
     const repo = makeRepo()
     const trusted = withEpsilonKitHookRepoAlwaysTrusted({}, repo.id, 1)
 
-    expect(resolveUnattendedSetupLaunch(repo, undefined, { trustedEpsilonKitHooks: trusted })).toEqual({
+    expect(
+      resolveUnattendedSetupLaunch(repo, undefined, { trustedEpsilonKitHooks: trusted })
+    ).toEqual({
       decision: 'run'
     })
     // Respect explicit project skip-by-default even on trusted repos.
@@ -82,7 +84,9 @@ describe('resolveUnattendedSetupLaunch', () => {
     const approvedHash = hashEpsilonKitHookTrustContent(approvedScript)
     const trusted = withEpsilonKitHookScriptConfirmed({}, repo.id, 'setup', approvedHash, 1)
 
-    const launch = resolveUnattendedSetupLaunch(repo, 'inherit', { trustedEpsilonKitHooks: trusted })
+    const launch = resolveUnattendedSetupLaunch(repo, 'inherit', {
+      trustedEpsilonKitHooks: trusted
+    })
     expect(launch).toEqual({ decision: 'run', approvedSetupHashes: [approvedHash] })
 
     // Matching branch passes trust check and runs setup.

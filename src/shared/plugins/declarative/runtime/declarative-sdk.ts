@@ -3,7 +3,11 @@ import {
   PLUGIN_DECLARATIVE_CATALOG_VERSION,
   PLUGIN_DECLARATIVE_COMPONENT_PROPS
 } from '../plugin-declarative-message-names'
-import type { EpsilonKitBridge, EpsilonKitDisposable, EpsilonKitTheme } from './declarative-renderer'
+import type {
+  EpsilonKitBridge,
+  EpsilonKitDisposable,
+  EpsilonKitTheme
+} from './declarative-renderer'
 
 /** The same facade frames get as `window.orca`, typed in epsilonkit.d.ts. */
 export type EpsilonKitHostCallOptions = { signal?: AbortSignal; timeoutMs?: number }
@@ -23,7 +27,11 @@ function isComponentTag(name: string): name is keyof typeof PLUGIN_DECLARATIVE_C
 
 export function createEpsilonKitSdk(source: SdkSource) {
   const host = Object.freeze({
-    call(method: string, params?: unknown, options: EpsilonKitHostCallOptions = {}): Promise<unknown> {
+    call(
+      method: string,
+      params?: unknown,
+      options: EpsilonKitHostCallOptions = {}
+    ): Promise<unknown> {
       const bridgeHost = source.bridge()?.host
       if (!bridgeHost) {
         return unavailable('host.call')

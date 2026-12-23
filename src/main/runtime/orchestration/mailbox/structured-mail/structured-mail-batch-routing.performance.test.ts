@@ -175,7 +175,11 @@ describe('folded mail conversation-routing performance contract', () => {
         coordinatorHandle: coordinatorKind === 'terminal' ? 'term_peer_coordinator' : null,
         coordinatorPaneKey: null,
         ...(coordinatorKind === 'chat'
-          ? { coordinatorEpsilonKitSessionId: testEpsilonKitSessionId('00000000-0000-4000-8000-000000000002') }
+          ? {
+              coordinatorEpsilonKitSessionId: testEpsilonKitSessionId(
+                '00000000-0000-4000-8000-000000000002'
+              )
+            }
           : {})
       })
       const mailboxHandle = COORDINATOR

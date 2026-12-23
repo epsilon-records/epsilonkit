@@ -185,7 +185,10 @@ export function useNativeChatContextMenu({
     target.slackPostedItemId !== null
   const hasSessionItems = onFind !== undefined || onHandOff !== undefined || showTerminalPaneActions
   const hasItems =
-    hasEditItems || hasSessionItems || chatPane !== undefined || resolveEpsilonKitSessionId !== undefined
+    hasEditItems ||
+    hasSessionItems ||
+    chatPane !== undefined ||
+    resolveEpsilonKitSessionId !== undefined
 
   if (!enabled && state.open) {
     setState({ ...state, open: false, image: undefined })
@@ -350,7 +353,9 @@ export function useNativeChatContextMenu({
           ) : !chatPane && resolveEpsilonKitSessionId ? (
             <>
               {hasEditItems || hasSessionItems ? <DropdownMenuSeparator /> : null}
-              <NativeChatCopyEpsilonKitSessionIdMenuItem resolveEpsilonKitSessionId={resolveEpsilonKitSessionId} />
+              <NativeChatCopyEpsilonKitSessionIdMenuItem
+                resolveEpsilonKitSessionId={resolveEpsilonKitSessionId}
+              />
             </>
           ) : null}
         </DropdownMenuContent>

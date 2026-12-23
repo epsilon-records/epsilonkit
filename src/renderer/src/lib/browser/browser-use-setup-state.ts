@@ -1,7 +1,8 @@
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 
 export const BROWSER_USE_ENABLED_STORAGE_KEY = 'epsilonkit.browserUse.enabled'
-export const BROWSER_USE_ENABLED_MIGRATED_STORAGE_KEY = 'epsilonkit.browserUse.enabled.migratedToSettings'
+export const BROWSER_USE_ENABLED_MIGRATED_STORAGE_KEY =
+  'epsilonkit.browserUse.enabled.migratedToSettings'
 
 type BrowserUseStorageLike = Pick<Storage, 'getItem' | 'setItem'>
 

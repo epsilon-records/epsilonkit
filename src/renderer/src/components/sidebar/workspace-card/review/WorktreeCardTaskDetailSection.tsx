@@ -126,7 +126,10 @@ export function WorktreeCardTaskActions({
       {url && onOpenIssueInBrowser ? (
         <DropdownMenuItem onClick={() => onOpenIssueInBrowser(url)}>
           <Globe className="size-3.5" />
-          {t('auto.components.sidebar.WorktreeCardMeta.openInEpsilonKitBrowser', 'Open in EpsilonKit browser')}
+          {t(
+            'auto.components.sidebar.WorktreeCardMeta.openInEpsilonKitBrowser',
+            'Open in EpsilonKit browser'
+          )}
         </DropdownMenuItem>
       ) : null}
       {onEdit ? (

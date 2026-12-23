@@ -179,7 +179,7 @@ describe('splitSnapshotByOwner browser attribution', () => {
   it('omits browsers when browserProcesses is absent or zero', () => {
     const withoutBrowsers = splitSnapshotByOwner(makeSnapshot(), [], new Set())
     expect(withoutBrowsers.browsers).toBeUndefined()
-    expect(withoutBrowsers.orca.memory).toBe(1_500_000_000)
+    expect(withoutBrowsers.epsilonkit.memory).toBe(1_500_000_000)
 
     const zeroBrowsers = splitSnapshotByOwner(
       makeSnapshot({ browserProcesses: { cpu: 0, memory: 0 } }),

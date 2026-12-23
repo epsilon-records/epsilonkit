@@ -121,9 +121,14 @@ async function nextNotice(
   }
   tracking.chatHistoryMeasuredAt = Date.now()
   const preview = await withTimeout(
-    callRuntimeRpc<OldEpsilonKitChatsPreview | null>(target, 'workspaceCleanup.oldEpsilonKitChats', undefined, {
-      timeoutMs: OLD_CHATS_MEASURE_TIMEOUT_MS
-    }),
+    callRuntimeRpc<OldEpsilonKitChatsPreview | null>(
+      target,
+      'workspaceCleanup.oldEpsilonKitChats',
+      undefined,
+      {
+        timeoutMs: OLD_CHATS_MEASURE_TIMEOUT_MS
+      }
+    ),
     OLD_CHATS_MEASURE_TIMEOUT_MS,
     null
   )

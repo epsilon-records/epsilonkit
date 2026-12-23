@@ -2,10 +2,7 @@ import { z } from 'zod'
 import { isHostPlatform } from '../../execution-host/host-platform-label'
 import { classifyRemotePairingHostname } from '../pairing/remote-pairing-address'
 import { RuntimeEnvironmentReconciliationRecordSchema } from './runtime-environment-reconciliation-record'
-import {
-  EkidWslDeploymentLinkSchema,
-  type EkidWslDeploymentLink
-} from './wsl-host-deployment-link'
+import { EkidWslDeploymentLinkSchema, type EkidWslDeploymentLink } from './wsl-host-deployment-link'
 import { lazyZodSchema } from '../../schema/lazy-zod-schema'
 
 export const RuntimeAccessEndpointSchema = lazyZodSchema(() =>

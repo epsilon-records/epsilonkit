@@ -42,12 +42,12 @@ describe('daemon command arguments', () => {
     expect(() => buildDaemonScriptArgs({ ...baseOptions, pidPath: '' }, '/app/epsilonkit')).toThrow(
       /pidPath/
     )
-    expect(() => buildDaemonScriptArgs({ ...baseOptions, pidPath: '   ' }, '/app/epsilonkit')).toThrow(
-      /pidPath/
-    )
-    expect(() => buildDaemonScriptArgs({ ...baseOptions, launchNonce: '' }, '/app/epsilonkit')).toThrow(
-      /launchNonce/
-    )
+    expect(() =>
+      buildDaemonScriptArgs({ ...baseOptions, pidPath: '   ' }, '/app/epsilonkit')
+    ).toThrow(/pidPath/)
+    expect(() =>
+      buildDaemonScriptArgs({ ...baseOptions, launchNonce: '' }, '/app/epsilonkit')
+    ).toThrow(/launchNonce/)
     expect(() =>
       buildDaemonScriptArgs({ ...baseOptions, launchNonce: '   ' }, '/app/epsilonkit')
     ).toThrow(/launchNonce/)

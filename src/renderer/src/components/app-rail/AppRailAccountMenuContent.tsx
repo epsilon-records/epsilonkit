@@ -51,8 +51,9 @@ export function AppRailAccountMenuContent({
     'epsilonkitProfileAuthStatus',
     (epsilonkitProfileAuthStatus) => epsilonkitProfileAuthStatus?.state === 'reconnect-required'
   )
-  const signingIn = useAppStoreKey('epsilonkitProfileSignInProgress', (epsilonkitProfileSignInProgress) =>
-    Boolean(epsilonkitProfileSignInProgress)
+  const signingIn = useAppStoreKey(
+    'epsilonkitProfileSignInProgress',
+    (epsilonkitProfileSignInProgress) => Boolean(epsilonkitProfileSignInProgress)
   )
   const settingsShortcut = useOptionalShortcutLabel('app.settings')
 

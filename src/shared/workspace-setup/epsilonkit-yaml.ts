@@ -1,6 +1,10 @@
 import { parseDocument } from 'yaml'
 import { isEpsilonKitYamlConversionWithinLimit } from './epsilonkit-yaml-merge-expansion'
-import type { EpsilonKitHooks, EpsilonKitVmRecipe, EpsilonKitVmRecipeDiagnostic } from './epsilonkit-yaml-hook-types'
+import type {
+  EpsilonKitHooks,
+  EpsilonKitVmRecipe,
+  EpsilonKitVmRecipeDiagnostic
+} from './epsilonkit-yaml-hook-types'
 import {
   normalizeDefaultTabs,
   normalizeProjectCommands,
@@ -134,7 +138,11 @@ function normalizeVmRecipes(value: unknown): VmRecipeParseResult {
       seenIds.add(id)
       const description = asTrimmedString(record.description)
       const checkoutMode = asTrimmedString(record.checkoutMode)
-      if (checkoutMode && checkoutMode !== 'epsilonkit-worktree' && checkoutMode !== 'provisioned-root') {
+      if (
+        checkoutMode &&
+        checkoutMode !== 'epsilonkit-worktree' &&
+        checkoutMode !== 'provisioned-root'
+      ) {
         diagnostics.push({
           index,
           field: 'checkoutMode',

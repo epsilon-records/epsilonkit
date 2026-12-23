@@ -47,7 +47,11 @@ function turn(itemId: string, seq: number): ItemRow {
 }
 
 /** An older EpsilonKit's writable open, adding a chat with its record, tab and saved history. */
-function olderEpsilonKitChat(original: Database.Database, sessionId: string, history: JournalRow[]) {
+function olderEpsilonKitChat(
+  original: Database.Database,
+  sessionId: string,
+  history: JournalRow[]
+) {
   runJournalTransaction(original, () => {
     publishJournalSessionEpoch(original, { sessionId, workspaceId: 'workspace' }, 'epoch')
     history.forEach((row) => insertJournalRow(original, sessionId, row))

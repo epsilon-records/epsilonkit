@@ -82,14 +82,19 @@ export function isOnEpsilonKitCloudOrigin(url: string, expectedUrl: string): boo
 }
 
 /** Whether `url` is a page of EpsilonKit Cloud's own sign-in site (configured origin, or production by default). */
-export function isEpsilonKitCloudSignInPage(url: string, configuredOrigin?: string | null): boolean {
+export function isEpsilonKitCloudSignInPage(
+  url: string,
+  configuredOrigin?: string | null
+): boolean {
   if (configuredOrigin) {
     return isOnEpsilonKitCloudOrigin(url, configuredOrigin)
   }
   return ORCA_CLOUD_SIGN_IN_PAGE_PREFIXES.some((prefix) => url.startsWith(prefix))
 }
 
-export type EpsilonKitAccountSignInPrompt = EpsilonKitAccountAuthorizeRequest | EpsilonKitAccountApprovalPrompt
+export type EpsilonKitAccountSignInPrompt =
+  | EpsilonKitAccountAuthorizeRequest
+  | EpsilonKitAccountApprovalPrompt
 
 export function isEpsilonKitAccountApprovalPrompt(
   prompt: EpsilonKitAccountSignInPrompt | undefined

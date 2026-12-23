@@ -128,7 +128,11 @@ export function senderParty(
     return party
   } catch {
     // If worker identity is lost, retain only what its address proves.
-    return { address, terminalHandle: null, epsilonkitSessionId: parseEpsilonKitSessionAddress(address) }
+    return {
+      address,
+      terminalHandle: null,
+      epsilonkitSessionId: parseEpsilonKitSessionAddress(address)
+    }
   }
 }
 

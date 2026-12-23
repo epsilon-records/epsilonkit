@@ -25,9 +25,9 @@ export const FlowSchema = z.looseObject({
 
 type Flow = z.infer<typeof FlowSchema>
 
-function signInOperation<Method extends 'epsilonkitAccount.signIn.start' | 'epsilonkitAccount.signIn.wait'>(
-  method: Method
-) {
+function signInOperation<
+  Method extends 'epsilonkitAccount.signIn.start' | 'epsilonkitAccount.signIn.wait'
+>(method: Method) {
   return bindDeferredRpcOperation(
     defineRpcOperation({
       name: method,

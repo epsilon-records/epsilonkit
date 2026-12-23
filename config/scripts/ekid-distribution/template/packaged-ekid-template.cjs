@@ -57,11 +57,7 @@ function assertEkidTemplateBuilt(
   projectDir = join(__dirname, '../../..', '..'),
   env = process.env
 ) {
-  const manifest = join(
-    projectDir,
-    ekidTemplateExtraResource.from,
-    EKID_TEMPLATE_MANIFEST_FILENAME
-  )
+  const manifest = join(projectDir, ekidTemplateExtraResource.from, EKID_TEMPLATE_MANIFEST_FILENAME)
   if (isEkidTemplateRequired(env) && !existsSync(manifest)) {
     throw new Error(
       `ORCA_REQUIRE_ORCAD_TEMPLATE=1 but ${manifest} is missing; download the merged template ` +

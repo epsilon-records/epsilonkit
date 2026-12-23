@@ -18,5 +18,8 @@ export type EpsilonKitUninstallApi = {
   runStep: (
     args: EpsilonKitUninstallRunStepArgs & { planId: string }
   ) => Promise<EpsilonKitUninstallCommitPlanResult>
-  finish: (action: EpsilonKitUninstallFinishAction, planId: string) => Promise<EpsilonKitUninstallPlan | null>
+  finish: (
+    action: EpsilonKitUninstallFinishAction,
+    planId: string
+  ) => Promise<EpsilonKitUninstallPlan | null>
 }

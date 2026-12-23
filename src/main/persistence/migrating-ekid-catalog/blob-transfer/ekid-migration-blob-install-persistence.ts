@@ -113,10 +113,7 @@ export class EkidMigrationBlobInstallPersistence {
     )
   }
 
-  installDeferredEkidMigrationShellHistory(
-    worktreeId: string,
-    options: InstallOptions = {}
-  ): void {
+  installDeferredEkidMigrationShellHistory(worktreeId: string, options: InstallOptions = {}): void {
     const { runtime } = this[ekidMigrationBlobInstallContext]
     if (runtime.deferredShellHistoryWorktreeIds.has(worktreeId)) {
       this.installPendingEkidMigrationReceivedBlobs(options)

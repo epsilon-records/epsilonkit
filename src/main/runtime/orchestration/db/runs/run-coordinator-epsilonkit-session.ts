@@ -4,7 +4,9 @@ import type { RunRow } from '../orchestration-records'
 
 type RunCoordinatorEpsilonKitSessionFields = Pick<
   RunRow,
-  'coordinator_epsilonkit_session_id' | 'coordinator_epsilonkit_session_id_generation' | 'consumer_generation'
+  | 'coordinator_epsilonkit_session_id'
+  | 'coordinator_epsilonkit_session_id_generation'
+  | 'consumer_generation'
 >
 
 /** Count a coordinator session id only at its stamped consumer generation; older writers bump generation without clearing it. */

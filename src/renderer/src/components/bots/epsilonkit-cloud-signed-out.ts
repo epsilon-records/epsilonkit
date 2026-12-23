@@ -14,9 +14,12 @@ function signedOut(status: EpsilonKitProfileAuthStatus | null): boolean {
 }
 
 /** `useEpsilonKitCloudSignedOut` for code outside React. */
-export function readEpsilonKitCloudSignedOut(hostId: ExecutionHostId = LOCAL_EXECUTION_HOST_ID): boolean {
+export function readEpsilonKitCloudSignedOut(
+  hostId: ExecutionHostId = LOCAL_EXECUTION_HOST_ID
+): boolean {
   return (
-    hostId === LOCAL_EXECUTION_HOST_ID && signedOut(useAppStore.getState().epsilonkitProfileAuthStatus)
+    hostId === LOCAL_EXECUTION_HOST_ID &&
+    signedOut(useAppStore.getState().epsilonkitProfileAuthStatus)
   )
 }
 
@@ -24,7 +27,9 @@ export function readEpsilonKitCloudSignedOut(hostId: ExecutionHostId = LOCAL_EXE
  * Whether EpsilonKit Cloud features of `hostId`'s bots wait on this window's sign-in. Only this computer's:
  * Sign in here signs in this desktop, never a paired server.
  */
-export function useEpsilonKitCloudSignedOut(hostId: ExecutionHostId = LOCAL_EXECUTION_HOST_ID): boolean {
+export function useEpsilonKitCloudSignedOut(
+  hostId: ExecutionHostId = LOCAL_EXECUTION_HOST_ID
+): boolean {
   return useAppStoreKey(
     'epsilonkitProfileAuthStatus',
     (epsilonkitProfileAuthStatus) =>

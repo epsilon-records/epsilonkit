@@ -10,7 +10,9 @@ import type { EpsilonKitRuntimeService } from '../../runtime/epsilonkit-runtime'
 import { foldLatinAccents } from '../../../shared/text/latin-accent-folding'
 
 type HeadlessAutomationRunForWorkspace = Pick<AutomationRun, 'id' | 'title' | 'scheduledFor'>
-type RuntimeCreateManagedWorktreeArgs = Parameters<EpsilonKitRuntimeService['createManagedWorktree']>[0]
+type RuntimeCreateManagedWorktreeArgs = Parameters<
+  EpsilonKitRuntimeService['createManagedWorktree']
+>[0]
 
 // A letter the ASCII slug drops (other scripts), so two automations could get the same card title.
 const LETTER_DROPPED_FROM_SLUG = /(?![A-Za-z])\p{L}/u

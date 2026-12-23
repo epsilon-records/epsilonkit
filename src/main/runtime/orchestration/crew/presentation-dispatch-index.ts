@@ -80,7 +80,9 @@ export class PresentationDispatchIndex {
       ...(row.assignee_pane_key
         ? [paneAddress(row.assignee_pane_key), `exact:${row.assignee_pane_key}`]
         : []),
-      ...(row.assignee_epsilonkit_session_id ? [`session:${row.assignee_epsilonkit_session_id}`] : [])
+      ...(row.assignee_epsilonkit_session_id
+        ? [`session:${row.assignee_epsilonkit_session_id}`]
+        : [])
     ]
   }
 

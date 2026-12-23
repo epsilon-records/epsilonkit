@@ -26,7 +26,12 @@ export function verifyEpsilonKitJournalPrefixHash(
        WHERE ${VISIBLE_MESSAGE_WHERE}${floorClause} AND sequence <= ?
        ORDER BY sequence ASC, sequence_index ASC, ordinal ASC`
     )
-    .iterate(scope.args.epsilonkitSessionId, header.epoch, ...scope.floorParams, resume.afterSequence)
+    .iterate(
+      scope.args.epsilonkitSessionId,
+      header.epoch,
+      ...scope.floorParams,
+      resume.afterSequence
+    )
   const hasher = createEpsilonKitJournalPrefixHasher(header.epoch, scope.contextFloor)
   for (const raw of prefixRows) {
     updateEpsilonKitJournalPrefixHash(hasher, asRecord(raw))
@@ -34,7 +39,10 @@ export function verifyEpsilonKitJournalPrefixHash(
   return hasher.copy().digest('hex') === resume.prefixHash ? hasher : null
 }
 
-export function createEpsilonKitJournalPrefixHasher(epoch: string, contextFloor: number | null): Hash {
+export function createEpsilonKitJournalPrefixHasher(
+  epoch: string,
+  contextFloor: number | null
+): Hash {
   return createHash('sha256')
     .update(ORCA_JOURNAL_PREFIX_HASH_VERSION)
     .update('\0')

@@ -66,8 +66,14 @@ describe('repeated keys', () => {
   // jsonc-parser's parse(), which reads the file back, keeps the last property by each name.
   it('inserts into and removes from the repeated table the reader uses', () => {
     const source = '{"mcpServers":{"old":{"command":"keep"}},"mcpServers":{"active":true}}'
-    const inserted = insertJsonProperties(source, ['mcpServers'], [['epsilonkit', { command: 'epsilonkit' }]])!
-    expect(parse(inserted)).toEqual({ mcpServers: { active: true, epsilonkit: { command: 'epsilonkit' } } })
+    const inserted = insertJsonProperties(
+      source,
+      ['mcpServers'],
+      [['epsilonkit', { command: 'epsilonkit' }]]
+    )!
+    expect(parse(inserted)).toEqual({
+      mcpServers: { active: true, epsilonkit: { command: 'epsilonkit' } }
+    })
     expect(removeJsonProperties(inserted, ['mcpServers'], ['epsilonkit'])).toBe(source)
   })
 

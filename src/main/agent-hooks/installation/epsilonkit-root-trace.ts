@@ -9,7 +9,12 @@ import {
 
 let traceAtEntry: EpsilonKitRootTrace = 'unknown'
 
-export { knownEpsilonKitAccountRoots, readEpsilonKitRootTrace, savedEpsilonKitProfileMarkers, type EpsilonKitRootTrace }
+export {
+  knownEpsilonKitAccountRoots,
+  readEpsilonKitRootTrace,
+  savedEpsilonKitProfileMarkers,
+  type EpsilonKitRootTrace
+}
 
 export function captureEpsilonKitRootTraceAtEntry(
   roots: readonly string[],

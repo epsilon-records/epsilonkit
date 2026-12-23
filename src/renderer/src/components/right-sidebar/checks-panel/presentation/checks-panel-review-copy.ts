@@ -241,7 +241,8 @@ const SKIPPED_COPY: Partial<
     },
     body: {
       key: 'auto.components.right.sidebar.checks.panel.review.skipped.archived.body',
-      fallback: 'This repository is archived, so EpsilonKit is not refreshing {{reviewLabel}} status.'
+      fallback:
+        'This repository is archived, so EpsilonKit is not refreshing {{reviewLabel}} status.'
     },
     recovery: []
   },
@@ -252,7 +253,8 @@ const SKIPPED_COPY: Partial<
     },
     body: {
       key: 'auto.components.right.sidebar.checks.panel.review.skipped.not_git.body',
-      fallback: 'EpsilonKit could not treat this folder as a Git repository for {{reviewLabel}} status.'
+      fallback:
+        'EpsilonKit could not treat this folder as a Git repository for {{reviewLabel}} status.'
     },
     recovery: []
   },

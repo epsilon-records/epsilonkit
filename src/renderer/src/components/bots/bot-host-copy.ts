@@ -63,7 +63,9 @@ export function hostSetupErrorMessage(
       return botHostNeedsBotMessage(hostName ?? '')
     case CONNECT_UPDATE_HOST:
       return hostName
-        ? translate('bots.toolApp.updateHostShort', 'Update EpsilonKit on {{host}}', { host: hostName })
+        ? translate('bots.toolApp.updateHostShort', 'Update EpsilonKit on {{host}}', {
+            host: hostName
+          })
         : translate('bots.toolApp.updateServerShort', 'Update EpsilonKit on the server')
     default:
       return null

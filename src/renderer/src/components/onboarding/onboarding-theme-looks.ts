@@ -246,7 +246,7 @@ export function buildThemeLooks(
     kind: 'built-in',
     id: builtInThemeLookId(base),
     label: labels.builtIn(base),
-    source: labels.orca,
+    source: labels.epsilonkit,
     base,
     palette: { ...BUILT_IN_CHROME[base], terminal: currentTerminal(baseline, base) }
   }

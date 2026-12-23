@@ -6,7 +6,8 @@ import * as readyIdentity from './daemon-ready-identity'
 
 describe('commandLineMatchesDaemon', () => {
   const winPipe = '\\\\?\\pipe\\epsilonkit-terminal-host-v72-0123456789ab'
-  const winToken = 'C:\\Users\\alice\\AppData\\Roaming\\EpsilonKit\\daemon-runtime\\daemon-v72.token'
+  const winToken =
+    'C:\\Users\\alice\\AppData\\Roaming\\EpsilonKit\\daemon-runtime\\daemon-v72.token'
 
   it('rejects unrelated Windows processes even when command line contains the named pipe path', () => {
     expect(

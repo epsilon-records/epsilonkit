@@ -69,7 +69,8 @@ export function botHostNoticeState(input: {
   }
   if (account.state === 'unconfigured') {
     // Only where a sign-in would matter: the bot has links, or the link itself asks for one.
-    return connector !== 'ok' && (input.linkOwners.length > 0 || epsilonkitCloudNeedsSignIn(connector))
+    return connector !== 'ok' &&
+      (input.linkOwners.length > 0 || epsilonkitCloudNeedsSignIn(connector))
       ? { kind: 'unconfigured' }
       : null
   }
@@ -303,15 +304,21 @@ function ServerNotice({
           </>
         )
       case 'unreachable':
-        return line(t('bots.host.notice.unreachable', '{{host}} can’t reach EpsilonKit Cloud.', { host }))
+        return line(
+          t('bots.host.notice.unreachable', '{{host}} can’t reach EpsilonKit Cloud.', { host })
+        )
       case 'cant-save':
         return (
           <>
             {line(
-              t('bots.host.notice.cantSave', '{{host}} can’t save an EpsilonKit sign-in: {{reason}}', {
-                host,
-                reason: state.reason
-              })
+              t(
+                'bots.host.notice.cantSave',
+                '{{host}} can’t save an EpsilonKit sign-in: {{reason}}',
+                {
+                  host,
+                  reason: state.reason
+                }
+              )
             )}
             <p>
               {t(
@@ -327,10 +334,14 @@ function ServerNotice({
           <>
             {line(
               state.email
-                ? t('bots.host.notice.lapsed', '{{host}}’s EpsilonKit sign-in for {{email}} changed.', {
-                    host,
-                    email: state.email
-                  })
+                ? t(
+                    'bots.host.notice.lapsed',
+                    '{{host}}’s EpsilonKit sign-in for {{email}} changed.',
+                    {
+                      host,
+                      email: state.email
+                    }
+                  )
                 : t('bots.host.notice.lapsedNoEmail', '{{host}}’s EpsilonKit sign-in changed.', {
                     host
                   })
@@ -345,7 +356,9 @@ function ServerNotice({
               ? line(
                   joinSentences(
                     [
-                      t('bots.host.notice.signedOut', '{{host}} is signed out of EpsilonKit.', { host }),
+                      t('bots.host.notice.signedOut', '{{host}} is signed out of EpsilonKit.', {
+                        host
+                      }),
                       state.linkedTo?.email === null
                         ? t(
                             'bots.host.notice.linksBelongElsewhere',

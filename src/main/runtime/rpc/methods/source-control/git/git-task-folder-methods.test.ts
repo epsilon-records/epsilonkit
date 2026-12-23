@@ -211,7 +211,9 @@ describe('Task Folder Source Control RPCs', () => {
   })
 
   it("resolves a folder project's Task Folder through the host's own workspace lookup", async () => {
-    const anchor = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'epsilonkit-tf-anchor-')))
+    const anchor = await fs.realpath(
+      await fs.mkdtemp(path.join(os.tmpdir(), 'epsilonkit-tf-anchor-'))
+    )
     const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'epsilonkit-tf-task-')))
     tempDirs.push(anchor, root)
     const memberPath = path.join(root, 'api')

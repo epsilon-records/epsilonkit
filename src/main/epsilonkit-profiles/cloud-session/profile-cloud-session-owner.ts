@@ -95,7 +95,9 @@ export function takeCloudSessionTicket(
   return { sequence: ++owner.issued, generation: owner.generation, linkVersion: owner.linkVersion }
 }
 
-export function sessionFromExchange(exchange: EpsilonKitCloudSessionExchangeResponse): EpsilonKitCloudSession {
+export function sessionFromExchange(
+  exchange: EpsilonKitCloudSessionExchangeResponse
+): EpsilonKitCloudSession {
   return {
     accessToken: exchange.accessToken,
     refreshToken: exchange.refreshToken,

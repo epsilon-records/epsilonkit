@@ -704,7 +704,12 @@ describe('structured mail: one turn per wake', () => {
       const delivery = lane(db, chat, undefined, undefined, { mailbox })
       const ids = ['a', 'b', 'c'].map(
         (subject) =>
-          db.insertMessage({ from: 'epsilonkit_session_id:peer', to: mailbox, subject, body: subject }).id
+          db.insertMessage({
+            from: 'epsilonkit_session_id:peer',
+            to: mailbox,
+            subject,
+            body: subject
+          }).id
       )
       delivery.deliverForHandle(mailbox)
       await drain()

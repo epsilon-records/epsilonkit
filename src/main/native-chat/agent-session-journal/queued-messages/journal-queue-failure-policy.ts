@@ -42,7 +42,10 @@ export function reportedTurnItemId(item: AgentJournalRenderItem): string | null 
     return null
   }
   const identity = parseAgentJournalItemKey(item.itemId)
-  if (identity?.provider === 'epsilonkit' && identity.clientMessageId.startsWith('command-result:')) {
+  if (
+    identity?.provider === 'epsilonkit' &&
+    identity.clientMessageId.startsWith('command-result:')
+  ) {
     return null
   }
   return turnScope.turnItemId

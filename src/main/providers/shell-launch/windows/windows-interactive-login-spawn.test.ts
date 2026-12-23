@@ -23,9 +23,14 @@ function decodedScript(args: string[]): string {
   return Buffer.from(payload, 'base64').toString('utf16le')
 }
 
-function relayFilePathFromSpawnArgs(args: string[], variableName: 'PID' | 'EpsilonKitExitCode'): string {
+function relayFilePathFromSpawnArgs(
+  args: string[],
+  variableName: 'PID' | 'EpsilonKitExitCode'
+): string {
   const encodedPath = decodedScript(args).match(
-    new RegExp(`WriteAllText\\(\\(Read-EpsilonKitValue '([^']+)'\\), \\[string\\]\\$${variableName}\\)`)
+    new RegExp(
+      `WriteAllText\\(\\(Read-EpsilonKitValue '([^']+)'\\), \\[string\\]\\$${variableName}\\)`
+    )
   )?.[1]
   if (!encodedPath) {
     throw new Error(`${variableName} relay path is missing`)

@@ -10,7 +10,10 @@ import type {
 import { sanitizeProfileName } from '../profile-index-schema'
 import { loadOrCreateProfileIndex, writeProfileIndex } from '../profile-index-store'
 import { retainAgentCliLock, hasPendingAgentCliLock } from './profile-agent-cli-lock'
-import { getEpsilonKitProfileDirectory, getEpsilonKitProfileIndexPath } from '../profile-storage-paths'
+import {
+  getEpsilonKitProfileDirectory,
+  getEpsilonKitProfileIndexPath
+} from '../profile-storage-paths'
 import {
   artifactCloudCleanupNeedsCommit,
   commitArtifactCloudCleanup,

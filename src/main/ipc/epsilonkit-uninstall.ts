@@ -223,29 +223,31 @@ export function registerEpsilonKitUninstallHandlers(
       })
   )
 
-  ipc.handle('epsilonkitUninstall:finish', (_event, action: EpsilonKitUninstallFinishAction, planId: string) =>
-    serialize(async (): Promise<EpsilonKitUninstallPlan | null> => {
-      const approved = requireCommitted(planId)
-      const { plan } = approved
-      if (action === 'reveal-app') {
-        if (plan.appPath) {
-          shell.showItemInFolder(plan.appPath)
+  ipc.handle(
+    'epsilonkitUninstall:finish',
+    (_event, action: EpsilonKitUninstallFinishAction, planId: string) =>
+      serialize(async (): Promise<EpsilonKitUninstallPlan | null> => {
+        const approved = requireCommitted(planId)
+        const { plan } = approved
+        if (action === 'reveal-app') {
+          if (plan.appPath) {
+            shell.showItemInFolder(plan.appPath)
+          }
+          return null
+        }
+        if (action === 'open-windows-uninstaller' || action === 'quit') {
+          const host = createHost(store, pendingExits, plan)
+          const result = await prepareUninstallQuit(approved, host)
+          if (result.preview.plan.terminalDaemon) {
+            return (await recordResult(result)).plan
+          }
+          await reconcileExits([])
+          if (action === 'open-windows-uninstaller') {
+            await openWindowsUninstaller(plan.appPath)
+          }
+          app.quit()
         }
         return null
-      }
-      if (action === 'open-windows-uninstaller' || action === 'quit') {
-        const host = createHost(store, pendingExits, plan)
-        const result = await prepareUninstallQuit(approved, host)
-        if (result.preview.plan.terminalDaemon) {
-          return (await recordResult(result)).plan
-        }
-        await reconcileExits([])
-        if (action === 'open-windows-uninstaller') {
-          await openWindowsUninstaller(plan.appPath)
-        }
-        app.quit()
-      }
-      return null
-    })
+      })
   )
 }

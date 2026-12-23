@@ -42,7 +42,10 @@ async function signOut(): Promise<void> {
   emitBotsChangedWindowEvent('local')
   await settle(900)
 }
-const signedInThenOut: Partial<AppState> = { ...signedOutStore(), epsilonkitProfileAuthStatus: connected }
+const signedInThenOut: Partial<AppState> = {
+  ...signedOutStore(),
+  epsilonkitProfileAuthStatus: connected
+}
 
 /** The Connectors tab: one quiet line, and each cloud row reads Needs sign-in. */
 export const connectorsSignedOut = defineFixture({

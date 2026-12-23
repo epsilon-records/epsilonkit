@@ -30,7 +30,7 @@ function isEpsilonKitBridge(value: unknown): value is EpsilonKitBridge {
 
 function globalBridge(): EpsilonKitBridge | null {
   const scope: object = globalThis
-  const candidate: unknown = 'epsilonkit' in scope ? scope.orca : undefined
+  const candidate: unknown = 'epsilonkit' in scope ? scope.epsilonkit : undefined
   return isEpsilonKitBridge(candidate) ? candidate : null
 }
 

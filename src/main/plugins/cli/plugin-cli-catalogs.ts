@@ -106,9 +106,13 @@ export async function removePluginCatalogFromCli(
   }
   const [state] = matches
   if (state.official) {
-    throw new PluginCliError('invalid_argument', "EpsilonKit's official catalog cannot be removed.", {
-      nextSteps: []
-    })
+    throw new PluginCliError(
+      'invalid_argument',
+      "EpsilonKit's official catalog cannot be removed.",
+      {
+        nextSteps: []
+      }
+    )
   }
   await deps.catalogs.marketplace.removeSource(state.id)
   return { removed: pluginCliCatalogEntry(state) }

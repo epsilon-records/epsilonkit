@@ -18,7 +18,9 @@ export function workerDockSourceOfSession(
   sessionId: string,
   store: LineageStore | null = readAgentSessionRecordStore()
 ): string {
-  return isEpsilonKitSessionId(sessionId) ? canonicalEpsilonKitSessionId(sessionId, store) : sessionId
+  return isEpsilonKitSessionId(sessionId)
+    ? canonicalEpsilonKitSessionId(sessionId, store)
+    : sessionId
 }
 
 export function workerDockSession(

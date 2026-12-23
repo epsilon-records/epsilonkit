@@ -249,7 +249,10 @@ export function HostUpdatesSection(props: {
     (props.openUpdate && (!automatic || !epsilonkitDue)
       ? support && support.installMode !== 'interactive'
         ? t('host.edit.updateStepsServer', 'Update EpsilonKit on the server, then restart it.')
-        : t('host.edit.updateStepsDesktop', 'On the computer, open EpsilonKit and check for updates.')
+        : t(
+            'host.edit.updateStepsDesktop',
+            'On the computer, open EpsilonKit and check for updates.'
+          )
       : null)
   if (listed.length === 0 && !epsilonkitDue && !servers.anyDue) {
     const snapshotStatus = epsilonkit.snapshot?.status

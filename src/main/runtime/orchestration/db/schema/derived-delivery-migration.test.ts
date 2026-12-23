@@ -76,7 +76,11 @@ describe('derived delivery migration', () => {
       status: 'fenced'
     })
     expect(() =>
-      db.acknowledgeRunDelivery({ ...params, deliveryId: 'history_fence', taker: { kind: 'epsilonkit' } })
+      db.acknowledgeRunDelivery({
+        ...params,
+        deliveryId: 'history_fence',
+        taker: { kind: 'epsilonkit' }
+      })
     ).toThrow(expect.objectContaining({ code: 'consumer_fenced' }))
     expect(db.getOrCreateRunDelivery(params)?.messages.map((message) => message.id)).toEqual([
       next.id

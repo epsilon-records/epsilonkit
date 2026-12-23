@@ -45,7 +45,9 @@ test('opens a clean live shell after an agent exits', async ({ electronApp, epsi
 
   const tabsBeforeShell = await epsilonkitPage.locator('[data-testid="sortable-tab"]').count()
   await createTerminalTabFromMenu(epsilonkitPage)
-  await expect(epsilonkitPage.locator('[data-testid="sortable-tab"]')).toHaveCount(tabsBeforeShell + 1)
+  await expect(epsilonkitPage.locator('[data-testid="sortable-tab"]')).toHaveCount(
+    tabsBeforeShell + 1
+  )
   const shellPtyId = await waitForActivePanePtyId(epsilonkitPage)
   // A bound pane can precede transport readiness; wait or marker keystrokes may be dropped.
   expect(await waitForRestoredTerminalInputReady(epsilonkitPage, shellPtyId)).toBe(true)
@@ -61,5 +63,7 @@ test('opens a clean live shell after an agent exits', async ({ electronApp, epsi
   await epsilonkitPage.keyboard.type(afterShiftEnter.command)
   await epsilonkitPage.keyboard.press('Enter')
   await waitForTerminalOutput(epsilonkitPage, afterShiftEnter.marker, 15_000)
-  await expect(epsilonkitPage.locator('[data-testid="sortable-tab"]')).toHaveCount(tabsBeforeShell + 1)
+  await expect(epsilonkitPage.locator('[data-testid="sortable-tab"]')).toHaveCount(
+    tabsBeforeShell + 1
+  )
 })

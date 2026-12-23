@@ -63,7 +63,9 @@ export type EpsilonKitVmRecipe = {
 
 export type EpsilonKitVmRecipeLifecycleMode = 'create' | 'suspend' | 'resume' | 'destroy'
 
-export type EpsilonKitVmRecipeTimeoutSeconds = Partial<Record<EpsilonKitVmRecipeLifecycleMode, number>>
+export type EpsilonKitVmRecipeTimeoutSeconds = Partial<
+  Record<EpsilonKitVmRecipeLifecycleMode, number>
+>
 
 export type EpsilonKitVmRecipeDiagnostic = {
   index: number

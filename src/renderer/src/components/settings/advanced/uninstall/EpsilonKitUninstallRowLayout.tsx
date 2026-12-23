@@ -9,7 +9,10 @@ import {
   EpsilonKitUninstallStatusIcon,
   type EpsilonKitUninstallSlotKind
 } from './EpsilonKitUninstallStatus'
-import { epsilonkitUninstallRetryKey, type EpsilonKitUninstallModel } from './use-epsilonkit-uninstall'
+import {
+  epsilonkitUninstallRetryKey,
+  type EpsilonKitUninstallModel
+} from './use-epsilonkit-uninstall'
 
 /** Row grids and slots shared by every part of the uninstall list, so status icons line up. */
 export const ROW_CLASS =

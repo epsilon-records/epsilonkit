@@ -18,6 +18,8 @@ export function describeEpsilonKitUninstallPath(
   const codex = CODEX_ACCOUNT_HOME.exec(relative)
   return {
     path: display,
-    epsilonkitData: codex ? { kind: 'codex-account', relative: codex[1] } : { kind: 'app-data', relative }
+    epsilonkitData: codex
+      ? { kind: 'codex-account', relative: codex[1] }
+      : { kind: 'app-data', relative }
   }
 }

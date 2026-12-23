@@ -337,7 +337,10 @@ describe('UtilityWorkerHost batched acks', () => {
     ])
 
     // Also flush on host retire / will-quit if a second worker leaves pending acks.
-    const worker2 = host.spawn({ filename: '/tmp/reader.js', name: 'epsilonkit-journal-sql-reader' })
+    const worker2 = host.spawn({
+      filename: '/tmp/reader.js',
+      name: 'epsilonkit-journal-sql-reader'
+    })
     const { port1: port1b } = electronMock.portPairs[1]!
     const releases2: (() => void)[] = []
     worker2.on('message', (_message: unknown, release?: () => void) => {

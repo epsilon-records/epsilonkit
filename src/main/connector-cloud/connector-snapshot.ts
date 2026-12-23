@@ -84,7 +84,8 @@ export function connectorSnapshot(
       working,
       prompt:
         !prompt ||
-        (prompt.raisedBy === 'epsilonkit' && !cloudFeatures.has(CONNECTOR_CLOUD_PROMPTS_AUDIENCE_FEATURE))
+        (prompt.raisedBy === 'epsilonkit' &&
+          !cloudFeatures.has(CONNECTOR_CLOUD_PROMPTS_AUDIENCE_FEATURE))
           ? null
           : wirePrompt(prompt),
       ...(turnId === null ? {} : { turnId }),

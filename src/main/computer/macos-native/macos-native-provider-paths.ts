@@ -12,7 +12,9 @@ export function resolveMacOSComputerUseAppPath(): string | null {
   }
 
   const layout = currentWorkerEntryLayout(__dirname)
-  const packaged = layout.resourcesPath ? [join(layout.resourcesPath, 'EpsilonKit Computer Use.app')] : []
+  const packaged = layout.resourcesPath
+    ? [join(layout.resourcesPath, 'EpsilonKit Computer Use.app')]
+    : []
   // Resolve dev builds from the bundle dir (never process.cwd()), and omit them in packaged builds.
   const checkoutRoot = resolveDevCheckoutRoot(layout)
   const dev = checkoutRoot

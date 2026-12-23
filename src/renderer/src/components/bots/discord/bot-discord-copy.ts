@@ -61,7 +61,10 @@ export function botDiscordErrorMessage(code: string, hostName: string | null): s
     case 'discord_unavailable':
       return translate('bots.discord.errors.unavailable', 'Discord did not answer. Try again.')
     case 'signed_out':
-      return translate('bots.discord.errors.signedOut', 'Sign in to EpsilonKit Cloud to connect Discord.')
+      return translate(
+        'bots.discord.errors.signedOut',
+        'Sign in to EpsilonKit Cloud to connect Discord.'
+      )
     case 'cloud_unreachable':
       return translate(
         'bots.discord.errors.unreachable',

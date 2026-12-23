@@ -35,7 +35,11 @@ export function handleCodexProjectTrustRequest(
           configFiles: listCodexProjectTrustOwnedConfigs(request.projectPath, request.ledgerPath)
         }
       case 'removeOwned':
-        removeEpsilonKitCreatedProjectTrust(request.configPath, request.projectPath, request.ledgerPath)
+        removeEpsilonKitCreatedProjectTrust(
+          request.configPath,
+          request.projectPath,
+          request.ledgerPath
+        )
         return { id: request.id, ok: true }
       case 'removeAntigravityOwned':
         removeEpsilonKitCreatedAntigravityTrust(request.ledgerPath, request.workspacePath)

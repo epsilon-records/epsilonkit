@@ -175,7 +175,8 @@ describe('paired bot offer acceptance', () => {
     const { source, destination, reserve } = await pairedHosts()
     const [reservation, duplicate] = await Promise.all([reserve(template), reserve(template)])
     expect(duplicate).toEqual(reservation)
-    const savedProposer = readPersistedState(join(dirname(source.home), 'epsilonkit-data.json')).bots?.[0]
+    const savedProposer = readPersistedState(join(dirname(source.home), 'epsilonkit-data.json'))
+      .bots?.[0]
     expect(savedProposer?.acceptedOffers).toEqual([
       { offerId: offer.offerId, botId: reservation.attemptId }
     ])

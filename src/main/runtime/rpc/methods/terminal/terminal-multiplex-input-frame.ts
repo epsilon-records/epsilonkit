@@ -13,7 +13,10 @@ import type {
 import type { TerminalMultiplexConnection } from './terminal-multiplex-connection'
 import type { TerminalMultiplexStream } from './terminal-stream-types'
 
-function isInputLocked(runtime: EpsilonKitRuntimeService, stream: TerminalMultiplexStream): boolean {
+function isInputLocked(
+  runtime: EpsilonKitRuntimeService,
+  stream: TerminalMultiplexStream
+): boolean {
   return isTerminalInputLockedForClient(runtime, stream.ptyId, stream.client)
 }
 

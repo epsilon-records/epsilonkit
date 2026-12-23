@@ -16,7 +16,10 @@ import { linkEpsilonKitProfileToCloud } from '../cloud-auth/profile-cloud-index'
 import { loadOrCreateProfileIndex, readProfileIndex } from '../profile-index-store'
 import { getEpsilonKitProfileIndexPath } from '../profile-storage-paths'
 import type { EpsilonKitCloudSessionExchangeResponse } from './profile-cloud-session-exchange'
-import type { EpsilonKitCloudSession, EpsilonKitCloudSessionReadResult } from './profile-cloud-session-store'
+import type {
+  EpsilonKitCloudSession,
+  EpsilonKitCloudSessionReadResult
+} from './profile-cloud-session-store'
 import {
   readCloudSession,
   restoreCloudSession,
@@ -132,7 +135,12 @@ function installExchangedSession(args: CommitArgs): CloudSessionCommitOutcome {
   })
   let list: EpsilonKitProfileListState
   try {
-    list = linkEpsilonKitProfileToCloud(profileId, exchange.cloud, userDataPath, exchange.capabilities)
+    list = linkEpsilonKitProfileToCloud(
+      profileId,
+      exchange.cloud,
+      userDataPath,
+      exchange.capabilities
+    )
   } catch (error) {
     const published = readPublishedList(profileId, userDataPath, exchange.cloud)
     if (!published) {
@@ -197,7 +205,10 @@ function readPublishedList(
 }
 
 // Best effort: a session nobody keeps should not stay live in the cloud's machine list.
-function revokeInBackground(config: EpsilonKitCloudAuthConfig, session: EpsilonKitCloudSession): void {
+function revokeInBackground(
+  config: EpsilonKitCloudAuthConfig,
+  session: EpsilonKitCloudSession
+): void {
   void Promise.resolve()
     .then(() => revokeEpsilonKitCloudSession(config, session))
     .catch(() => console.warn('[epsilonkit-account] Could not revoke an unused sign-in'))

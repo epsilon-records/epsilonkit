@@ -190,7 +190,11 @@ export async function startConnectorConnect(
     if (request !== trip.latest) {
       return
     }
-    opened = didOpen ? (destination === 'regular' ? 'system-browser' : 'epsilonkit-browser') : 'unrouted'
+    opened = didOpen
+      ? destination === 'regular'
+        ? 'system-browser'
+        : 'epsilonkit-browser'
+      : 'unrouted'
   } else {
     activeLoopback?.cancel()
     opened = openBotHostPage(hostId, started.value.authorizeUrl, { bot, local: 'system' })

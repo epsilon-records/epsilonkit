@@ -87,9 +87,7 @@ export function liveWslEkidPairingRepairDeps(
 /** One gate per desktop, so the cap and a standing failure hold across every WSL connect. */
 export function createWslEkidPairingRecovery(
   userDataPath: string,
-  deps: ManagedEkidPairingRepairDeps<WslEkidHostAccess> = liveWslEkidPairingRepairDeps(
-    userDataPath
-  )
+  deps: ManagedEkidPairingRepairDeps<WslEkidHostAccess> = liveWslEkidPairingRepairDeps(userDataPath)
 ): Omit<WslEkidPairingRecovery, 'environmentId'> {
   return { repairs: new ManagedEkidPairingRepairs(deps), resolve: deps.resolve }
 }

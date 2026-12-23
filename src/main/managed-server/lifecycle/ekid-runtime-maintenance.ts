@@ -27,10 +27,7 @@ import { deployEkid } from '../install/ekid-remote-deploy'
 import type { EkidDeployOptions } from '../install/ekid-remote-deploy'
 import type { EkidUpdateForce } from '../activation/ekid-update-plan'
 import { EKID_ACTIVATION_POLICY_REFUSED_CODE } from '../activation/ekid-installed-activation'
-import {
-  pruneManagedEkidVersions,
-  pruneSupersededEkidCandidates
-} from './ekid-managed-version-gc'
+import { pruneManagedEkidVersions, pruneSupersededEkidCandidates } from './ekid-managed-version-gc'
 
 import { clearEkidUpdateFailedThisLaunch } from './ekid-managed-update-failure-memory'
 import {

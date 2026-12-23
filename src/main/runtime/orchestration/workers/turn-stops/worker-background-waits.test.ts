@@ -143,7 +143,13 @@ describe('a worker waiting on its own background task', () => {
   it('records passive background-wait presence and view activity without waking the coordinator while the child task runs', () => {
     const epsilonkit = startEpsilonKit()
     row = heldRow(TURN_END)
-    epsilonkit.observe({ kind: 'observed', paneKey: PANE, workspace: null, phase: 'working', at: 0 })
+    epsilonkit.observe({
+      kind: 'observed',
+      paneKey: PANE,
+      workspace: null,
+      phase: 'working',
+      at: 0
+    })
 
     const initialPresence = readWorkerPresence(db, dispatchId)
     expect(initialPresence).toMatchObject({
@@ -263,7 +269,13 @@ describe('a worker waiting on its own background task', () => {
   it('escalates immediately when the worker process exits during a background wait', () => {
     const epsilonkit = startEpsilonKit()
     row = heldRow(TURN_END)
-    epsilonkit.observe({ kind: 'observed', paneKey: PANE, workspace: null, phase: 'working', at: 0 })
+    epsilonkit.observe({
+      kind: 'observed',
+      paneKey: PANE,
+      workspace: null,
+      phase: 'working',
+      at: 0
+    })
     expect(escalations()).toEqual([])
 
     observeWorker(
@@ -288,7 +300,13 @@ describe('a worker waiting on its own background task', () => {
         .map((m) => m.body)
     const epsilonkit = startEpsilonKit()
     row = heldRow(TURN_END)
-    epsilonkit.observe({ kind: 'observed', paneKey: PANE, workspace: null, phase: 'working', at: 0 })
+    epsilonkit.observe({
+      kind: 'observed',
+      paneKey: PANE,
+      workspace: null,
+      phase: 'working',
+      at: 0
+    })
     const failedAt = TURN_END + 10 * MINUTE
     // The task's notification woke the lead and its request failed; another task keeps the pane working.
     row = {
@@ -296,12 +314,24 @@ describe('a worker waiting on its own background task', () => {
       lastAssistantMessage: 'API Error: 503 All accounts are temporarily unavailable.',
       mainAgent: { state: 'done', outcome: 'failure', stateStartedAt: failedAt }
     }
-    epsilonkit.observe({ kind: 'observed', paneKey: PANE, workspace: null, phase: 'working', at: 1 })
+    epsilonkit.observe({
+      kind: 'observed',
+      paneKey: PANE,
+      workspace: null,
+      phase: 'working',
+      at: 1
+    })
     expect(errors()).toHaveLength(1)
     expect(errors()[0]).toContain(`Worker ${HANDLE} ended its turn on an error without sending`)
     expect(errors()[0]).toContain('API Error: 503')
 
-    epsilonkit.observe({ kind: 'observed', paneKey: PANE, workspace: null, phase: 'working', at: 2 })
+    epsilonkit.observe({
+      kind: 'observed',
+      paneKey: PANE,
+      workspace: null,
+      phase: 'working',
+      at: 2
+    })
     // A restart remints the process id and its sweep reads the same restored row.
     const restarted = startEpsilonKit('incarnation_after_restart')
     restarted.observe({
@@ -405,7 +435,13 @@ describe('a worker waiting on its own background task', () => {
         at: 1,
         transition: null
       })
-      epsilonkit.observe({ kind: 'observed', paneKey: CHAT_PANE, workspace: null, phase: 'done', at: 2 })
+      epsilonkit.observe({
+        kind: 'observed',
+        paneKey: CHAT_PANE,
+        workspace: null,
+        phase: 'done',
+        at: 2
+      })
       return epsilonkit
     }
 

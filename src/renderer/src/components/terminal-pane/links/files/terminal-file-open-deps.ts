@@ -80,7 +80,8 @@ export function routeFileOpenToOwnerWindow(
     return false
   }
   const destination =
-    deps.explicitDestination ?? (open.pageDestination === 'epsilonkit' ? 'epsilonkit-browser' : undefined)
+    deps.explicitDestination ??
+    (open.pageDestination === 'epsilonkit' ? 'epsilonkit-browser' : undefined)
   return deps.openInOwnerWindow({
     filePath: open.filePath,
     line: open.line,

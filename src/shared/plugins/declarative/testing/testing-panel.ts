@@ -6,7 +6,10 @@ import {
 } from '../plugin-declarative-messages'
 import type { PluginDeclarativeNode } from '../plugin-declarative-catalog'
 import { installEpsilonKitDeclarativeRuntime } from '../runtime/epsilonkit-module'
-import type { EpsilonKitDeclarativeRuntime, EpsilonKitPanelModule } from '../runtime/declarative-runtime-types'
+import type {
+  EpsilonKitDeclarativeRuntime,
+  EpsilonKitPanelModule
+} from '../runtime/declarative-runtime-types'
 import type { MockHost } from './testing-host'
 import {
   describeQuery,

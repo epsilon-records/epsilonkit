@@ -162,7 +162,9 @@ export abstract class CodexRuntimeHomeLaunch extends CodexRuntimeHomeRouting {
 
   private resolveNonManagedHostHomeReadOnly(env?: NodeJS.ProcessEnv): string | null {
     // Avoid getRuntimeHomePath(), which creates the mirror directory.
-    return this.isHostSystemDefaultRealHomeSelected(env) ? null : resolveEpsilonKitManagedCodexHomePath()
+    return this.isHostSystemDefaultRealHomeSelected(env)
+      ? null
+      : resolveEpsilonKitManagedCodexHomePath()
   }
 
   private resolveHostCodexHomeForLaunchReadOnlyAsync(

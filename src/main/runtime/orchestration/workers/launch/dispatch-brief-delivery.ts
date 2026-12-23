@@ -67,7 +67,10 @@ export function buildWindowsDispatchBriefPointerForTarget(
 
 /** Build the exact preamble + task text for `orchestration.brief` from persisted orchestration state. */
 export function buildStoredDispatchBriefPreamble(args: {
-  runtime: Pick<EpsilonKitRuntimeService, 'getNestedWorkerMaxDepth' | 'getTerminalOrchestrationCliTarget'>
+  runtime: Pick<
+    EpsilonKitRuntimeService,
+    'getNestedWorkerMaxDepth' | 'getTerminalOrchestrationCliTarget'
+  >
   db: OrchestrationDb
   dispatch: DispatchContextRow
   task: TaskRow
@@ -124,7 +127,10 @@ export function buildStoredDispatchBriefPreamble(args: {
 export function authorizeDispatchBriefAccess(args: {
   dispatch: DispatchContextRow
   db: OrchestrationDb
-  runtime: Pick<EpsilonKitRuntimeService, 'getTerminalPaneKey' | 'verifyOrchestrationCompatibilityCaller'>
+  runtime: Pick<
+    EpsilonKitRuntimeService,
+    'getTerminalPaneKey' | 'verifyOrchestrationCompatibilityCaller'
+  >
   ctx: Pick<
     RpcContext,
     | 'orchestrationCaller'

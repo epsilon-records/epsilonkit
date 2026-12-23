@@ -13,7 +13,9 @@ export const ORCA_CONNECTED: EpsilonKitProfileAuthStatus = {
 export const ORCA_SIGNED_OUT: EpsilonKitProfileAuthStatus = { ...ORCA_CONNECTED, state: 'local' }
 
 /** Sign in as the browser would finish it: `before` runs, then the window is signed in. */
-export function epsilonkitSignIn(before?: () => unknown): AppState['connectCurrentEpsilonKitProfile'] {
+export function epsilonkitSignIn(
+  before?: () => unknown
+): AppState['connectCurrentEpsilonKitProfile'] {
   return async () => {
     await before?.()
     useAppStore.setState({ epsilonkitProfileAuthStatus: ORCA_CONNECTED })

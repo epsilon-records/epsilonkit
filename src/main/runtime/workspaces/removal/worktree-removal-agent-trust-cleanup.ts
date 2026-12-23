@@ -20,7 +20,9 @@ import {
  * Errors degrade to a warning: an unwritable config must not fail an accepted
  * removal, and the ownership record stays for a later pass.
  */
-export function dropEpsilonKitCreatedAgentTrustForRemovedWorktree(worktreeId: string): Promise<void> {
+export function dropEpsilonKitCreatedAgentTrustForRemovedWorktree(
+  worktreeId: string
+): Promise<void> {
   const worktreePath = splitWorktreeId(worktreeId)?.worktreePath
   if (!worktreePath || worktreePath.includes(FOLDER_WORKSPACE_INSTANCE_SEPARATOR)) {
     return Promise.resolve()
@@ -28,7 +30,10 @@ export function dropEpsilonKitCreatedAgentTrustForRemovedWorktree(worktreeId: st
   return Promise.all([
     removeEpsilonKitCreatedAntigravityTrustOffMain(worktreePath),
     removeEpsilonKitCreatedProjectTrustEntries(worktreePath).catch((error) => {
-      console.warn('[codex-config] Failed to drop an EpsilonKit-created project trust entry:', error)
+      console.warn(
+        '[codex-config] Failed to drop an EpsilonKit-created project trust entry:',
+        error
+      )
     })
   ]).then(() => undefined)
 }

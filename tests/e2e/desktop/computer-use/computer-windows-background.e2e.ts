@@ -1,7 +1,11 @@
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 import type { ComputerActionResult } from '../../../../src/shared/computer/computer-use-runtime-types'
 import './computer-driver'
-import { ensureEpsilonKitRuntimeLaunched, runEpsilonKitCli, stopEpsilonKitRuntime } from './computer-cli-driver'
+import {
+  ensureEpsilonKitRuntimeLaunched,
+  runEpsilonKitCli,
+  stopEpsilonKitRuntime
+} from './computer-cli-driver'
 import { elementIndex, runPatternAction } from './windows-fixture-actions'
 import {
   launchWindowsFormsFixture,

@@ -32,7 +32,10 @@ function makeSocketPath() {
   if (process.platform === 'win32') {
     return `\\\\?\\pipe\\epsilonkit-daemon-spike-${randomUUID().slice(0, 12)}`
   }
-  return join(process.env.TMPDIR ?? '/tmp', `epsilonkit-daemon-spike-${randomUUID().slice(0, 12)}.sock`)
+  return join(
+    process.env.TMPDIR ?? '/tmp',
+    `epsilonkit-daemon-spike-${randomUUID().slice(0, 12)}.sock`
+  )
 }
 
 // Print a depth-limited copy listing so CI can verify require-resolvable entry/node-pty layout.

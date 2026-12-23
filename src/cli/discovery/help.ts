@@ -72,7 +72,13 @@ export function formatCommandHelp(spec: CommandSpec): string {
 
 export function formatGroupHelp(specs: CommandSpec[], groupPath: string[]): string {
   const group = groupPath.join(' ')
-  const lines = [`epsilonkit ${group}`, '', `Usage: epsilonkit ${group} <command> [options]`, '', 'Commands:']
+  const lines = [
+    `epsilonkit ${group}`,
+    '',
+    `Usage: epsilonkit ${group} <command> [options]`,
+    '',
+    'Commands:'
+  ]
   const members = specs.filter(
     (spec) =>
       spec.path.length > groupPath.length &&

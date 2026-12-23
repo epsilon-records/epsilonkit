@@ -56,7 +56,10 @@ function isPersonSend(sent: AgentJournalSubmission): boolean {
 }
 
 /** A person typed it in EpsilonKit: an automation's run or event, agent mail and deliveries are marked. */
-export function typedInEpsilonKitByPerson(item: AgentJournalRenderItem, sends: PersonSends): boolean {
+export function typedInEpsilonKitByPerson(
+  item: AgentJournalRenderItem,
+  sends: PersonSends
+): boolean {
   const body = item.body
   return (
     body.kind === 'message' &&
@@ -74,7 +77,10 @@ export function typedInEpsilonKitByPerson(item: AgentJournalRenderItem, sends: P
 /** The owner typed it in EpsilonKit, as the host itself saw: at its own window. A paired device's account is
  *  only what it declares, so even one matching the host's is not proof; it never makes a turn the
  *  owner's over whom its conversation acts for. No stamp, or any device, is not. */
-export function typedInEpsilonKitByOwner(item: AgentJournalRenderItem, sends: PersonSends): boolean {
+export function typedInEpsilonKitByOwner(
+  item: AgentJournalRenderItem,
+  sends: PersonSends
+): boolean {
   const typedBy = item.body.kind === 'message' ? item.body.typedBy : undefined
   return typedBy?.by === 'host' && typedInEpsilonKitByPerson(item, sends)
 }

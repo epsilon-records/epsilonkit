@@ -240,7 +240,10 @@ export function installedPluginControls(
         ) : plugin.bundled ? (
           <DropdownMenuItem disabled>
             <Trash2 />
-            {t('auto.components.settings.PluginManagerRows.bundledWithEpsilonKit', 'Bundled with EpsilonKit')}
+            {t(
+              'auto.components.settings.PluginManagerRows.bundledWithEpsilonKit',
+              'Bundled with EpsilonKit'
+            )}
           </DropdownMenuItem>
         ) : null}
       </MoreButton>

@@ -142,7 +142,10 @@ export function MobileNativeChatPermissionContext({
       ) : null}
       {newerSubject ? (
         <Text testID="native-chat-approval-needs-newer-epsilonkit" style={styles.description}>
-          {t('chat.permission.newerVersionRequired', 'This request needs a newer version of EpsilonKit.')}
+          {t(
+            'chat.permission.newerVersionRequired',
+            'This request needs a newer version of EpsilonKit.'
+          )}
         </Text>
       ) : null}
     </View>

@@ -27,7 +27,9 @@ const trackedWindowSetsByRuntime = new WeakMap<EpsilonKitRuntimeService, Runtime
  * Returns the single per-runtime tracked full-window set so re-creating the main window
  * (e.g. macOS activate while pop-outs stay open) never re-attaches listeners to surviving windows.
  */
-export function getRuntimeTrackedWindowSet(runtime: EpsilonKitRuntimeService): RuntimeTrackedWindowSet {
+export function getRuntimeTrackedWindowSet(
+  runtime: EpsilonKitRuntimeService
+): RuntimeTrackedWindowSet {
   const existing = trackedWindowSetsByRuntime.get(runtime)
   if (existing) {
     return existing

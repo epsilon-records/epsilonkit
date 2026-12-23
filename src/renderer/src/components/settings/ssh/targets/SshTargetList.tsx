@@ -37,7 +37,9 @@ type SshTargetListProps = {
 
 function groupTitle(group: SshTargetGroup, t: Translate = translate): React.JSX.Element {
   if (group.id === 'manual') {
-    return <>{t('auto.components.settings.SshTargetList.addedInEpsilonKit', 'Added in EpsilonKit')}</>
+    return (
+      <>{t('auto.components.settings.SshTargetList.addedInEpsilonKit', 'Added in EpsilonKit')}</>
+    )
   }
   return <>{t('auto.components.settings.SshTargetList.fromConfig', 'From ~/.ssh/config')}</>
 }

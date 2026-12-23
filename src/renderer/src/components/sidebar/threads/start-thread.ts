@@ -30,7 +30,9 @@ export function createThreadOwnerChangeCheck(hostId: ExecutionHostId) {
     host?.kind === 'runtime' ? getRuntimeEnvironmentRegistration(host.environmentId) : undefined
   const owner = registration()
   return () =>
-    !host || owner !== registration() || useAppStore.getState().activeEpsilonKitProfileId !== profile
+    !host ||
+    owner !== registration() ||
+    useAppStore.getState().activeEpsilonKitProfileId !== profile
 }
 
 export async function startThread(

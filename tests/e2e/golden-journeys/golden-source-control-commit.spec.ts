@@ -41,7 +41,9 @@ test('@golden stages and commits a file through Source Control', async ({
     .locator('[data-testid="source-control-entry"][data-source-control-area="staged"]')
     .filter({ hasText: path.basename(GOLDEN_CHANGED_PATH) })
   await expect(stagedRow).toBeVisible({ timeout: 10_000 })
-  await epsilonkitPage.getByRole('textbox', { name: 'Commit message' }).fill('test: golden daily loop')
+  await epsilonkitPage
+    .getByRole('textbox', { name: 'Commit message' })
+    .fill('test: golden daily loop')
   await epsilonkitPage.getByRole('button', { name: 'Commit', exact: true }).click()
 
   await expect(stagedRow).toHaveCount(0, { timeout: 20_000 })
@@ -63,6 +65,8 @@ test('@golden stages and commits a file through Source Control', async ({
   ).toBe(`${GOLDEN_GIT_AUTHOR_NAME}\n${GOLDEN_GIT_AUTHOR_EMAIL}\ntest: golden daily loop`)
   await expect.poll(() => existsSync(hookMarkerPath), { timeout: 20_000 }).toBe(true)
   await expect(
-    epsilonkitPage.locator('[data-sonner-toast]').filter({ hasText: /node|command not found|cmd\.exe/i })
+    epsilonkitPage
+      .locator('[data-sonner-toast]')
+      .filter({ hasText: /node|command not found|cmd\.exe/i })
   ).toHaveCount(0)
 })

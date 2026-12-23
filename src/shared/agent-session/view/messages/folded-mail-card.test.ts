@@ -151,7 +151,9 @@ describe('foldedMailCard', () => {
       makeSender('term_delta', 'Worker Delta', { agent: 'codex' }),
       makeSender('term_epsilon', 'Worker Epsilon', { agent: 'antigravity' }),
       makeSender('term_zeta', 'Worker Zeta', { agent: 'claude' }),
-      makeSender('epsilonkit_session_id:33333333-3333-4333-8333-333333333333', 'Perf bot', { bot: true })
+      makeSender('epsilonkit_session_id:33333333-3333-4333-8333-333333333333', 'Perf bot', {
+        bot: true
+      })
     ]
     const { blocks, from } = buildFoldedPayload(senders, [
       { id: 'm1', from: 'term_alpha', type: 'status', subject: 'API migration complete' },

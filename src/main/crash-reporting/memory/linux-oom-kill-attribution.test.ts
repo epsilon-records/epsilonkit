@@ -15,7 +15,8 @@ import {
 } from './pre-gone-host-memory'
 
 const SCOPE = '/user.slice/user-1000.slice/user@1000.service/app.slice/epsilonkit.scope'
-const DAEMON_SCOPE = '/user.slice/user-1000.slice/user@1000.service/app.slice/epsilonkit-daemon-n1.scope'
+const DAEMON_SCOPE =
+  '/user.slice/user-1000.slice/user@1000.service/app.slice/epsilonkit-daemon-n1.scope'
 const DAEMON_PID = 4242
 
 function fakeHost(state: {

@@ -123,7 +123,10 @@ describe('inherited tools and name checks across agent configs', () => {
     const xdg = join(root, 'xdg')
     writeJson(join(xdg, 'opencode', 'opencode.json'), { mcp: { servers: { globalOnly: remote } } })
     const customDir = join(root, 'custom-v2')
-    const bridge = (name: string) => ({ type: 'local', command: ['epsilonkit', 'mcp', 'connect', name] })
+    const bridge = (name: string) => ({
+      type: 'local',
+      command: ['epsilonkit', 'mcp', 'connect', name]
+    })
     writeJson(join(customDir, 'opencode.json'), {
       mcp: {
         servers: {

@@ -24,10 +24,7 @@ export type EkidInstanceLock = {
 
 const ownedProfileLocks = new Map<string, EkidLockRecord>()
 
-export function ownsEkidProfileDirectory(
-  directory: string,
-  required?: EkidInstanceLock
-): boolean {
+export function ownsEkidProfileDirectory(directory: string, required?: EkidInstanceLock): boolean {
   for (const [path, record] of ownedProfileLocks) {
     const child = relative(dirname(path), directory)
     if (required && (record !== required.record || path !== required.path || child !== '')) {

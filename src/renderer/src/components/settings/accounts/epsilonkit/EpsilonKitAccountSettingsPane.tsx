@@ -8,7 +8,10 @@ import { translate } from '@/i18n/i18n'
 import { useIntlLocale, useTranslate, type Translate } from '@/i18n/use-translate'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { EpsilonKitProfileSignOutConfirmDialog } from '../../../epsilonkit-profiles/EpsilonKitProfileSignOutConfirmDialog'
-import { EpsilonKitSignInButton, EpsilonKitSignInWaitNotice } from '../../../epsilonkit-profiles/EpsilonKitSignInProgress'
+import {
+  EpsilonKitSignInButton,
+  EpsilonKitSignInWaitNotice
+} from '../../../epsilonkit-profiles/EpsilonKitSignInProgress'
 import { isEpsilonKitCloudConsoleAvailable } from '../../../../../../shared/epsilonkit-cloud-console'
 import {
   getDesktopReportingOrgIds,
@@ -88,7 +91,8 @@ export function EpsilonKitAccountHeader({
       </div>
       <div className="min-w-0 grow basis-48 space-y-1">
         <p className="text-sm font-medium">
-          {name?.trim() || t('auto.components.settings.epsilonkitAccount.account', 'EpsilonKit account')}
+          {name?.trim() ||
+            t('auto.components.settings.epsilonkitAccount.account', 'EpsilonKit account')}
         </p>
         <p className="text-xs text-muted-foreground wrap-anywhere">{line}</p>
       </div>
@@ -226,14 +230,20 @@ export function EpsilonKitAccountSettingsPane(): React.JSX.Element {
 
         <div className="@container/benefits space-y-4 border-t border-border/60 pt-5">
           <p className="text-[11px] font-semibold uppercase tracking-[0.05em] text-muted-foreground">
-            {t('auto.components.settings.epsilonkitAccount.benefitsTitle', 'Included with your account')}
+            {t(
+              'auto.components.settings.epsilonkitAccount.benefitsTitle',
+              'Included with your account'
+            )}
           </p>
           <div className="space-y-5">
             <div className="grid gap-5 @min-[480px]/benefits:grid-cols-2 @min-[480px]/benefits:gap-0 @min-[480px]/benefits:divide-x @min-[480px]/benefits:divide-border/60">
               <AccountBenefit
                 icon={Files}
                 className="@min-[480px]/benefits:pr-6"
-                title={t('auto.components.settings.epsilonkitAccount.artifactsTitle', 'Artifact sharing')}
+                title={t(
+                  'auto.components.settings.epsilonkitAccount.artifactsTitle',
+                  'Artifact sharing'
+                )}
                 description={t(
                   'auto.components.settings.epsilonkitAccount.artifactsDescription',
                   'Publish HTML and Markdown files, then manage every shared link from EpsilonKit.'
@@ -242,7 +252,10 @@ export function EpsilonKitAccountSettingsPane(): React.JSX.Element {
               <AccountBenefit
                 icon={Smartphone}
                 className="@min-[480px]/benefits:pl-6"
-                title={t('auto.components.settings.epsilonkitAccount.relayTitle', 'EpsilonKit Relay')}
+                title={t(
+                  'auto.components.settings.epsilonkitAccount.relayTitle',
+                  'EpsilonKit Relay'
+                )}
                 description={t(
                   'auto.components.settings.epsilonkitAccount.relayDescription',
                   'Connect EpsilonKit Mobile to this desktop across cellular or any Wi-Fi.'

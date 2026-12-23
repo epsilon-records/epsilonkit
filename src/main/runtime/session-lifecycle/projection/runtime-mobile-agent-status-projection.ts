@@ -105,7 +105,9 @@ export function renewRuntimeMobileAgentStatusFromPtyTitle(
     ...(status.tabId ? { tabId: status.tabId } : {}),
     ...(status.terminalTitle ? { terminalTitle: status.terminalTitle } : {}),
     ...(status.providerSession ? { providerSession: status.providerSession } : {}),
-    ...(status.epsilonkitSessionId !== undefined ? { epsilonkitSessionId: status.epsilonkitSessionId } : {}),
+    ...(status.epsilonkitSessionId !== undefined
+      ? { epsilonkitSessionId: status.epsilonkitSessionId }
+      : {}),
     ...(state === 'done' ? completedTurnFields(status) : {})
   })
   const titleConfirmsState =

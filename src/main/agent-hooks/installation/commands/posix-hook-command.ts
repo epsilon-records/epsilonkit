@@ -18,7 +18,11 @@ export function wrapPosixHookCommand(
   env: Record<string, string> = {},
   // Gate events treat silence as denial, so missing scripts may need fallback stdout.
   // Hosts that ignore unread stdin may exit outside EpsilonKit before the drain spawns `cat`.
-  options: { fallbackStdout?: string; stdinMayStayOpen?: boolean; exitOutsideEpsilonKit?: boolean } = {}
+  options: {
+    fallbackStdout?: string
+    stdinMayStayOpen?: boolean
+    exitOutsideEpsilonKit?: boolean
+  } = {}
 ): string {
   // Keep arbitrary paths literal across shell metacharacters.
   const quoted = quotePosixShell(scriptPath)

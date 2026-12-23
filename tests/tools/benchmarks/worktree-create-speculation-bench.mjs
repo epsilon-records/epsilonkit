@@ -120,14 +120,26 @@ function benchmark(options) {
       const retargetPath = path.join(scratchRoot, `retarget-${index}`)
       git(repo, ['worktree', 'add', '--detach', '--no-checkout', retargetPath, base])
       git(retargetPath, ['reset', '--hard', base])
-      git(repo, ['worktree', 'lock', '--reason', 'epsilonkit-create-preparation:v1:bench', retargetPath])
+      git(repo, [
+        'worktree',
+        'lock',
+        '--reason',
+        'epsilonkit-create-preparation:v1:bench',
+        retargetPath
+      ])
       samples.retarget.push(time(() => git(retargetPath, ['reset', '--hard', retargetBase])))
       removeWorktree(repo, retargetPath, undefined, true)
 
       const cancelledPath = path.join(scratchRoot, `cancel-${index}`)
       git(repo, ['worktree', 'add', '--detach', '--no-checkout', cancelledPath, base])
       git(cancelledPath, ['reset', '--hard', base])
-      git(repo, ['worktree', 'lock', '--reason', 'epsilonkit-create-preparation:v1:bench', cancelledPath])
+      git(repo, [
+        'worktree',
+        'lock',
+        '--reason',
+        'epsilonkit-create-preparation:v1:bench',
+        cancelledPath
+      ])
       samples.cancel.push(time(() => removeWorktree(repo, cancelledPath, undefined, true)))
     }
   } finally {

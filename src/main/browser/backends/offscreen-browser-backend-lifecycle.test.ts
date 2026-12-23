@@ -97,10 +97,14 @@ vi.mock('../sessions/partition-policies/browser-session-partition-policies', () 
 vi.mock('../sessions/profiles/browser-session-registry', () => ({
   browserSessionRegistry: {
     getDefaultProfile: vi.fn(() => ({ id: 'default', partition: 'persist:epsilonkit-browser' })),
-    getDefaultNewTabProfile: vi.fn(() => ({ id: 'default', partition: 'persist:epsilonkit-browser' })),
+    getDefaultNewTabProfile: vi.fn(() => ({
+      id: 'default',
+      partition: 'persist:epsilonkit-browser'
+    })),
     getProfile: vi.fn((id: string) => ({
       id,
-      partition: id === 'default' ? 'persist:epsilonkit-browser' : `persist:epsilonkit-browser-${id}`
+      partition:
+        id === 'default' ? 'persist:epsilonkit-browser' : `persist:epsilonkit-browser-${id}`
     })),
     attachExtensions: vi.fn(),
     beginCookieClear: vi.fn(),

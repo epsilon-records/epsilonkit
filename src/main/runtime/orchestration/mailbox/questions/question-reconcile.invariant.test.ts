@@ -383,7 +383,11 @@ class World {
         const to = worker
           ? `dispatch:${worker.dispatchId}`
           : this.mailbox(op.op === 'status' ? op.to % 2 : 0)
-        const mail = this.db.insertMessage({ from: 'epsilonkit_session_id:asker', to, subject: 'fyi' })
+        const mail = this.db.insertMessage({
+          from: 'epsilonkit_session_id:asker',
+          to,
+          subject: 'fyi'
+        })
         this.pending.push({ id: mail.id, mailbox: to })
         return
       }

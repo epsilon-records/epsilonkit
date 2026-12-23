@@ -52,8 +52,12 @@ function resolveTwinsStep(
   }
   // Same rule as Checks: Force Push alone only after EpsilonKit's own rebase, when it lands on the upstream.
   const forcePushResolves =
-    checksPanelDivergedTwins(args.remoteStatus, args.epsilonkitRebase, args.branchName, args.pushTarget)
-      ?.action === 'force_push' &&
+    checksPanelDivergedTwins(
+      args.remoteStatus,
+      args.epsilonkitRebase,
+      args.branchName,
+      args.pushTarget
+    )?.action === 'force_push' &&
     // Status can observe a reset before the upstream probe catches up.
     (!args.statusHead || args.statusHead === args.epsilonkitRebase?.headOid)
   return forcePushResolves ? 'force_push' : 'pull'

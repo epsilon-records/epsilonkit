@@ -20,7 +20,13 @@ const { pluginConfirmationCopy } = await import('./plugin-confirmation-copy')
 
 const subject = {
   kind: 'automation.update' as const,
-  automation: { id: 'a1', name: 'Nightly', project: 'epsilonkit', workspace: null, schedule: 'daily' },
+  automation: {
+    id: 'a1',
+    name: 'Nightly',
+    project: 'epsilonkit',
+    workspace: null,
+    schedule: 'daily'
+  },
   fields: ['name', 'enabled'] as const
 }
 

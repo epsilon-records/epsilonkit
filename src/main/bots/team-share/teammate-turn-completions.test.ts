@@ -203,7 +203,9 @@ beforeEach(() => {
     ]
   })
   db.recordBotConversationActsFor(SESSIONS.bobHome.id, {
-    actsFor: [{ kind: 'person', source: 'epsilonkit', userId: BOB_ID, workspaceId: null, role: 'member' }]
+    actsFor: [
+      { kind: 'person', source: 'epsilonkit', userId: BOB_ID, workspaceId: null, role: 'member' }
+    ]
   })
   db.recordBotConversationActsFor(SESSIONS.ownerHome.id, { actsFor: [...OWNER_ACTS_FOR] })
   db.recordBotConversationActsFor(SESSIONS.slackGuest.id, {

@@ -36,7 +36,8 @@ export const PAIR_COMMAND_SPECS: CommandSpec[] = [
   },
   {
     path: ['pair', 'mobile'],
-    summary: 'Open Settings → Mobile in EpsilonKit desktop to show a phone pairing QR code on screen',
+    summary:
+      'Open Settings → Mobile in EpsilonKit desktop to show a phone pairing QR code on screen',
     usage: 'epsilonkit pair mobile [target-host] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'target-host'],
     positionalArgs: ['target-host'],
@@ -52,7 +53,9 @@ export const PAIR_COMMAND_SPECS: CommandSpec[] = [
     summary: 'List paired devices and access links on this EpsilonKit server',
     usage: 'epsilonkit pair devices [--json]',
     allowedFlags: [...GLOBAL_FLAGS],
-    notes: ['Run as the user running EpsilonKit on the server. A paired connection cannot manage access.']
+    notes: [
+      'Run as the user running EpsilonKit on the server. A paired connection cannot manage access.'
+    ]
   },
   {
     path: ['pair', 'revoke'],

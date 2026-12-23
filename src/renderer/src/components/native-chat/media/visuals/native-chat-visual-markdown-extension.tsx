@@ -27,7 +27,8 @@ function placeholderAttributes(props: DivProps): {
   return {
     nonce: 'data-epsilonkit-visual' in props ? props['data-epsilonkit-visual'] : undefined,
     file: 'data-epsilonkit-visual-file' in props ? props['data-epsilonkit-visual-file'] : undefined,
-    title: 'data-epsilonkit-visual-title' in props ? props['data-epsilonkit-visual-title'] : undefined,
+    title:
+      'data-epsilonkit-visual-title' in props ? props['data-epsilonkit-visual-title'] : undefined,
     hook: 'data-epsilonkit-visual-hook' in props ? props['data-epsilonkit-visual-hook'] : undefined
   }
 }

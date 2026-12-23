@@ -30,7 +30,8 @@ export async function checkSetup(
     return [
       context.impliesInstall
         ? check('setup', 'setup.script', 'warn', 'epsilonkit.yaml has no setup script.', {
-            remediation: 'Add scripts.setup to epsilonkit.yaml so new workspaces install dependencies.'
+            remediation:
+              'Add scripts.setup to epsilonkit.yaml so new workspaces install dependencies.'
           })
         : check('setup', 'setup.script', 'pass', 'No setup script is configured.')
     ]
@@ -59,7 +60,9 @@ export async function checkSetup(
         result.timedOut
           ? 'Setup script did not finish in time.'
           : `Setup script exited with code ${result.code ?? 'unknown'}.`,
-        { remediation: withOutputTail('Fix scripts.setup in epsilonkit.yaml, then re-run.', result) }
+        {
+          remediation: withOutputTail('Fix scripts.setup in epsilonkit.yaml, then re-run.', result)
+        }
       )
     ]
   }

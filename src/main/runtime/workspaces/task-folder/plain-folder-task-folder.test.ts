@@ -61,7 +61,10 @@ function initGitRepo(repoPath: string): void {
     cwd: repoPath,
     stdio: 'ignore'
   })
-  execFileSync('git', ['config', 'user.name', 'EpsilonKit Test'], { cwd: repoPath, stdio: 'ignore' })
+  execFileSync('git', ['config', 'user.name', 'EpsilonKit Test'], {
+    cwd: repoPath,
+    stdio: 'ignore'
+  })
   execFileSync('git', ['commit', '--allow-empty', '-m', 'init'], { cwd: repoPath, stdio: 'ignore' })
 }
 
@@ -224,7 +227,10 @@ describe('plain-folder multi-repo TaskFolder lifecycle', () => {
   it('preserves a companion branch pushed to its own upstream when not merged into base', async () => {
     const parentRoot = await createTempDir('epsilonkit-plain-parent-upstream-')
     const originPath = path.join(await createTempDir('epsilonkit-plain-origin-'), 'api.git')
-    const taskRoot = path.join(await createTempDir('epsilonkit-plain-task-upstream-'), 'feat-unmerged')
+    const taskRoot = path.join(
+      await createTempDir('epsilonkit-plain-task-upstream-'),
+      'feat-unmerged'
+    )
     const apiPath = path.join(parentRoot, 'api')
     await fs.mkdir(apiPath, { recursive: true })
     initGitRepo(apiPath)

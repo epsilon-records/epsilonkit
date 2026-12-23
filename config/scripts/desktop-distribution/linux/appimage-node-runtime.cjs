@@ -16,9 +16,8 @@ const PTY_ROUND_TRIP_TIMEOUT_MS = 20_000
 
 async function ensurePinnedNode(target) {
   const { ensurePinnedNodeExecutable } = await import(
-    pathToFileURL(
-      resolve(__dirname, '../../ekid-distribution/prebuilds/pinned-node-downloads.mjs')
-    ).href
+    pathToFileURL(resolve(__dirname, '../../ekid-distribution/prebuilds/pinned-node-downloads.mjs'))
+      .href
   )
   return ensurePinnedNodeExecutable({ target })
 }

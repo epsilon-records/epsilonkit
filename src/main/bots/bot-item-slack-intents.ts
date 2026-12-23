@@ -14,7 +14,13 @@ import {
 } from './bot-item-slack-origin'
 
 type Reason = ConnectorItemAskTerminalReason
-const REASONS = new Set<string>(['answered', 'continue_in_epsilonkit', 'done', 'canceled', 'moved_on'])
+const REASONS = new Set<string>([
+  'answered',
+  'continue_in_epsilonkit',
+  'done',
+  'canceled',
+  'moved_on'
+])
 const DDL = `CREATE TABLE IF NOT EXISTS item_slack_intents (
   item_uid TEXT NOT NULL, cycle INTEGER NOT NULL, account_id TEXT NOT NULL, host_id TEXT NOT NULL,
   bot_id TEXT NOT NULL, root_chat_id TEXT NOT NULL, source TEXT NOT NULL, external_id TEXT NOT NULL,

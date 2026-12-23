@@ -7,7 +7,10 @@ import { useEpsilonKitProfileAuthStatusRefresh } from '@/components/epsilonkit-p
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { useTranslate } from '@/i18n/use-translate'
-import { EpsilonKitSignInButton, EpsilonKitSignInWaitNotice } from '../../epsilonkit-profiles/EpsilonKitSignInProgress'
+import {
+  EpsilonKitSignInButton,
+  EpsilonKitSignInWaitNotice
+} from '../../epsilonkit-profiles/EpsilonKitSignInProgress'
 import { useEpsilonKitTeamFeatureBlocked } from '@/lib/epsilonkit-team-policy'
 import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../../../shared/epsilonkit-profiles/epsilonkit-cloud-team-policy'
 import type { SettingsHostScope } from '../host-scope/settings-host-scope'
@@ -49,7 +52,9 @@ export function ArtifactsSettingsPane({
   const authStatus = useAppStoreKey('epsilonkitProfileAuthStatus')
   const signedIn = authStatus?.state === 'connected'
   const isWebClient = isWebClientLocation()
-  const localTeamBlocked = useEpsilonKitTeamFeatureBlocked(ORCA_CLOUD_TEAM_POLICY_FLAGS.artifactSharing)
+  const localTeamBlocked = useEpsilonKitTeamFeatureBlocked(
+    ORCA_CLOUD_TEAM_POLICY_FLAGS.artifactSharing
+  )
   const environmentId = runtimeTargetEnvironmentId(hostScope.target)
   const hostLabel = useSettingsHostLabel(hostScope.target)
   const { setting, update } = useServerSettingValue({

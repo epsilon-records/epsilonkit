@@ -25,12 +25,18 @@ beforeEach(() => {
       authStatus: vi.fn().mockResolvedValue(SIGNED_IN_AUTH)
     }
   })
-  useAppStore.setState({ epsilonkitProfileAuthStatus: SIGNED_IN_AUTH, epsilonkitProfileAuthStatusError: null })
+  useAppStore.setState({
+    epsilonkitProfileAuthStatus: SIGNED_IN_AUTH,
+    epsilonkitProfileAuthStatusError: null
+  })
 })
 
 afterEach(() => {
   cleanup()
-  useAppStore.setState({ epsilonkitProfileAuthStatus: null, epsilonkitProfileAuthStatusError: null })
+  useAppStore.setState({
+    epsilonkitProfileAuthStatus: null,
+    epsilonkitProfileAuthStatusError: null
+  })
   vi.unstubAllGlobals()
 })
 

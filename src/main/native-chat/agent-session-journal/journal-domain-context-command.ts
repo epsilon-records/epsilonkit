@@ -89,7 +89,10 @@ function clearJournalDomainContext(
     target,
     {
       kind: 'item',
-      identity: { provider: 'epsilonkit', clientMessageId: `context-clear:${boundary.operationId}` },
+      identity: {
+        provider: 'epsilonkit',
+        clientMessageId: `context-clear:${boundary.operationId}`
+      },
       body: {
         kind: 'status',
         text: 'Context cleared',

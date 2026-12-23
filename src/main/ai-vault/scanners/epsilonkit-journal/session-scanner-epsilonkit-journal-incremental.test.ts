@@ -5,9 +5,9 @@ import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vites
 import '../../../ai-vault-search/worker/session-search-worker.test-fixture'
 
 vi.mock('./session-scanner-epsilonkit-journal-worker', async (importOriginal) =>
-  (await import('./session-scanner-epsilonkit-journal-worker.test-fixture')).realEpsilonKitJournalWorker(
-    await importOriginal()
-  )
+  (
+    await import('./session-scanner-epsilonkit-journal-worker.test-fixture')
+  ).realEpsilonKitJournalWorker(await importOriginal())
 )
 import { disposeRealEpsilonKitJournalWorker } from './session-scanner-epsilonkit-journal-worker.test-fixture'
 

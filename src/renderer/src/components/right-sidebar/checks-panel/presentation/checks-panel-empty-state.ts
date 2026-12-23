@@ -293,7 +293,8 @@ export function checksPanelDivergedTwins(
     ? `${pushTarget.remoteName}/${pushTarget.branchName}` === remoteStatus.upstreamName
     : remoteStatus.pushesToUpstream === true
   const action =
-    pushesToUpstream && epsilonkitRebaseMarkerMatchesCollisionHead(epsilonkitRebase, branch, remoteStatus)
+    pushesToUpstream &&
+    epsilonkitRebaseMarkerMatchesCollisionHead(epsilonkitRebase, branch, remoteStatus)
       ? 'force_push'
       : 'pull'
   // pull.ff=only makes Pull refuse the twin merge, so there is no Pull step to offer.

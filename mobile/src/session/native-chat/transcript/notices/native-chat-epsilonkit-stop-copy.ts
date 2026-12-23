@@ -23,9 +23,13 @@ export function nativeChatEpsilonKitStopSay(t: Translate): NativeChatEpsilonKitS
           { machine }
         ),
       reboot: () =>
-        t('chat.epsilonkitStop.reboot', '{{machine}} restarted while this response was in progress.', {
-          machine
-        }),
+        t(
+          'chat.epsilonkitStop.reboot',
+          '{{machine}} restarted while this response was in progress.',
+          {
+            machine
+          }
+        ),
       rebootUnnamed: () =>
         t(
           'chat.epsilonkitStop.rebootUnnamed',
@@ -37,7 +41,8 @@ export function nativeChatEpsilonKitStopSay(t: Translate): NativeChatEpsilonKitS
           'EpsilonKit on {{machine}} stopped while this response was in progress.',
           { machine }
         ),
-      canContinue: () => t('chat.epsilonkitStop.canContinue', 'You can continue in this conversation.'),
+      canContinue: () =>
+        t('chat.epsilonkitStop.canContinue', 'You can continue in this conversation.'),
       unnamedServer: () => t('chat.epsilonkitStop.unnamedServer', 'the remote server')
     }
     return copy[id]()

@@ -3,7 +3,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 // Stops the foundation right after the mapped drive load, so nothing past it runs.
 const STOP = new Error('stop after the mapped drive load')
 const fixture = vi.hoisted(() => ({
-  state: { isServeMode: false, devInstanceIdentity: { appName: 'EpsilonKit', appUserModelId: 'epsilonkit' } },
+  state: {
+    isServeMode: false,
+    devInstanceIdentity: { appName: 'EpsilonKit', appUserModelId: 'epsilonkit' }
+  },
   loadWslMappedDriveStartup: vi.fn()
 }))
 
@@ -28,7 +31,10 @@ vi.mock('../wsl/host-lifecycle/wsl-host-gate', () => ({
   wslHostsServing: () => false
 }))
 vi.mock('../epsilonkit-profiles/profile-index-store', () => ({
-  ensureActiveEpsilonKitProfile: () => ({ profile: { id: 'profile' }, profileDirectory: '/profile' })
+  ensureActiveEpsilonKitProfile: () => ({
+    profile: { id: 'profile' },
+    profileDirectory: '/profile'
+  })
 }))
 vi.mock('../epsilonkit-profiles/cloud-auth/initialize-team-capabilities', () => ({
   initializeTeamCapabilities: async () => {}

@@ -8,7 +8,9 @@ import {
 } from './agent-cli-auto-update-attempts'
 
 let root: string
-vi.mock('../epsilonkit-profiles/profile-storage-paths', () => ({ getProfileUserDataPath: () => root }))
+vi.mock('../epsilonkit-profiles/profile-storage-paths', () => ({
+  getProfileUserDataPath: () => root
+}))
 beforeEach(async () => {
   root = await mkdtemp(join(tmpdir(), 'cli-attempts-'))
 })

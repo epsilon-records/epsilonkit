@@ -3,7 +3,10 @@ import type {
   AccountDeletionPreviewResult,
   AccountDeletionStartResult
 } from '../../../shared/epsilonkit-profiles/account-deletion'
-import { ensureActiveEpsilonKitProfile, type ActiveEpsilonKitProfileState } from '../profile-index-store'
+import {
+  ensureActiveEpsilonKitProfile,
+  type ActiveEpsilonKitProfileState
+} from '../profile-index-store'
 import {
   runWithFreshEpsilonKitCloudSession,
   type CloudSessionOperationResult
@@ -62,7 +65,10 @@ async function runAccountDeletionSessionCall<T>(
       try {
         return { ok: true as const, value: await call(configState.config, session, active) }
       } catch (error) {
-        if (error instanceof EpsilonKitCloudRequestError && !shouldRetryAfterAccessTokenRefresh(error)) {
+        if (
+          error instanceof EpsilonKitCloudRequestError &&
+          !shouldRetryAfterAccessTokenRefresh(error)
+        ) {
           return { ok: false as const, error }
         }
         throw error

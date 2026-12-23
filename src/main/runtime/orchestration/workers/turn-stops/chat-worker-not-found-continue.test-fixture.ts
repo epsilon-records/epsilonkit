@@ -241,7 +241,9 @@ export async function createSupervisedHarness(options?: {
         message: 'mail-notice' as const,
         mailbox: `dispatch:${dispatch!.id}`,
         dispatchId: dispatch!.id,
-        messages: [{ messageId: 'm1', runId: run.id, from: formatEpsilonKitSessionAddress(COORDINATOR) }]
+        messages: [
+          { messageId: 'm1', runId: run.id, from: formatEpsilonKitSessionAddress(COORDINATOR) }
+        ]
       }
     }
   }

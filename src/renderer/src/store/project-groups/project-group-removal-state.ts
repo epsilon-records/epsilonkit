@@ -34,7 +34,9 @@ export function applyProjectGroupDeleteCascade(
     ...(state.trustedEpsilonKitHooks
       ? {
           trustedEpsilonKitHooks: Object.fromEntries(
-            Object.entries(state.trustedEpsilonKitHooks).filter(([key]) => !removedTrustKeys.has(key))
+            Object.entries(state.trustedEpsilonKitHooks).filter(
+              ([key]) => !removedTrustKeys.has(key)
+            )
           )
         }
       : {}),

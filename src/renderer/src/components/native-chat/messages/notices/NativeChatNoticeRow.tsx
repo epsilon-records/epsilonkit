@@ -274,7 +274,8 @@ export function NativeChatNoticeRow({
     hostLabel ?? (remoteHost ? sayNativeChatEpsilonKitStopTranslated('unnamedServer') : null)
   const named = epsilonkitStop !== undefined && machine !== null
   const continueOffered =
-    epsilonkitStop?.turnItemId !== undefined && epsilonkitStop.turnItemId === epsilonkitStopView.offeredTurnItemId
+    epsilonkitStop?.turnItemId !== undefined &&
+    epsilonkitStop.turnItemId === epsilonkitStopView.offeredTurnItemId
   const failure = readWholeAgentSessionFailureFact(block.failure)
   const text = named
     ? nativeChatEpsilonKitStopRowText(
@@ -331,7 +332,9 @@ export function NativeChatNoticeRow({
     <div
       // A usage-limit notice copies its error through the transcript's Copy message.
       data-native-chat-message-id={
-        failure?.kind === 'usageLimitReached' && epsilonkitStop === undefined ? messageId : undefined
+        failure?.kind === 'usageLimitReached' && epsilonkitStop === undefined
+          ? messageId
+          : undefined
       }
       className={cn(
         'space-y-2 text-sm text-chat-foreground',

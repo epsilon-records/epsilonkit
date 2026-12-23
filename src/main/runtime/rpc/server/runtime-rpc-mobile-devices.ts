@@ -227,7 +227,10 @@ export class RuntimeRpcMobileDevices extends RuntimeRpcRequestAdmission {
   protected desktopAccountSelf(
     device: Pick<DeviceEntry, 'deviceId' | 'scope'>,
     connectionId: string
-  ): Pick<DeviceSelfRpcContext, 'declareEpsilonKitAccount' | 'epsilonkitAccount' | 'clientInstanceId'> {
+  ): Pick<
+    DeviceSelfRpcContext,
+    'declareEpsilonKitAccount' | 'epsilonkitAccount' | 'clientInstanceId'
+  > {
     return {
       declareEpsilonKitAccount: (account, clientInstanceId) => {
         this.deviceRegistry?.setEpsilonKitAccount(device.deviceId, account)

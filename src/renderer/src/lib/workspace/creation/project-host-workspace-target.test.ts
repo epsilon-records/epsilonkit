@@ -91,7 +91,12 @@ describe('resolveWorkspaceCreationTarget', () => {
   })
 
   const projects = [projectEpsilonKit, projectDocs]
-  const eligibleRepos = [localEpsilonKitRepo, remoteServerEpsilonKitRepo, remoteSshEpsilonKitRepo, localDocsRepo]
+  const eligibleRepos = [
+    localEpsilonKitRepo,
+    remoteServerEpsilonKitRepo,
+    remoteSshEpsilonKitRepo,
+    localDocsRepo
+  ]
   const projectHostSetups = [
     makeSetup({
       id: 'setup-epsilonkit-local',

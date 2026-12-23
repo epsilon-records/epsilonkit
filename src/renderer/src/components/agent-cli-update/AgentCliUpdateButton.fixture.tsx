@@ -46,7 +46,8 @@ export const failed = button(claude, {
 })
 export const manualCommand = button(manual('devin', { command: 'brew upgrade devin' }))
 export const manualUrl = button(manual('hermes', { command: 'https://hermes.acme/update' }))
-const unwritableMessage = 'EpsilonKit cannot update DeepSeek Harness: it was installed outside Homebrew.'
+const unwritableMessage =
+  'EpsilonKit cannot update DeepSeek Harness: it was installed outside Homebrew.'
 export const manualMessage = button(
   manual('dsh', { command: unwritableMessage, message: unwritableMessage })
 )

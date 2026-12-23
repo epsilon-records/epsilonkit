@@ -30,9 +30,7 @@ function runWithError(error: string): AutomationRun {
 }
 
 function exportWithRunHistoryBytes(historyBytes: number) {
-  const baseline = Buffer.byteLength(
-    serializeEkidMigrationAutomationRunHistory([runWithError('')])
-  )
+  const baseline = Buffer.byteLength(serializeEkidMigrationAutomationRunHistory([runWithError('')]))
   const dormantState: EkidMigrationDormantStatePayload = {
     version: 1,
     worktreeMeta: [],

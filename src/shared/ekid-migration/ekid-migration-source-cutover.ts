@@ -24,8 +24,7 @@ export const EKID_MIGRATION_SOURCE_CUTOVER_PHASES = [
   'source-retired'
 ] as const
 
-export type EkidMigrationSourceCutoverPhase =
-  (typeof EKID_MIGRATION_SOURCE_CUTOVER_PHASES)[number]
+export type EkidMigrationSourceCutoverPhase = (typeof EKID_MIGRATION_SOURCE_CUTOVER_PHASES)[number]
 
 // Accept newer optional journal fields instead of making the whole journal unreadable.
 const CutoverRecordSchema = lazyZodSchema(() =>

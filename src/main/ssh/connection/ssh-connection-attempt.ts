@@ -189,7 +189,8 @@ export abstract class SshConnectionAttempt extends SshConnectionSystemTransport 
       connect: (config) => this.doSsh2Connect(config, connectGeneration),
       respawnProxy: (config, proxy) => this.respawnProxy(config, proxy, connectGeneration),
       killProxyIfCurrent: () => this.killProxyIfCurrent(connectGeneration),
-      isPinnedByEpsilonKitHostKeyStore: () => this.epsilonkitStorePinnedGeneration === connectGeneration,
+      isPinnedByEpsilonKitHostKeyStore: () =>
+        this.epsilonkitStorePinnedGeneration === connectGeneration,
       probeSystemSsh: (resolved, gssapiOnly) =>
         this.doSystemSshProbeWithControlMasterRetry(connectGeneration, resolved, gssapiOnly),
       resetSystemTransportIfCurrent: () => this.resetSystemTransportIfCurrent(connectGeneration),

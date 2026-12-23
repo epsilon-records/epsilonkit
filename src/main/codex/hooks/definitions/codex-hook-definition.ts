@@ -40,7 +40,9 @@ export const CODEX_EVENTS = [
   'Interrupt'
 ] as const
 
-export function getConfigPath(runtimeHomePath: string = getEpsilonKitManagedCodexHomePath()): string {
+export function getConfigPath(
+  runtimeHomePath: string = getEpsilonKitManagedCodexHomePath()
+): string {
   return join(runtimeHomePath, 'hooks.json')
 }
 

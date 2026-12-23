@@ -23,7 +23,10 @@ import {
   isTelemetryOnlyProfile,
   newProfileSeededState
 } from '../../persistence/loading-store/profile-loading/new-profile-cohort-seeds'
-import { getEpsilonKitProfileDataFile, getEpsilonKitProfileStateDatabaseFile } from '../profile-storage-paths'
+import {
+  getEpsilonKitProfileDataFile,
+  getEpsilonKitProfileStateDatabaseFile
+} from '../profile-storage-paths'
 import {
   importProfileStateJson,
   profileStateJsonMatchesAcceptance,

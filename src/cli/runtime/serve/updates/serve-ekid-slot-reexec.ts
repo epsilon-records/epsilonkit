@@ -12,10 +12,7 @@ import {
   execveThisProcess,
   SERVE_SUPERVISOR_APP_ROOT_ENV
 } from '../supervision/serve-supervisor-relocation'
-import type {
-  ResolvedActiveEkidSlot,
-  SupervisedEkidBootBlocked
-} from './serve-ekid-slot-selection'
+import type { ResolvedActiveEkidSlot, SupervisedEkidBootBlocked } from './serve-ekid-slot-selection'
 
 function canonicalPath(filePath: string): string {
   try {

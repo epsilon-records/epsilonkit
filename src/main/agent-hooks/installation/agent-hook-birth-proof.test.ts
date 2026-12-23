@@ -184,7 +184,10 @@ const localFootprint =
     readLocalAgentHookFootprint({ homeDir, env, platform: 'linux', timeoutMs })
 
 function prove({ saved, readFootprint, ...options }: ProveInput) {
-  const store = createAsyncTestStore(makeTempDir('epsilonkit-birth-prove-'), saved ? '{}' : undefined)
+  const store = createAsyncTestStore(
+    makeTempDir('epsilonkit-birth-prove-'),
+    saved ? '{}' : undefined
+  )
   let footprintReads = 0
   const proof = startProof(store, {
     waitMs: 50,

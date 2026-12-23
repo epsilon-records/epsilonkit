@@ -71,7 +71,10 @@ beforeEach(() => {
       : {
           html: `<p>panel ${entryVersion}</p>`,
           sessionToken: `session:${pluginKey}`,
-          guest: { partition: `persist:plugin-${pluginKey}`, url: `epsilonkit-plugin://${pluginKey}/` },
+          guest: {
+            partition: `persist:plugin-${pluginKey}`,
+            url: `epsilonkit-plugin://${pluginKey}/`
+          },
           ...(declarativePlugins.has(pluginKey) ? { ui: 'components' } : {})
         }
   )

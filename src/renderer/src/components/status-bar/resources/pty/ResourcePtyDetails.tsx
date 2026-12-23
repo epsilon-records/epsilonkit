@@ -85,7 +85,9 @@ export function ResourcePtyDetails({
             label={copyLabel}
             className="size-4 shrink-0 [&_svg]:size-3"
             onCopyError={() =>
-              toast.error(t('resourceManager.pty.copyFailed', 'Could not copy EpsilonKit session ID'))
+              toast.error(
+                t('resourceManager.pty.copyFailed', 'Could not copy EpsilonKit session ID')
+              )
             }
           />
         </dd>

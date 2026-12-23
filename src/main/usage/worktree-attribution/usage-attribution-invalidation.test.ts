@@ -80,7 +80,11 @@ describe('reattributeUsageSourcesForWorktrees', () => {
     const alias = [source('aliased', 'cwd:/private/tmp/epsilonkit-removed-wt/src')]
     const added = fingerprint([
       main,
-      { worktreeId: 'repo::/tmp/epsilonkit-removed-wt', path: '/tmp/epsilonkit-removed-wt', displayName: 'x' }
+      {
+        worktreeId: 'repo::/tmp/epsilonkit-removed-wt',
+        path: '/tmp/epsilonkit-removed-wt',
+        displayName: 'x'
+      }
     ])
     const retained = await reattributeUsageSourcesForWorktrees(alias, fingerprint([main]), added)
     if (process.platform === 'darwin') {

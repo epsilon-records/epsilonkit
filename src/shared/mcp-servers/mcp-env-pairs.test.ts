@@ -66,7 +66,9 @@ describe.skipIf(process.platform === 'win32')(
 
     it('starts nothing from a cut-off answer', async () => {
       const whole = encodeMcpEnvPairs({ DATABASE_URL: 'postgres://db' })
-      const { code, stdout } = await runWrapped(fakeEpsilonKit(whole.slice(0, whole.indexOf('EPSILONKIT'))))
+      const { code, stdout } = await runWrapped(
+        fakeEpsilonKit(whole.slice(0, whole.indexOf('EPSILONKIT')))
+      )
       expect(code).toBe(1)
       expect(stdout).toBe('')
     })

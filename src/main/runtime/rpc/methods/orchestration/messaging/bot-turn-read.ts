@@ -49,7 +49,9 @@ export async function readBotTurn(
     : null
   const workspaceId = conversation ? workspaceOfConversation(conversation) : null
   const host = await requireStructuredHost(runtime)
-  const root = isEpsilonKitSessionId(sessionId) ? canonicalEpsilonKitSessionId(sessionId) : sessionId
+  const root = isEpsilonKitSessionId(sessionId)
+    ? canonicalEpsilonKitSessionId(sessionId)
+    : sessionId
   const people = botTurnPeople(runtime, sessionId)
   let recorded = readBotConversationActsFor(runtime, root)
   if (!recorded) {

@@ -119,7 +119,9 @@ describe('guest grab overlay DOM navigation and additive multi-select', () => {
     })
     await vi.waitFor(() => {
       expect(
-        document.querySelector('#__epsilonkit-grab-host')?.getAttribute('data-epsilonkit-grab-awaiting')
+        document
+          .querySelector('#__epsilonkit-grab-host')
+          ?.getAttribute('data-epsilonkit-grab-awaiting')
       ).toBe('1')
     })
     window.dispatchEvent(
@@ -138,7 +140,9 @@ describe('guest grab overlay DOM navigation and additive multi-select', () => {
     })
     await vi.waitFor(() => {
       expect(
-        document.querySelector('#__epsilonkit-grab-host')?.getAttribute('data-epsilonkit-grab-awaiting')
+        document
+          .querySelector('#__epsilonkit-grab-host')
+          ?.getAttribute('data-epsilonkit-grab-awaiting')
       ).toBe('2')
     })
     window.dispatchEvent(

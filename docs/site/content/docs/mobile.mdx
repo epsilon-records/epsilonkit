@@ -182,11 +182,11 @@ The keyboard covers the page the way it does on a native screen, and the page re
 
 For EpsilonKit Relay and sign-in, allow outbound TCP port `443` from the desktop and phone to these hosts:
 
-| Host                                                                             | Purpose                                       | Protocol                          |
-| -------------------------------------------------------------------------------- | --------------------------------------------- | --------------------------------- |
-| `login.onepsilonkit.dev`                                                               | EpsilonKit sign-in and Relay credentials            | HTTPS                             |
-| `auth.onepsilonkit.dev`                                                                | Hosted sign-in pages                          | HTTPS                             |
-| `relay.onepsilonkit.dev`                                                               | Relay director, which assigns a regional cell | HTTPS and secure WebSockets (WSS) |
+| Host                                                                                               | Purpose                                       | Protocol                          |
+| -------------------------------------------------------------------------------------------------- | --------------------------------------------- | --------------------------------- |
+| `login.onepsilonkit.dev`                                                                           | EpsilonKit sign-in and Relay credentials      | HTTPS                             |
+| `auth.onepsilonkit.dev`                                                                            | Hosted sign-in pages                          | HTTPS                             |
+| `relay.onepsilonkit.dev`                                                                           | Relay director, which assigns a regional cell | HTTPS and secure WebSockets (WSS) |
 | `*.relay.onepsilonkit.dev`, including `c1.relay.onepsilonkit.dev` and `c27.relay.onepsilonkit.dev` | Regional Relay cells                          | HTTPS and secure WebSockets (WSS) |
 
 Allow WebSocket upgrades and long-lived connections to both `relay.onepsilonkit.dev` and the Relay cells. Cell assignments can change, so allow the cell hostname pattern as well as the director. Relay uses outbound connections; it does not need an inbound port or router port forwarding.

@@ -223,7 +223,7 @@ export function pluginCatalogReleaseEntry(
     commit: pinned.commit,
     contentHash: pinned.contentHash,
     execution: manifest.execution,
-    minimumEpsilonKit: manifest.engines.orca.replace(/^>=/, ''),
+    minimumEpsilonKit: manifest.engines.epsilonkit.replace(/^>=/, ''),
     name: manifest.name,
     contributes: pluginContributionSummary(manifest),
     ...(capabilities.length > 0 ? { capabilities } : {}),
@@ -255,7 +255,7 @@ export function pluginCatalogReleaseError(input: {
   if (manifest.execution !== release.execution) {
     return 'execution profile does not match the catalog release'
   }
-  if (manifest.engines.orca !== `>=${release.minimumEpsilonKit}`) {
+  if (manifest.engines.epsilonkit !== `>=${release.minimumEpsilonKit}`) {
     return 'EpsilonKit compatibility does not match the catalog release'
   }
   if (

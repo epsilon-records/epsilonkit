@@ -28,7 +28,10 @@ export function startEkidSchedulers(
 }
 
 /** A cleanup run mid-removal must finish before idle exit, like a pending automation run. */
-export function ekidSchedulersKeepHostBusy(runtime: EpsilonKitRuntimeService, store: Store): boolean {
+export function ekidSchedulersKeepHostBusy(
+  runtime: EpsilonKitRuntimeService,
+  store: Store
+): boolean {
   return (
     runtime.agentCliAutoUpdate().loaded?.installing() === true ||
     ekidAutomationsKeepHostBusy(store) ||

@@ -1,6 +1,9 @@
 // Settings › EpsilonKit Account with a server picked: the account that server runs as, and its sign-in.
 import { useTranslate } from '@/i18n/use-translate'
-import { useBotHostEpsilonKitAccount, useBotHostEpsilonKitAccountSettled } from '@/lib/bot-host-epsilonkit-account'
+import {
+  useBotHostEpsilonKitAccount,
+  useBotHostEpsilonKitAccountSettled
+} from '@/lib/bot-host-epsilonkit-account'
 import { useHostBots } from '@/lib/bot-catalog'
 import { useAppStoreEntry, useAppStoreKey } from '@/store/use-app-store-keys'
 import { BotHostSignInControl } from '../../../bots/BotConnectorsHostNotice'

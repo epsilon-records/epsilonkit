@@ -116,7 +116,11 @@ export function connectorAccountCloudCall(
   authConfig: EpsilonKitCloudAuthConfig,
   userDataPath: string
 ): <T>(
-  operation: (accessToken: string, apiBaseUrl: string, session: EpsilonKitCloudSession) => Promise<T>
+  operation: (
+    accessToken: string,
+    apiBaseUrl: string,
+    session: EpsilonKitCloudSession
+  ) => Promise<T>
 ) => Promise<{ status: 'ok'; value: T } | { status: 'reconnect-required' }> {
   return (operation) =>
     runWithFreshEpsilonKitCloudSession(

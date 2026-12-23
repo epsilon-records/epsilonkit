@@ -72,7 +72,9 @@ function worktree(
   sizeBytes: number,
   options: { isMainWorktree?: boolean; items?: boolean } = {}
 ): WorkspaceSpaceWorktree {
-  const path = options.isMainWorktree ? REPO_PATH : `/Users/dev/epsilonkit/workspaces/epsilonkit/${slug}`
+  const path = options.isMainWorktree
+    ? REPO_PATH
+    : `/Users/dev/epsilonkit/workspaces/epsilonkit/${slug}`
   return {
     worktreeId: `repo-epsilonkit::${path}`,
     repoId: 'repo-epsilonkit',

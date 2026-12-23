@@ -164,8 +164,10 @@ export const ghMutationsAndProjectsApi = {
     ): void => callback(payload)
     return subscribeToIpc('gh:workItemMutated', listener)
   },
-  checkEpsilonKitStarred: (): Promise<boolean | null> => ipcRenderer.invoke('gh:checkEpsilonKitStarred'),
-  starEpsilonKit: (source: AppStarSource): Promise<boolean> => ipcRenderer.invoke('gh:starEpsilonKit', source),
+  checkEpsilonKitStarred: (): Promise<boolean | null> =>
+    ipcRenderer.invoke('gh:checkEpsilonKitStarred'),
+  starEpsilonKit: (source: AppStarSource): Promise<boolean> =>
+    ipcRenderer.invoke('gh:starEpsilonKit', source),
   rateLimit: (args?: { force?: boolean }): Promise<GetRateLimitResult> =>
     ipcRenderer.invoke('gh:rateLimit', args),
   diagnoseAuth: (args?: { host?: string }): Promise<GhAuthDiagnostic> =>

@@ -223,7 +223,11 @@ it('rejects a directory .bak before modifying hooks.json and preserves raw non-U
   writeFileSync(dirTarget, '{ "epsilonkit":"keep" }\n')
   mkdirSync(`${dirTarget}.bak`)
   await expect(
-    writeHooksJsonAsync(dirTarget, { epsilonkit: 'new' }, { expectedRaw: '{ "epsilonkit":"keep" }\n' })
+    writeHooksJsonAsync(
+      dirTarget,
+      { epsilonkit: 'new' },
+      { expectedRaw: '{ "epsilonkit":"keep" }\n' }
+    )
   ).rejects.toMatchObject({ code: 'EISDIR' })
   expect(readFileSync(dirTarget, 'utf8')).toBe('{ "epsilonkit":"keep" }\n')
 
@@ -268,7 +272,11 @@ it('treats post-publish .bak rotation failure as non-fatal once hooks.json is li
   const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
   try {
     await expect(
-      writeHooksJsonAsync(target, { epsilonkit: 'new' }, { expectedRaw: '{ "epsilonkit":"old" }\n' })
+      writeHooksJsonAsync(
+        target,
+        { epsilonkit: 'new' },
+        { expectedRaw: '{ "epsilonkit":"old" }\n' }
+      )
     ).resolves.toBeUndefined()
     expect(JSON.parse(readFileSync(target, 'utf8'))).toEqual({ epsilonkit: 'new' })
     expect(readFileSync(backup, 'utf8')).toBe('{ "known":"good" }\n')

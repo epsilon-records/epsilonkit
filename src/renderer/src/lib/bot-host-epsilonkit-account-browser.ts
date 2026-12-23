@@ -34,8 +34,8 @@ export type OpenApprovalPageResult = { ok: true } | { ok: false; error: string |
 /** Only EpsilonKit Cloud's own page may open in this computer's default browser for a remote host. */
 export function validateBotHostApprovalUrl(
   url: string,
-  configuredSignInOrigin: string | null | undefined = useAppStore.getState().epsilonkitProfileAuthStatus
-    ?.signInOrigin
+  configuredSignInOrigin: string | null | undefined = useAppStore.getState()
+    .epsilonkitProfileAuthStatus?.signInOrigin
 ): OpenApprovalPageResult {
   if (!isEpsilonKitCloudSignInPage(url, configuredSignInOrigin)) {
     return {
@@ -56,7 +56,10 @@ async function loadConfiguredSignInOrigin(): Promise<string | undefined> {
   }
   const authStatus = await window.api?.epsilonkitProfiles?.authStatus?.().catch(() => null)
   if (authStatus) {
-    useAppStore.setState({ epsilonkitProfileAuthStatus: authStatus, epsilonkitProfileAuthStatusError: null })
+    useAppStore.setState({
+      epsilonkitProfileAuthStatus: authStatus,
+      epsilonkitProfileAuthStatusError: null
+    })
     return authStatus.signInOrigin
   }
   return undefined

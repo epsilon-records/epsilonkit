@@ -3,10 +3,7 @@ import { wslDistroHolderKey } from '../discovery/wsl-distro-holder-record'
 import type { WslEkidLaunch } from './wsl-ekid-launch-contract'
 import { confirmsRunning } from './wsl-ekid-liveness-evidence'
 import { errorMessage } from '../../../shared/errors/error-message'
-import {
-  wslConnectFailedStatus,
-  type WslEkidConnectionStatus
-} from './wsl-ekid-connection-status'
+import { wslConnectFailedStatus, type WslEkidConnectionStatus } from './wsl-ekid-connection-status'
 
 type WslEkidDeferredLaunch = Extract<WslEkidLaunch, { outcome: 'deferred' }>
 

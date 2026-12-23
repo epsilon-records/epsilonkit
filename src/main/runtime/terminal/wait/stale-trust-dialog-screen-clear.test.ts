@@ -37,7 +37,9 @@ const PASTE_ECHO =
 const TURN_START_ECHO = '\x1b[2J\x1b[H\x1b]0;Antigravity working\x07\x1b[?25lGenerating...\r\n'
 const HEADER_REDRAW = '\x1b[6A\t\t   Gemini 3.8 Flash (High)\x1b[K\r\n'
 
-function createAntigravityRuntime(onWrite?: (runtime: EpsilonKitRuntimeService, data: string) => void) {
+function createAntigravityRuntime(
+  onWrite?: (runtime: EpsilonKitRuntimeService, data: string) => void
+) {
   const runtime = new EpsilonKitRuntimeService()
   const writes: string[] = []
   runtime.setPtyController({

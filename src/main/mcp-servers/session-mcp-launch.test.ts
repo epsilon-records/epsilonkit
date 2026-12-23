@@ -103,7 +103,11 @@ describe('the MCP servers a chat launches with', () => {
       'notion',
       'sentry'
     ])
-    expect(await names('codex', 'repo-1::/work/epsilonkit')).toEqual(['postgres', 'notion', 'sentry'])
+    expect(await names('codex', 'repo-1::/work/epsilonkit')).toEqual([
+      'postgres',
+      'notion',
+      'sentry'
+    ])
     expect(await names('claude', 'repo-2::/work/docs')).toEqual(['linear', 'notion', 'sentry'])
     expect(await names('claude', 'folder:scratch')).toEqual(['linear', 'notion', 'sentry'])
 

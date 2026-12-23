@@ -13,8 +13,7 @@ type EkidWsPortOptions = {
 }
 
 /** First port past the desktop runtime's default and its whole fallback ladder. */
-export const MANAGED_EKID_PREFERRED_WS_PORT =
-  Math.max(...wsFallbackPortLadder(DEFAULT_WS_PORT)) + 1
+export const MANAGED_EKID_PREFERRED_WS_PORT = Math.max(...wsFallbackPortLadder(DEFAULT_WS_PORT)) + 1
 
 const isDesktopRuntimePort = (port: number): boolean =>
   port >= DEFAULT_WS_PORT && port < MANAGED_EKID_PREFERRED_WS_PORT
@@ -44,11 +43,7 @@ export function clearDesktopRuntimeFallbackPort(
   env: NodeJS.ProcessEnv = process.env
 ): void {
   const saved = readWsFallbackPort(userDataPath)
-  if (
-    env[EKID_MANAGED_ACTIVATION_ROOT_ENV] &&
-    saved !== undefined &&
-    isDesktopRuntimePort(saved)
-  ) {
+  if (env[EKID_MANAGED_ACTIVATION_ROOT_ENV] && saved !== undefined && isDesktopRuntimePort(saved)) {
     clearWsFallbackPort(userDataPath)
   }
 }

@@ -12,7 +12,10 @@ type Party = Pick<AgentMessageSender['party'], 'terminalHandle' | 'epsilonkitSes
 
 function sameParty(a: Party, b: Party): boolean {
   if (a.epsilonkitSessionId && b.epsilonkitSessionId) {
-    return canonicalEpsilonKitSessionId(a.epsilonkitSessionId) === canonicalEpsilonKitSessionId(b.epsilonkitSessionId)
+    return (
+      canonicalEpsilonKitSessionId(a.epsilonkitSessionId) ===
+      canonicalEpsilonKitSessionId(b.epsilonkitSessionId)
+    )
   }
   return Boolean(a.terminalHandle && a.terminalHandle === b.terminalHandle)
 }
@@ -80,7 +83,10 @@ function dispatchWorkerLineage(
   const creator = known && dispatch.run_id === runId ? dispatch : null
   return creator &&
     sameParty(
-      { terminalHandle: creator.creator_handle, epsilonkitSessionId: creator.creator_epsilonkit_session_id },
+      {
+        terminalHandle: creator.creator_handle,
+        epsilonkitSessionId: creator.creator_epsilonkit_session_id
+      },
       recipient
     )
     ? { relation: 'worker', workerDispatch: creator }
@@ -102,7 +108,8 @@ function remoteWorkerLineage(
       {
         terminalHandle: record.creator_handle,
         epsilonkitSessionId:
-          record.creator_epsilonkit_session_id && isEpsilonKitSessionId(record.creator_epsilonkit_session_id)
+          record.creator_epsilonkit_session_id &&
+          isEpsilonKitSessionId(record.creator_epsilonkit_session_id)
             ? record.creator_epsilonkit_session_id
             : null
       },
@@ -171,7 +178,9 @@ export function agentMessageLineage(args: RelationArgs): Lineage {
         ? [db.getDispatchContextById(id)]
         : db.getActiveDispatchMailboxOwners(
             party.terminalHandle ??
-              (party.epsilonkitSessionId ? `epsilonkit_session_id:${party.epsilonkitSessionId}` : '')
+              (party.epsilonkitSessionId
+                ? `epsilonkit_session_id:${party.epsilonkitSessionId}`
+                : '')
           )
       const matches = candidates.filter((row): row is DispatchContextRow =>
         Boolean(
@@ -180,7 +189,10 @@ export function agentMessageLineage(args: RelationArgs): Lineage {
           sendsAsDispatchWorker(
             db,
             row,
-            { terminalHandle: party.terminalHandle, epsilonkitSessionId: party.epsilonkitSessionId },
+            {
+              terminalHandle: party.terminalHandle,
+              epsilonkitSessionId: party.epsilonkitSessionId
+            },
             args.messageType
           )
         )

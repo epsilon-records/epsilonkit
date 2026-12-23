@@ -51,10 +51,7 @@ export const ekidNodeRuntimeExecutable = (target: string): string =>
     : EKID_NODE_RUNTIME_POSIX_EXECUTABLE
 
 /** Slot-relative path segments of the runtime a slot's marker names. */
-export const ekidNodeRuntimeRelativePath = (
-  target: string,
-  executableSha256: string
-): string[] => [
+export const ekidNodeRuntimeRelativePath = (target: string, executableSha256: string): string[] => [
   '..',
   EKID_RUNTIMES_DIRNAME,
   `${EKID_NODE_RUNTIME_DIR_PREFIX}${executableSha256}`,

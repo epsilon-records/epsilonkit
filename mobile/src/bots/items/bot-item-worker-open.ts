@@ -23,7 +23,11 @@ async function locateBotItemWorker(
       current,
       source: {
         kind: 'sender',
-        party: { address: `dispatch:${dispatchId}`, terminalHandle: null, epsilonkitSessionId: null },
+        party: {
+          address: `dispatch:${dispatchId}`,
+          terminalHandle: null,
+          epsilonkitSessionId: null
+        },
         messageIds: []
       }
     })

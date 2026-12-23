@@ -80,7 +80,9 @@ export type WorktreeCatalogWorkerResponse =
   | { type: 'listing:buildDetectedGitError'; reqId: number; message: string; code?: string }
 
 export const computeWorktreeListingMetaFlags = (meta: WorktreeMeta | undefined): number =>
-  !meta ? 0 : META_FLAG_EXISTS | (hasStrongEpsilonKitMetadata(meta) ? META_FLAG_STRONG_EPSILONKIT : 0)
+  !meta
+    ? 0
+    : META_FLAG_EXISTS | (hasStrongEpsilonKitMetadata(meta) ? META_FLAG_STRONG_EPSILONKIT : 0)
 
 export function setBoundedLruEntry<K, V>(map: Map<K, V>, key: K, value: V, limit: number): void {
   map.delete(key)

@@ -59,7 +59,11 @@ export async function readQuestionPartyFacts(
       const runs = ids.flatMap((id) =>
         isEpsilonKitSessionId(id)
           ? db
-              .runsBoundToCoordinator({ epsilonkitSessionId: id, paneKey: null, terminalHandle: null })
+              .runsBoundToCoordinator({
+                epsilonkitSessionId: id,
+                paneKey: null,
+                terminalHandle: null
+              })
               .map((run) => `run:${run.id}`)
           : []
       )

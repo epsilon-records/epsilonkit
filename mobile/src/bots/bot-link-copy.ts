@@ -23,7 +23,10 @@ export function botLinkUpdateNeededLine(
   intlLocale: string
 ): string {
   if (hostNames.length === 0) {
-    return t('bots.link.updateNeededUnnamed', 'Update EpsilonKit on your computer to open this link.')
+    return t(
+      'bots.link.updateNeededUnnamed',
+      'Update EpsilonKit on your computer to open this link.'
+    )
   }
   return t('bots.link.updateNeeded', 'Update EpsilonKit on {{names}} to open this link.', {
     names: joinHostNames(t, hostNames, intlLocale)

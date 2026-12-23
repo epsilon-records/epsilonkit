@@ -125,7 +125,9 @@ export function needsNewerEpsilonKit(
   minimumEpsilonKit: string | null | undefined,
   epsilonkitVersion: string | null
 ): string | null {
-  return minimumEpsilonKit && epsilonkitVersion && !satisfiesEpsilonKitEngineRange(epsilonkitVersion, `>=${minimumEpsilonKit}`)
+  return minimumEpsilonKit &&
+    epsilonkitVersion &&
+    !satisfiesEpsilonKitEngineRange(epsilonkitVersion, `>=${minimumEpsilonKit}`)
     ? minimumEpsilonKit
     : null
 }
@@ -187,7 +189,9 @@ export function pluginListEntryFromInstalled(
     types: listing?.release ? pluginCatalogReleaseTypes(listing.release) : (plugin.types ?? []),
     minimumEpsilonKit: listing?.release?.minimumEpsilonKit ?? null,
     updateVersion,
-    reinstallVersion: updateVersion ? null : reinstallCatalogVersion(plugin, listing, epsilonkitVersion),
+    reinstallVersion: updateVersion
+      ? null
+      : reinstallCatalogVersion(plugin, listing, epsilonkitVersion),
     catalogIds,
     updatable: plugin.source?.kind === 'marketplace' && listing !== null,
     autoUpdate: entryAutoUpdate(plugin, updateVersion, autoUpdates),

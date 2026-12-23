@@ -60,7 +60,11 @@ const args = (home: AgentSessionAccountHome) =>
 
 it.each([
   ['a Google account', { method: 'oauth-personal' }, 'own'],
-  ['Gemini Enterprise', { method: 'oauth-business', gcpProject: 'p', gcpLocation: 'l' }, 'epsilonkit'],
+  [
+    'Gemini Enterprise',
+    { method: 'oauth-business', gcpProject: 'p', gcpLocation: 'l' },
+    'epsilonkit'
+  ],
   ['a Gemini API key', { method: 'gemini-api-key' }, 'epsilonkit'],
   ['gcloud', { method: 'agent-platform', gcpProject: 'p' }, 'epsilonkit']
 ])('runs new %s chats on agy, in the home the method alone picks', async (_case, auth, where) => {
@@ -110,7 +114,12 @@ it("refuses a key chat with no key, and doesn't list for it", async () => {
     message: expect.stringContaining('No Gemini API key is saved')
   })
   await expect(
-    antigravityAgyEpsilonKitAccount.prepare!(env, { method: 'gemini-api-key' }, undefined, 'listing')
+    antigravityAgyEpsilonKitAccount.prepare!(
+      env,
+      { method: 'gemini-api-key' },
+      undefined,
+      'listing'
+    )
   ).rejects.toBeInstanceOf(AcpListingRefused)
   expect(existsSync(join(home, 'antigravity-acp', 'settings.json'))).toBe(false)
 })

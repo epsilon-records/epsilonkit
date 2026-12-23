@@ -105,9 +105,13 @@ describe('cross-machine peer replies for bot group members', () => {
     )
     const groupAddress = `epsilonkit_session_id:${groupSessionId}`
     const sender = botChat('Scout', groupSessionId)
-    receiveBotHomeMail(b.runtime, botChat('Docs', CHAT_ON_B.slice('epsilonkit_session_id:'.length)), {
-      others: [sender.record]
-    })
+    receiveBotHomeMail(
+      b.runtime,
+      botChat('Docs', CHAT_ON_B.slice('epsilonkit_session_id:'.length)),
+      {
+        others: [sender.record]
+      }
+    )
     vi.spyOn(a.runtime.bots, 'list').mockReturnValue([sender.bot])
     vi.spyOn(a.runtime, 'ensureStructuredAgentSessionHost').mockResolvedValue(undefined)
     vi.spyOn(a.runtime, 'notifyMessageArrived').mockImplementation(() => {})

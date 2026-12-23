@@ -18,10 +18,7 @@ import {
   readEkidReadinessCommand,
   type EkidReadinessParse
 } from './ekid-remote-launch'
-import {
-  ekidWindowsSlotOpCommand,
-  readEkidWindowsEncodedAnswer
-} from './ekid-remote-windows-node'
+import { ekidWindowsSlotOpCommand, readEkidWindowsEncodedAnswer } from './ekid-remote-windows-node'
 import { EKID_WINDOWS_READINESS_MARKER } from '../host-state/ekid-windows-host-script'
 
 // Stay below the 30-second exec timeout so waits can answer before channel expiry.

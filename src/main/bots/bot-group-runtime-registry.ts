@@ -92,7 +92,9 @@ export function retireOrphanRoomMail(runtime: EpsilonKitRuntimeService, db: Orch
 }
 
 /** Startup tolerates unavailable storage and retires orphan mail even without rooms to load. */
-export function loadStoredBotGroups(runtime: EpsilonKitRuntimeService): Promise<BotGroupRuntime | null> {
+export function loadStoredBotGroups(
+  runtime: EpsilonKitRuntimeService
+): Promise<BotGroupRuntime | null> {
   return discoverStoredBotGroups(runtime, true).catch((error: unknown) => {
     console.warn('[bot-groups] could not discover stored rooms', error)
     return null

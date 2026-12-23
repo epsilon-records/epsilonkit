@@ -34,7 +34,9 @@ const limitedBackgroundRunsByRuntime = new WeakMap<
   Map<string, Map<string, number>>
 >()
 
-function getTrackedLimitedRuns(runtime: EpsilonKitRuntimeService): Map<string, Map<string, number>> {
+function getTrackedLimitedRuns(
+  runtime: EpsilonKitRuntimeService
+): Map<string, Map<string, number>> {
   let byAutomation = limitedBackgroundRunsByRuntime.get(runtime)
   if (!byAutomation) {
     byAutomation = new Map()

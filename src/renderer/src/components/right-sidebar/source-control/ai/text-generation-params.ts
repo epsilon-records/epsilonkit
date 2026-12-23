@@ -37,7 +37,8 @@ export function buildCommitMessageGenerationParams(args: {
   }
   const sameResolvedAgent = args.baseParams?.agentId === args.agentId
   const baseModel = sameResolvedAgent ? args.baseParams?.model : undefined
-  const usesEpsilonKitDefaultModel = !baseModel || args.baseParams?.usesEpsilonKitDefaultModel === true
+  const usesEpsilonKitDefaultModel =
+    !baseModel || args.baseParams?.usesEpsilonKitDefaultModel === true
   const modelId = baseModel || capability.defaultModelId
   const model = capability.models.find((candidate) => candidate.id === modelId)
   const thinkingLevel =

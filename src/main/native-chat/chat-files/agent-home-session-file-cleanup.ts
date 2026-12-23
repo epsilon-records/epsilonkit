@@ -17,7 +17,10 @@ import { isDefinitiveAbsence } from '../../../shared/errors/definitive-filesyste
 import { LOCAL_EXECUTION_HOST_ID } from '../../../shared/execution-host/execution-host'
 import { antigravityEpsilonKitHomeFolder } from '../../antigravity/antigravity-agy-epsilonkit-home'
 import { inSessionFileTurn } from '../../hermes/hermes-session-file-queue'
-import { isRemovableEpsilonKitSessionFile, normalizeHomePath } from './agent-home-session-file-ownership'
+import {
+  isRemovableEpsilonKitSessionFile,
+  normalizeHomePath
+} from './agent-home-session-file-ownership'
 import type {
   ChatFileCleanupCandidate,
   ChatFileCleanupEntry,
@@ -150,7 +153,13 @@ export function createAgentHomeSessionFileEntry(
   const platform = deps.platform ?? process.platform
   const now = deps.now ?? Date.now
   const checkRemovable = (filePath: string, atMs: number) =>
-    isRemovableEpsilonKitSessionFile(filePath, deps.stateDirectory, platform, deps.isTokenLive, atMs)
+    isRemovableEpsilonKitSessionFile(
+      filePath,
+      deps.stateDirectory,
+      platform,
+      deps.isTokenLive,
+      atMs
+    )
   const limitReached = (candidates: readonly ChatFileCleanupCandidate[], inspected: number) =>
     candidates.length >= MAX_CANDIDATES_PER_SWEEP || inspected >= MAX_FILES_INSPECTED_PER_SWEEP
 

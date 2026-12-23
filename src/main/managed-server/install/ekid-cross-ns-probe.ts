@@ -94,8 +94,7 @@ export function posixCrossNamespaceDeadProbeCommand(
   const readinessPath = options.useReadinessVar ? `"$${options.useReadinessVar}"` : '""'
   const nodeProbe = quotePosixShell(CROSS_NS_NODE_SOCKET_PROBE)
   const selectRt =
-    options.useSlotRuntimeFn ??
-    selectEkidSlotRuntimeCommand(host, remoteInstallDir, legacyNodePath)
+    options.useSlotRuntimeFn ?? selectEkidSlotRuntimeCommand(host, remoteInstallDir, legacyNodePath)
   const slotProbe =
     `{ unset BUN_OPTIONS BUN_BE_BUN; ${selectRt} && ` +
     'if [ -f "$(dirname "$ekid_runtime")/.aot" ] && [ "$(cat "$(dirname "$ekid_runtime")/.aot" 2>/dev/null)" = "1" ]; then ' +

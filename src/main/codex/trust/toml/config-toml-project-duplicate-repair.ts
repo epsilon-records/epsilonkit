@@ -145,7 +145,10 @@ function isEpsilonKitWrittenTable(lines: string[], table: TomlTable): boolean {
 }
 
 // Older EpsilonKit inserted a bare line under the header when it missed a quoted key.
-function findEpsilonKitInsertedTrustLine(lines: string[], table: TomlTable): number | 'unsafe' | null {
+function findEpsilonKitInsertedTrustLine(
+  lines: string[],
+  table: TomlTable
+): number | 'unsafe' | null {
   const body = lines.slice(table.headerLine + 1, table.endLine).join('\n')
   const entries = findProjectTrustLevelEntries(body)
   if (entries.length < 2) {

@@ -11,12 +11,12 @@ This page is the map. Deep dives live on the linked pages.
 
 ## At a glance
 
-| Mode                                     | Where files and agents live                    | Who owns the machine              | Best for                                      |
-| ---------------------------------------- | ---------------------------------------------- | --------------------------------- | --------------------------------------------- |
-| **Local**                                | Your desktop                                   | You                               | Day-to-day coding, fast iteration             |
-| **SSH target**                           | A remote host you connect to over SSH          | You (or your team)                | Dev boxes, GPU hosts, always-on VPS           |
-| **Remote EpsilonKit Server**                   | A machine running EpsilonKit desktop or `eki serve` | You (or your team)                | Persistent shared runtime, mobile, automation |
-| **Cloud VM / per-workspace environment** | A disposable VM/sandbox per workspace          | Your cloud account (BYO provider) | Isolated, ephemeral agent compute             |
+| Mode                                     | Where files and agents live                         | Who owns the machine              | Best for                                      |
+| ---------------------------------------- | --------------------------------------------------- | --------------------------------- | --------------------------------------------- |
+| **Local**                                | Your desktop                                        | You                               | Day-to-day coding, fast iteration             |
+| **SSH target**                           | A remote host you connect to over SSH               | You (or your team)                | Dev boxes, GPU hosts, always-on VPS           |
+| **Remote EpsilonKit Server**             | A machine running EpsilonKit desktop or `eki serve` | You (or your team)                | Persistent shared runtime, mobile, automation |
+| **Cloud VM / per-workspace environment** | A disposable VM/sandbox per workspace               | Your cloud account (BYO provider) | Isolated, ephemeral agent compute             |
 
 EpsilonKit does **not** sell managed VPS hosting. Remote modes always use machines and cloud accounts you control.
 
@@ -73,13 +73,13 @@ Full detail: [Remote EpsilonKit Servers](/docs/remote-servers).
 
 ### SSH vs Remote EpsilonKit Server
 
-|               | SSH worktrees                                      | Remote EpsilonKit Server                                             |
+|               | SSH worktrees                                      | Remote EpsilonKit Server                                       |
 | ------------- | -------------------------------------------------- | -------------------------------------------------------------- |
-| Runtime owner | Laptop EpsilonKit                                        | Remote machine (EpsilonKit desktop or `eki serve`)                  |
+| Runtime owner | Laptop EpsilonKit                                  | Remote machine (EpsilonKit desktop or `eki serve`)             |
 | Disconnect    | Agents keep running on the host; laptop reattaches | Full session state lives on the server                         |
 | Multi-client  | One laptop drives the host                         | Laptop, web, mobile, and automation can share the same runtime |
-| Typical setup | Import SSH config, pick **Run on**                 | Share the server app or run `eki serve`, then pair with a URL |
-| Other machine | An SSH server and a login EpsilonKit can use             | EpsilonKit running there; no SSH server or extra user                |
+| Typical setup | Import SSH config, pick **Run on**                 | Share the server app or run `eki serve`, then pair with a URL  |
+| Other machine | An SSH server and a login EpsilonKit can use       | EpsilonKit running there; no SSH server or extra user          |
 
 ## 4. Cloud VMs (per-workspace environments)
 
@@ -114,9 +114,9 @@ The sidebar shows recipe-backed VM lifecycle states, including setup and resume 
 Recipes only show up for workspace create once the `environmentRecipes` entry is on the project's **primary** checkout of `epsilonkit.yaml` (not only a feature branch). Doctor and live provision can still run from any branch while you iterate on scripts.
 
 <Callout title="BYO cloud — not an EpsilonKit VPS">
-  Cloud VMs do not give you an EpsilonKit-hosted VPS. You bring the provider (and pay that provider). EpsilonKit
-  runs your create/suspend/resume/destroy scripts and connects over the pairing URL or SSH details
-  they print.
+  Cloud VMs do not give you an EpsilonKit-hosted VPS. You bring the provider (and pay that
+  provider). EpsilonKit runs your create/suspend/resume/destroy scripts and connects over the
+  pairing URL or SSH details they print.
 </Callout>
 
 ## How to choose

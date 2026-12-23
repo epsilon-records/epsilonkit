@@ -46,10 +46,16 @@ export function mcpServerStatusLine(
 ): string {
   // The chat keeps its launch copy of a server EpsilonKit changed until the next message restarts it.
   if (server.epsilonkitChange === 'removed') {
-    return t('components.native-chat.mcp.status.epsilonkitRemoved', 'Removed: restarts on next message')
+    return t(
+      'components.native-chat.mcp.status.epsilonkitRemoved',
+      'Removed: restarts on next message'
+    )
   }
   if (server.epsilonkitChange === 'changed' && server.status !== 'connected') {
-    return t('components.native-chat.mcp.status.epsilonkitChanged', 'Changed: restarts on next message')
+    return t(
+      'components.native-chat.mcp.status.epsilonkitChanged',
+      'Changed: restarts on next message'
+    )
   }
   switch (server.status) {
     case 'connected':
@@ -62,7 +68,7 @@ export function mcpServerStatusLine(
     case 'pending':
       return t('components.native-chat.mcp.status.pending', 'Connecting…')
     case 'needs-auth':
-      return server.canSignIn || server.orca?.signsIn
+      return server.canSignIn || server.epsilonkit?.signsIn
         ? t('components.native-chat.mcp.status.needsAuth', 'Needs sign-in')
         : t(
             'components.native-chat.mcp.status.needsAuthAfterSend',
@@ -70,10 +76,10 @@ export function mcpServerStatusLine(
           )
     case 'failed':
       // EpsilonKit's own check found it before the agent started, in the words its settings use.
-      if (server.orca && !server.error) {
-        return server.orca.url !== null
+      if (server.epsilonkit && !server.error) {
+        return server.epsilonkit.url !== null
           ? t('settings.mcpServers.status.unreachable', 'Can’t reach {{host}}', {
-              host: urlHost(server.orca.url)
+              host: urlHost(server.epsilonkit.url)
             })
           : hostName
             ? t('settings.mcpServers.status.commandFailed', 'Command not found on {{host}}', {

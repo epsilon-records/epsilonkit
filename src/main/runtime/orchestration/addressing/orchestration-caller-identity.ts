@@ -94,7 +94,9 @@ export function mailboxAddressOf(
   if (party.terminalHandle !== null) {
     return party.terminalHandle
   }
-  return party.epsilonkitSessionId === null ? null : formatEpsilonKitSessionAddress(party.epsilonkitSessionId)
+  return party.epsilonkitSessionId === null
+    ? null
+    : formatEpsilonKitSessionAddress(party.epsilonkitSessionId)
 }
 
 /** Who a Run's binding names now; an EpsilonKit session id an older binding left behind is not part of it. */

@@ -58,7 +58,12 @@ describe('tab-title-resolution', () => {
         folder: '/Users/dev/code/epsilonkit',
         expected: 'epsilonkit'
       },
-      { title: '', defaultTitle: 'Terminal 2', folder: '/Users/dev/code/epsilonkit', expected: 'epsilonkit' }
+      {
+        title: '',
+        defaultTitle: 'Terminal 2',
+        folder: '/Users/dev/code/epsilonkit',
+        expected: 'epsilonkit'
+      }
     ]
 
     for (const c of cases) {

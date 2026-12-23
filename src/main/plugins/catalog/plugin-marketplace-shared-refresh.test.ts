@@ -199,7 +199,10 @@ describe('refreshInstalledPluginCatalog', () => {
       { offered: { version: '1.1.0', minimumEpsilonKit: '9.0.0' } }
     ],
     ['an older cached release', { offered: { version: '0.9.0', minimumEpsilonKit: '1.0.0' } }],
-    ['a non-semver cached release', { offered: { version: 'nightly', minimumEpsilonKit: '1.0.0' } }],
+    [
+      'a non-semver cached release',
+      { offered: { version: 'nightly', minimumEpsilonKit: '1.0.0' } }
+    ],
     ['no cached catalog', { cached: false }]
   ])('waits on the catalog refresh with %s', async (_name, options) => {
     const { services, findPlugin, refreshSourceShared, settle } = setup(options)

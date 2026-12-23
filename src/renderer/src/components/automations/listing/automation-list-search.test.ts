@@ -31,7 +31,9 @@ describe('matchAutomationListSearchRowKeys', () => {
   })
 
   it('finds a workspace name stored decomposed (NFD) from a composed query', () => {
-    expect(matches('/Users/me/epsilonkit', `${NFC_NAME}-workspace`, `${NFD_NAME}-workspace`)).toBe(true)
+    expect(matches('/Users/me/epsilonkit', `${NFC_NAME}-workspace`, `${NFD_NAME}-workspace`)).toBe(
+      true
+    )
   })
 
   it('still finds a decomposed name from its ASCII base letters', () => {

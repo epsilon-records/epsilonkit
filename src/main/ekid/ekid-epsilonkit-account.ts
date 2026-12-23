@@ -2,7 +2,10 @@ import { getAppEnvironment } from '../../shared/app-lifecycle/app-environment'
 import { botAccountSwitchBlocker } from '../bots/bot-account-switch-blocker'
 import { EpsilonKitAccountService } from '../epsilonkit-profiles/epsilonkit-account-service'
 import { flushUnsavedCloudSessions } from '../epsilonkit-profiles/cloud-session/profile-cloud-session-owner'
-import { installEpsilonKitServerSignIn, EpsilonKitServerSignIn } from '../epsilonkit-profiles/epsilonkit-server-sign-in'
+import {
+  installEpsilonKitServerSignIn,
+  EpsilonKitServerSignIn
+} from '../epsilonkit-profiles/epsilonkit-server-sign-in'
 import { GoogleConnect, installGoogleConnect } from '../google/google-connect'
 import type { BotController } from '../bots/bot-controller'
 import type { ConnectorCloud } from '../connector-cloud/connector-cloud'

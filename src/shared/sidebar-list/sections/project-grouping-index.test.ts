@@ -32,7 +32,10 @@ function setup(
 
 const cloneA = setup('clone-a', '/Users/me/a/epsilonkit')
 const cloneB = setup('clone-b', '/Users/me/b/epsilonkit')
-const devbox = setup('devbox', '/home/me/epsilonkit', { hostId: 'ssh:devbox', connectionId: 'devbox' })
+const devbox = setup('devbox', '/home/me/epsilonkit', {
+  hostId: 'ssh:devbox',
+  connectionId: 'devbox'
+})
 const folder = setup('notes', '/Users/me/notes', { projectId: FOLDER_PROJECT, kind: 'folder' })
 
 function groupKeys(
@@ -91,7 +94,9 @@ describe('project grouping resolver', () => {
       notes: `project:${FOLDER_PROJECT}`
     })
     // With no mode, an override moves only its own checkout.
-    expect(groupKeys(all, { overrides: { 'local\0/Users/me/a/epsilonkit': 'repository' } })).toEqual({
+    expect(
+      groupKeys(all, { overrides: { 'local\0/Users/me/a/epsilonkit': 'repository' } })
+    ).toEqual({
       'clone-a': `project:${PROJECT}`,
       'clone-b': `project:${PROJECT}::setup:clone-b`,
       devbox: `project:${PROJECT}`,
@@ -140,7 +145,9 @@ describe('project grouping resolver', () => {
   it('keys checkouts by host and path, keeping Windows and WSL apart', () => {
     expect(getProjectCheckoutKey(cloneA)).toBe('local\0/Users/me/a/epsilonkit')
     expect(getProjectCheckoutKey(devbox)).toBe('ssh:devbox\0/home/me/epsilonkit')
-    expect(getProjectCheckoutKey(setup('win', 'C:\\Code\\EpsilonKit'))).toBe('local\0c:/code/epsilonkit')
+    expect(getProjectCheckoutKey(setup('win', 'C:\\Code\\EpsilonKit'))).toBe(
+      'local\0c:/code/epsilonkit'
+    )
     expect(getProjectCheckoutKey(setup('wsl', '\\\\wsl$\\Ubuntu\\Code\\EpsilonKit'))).toBe(
       'local\0//wsl/ubuntu/Code/EpsilonKit'
     )

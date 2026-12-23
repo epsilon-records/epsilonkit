@@ -56,7 +56,10 @@ describe('BrowserPasswordStore', () => {
     expect(onDisk).not.toContain('alice')
     expect(onDisk).not.toContain('example.com')
     expect(onDisk).not.toContain('hunter2')
-    expect(JSON.parse(onDisk)).toMatchObject({ version: 1, format: 'epsilonkit-browser-passwords-v1' })
+    expect(JSON.parse(onDisk)).toMatchObject({
+      version: 1,
+      format: 'epsilonkit-browser-passwords-v1'
+    })
 
     const reopened = newStore()
     const list = reopened.list()

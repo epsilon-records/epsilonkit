@@ -115,7 +115,10 @@ export function getRuntimeServerProblemLine(
     !isOldEkidManualUpdate(remoteUpdate)
   ) {
     return {
-      text: t('auto.components.settings.serverList.manualUpdate', 'Update EpsilonKit on the server host'),
+      text: t(
+        'auto.components.settings.serverList.manualUpdate',
+        'Update EpsilonKit on the server host'
+      ),
       destructive: false
     }
   }

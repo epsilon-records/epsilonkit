@@ -26,8 +26,9 @@ afterEach(async () => {
 
 describe('in-process session search writer and service invariants', () => {
   it('indexes directly in-process, tracks O(1) message counts, and avoids resurrecting fenced writes as failed', async () => {
-    const harness: SessionSearchIndexerHarness =
-      await openSessionSearchIndexerHarness('epsilonkit-direct-search')
+    const harness: SessionSearchIndexerHarness = await openSessionSearchIndexerHarness(
+      'epsilonkit-direct-search'
+    )
     cleanups.push(() => harness.cleanup())
 
     const transcriptPath = join(harness.claudeProjectDir, 'direct-session.jsonl')
@@ -231,8 +232,9 @@ describe('in-process session search writer and service invariants', () => {
   })
 
   it('commits oversized anonymous reads in deferred slices without duplicating rows under concurrent staging pressure', async () => {
-    const harness: SessionSearchIndexerHarness =
-      await openSessionSearchIndexerHarness('epsilonkit-deferred-commit')
+    const harness: SessionSearchIndexerHarness = await openSessionSearchIndexerHarness(
+      'epsilonkit-deferred-commit'
+    )
     cleanups.push(() => harness.cleanup())
 
     const store = new SessionSearchDirectStore(harness.databasePath, (error) => {

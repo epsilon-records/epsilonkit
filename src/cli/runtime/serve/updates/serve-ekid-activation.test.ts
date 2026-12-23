@@ -51,7 +51,9 @@ describe('standalone server tarball manifest', () => {
       ekidVersion: '0.1.0+abcdef123456',
       target: 'linux-arm64-glibc'
     })
-    expect(parseEkidServerTarballManifest('epsilonkit 1.4.300\nekid 0.1.0+abcdef123456\n')).toBeNull()
+    expect(
+      parseEkidServerTarballManifest('epsilonkit 1.4.300\nekid 0.1.0+abcdef123456\n')
+    ).toBeNull()
     expect(
       parseEkidServerTarballManifest(
         'epsilonkit 1.4.300\nepsilonkit 1.4.200\nekid 0.1.0+abcdef123456\nnode 22.14.0\ntarget linux-x64-glibc\n'

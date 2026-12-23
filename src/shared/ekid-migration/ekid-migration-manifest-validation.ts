@@ -73,9 +73,7 @@ export function parseEkidMigrationManifest(value: unknown): EkidMigrationManifes
   return manifest
 }
 
-export function normalizeEkidMigrationImportReceipts(
-  value: unknown
-): EkidMigrationImportReceipt[] {
+export function normalizeEkidMigrationImportReceipts(value: unknown): EkidMigrationImportReceipt[] {
   if (!Array.isArray(value)) {
     return []
   }

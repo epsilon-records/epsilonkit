@@ -1,4 +1,7 @@
-import type { EpsilonKitDefaultTabTemplate, EpsilonKitProjectCommand } from './epsilonkit-yaml-hook-types'
+import type {
+  EpsilonKitDefaultTabTemplate,
+  EpsilonKitProjectCommand
+} from './epsilonkit-yaml-hook-types'
 import type { ProjectSecretDeclaration, ProjectSecretStage } from '../project/project-config-types'
 import {
   isEpsilonKitYamlFieldWithinLimit,

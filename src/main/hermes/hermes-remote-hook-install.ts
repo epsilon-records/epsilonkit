@@ -6,7 +6,10 @@ import {
   readTextFileRemote,
   writeTextFileRemoteAtomic
 } from '../agent-hooks/installation/remote/hook-text-files-remote'
-import { installEpsilonKitStatusContent, refreshProfileEpsilonKitStatusContent } from './hermes-config-yaml'
+import {
+  installEpsilonKitStatusContent,
+  refreshProfileEpsilonKitStatusContent
+} from './hermes-config-yaml'
 import { UNMANAGED_HERMES_PLUGIN_DETAIL } from './hermes-home-filesystem'
 import { hermesActiveProfileName } from '../../shared/hermes/hermes-active-profile-home'
 import {
@@ -119,7 +122,8 @@ async function installRemoteManagedProfiles(sftp: SFTPWrapper, hermesHome: strin
         continue
       }
       const configPath = `${home}/config.yaml`
-      const update = (content: string | null) => refreshProfileEpsilonKitStatusContent(content, active)
+      const update = (content: string | null) =>
+        refreshProfileEpsilonKitStatusContent(content, active)
       const existing = await readTextFileRemote(sftp, configPath)
       const next = update(existing)
       if (next.content !== null) {

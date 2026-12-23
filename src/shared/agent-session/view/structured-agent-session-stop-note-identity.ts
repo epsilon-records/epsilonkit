@@ -10,5 +10,7 @@ export function structuredAgentSessionStopNoteIdentity(stopKey: string): AgentJo
 
 export function isStructuredAgentSessionStopNote(itemId: string): boolean {
   const identity = parseAgentJournalItemKey(itemId)
-  return identity?.provider === 'epsilonkit' && identity.clientMessageId.startsWith(STOP_NOTE_PREFIX)
+  return (
+    identity?.provider === 'epsilonkit' && identity.clientMessageId.startsWith(STOP_NOTE_PREFIX)
+  )
 }

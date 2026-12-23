@@ -84,9 +84,9 @@ describe('the allowlist narrowed to one session', () => {
   })
 
   it('refuses a workspace key on a route that names no workspace', () => {
-    expect(isPageStorageKeyForRoute('epsilonkit:nativeChatTabs:host-1:wt-1', 'host-1', HOST_ROUTE)).toBe(
-      false
-    )
+    expect(
+      isPageStorageKeyForRoute('epsilonkit:nativeChatTabs:host-1:wt-1', 'host-1', HOST_ROUTE)
+    ).toBe(false)
   })
 })
 
@@ -137,9 +137,13 @@ it('refreshes both agent preferences in a mounted session page', async () => {
 describe('persisted browser view mode storage key', () => {
   it('allows session pages to read/write epsilonkit:browserViewModes only when negotiated', () => {
     expect(isPageStorageKey('epsilonkit:browserViewModes')).toBe(true)
-    expect(isPageStorageKeyForRoute('epsilonkit:browserViewModes', 'host-1', SESSION_ROUTE)).toBe(true)
+    expect(isPageStorageKeyForRoute('epsilonkit:browserViewModes', 'host-1', SESSION_ROUTE)).toBe(
+      true
+    )
     expect(pageReadsStorageKey('epsilonkit:browserViewModes', null)).toBe(false)
-    expect(pageReadsStorageKey('epsilonkit:browserViewModes', ['epsilonkit:browserViewModes'])).toBe(true)
+    expect(
+      pageReadsStorageKey('epsilonkit:browserViewModes', ['epsilonkit:browserViewModes'])
+    ).toBe(true)
   })
 
   it('refreshes epsilonkit:browserViewModes across two mounted WebViews with separate caches so saving in A preserves B', async () => {
@@ -187,12 +191,16 @@ describe('persisted browser view mode storage key', () => {
         return true
       }
       pageStorage.publishPageStorage(initStorage, writeNative, 'host-1', pathname)
-      viewMode.adoptShellBrowserViewModesSnapshot(initStorage['epsilonkit:browserViewModes'] ?? null)
+      viewMode.adoptShellBrowserViewModesSnapshot(
+        initStorage['epsilonkit:browserViewModes'] ?? null
+      )
       session.onStorageUpdate(() => {
         const cur = session.current()
         if (cur) {
           pageStorage.refreshPageTerminalSettings(cur.storage, cur.storageOversize)
-          viewMode.adoptShellBrowserViewModesSnapshot(cur.storage['epsilonkit:browserViewModes'] ?? null)
+          viewMode.adoptShellBrowserViewModesSnapshot(
+            cur.storage['epsilonkit:browserViewModes'] ?? null
+          )
         }
       })
       return { pageStorage: pageStorage.default, save: viewMode.saveMobileBrowserViewMode, session }

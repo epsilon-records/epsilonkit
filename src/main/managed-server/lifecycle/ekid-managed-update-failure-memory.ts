@@ -16,9 +16,7 @@ export function recordEkidUpdateFailedThisLaunch(
   failedThisLaunch.set(key(host), failure)
 }
 
-export function ekidUpdateFailureThisLaunch(
-  host: EkidUpdateFailureHost
-): EkidUpdateFailure | null {
+export function ekidUpdateFailureThisLaunch(host: EkidUpdateFailureHost): EkidUpdateFailure | null {
   return failedThisLaunch.get(key(host)) ?? null
 }
 

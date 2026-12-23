@@ -35,13 +35,20 @@ const COPY: Record<AiVaultScanIssueCode, (values: Values) => string | null> = {
           detail
         }),
   epsilonkitJournalScannerUnavailable: () =>
-    translate('aiVault.scanIssues.epsilonkitJournalScannerUnavailable', EN.epsilonkitJournalScannerUnavailable),
+    translate(
+      'aiVault.scanIssues.epsilonkitJournalScannerUnavailable',
+      EN.epsilonkitJournalScannerUnavailable
+    ),
   epsilonkitJournalScanIncomplete: ({ detail }) =>
     detail === null
       ? null
-      : translate('aiVault.scanIssues.epsilonkitJournalScanIncomplete', EN.epsilonkitJournalScanIncomplete, {
-          detail
-        }),
+      : translate(
+          'aiVault.scanIssues.epsilonkitJournalScanIncomplete',
+          EN.epsilonkitJournalScanIncomplete,
+          {
+            detail
+          }
+        ),
   openCodeWslReaderPreparing: () =>
     translate('aiVault.scanIssues.openCodeWslReaderPreparing', EN.openCodeWslReaderPreparing),
   openCodeWslReaderNotPrepared: () =>

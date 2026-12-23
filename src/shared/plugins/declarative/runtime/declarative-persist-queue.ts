@@ -1,4 +1,8 @@
-import { persistedEntry, type EpsilonKitAtom, type EpsilonKitPersistedEntry } from './declarative-atoms'
+import {
+  persistedEntry,
+  type EpsilonKitAtom,
+  type EpsilonKitPersistedEntry
+} from './declarative-atoms'
 import { assertPlainJson } from './declarative-evaluate'
 
 const PERSIST_DEBOUNCE_MS = 400

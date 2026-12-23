@@ -70,10 +70,7 @@ function snapshotPaths(host: RemoteHostPlatform, remoteHome: string, userDataDir
   }
 }
 
-export function wslEkidConnectStateCommand(
-  host: RemoteHostPlatform,
-  paths: SnapshotPaths
-): string {
+export function wslEkidConnectStateCommand(host: RemoteHostPlatform, paths: SnapshotPaths): string {
   // PRESENT only when the whole file was read; a failed or oversized read is UNREADABLE.
   // `$(cat)` drops trailing newlines, so raws are not byte-exact; every consumer parses JSON.
   const read = (path: string): string => {

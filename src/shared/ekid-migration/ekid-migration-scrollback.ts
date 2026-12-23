@@ -176,10 +176,7 @@ function parseSnapshot(value: unknown): EkidMigrationTerminalScrollbackSnapshot 
   const record = requiredRecord(value, 'ekid_migration_dormant_scrollback_snapshot_invalid')
   const ref = requiredString(record.ref, 'ekid_migration_dormant_scrollback_ref_invalid')
   const sha256 = requiredString(record.sha256, 'ekid_migration_dormant_scrollback_digest_invalid')
-  if (
-    !SnapshotRef.safeParse(ref).success ||
-    !EkidMigrationDigestSchema.safeParse(sha256).success
-  ) {
+  if (!SnapshotRef.safeParse(ref).success || !EkidMigrationDigestSchema.safeParse(sha256).success) {
     throw new Error('ekid_migration_dormant_scrollback_identity_invalid')
   }
   if (

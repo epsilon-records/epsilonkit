@@ -64,7 +64,11 @@ it.each([
 ])('syncs upstream %s through its SSH Host alias', async (upstream, host, alias) => {
   state.remotes = { origin: 'https://github.com/me/orca', upstream }
 
-  const result = await gitSyncForkDefaultBranch('/repo', { owner: 'stablyai', repo: 'epsilonkit', host })
+  const result = await gitSyncForkDefaultBranch('/repo', {
+    owner: 'stablyai',
+    repo: 'epsilonkit',
+    host
+  })
 
   expect(result).toMatchObject({ status: 'synced', behind: 3 })
   expect(state.resolvedAliases).toEqual([alias])

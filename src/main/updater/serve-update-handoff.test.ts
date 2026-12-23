@@ -87,10 +87,18 @@ describe('serve update handoff', () => {
   })
 
   it.runIf(process.platform === 'linux').each([
-    { relaunch: '/opt/apps/EpsilonKit.AppImage', appImage: '/opt/apps/EpsilonKit.AppImage', supervised: true },
+    {
+      relaunch: '/opt/apps/EpsilonKit.AppImage',
+      appImage: '/opt/apps/EpsilonKit.AppImage',
+      supervised: true
+    },
     { relaunch: '', appImage: '/opt/apps/EpsilonKit.AppImage', supervised: false },
     // The updater would replace a file the supervisor does not watch.
-    { relaunch: '/opt/apps/EpsilonKit.AppImage', appImage: '/home/me/EpsilonKit.AppImage', supervised: false },
+    {
+      relaunch: '/opt/apps/EpsilonKit.AppImage',
+      appImage: '/home/me/EpsilonKit.AppImage',
+      supervised: false
+    },
     { relaunch: '/opt/apps/EpsilonKit.AppImage', appImage: undefined, supervised: false }
   ])(
     'treats a Linux serve as supervised only when the updater replaces the watched AppImage (%o)',
@@ -130,7 +138,9 @@ describe('serve update handoff', () => {
         context.skip()
       }
       getCanonicalUserDataPathMock.mockReturnValue(profile)
-      process.env[SERVE_UPDATE_HANDOFF_PATH_ENV] = getServeUpdateHandoffPath(join(root, 'epsilonkit'))
+      process.env[SERVE_UPDATE_HANDOFF_PATH_ENV] = getServeUpdateHandoffPath(
+        join(root, 'epsilonkit')
+      )
       const { hasServeUpdateSupervisor, requestServeUpdateHandoff } =
         await import('./serve-update-handoff')
 

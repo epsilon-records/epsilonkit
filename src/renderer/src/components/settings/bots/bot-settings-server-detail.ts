@@ -67,9 +67,13 @@ export function botSettingsServerDetail(
           'Update EpsilonKit in this WSL host on {{machine}} to manage its bots here',
           { machine }
         )
-      : t('settings.bots.group.updateNeeded', 'Update EpsilonKit on {{host}} to manage its bots here', {
-          host
-        })
+      : t(
+          'settings.bots.group.updateNeeded',
+          'Update EpsilonKit on {{host}} to manage its bots here',
+          {
+            host
+          }
+        )
   }
   return null
 }

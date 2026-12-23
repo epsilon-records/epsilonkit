@@ -195,7 +195,11 @@ describe('v-next Windows pane-guarded hook command reader compatibility', () => 
       [
         'claude-hook.cmd',
         encodePs(
-          psBody(`${pctHooks}\\epsilonkit-agent-hook.exe`, { arg: 'claude', fallback: '{}', drain: true })
+          psBody(`${pctHooks}\\epsilonkit-agent-hook.exe`, {
+            arg: 'claude',
+            fallback: '{}',
+            drain: true
+          })
         )
       ]
     ]
@@ -593,7 +597,9 @@ describe('v-next Windows pane-guarded hook command reader compatibility', () => 
     expect(removeManagedKiroHooks(kiroWithArgs, getKiroManagedCommandMatcher())).toEqual(
       kiroWithArgs
     )
-    const extExe = [{ command: 'C:\\Tools\\agent-hooks\\epsilonkit-agent-hook.exe', args: ['claude'] }]
+    const extExe = [
+      { command: 'C:\\Tools\\agent-hooks\\epsilonkit-agent-hook.exe', args: ['claude'] }
+    ]
     expect(removeManagedCommands(extExe, mClaude)).toHaveLength(1)
     const badNat = `/d /v:off /c 2>nul ${devHooks}\\epsilonkit-agent-hook.exe claude || (echo {}& exit 0)`
     expect(parseWindowsNativeHookGuard('X:\\Tools\\cmd.exe', badNat.split(' '))).toBeNull()

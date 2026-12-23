@@ -92,7 +92,9 @@ function orgIdFromUnknown(args: unknown): string {
   return orgId
 }
 
-function createCloudLinkedProfileArgsFromUnknown(args: unknown): CreateCloudLinkedEpsilonKitProfileArgs {
+function createCloudLinkedProfileArgsFromUnknown(
+  args: unknown
+): CreateCloudLinkedEpsilonKitProfileArgs {
   if (!args || typeof args !== 'object') {
     return {}
   }
@@ -128,12 +130,20 @@ export function registerEpsilonKitProfileActionHandlers(
 ): void {
   function initializeProfile(id: string): Promise<void> {
     const settings = store.getSettings()
-    return initializeNewEpsilonKitProfileState(id, settings.telemetry, getProfileUserDataPath(), settings)
+    return initializeNewEpsilonKitProfileState(
+      id,
+      settings.telemetry,
+      getProfileUserDataPath(),
+      settings
+    )
   }
 
   ipc.handle(
     'epsilonkitProfiles:createLocal',
-    async (_event, args?: CreateLocalEpsilonKitProfileArgs): Promise<CreateLocalEpsilonKitProfileResult> => {
+    async (
+      _event,
+      args?: CreateLocalEpsilonKitProfileArgs
+    ): Promise<CreateLocalEpsilonKitProfileResult> => {
       if (isSignInRequiredByManagedPolicy()) {
         throw new Error('local_profile_disabled_by_managed_policy')
       }
@@ -217,15 +227,19 @@ export function registerEpsilonKitProfileActionHandlers(
 
   ipc.handle(
     'epsilonkitProfiles:findProjectProfiles',
-    (_event, rawArgs: FindEpsilonKitProfileProjectsByPathArgs): FindEpsilonKitProfileProjectsByPathResult =>
+    (
+      _event,
+      rawArgs: FindEpsilonKitProfileProjectsByPathArgs
+    ): FindEpsilonKitProfileProjectsByPathResult =>
       findEpsilonKitProfileProjectsByPath(
         findProjectsByPathArgsFromUnknown(rawArgs),
         getProfileUserDataPath()
       )
   )
 
-  ipc.handle('epsilonkitProfiles:connectCurrent', (): Promise<ConnectCurrentEpsilonKitProfileResult> =>
-    epsilonkitAccount.connect()
+  ipc.handle(
+    'epsilonkitProfiles:connectCurrent',
+    (): Promise<ConnectCurrentEpsilonKitProfileResult> => epsilonkitAccount.connect()
   )
 
   ipc.handle('epsilonkitProfiles:cancelSignIn', (): void => cancelEpsilonKitCloudSignIn())
@@ -242,17 +256,22 @@ export function registerEpsilonKitProfileActionHandlers(
       )
   )
 
-  ipc.handle('epsilonkitProfiles:refreshAuth', (): Promise<RefreshCurrentEpsilonKitProfileAuthResult> =>
-    epsilonkitAccount.refreshAuth()
+  ipc.handle(
+    'epsilonkitProfiles:refreshAuth',
+    (): Promise<RefreshCurrentEpsilonKitProfileAuthResult> => epsilonkitAccount.refreshAuth()
   )
 
-  ipc.handle('epsilonkitProfiles:signOutCurrent', (): Promise<SignOutCurrentEpsilonKitProfileResult> =>
-    epsilonkitAccount.signOut()
+  ipc.handle(
+    'epsilonkitProfiles:signOutCurrent',
+    (): Promise<SignOutCurrentEpsilonKitProfileResult> => epsilonkitAccount.signOut()
   )
 
   ipc.handle(
     'epsilonkitProfiles:selectOrg',
-    async (_event, rawArgs: SelectEpsilonKitProfileOrgArgs): Promise<SelectEpsilonKitProfileOrgResult> =>
+    async (
+      _event,
+      rawArgs: SelectEpsilonKitProfileOrgArgs
+    ): Promise<SelectEpsilonKitProfileOrgResult> =>
       epsilonkitAccount.selectOrg(orgIdFromUnknown(rawArgs))
   )
 

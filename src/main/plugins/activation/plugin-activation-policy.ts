@@ -91,7 +91,9 @@ export function pluginPolicyBlockError(
   if (!blocked) {
     return null
   }
-  return blocked.team ? blocked.reason : `Blocked by EpsilonKit's plugin safety list: ${blocked.reason}`
+  return blocked.team
+    ? blocked.reason
+    : `Blocked by EpsilonKit's plugin safety list: ${blocked.reason}`
 }
 
 export type PluginHealth = {

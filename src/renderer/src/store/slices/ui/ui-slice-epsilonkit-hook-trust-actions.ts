@@ -32,12 +32,15 @@ function showLocalSaveError(silent?: boolean): void {
   if (silent) {
     return
   }
-  toast.error(translate('worktree.archiveTrust.saveFailed', "Couldn't save epsilonkit.yaml approval."), {
-    description: translate(
-      'worktree.archiveTrust.saveFailedDescription',
-      'Check that the repository host is reachable, then try again.'
-    )
-  })
+  toast.error(
+    translate('worktree.archiveTrust.saveFailed', "Couldn't save epsilonkit.yaml approval."),
+    {
+      description: translate(
+        'worktree.archiveTrust.saveFailedDescription',
+        'Check that the repository host is reachable, then try again.'
+      )
+    }
+  )
 }
 
 function persistLocalHookTrustMutation(
@@ -173,7 +176,12 @@ export function createEpsilonKitHookTrustActions(
   return {
     trustedEpsilonKitHooks: {},
     markEpsilonKitHookScriptConfirmed: (repoId, kind, contentHash, hostId, options) => {
-      const mutation: UiMutateEpsilonKitHookTrustParams = { action: 'confirm', repoId, kind, contentHash }
+      const mutation: UiMutateEpsilonKitHookTrustParams = {
+        action: 'confirm',
+        repoId,
+        kind,
+        contentHash
+      }
       if (isPairedRuntimeHostId(hostId)) {
         return syncPairedHostEpsilonKitHookTrustMutation(hostId, mutation, options)
       }

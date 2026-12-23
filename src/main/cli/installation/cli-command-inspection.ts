@@ -15,7 +15,11 @@ import { isPathInsideOrEqual, samePathEntry } from '../command-paths/cli-install
 import { extractLegacyAppImageCliWrapperTarget } from '../appimage/legacy-appimage-cli-wrapper'
 
 // Match after-install.sh's electron-builder name variants when reclaiming packaged launchers.
-const PACKAGED_LINUX_LAUNCHER_DIRECTORIES = ['/opt/EpsilonKit', '/opt/epsilonkit-ide', '/opt/epsilonkit']
+const PACKAGED_LINUX_LAUNCHER_DIRECTORIES = [
+  '/opt/EpsilonKit',
+  '/opt/epsilonkit-ide',
+  '/opt/epsilonkit'
+]
 
 export class CliCommandInspection extends CliInstallLocation {
   protected async inspectSymlink(

@@ -34,7 +34,10 @@ import {
 // What the Tasks screen opens on: settings, resume state and provider availability, read in one batch.
 export type TaskHydration = {
   settings: RuntimeTaskSettings
-  ui: { taskResumeState?: TaskResumeState; trustedEpsilonKitHooks?: PersistedTrustedEpsilonKitHooks } | null
+  ui: {
+    taskResumeState?: TaskResumeState
+    trustedEpsilonKitHooks?: PersistedTrustedEpsilonKitHooks
+  } | null
   glabInstalled: boolean
   linearConnected: boolean
 }

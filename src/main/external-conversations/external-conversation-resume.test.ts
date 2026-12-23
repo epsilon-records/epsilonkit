@@ -34,13 +34,17 @@ async function failedTurn(chat: QueuedMessageTestRig): Promise<void> {
   const id = await chat.workingSend()
   const turnId = `turn-${id}`
   await chat.settleAccepted(id, id)
-  chat
-    .providerEvents()
-    .appendItem(
-      { provider: 'codex', threadId: THREAD, turnId, ordinal: 1 },
-      { kind: 'turn', turnId, state: 'completed', outcome: 'failure', userItemId: `epsilonkit:${id}` },
-      { turnScope: { kind: 'thread' } }
-    )
+  chat.providerEvents().appendItem(
+    { provider: 'codex', threadId: THREAD, turnId, ordinal: 1 },
+    {
+      kind: 'turn',
+      turnId,
+      state: 'completed',
+      outcome: 'failure',
+      userItemId: `epsilonkit:${id}`
+    },
+    { turnScope: { kind: 'thread' } }
+  )
   chat.providerEvents().publish()
   // The queue's failure read is the journal database's: let the turn's write land there first.
   await chat.providerEvents().written?.()

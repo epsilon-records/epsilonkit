@@ -5,7 +5,10 @@ import {
   type PluginExecutionProfile
 } from '../contributions/plugin-execution-profile'
 import { pluginCapabilityReachable } from '../capabilities/plugin-capability-reach'
-import { epsilonkitEngineRangeSchema, satisfiesEpsilonKitEngineRange } from './plugin-manifest-engine-range'
+import {
+  epsilonkitEngineRangeSchema,
+  satisfiesEpsilonKitEngineRange
+} from './plugin-manifest-engine-range'
 import {
   PLUGIN_DERIVED_PUBLISHER_SINCE,
   PLUGIN_SOURCE_MODULES_SINCE
@@ -52,8 +55,11 @@ export function validateOmittedPublisherFloor(
 ): void {
   if (
     manifest.publisher !== undefined ||
-    !epsilonkitEngineRangeSchema.safeParse(manifest.engines.orca).success ||
-    satisfiesEpsilonKitEngineRange(manifest.engines.orca.slice(2), `>=${PLUGIN_DERIVED_PUBLISHER_SINCE}`)
+    !epsilonkitEngineRangeSchema.safeParse(manifest.engines.epsilonkit).success ||
+    satisfiesEpsilonKitEngineRange(
+      manifest.engines.epsilonkit.slice(2),
+      `>=${PLUGIN_DERIVED_PUBLISHER_SINCE}`
+    )
   ) {
     return
   }
@@ -84,7 +90,7 @@ export function validateSourceModuleEntryFloor(
   const usesSource = [...panels, ...customEditors].some((item) =>
     isPluginSourceModulePath(item.entry)
   )
-  if (usesSource && engineBelow(manifest.engines.orca, PLUGIN_SOURCE_MODULES_SINCE)) {
+  if (usesSource && engineBelow(manifest.engines.epsilonkit, PLUGIN_SOURCE_MODULES_SINCE)) {
     ctx.addIssue({
       code: 'custom',
       path: ['engines', 'epsilonkit'],
@@ -101,7 +107,7 @@ export function validateSourceModuleEntryFloor(
       path: ['main'],
       message: 'a worker runs in Node with no JSX; use a .ts, .mts, .js or .mjs file'
     })
-  } else if (engineBelow(manifest.engines.orca, PLUGIN_SOURCE_MODULES_SINCE)) {
+  } else if (engineBelow(manifest.engines.epsilonkit, PLUGIN_SOURCE_MODULES_SINCE)) {
     ctx.addIssue({
       code: 'custom',
       path: ['engines', 'epsilonkit'],

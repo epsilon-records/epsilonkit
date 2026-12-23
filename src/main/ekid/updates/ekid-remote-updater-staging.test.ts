@@ -42,10 +42,7 @@ import type { EkidHostTransport } from '../../managed-server/install/ekid-host-t
 import { createLocalEkidHostTransport } from '../../managed-server/install/ekid-local-host-transport'
 import { getRemoteHostPlatform } from '../../ssh/remote-host/ssh-remote-platform'
 import type { ExtractedEkidRelease } from './ekid-release-archive'
-import {
-  gcStandaloneEkidSlots,
-  stageAndPreflightEkidRelease
-} from './ekid-remote-updater-staging'
+import { gcStandaloneEkidSlots, stageAndPreflightEkidRelease } from './ekid-remote-updater-staging'
 import { untilAborted } from './ekid-terminal-restart-safety'
 
 const host = getRemoteHostPlatform('linux-x64')
