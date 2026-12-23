@@ -51,6 +51,13 @@
       "path": "engineering-practice.md",
       "version": 1,
       "status": "active"
+    },
+    {
+      "id": "communication",
+      "title": "Communication",
+      "path": "communication.md",
+      "version": 1,
+      "status": "active"
     }
   ]
 }
