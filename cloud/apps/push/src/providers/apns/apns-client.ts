@@ -31,14 +31,14 @@ function readReason(body: string): string {
 export function apnsBody(delivery: PushDelivery): string {
   return JSON.stringify({
     aps:
-      delivery.orca.kind === 'dismiss'
+      delivery.epsilonkit.kind === 'dismiss'
         ? { 'content-available': 1 }
         : {
             alert: { title: delivery.title, body: delivery.body },
             ...(delivery.sound === false ? {} : { sound: 'default' }),
             'thread-id': delivery.hostFingerprint
           },
-    epsilonkit: delivery.orca
+    epsilonkit: delivery.epsilonkit
   })
 }
 
@@ -65,10 +65,10 @@ export class ApnsClient {
         headers: {
           authorization: `bearer ${this.authentication.value()}`,
           'apns-topic': this.options.topic,
-          'apns-push-type': delivery.orca.kind === 'dismiss' ? 'background' : 'alert',
-          'apns-priority': delivery.orca.kind === 'dismiss' ? '5' : '10',
+          'apns-push-type': delivery.epsilonkit.kind === 'dismiss' ? 'background' : 'alert',
+          'apns-priority': delivery.epsilonkit.kind === 'dismiss' ? '5' : '10',
           'apns-expiration': String(expiration),
-          ...(delivery.orca.kind === 'dismiss' ? {} : { 'apns-collapse-id': delivery.collapseId })
+          ...(delivery.epsilonkit.kind === 'dismiss' ? {} : { 'apns-collapse-id': delivery.collapseId })
         },
         body: apnsBody(delivery)
       })

@@ -38,8 +38,8 @@ export function fcmMessageBody(input: {
       },
       // Notification payloads collapse offline; Expo renders these data messages natively.
       data: {
-        ...epsilonkitDataStrings(delivery.orca),
-        ...(delivery.orca.kind === 'dismiss'
+        ...epsilonkitDataStrings(delivery.epsilonkit),
+        ...(delivery.epsilonkit.kind === 'dismiss'
           ? {}
           : {
               title: delivery.title,
