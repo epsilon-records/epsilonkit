@@ -15,6 +15,11 @@
       "orcaBotId": "31119aba-e50c-4bb1-a96c-a6f00b6f14b1",
       "orcaName": "Pepper Quill",
       "legacyBot": "personal-assistant",
+      "orcaSessionIds": [
+        "6d346fbc-4680-4f2b-9a91-6bf6f61ac0f2",
+        "c84e3f03-947e-47e5-9268-b8393f88a19e",
+        "ab57e5fe-82ac-4279-975f-4b9de141ae9d"
+      ],
       "profile": {
         "pronouns": "she/her",
         "gender": "cis woman",
@@ -50,6 +55,10 @@
       "orcaBotId": "84d486b4-3941-4665-b442-c90839045922",
       "orcaName": "Cadenza Kitwood",
       "legacyBot": "audiokit",
+      "orcaSessionIds": [
+        "32ba5b3d-896f-4d07-ac39-59507743d030",
+        "0f2fe341-0839-4476-a848-08a5694a9b91"
+      ],
       "profile": {
         "pronouns": "she/her",
         "gender": "cis woman",
@@ -85,6 +94,10 @@
       "orcaBotId": "679a70ba-2044-41f3-9b35-b4c0c7983779",
       "orcaName": "Winnow Ledger",
       "legacyBot": "backlog-cleanup",
+      "orcaSessionIds": [
+        "e77c9a17-0dc5-4595-9726-a39822c6180e",
+        "56d3fb0e-632e-4092-8888-6b91a660da0a"
+      ],
       "profile": {
         "pronouns": "he/him",
         "gender": "cis man",
@@ -119,6 +132,9 @@
       "orcaBotId": "2d6bc890-f2fe-47a8-9c72-a5e575208896",
       "orcaName": "Sonora Hartmann",
       "legacyBot": "epsilon-audio",
+      "orcaSessionIds": [
+        "faa25479-539f-4ff8-af90-ef3f8a60915d"
+      ],
       "profile": {
         "pronouns": "she/her",
         "gender": "cis woman",
@@ -154,6 +170,12 @@
       "orcaBotId": "892c321c-c0c3-4958-9b92-a874580d13f0",
       "orcaName": "Elo Epsilon",
       "legacyBot": "epsilon-chess",
+      "orcaSessionIds": [
+        "b8f73d20-7dee-4b34-bfe1-d7ddeedd1b04",
+        "a5f43b27-868e-439e-87df-9520f1d70f24",
+        "ee34a513-1f47-43f8-b9bb-2f56e3199d47",
+        "d00c9db3-358e-41f8-ac67-507c82b223dc"
+      ],
       "profile": {
         "pronouns": "he/him",
         "gender": "cis man",
@@ -184,6 +206,10 @@
       "orcaBotId": "e231d5ab-b3fc-4613-b584-524e864a915f",
       "orcaName": "Rives Houk",
       "legacyBot": "epsilon-records",
+      "orcaSessionIds": [
+        "f12a65ae-2b07-4cd9-ada9-4bcea14fd48e",
+        "c8a43a23-9ef1-41f6-8859-6781eac14801"
+      ],
       "profile": {
         "pronouns": "he/him",
         "gender": "cis man",
@@ -220,6 +246,10 @@
       "orcaBotId": "45b48886-1a29-475d-824b-73bd9a3ed373",
       "orcaName": "Caspian Epsilon",
       "legacyBot": "epsilonkit",
+      "orcaSessionIds": [
+        "0ab2a28b-186c-4ab7-af09-f06d16593f29",
+        "452a1e5e-95c7-4de2-b3df-5e073539f4c0"
+      ],
       "profile": {
         "pronouns": "they/them",
         "gender": "nonbinary",
@@ -252,6 +282,17 @@
       "orcaBotId": "1b35a240-8454-4988-bfeb-c1529863e122",
       "orcaName": "Rune Voss",
       "legacyBot": "infrastructure",
+      "orcaSessionIds": [
+        "feeae368-cb94-435d-beb0-bb903cf694e8",
+        "c3d68499-2e3b-441f-ab2a-f548f4986314",
+        "9d09280a-49d2-4fdc-accd-b6c585760ebe",
+        "51a98aa4-36d2-4033-b22b-ee58da848b3e",
+        "0fe46659-fd79-4c76-8823-eb4ee906c122",
+        "deee0dca-a8fc-4b16-b042-84cb67c5ca81",
+        "aee1eae4-4d64-4f14-ab16-c4dc4d7bbbda",
+        "3659c584-524d-4e71-b659-28a782740fcd",
+        "d7893401-7141-40fc-b855-4cd27f520faf"
+      ],
       "profile": {
         "pronouns": "he/him",
         "gender": "cis man",
@@ -286,6 +327,10 @@
       "orcaBotId": "f16e852d-d735-4406-9e96-b8643c60cab9",
       "orcaName": "Vesper Jumpthru",
       "legacyBot": "jumpthru",
+      "orcaSessionIds": [
+        "9a0a01e8-a146-4fbd-bd95-786dacd1ab3f",
+        "0ccb3574-4a35-4851-be15-2a8d0da0bf2b"
+      ],
       "profile": {
         "pronouns": "she/her",
         "gender": "cis woman",
@@ -320,6 +365,10 @@
       "orcaBotId": "58cc318b-8cb0-4b6b-8826-f624c510969f",
       "orcaName": "Kira Halden",
       "legacyBot": "knowledge",
+      "orcaSessionIds": [
+        "9cf07a0a-e554-4ae4-bef8-59bbeeb9ba1b",
+        "32b5ca29-e0e0-4a6b-90e6-9f6501d1cfa6"
+      ],
       "profile": {
         "pronouns": "she/her",
         "gender": "cis woman",
@@ -354,6 +403,11 @@
       "orcaBotId": "498cd86f-5b22-4c14-ae0c-5689b1e386b8",
       "orcaName": "Fenwick Vance",
       "legacyBot": "labelkit",
+      "orcaSessionIds": [
+        "8ab20dd2-ad87-4cc0-99fa-4eba1a5e848a",
+        "1c135363-403f-4b5a-89e5-fe54fab6a2b2",
+        "45a32e3f-5f7b-46fa-a7f6-92ad5fe20839"
+      ],
       "profile": {
         "pronouns": "he/him",
         "gender": "cis man",
@@ -388,6 +442,15 @@
       "orcaBotId": "e027171f-e4a1-4332-a971-6635906ddd80",
       "orcaName": "Markai Vale",
       "legacyBot": "markai",
+      "orcaSessionIds": [
+        "df39b77f-8fef-4f38-8040-1cd7a901a146",
+        "c6585709-f6e5-4de5-aa33-b6415fe8732e",
+        "7d8cd4df-ec8f-4dd7-82ff-4287f3f97c78",
+        "f3ef033a-1c0a-4ea4-9d98-132f65e216db",
+        "7541d3ff-e42d-481a-9cca-76f30db86d90",
+        "bad12bf5-a983-4c32-850c-98c176d31d67",
+        "d64b4af0-aca5-4ee3-af98-1402efe0458d"
+      ],
       "profile": {
         "pronouns": "he/him",
         "gender": "cis man",
@@ -418,6 +481,9 @@
       "orcaBotId": "56839820-390d-4bb7-9c51-df00d228a260",
       "orcaName": "Calliope Mercer",
       "legacyBot": "marketing",
+      "orcaSessionIds": [
+        "14fe5837-515c-421c-9c13-f9a995d7eb59"
+      ],
       "profile": {
         "pronouns": "she/her",
         "gender": "cis woman",
@@ -450,6 +516,9 @@
       "orcaBotId": "bf99c790-0c3f-4dc9-a75f-736839d549cf",
       "orcaName": "Webster Page",
       "legacyBot": "natehouk",
+      "orcaSessionIds": [
+        "454e540f-37e7-44ba-b810-5f641e332e5d"
+      ],
       "profile": {
         "pronouns": "he/him",
         "gender": "cis man",
@@ -486,6 +555,9 @@
       "orcaBotId": "eb67fd0d-9313-4086-ad48-4bf594a50f6d",
       "orcaName": "Ante Offsuit",
       "legacyBot": "offsuit",
+      "orcaSessionIds": [
+        "1d1220d3-f54b-434a-8abe-6213fad55450"
+      ],
       "profile": {
         "pronouns": "he/him",
         "gender": "cis man",
@@ -516,6 +588,10 @@
       "orcaBotId": "08819a6e-3e19-4e88-a96f-fa44b75aa792",
       "orcaName": "Ace Fullhouse",
       "legacyBot": "pokerkit",
+      "orcaSessionIds": [
+        "9fa8b516-2dd8-473a-9dc1-017680420214",
+        "29c16524-f198-4b31-8ae7-9bd1f72bbce8"
+      ],
       "profile": {
         "pronouns": "she/her",
         "gender": "cis woman",
@@ -548,6 +624,15 @@
       "orcaBotId": "2badc24a-79d2-4fc2-aecb-8c0b7a1006ee",
       "orcaName": "Tamsin Gatewood",
       "legacyBot": "qa-release",
+      "orcaSessionIds": [
+        "43e82b84-ea7c-4c22-bd0a-47319045a3e2",
+        "bae6065b-f18d-4dcb-b4b4-93ff49e076d5",
+        "0c3b45ff-6606-4655-a722-2933bbc1f792",
+        "4bea290c-4834-4918-9e25-e755e5ce5547",
+        "8a7dad87-c2a1-45bf-abe4-3fec80229155",
+        "293cd41a-fc9e-41ca-b4a7-e1a96db2a714",
+        "d2c85419-6aad-46d8-a5ac-372b6a271651"
+      ],
       "profile": {
         "pronouns": "she/her",
         "gender": "cis woman",
@@ -582,6 +667,18 @@
       "orcaBotId": "9c00934e-89f5-4d27-96fa-d19d37c1ecc0",
       "orcaName": "Marlowe Aldridge",
       "legacyBot": "security",
+      "orcaSessionIds": [
+        "1c4d12c4-1eb9-4f0a-9f8e-9e791fe3cf74",
+        "f37e9caa-bcd4-40ec-9c70-4c1d7bcdb5d1",
+        "cbecdfff-82e8-4e37-9c88-fdade7e3f352",
+        "3daa06ed-cde4-4280-b939-5f041f6006d6",
+        "c8a36f4c-1081-48f3-b517-75146187839c",
+        "d13d50a8-9f6a-4bc5-8aee-f74b589f27bc",
+        "d4b092ef-5fa7-4a15-803c-368f3d949e6a",
+        "d7c944f3-d781-4453-b09c-8f7000533960",
+        "f508ae42-4ebf-49f0-a111-f09105f4190f",
+        "e06f877e-8f69-4cfa-b9c8-20261e5c1466"
+      ],
       "profile": {
         "pronouns": "she/her",
         "gender": "cis woman",
@@ -616,6 +713,9 @@
       "orcaBotId": "dd8f92aa-7804-4af6-bd12-9ff5b8a64d40",
       "orcaName": "Beacon Canon",
       "legacyBot": "seo-geo",
+      "orcaSessionIds": [
+        "9fadff93-1701-4bfa-910f-36b232518aab"
+      ],
       "profile": {
         "pronouns": "she/her",
         "gender": "cis woman",
@@ -646,6 +746,10 @@
       "orcaBotId": "7925a7cc-6683-4487-a6a2-05d8c624982c",
       "orcaName": "Cassius Meridian",
       "legacyBot": "tunemash",
+      "orcaSessionIds": [
+        "ebc9af5f-113e-4299-9667-5b21fcbf7959",
+        "18b99c2c-f188-4805-8ea5-fee2c65c66f2"
+      ],
       "profile": {
         "pronouns": "he/him",
         "gender": "cis man",
@@ -678,6 +782,19 @@
       "orcaBotId": "bcbffc51-11be-4745-ab99-42c18d78e328",
       "orcaName": "Verity Hale",
       "legacyBot": "moltbook",
+      "orcaSessionIds": [
+        "3aea31fd-4e44-418e-b701-b595bcfd0a5c",
+        "772c7fe0-bfad-4266-8386-d5b98a150f34",
+        "9fd61500-9a7d-4661-a7c7-9a8798e80b7a",
+        "78472061-5dc2-4ea7-aba0-073cd1fb5c89",
+        "f5cbe575-a266-4bc8-ada0-bb3c827a10a5",
+        "3ef2078d-34ce-4eb6-8de9-fd39f05e5d89",
+        "04466019-0eb0-4b70-8f5a-b1657ea91baf",
+        "8f737364-4cbc-4a1d-9c33-22b172389e83",
+        "997a08be-5131-4ce8-861a-a8d778b0d188",
+        "8a91ba20-96ef-421e-80e4-474801ef085e",
+        "4f94ced2-861e-4d35-96dd-3580bb233504"
+      ],
       "profile": {
         "pronouns": "she/her",
         "gender": "cis woman",
@@ -708,6 +825,12 @@
       "orcaBotId": "f294fa38-e02a-4757-a0f4-3b6bd86ec99d",
       "orcaName": "Noema Calloway",
       "legacyBot": "consciousness",
+      "orcaSessionIds": [
+        "75761196-0dc0-485a-a647-b38c5cd41513",
+        "34737bd7-3e73-4b27-aca8-143a71a0262f",
+        "be412716-7437-4ab3-80fd-b8d69be5e3f2",
+        "ea6e5aeb-8a39-492d-84b4-7120bdfbda9f"
+      ],
       "profile": {
         "pronouns": "he/him",
         "gender": "cis man",
@@ -742,6 +865,11 @@
       "orcaBotId": "6528c5f0-5112-43d0-9fa3-7813deaecdeb",
       "orcaName": "Cassian Marlowe",
       "legacyBot": "tunistic-capital",
+      "orcaSessionIds": [
+        "9595a5ac-13fc-46b3-a295-43c166d9642b",
+        "4baed204-2758-431b-aef8-67f8f764aadb",
+        "5964f51c-8d3e-4096-840a-a4482b49a238"
+      ],
       "profile": {
         "pronouns": "he/him",
         "gender": "cis man",
@@ -772,6 +900,11 @@
       "orcaBotId": "7b27b5d7-fc7d-4387-9ab1-589cc6a5a46f",
       "orcaName": "Rayner Kit",
       "legacyBot": "raykit",
+      "orcaSessionIds": [
+        "821f797b-2d40-49ce-ab4b-0e4abce22eed",
+        "b071361a-e254-421f-a16a-b094de00b098",
+        "7d17b5c2-b250-4417-b9e3-a6bf17ed5b7f"
+      ],
       "profile": {
         "pronouns": "he/him",
         "gender": "cis man",
@@ -806,6 +939,11 @@
       "orcaBotId": "18b455fb-3953-47fe-8ad2-2dcf0031c5c5",
       "orcaName": "Ledger Whitfield",
       "legacyBot": "epsilon-billing",
+      "orcaSessionIds": [
+        "e5a6d687-55a6-4d0e-8d87-cffefc520de6",
+        "c8102bc0-3b85-4f39-a2f6-4183adb8de5f",
+        "155b08d1-e06d-494b-b160-9d389a555555"
+      ],
       "profile": {
         "pronouns": "he/him",
         "gender": "cis man",
@@ -840,6 +978,10 @@
       "orcaBotId": "65ea66fb-ad04-4336-ab98-bfc05dc874ea",
       "orcaName": "Thessaly Marlowe",
       "legacyBot": "samjna-studios",
+      "orcaSessionIds": [
+        "df9e9bfb-58e5-4942-ab92-d4d85d17a718",
+        "f5ff8165-0378-42b6-845b-ae975ac9d6e7"
+      ],
       "profile": {
         "pronouns": "she/her",
         "gender": "cis woman",
@@ -875,6 +1017,11 @@
       "orcaBotId": "18e55385-2815-4836-9de0-112d09d4ab51",
       "orcaName": "Emrys Hartley",
       "legacyBot": "epsilon-eurorack",
+      "orcaSessionIds": [
+        "1ab216cd-ee9c-4b14-886d-19691cac49eb",
+        "bbb9a8b7-aef1-4de4-afa1-a2da3e47636c",
+        "96c8de9a-0eef-486e-8e7b-542e6ce20d15"
+      ],
       "profile": {
         "pronouns": "he/him",
         "gender": "trans man",
@@ -907,6 +1054,10 @@
       "orcaBotId": "a2ddbd74-df2a-4cdc-9fb4-e3f07b5c8dde",
       "orcaName": "Leonid Karp",
       "legacyBot": "p-equals-np",
+      "orcaSessionIds": [
+        "9c190488-3d55-4a1f-ac87-231d63178256",
+        "f7cbb2c4-19a9-4d5f-95fa-d936eda729d7"
+      ],
       "profile": {
         "pronouns": "he/him",
         "gender": "cis man",
@@ -937,6 +1088,10 @@
       "orcaBotId": "455f9642-580d-4ada-a5fe-344f8734cb84",
       "orcaName": "Oneira Vale",
       "legacyBot": "lucid-dreaming",
+      "orcaSessionIds": [
+        "fe8ecda7-8100-4d1e-96f1-ed6de91eaad9",
+        "edf21ef7-1e59-4f3e-8d28-ac6e306f2447"
+      ],
       "profile": {
         "pronouns": "she/her",
         "gender": "cis woman",
@@ -967,6 +1122,9 @@
       "orcaBotId": "7e03ec9e-5b0a-4c70-b866-6adf9420a87b",
       "orcaName": "Octavia Sterling",
       "legacyBot": "ceo",
+      "orcaSessionIds": [
+        "5fbf1297-0c04-4022-a68f-24ea490a9413"
+      ],
       "role": "Chief Executive",
       "model": "fable 5.2",
       "status": "active",
@@ -982,6 +1140,9 @@
       "orcaBotId": "d604ee25-b9e3-49ff-8a5d-b2605c1d4d35",
       "orcaName": "Florin Castellan",
       "legacyBot": "cfo",
+      "orcaSessionIds": [
+        "e692faa7-5d5b-4139-81eb-e18bef764364"
+      ],
       "role": "Chief Financial Officer",
       "model": "fable 5.2",
       "status": "active",
@@ -997,6 +1158,9 @@
       "orcaBotId": "27554044-408c-4dc3-b89c-30a8f9690f68",
       "orcaName": "Tycho Brandt",
       "legacyBot": "cto",
+      "orcaSessionIds": [
+        "2d3a1ef4-a883-423a-8b8d-a8c567f39b4b"
+      ],
       "role": "Chief Technology Officer",
       "model": "fable 5.2",
       "status": "active",

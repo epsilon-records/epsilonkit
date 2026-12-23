@@ -96,6 +96,17 @@ test('leave records sick and vacation days and counts sick leave', () => {
   assert.ok(validateEmployee({ ...employee, leave: 'sick' }).some((e) => e.includes('.leave must be an array')));
 });
 
+test('orcaSessionIds are optional Orca session UUID lists', () => {
+  const data = seed();
+  const hired = hireEmployee(data, { firstName: 'Ada', lastName: 'Lovelace', bot: '11111111-2222-3333-4444-555555555555', orcaSessionIds: ['aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee'] });
+  assert.deepEqual(validateEmployees(data), []);
+  assert.throws(() => updateEmployee(data, hired.id, { orcaSessionIds: ['not-a-uuid'] }));
+  assert.throws(() => updateEmployee(data, hired.id, { orcaSessionIds: 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee' }));
+  assert.throws(() => updateEmployee(data, hired.id, { orcaSessionIds: ['aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee', 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee'] }));
+  // Existing records without the field stay valid.
+  assert.deepEqual(validateEmployee({ ...showEmployee(data, hired.id), orcaSessionIds: undefined }), []);
+});
+
 test('pay is rejected because this repository is public', () => {
   assert.doesNotMatch(readFileSync(DEFAULT_FILE, 'utf8'), /salary(Usd|Note)|equity(Percent|Extra)/);
   const data = loadEmployees(DEFAULT_FILE);

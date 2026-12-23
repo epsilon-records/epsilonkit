@@ -85,13 +85,52 @@ test('unresolved signals are reported, not attributed to the wrong agent', () =>
   assert.equal(result.unresolved.length, 1);
 });
 
-test('resolveEmployeeId matches id, bot UUID, orcaName and legacy handle', () => {
+test('resolveEmployeeId matches id, bot UUID, orcaName, legacy handle and stored Orca session ids', () => {
   const { data, id } = withEmployee();
+  data.employees[0].orcaSessionIds = ['aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee'];
   assert.equal(resolveEmployeeId(data, id), id);
   assert.equal(resolveEmployeeId(data, '11111111-2222-3333-4444-555555555555'), id);
   assert.equal(resolveEmployeeId(data, 'ada'), id);
   assert.equal(resolveEmployeeId(data, 'Ada Lovelace'), id);
+  assert.equal(resolveEmployeeId(data, 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee'), id);
+  assert.equal(resolveEmployeeId(data, ['unknown', 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee']), id);
   assert.equal(resolveEmployeeId(data, 'nobody'), null);
+});
+
+test('a worker-failure signal resolves through the stored Orca session id', () => {
+  const { data, id } = withEmployee();
+  data.employees[0].orcaSessionIds = ['aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee'];
+  // This is the Orca shape that used to come back unresolved: the failing worker's
+  // dispatch is identified by its creator session (the employee's Orca session).
+  const signals = parseOrcaFailureRows({
+    dispatchRows: [{
+      id: 'ctx_worker_failure',
+      creator_orca_session_id: 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee',
+      assignee_orca_session_id: 'ffffffff-0000-0000-0000-000000000000',
+      assignee_handle: 'structworker_ffffffff-0000-0000-0000-000000000000',
+      status: 'failed',
+      completed_at: '2026-12-24T10:00:00.000Z',
+      last_failure: JSON.stringify({ provenance: 'worker_report', outcome: 'failed', body: 'The worker stopped without a report.' }),
+    }],
+  });
+  const result = recordDetectedFailures(data, signals);
+  assert.equal(result.unresolved.length, 0);
+  assert.equal(result.recorded.length, 1);
+  assert.equal(result.recorded[0].employeeId, id);
+  assert.equal(countLeaveDays(showEmployee(data, id), 'sick'), 1);
+});
+
+test('provider failures link to the employee through the dispatch creator session', () => {
+  const { data, id } = withEmployee();
+  data.employees[0].orcaSessionIds = ['creator-session-uuid'];
+  const signals = parseOrcaFailureRows({
+    providerRows: [{ source: 'worker-session', changed_at: 1798000000000, entry: JSON.stringify({ state: 'failed', reason: 'rate_limit HTTP 429', source: 'worker-session' }) }],
+    sessionCreators: { 'worker-session': 'creator-session-uuid' },
+  });
+  const result = recordDetectedFailures(data, signals);
+  assert.equal(result.recorded.length, 1);
+  assert.equal(result.recorded[0].employeeId, id);
+  assert.equal(result.recorded[0].case, 'usage-limit');
 });
 
 test('pi session JSONL parses error turns and ignores clean turns', () => {
@@ -149,12 +188,12 @@ test('readOrcaFailedStates reads a real sqlite database', () => {
     const dbPath = join(dir, 'orchestration.db');
     const db = new DatabaseSync(dbPath);
     db.exec(`
-      CREATE TABLE dispatch_contexts (id TEXT, assignee_orca_session_id TEXT, assignee_handle TEXT, status TEXT, last_failure TEXT, completed_at TEXT);
+      CREATE TABLE dispatch_contexts (id TEXT, assignee_orca_session_id TEXT, assignee_handle TEXT, creator_orca_session_id TEXT, status TEXT, last_failure TEXT, completed_at TEXT);
       CREATE TABLE worker_dock_facts (dispatch_id TEXT, source TEXT, state TEXT, changed_at INTEGER, reason TEXT, model TEXT);
       CREATE TABLE worker_dock_provider_failures (source TEXT, changed_at INTEGER, entry TEXT);
     `);
     db.prepare('INSERT INTO worker_dock_facts VALUES (?,?,?,?,?,?)').run('ctx_1', 'session-a', 'failed', 1798000000000, 'Worker hit an error', 'deepseek');
-    db.prepare('INSERT INTO dispatch_contexts VALUES (?,?,?,?,?,?)').run('ctx_2', 'session-b', null, 'failed', JSON.stringify({ provenance: 'turn_failure', failureKind: 'providerResponseFailed', body: '403: budget exceeded' }), '2026-12-24T10:00:00.000Z');
+    db.prepare('INSERT INTO dispatch_contexts VALUES (?,?,?,?,?,?,?)').run('ctx_2', 'session-b', null, 'session-creator', 'failed', JSON.stringify({ provenance: 'turn_failure', failureKind: 'providerResponseFailed', body: '403: budget exceeded' }), '2026-12-24T10:00:00.000Z');
     db.prepare('INSERT INTO worker_dock_provider_failures VALUES (?,?,?)').run('session-c', 1798000000000, JSON.stringify({ state: 'failed', reason: 'rate_limit HTTP 429', source: 'session-c' }));
     db.close();
     const signals = readOrcaFailedStates(dbPath);

@@ -34,7 +34,7 @@ export function emailFor(firstName) {
 export function validateEmployee(employee) {
   const errors = [];
   if (!employee || typeof employee !== 'object') return ['employee must be an object'];
-  const allowed = ['id', 'firstName', 'middleName', 'lastName', 'email', 'bot', 'orcaBotId', 'orcaName', 'legacyBot', 'profile', 'role', 'model', 'status', 'startedAt', 'reportsTo', 'notes', 'leave'];
+  const allowed = ['id', 'firstName', 'middleName', 'lastName', 'email', 'bot', 'orcaBotId', 'orcaName', 'legacyBot', 'orcaSessionIds', 'profile', 'role', 'model', 'status', 'startedAt', 'reportsTo', 'notes', 'leave'];
   for (const key of Object.keys(employee)) if (!allowed.includes(key)) errors.push(`employee ${employee.id} has unknown field ${key}`);
   if (!ID_RE.test(employee.id || '')) errors.push(`invalid employee id: ${employee.id}`);
   for (const field of ['firstName', 'lastName']) {
@@ -82,6 +82,21 @@ export function validateEmployee(employee) {
       if (!LEAVE_TYPES.includes(entry.type)) errors.push(`employee ${employee.id}.leave[${index}].type must be one of ${LEAVE_TYPES.join(', ')}`);
       if (typeof entry.date !== 'string' || !DATE_RE.test(entry.date)) errors.push(`employee ${employee.id}.leave[${index}].date must be YYYY-MM-DD`);
     });
+  }
+  // Orca session ids (chat sessions) whose workers the failed-state sweep attributes to this employee.
+  if (employee.orcaSessionIds !== undefined) {
+    if (!Array.isArray(employee.orcaSessionIds)) errors.push(`employee ${employee.id}.orcaSessionIds must be an array`);
+    else {
+      const seen = new Set();
+      employee.orcaSessionIds.forEach((value, index) => {
+        if (typeof value !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value)) {
+          errors.push(`employee ${employee.id}.orcaSessionIds[${index}] must be an Orca session UUID`);
+        } else if (seen.has(value.toLowerCase())) {
+          errors.push(`employee ${employee.id}.orcaSessionIds[${index}] is a duplicate`);
+        }
+        seen.add(typeof value === 'string' ? value.toLowerCase() : value);
+      });
+    }
   }
   if (typeof employee.role !== 'string' || !employee.role.trim()) errors.push(`employee ${employee.id}.role is required`);
   if (typeof employee.model !== 'string' || !employee.model.trim()) errors.push(`employee ${employee.id}.model is required`);
@@ -154,6 +169,7 @@ export function hireEmployee(data, input, defaults = {}) {
     bot: input.bot,
     ...(input.orcaName ? { orcaName: input.orcaName } : {}),
     ...(input.legacyBot ? { legacyBot: input.legacyBot } : {}),
+    ...(input.orcaSessionIds ? { orcaSessionIds: input.orcaSessionIds } : {}),
     role: input.role || defaults.role || 'Engineer',
     model: input.model || defaults.model || 'deepseek 4.1 flash',
     status: input.status || 'hired',
@@ -171,7 +187,7 @@ export function updateEmployee(data, id, changes) {
   const employee = showEmployee(data, id);
   // Validate a candidate copy first so a rejected change never leaves a half-mutated record.
   const candidate = { ...employee };
-  for (const field of ['firstName', 'middleName', 'lastName', 'bot', 'role', 'model', 'status', 'startedAt', 'reportsTo', 'notes']) {
+  for (const field of ['firstName', 'middleName', 'lastName', 'bot', 'role', 'model', 'status', 'startedAt', 'reportsTo', 'notes', 'orcaSessionIds']) {
     if (changes[field] === undefined) continue;
     if (field === 'middleName' && (changes[field] === null || changes[field] === '')) { delete candidate.middleName; continue; }
     candidate[field] = changes[field];
@@ -234,6 +250,9 @@ function main(argv) {
   const [command, ...rest] = argv;
   const file = employeesPath();
   const flags = parseFlags(rest);
+  if (flags.orcaSessionIds !== undefined && flags.orcaSessionIds !== true) {
+    flags.orcaSessionIds = String(flags.orcaSessionIds).split(',').map((value) => value.trim()).filter(Boolean);
+  }
   const pos = positional(rest);
   let result;
   switch (command) {
@@ -246,7 +265,7 @@ function main(argv) {
     }
     case 'list': result = listEmployees(loadEmployees(file)); break;
     case 'show': result = showEmployee(loadEmployees(file), pos[0] || flags.id); break;
-    case 'hire': result = mutate(file, (d) => hireEmployee(d, { firstName: pos[0] || flags.firstName, middleName: flags.middleName, lastName: pos[1] || flags.lastName, email: flags.email, bot: flags.bot, role: flags.role, model: flags.model, status: flags.status, reportsTo: flags.reportsTo, notes: flags.notes }), 'employee.hired'); break;
+    case 'hire': result = mutate(file, (d) => hireEmployee(d, { firstName: pos[0] || flags.firstName, middleName: flags.middleName, lastName: pos[1] || flags.lastName, email: flags.email, bot: flags.bot, role: flags.role, model: flags.model, status: flags.status, reportsTo: flags.reportsTo, notes: flags.notes, orcaSessionIds: flags.orcaSessionIds }), 'employee.hired'); break;
     case 'update': result = mutate(file, (d) => updateEmployee(d, pos[0] || flags.id, flags), 'employee.updated'); break;
     case 'leave': result = mutate(file, (d) => addLeaveEntry(d, pos[0] || flags.id, { type: flags.type, date: flags.date }), 'employee.leave'); break;
     default:

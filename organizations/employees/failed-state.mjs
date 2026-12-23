@@ -159,7 +159,7 @@ export function readPiSessionFailuresUnder(root) {
  * Map plain Orca rows (as returned by readOrcaFailedStates) into signals.
  * Kept pure so it can be tested without a database.
  */
-export function parseOrcaFailureRows({ dispatchRows = [], workerRows = [], providerRows = [] } = {}) {
+export function parseOrcaFailureRows({ dispatchRows = [], workerRows = [], providerRows = [], sessionCreators = {} } = {}) {
   const signals = [];
   for (const row of dispatchRows) {
     let failure = {};
@@ -169,10 +169,12 @@ export function parseOrcaFailureRows({ dispatchRows = [], workerRows = [], provi
     const at = failure.completedAt ?? row.completed_at ?? null;
     const failureCase = classifyFailure({ status: row.status, outcome: failure.outcome, ...failure, lastFailure: failure.body });
     if (!failureCase) continue;
+    const agentRefs = [row.creator_orca_session_id, row.assignee_orca_session_id, row.assignee_handle].filter(Boolean);
     signals.push({
       source: 'orca-dispatch',
       dispatchId: row.id,
-      agentRef: row.assignee_orca_session_id || row.assignee_handle || row.id,
+      agentRef: agentRefs[0] || row.id,
+      agentRefs: agentRefs.length ? agentRefs : [row.id],
       at: toIso(at),
       date: dateFrom(at),
       case: failureCase,
@@ -188,6 +190,7 @@ export function parseOrcaFailureRows({ dispatchRows = [], workerRows = [], provi
       source: 'orca-worker',
       dispatchId: row.dispatch_id,
       agentRef: row.source || row.dispatch_id,
+      agentRefs: [row.source, row.dispatch_id].filter(Boolean),
       at: toIso(row.changed_at),
       date: dateFrom(row.changed_at),
       case: failureCase,
@@ -202,10 +205,15 @@ export function parseOrcaFailureRows({ dispatchRows = [], workerRows = [], provi
     }
     const failureCase = classifyFailure({ state: entry.state, reason: entry.reason });
     if (!failureCase) continue;
+    // Provider failures record the worker's own session; link it back to the
+    // creating session (the employee) through dispatch_contexts when known.
+    const creator = entry.creator_orca_session_id || sessionCreators[entry.source] || null;
+    const agentRefs = [entry.source, creator, row.source].filter(Boolean);
     signals.push({
       source: 'orca-provider-failure',
       dispatchId: entry.dispatchId ?? row.source ?? null,
-      agentRef: entry.source || row.source || null,
+      agentRef: agentRefs[0] || null,
+      agentRefs,
       at: toIso(row.changed_at),
       date: dateFrom(row.changed_at),
       case: failureCase,
@@ -224,7 +232,7 @@ export function readOrcaFailedStates(dbPath) {
   const db = new DatabaseSync(dbPath, { readOnly: true });
   try {
     const dispatchRows = db.prepare(
-      'SELECT id, assignee_orca_session_id, assignee_handle, status, last_failure, completed_at FROM dispatch_contexts WHERE status = ?',
+      'SELECT id, assignee_orca_session_id, assignee_handle, creator_orca_session_id, status, last_failure, completed_at FROM dispatch_contexts WHERE status = ?',
     ).all('failed');
     const workerRows = db.prepare(
       'SELECT dispatch_id, source, state, changed_at, reason, model FROM worker_dock_facts WHERE state = ?',
@@ -232,7 +240,12 @@ export function readOrcaFailedStates(dbPath) {
     const providerRows = db.prepare(
       "SELECT source, changed_at, entry FROM worker_dock_provider_failures WHERE json_extract(entry, '$.reason') IS NOT NULL",
     ).all();
-    return parseOrcaFailureRows({ dispatchRows, workerRows, providerRows });
+    const creatorRows = db.prepare(
+      'SELECT assignee_orca_session_id, creator_orca_session_id FROM dispatch_contexts WHERE assignee_orca_session_id IS NOT NULL AND creator_orca_session_id IS NOT NULL',
+    ).all();
+    const sessionCreators = {};
+    for (const row of creatorRows) sessionCreators[row.assignee_orca_session_id] = row.creator_orca_session_id;
+    return parseOrcaFailureRows({ dispatchRows, workerRows, providerRows, sessionCreators });
   } finally {
     db.close();
   }
@@ -262,17 +275,22 @@ export function detectFailedStates({ piSessionsDir = defaultPiSessionsDir(), orc
   return { signals: filtered, gaps };
 }
 
-/** Resolve a signal's agentRef to an employee id: id, Orca bot UUID, orcaName or legacy handle. */
+/** Resolve a signal's agentRef to an employee id: id, Orca bot UUID, orcaName, legacy handle or a stored Orca session id. Accepts one ref or a list of candidates. */
 export function resolveEmployeeId(data, ref) {
-  if (!ref) return null;
-  const value = String(ref);
-  const employee = (data.employees || []).find((candidate) =>
-    candidate.id === value
-    || candidate.bot === value
-    || candidate.legacyBot === value
-    || candidate.orcaName === value
-    || (candidate.orcaName && candidate.orcaName.toLowerCase() === value.toLowerCase()));
-  return employee ? employee.id : null;
+  const refs = Array.isArray(ref) ? ref : [ref];
+  for (const candidateRef of refs) {
+    if (!candidateRef) continue;
+    const value = String(candidateRef);
+    const employee = (data.employees || []).find((candidate) =>
+      candidate.id === value
+      || candidate.bot === value
+      || candidate.legacyBot === value
+      || candidate.orcaName === value
+      || (candidate.orcaName && candidate.orcaName.toLowerCase() === value.toLowerCase())
+      || (Array.isArray(candidate.orcaSessionIds) && candidate.orcaSessionIds.includes(value)));
+    if (employee) return employee.id;
+  }
+  return null;
 }
 
 /**
@@ -305,7 +323,7 @@ export function recordDetectedFailures(data, signals, { resolveEmployee = resolv
   for (const signal of signals || []) {
     const failureCase = signal.case || classifyFailure(signal);
     if (!failureCase) { skipped.push({ signal, reason: 'not-a-failed-state' }); continue; }
-    const employeeId = signal.employeeId || resolveEmployee(data, signal.agentRef);
+    const employeeId = signal.employeeId || resolveEmployee(data, signal.agentRefs || signal.agentRef);
     if (!employeeId) { unresolved.push({ ...signal, case: failureCase }); continue; }
     const result = recordFailedStateLeave(data, employeeId, {
       date: signal.date,
