@@ -1,14 +1,23 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { loadManifest, setChannel, setPolicy, validateManifest } from './manifest.mjs';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { DIR, loadManifest, setChannel, setPolicy, validateManifest } from './manifest.mjs';
 
 test('company policy manifest is valid and lists the HR policy and channels', () => {
   const manifest = loadManifest();
   assert.deepEqual(validateManifest(manifest), []);
   assert.equal(manifest.channels.email, true);
   assert.equal(manifest.channels.slack, true);
-  assert.ok(manifest.policies.some((p) => p.id === 'hr-policy' && p.path === 'hr.md'));
+  assert.ok(manifest.policies.some((p) => p.id === 'hr-policy' && p.path === 'hr.md' && p.version === 2));
   assert.ok(manifest.policies.every((p) => p.version >= 1 && p.status === 'active'));
+});
+
+test('manifest versions match policy frontmatter', () => {
+  for (const policy of loadManifest().policies) {
+    const text = readFileSync(join(DIR, policy.path), 'utf8');
+    assert.match(text, new RegExp(`^version: ${policy.version}$`, 'm'), `${policy.id} version drift`);
+  }
 });
 
 test('invalid manifests are rejected', () => {

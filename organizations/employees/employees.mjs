@@ -11,6 +11,8 @@ export const EMAIL_DOMAIN = 'madebyepsilon.com';
 export const NAME_RE = /^[A-Za-z][A-Za-z'-]{0,63}$/;
 export const ID_RE = /^[a-z0-9][a-z0-9-]{1,62}$/;
 export const STATUSES = ['candidate', 'hired', 'active', 'paused', 'departed'];
+export const LEAVE_TYPES = ['sick', 'vacation'];
+export const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 export const DIR = dirname(fileURLToPath(import.meta.url));
 export const DEFAULT_FILE = join(DIR, 'employees.json');
 export const EVENTS_FILE = join(DIR, 'employees-events.jsonl');
@@ -32,7 +34,7 @@ export function emailFor(firstName) {
 export function validateEmployee(employee) {
   const errors = [];
   if (!employee || typeof employee !== 'object') return ['employee must be an object'];
-  const allowed = ['id', 'firstName', 'middleName', 'lastName', 'email', 'bot', 'orcaBotId', 'orcaName', 'legacyBot', 'profile', 'role', 'model', 'status', 'startedAt', 'reportsTo', 'notes'];
+  const allowed = ['id', 'firstName', 'middleName', 'lastName', 'email', 'bot', 'orcaBotId', 'orcaName', 'legacyBot', 'profile', 'role', 'model', 'status', 'startedAt', 'reportsTo', 'notes', 'leave'];
   for (const key of Object.keys(employee)) if (!allowed.includes(key)) errors.push(`employee ${employee.id} has unknown field ${key}`);
   if (!ID_RE.test(employee.id || '')) errors.push(`invalid employee id: ${employee.id}`);
   for (const field of ['firstName', 'lastName']) {
@@ -70,10 +72,21 @@ export function validateEmployee(employee) {
   if (employee.orcaBotId !== undefined && employee.orcaBotId !== employee.bot) {
     errors.push(`employee ${employee.id}.orcaBotId must match bot`);
   }
+  if (employee.leave !== undefined) {
+    if (!Array.isArray(employee.leave)) errors.push(`employee ${employee.id}.leave must be an array`);
+    else employee.leave.forEach((entry, index) => {
+      if (!entry || typeof entry !== 'object' || Array.isArray(entry)) { errors.push(`employee ${employee.id}.leave[${index}] must be an object`); return; }
+      for (const key of Object.keys(entry)) {
+        if (!['type', 'date'].includes(key)) errors.push(`employee ${employee.id}.leave[${index}] has unknown field ${key}`);
+      }
+      if (!LEAVE_TYPES.includes(entry.type)) errors.push(`employee ${employee.id}.leave[${index}].type must be one of ${LEAVE_TYPES.join(', ')}`);
+      if (typeof entry.date !== 'string' || !DATE_RE.test(entry.date)) errors.push(`employee ${employee.id}.leave[${index}].date must be YYYY-MM-DD`);
+    });
+  }
   if (typeof employee.role !== 'string' || !employee.role.trim()) errors.push(`employee ${employee.id}.role is required`);
   if (typeof employee.model !== 'string' || !employee.model.trim()) errors.push(`employee ${employee.id}.model is required`);
   if (!STATUSES.includes(employee.status)) errors.push(`employee ${employee.id}.status must be one of ${STATUSES.join(', ')}`);
-  if (typeof employee.startedAt !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(employee.startedAt)) {
+  if (typeof employee.startedAt !== 'string' || !DATE_RE.test(employee.startedAt)) {
     errors.push(`employee ${employee.id}.startedAt must be YYYY-MM-DD`);
   }
   return errors;
@@ -174,6 +187,20 @@ export function updateEmployee(data, id, changes) {
   return employee;
 }
 
+export function countLeaveDays(employee, type) {
+  return (employee.leave || []).filter((entry) => entry.type === type).length;
+}
+
+/** Record a leave day ("out sick on <date>") and return the appended entry. */
+export function addLeaveEntry(data, id, entry) {
+  const employee = showEmployee(data, id);
+  const candidate = { ...entry };
+  const errors = validateEmployee({ ...employee, leave: [...(employee.leave || []), candidate] }).filter((error) => error.includes('.leave'));
+  if (errors.length) throw new Error(errors.join('; '));
+  employee.leave = [...(employee.leave || []), candidate];
+  return candidate;
+}
+
 export function mutate(file, fn, eventType) {
   const data = loadEmployees(file);
   const result = fn(data);
@@ -221,8 +248,9 @@ function main(argv) {
     case 'show': result = showEmployee(loadEmployees(file), pos[0] || flags.id); break;
     case 'hire': result = mutate(file, (d) => hireEmployee(d, { firstName: pos[0] || flags.firstName, middleName: flags.middleName, lastName: pos[1] || flags.lastName, email: flags.email, bot: flags.bot, role: flags.role, model: flags.model, status: flags.status, reportsTo: flags.reportsTo, notes: flags.notes }), 'employee.hired'); break;
     case 'update': result = mutate(file, (d) => updateEmployee(d, pos[0] || flags.id, flags), 'employee.updated'); break;
+    case 'leave': result = mutate(file, (d) => addLeaveEntry(d, pos[0] || flags.id, { type: flags.type, date: flags.date }), 'employee.leave'); break;
     default:
-      console.error('Usage: employees.mjs <validate|list|show|hire|update> ...');
+      console.error('Usage: employees.mjs <validate|list|show|hire|update|leave> ...');
       process.exit(1);
   }
   console.log(JSON.stringify(result, null, 2));

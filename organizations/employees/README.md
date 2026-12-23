@@ -2,7 +2,7 @@
 
 Canonical employee records live in `organizations/employees/employees.json`, validated by `organizations/employees/employees.schema.json` and the dependency-free CLI in `organizations/employees/employees.mjs`. Records are reachable from the GUI, API and CLI, and every mutation appends an auditable event to `employees-events.jsonl`.
 
-Each record has `id`, `firstName`, `middleName?`, `lastName`, `email` (`firstname@madebyepsilon.com`), `bot` (the stable Orca bot UUID; `orcaName` holds the current display name and `legacyBot` the old handle), `role`, `model`, `status` (`candidate|hired|active|paused|departed`), `startedAt`, and optional `reportsTo`/`notes`.
+Each record has `id`, `firstName`, `middleName?`, `lastName`, `email` (`firstname@madebyepsilon.com`), `bot` (the stable Orca bot UUID; `orcaName` holds the current display name and `legacyBot` the old handle), `role`, `model`, `status` (`candidate|hired|active|paused|departed`), `startedAt`, and optional `reportsTo`/`notes`/`leave`. Each `leave` entry is `{ type: "sick" | "vacation", date: "YYYY-MM-DD" }`; a failed agent is recorded as out sick for that day, and sick or vacation days are countable with `countLeaveDays`.
 
 ## CLI
 
@@ -12,6 +12,7 @@ node organizations/employees/employees.mjs list
 node organizations/employees/employees.mjs show caspian-epsilon
 node organizations/employees/employees.mjs hire Ada --last-name Lovelace --role Engineer --model 'fable 5.2'
 node organizations/employees/employees.mjs update caspian-epsilon --status active
+node organizations/employees/employees.mjs leave caspian-epsilon --type sick --date 2026-12-24
 ```
 
 Set `EPSILONKIT_EMPLOYEES_FILE` to use another file. `hire` derives the id and email, applies model defaults from `organizations/policies/bot-defaults.md` when `--model` is omitted, and validates the whole registry atomically.

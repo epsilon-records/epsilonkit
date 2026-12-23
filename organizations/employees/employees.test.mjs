@@ -4,8 +4,9 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
-  DEFAULT_FILE, EMAIL_DOMAIN, emailFor, hireEmployee, listEmployees, loadEmployees,
-  saveEmployees, showEmployee, slugFor, updateEmployee, validateEmployees,
+  DEFAULT_FILE, EMAIL_DOMAIN, addLeaveEntry, countLeaveDays, emailFor, hireEmployee,
+  listEmployees, loadEmployees, saveEmployees, showEmployee, slugFor, updateEmployee,
+  validateEmployee, validateEmployees,
 } from './employees.mjs';
 
 const seed = () => ({ schema_version: 1, employees: [] });
@@ -74,6 +75,25 @@ test('mutations persist atomically with audit events', () => {
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('leave records sick and vacation days and counts sick leave', () => {
+  const data = seed();
+  const hired = hireEmployee(data, { firstName: 'Ada', lastName: 'Lovelace', bot: '11111111-2222-3333-4444-555555555555' });
+  // A failed agent is recorded as out sick for that day and draws on sick leave.
+  addLeaveEntry(data, hired.id, { type: 'sick', date: '2026-12-24' });
+  addLeaveEntry(data, hired.id, { type: 'sick', date: '2026-12-27' });
+  addLeaveEntry(data, hired.id, { type: 'vacation', date: '2026-12-31' });
+  assert.deepEqual(validateEmployees(data), []);
+  const employee = showEmployee(data, hired.id);
+  assert.equal(countLeaveDays(employee, 'sick'), 2);
+  assert.equal(countLeaveDays(employee, 'vacation'), 1);
+  assert.throws(() => addLeaveEntry(data, hired.id, { type: 'holiday', date: '2026-01-01' }));
+  assert.throws(() => addLeaveEntry(data, hired.id, { type: 'sick', date: '24-12-2026' }));
+  assert.throws(() => addLeaveEntry(data, hired.id, { type: 'sick', date: '2026-01-02', hours: 4 }));
+  employee.leave.push({ type: 'sick', date: '2026-01-03' });
+  assert.deepEqual(validateEmployees(data), []);
+  assert.ok(validateEmployee({ ...employee, leave: 'sick' }).some((e) => e.includes('.leave must be an array')));
 });
 
 test('pay is rejected because this repository is public', () => {
