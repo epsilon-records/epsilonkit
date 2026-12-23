@@ -83,7 +83,7 @@ export function createVoiceProfileStore(options: VoiceProfileStoreOptions = {}):
   const now = (): Date => options.now?.() ?? new Date()
   // Serialize writes so two settings saves cannot drop each other's profile.
   let queue: Promise<unknown> = Promise.resolve()
-  const ordered = <T,>(run: () => Promise<T>): Promise<T> => {
+  const ordered = <T>(run: () => Promise<T>): Promise<T> => {
     const next = queue.then(run, run)
     queue = next.catch(() => {})
     return next

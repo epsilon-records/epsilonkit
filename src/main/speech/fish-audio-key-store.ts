@@ -31,10 +31,7 @@ type FishAudioKeyStoreOptions = {
   /** Defaults to ~/.orca, the shared credential folder. */
   dir?: string
   /** Defaults to the host secret store; injectable so tests never touch a real keychain. */
-  secretStore?: Pick<
-    SecretStore,
-    'isEncryptionAvailable' | 'encryptString' | 'decryptString'
-  >
+  secretStore?: Pick<SecretStore, 'isEncryptionAvailable' | 'encryptString' | 'decryptString'>
 }
 
 function defaultDir(): string {
@@ -49,8 +46,10 @@ function defaultDir(): string {
 export function createFishAudioKeyStore(options: FishAudioKeyStoreOptions = {}): FishAudioKeyStore {
   const readDir = (): string => options.dir ?? defaultDir()
   const keyPath = (): string => join(readDir(), FISH_AUDIO_TOKEN_FILE)
-  const readStore = (): FishAudioKeyStoreOptions['secretStore'] | SecretStore =>
-    options.secretStore ?? getSecretStore()
+  const readStore = (): Pick<
+    SecretStore,
+    'isEncryptionAvailable' | 'encryptString' | 'decryptString'
+  > => options.secretStore ?? getSecretStore()
   let cached: string | null = null
 
   return {

@@ -40,7 +40,9 @@ export const VoiceCloneSample = lazyZodSchema(() =>
   z.object({
     fileName: requiredString('Missing sample file name'),
     mimeType: requiredString('Missing sample MIME type'),
-    audioBase64: requiredString('Missing voice sample')
+    audioBase64: z
+      .string()
+      .min(1, 'Missing voice sample')
       .max(VOICE_SAMPLE_MAX_BASE64_LENGTH, 'Voice sample is too large')
       .regex(/^[A-Za-z0-9+/]*={0,2}$/, 'Voice sample must be base64'),
     transcript: OptionalString
@@ -60,7 +62,7 @@ export const VoiceCloneParams = lazyZodSchema(() =>
 export const SpeakAsBotParams = lazyZodSchema(() =>
   z.object({
     botId: requiredString('Missing bot ID'),
-    text: requiredString('Missing reply text').max(20_000, 'Reply text is too long'),
+    text: z.string().trim().min(1, 'Missing reply text').max(20_000, 'Reply text is too long'),
     language: OptionalString
   })
 )

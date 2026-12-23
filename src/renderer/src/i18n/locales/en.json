@@ -26195,7 +26195,37 @@
           "correctionWordDescription": "Say it to take back what you just said: “at four, {{word}}, at five”.",
           "correctionWordOff": "None"
         },
-        "localOnlyNotice": "Dictate in any pane on this computer. {{host}} keeps its own settings."
+        "localOnlyNotice": "Dictate in any pane on this computer. {{host}} keeps its own settings.",
+        "cloning": {
+          "provider": "Fish Audio key",
+          "keyUnsealed": "Saved on this computer, unencrypted: this host cannot seal secrets.",
+          "keySealed": "Saved on this computer and sealed by the OS keychain.",
+          "keyMissing": "Add a Fish Audio key to speak in cloned voices.",
+          "disconnect": "Disconnect",
+          "keyLabel": "API key",
+          "saveKey": "Save key",
+          "addVoice": "Clone a person's voice",
+          "botId": "Person (bot id)",
+          "choose": "Choose…",
+          "voiceTitle": "Voice name",
+          "consentPerson": "Who gave permission",
+          "consentEvidence": "How it was given",
+          "evidenceSelf": "They recorded it",
+          "evidenceWritten": "Written permission",
+          "consentReference": "Where the permission is kept (optional)",
+          "consentStatement": "Permission, in their words",
+          "samples": "Voice samples (10–30 s each)",
+          "sampleCount": "Voice samples are ready.",
+          "sampleHint": "Samples are uploaded once for cloning and are not kept on this computer.",
+          "clone": "Create voice",
+          "testLine": "This is my voice, saying a short line out loud.",
+          "title": "Cloned voices",
+          "description": "Give each person a voice of their own, cloned from their recorded permission.",
+          "consentNotice": "Only clone a voice with that person's written permission. The permission is stored with the voice and can be revoked.",
+          "blocked": "Cloud voice is turned off by your team, so cloned voices are unavailable. Dictation keeps running on this computer.",
+          "libraryVoice": "Library voice",
+          "noConsent": "No consent recorded: this voice will not be used."
+        }
       },
       "advanced": {
         "localOnlyNotice": "Compatibility settings apply to this computer only. {{host}} keeps its own settings."

@@ -90,11 +90,21 @@ export function sanitizeFishAudioErrorMessage(message: string, apiKey = ''): str
 }
 
 function errorCodeForStatus(status: number): FishAudioErrorCode {
-  if (status === 400 || status === 415) return 'bad_request'
-  if (status === 401 || status === 403) return 'unauthorized'
-  if (status === 402) return 'payment_required'
-  if (status === 404) return 'not_found'
-  if (status === 429) return 'rate_limited'
+  if (status === 400 || status === 415) {
+    return 'bad_request'
+  }
+  if (status === 401 || status === 403) {
+    return 'unauthorized'
+  }
+  if (status === 402) {
+    return 'payment_required'
+  }
+  if (status === 404) {
+    return 'not_found'
+  }
+  if (status === 429) {
+    return 'rate_limited'
+  }
   return 'provider_error'
 }
 
@@ -172,21 +182,17 @@ export async function synthesizeFishAudioSpeech(
     latency: request.latency ?? 'balanced',
     ...(request.language ? { language: request.language } : {})
   }
-  const response = await authorizedRequest(
-    urlFor(FISH_AUDIO_TTS_PATH),
-    deps,
-    (apiKey) => ({
-      method: 'POST',
-      credentials: 'omit',
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-        // The documented TTS model selector; s3-pro-free is the same model on the free tier.
-        model: deps.ttsModel ?? FISH_AUDIO_DEFAULT_TTS_MODEL
-      },
-      body: JSON.stringify(body)
-    })
-  )
+  const response = await authorizedRequest(urlFor(FISH_AUDIO_TTS_PATH), deps, (apiKey) => ({
+    method: 'POST',
+    credentials: 'omit',
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      'Content-Type': 'application/json',
+      // The documented TTS model selector; s3-pro-free is the same model on the free tier.
+      model: deps.ttsModel ?? FISH_AUDIO_DEFAULT_TTS_MODEL
+    },
+    body: JSON.stringify(body)
+  }))
   return {
     audio: new Uint8Array(await response.arrayBuffer()),
     contentType: response.headers.get('content-type') ?? `audio/${format}`,
@@ -212,25 +218,22 @@ export async function cloneFishAudioVoice(
   // Private: a cloned person's voice must never become a public or unlisted model.
   form.set('visibility', 'private')
   for (const sample of request.samples) {
+    // Copy into a fresh ArrayBuffer-backed view: Blob rejects SharedArrayBuffer-backed views.
     form.append(
       'voices',
-      new Blob([sample.bytes], { type: sample.mimeType }),
+      new Blob([new Uint8Array(sample.bytes)], { type: sample.mimeType }),
       sample.fileName
     )
     if (sample.transcript) {
       form.append('texts', sample.transcript)
     }
   }
-  const response = await authorizedRequest(
-    urlFor(FISH_AUDIO_MODEL_PATH),
-    deps,
-    (apiKey) => ({
-      method: 'POST',
-      credentials: 'omit',
-      headers: { Authorization: `Bearer ${apiKey}` },
-      body: form
-    })
-  )
+  const response = await authorizedRequest(urlFor(FISH_AUDIO_MODEL_PATH), deps, (apiKey) => ({
+    method: 'POST',
+    credentials: 'omit',
+    headers: { Authorization: `Bearer ${apiKey}` },
+    body: form
+  }))
   return parseVoiceModel(await response.json())
 }
 
@@ -255,7 +258,13 @@ function parseVoiceModel(body: unknown): FishAudioVoiceModel {
   if (!body || typeof body !== 'object') {
     throw new FishAudioRequestError('provider_error', 'Fish Audio returned an unreadable voice')
   }
-  const record = body as { _id?: unknown; id?: unknown; title?: unknown; state?: unknown; visibility?: unknown }
+  const record = body as {
+    _id?: unknown
+    id?: unknown
+    title?: unknown
+    state?: unknown
+    visibility?: unknown
+  }
   const id = typeof record._id === 'string' ? record._id : record.id
   if (typeof id !== 'string' || !id) {
     throw new FishAudioRequestError('provider_error', 'Fish Audio returned a voice without an id')

@@ -82,9 +82,7 @@ export const VOICE_PROFILE_MISSING_ERROR = 'voice_profile_missing'
 export const VOICE_PROFILE_UNUSABLE_ERROR = 'voice_profile_not_ready'
 export const FISH_AUDIO_KEY_MISSING_ERROR = 'fish_audio_key_missing'
 
-export type VoiceProfileSpeakability =
-  | { ok: true }
-  | { ok: false; code: string; message: string }
+export type VoiceProfileSpeakability = { ok: true } | { ok: false; code: string; message: string }
 
 /**
  * Speak-time gate. Library voices pass; a cloned voice passes only with a complete consent

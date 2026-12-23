@@ -17,7 +17,10 @@ const dirs: string[] = []
 async function store() {
   const dir = await mkdtemp(join(tmpdir(), 'orca-voice-profile-'))
   dirs.push(dir)
-  return { dir, store: createVoiceProfileStore({ dir, now: () => new Date('2026-01-06T00:00:00.000Z') }) }
+  return {
+    dir,
+    store: createVoiceProfileStore({ dir, now: () => new Date('2026-01-06T00:00:00.000Z') })
+  }
 }
 
 afterEach(async () => {

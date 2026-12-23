@@ -89,7 +89,12 @@ describe('cloneFishAudioVoice', () => {
       deps(async (_url, init) => {
         body = init.body as FormData
         return new Response(
-          JSON.stringify({ _id: 'voice-abc', title: 'Ada', state: 'trained', visibility: 'private' }),
+          JSON.stringify({
+            _id: 'voice-abc',
+            title: 'Ada',
+            state: 'trained',
+            visibility: 'private'
+          }),
           { status: 201, headers: { 'content-type': 'application/json' } }
         )
       })
@@ -134,11 +139,12 @@ describe('team policy and credentials', () => {
   it('reports an unauthorized key without echoing it', async () => {
     const error = await synthesizeFishAudioSpeech(
       { text: 'Hi.', voiceModelId: 'voice-123' },
-      deps(async () =>
-        new Response(JSON.stringify({ status: 401, message: `Invalid key ${KEY}` }), {
-          status: 401,
-          headers: { 'content-type': 'application/json' }
-        })
+      deps(
+        async () =>
+          new Response(JSON.stringify({ status: 401, message: `Invalid key ${KEY}` }), {
+            status: 401,
+            headers: { 'content-type': 'application/json' }
+          })
       )
     ).catch((caught: unknown) => caught)
 

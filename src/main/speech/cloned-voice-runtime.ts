@@ -66,7 +66,9 @@ export async function speakBotReply(request: {
   }
 }
 
-export function cloneBotVoice(request: Parameters<typeof cloneVoiceForPerson>[0]): Promise<PersonVoiceProfile> {
+export function cloneBotVoice(
+  request: Parameters<typeof cloneVoiceForPerson>[0]
+): Promise<PersonVoiceProfile> {
   return cloneVoiceForPerson(request, deps())
 }
 

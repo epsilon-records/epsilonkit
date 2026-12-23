@@ -17,7 +17,7 @@ const fakeSealedStore = {
     if (!cipher.subarray(0, 2).equals(SEAL_PREFIX)) {
       throw new Error('not sealed by this store')
     }
-    return cipher.subarray(2, cipher.length - 2).toString('utf8')
+    return cipher.subarray(2, -2).toString('utf8')
   }
 }
 
@@ -56,9 +56,9 @@ describe('fish audio key store', () => {
     expect(await store.protection()).toBe('sealed')
     expect(await store.read()).toBe(KEY)
     // The file is sealed, not the bare key, so a backup of it hands out no credential.
-    expect((await readFile(join(dir, FISH_AUDIO_TOKEN_FILE))).equals(Buffer.from(KEY, 'utf8'))).toBe(
-      false
-    )
+    expect(
+      (await readFile(join(dir, FISH_AUDIO_TOKEN_FILE))).equals(Buffer.from(KEY, 'utf8'))
+    ).toBe(false)
   })
 
   it('a fresh store reads the saved key and forgets it on clear', async () => {

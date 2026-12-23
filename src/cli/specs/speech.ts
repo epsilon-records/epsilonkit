@@ -67,7 +67,7 @@ export const SPEECH_COMMAND_SPECS: CommandSpec[] = [
   },
   {
     path: ['speech', 'voice', 'remove'],
-    summary: 'Remove one person\'s voice profile, and with it the pointer to their cloned voice',
+    summary: "Remove one person's voice profile, and with it the pointer to their cloned voice",
     usage: 'epsilonkit speech voice remove --bot <bot-id> [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'bot'],
     examples: ['epsilonkit speech voice remove --bot bot-123']

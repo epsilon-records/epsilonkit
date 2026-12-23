@@ -76,7 +76,12 @@ export async function speakAsPerson(
       ...(deps.ttsModel ? { ttsModel: deps.ttsModel } : {})
     }
   )
-  return { ...result, botId: profile.botId, voiceModelId: profile.voiceModelId, cloned: profile.source === 'cloned' }
+  return {
+    ...result,
+    botId: profile.botId,
+    voiceModelId: profile.voiceModelId,
+    cloned: profile.source === 'cloned'
+  }
 }
 
 export type CloneVoiceForPersonRequest = {

@@ -40,7 +40,9 @@ function deps(store: VoiceProfileStore, overrides: Partial<ClonedVoiceDeps> = {}
 }
 
 const audioFetch = (bytes: number[] = [7, 7, 7]) =>
-  vi.fn(async () => new Response(new Uint8Array(bytes), { status: 200 }))
+  vi.fn(
+    async (_url: string, _init: RequestInit) => new Response(new Uint8Array(bytes), { status: 200 })
+  )
 
 describe('speakAsPerson', () => {
   it('synthesizes a reply in the bots cloned voice', async () => {
@@ -55,7 +57,10 @@ describe('speakAsPerson', () => {
     })
     const fetchImpl = audioFetch()
 
-    const result = await speakAsPerson({ botId: 'bot-ada', text: 'Yes, I read it.' }, deps(store, { fetch: fetchImpl }))
+    const result = await speakAsPerson(
+      { botId: 'bot-ada', text: 'Yes, I read it.' },
+      deps(store, { fetch: fetchImpl })
+    )
 
     expect(result.voiceModelId).toBe('voice-ada')
     expect(result.cloned).toBe(true)
@@ -169,9 +174,7 @@ describe('cloneVoiceForPerson', () => {
       {
         botId: 'bot-ada',
         title: 'Ada',
-        samples: [
-          { bytes: new Uint8Array([1, 2, 3]), fileName: 'ada.wav', mimeType: 'audio/wav' }
-        ],
+        samples: [{ bytes: new Uint8Array([1, 2, 3]), fileName: 'ada.wav', mimeType: 'audio/wav' }],
         consent
       },
       deps(store, { fetch: fetchImpl })
@@ -212,7 +215,8 @@ describe('cloneVoiceForPerson', () => {
       consent
     })
     const fetchImpl = vi.fn(
-      async () => new Response(JSON.stringify({ _id: 'voice-new', state: 'trained' }), { status: 200 })
+      async () =>
+        new Response(JSON.stringify({ _id: 'voice-new', state: 'trained' }), { status: 200 })
     )
 
     const profile = await refreshClonedVoiceState('bot-ada', deps(store, { fetch: fetchImpl }))
