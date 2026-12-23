@@ -1,6 +1,4 @@
-import {
-  CLOUD_VOICE_BLOCKED_BY_TEAM_ERROR
-} from '../../shared/speech/dictation/host-dictation-error-messages'
+import { CLOUD_VOICE_BLOCKED_BY_TEAM_ERROR } from './voice-team-policy'
 import {
   VOICE_CONSENT_REQUIRED_ERROR,
   VOICE_PROFILE_UNUSABLE_ERROR,

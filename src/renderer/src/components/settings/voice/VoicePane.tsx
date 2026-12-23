@@ -28,6 +28,8 @@ import { SettingsGroup } from '../section-layout/SettingsGroup'
 import { VoiceSpeechGpuSetting } from './VoiceSpeechGpuSetting'
 import { useTranslate } from '@/i18n/use-translate'
 import { readIpcErrorMessage } from '@/runtime/errors/ipc-error'
+import { useEpsilonKitTeamFeatureBlocked } from '@/lib/epsilonkit-team-policy'
+import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../../../shared/epsilonkit-profiles/epsilonkit-cloud-team-policy'
 import { useLanguageReadiness } from '@/i18n/language-readiness'
 import { speechModelRatingLanguage } from '../../../../../shared/speech/models/speech-model-quality'
 import {
@@ -50,6 +52,7 @@ export function VoicePane({
   const t = useTranslate()
   // Keep fallback identity stable so parent renders cannot repeat fetch effects.
   const [defaultVoiceSettings] = useState(getDefaultVoiceSettings)
+  const cloudBlocked = useEpsilonKitTeamFeatureBlocked(ORCA_CLOUD_TEAM_POLICY_FLAGS.cloudVoice)
   const voiceSettings = settings.voice ?? defaultVoiceSettings
   const modelStates = useAppStoreKey('modelStates')
   const refreshModelStates = appStoreActions.refreshModelStates

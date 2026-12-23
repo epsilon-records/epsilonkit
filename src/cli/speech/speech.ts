@@ -88,7 +88,7 @@ export const SPEECH_HANDLERS: Record<string, CommandHandler> = {
   'speech fish-key set': async ({ client, json }) => {
     const apiKey = await readApiKeyFromStdin({
       name: 'a Fish Audio key',
-      pipeExample: 'printf %s "$FISH_AUDIO_API_KEY" | orca speech fish-key set',
+      pipeExample: 'printf %s "$FISH_AUDIO_API_KEY" | epsilonkit speech fish-key set',
       maxLength: 1024
     })
     const result = await callOpenAiKeyMethod(client, 'speech.fishAudioKey.set', { apiKey })
@@ -111,7 +111,7 @@ export const SPEECH_HANDLERS: Record<string, CommandHandler> = {
     if (!botId) {
       throw new RuntimeClientError(
         'invalid_argument',
-        'Pass --bot <bot-id>, e.g. orca speech voice remove --bot bot-123'
+        'Pass --bot <bot-id>, e.g. epsilonkit speech voice remove --bot bot-123'
       )
     }
     const result = await client.call<{ removed: boolean }>('speech.voiceProfiles.remove', { botId })
