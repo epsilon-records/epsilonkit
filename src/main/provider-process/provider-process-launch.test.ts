@@ -47,7 +47,7 @@ describe('resolveProviderChildEnv', () => {
       {
         PATH: 'C:\\minimal\\bin',
         SYSTEMROOT: 'C:\\Windows',
-        epsilonkit_pane_key: 'stale',
+        orca_pane_key: 'stale',
         agy_cli_disable_auto_update: 'false'
       }
     )
