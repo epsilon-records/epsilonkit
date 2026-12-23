@@ -18,12 +18,16 @@ test('seed records are valid and emails use firstname@madebyepsilon.com', () => 
     assert.ok(employee.email.split('@')[0].length > 0);
   }
   // The owner-set exception: personal-assistant uses quill@madebyepsilon.com.
-  assert.equal(showEmployee(data, 'personal-assistant').email, 'quill@madebyepsilon.com');
+  const assistant = data.employees.find((e) => e.legacyBot === 'personal-assistant');
+  assert.equal(assistant.email, 'quill@madebyepsilon.com');
+  // Records are keyed by the stable Orca bot UUID, not the old handle.
+  assert.match(assistant.bot, /^[0-9a-f-]{36}$/);
+  assert.equal(assistant.orcaBotId, assistant.bot);
 });
 
 test('hire derives id/email/status and rejects duplicates', () => {
   const data = seed();
-  const hired = hireEmployee(data, { firstName: 'Ada', lastName: 'Lovelace', role: 'Engineer', model: 'fable 5.2', bot: 'ada' });
+  const hired = hireEmployee(data, { firstName: 'Ada', lastName: 'Lovelace', role: 'Engineer', model: 'fable 5.2', bot: '11111111-2222-3333-4444-555555555555', legacyBot: 'ada' });
   assert.equal(hired.id, 'ada-lovelace');
   assert.equal(hired.email, 'ada@madebyepsilon.com');
   assert.equal(hired.status, 'hired');
@@ -35,7 +39,7 @@ test('hire derives id/email/status and rejects duplicates', () => {
 test('names, email domain and status are validated', () => {
   assert.equal(slugFor('Grace Brewster Hopper'), 'grace-brewster-hopper');
   const data = seed();
-  const hired = hireEmployee(data, { firstName: 'Grace', lastName: 'Hopper' });
+  const hired = hireEmployee(data, { firstName: 'Grace', lastName: 'Hopper', bot: '11111111-2222-3333-4444-666666666666' });
   assert.throws(() => updateEmployee(data, hired.id, { email: 'grace@example.com' }));
   assert.throws(() => updateEmployee(data, hired.id, { status: 'fired' }));
   assert.throws(() => updateEmployee(data, hired.id, { firstName: '123' }));
@@ -49,8 +53,8 @@ test('unknown fields and duplicates are rejected', () => {
   data.employees.push({ id: 'bad', firstName: 'A', lastName: 'B', email: 'a@madebyepsilon.com', bot: 'a', role: 'x', model: 'y', status: 'active', startedAt: '2026-01-01', salary: 1 });
   assert.ok(validateEmployees(data).length > 0);
   const dup = { schema_version: 1, employees: [
-    { id: 'a', firstName: 'A', lastName: 'B', email: 'a@madebyepsilon.com', bot: 'a', role: 'x', model: 'y', status: 'active', startedAt: '2026-01-01' },
-    { id: 'a', firstName: 'C', lastName: 'D', email: 'c@madebyepsilon.com', bot: 'c', role: 'x', model: 'y', status: 'active', startedAt: '2026-01-01' },
+    { id: 'a', firstName: 'A', lastName: 'B', email: 'a@madebyepsilon.com', bot: '11111111-2222-3333-4444-888888888888', role: 'x', model: 'y', status: 'active', startedAt: '2026-01-01' },
+    { id: 'a', firstName: 'C', lastName: 'D', email: 'c@madebyepsilon.com', bot: '11111111-2222-3333-4444-999999999999', role: 'x', model: 'y', status: 'active', startedAt: '2026-01-01' },
   ] };
   assert.ok(validateEmployees(dup).some((e) => e.includes('duplicate employee id')));
 });
@@ -61,7 +65,7 @@ test('mutations persist atomically with audit events', () => {
     const file = join(dir, 'employees.json');
     writeFileSync(file, JSON.stringify(seed()));
     const data = loadEmployees(file);
-    const hired = hireEmployee(data, { firstName: 'Alan', lastName: 'Turing', role: 'Researcher' });
+    const hired = hireEmployee(data, { firstName: 'Alan', lastName: 'Turing', role: 'Researcher', bot: '11111111-2222-3333-4444-777777777777' });
     saveEmployees(data, file, { type: 'employee.hired', subject: { id: hired.id } }, join(dir, 'events.jsonl'));
     assert.equal(listEmployees(loadEmployees(file)).length, 1);
     const events = readFileSync(join(dir, 'events.jsonl'), 'utf8').trim().split('\n').map(JSON.parse);
