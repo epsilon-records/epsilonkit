@@ -7,3 +7,8 @@ Every bot setup must read and link the versioned organizational policies in [org
 - [Finance, valuation and reporting](organizations/policies/finance.md)
 
 Policy changes require a reviewed PR with version/supersedes updates in frontmatter.
+
+- [HR policy](organizations/policies/hr.md)
+- [Company policy manifest](organizations/policies/manifest.json) (editable in the GUI or by manifest; `organizations/policies/manifest.mjs` validates it)
+
+Employee records and the hiring flow live in [organizations/employees](organizations/employees/README.md).
