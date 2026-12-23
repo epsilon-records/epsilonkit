@@ -6327,6 +6327,15 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
   --ek-shadow: #17171b;
   --ek-lilac: #c6bbff;
   --ek-mint: #91e4bf;
+  --ek-active: var(--ek-signal);
+  --ek-active-foreground: var(--ek-ink);
+  --worktree-sidebar-border: var(--foreground);
+  --worktree-sidebar-section-divider: color-mix(in srgb, var(--foreground) 32%, transparent);
+  --worktree-sidebar-ring: var(--ring);
+  --worktree-sidebar-active: var(--ek-active);
+  --worktree-sidebar-active-border: var(--ek-ink);
+  --floating-border: var(--ek-edge);
+  --menu-separator: color-mix(in srgb, var(--ek-edge) 30%, transparent);
 
   &.dark {
     --background: #141419;
@@ -6342,12 +6351,21 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
     --ek-shadow: #000;
     --ek-lilac: #54458c;
     --ek-mint: #215e50;
+    --ek-active: var(--ek-lilac);
+    --ek-active-foreground: var(--foreground);
+    --worktree-sidebar-active-border: var(--foreground);
   }
 
   &
     :is(
       [data-slot='dialog-content'],
       [data-slot='dropdown-menu-content'],
+      [data-slot='dropdown-menu-sub-content'],
+      [data-slot='context-menu-content'],
+      [data-slot='context-menu-sub-content'],
+      [data-slot='select-content'],
+      [data-slot='popover-content'],
+      [data-slot='command-dialog-content'],
       .ek-chat-home,
       [data-onboarding-modal]
     ) {
@@ -6434,5 +6452,91 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
       color: var(--ek-ink);
       border-color: var(--ek-ink);
     }
+  }
+
+  /* EpsilonKit sidebar: crisp edges, hard active paint and readable hover states. */
+  &
+    [data-worktree-card-surface][data-worktree-card-active='primary']:not(
+      [data-worktree-card-marker]
+    ) {
+    border: 2px solid var(--worktree-sidebar-active-border);
+    border-radius: var(--radius);
+    background: var(--worktree-sidebar-active);
+    color: var(--ek-active-foreground);
+    box-shadow: 3px 3px 0 var(--ek-shadow);
+  }
+
+  & [data-worktree-card-surface][data-worktree-card-active='secondary'] {
+    border: 2px solid color-mix(in srgb, var(--ek-edge) 65%, transparent);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--ek-active) 45%, var(--sidebar));
+    color: var(--ek-active-foreground);
+  }
+
+  &
+    [data-worktree-card-surface]:not([data-worktree-card-active]):not(
+      [data-worktree-card-selected]
+    ):not([data-worktree-card-marker]):hover {
+    border: 1px solid color-mix(in srgb, var(--ek-edge) 34%, transparent);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--ek-active) 15%, var(--sidebar));
+  }
+
+  &
+    [data-worktree-card-surface][data-worktree-card-selected]:not([data-worktree-card-active]):not(
+      [data-worktree-card-marker]
+    ) {
+    border: 2px solid color-mix(in srgb, var(--ek-edge) 65%, transparent);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--ek-active) 42%, var(--sidebar));
+  }
+
+  & .worktree-sidebar :is(button, a)[aria-current='page'] {
+    border: 2px solid var(--ek-edge);
+    border-radius: var(--radius);
+    background: var(--ek-active);
+    color: var(--ek-active-foreground);
+    box-shadow: 2px 2px 0 var(--ek-shadow);
+    font-weight: 700;
+  }
+
+  & .worktree-sidebar :is(button, a)[aria-current='page'] :is(svg, span) {
+    color: inherit;
+  }
+
+  /* EpsilonKit tabs: the active tab gets the same hard signal paint as sidebar selection. */
+  & .terminal-tab-strip [data-active='true'] {
+    border: 2px solid var(--ek-edge);
+    border-radius: var(--radius);
+    background: var(--ek-active);
+    color: var(--ek-active-foreground);
+    box-shadow: 2px 2px 0 var(--ek-shadow);
+    font-weight: 700;
+  }
+
+  & .terminal-tab-strip [data-active='true'] :is(svg, span, button) {
+    color: inherit;
+  }
+
+  & .terminal-tab-strip [data-active='false']:hover {
+    background: color-mix(in srgb, var(--ek-active) 14%, var(--tab-active-base));
+  }
+
+  /* EpsilonKit menus: stronger surface edges and unmistakable highlighted rows. */
+  &
+    :is(
+      [data-slot='dropdown-menu-item'],
+      [data-slot='dropdown-menu-checkbox-item'],
+      [data-slot='dropdown-menu-radio-item'],
+      [data-slot='context-menu-item'],
+      [data-slot='context-menu-checkbox-item'],
+      [data-slot='context-menu-radio-item'],
+      [data-slot='select-item'],
+      [data-slot='command-item']
+    ):is(:focus, :hover, [data-highlighted], [data-selected='true'], [data-current='true']) {
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: var(--accent-foreground);
+    font-weight: 600;
   }
 }
