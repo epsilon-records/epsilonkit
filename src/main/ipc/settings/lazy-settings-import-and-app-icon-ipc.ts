@@ -5,7 +5,8 @@ import { registerLazyIpcHandleGroup } from '../lazy-ipc-handle-group'
 const SETTINGS_IMPORT_CHANNELS = [
   'settings:previewGhosttyImport',
   'settings:previewKittyImport',
-  'settings:previewWarpThemeImport'
+  'settings:previewWarpThemeImport',
+  'settings:previewOrcaConfigImport'
 ] as const
 
 const CUSTOM_APP_ICON_CHANNELS = [

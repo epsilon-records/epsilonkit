@@ -16,6 +16,7 @@ import {
   getUpdateDelaySearchEntry
 } from '../updates/updates-search'
 import { getDefaultWorktreeHostSearchEntry } from './default-worktree-host-search'
+import { getOrcaConfigImportSearchEntry } from './orca-config-import/orca-config-import-search'
 
 export const getGeneralWorkspaceSearchDescriptors = createLocalizedCatalog(() => [
   generalSetting(GENERAL_SETTING_ANCHORS.folder, {
@@ -240,7 +241,8 @@ export function getGeneralPaneSearchEntries(
     ...getGeneralEditorSearchEntries(),
     ...getGeneralCliSearchEntries(),
     ...getGeneralUpdateSearchEntries(options),
-    ...getGeneralSupportSearchEntries()
+    ...getGeneralSupportSearchEntries(),
+    getOrcaConfigImportSearchEntry()
   ]
 }
 

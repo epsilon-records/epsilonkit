@@ -4,6 +4,7 @@ import type { Store } from '../../persistence/loading-store/store'
 import { previewGhosttyImport } from '../../ghostty/index'
 import { previewKittyImport } from '../../kitty/index'
 import { previewWarpThemeImport } from '../../warp-themes/index'
+import { previewOrcaConfigImport } from '../../epsilonkit-profiles/orca-config-import/orca-config-import'
 
 // Omitted sources fall back to each importer's auto-discovery default.
 export function registerSettingsImportHandlers(
@@ -18,5 +19,8 @@ export function registerSettingsImportHandlers(
   )
   ipc.handle('settings:previewWarpThemeImport', (event, source?: unknown) =>
     previewWarpThemeImport(store, source, event.sender)
+  )
+  ipc.handle('settings:previewOrcaConfigImport', (event, source?: unknown) =>
+    previewOrcaConfigImport(store, source, event.sender)
   )
 }

@@ -9,6 +9,10 @@ import type {
   TerminalConfigImportPreview,
   TerminalConfigImportSource
 } from '../../../shared/terminal/appearance/terminal-config-import-preview'
+import type {
+  OrcaConfigImportPreview,
+  OrcaConfigImportSource
+} from '../../../shared/epsilonkit-profiles/orca-config-import-types'
 
 export type SettingsApi = {
   get: () => Promise<GlobalSettings>
@@ -26,6 +30,8 @@ export type SettingsApi = {
   ) => Promise<TerminalConfigImportPreview>
   previewKittyImport: (source?: TerminalConfigImportSource) => Promise<TerminalConfigImportPreview>
   previewWarpThemeImport: (source: WarpThemeImportSource) => Promise<WarpThemeImportPreview>
+  /** Desktop only: preview importing an Orca data folder into the active profile. */
+  previewOrcaConfigImport?: (source: OrcaConfigImportSource) => Promise<OrcaConfigImportPreview>
   onChanged: (callback: (updates: Partial<GlobalSettings>) => void) => () => void
 }
 
