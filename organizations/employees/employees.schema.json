@@ -90,6 +90,61 @@
           "legacyBot": {
             "type": "string",
             "minLength": 1
+          },
+          "profile": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "pronouns",
+              "gender",
+              "orientation",
+              "structure",
+              "bio"
+            ],
+            "properties": {
+              "pronouns": {
+                "type": "string",
+                "minLength": 1
+              },
+              "gender": {
+                "type": "string",
+                "minLength": 1
+              },
+              "orientation": {
+                "type": "string",
+                "minLength": 1
+              },
+              "structure": {
+                "type": "string",
+                "minLength": 1
+              },
+              "partners": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "household": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "children": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "traits": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "bio": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
           }
         }
       }

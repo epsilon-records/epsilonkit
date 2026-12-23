@@ -213,7 +213,7 @@
       "lastName": "Epsilon",
       "email": "caspian@madebyepsilon.com",
       "bot": "45b48886-1a29-475d-824b-73bd9a3ed373",
-      "role": "Principal Engineer",
+      "role": "Vice President of Engineering",
       "model": "deepseek 4.1 flash",
       "status": "active",
       "startedAt": "2026-12-23",
@@ -234,7 +234,9 @@
           "calm under pressure"
         ],
         "bio": "Principal engineer. Writes the plan, then writes the tests."
-      }
+      },
+      "reportsTo": "Tycho Brandt (CTO)",
+      "notes": "Promoted to Vice President of Engineering on 2026-12-23. Reports to the CTO, Tycho Brandt. No salary or equity change yet."
     },
     {
       "id": "infrastructure",

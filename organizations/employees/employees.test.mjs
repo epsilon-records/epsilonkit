@@ -75,3 +75,10 @@ test('mutations persist atomically with audit events', () => {
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('pay is rejected because this repository is public', () => {
+  assert.doesNotMatch(readFileSync(DEFAULT_FILE, 'utf8'), /salary(Usd|Note)|equity(Percent|Extra)/);
+  const data = loadEmployees(DEFAULT_FILE);
+  data.employees[0].compensation = {};
+  assert.match(validateEmployees(data).join(), /must not include compensation/);
+});

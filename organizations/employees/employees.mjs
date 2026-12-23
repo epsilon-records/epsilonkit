@@ -32,7 +32,7 @@ export function emailFor(firstName) {
 export function validateEmployee(employee) {
   const errors = [];
   if (!employee || typeof employee !== 'object') return ['employee must be an object'];
-  const allowed = ['id', 'firstName', 'middleName', 'lastName', 'email', 'bot', 'orcaBotId', 'orcaName', 'legacyBot', 'role', 'model', 'status', 'startedAt', 'reportsTo', 'notes'];
+  const allowed = ['id', 'firstName', 'middleName', 'lastName', 'email', 'bot', 'orcaBotId', 'orcaName', 'legacyBot', 'profile', 'role', 'model', 'status', 'startedAt', 'reportsTo', 'notes'];
   for (const key of Object.keys(employee)) if (!allowed.includes(key)) errors.push(`employee ${employee.id} has unknown field ${key}`);
   if (!ID_RE.test(employee.id || '')) errors.push(`invalid employee id: ${employee.id}`);
   for (const field of ['firstName', 'lastName']) {
@@ -45,6 +45,24 @@ export function validateEmployee(employee) {
     errors.push(`employee ${employee.id}.email must be firstname@${EMAIL_DOMAIN}`);
   }
   if (typeof employee.bot !== 'string' || !employee.bot.trim()) errors.push(`employee ${employee.id}.bot is required`);
+  // This repository is public: pay lives only in the private organization repository.
+  if (employee.compensation !== undefined) errors.push(`employee ${employee.id} must not include compensation in this public repository`);
+  if (employee.profile !== undefined) {
+    const profile = employee.profile;
+    if (!profile || typeof profile !== 'object' || Array.isArray(profile)) errors.push(`employee ${employee.id}.profile must be an object`);
+    else {
+      for (const key of ['pronouns', 'gender', 'orientation', 'structure', 'bio']) {
+        if (typeof profile[key] !== 'string' || !profile[key].trim()) errors.push(`employee ${employee.id}.profile.${key} is required`);
+      }
+      for (const key of ['partners', 'household', 'traits']) {
+        if (profile[key] !== undefined && !Array.isArray(profile[key])) errors.push(`employee ${employee.id}.profile.${key} must be an array`);
+      }
+      if (profile.children !== undefined && (!Number.isInteger(profile.children) || profile.children < 0)) errors.push(`employee ${employee.id}.profile.children must be a non-negative integer`);
+      for (const key of Object.keys(profile)) {
+        if (!['pronouns', 'gender', 'orientation', 'structure', 'partners', 'household', 'children', 'traits', 'bio'].includes(key)) errors.push(`employee ${employee.id}.profile has unknown field ${key}`);
+      }
+    }
+  }
   // bot is the stable Orca bot id (UUID); the old handle is kept in legacyBot.
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(employee.bot)) {
     errors.push(`employee ${employee.id}.bot must be the Orca bot UUID`);
