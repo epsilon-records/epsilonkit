@@ -128,18 +128,21 @@ export function hireEmployee(data, input, defaults = {}) {
 
 export function updateEmployee(data, id, changes) {
   const employee = showEmployee(data, id);
+  // Validate a candidate copy first so a rejected change never leaves a half-mutated record.
+  const candidate = { ...employee };
   for (const field of ['firstName', 'middleName', 'lastName', 'bot', 'role', 'model', 'status', 'startedAt', 'reportsTo', 'notes']) {
     if (changes[field] === undefined) continue;
-    if (field === 'middleName' && (changes[field] === null || changes[field] === '')) { delete employee.middleName; continue; }
-    employee[field] = changes[field];
+    if (field === 'middleName' && (changes[field] === null || changes[field] === '')) { delete candidate.middleName; continue; }
+    candidate[field] = changes[field];
   }
-  if (changes.email !== undefined && changes.email !== employee.email) {
+  if (changes.email !== undefined && changes.email !== candidate.email) {
     if (!/^[a-z0-9._%+-]+@madebyepsilon\.com$/.test(changes.email)) throw new Error(`email must be firstname@${EMAIL_DOMAIN}`);
-    if (data.employees.some((e) => e.email === changes.email && e.id !== employee.id)) throw new Error(`email already in use: ${changes.email}`);
-    employee.email = changes.email;
+    if (data.employees.some((e) => e.email === changes.email && e.id !== candidate.id)) throw new Error(`email already in use: ${changes.email}`);
+    candidate.email = changes.email;
   }
-  const errors = validateEmployee(employee);
+  const errors = validateEmployee(candidate);
   if (errors.length) throw new Error(errors.join('; '));
+  Object.assign(employee, candidate);
   return employee;
 }
 
