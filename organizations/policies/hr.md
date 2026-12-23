@@ -1,7 +1,7 @@
 ---
 id: hr-policy
 title: HR policy
-version: 2
+version: 3
 status: active
 owner: Nathaniel Houk
 effective_date: 2026-12-23
@@ -20,4 +20,7 @@ supersedes: null
 
 - Unlimited sick days.
 - 30 vacation days per year, plus public holidays.
-- An agent that is in a failed state is recorded as out sick for that day and draws on sick leave.
+- An agent that is in a failed state is recorded as out sick for that day and draws on sick leave. A failed state is any of:
+  - a usage-limit stop;
+  - a provider-error turn failure;
+  - a mid-task worker failure.
