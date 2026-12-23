@@ -47,8 +47,8 @@ describe('lark-diagnostics strict allowlist redaction', () => {
     expect(Object.keys(bundle).sort()).toEqual([
       'apiErrors',
       'appId',
-      'groupMsgStatus',
       'epsilonkitVersion',
+      'groupMsgStatus',
       'platform',
       'region',
       'wsHistory',

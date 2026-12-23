@@ -24,12 +24,12 @@ export function buildNonSlackChatAppLines(
         .map((verb, i) => `\`${i === 0 ? `${cli} ${app.command} ${verb}` : verb}\``)
         .join(', ')
       lines.push(
-        `- ${app.label}, as yourself: ${verbList} (\`${cli} ${app.command} --help\`; never use it in the waking thread — use \`${cli} bot reply\`).`
+        `- ${app.label}, as yourself: ${verbList} (\`${cli} ${app.command} --help\`; never use it in the waking thread — use \`eki bot reply\`).`
       )
     } else if (app.ownerOnly) {
       availableCount += 1
       lines.push(
-        `- ${app.label}: paired owner only via \`${cli} bot post --to owner\` when routed there.`
+        `- ${app.label}: paired owner only via \`eki bot post --to owner\` when routed there.`
       )
     }
   }
