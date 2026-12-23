@@ -21,3 +21,5 @@ Set `EPSILONKIT_EMPLOYEES_FILE` to use another file. `hire` derives the id and e
 1. Hire with `employees.mjs hire` or the GUI/API adapter.
 2. The record is created with `status: hired` and the derived `firstname@madebyepsilon.com` email.
 3. Set `status: active` when setup completes, and keep salary/equity visible only to that worker.
+
+Emails are `firstname@madebyepsilon.com`. The owner may set an explicit exception (currently `personal-assistant` uses `quill@madebyepsilon.com`).
