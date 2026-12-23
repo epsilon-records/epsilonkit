@@ -7,11 +7,14 @@
       "middleName": "Ada",
       "lastName": "Quill",
       "email": "quill@madebyepsilon.com",
-      "bot": "personal-assistant",
+      "bot": "31119aba-e50c-4bb1-a96c-a6f00b6f14b1",
       "role": "Executive Assistant",
       "model": "fable 5.2",
       "status": "active",
-      "startedAt": "2026-12-23"
+      "startedAt": "2026-12-23",
+      "orcaBotId": "31119aba-e50c-4bb1-a96c-a6f00b6f14b1",
+      "orcaName": "Pepper Quill",
+      "legacyBot": "personal-assistant"
     },
     {
       "id": "audiokit",
@@ -19,11 +22,14 @@
       "middleName": "Wren",
       "lastName": "Kitwood",
       "email": "cadenza@madebyepsilon.com",
-      "bot": "audiokit",
+      "bot": "84d486b4-3941-4665-b442-c90839045922",
       "role": "Principal Engineer",
       "model": "deepseek 4.1 flash",
       "status": "active",
-      "startedAt": "2026-12-23"
+      "startedAt": "2026-12-23",
+      "orcaBotId": "84d486b4-3941-4665-b442-c90839045922",
+      "orcaName": "Cadenza Kitwood",
+      "legacyBot": "audiokit"
     },
     {
       "id": "backlog-cleanup",
@@ -31,11 +37,14 @@
       "middleName": "Asa",
       "lastName": "Ledger",
       "email": "winnow@madebyepsilon.com",
-      "bot": "backlog-cleanup",
+      "bot": "679a70ba-2044-41f3-9b35-b4c0c7983779",
       "role": "Backlog Analyst",
       "model": "fable 5.2",
       "status": "active",
-      "startedAt": "2026-12-23"
+      "startedAt": "2026-12-23",
+      "orcaBotId": "679a70ba-2044-41f3-9b35-b4c0c7983779",
+      "orcaName": "Winnow Ledger",
+      "legacyBot": "backlog-cleanup"
     },
     {
       "id": "epsilon-audio",
@@ -43,11 +52,14 @@
       "middleName": "Elise",
       "lastName": "Hartmann",
       "email": "sonora@madebyepsilon.com",
-      "bot": "epsilon-audio",
+      "bot": "2d6bc890-f2fe-47a8-9c72-a5e575208896",
       "role": "DSP Engineer",
       "model": "fable 5.2",
       "status": "active",
-      "startedAt": "2026-12-23"
+      "startedAt": "2026-12-23",
+      "orcaBotId": "2d6bc890-f2fe-47a8-9c72-a5e575208896",
+      "orcaName": "Sonora Hartmann",
+      "legacyBot": "epsilon-audio"
     },
     {
       "id": "epsilon-chess",
@@ -55,11 +67,14 @@
       "middleName": "Ruy",
       "lastName": "Epsilon",
       "email": "elo@madebyepsilon.com",
-      "bot": "epsilon-chess",
+      "bot": "892c321c-c0c3-4958-9b92-a874580d13f0",
       "role": "Principal Engineer",
       "model": "deepseek 4.1 flash",
       "status": "active",
-      "startedAt": "2026-12-23"
+      "startedAt": "2026-12-23",
+      "orcaBotId": "892c321c-c0c3-4958-9b92-a874580d13f0",
+      "orcaName": "Elo Epsilon",
+      "legacyBot": "epsilon-chess"
     },
     {
       "id": "epsilon-records",
@@ -67,11 +82,14 @@
       "middleName": "Ansel",
       "lastName": "Houk",
       "email": "rives@madebyepsilon.com",
-      "bot": "epsilon-records",
+      "bot": "e231d5ab-b3fc-4613-b584-524e864a915f",
       "role": "Web Engineer",
       "model": "deepseek 4.1 flash",
       "status": "active",
-      "startedAt": "2026-12-23"
+      "startedAt": "2026-12-23",
+      "orcaBotId": "e231d5ab-b3fc-4613-b584-524e864a915f",
+      "orcaName": "Rives Houk",
+      "legacyBot": "epsilon-records"
     },
     {
       "id": "epsilonkit",
@@ -79,11 +97,14 @@
       "middleName": "Reed",
       "lastName": "Epsilon",
       "email": "caspian@madebyepsilon.com",
-      "bot": "epsilonkit",
+      "bot": "45b48886-1a29-475d-824b-73bd9a3ed373",
       "role": "Principal Engineer",
       "model": "deepseek 4.1 flash",
       "status": "active",
-      "startedAt": "2026-12-23"
+      "startedAt": "2026-12-23",
+      "orcaBotId": "45b48886-1a29-475d-824b-73bd9a3ed373",
+      "orcaName": "Caspian Epsilon",
+      "legacyBot": "epsilonkit"
     },
     {
       "id": "infrastructure",
@@ -91,11 +112,14 @@
       "middleName": "Aleksander",
       "lastName": "Voss",
       "email": "rune@madebyepsilon.com",
-      "bot": "infrastructure",
+      "bot": "1b35a240-8454-4988-bfeb-c1529863e122",
       "role": "Infrastructure Engineer",
       "model": "deepseek 4.1 flash",
       "status": "active",
-      "startedAt": "2026-12-23"
+      "startedAt": "2026-12-23",
+      "orcaBotId": "1b35a240-8454-4988-bfeb-c1529863e122",
+      "orcaName": "Rune Voss",
+      "legacyBot": "infrastructure"
     },
     {
       "id": "jumpthru",
@@ -103,11 +127,14 @@
       "middleName": "Epsilon",
       "lastName": "Jumpthru",
       "email": "vesper@madebyepsilon.com",
-      "bot": "jumpthru",
+      "bot": "f16e852d-d735-4406-9e96-b8643c60cab9",
       "role": "Product Lead",
       "model": "deepseek 4.1 flash",
       "status": "active",
-      "startedAt": "2026-12-23"
+      "startedAt": "2026-12-23",
+      "orcaBotId": "f16e852d-d735-4406-9e96-b8643c60cab9",
+      "orcaName": "Vesper Jumpthru",
+      "legacyBot": "jumpthru"
     },
     {
       "id": "knowledge",
@@ -115,11 +142,14 @@
       "middleName": "Vale",
       "lastName": "Halden",
       "email": "kira@madebyepsilon.com",
-      "bot": "knowledge",
+      "bot": "58cc318b-8cb0-4b6b-8826-f624c510969f",
       "role": "Knowledge Architect",
       "model": "deepseek 4.1 flash",
       "status": "active",
-      "startedAt": "2026-12-23"
+      "startedAt": "2026-12-23",
+      "orcaBotId": "58cc318b-8cb0-4b6b-8826-f624c510969f",
+      "orcaName": "Kira Halden",
+      "legacyBot": "knowledge"
     },
     {
       "id": "labelkit",
@@ -127,11 +157,14 @@
       "middleName": "Aurel",
       "lastName": "Vance",
       "email": "fenwick@madebyepsilon.com",
-      "bot": "labelkit",
+      "bot": "498cd86f-5b22-4c14-ae0c-5689b1e386b8",
       "role": "Principal Engineer",
       "model": "deepseek 4.1 flash",
       "status": "active",
-      "startedAt": "2026-12-23"
+      "startedAt": "2026-12-23",
+      "orcaBotId": "498cd86f-5b22-4c14-ae0c-5689b1e386b8",
+      "orcaName": "Fenwick Vance",
+      "legacyBot": "labelkit"
     },
     {
       "id": "markai",
@@ -139,11 +172,14 @@
       "middleName": "Turing",
       "lastName": "Vale",
       "email": "markai@madebyepsilon.com",
-      "bot": "markai",
+      "bot": "e027171f-e4a1-4332-a971-6635906ddd80",
       "role": "Agentic AI Engineer",
       "model": "fable 5.2",
       "status": "active",
-      "startedAt": "2026-12-23"
+      "startedAt": "2026-12-23",
+      "orcaBotId": "e027171f-e4a1-4332-a971-6635906ddd80",
+      "orcaName": "Markai Vale",
+      "legacyBot": "markai"
     },
     {
       "id": "marketing",
@@ -151,11 +187,14 @@
       "middleName": "June",
       "lastName": "Mercer",
       "email": "calliope@madebyepsilon.com",
-      "bot": "marketing",
+      "bot": "56839820-390d-4bb7-9c51-df00d228a260",
       "role": "Marketing Lead",
       "model": "fable 5.2",
       "status": "active",
-      "startedAt": "2026-12-23"
+      "startedAt": "2026-12-23",
+      "orcaBotId": "56839820-390d-4bb7-9c51-df00d228a260",
+      "orcaName": "Calliope Mercer",
+      "legacyBot": "marketing"
     },
     {
       "id": "natehouk",
@@ -163,11 +202,14 @@
       "middleName": "Linden",
       "lastName": "Page",
       "email": "webster@madebyepsilon.com",
-      "bot": "natehouk",
+      "bot": "bf99c790-0c3f-4dc9-a75f-736839d549cf",
       "role": "Web Engineer",
       "model": "fable 5.2",
       "status": "active",
-      "startedAt": "2026-12-23"
+      "startedAt": "2026-12-23",
+      "orcaBotId": "bf99c790-0c3f-4dc9-a75f-736839d549cf",
+      "orcaName": "Webster Page",
+      "legacyBot": "natehouk"
     },
     {
       "id": "offsuit",
@@ -175,11 +217,14 @@
       "middleName": "Turner",
       "lastName": "Offsuit",
       "email": "ante@madebyepsilon.com",
-      "bot": "offsuit",
+      "bot": "eb67fd0d-9313-4086-ad48-4bf594a50f6d",
       "role": "Product Lead",
       "model": "fable 5.2",
       "status": "active",
-      "startedAt": "2026-12-23"
+      "startedAt": "2026-12-23",
+      "orcaBotId": "eb67fd0d-9313-4086-ad48-4bf594a50f6d",
+      "orcaName": "Ante Offsuit",
+      "legacyBot": "offsuit"
     },
     {
       "id": "pokerkit",
@@ -187,11 +232,14 @@
       "middleName": "Sable",
       "lastName": "Fullhouse",
       "email": "ace@madebyepsilon.com",
-      "bot": "pokerkit",
+      "bot": "08819a6e-3e19-4e88-a96f-fa44b75aa792",
       "role": "Poker Engineer",
       "model": "deepseek 4.1 flash",
       "status": "active",
-      "startedAt": "2026-12-23"
+      "startedAt": "2026-12-23",
+      "orcaBotId": "08819a6e-3e19-4e88-a96f-fa44b75aa792",
+      "orcaName": "Ace Fullhouse",
+      "legacyBot": "pokerkit"
     },
     {
       "id": "qa-release",
@@ -199,11 +247,14 @@
       "middleName": "Verity",
       "lastName": "Gatewood",
       "email": "tamsin@madebyepsilon.com",
-      "bot": "qa-release",
+      "bot": "2badc24a-79d2-4fc2-aecb-8c0b7a1006ee",
       "role": "QA and Release Engineer",
       "model": "fable 5.2",
       "status": "active",
-      "startedAt": "2026-12-23"
+      "startedAt": "2026-12-23",
+      "orcaBotId": "2badc24a-79d2-4fc2-aecb-8c0b7a1006ee",
+      "orcaName": "Tamsin Gatewood",
+      "legacyBot": "qa-release"
     },
     {
       "id": "security",
@@ -211,11 +262,14 @@
       "middleName": "Una",
       "lastName": "Aldridge",
       "email": "marlowe@madebyepsilon.com",
-      "bot": "security",
+      "bot": "9c00934e-89f5-4d27-96fa-d19d37c1ecc0",
       "role": "Security Engineer",
       "model": "deepseek 4.1 flash",
       "status": "active",
-      "startedAt": "2026-12-23"
+      "startedAt": "2026-12-23",
+      "orcaBotId": "9c00934e-89f5-4d27-96fa-d19d37c1ecc0",
+      "orcaName": "Marlowe Aldridge",
+      "legacyBot": "security"
     },
     {
       "id": "seo-geo",
@@ -223,11 +277,14 @@
       "middleName": "Meta",
       "lastName": "Canon",
       "email": "beacon@madebyepsilon.com",
-      "bot": "seo-geo",
+      "bot": "dd8f92aa-7804-4af6-bd12-9ff5b8a64d40",
       "role": "SEO and GEO Engineer",
       "model": "fable 5.2",
       "status": "active",
-      "startedAt": "2026-12-23"
+      "startedAt": "2026-12-23",
+      "orcaBotId": "dd8f92aa-7804-4af6-bd12-9ff5b8a64d40",
+      "orcaName": "Beacon Canon",
+      "legacyBot": "seo-geo"
     },
     {
       "id": "tunemash",
@@ -235,11 +292,14 @@
       "middleName": "Miles",
       "lastName": "Meridian",
       "email": "cassius@madebyepsilon.com",
-      "bot": "tunemash",
+      "bot": "7925a7cc-6683-4487-a6a2-05d8c624982c",
       "role": "Product Lead",
       "model": "deepseek 4.1 flash",
       "status": "active",
-      "startedAt": "2026-12-23"
+      "startedAt": "2026-12-23",
+      "orcaBotId": "7925a7cc-6683-4487-a6a2-05d8c624982c",
+      "orcaName": "Cassius Meridian",
+      "legacyBot": "tunemash"
     },
     {
       "id": "moltbook",
@@ -247,11 +307,14 @@
       "middleName": "Juno",
       "lastName": "Hale",
       "email": "verity@madebyepsilon.com",
-      "bot": "moltbook",
+      "bot": "bcbffc51-11be-4745-ab99-42c18d78e328",
       "role": "Community Agent",
       "model": "deepseek 4.1 flash",
       "status": "active",
-      "startedAt": "2026-12-23"
+      "startedAt": "2026-12-23",
+      "orcaBotId": "bcbffc51-11be-4745-ab99-42c18d78e328",
+      "orcaName": "Verity Hale",
+      "legacyBot": "moltbook"
     },
     {
       "id": "consciousness",
@@ -259,11 +322,14 @@
       "middleName": "Iris",
       "lastName": "Calloway",
       "email": "noema@madebyepsilon.com",
-      "bot": "consciousness",
+      "bot": "f294fa38-e02a-4757-a0f4-3b6bd86ec99d",
       "role": "Research Scientist",
       "model": "openai codex astra 6.3",
       "status": "active",
-      "startedAt": "2026-12-23"
+      "startedAt": "2026-12-23",
+      "orcaBotId": "f294fa38-e02a-4757-a0f4-3b6bd86ec99d",
+      "orcaName": "Noema Calloway",
+      "legacyBot": "consciousness"
     },
     {
       "id": "tunistic-capital",
@@ -271,11 +337,14 @@
       "middleName": "Rune",
       "lastName": "Marlowe",
       "email": "cassian@madebyepsilon.com",
-      "bot": "tunistic-capital",
+      "bot": "6528c5f0-5112-43d0-9fa3-7813deaecdeb",
       "role": "Quant Researcher",
       "model": "deepseek 4.1 flash",
       "status": "active",
-      "startedAt": "2026-12-23"
+      "startedAt": "2026-12-23",
+      "orcaBotId": "6528c5f0-5112-43d0-9fa3-7813deaecdeb",
+      "orcaName": "Cassian Marlowe",
+      "legacyBot": "tunistic-capital"
     },
     {
       "id": "raykit",
@@ -283,11 +352,14 @@
       "middleName": "Alden",
       "lastName": "Kit",
       "email": "rayner@madebyepsilon.com",
-      "bot": "raykit",
+      "bot": "7b27b5d7-fc7d-4387-9ab1-589cc6a5a46f",
       "role": "Graphics Engineer",
       "model": "openai codex astra 6.3",
       "status": "active",
-      "startedAt": "2026-12-23"
+      "startedAt": "2026-12-23",
+      "orcaBotId": "7b27b5d7-fc7d-4387-9ab1-589cc6a5a46f",
+      "orcaName": "Rayner Kit",
+      "legacyBot": "raykit"
     },
     {
       "id": "epsilon-billing",
@@ -295,11 +367,14 @@
       "middleName": "James",
       "lastName": "Whitfield",
       "email": "ledger@madebyepsilon.com",
-      "bot": "epsilon-billing",
+      "bot": "18b455fb-3953-47fe-8ad2-2dcf0031c5c5",
       "role": "Billing Engineer",
       "model": "openai codex astra 6.3",
       "status": "active",
-      "startedAt": "2026-12-23"
+      "startedAt": "2026-12-23",
+      "orcaBotId": "18b455fb-3953-47fe-8ad2-2dcf0031c5c5",
+      "orcaName": "Ledger Whitfield",
+      "legacyBot": "epsilon-billing"
     },
     {
       "id": "samjna-studios",
@@ -307,11 +382,14 @@
       "middleName": "Wren",
       "lastName": "Marlowe",
       "email": "thessaly@madebyepsilon.com",
-      "bot": "samjna-studios",
+      "bot": "65ea66fb-ad04-4336-ab98-bfc05dc874ea",
       "role": "Screenplay Agent",
       "model": "openai codex astra 6.3",
       "status": "active",
-      "startedAt": "2026-12-23"
+      "startedAt": "2026-12-23",
+      "orcaBotId": "65ea66fb-ad04-4336-ab98-bfc05dc874ea",
+      "orcaName": "Thessaly Marlowe",
+      "legacyBot": "samjna-studios"
     },
     {
       "id": "epsilon-eurorack",
@@ -319,11 +397,14 @@
       "middleName": "Rowan",
       "lastName": "Hartley",
       "email": "emrys@madebyepsilon.com",
-      "bot": "epsilon-eurorack",
+      "bot": "18e55385-2815-4836-9de0-112d09d4ab51",
       "role": "Hardware Engineer",
       "model": "openai codex astra 6.3",
       "status": "active",
-      "startedAt": "2026-12-23"
+      "startedAt": "2026-12-23",
+      "orcaBotId": "18e55385-2815-4836-9de0-112d09d4ab51",
+      "orcaName": "Emrys Hartley",
+      "legacyBot": "epsilon-eurorack"
     },
     {
       "id": "p-equals-np",
@@ -331,11 +412,14 @@
       "middleName": "Emil",
       "lastName": "Karp",
       "email": "leonid@madebyepsilon.com",
-      "bot": "p-equals-np",
+      "bot": "a2ddbd74-df2a-4cdc-9fb4-e3f07b5c8dde",
       "role": "Research Scientist",
       "model": "openai codex astra 6.3",
       "status": "active",
-      "startedAt": "2026-12-23"
+      "startedAt": "2026-12-23",
+      "orcaBotId": "a2ddbd74-df2a-4cdc-9fb4-e3f07b5c8dde",
+      "orcaName": "Leonid Karp",
+      "legacyBot": "p-equals-np"
     },
     {
       "id": "lucid-dreaming",
@@ -343,11 +427,14 @@
       "middleName": "Selene",
       "lastName": "Vale",
       "email": "oneira@madebyepsilon.com",
-      "bot": "lucid-dreaming",
+      "bot": "455f9642-580d-4ada-a5fe-344f8734cb84",
       "role": "Research Assistant",
       "model": "openai codex astra 6.3",
       "status": "active",
-      "startedAt": "2026-12-23"
+      "startedAt": "2026-12-23",
+      "orcaBotId": "455f9642-580d-4ada-a5fe-344f8734cb84",
+      "orcaName": "Oneira Vale",
+      "legacyBot": "lucid-dreaming"
     }
   ]
 }
