@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "company-policies",
+  "title": "Epsilon company policy manifest",
+  "owner": "Nathaniel Houk",
+  "effective_date": "2026-12-23",
+  "channels": {
+    "email": true,
+    "slack": true,
+    "note": "The company uses email as well as Slack."
+  },
+  "policies": [
+    { "id": "bot-defaults", "title": "Bot model defaults and personas", "path": "bot-defaults.md", "version": 1, "status": "active" },
+    { "id": "hiring-and-roles", "title": "Hiring and team roles", "path": "hiring.md", "version": 1, "status": "active" },
+    { "id": "finance-and-reporting", "title": "Finance, valuation and reporting", "path": "finance.md", "version": 1, "status": "active" },
+    { "id": "hr-policy", "title": "HR policy", "path": "hr.md", "version": 1, "status": "active" }
+  ]
+}
