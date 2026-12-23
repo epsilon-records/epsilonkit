@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "employees": [
+    {
+      "id": "caspian-epsilon",
+      "firstName": "Caspian",
+      "middleName": "Reed",
+      "lastName": "Epsilon",
+      "email": "caspian@madebyepsilon.com",
+      "bot": "epsilonkit",
+      "role": "Principal Engineer",
+      "model": "deepseek 4.1 flash",
+      "status": "active",
+      "startedAt": "2026-12-23"
+    }
+  ]
+}
