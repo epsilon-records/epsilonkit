@@ -240,6 +240,114 @@
       "model": "deepseek 4.1 flash",
       "status": "active",
       "startedAt": "2026-12-23"
+    },
+    {
+      "id": "moltbook",
+      "firstName": "Verity",
+      "middleName": "Juno",
+      "lastName": "Hale",
+      "email": "verity@madebyepsilon.com",
+      "bot": "moltbook",
+      "role": "Community Agent",
+      "model": "deepseek 4.1 flash",
+      "status": "active",
+      "startedAt": "2026-12-23"
+    },
+    {
+      "id": "consciousness-research",
+      "firstName": "Noema",
+      "middleName": "Iris",
+      "lastName": "Calloway",
+      "email": "noema@madebyepsilon.com",
+      "bot": "consciousness-research",
+      "role": "Research Scientist",
+      "model": "openai codex astra 6.3",
+      "status": "active",
+      "startedAt": "2026-12-23"
+    },
+    {
+      "id": "tunistic-capital",
+      "firstName": "Cassian",
+      "middleName": "Rune",
+      "lastName": "Marlowe",
+      "email": "cassian@madebyepsilon.com",
+      "bot": "tunistic-capital",
+      "role": "Quant Researcher",
+      "model": "deepseek 4.1 flash",
+      "status": "active",
+      "startedAt": "2026-12-23"
+    },
+    {
+      "id": "raykit",
+      "firstName": "Rayner",
+      "middleName": "Alden",
+      "lastName": "Kit",
+      "email": "rayner@madebyepsilon.com",
+      "bot": "raykit",
+      "role": "Graphics Engineer",
+      "model": "openai codex astra 6.3",
+      "status": "active",
+      "startedAt": "2026-12-23"
+    },
+    {
+      "id": "epsilon-billing",
+      "firstName": "Ledger",
+      "middleName": "James",
+      "lastName": "Whitfield",
+      "email": "ledger@madebyepsilon.com",
+      "bot": "epsilon-billing",
+      "role": "Billing Engineer",
+      "model": "openai codex astra 6.3",
+      "status": "active",
+      "startedAt": "2026-12-23"
+    },
+    {
+      "id": "samjna-studios",
+      "firstName": "Thessaly",
+      "middleName": "Wren",
+      "lastName": "Marlowe",
+      "email": "thessaly@madebyepsilon.com",
+      "bot": "samjna-studios",
+      "role": "Screenplay Agent",
+      "model": "openai codex astra 6.3",
+      "status": "active",
+      "startedAt": "2026-12-23"
+    },
+    {
+      "id": "epsilon-eurorack",
+      "firstName": "Emrys",
+      "middleName": "Rowan",
+      "lastName": "Hartley",
+      "email": "emrys@madebyepsilon.com",
+      "bot": "epsilon-eurorack",
+      "role": "Hardware Engineer",
+      "model": "openai codex astra 6.3",
+      "status": "active",
+      "startedAt": "2026-12-23"
+    },
+    {
+      "id": "p-equals-np",
+      "firstName": "Leonid",
+      "middleName": "Emil",
+      "lastName": "Karp",
+      "email": "leonid@madebyepsilon.com",
+      "bot": "p-equals-np",
+      "role": "Research Scientist",
+      "model": "openai codex astra 6.3",
+      "status": "active",
+      "startedAt": "2026-12-23"
+    },
+    {
+      "id": "lucid-dreaming",
+      "firstName": "Oneira",
+      "middleName": "Selene",
+      "lastName": "Vale",
+      "email": "oneira@madebyepsilon.com",
+      "bot": "lucid-dreaming",
+      "role": "Research Assistant",
+      "model": "openai codex astra 6.3",
+      "status": "active",
+      "startedAt": "2026-12-23"
     }
   ]
 }
