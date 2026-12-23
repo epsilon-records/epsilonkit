@@ -48,7 +48,7 @@ function prInfo(
     data: {
       number,
       title,
-      url: `https://github.com/stablyai/orca/pull/${number}`,
+      url: `https://github.com/stablyai/epsilonkit/pull/${number}`,
       state,
       checksStatus: 'success',
       updatedAt: '2026-12-01T00:00:00Z',
@@ -187,7 +187,7 @@ describe('bot item close guard', () => {
       refreshPr: async (ref) => ({
         ref,
         number: 54340,
-        url: 'https://github.com/stablyai/orca/pull/54340',
+        url: 'https://github.com/stablyai/epsilonkit/pull/54340',
         state: 'draft',
         title: 'Open PR'
       })
@@ -228,7 +228,7 @@ describe('bot item close guard', () => {
       refreshPr: async (ref) => ({
         ref,
         number: 53870,
-        url: 'https://github.com/stablyai/orca/pull/53870',
+        url: 'https://github.com/stablyai/epsilonkit/pull/53870',
         state: 'merged',
         title: 'Already merged'
       })
@@ -245,7 +245,7 @@ describe('bot item close guard', () => {
       refreshPr: async (ref) => ({
         ref,
         number: 99999,
-        url: 'https://github.com/stablyai/orca/pull/99999',
+        url: 'https://github.com/stablyai/epsilonkit/pull/99999',
         state: 'open',
         title: 'Remote PR'
       })
@@ -298,7 +298,7 @@ describe('bot item close guard', () => {
         return {
           ref,
           number: 800,
-          url: 'https://github.com/stablyai/orca/pull/800',
+          url: 'https://github.com/stablyai/epsilonkit/pull/800',
           state: 'merged',
           title: 'Merged'
         }
@@ -349,7 +349,7 @@ describe('bot item close guard', () => {
       return {
         ref,
         number: num,
-        url: `https://github.com/stablyai/orca/pull/${num}`,
+        url: `https://github.com/stablyai/epsilonkit/pull/${num}`,
         state: 'merged',
         title: `PR ${num}`
       }
@@ -387,7 +387,7 @@ describe('bot item close guard', () => {
       return Promise.resolve({
         ref,
         number: 2,
-        url: 'https://github.com/stablyai/orca/pull/2',
+        url: 'https://github.com/stablyai/epsilonkit/pull/2',
         state: 'merged',
         title: 'PR 2'
       })
@@ -462,7 +462,7 @@ describe('bot item close guard', () => {
               : {
                   ref,
                   number: num,
-                  url: `https://github.com/stablyai/orca/pull/${num}`,
+                  url: `https://github.com/stablyai/epsilonkit/pull/${num}`,
                   state: 'merged',
                   title: `PR ${num}`
                 }
