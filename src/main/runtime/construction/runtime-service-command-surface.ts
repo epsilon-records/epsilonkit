@@ -251,8 +251,7 @@ export function installRuntimeServiceCommandSurface(
       speechOwners.loadMobileSpeech().then((speech) => speech.setOpenAiKey(apiKey)),
     clearOpenAiSpeechKey: () =>
       speechOwners.loadMobileSpeech().then((speech) => speech.clearOpenAiKey()),
-    listVoiceProfiles: () =>
-      speechOwners.loadVoiceProfiles().then((voices) => voices.list()),
+    listVoiceProfiles: () => speechOwners.loadVoiceProfiles().then((voices) => voices.list()),
     getVoiceProfile: (botId) =>
       speechOwners.loadVoiceProfiles().then((voices) => voices.get(botId)),
     getFishAudioVoiceKeyStatus: () =>

@@ -166,7 +166,7 @@ describe('cloneVoiceForPerson', () => {
   it('creates a private clone and saves the consent with the profile', async () => {
     const store = await profiles()
     const fetchImpl = vi.fn(
-      async () =>
+      async (_url: string, _init: RequestInit) =>
         new Response(JSON.stringify({ _id: 'voice-new', state: 'trained' }), { status: 201 })
     )
 
@@ -215,7 +215,7 @@ describe('cloneVoiceForPerson', () => {
       consent
     })
     const fetchImpl = vi.fn(
-      async () =>
+      async (_url: string, _init: RequestInit) =>
         new Response(JSON.stringify({ _id: 'voice-new', state: 'trained' }), { status: 200 })
     )
 

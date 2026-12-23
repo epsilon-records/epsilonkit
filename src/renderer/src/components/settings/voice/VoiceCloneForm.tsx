@@ -18,6 +18,32 @@ const EMPTY_CONSENT = {
   reference: ''
 }
 
+/** Sends the samples plus the permission; the host refuses a clone without a consent record. */
+async function cloneVoiceWithConsent(input: {
+  botId: string
+  title: string
+  samples: VoiceSampleUpload[]
+  consent: {
+    grantedBy: string
+    evidence: VoiceConsentEvidence
+    statement: string
+    reference: string
+  }
+}): Promise<void> {
+  await window.api.speech.cloneVoice({
+    botId: input.botId,
+    title: input.title,
+    samples: input.samples,
+    consent: {
+      grantedBy: input.consent.grantedBy.trim(),
+      evidence: input.consent.evidence,
+      statement: input.consent.statement.trim(),
+      grantedAt: new Date().toISOString(),
+      ...(input.consent.reference.trim() ? { reference: input.consent.reference.trim() } : {})
+    }
+  })
+}
+
 type VoiceCloneFormProps = {
   bots?: { id: string; name: string }[]
   cloudBlocked: boolean
@@ -68,17 +94,11 @@ export function VoiceCloneForm({
     setPending(true)
     setError(null)
     try {
-      await window.api.speech.cloneVoice({
+      await cloneVoiceWithConsent({
         botId: botId.trim(),
         title: title.trim(),
         samples,
-        consent: {
-          grantedBy: consent.grantedBy.trim(),
-          evidence: consent.evidence,
-          statement: consent.statement.trim(),
-          grantedAt: new Date().toISOString(),
-          ...(consent.reference.trim() ? { reference: consent.reference.trim() } : {})
-        }
+        consent
       })
       setBotId('')
       setTitle('')
@@ -87,9 +107,8 @@ export function VoiceCloneForm({
       await onCloned()
     } catch (cloneError) {
       setError(readIpcErrorMessage(cloneError) ?? 'The voice could not be cloned.')
-    } finally {
-      setPending(false)
     }
+    setPending(false)
   }
 
   return (

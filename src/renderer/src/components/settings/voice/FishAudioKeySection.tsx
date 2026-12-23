@@ -7,6 +7,12 @@ import { useTranslate } from '@/i18n/use-translate'
 import { readIpcErrorMessage } from '@/runtime/errors/ipc-error'
 import type { SecretAtRestProtection } from '../../../../../shared/secure-storage/secret-at-rest-protection'
 
+/** Saves the key, then reloads the status the section shows. */
+async function saveKey(draft: string, onSaved: () => Promise<void>): Promise<void> {
+  await window.api.speech.saveFishAudioKey(draft)
+  await onSaved()
+}
+
 type FishAudioKeySectionProps = {
   configured: boolean
   protection: SecretAtRestProtection | null
@@ -33,14 +39,12 @@ export function FishAudioKeySection({
     setPending(true)
     setError(null)
     try {
-      await window.api.speech.saveFishAudioKey(draft)
+      await saveKey(draft, onSaved)
       setDraft('')
-      await onSaved()
     } catch (saveError) {
       setError(readIpcErrorMessage(saveError) ?? 'The key could not be saved.')
-    } finally {
-      setPending(false)
     }
+    setPending(false)
   }
 
   const clear = async (): Promise<void> => {
