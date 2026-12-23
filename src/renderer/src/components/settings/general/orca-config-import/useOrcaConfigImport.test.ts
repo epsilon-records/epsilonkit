@@ -9,11 +9,11 @@ import { ORCA_CONFIG_OVERWRITE_CONFIRMATION, useOrcaConfigImport } from './useOr
 afterEach(() => vi.unstubAllGlobals())
 
 const emptySummary = {
-  settingsChanged: [] as string[],
-  uiChanged: [] as string[],
-  conflicts: [] as string[],
-  skippedSecrets: [] as string[],
-  skippedUnsupported: [] as string[]
+  settingsChanged: [],
+  uiChanged: [],
+  conflicts: [],
+  skippedSecrets: [],
+  skippedUnsupported: []
 }
 
 const preview: OrcaConfigImportPreview = {

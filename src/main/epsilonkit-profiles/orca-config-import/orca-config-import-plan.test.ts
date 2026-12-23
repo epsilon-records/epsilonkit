@@ -4,7 +4,7 @@ import { buildOrcaConfigImportPlans } from './orca-config-import-plan'
 const defaultSettings = {
   theme: 'system',
   terminalFontSize: 14,
-  defaultTuiAgent: null as string | null,
+  defaultTuiAgent: null,
   workspaceDir: '/home/me/epsilonkit/workspaces',
   opencodeSessionCookie: '',
   notifications: { enabled: true }
@@ -15,7 +15,7 @@ const defaultUi = {
   activityBarOrder: ['a'],
   workspaceStatuses: [{ id: 'todo', label: 'Todo' }],
   statusBarUsageFormat: { showPercent: true, compact: false },
-  lastActiveRepoId: null as string | null
+  lastActiveRepoId: null
 }
 
 const currentSettings = {

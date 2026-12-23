@@ -53,12 +53,7 @@ export function OrcaConfigImportSection({
           )}
           alignTop
           control={
-            <Button
-              variant="outline"
-              size="sm"
-              className="gap-1.5"
-              onClick={() => void importer.startPreview()}
-            >
+            <Button variant="outline" size="sm" onClick={() => void importer.startPreview()}>
               <FolderOpen className="size-4" />
               {t('settings.general.orcaConfigImport.choose', 'Choose Orca folder')}
             </Button>
@@ -69,10 +64,10 @@ export function OrcaConfigImportSection({
       <Dialog open={importer.open} onOpenChange={importer.handleOpenChange}>
         <DialogContent className="max-w-xl sm:max-w-xl">
           <DialogHeader>
-            <DialogTitle className="text-sm">
+            <DialogTitle>
               {t('settings.general.orcaConfigImport.dialogTitle', 'Import Orca configuration')}
             </DialogTitle>
-            <DialogDescription className="text-xs">
+            <DialogDescription>
               {t(
                 'settings.general.orcaConfigImport.dialogDescription',
                 'Only configuration is imported. Credentials, accounts, repositories, chats and other content are never copied.'

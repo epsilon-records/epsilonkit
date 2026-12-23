@@ -1,4 +1,11 @@
 import { structuralValuesEqualIgnoringUndefined } from '../../../shared/collections/structural-value-equality'
+import type { PersistedUIState } from '../../../shared/epsilonkit-profiles/persisted-ui-state-types'
+import type {
+  OrcaConfigImportMode,
+  OrcaConfigImportPlan,
+  OrcaConfigImportSummary
+} from '../../../shared/epsilonkit-profiles/orca-config-import-types'
+import type { GlobalSettings } from '../../../shared/settings/global-settings-types'
 import {
   IMPORTABLE_SETTING_KEYS,
   IMPORTABLE_UI_KEYS,
@@ -86,18 +93,6 @@ function mergeValue(current: unknown, imported: unknown): unknown {
   return undefined
 }
 
-type MutablePlan = {
-  settings: Record<string, unknown>
-  ui: Record<string, unknown>
-  summary: {
-    settingsChanged: string[]
-    uiChanged: string[]
-    conflicts: string[]
-    skippedSecrets: string[]
-    skippedUnsupported: string[]
-  }
-}
-
 export type OrcaConfigImportFieldClassification = 'importable' | 'secret' | 'unsupported'
 
 /**
@@ -118,16 +113,16 @@ export function classifyOrcaConfigImportKey(
   return isSecretLikeKey(key) ? 'secret' : 'unsupported'
 }
 
-function buildOnePlan(args: {
+function buildOnePlan<T extends object>(args: {
   mode: 'merge' | 'overwrite'
   imported: Record<string, unknown>
   current: Record<string, unknown>
   defaults: Record<string, unknown>
   allowList: ReadonlySet<string>
-}): { values: Record<string, unknown>; summary: MutablePlan['summary'] } {
+}): { values: Partial<T>; summary: OrcaConfigImportSummary } {
   const { mode, imported, current, defaults, allowList } = args
-  const values: Record<string, unknown> = {}
-  const summary: MutablePlan['summary'] = {
+  const values: Partial<T> = {}
+  const summary: OrcaConfigImportSummary = {
     settingsChanged: [],
     uiChanged: [],
     conflicts: [],
@@ -157,16 +152,16 @@ function buildOnePlan(args: {
       summary.conflicts.push(key)
     }
     if (mode === 'overwrite') {
-      values[key] = importedValue
+      Object.assign(values, { [key]: importedValue })
       continue
     }
     if (!targetChose) {
-      values[key] = importedValue
+      Object.assign(values, { [key]: importedValue })
       continue
     }
     const merged = mergeValue(currentValue, importedValue)
     if (merged !== undefined) {
-      values[key] = merged
+      Object.assign(values, { [key]: merged })
     }
   }
   return { values, summary }
@@ -180,15 +175,15 @@ function buildPlanFor(
   currentUi: Record<string, unknown>,
   defaultSettings: Record<string, unknown>,
   defaultUi: Record<string, unknown>
-): MutablePlan {
-  const settings = buildOnePlan({
+): OrcaConfigImportPlan {
+  const settings = buildOnePlan<GlobalSettings>({
     mode,
     imported: importedSettings,
     current: currentSettings,
     defaults: defaultSettings,
     allowList: IMPORTABLE_SETTING_KEYS
   })
-  const ui = buildOnePlan({
+  const ui = buildOnePlan<PersistedUIState>({
     mode,
     imported: importedUi,
     current: currentUi,
@@ -208,10 +203,7 @@ function buildPlanFor(
   }
 }
 
-export type OrcaConfigImportPlans = {
-  merge: MutablePlan
-  overwrite: MutablePlan
-}
+export type OrcaConfigImportPlans = Record<OrcaConfigImportMode, OrcaConfigImportPlan>
 
 /**
  * Resolve both modes from one read of the source and the target's live values.

@@ -1,10 +1,7 @@
 import { homedir } from 'node:os'
 import type { WebContents } from 'electron'
 import { getDefaultPersistedState } from '../../../shared/epsilonkit-profiles/constants'
-import type {
-  OrcaConfigImportPlan,
-  OrcaConfigImportPreview
-} from '../../../shared/epsilonkit-profiles/orca-config-import-types'
+import type { OrcaConfigImportPreview } from '../../../shared/epsilonkit-profiles/orca-config-import-types'
 import { validateImportSource } from '../../configuration-import/import-source-validation'
 import { translateMain } from '../../i18n/main-i18n'
 import type { Store } from '../../persistence/loading-store/store'
@@ -45,22 +42,21 @@ export async function previewOrcaConfigImport(
   }
 
   try {
-    const snapshot = readOrcaConfigSnapshot(directory)
+    const snapshot = await readOrcaConfigSnapshot(directory)
     const defaults = getDefaultPersistedState(homedir())
     const plans = buildOrcaConfigImportPlans({
       importedSettings: snapshot.settings,
       importedUi: snapshot.ui,
-      currentSettings: store.getSettings() as unknown as Record<string, unknown>,
-      currentUi: store.getUI() as unknown as Record<string, unknown>,
-      defaultSettings: defaults.settings as unknown as Record<string, unknown>,
-      defaultUi: defaults.ui as unknown as Record<string, unknown>
+      currentSettings: store.getSettings(),
+      currentUi: store.getUI(),
+      defaultSettings: defaults.settings,
+      defaultUi: defaults.ui
     })
     return {
       found: true,
       sourceLabel: orcaConfigSourceLabel(directory),
       sourceKind: snapshot.kind,
-      // The builder walks plain records; the allow-list has already bounded every key to the type.
-      plans: plans as unknown as Record<'merge' | 'overwrite', OrcaConfigImportPlan>
+      plans
     }
   } catch (error) {
     return {

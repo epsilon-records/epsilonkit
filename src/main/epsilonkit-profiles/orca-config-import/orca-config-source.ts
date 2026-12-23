@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { readdir, readFile, stat } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { basename, join } from 'node:path'
 import { openProfileStateDatabaseReadOnly } from '../../persistence/profile-state/database/profile-state-database'
@@ -48,6 +48,15 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
+async function pathExists(path: string): Promise<boolean> {
+  try {
+    await stat(path)
+    return true
+  } catch {
+    return false
+  }
+}
+
 /** Read only the settings and ui members; credentials and content domains are never touched. */
 function snapshotFromStateJson(
   rawJson: string,
@@ -80,14 +89,14 @@ function readProfileStateDatabase(databasePath: string, profileId: string): Orca
   }
 }
 
-function readProfileIdFromIndex(directory: string): string {
+async function readProfileIdFromIndex(directory: string): Promise<string> {
   for (const name of PROFILE_INDEX_FILE_NAMES) {
     const path = join(directory, name)
-    if (!existsSync(path)) {
+    if (!(await pathExists(path))) {
       continue
     }
     try {
-      const parsed: unknown = JSON.parse(readFileSync(path, 'utf8'))
+      const parsed: unknown = JSON.parse(await readFile(path, 'utf8'))
       if (isRecord(parsed) && typeof parsed.activeProfileId === 'string') {
         return parsed.activeProfileId
       }
@@ -98,12 +107,12 @@ function readProfileIdFromIndex(directory: string): string {
   return DEFAULT_PROFILE_ID
 }
 
-function newestExportPath(profileDirectory: string): string | null {
-  if (!existsSync(profileDirectory)) {
+async function newestExportPath(profileDirectory: string): Promise<string | null> {
+  if (!(await pathExists(profileDirectory))) {
     return null
   }
   let best: { revision: number; path: string } | null = null
-  for (const name of readdirSync(profileDirectory)) {
+  for (const name of await readdir(profileDirectory)) {
     const match = EXPORT_PATTERN.exec(name)
     if (!match) {
       continue
@@ -119,12 +128,12 @@ function newestExportPath(profileDirectory: string): string | null {
   return best?.path ?? null
 }
 
-function readDirectorySource(directory: string): OrcaConfigSnapshot {
-  const profileId = readProfileIdFromIndex(directory)
+async function readDirectorySource(directory: string): Promise<OrcaConfigSnapshot> {
+  const profileId = await readProfileIdFromIndex(directory)
   const candidates = [join(directory, 'profiles', profileId), directory]
   let profileDirectory: string | null = null
   for (const candidate of candidates) {
-    if (existsSync(candidate) && statSync(candidate).isDirectory()) {
+    if (await pathExists(candidate)) {
       profileDirectory = candidate
       break
     }
@@ -133,18 +142,18 @@ function readDirectorySource(directory: string): OrcaConfigSnapshot {
     throw new OrcaConfigSourceError('No profiles folder was found in the chosen Orca data folder.')
   }
   const databasePath = join(profileDirectory, PROFILE_STATE_DATABASE_FILE_NAME)
-  if (existsSync(databasePath)) {
+  if (await pathExists(databasePath)) {
     return readProfileStateDatabase(databasePath, profileId)
   }
   for (const name of LEGACY_STATE_FILE_NAMES) {
     const legacyPath = join(profileDirectory, name)
-    if (existsSync(legacyPath)) {
-      return snapshotFromStateJson(readFileSync(legacyPath, 'utf8'), 'legacy-json')
+    if (await pathExists(legacyPath)) {
+      return snapshotFromStateJson(await readFile(legacyPath, 'utf8'), 'legacy-json')
     }
   }
-  const exportPath = newestExportPath(profileDirectory)
+  const exportPath = await newestExportPath(profileDirectory)
   if (exportPath) {
-    return snapshotFromStateJson(readFileSync(exportPath, 'utf8'), 'json')
+    return snapshotFromStateJson(await readFile(exportPath, 'utf8'), 'json')
   }
   throw new OrcaConfigSourceError(
     'The chosen folder holds no Orca profile state (profile-state.db, orca-data.json or an export).'
@@ -155,13 +164,13 @@ function readDirectorySource(directory: string): OrcaConfigSnapshot {
  * Read an Orca configuration snapshot from a folder (or one state JSON file). Never reads credential
  * files: only the profile state's settings/ui domains or an explicit state JSON are parsed.
  */
-export function readOrcaConfigSnapshot(sourcePath: string): OrcaConfigSnapshot {
-  const info = statSync(sourcePath)
+export async function readOrcaConfigSnapshot(sourcePath: string): Promise<OrcaConfigSnapshot> {
+  const info = await stat(sourcePath)
   if (info.isFile()) {
     if (!sourcePath.toLowerCase().endsWith('.json')) {
       throw new OrcaConfigSourceError('Choose an Orca data folder, or a profile state JSON file.')
     }
-    return snapshotFromStateJson(readFileSync(sourcePath, 'utf8'), 'json')
+    return snapshotFromStateJson(await readFile(sourcePath, 'utf8'), 'json')
   }
   return readDirectorySource(sourcePath)
 }

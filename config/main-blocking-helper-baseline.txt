@@ -553,6 +553,8 @@
 6 src/main/epsilonkit-profiles/cloud-session/profile-cloud-session-refresh.ts
 6 src/main/epsilonkit-profiles/cloud-session/profile-cloud-session-store.ts
 10 src/main/epsilonkit-profiles/epsilonkit-account-service.ts # +1 openConsole, +2 accountDeletionPreview/Start: click-time actions read the profile index once
+1 src/main/epsilonkit-profiles/orca-config-import/orca-config-import.ts # one-shot user-triggered Orca import; reads a foreign profile snapshot (mirrors project-transfer)
+4 src/main/epsilonkit-profiles/orca-config-import/orca-config-source.ts # one-shot user-triggered Orca import; sync SQLite read of a foreign profile (mirrors project-transfer)
 1 src/main/epsilonkit-profiles/profile-account-user-id.ts
 21 src/main/epsilonkit-profiles/profile-index-store.ts # writeRollingFileBackup replaces copyFileSync (main-sync-fs 12 -> 11)
 1 src/main/epsilonkit-profiles/profile-storage-paths.ts

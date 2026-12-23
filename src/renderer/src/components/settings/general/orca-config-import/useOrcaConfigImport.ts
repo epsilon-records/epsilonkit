@@ -58,9 +58,11 @@ export function useOrcaConfigImport(
       if (result.canceled) {
         setOpen(false)
         setPreview(null)
+        setLoading(false)
         return
       }
       setPreview(result)
+      setLoading(false)
     } catch (err) {
       const message =
         readIpcErrorDetail(err) ??
@@ -70,9 +72,6 @@ export function useOrcaConfigImport(
         )
       if (mountedRef.current) {
         setPreview({ found: false, error: message })
-      }
-    } finally {
-      if (mountedRef.current) {
         setLoading(false)
       }
     }

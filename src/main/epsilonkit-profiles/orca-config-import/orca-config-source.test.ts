@@ -28,7 +28,7 @@ afterEach(() => {
 })
 
 describe('readOrcaConfigSnapshot', () => {
-  it('reads settings and ui from a profile legacy state file, ignoring credentials beside it', () => {
+  it('reads settings and ui from a profile legacy state file, ignoring credentials beside it', async () => {
     const root = makeRoot()
     writeJson(join(root, 'orca-profile-index.json'), {
       schemaVersion: 1,
@@ -47,7 +47,7 @@ describe('readOrcaConfigSnapshot', () => {
     })
     writeJson(join(root, 'orca-e2ee-keypair.json'), { privateKey: 'do-not-read' })
 
-    const snapshot = readOrcaConfigSnapshot(root)
+    const snapshot = await readOrcaConfigSnapshot(root)
 
     expect(snapshot.kind).toBe('legacy-json')
     expect(snapshot.settings).toEqual({ theme: 'dark' })
@@ -55,19 +55,19 @@ describe('readOrcaConfigSnapshot', () => {
     expect(snapshot).not.toHaveProperty('repos')
   })
 
-  it('reads a directly chosen profile state JSON file', () => {
+  it('reads a directly chosen profile state JSON file', async () => {
     const root = makeRoot()
     const file = join(root, 'export.json')
     writeJson(file, { settings: { terminalFontSize: 18 }, ui: { groupBy: 'none' } })
 
-    const snapshot = readOrcaConfigSnapshot(file)
+    const snapshot = await readOrcaConfigSnapshot(file)
 
     expect(snapshot.kind).toBe('json')
     expect(snapshot.settings).toEqual({ terminalFontSize: 18 })
     expect(snapshot.ui).toEqual({ groupBy: 'none' })
   })
 
-  it('prefers the newest retained SQLite export when no database or legacy file is present', () => {
+  it('prefers the newest retained SQLite export when no database or legacy file is present', async () => {
     const root = makeRoot()
     writeJson(join(root, 'orca-profile-index.json'), { activeProfileId: 'local-default' })
     const profileDir = join(root, 'profiles', 'local-default')
@@ -78,26 +78,26 @@ describe('readOrcaConfigSnapshot', () => {
       settings: { theme: 'light' }
     })
 
-    const snapshot = readOrcaConfigSnapshot(root)
+    const snapshot = await readOrcaConfigSnapshot(root)
 
     expect(snapshot.kind).toBe('json')
     expect(snapshot.settings).toEqual({ theme: 'light' })
   })
 
-  it('fails closed when the chosen folder holds only credential files', () => {
+  it('fails closed when the chosen folder holds only credential files', async () => {
     const root = makeRoot()
     writeJson(join(root, 'profiles', 'local-default', 'account-session.json.enc'), { token: 'x' })
     writeJson(join(root, 'orca-e2ee-keypair.json'), { privateKey: 'x' })
 
-    expect(() => readOrcaConfigSnapshot(root)).toThrow(OrcaConfigSourceError)
+    await expect(readOrcaConfigSnapshot(root)).rejects.toThrow(OrcaConfigSourceError)
   })
 
-  it('rejects a non-JSON file', () => {
+  it('rejects a non-JSON file', async () => {
     const root = makeRoot()
     const file = join(root, 'profile-state.db')
     writeFileSync(file, 'not json', 'utf8')
 
-    expect(() => readOrcaConfigSnapshot(file)).toThrow(OrcaConfigSourceError)
+    await expect(readOrcaConfigSnapshot(file)).rejects.toThrow(OrcaConfigSourceError)
   })
 })
 
