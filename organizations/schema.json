@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EpsilonKit Organization-as-Code registry",
+  "type": "object",
+  "required": ["schema_version", "organizations"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "organizations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "kind", "properties"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,62}$" },
+          "name": { "type": "string", "minLength": 1 },
+          "kind": { "type": "string", "minLength": 1 },
+          "home_url": { "type": ["string", "null"], "format": "uri" },
+          "properties": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "name", "type", "status"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,62}$" },
+                "name": { "type": "string", "minLength": 1 },
+                "type": { "type": "string", "minLength": 1 },
+                "url": { "type": ["string", "null"], "format": "uri" },
+                "repo": { "type": ["string", "null"] },
+                "domain": { "type": ["string", "null"] },
+                "status": { "type": "string", "minLength": 1 }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+name: Organization registry
+
+on:
+  pull_request:
+    paths:
+      - 'organizations/**'
+  push:
+    branches: [main]
+    paths:
+      - 'organizations/rsi.json'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node organizations/registry.mjs validate
+      - run: node --test organizations/registry.test.mjs
+
+  sync:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dispatch registry update to website repo
+        env:
+          TOKEN: ${{ secrets.ECOSYSTEM_SYNC_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "ECOSYSTEM_SYNC_TOKEN is not configured; skipping dispatch (manual export/PR required)."
+            exit 0
+          fi
+          curl -fsS -X POST \
+            -H "Authorization: Bearer $TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/epsilon-records/epsilon-web/dispatches \
+            -d '{"event_type":"ecosystem-registry-updated","client_payload":{"source":"epsilon-records/epsilonkit","registry":"organizations/rsi.json"}}'
