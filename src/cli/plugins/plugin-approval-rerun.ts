@@ -36,7 +36,7 @@ const withoutApprovalArgs = (rawArgs: readonly string[]): string[] =>
   withoutPluginFlags(rawArgs, APPROVAL_FLAGS)
 
 function formatApprovalRerunCommand(args: readonly string[], fingerprint: string): string {
-  return ['epsilonkit', ...args, '--approve', fingerprint].map(quoteCliCommandArgument).join(' ')
+  return ['eki', ...args, '--approve', fingerprint].map(quoteCliCommandArgument).join(' ')
 }
 
 /** The caller's exact command with `--approve <fingerprint>`, so nothing else changes on re-run. */
@@ -112,7 +112,7 @@ export function perPluginApprovalCommands(
 export function perPluginFailureCommands(ctx: HandlerContext, failed: UpdateFailure[]): string[] {
   const args = withoutApprovalArgs(ctx.rawArgs ?? [])
   return failed.map((failure) => {
-    const command = ['epsilonkit', ...perPluginArgs(args, failure.pluginKey)]
+    const command = ['eki', ...perPluginArgs(args, failure.pluginKey)]
     return `To retry ${failure.pluginKey} and see how to fix it, run: ${command.map(quoteCliCommandArgument).join(' ')}`
   })
 }

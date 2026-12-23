@@ -112,7 +112,10 @@ describe('preflight-windows-signing', () => {
     rootDir = mkdtempSync(join(tmpdir(), 'epsilonkit-win-preflight-'))
     const { cacheDir } = seedValidWorkspace(rootDir, { needsSigning: true })
     const list = join(rootDir, 'inner-signing-list-x64.txt')
-    writeFileSync(list, readFileSync(list, 'utf8').replace('EpsilonKit.exe', 'EpsilonKit.exe'))
+    writeFileSync(
+      list,
+      readFileSync(list, 'utf8').replace('EpsilonKit.exe', 'EpsilonKit-other.exe')
+    )
     const result = runWindowsSigningPreflight({
       workspaceDir: rootDir,
       cacheDir,

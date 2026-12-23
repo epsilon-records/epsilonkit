@@ -95,16 +95,16 @@ describe('bots.items.link from another agent', () => {
     const sessionRef = 'epsilonkit_session_id:550e8400-e29b-41d4-a716-446655440000'
 
     await expect(call(['term_9f3c'])).rejects.toThrow(
-      /epsilonkit orchestration worker-start --terminal term_9f3c --item 1 --spec/
+      /eki orchestration worker-start --terminal term_9f3c --item 1 --spec/
     )
     await expect(call(['terminal:term_9f3c'])).rejects.toThrow(
-      /epsilonkit orchestration worker-start --terminal term_9f3c --item 1 --spec/
+      /eki orchestration worker-start --terminal term_9f3c --item 1 --spec/
     )
     await expect(call([sessionRef])).rejects.toThrow(
       new RegExp(`eki orchestration worker-start --terminal ${sessionRef} --item 1 --spec`)
     )
     await expect(call(['https://example.com/run', 'term_9f3c'])).rejects.toThrow(
-      /epsilonkit orchestration worker-start --terminal term_9f3c --item 1 --spec/
+      /eki orchestration worker-start --terminal term_9f3c --item 1 --spec/
     )
 
     expect(store.links(uid).map((entry) => entry.ref)).toEqual(['ctx_owner'])

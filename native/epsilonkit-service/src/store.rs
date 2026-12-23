@@ -72,11 +72,15 @@ impl State {
     }
 }
 pub fn root() -> Result<PathBuf> {
-    let p = env::var_os("EPSILONKIT_STATE")
-        .map(PathBuf::from)
-        .unwrap_or(
-            PathBuf::from(env::var("HOME")?).join("Library/Application Support/EpsilonKit Dogfood"),
-        );
+    let p = match env::var_os("EPSILONKIT_STATE") {
+        Some(path) => PathBuf::from(path),
+        None => PathBuf::from(
+            env::var_os("HOME")
+                .or_else(|| env::var_os("USERPROFILE"))
+                .ok_or("Missing home directory")?,
+        )
+        .join("Library/Application Support/EpsilonKit Dogfood"),
+    };
     ensure(p.is_absolute(), "State path must be absolute")?;
     let mut builder = fs::DirBuilder::new();
     builder.recursive(true);
@@ -122,6 +126,7 @@ pub fn transact<T>(f: impl FnOnce(&mut State) -> Result<T>) -> Result<T> {
         serde_json::to_writer(&mut file, &state)?;
         file.sync_all()?;
         fs::rename(tmp, path)?;
+        #[cfg(unix)]
         File::open(dir)?.sync_all()?;
     }
     Ok(result)

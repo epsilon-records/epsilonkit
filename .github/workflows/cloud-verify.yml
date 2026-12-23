@@ -83,6 +83,7 @@ jobs:
           git /repo --config /repo/cloud/.gitleaks.toml
           --log-opts="HEAD -- $CLOUD_HISTORY_PATHS"
 
+      # cloud/pnpm-lock.yaml is excluded in .trufflehog-exclude-paths.txt: a pnpm patch hash is a false-positive GitHub token.
       - name: Scan the single-commit Cloud snapshot with TruffleHog
         run: >-
           docker run --rm
