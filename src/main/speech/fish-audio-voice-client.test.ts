@@ -43,9 +43,9 @@ describe('synthesizeFishAudioSpeech', () => {
     expect(calls[0].url).toBe('https://api.fish.audio/v1/tts')
     expect(calls[0].init.method).toBe('POST')
     expect(calls[0].init.credentials).toBe('omit')
-    const headers = calls[0].init.headers as Record<string, string>
-    expect(headers.Authorization).toBe(`Bearer ${KEY}`)
-    expect(headers.model).toBe('s3-pro')
+    const headers = new Headers(calls[0].init.headers)
+    expect(headers.get('authorization')).toBe(`Bearer ${KEY}`)
+    expect(headers.get('model')).toBe('s3-pro')
     expect(JSON.parse(String(calls[0].init.body))).toMatchObject({
       text: 'Hello there.',
       reference_id: 'voice-123',
@@ -61,7 +61,7 @@ describe('synthesizeFishAudioSpeech', () => {
       { text: 'Hi.', voiceModelId: 'voice-123', format: 'wav' },
       deps(
         async (_url, init) => {
-          sentModel = (init.headers as Record<string, string>).model
+          sentModel = new Headers(init.headers).get('model') ?? ''
           return audioResponse([0], 'audio/wav')
         },
         { ttsModel: 's3-pro-free' }
@@ -73,7 +73,7 @@ describe('synthesizeFishAudioSpeech', () => {
 
 describe('cloneFishAudioVoice', () => {
   it('uploads samples as a private model', async () => {
-    let body: FormData | null = null
+    let body: unknown = null
     const result = await cloneFishAudioVoice(
       {
         title: 'Ada',
@@ -87,7 +87,7 @@ describe('cloneFishAudioVoice', () => {
         ]
       },
       deps(async (_url, init) => {
-        body = init.body as FormData
+        body = init.body
         return new Response(
           JSON.stringify({
             _id: 'voice-abc',
@@ -100,9 +100,11 @@ describe('cloneFishAudioVoice', () => {
       })
     )
 
-    expect(body).toBeInstanceOf(FormData)
-    const form = body as unknown as FormData
-    expect(form.get('type')).toBe('tts')
+    if (!(body instanceof FormData)) {
+      throw new Error('Expected a multipart form body')
+    }
+    expect(body.get('type')).toBe('tts')
+    const form = body
     expect(form.get('train_mode')).toBe('fast')
     expect(form.get('visibility')).toBe('private')
     expect(form.getAll('voices')).toHaveLength(1)
@@ -148,10 +150,13 @@ describe('team policy and credentials', () => {
       )
     ).catch((caught: unknown) => caught)
 
+    if (!(error instanceof FishAudioRequestError)) {
+      throw new Error('Expected a FishAudioRequestError')
+    }
     expect(error).toBeInstanceOf(FishAudioRequestError)
-    expect((error as FishAudioRequestError).code).toBe('unauthorized')
-    expect((error as FishAudioRequestError).message).not.toContain(KEY)
-    expect((error as FishAudioRequestError).message).toContain('[redacted]')
+    expect(error.code).toBe('unauthorized')
+    expect(error.message).not.toContain(KEY)
+    expect(error.message).toContain('[redacted]')
   })
 
   it('maps a missing credential to a safe error', async () => {

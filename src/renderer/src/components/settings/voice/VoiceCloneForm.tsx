@@ -11,11 +11,21 @@ import {
   type VoiceSampleUpload
 } from '../../../../../shared/speech/voice/voice-profile'
 
-const EMPTY_CONSENT = {
+const EMPTY_CONSENT: {
+  grantedBy: string
+  evidence: VoiceConsentEvidence
+  statement: string
+  reference: string
+} = {
   grantedBy: '',
-  evidence: 'self-recorded' as VoiceConsentEvidence,
+  evidence: 'self-recorded',
   statement: '',
   reference: ''
+}
+
+/** The select only offers catalog evidence kinds, so an unknown value keeps the current one. */
+function toConsentEvidence(value: string, current: VoiceConsentEvidence): VoiceConsentEvidence {
+  return VOICE_CONSENT_EVIDENCE.find((evidence) => evidence === value) ?? current
 }
 
 /** Sends the samples plus the permission; the host refuses a clone without a consent record. */
@@ -177,7 +187,7 @@ export function VoiceCloneForm({
             onChange={(event) =>
               setConsent((current) => ({
                 ...current,
-                evidence: event.target.value as VoiceConsentEvidence
+                evidence: toConsentEvidence(event.target.value, current.evidence)
               }))
             }
           >

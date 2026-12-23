@@ -182,7 +182,10 @@ describe('cloneVoiceForPerson', () => {
 
     expect(profile.voiceModelId).toBe('voice-new')
     expect(profile.consent?.grantedBy).toBe('Ada Lovelace')
-    const form = fetchImpl.mock.calls[0][1]?.body as FormData
+    const form: unknown = fetchImpl.mock.calls[0][1]?.body
+    if (!(form instanceof FormData)) {
+      throw new Error('Expected a multipart form body')
+    }
     expect(form.get('visibility')).toBe('private')
     expect((await store.get('bot-ada'))?.voiceModelId).toBe('voice-new')
   })

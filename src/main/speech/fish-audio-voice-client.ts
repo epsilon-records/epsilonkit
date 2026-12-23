@@ -108,15 +108,21 @@ function errorCodeForStatus(status: number): FishAudioErrorCode {
   return 'provider_error'
 }
 
+/** Provider JSON is untrusted shape; read fields without asserting a type. */
+function readStringField(value: unknown, key: string): string | undefined {
+  if (typeof value !== 'object' || value === null) {
+    return undefined
+  }
+  const field: unknown = Reflect.get(value, key)
+  return typeof field === 'string' ? field : undefined
+}
+
 async function readErrorMessage(response: Response, apiKey: string): Promise<string> {
   try {
     const body: unknown = await response.json()
-    if (body && typeof body === 'object') {
-      const record = body as { message?: unknown; reason?: unknown }
-      const message = typeof record.message === 'string' ? record.message : record.reason
-      if (typeof message === 'string' && message.trim()) {
-        return sanitizeFishAudioErrorMessage(message, apiKey)
-      }
+    const message = readStringField(body, 'message') ?? readStringField(body, 'reason')
+    if (message?.trim()) {
+      return sanitizeFishAudioErrorMessage(message, apiKey)
     }
   } catch {
     // A non-JSON error body says nothing safe; fall through to the status.
@@ -255,25 +261,16 @@ export async function getFishAudioVoiceModel(
 }
 
 function parseVoiceModel(body: unknown): FishAudioVoiceModel {
-  if (!body || typeof body !== 'object') {
-    throw new FishAudioRequestError('provider_error', 'Fish Audio returned an unreadable voice')
-  }
-  const record = body as {
-    _id?: unknown
-    id?: unknown
-    title?: unknown
-    state?: unknown
-    visibility?: unknown
-  }
-  const id = typeof record._id === 'string' ? record._id : record.id
-  if (typeof id !== 'string' || !id) {
+  const id = readStringField(body, '_id') ?? readStringField(body, 'id')
+  if (!id) {
     throw new FishAudioRequestError('provider_error', 'Fish Audio returned a voice without an id')
   }
-  const state = VOICE_MODEL_STATES.find((candidate) => candidate === record.state) ?? 'created'
+  const reportedState = readStringField(body, 'state')
+  const state = VOICE_MODEL_STATES.find((candidate) => candidate === reportedState) ?? 'created'
   return {
     id,
-    title: typeof record.title === 'string' ? record.title : '',
+    title: readStringField(body, 'title') ?? '',
     state,
-    visibility: typeof record.visibility === 'string' ? record.visibility : 'private'
+    visibility: readStringField(body, 'visibility') ?? 'private'
   }
 }
