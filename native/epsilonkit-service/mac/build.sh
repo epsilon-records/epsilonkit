@@ -30,7 +30,7 @@ plutil -lint "$app/Contents/Info.plist"
 for arch in arm64 x86_64; do
   target="${arch}-apple-darwin"
   if [[ "$arch" = arm64 ]]; then target=aarch64-apple-darwin; fi
-  swiftc -O -parse-as-library -target "$arch-apple-macosx14.0" mac/EpsilonKit.swift -o "EpsilonKit-$arch"
+  swiftc -O -parse-as-library -target "$arch-apple-macosx14.0" mac/EpsilonKit.swift mac/Providers.swift -o "EpsilonKit-$arch"
   cargo build --release --locked --quiet --target "$target"
   cargo build --release --locked --quiet --target "$target" --manifest-path ../epsilonkit-tui/Cargo.toml
   cp "target/$target/release/epsilonkit-service" "epsilonkit-service-$arch"
