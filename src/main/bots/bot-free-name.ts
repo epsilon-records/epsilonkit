@@ -22,3 +22,14 @@ export function assertBotNameFree(
     throw new Error('bot_name_taken')
   }
 }
+
+/** Refuses `folder` when a bot other than `exceptBotId` already homes under it. */
+export function assertBotFolderFree(
+  bots: readonly { id: string; folder: string }[],
+  folder: string,
+  exceptBotId: string | null
+): void {
+  if (bots.some((bot) => bot.id !== exceptBotId && bot.folder === folder)) {
+    throw new Error('bot_folder_taken')
+  }
+}

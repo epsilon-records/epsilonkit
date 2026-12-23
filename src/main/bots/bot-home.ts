@@ -1,5 +1,5 @@
 // A bot's home folder: what it is (SOUL.md), what it remembers (MEMORY.md, memory/) and the files that point its agent at both.
-import { mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises'
+import { mkdir, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { getAppEnvironment } from '../../shared/app-lifecycle/app-environment'
@@ -41,6 +41,8 @@ export type BotHomeFilesystem = {
   /** Creates missing parents; false when `path` itself already existed, so two creators never share it. */
   reserveDirectory(path: string): Promise<boolean>
   makeDirectory(path: string): Promise<void>
+  /** Moves a home folder whole to a sibling path that does not exist yet; a rename within one filesystem. */
+  moveTree(from: string, to: string): Promise<void>
   removeTree(path: string): Promise<void>
 }
 
@@ -88,6 +90,7 @@ export const localBotHomeFilesystem: BotHomeFilesystem = {
   makeDirectory: async (path) => {
     await mkdir(path, { recursive: true })
   },
+  moveTree: (from, to) => rename(from, to),
   removeTree: (path) => rm(path, { recursive: true, force: true })
 }
 
