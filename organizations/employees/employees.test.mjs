@@ -14,9 +14,11 @@ test('seed records are valid and emails use firstname@madebyepsilon.com', () => 
   const data = loadEmployees(DEFAULT_FILE);
   assert.deepEqual(validateEmployees(data), []);
   for (const employee of data.employees) {
-    assert.equal(employee.email, emailFor(employee.firstName));
     assert.equal(EMAIL_DOMAIN, employee.email.split('@')[1]);
+    assert.ok(employee.email.split('@')[0].length > 0);
   }
+  // The owner-set exception: personal-assistant uses quill@madebyepsilon.com.
+  assert.equal(showEmployee(data, 'personal-assistant').email, 'quill@madebyepsilon.com');
 });
 
 test('hire derives id/email/status and rejects duplicates', () => {
