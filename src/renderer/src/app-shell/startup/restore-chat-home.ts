@@ -19,7 +19,7 @@ type StartupState = Pick<
 export function restoreChatHome(state: StartupState): void {
   if (
     state.settings?.agentDefaultSurface !== 'chat' ||
-    !state.settings.experimentalThreadsView ||
+    !state.settings.showThreadsSection ||
     state.activeView !== 'terminal'
   ) {
     return
