@@ -4,13 +4,20 @@ import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { LINUX_EXECUTABLE_NAME } from '../../../../src/shared/desktop-distribution/appimage/appimage-cache-identity'
 
 const require = createRequire(import.meta.url)
 const { writeAppImageServeLauncher } = require('./appimage-serve-launcher.cjs')
 const { buildStaticRuntimeAppImage } = require('app-builder-lib/out/targets/appimage/appImageUtil')
 const { Arch } = require('builder-util')
+const { executableName } = require('../../../electron-builder.config.cjs').linux
 
 describe.skipIf(process.platform === 'win32')('packaged AppImage serve entrypoint', () => {
+  // The app finds its own unpacked copy by this name; a mismatch lets cleanup remove one in use.
+  it('recognizes the program the package builds', () => {
+    expect(LINUX_EXECUTABLE_NAME).toBe(executableName)
+  })
+
   it('ships a pre-Chromium CLI route while preserving desktop and --serve launches', async () => {
     const root = mkdtempSync(join(tmpdir(), 'orca-appimage-serve-'))
     const previousTools = process.env.APPIMAGE_TOOLS_PATH
@@ -24,7 +31,7 @@ describe.skipIf(process.platform === 'win32')('packaged AppImage serve entrypoin
       mkdirSync(join(appOutDir, 'resources/bin'), { recursive: true })
       cpSync('resources/linux/bin/orca-ide', join(appOutDir, 'resources/bin/orca-ide'))
       writeFileSync(
-        join(appOutDir, 'orca-ide'),
+        join(appOutDir, executableName),
         `#!/usr/bin/env node
 console.log(JSON.stringify({args:process.argv.slice(2),node:process.env.ELECTRON_RUN_AS_NODE,
   options:process.env.NODE_OPTIONS,saved:process.env.ORCA_NODE_OPTIONS,appimage:process.env.APPIMAGE}));
@@ -42,7 +49,7 @@ process.exit(17);
       writeAppImageServeLauncher({
         appOutDir,
         packager: {
-          executableName: 'orca-ide',
+          executableName,
           appInfo: { productName: 'Orca', productFilename: 'Orca' },
           config: { appImage: {} }
         }
@@ -53,7 +60,7 @@ process.exit(17);
         arch: Arch.x64,
         output: join(root, 'orca.AppImage'),
         options: {
-          executableName: 'orca-ide',
+          executableName,
           productName: 'Orca',
           productFilename: 'Orca',
           desktopEntry: '[Desktop Entry]\nType=Application\nName=Orca\nExec=AppRun\n',
