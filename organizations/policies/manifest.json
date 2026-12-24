@@ -79,6 +79,13 @@
       "path": "dns.md",
       "version": 2,
       "status": "active"
+    },
+    {
+      "id": "scalable-services",
+      "title": "Services that can run as several copies",
+      "path": "scalable-services.md",
+      "version": 1,
+      "status": "active"
     }
   ]
 }
