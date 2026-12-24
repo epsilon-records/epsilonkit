@@ -7,7 +7,8 @@ import { dirname, join, resolve } from 'node:path'
 import { randomUUID } from 'node:crypto'
 
 export const EMAIL_DOMAIN = 'madebyepsilon.com'
-export const NAME_RE = /^[A-Za-z][A-Za-z'-]{0,63}$/
+// "=" is allowed for P=NP Oracle.
+export const NAME_RE = /^[A-Za-z][A-Za-z'=-]{0,63}$/
 export const ID_RE = /^[a-z0-9][a-z0-9-]{1,62}$/
 export const STATUSES = ['candidate', 'hired', 'active', 'paused', 'departed']
 export const LEAVE_TYPES = ['sick', 'vacation']

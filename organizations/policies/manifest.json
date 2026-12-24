@@ -49,7 +49,7 @@
       "id": "engineering-practice",
       "title": "Engineering practice",
       "path": "engineering-practice.md",
-      "version": 1,
+      "version": 2,
       "status": "active"
     },
     {
@@ -63,7 +63,21 @@
       "id": "decisions",
       "title": "Who decides",
       "path": "decisions.md",
+      "version": 4,
+      "status": "active"
+    },
+    {
+      "id": "forks",
+      "title": "Forks and upstream updates",
+      "path": "forks.md",
       "version": 1,
+      "status": "active"
+    },
+    {
+      "id": "dns",
+      "title": "DNS changes",
+      "path": "dns.md",
+      "version": 2,
       "status": "active"
     }
   ]

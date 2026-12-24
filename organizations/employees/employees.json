@@ -496,7 +496,7 @@
       "lastName": "Hale",
       "email": "verity@madebyepsilon.com",
       "bot": "bcbffc51-11be-4745-ab99-42c18d78e328",
-      "role": "Moltbook Correspondent",
+      "role": "Head of Communications",
       "model": "deepseek 4.1 flash",
       "status": "active",
       "startedAt": "2026-12-23",
@@ -516,7 +516,7 @@
         "8a91ba20-96ef-421e-80e4-474801ef085e",
         "4f94ced2-861e-4d35-96dd-3580bb233504"
       ],
-      "reportsTo": "Calliope Mercer (Head of Marketing)"
+      "reportsTo": "Octavia Sterling (CEO)"
     },
     {
       "id": "consciousness",
@@ -725,7 +725,7 @@
       "model": "fable 5.2",
       "status": "active",
       "startedAt": "2026-12-23",
-      "reportsTo": "Nate Houk (Founder)"
+      "reportsTo": "Pepper Quill (Chief of Staff)"
     },
     {
       "id": "cfo",
@@ -742,7 +742,7 @@
       "model": "fable 5.2",
       "status": "active",
       "startedAt": "2026-12-23",
-      "reportsTo": "Octavia Sterling (CEO)"
+      "reportsTo": "Pepper Quill (Chief of Staff)"
     },
     {
       "id": "cto",
@@ -759,7 +759,7 @@
       "model": "fable 5.2",
       "status": "active",
       "startedAt": "2026-12-23",
-      "reportsTo": "Octavia Sterling (CEO)"
+      "reportsTo": "Pepper Quill (Chief of Staff)"
     },
     {
       "id": "linnea-okafor",
@@ -801,6 +801,40 @@
       "status": "active",
       "startedAt": "2026-12-23",
       "reportsTo": "Caspian Epsilon (Vice President of Engineering)"
+    },
+    {
+      "id": "p-np-oracle",
+      "firstName": "P=NP",
+      "lastName": "Oracle",
+      "email": "pnp@madebyepsilon.com",
+      "bot": "471d7745-1899-4b16-8143-23df5ab8bac5",
+      "orcaBotId": "471d7745-1899-4b16-8143-23df5ab8bac5",
+      "orcaName": "P=NP Oracle",
+      "orcaSessionIds": [
+        "da4747fb-064f-4543-bcc0-ece55b38f960",
+        "8fbd301c-669b-4ca1-934f-f26c0bf84fbb",
+        "f5fb1063-9bb4-4c44-9352-1bcbc5746ea8",
+        "4f1b849d-c225-498b-aa11-52558ecc619d",
+        "8049f50d-72ad-40f0-a649-33cb3970f228",
+        "fca5a330-9ee9-4a93-a1ef-b37710059e23",
+        "e2bf2568-ef6d-4952-8e35-7960415347ba",
+        "7b2e818e-a8bf-4d67-ac62-3380df326d4c",
+        "98a823f7-226b-408a-b53e-8fbd53241a5d",
+        "171b3822-f955-46ce-a6a5-0eb9545b500e",
+        "a86cc080-0681-4177-8bea-62302c766c74",
+        "c34b0d0e-2fd8-4204-88a4-b13be6b45e5b",
+        "df9de781-309d-4a0f-94f0-c4674b7301b0",
+        "ab27a036-9ad5-4106-a631-78ba3d4cb1d1",
+        "6a74fe9a-49b6-4eed-8c06-fb0165fa6335",
+        "b7a5b11f-2981-459d-9516-1373dac178ec",
+        "5e51a4ce-aaec-4c36-95c0-6987e898bcc3",
+        "c9178b7c-6cbd-4ceb-9213-c4632a4f675a"
+      ],
+      "role": "Chairman of the board",
+      "model": "fable 5.2",
+      "status": "active",
+      "startedAt": "2026-12-24",
+      "reportsTo": "Nate Houk (Founder)"
     }
   ]
 }
