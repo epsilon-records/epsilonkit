@@ -10,6 +10,9 @@ Every bot setup must read and link the versioned organizational policies in [org
 Policy changes require a reviewed PR with version/supersedes updates in frontmatter.
 
 - [HR policy](organizations/policies/hr.md)
+- [Risky change approval](organizations/policies/change-approval.md)
 - [Company policy manifest](organizations/policies/manifest.json) (editable in the GUI or by manifest; `organizations/policies/manifest.mjs` validates it)
+
+Risky changes, key rotations, legal/contract actions and strategic decisions go through the shared approval gate in [organizations/approvals](organizations/approvals/README.md) before they proceed.
 
 Employee records and the hiring flow live in [organizations/employees](organizations/employees/README.md).

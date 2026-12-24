@@ -41,3 +41,7 @@ EpsilonKit integrations that create an organization, repo or property should cal
 ## Policies
 
 Bot setup policies live in `organizations/policies/` and are indexed from [BOT_POLICIES.md](../BOT_POLICIES.md).
+
+## Approvals
+
+The shared approval gate for risky changes, key rotations, legal/contract actions and strategic decisions lives in [organizations/approvals](approvals/README.md). It is an API contract: the append-only system of record is the audit archive (items 749/796/797) and the approval channel is the Orca `needs-you --ask` item plus orchestration `decision_gate`. See the approvals README for the request types, transition rules and archive assumptions.

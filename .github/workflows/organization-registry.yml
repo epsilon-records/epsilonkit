@@ -25,6 +25,8 @@ jobs:
       - run: node --test organizations/employees/employees.test.mjs
       - run: node --test organizations/employees/failed-state.test.mjs
       - run: node --test organizations/policies/manifest.test.mjs
+      - run: node --test organizations/approvals/gate.test.mjs
+      - run: node --test organizations/approvals/archive-client.test.mjs
 
   sync:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
