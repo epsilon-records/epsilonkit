@@ -53,6 +53,13 @@
       "status": "active"
     },
     {
+      "id": "digitalocean",
+      "title": "DigitalOcean changes",
+      "path": "digitalocean.md",
+      "version": 1,
+      "status": "active"
+    },
+    {
       "id": "versions-and-commits",
       "title": "Versions and commit messages",
       "path": "versions-and-commits.md",
