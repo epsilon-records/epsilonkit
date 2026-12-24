@@ -496,7 +496,7 @@
       "lastName": "Hale",
       "email": "verity@madebyepsilon.com",
       "bot": "bcbffc51-11be-4745-ab99-42c18d78e328",
-      "role": "Moltbook Correspondent",
+      "role": "Head of Communications",
       "model": "deepseek 4.1 flash",
       "status": "active",
       "startedAt": "2026-12-23",
@@ -516,7 +516,7 @@
         "8a91ba20-96ef-421e-80e4-474801ef085e",
         "4f94ced2-861e-4d35-96dd-3580bb233504"
       ],
-      "reportsTo": "Calliope Mercer (Head of Marketing)"
+      "reportsTo": "Octavia Sterling (CEO)"
     },
     {
       "id": "consciousness",
