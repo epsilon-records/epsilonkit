@@ -29,17 +29,23 @@ Rune Voss owns the setup and applies changes. Anyone may open the pull request.
 - Changing DNS through a provider's API or command line, or with `dnscontrol push`. Use `./dns`, which checks deletions and saves the old records first.
 - Code that changes our DNS by itself.
 
-## Outages
+## Outages and security emergencies
 
-A change by hand is allowed only to stop an outage.
+There is no exception. An outage or a hijacked record is fixed the same way: a pull request with the preview, a review, the founder's approval, then `./dns apply`.
 
-1. Save the old records first, then make the smallest change that works.
-2. Tell Rune Voss at once: what changed, when and why.
-3. Open a pull request right after that puts the same change in dnscontrol. It is finished when the preview shows 0 changes. dnscontrol skips records that Netlify manages, so for those update the list in the zone file and check the live record instead.
+1. Open the smallest pull request that works. To undo a change, revert its pull request.
+2. Tell Rune Voss, a reviewer and the founder at once, so nobody waits for the others.
+3. Meanwhile, fix what is not DNS, such as rolling back the site or closing a stolen account.
+
+For DNS, this goes before the urgent cases in [decisions](decisions.md).
+
+## Plain DNS
+
+Our zones stay at Netlify DNS. We do not move them to Cloudflare, and we do not use DNS to put a proxy, bot check or captcha in front of our sites.
 
 ## What dnscontrol cannot do
 
-Some things cannot be written in dnscontrol. They still need a pull request and the same approval before anyone changes them:
+Some things cannot be written in dnscontrol. They still need a merged pull request with the same review and approval before anyone changes them. This list is complete:
 
 - **Adding a name from one of our own zones to a Netlify site, or removing it.** Netlify then creates or removes its own record. Update the list at the top of the zone file.
 - **Creating or removing a zone.** Add or remove its zone file in the same pull request.
