@@ -20,11 +20,11 @@ A service must be able to run as several copies. That does not mean it must do s
 
 ## The rules
 
-1. **Nothing important lives in one copy.** A copy may stop at any moment. Memory and local disk hold only temporary data that can be made again.
-2. **Shared data has a shared place.** Records go in the database, files in object storage, and waiting work in a queue. Sign-in sessions and rate limits must work the same on every copy.
+1. **Nothing important lives in one copy.** A copy may stop at any moment. Memory and local disk hold only temporary data that can be made again. A copy of a permission kept in memory has a short, stated maximum age. A disk attached to a service often means that only one copy can run.
+2. **Shared data has a shared place.** Records go in the database, files in object storage, and waiting work in a queue. Sign-in sessions work the same on every copy. A limit that protects money, sign-in or a customer's allowance is shared too. A limit that only stops runaway traffic may be counted per copy, if the code says so.
 3. **Any copy can answer.** Do not depend on a user returning to the same copy. A live connection, such as in an online game, may stay on one copy while it is open. If that copy stops, the user can reconnect to another one and continue.
 4. **Scheduled and queued work is safe to repeat.** Two copies must not do the same job twice. If a job does run again, it must not charge, send or delete twice.
-5. **Every copy reports its health.** One check says that the program is running. Another says that it is ready for requests. The load balancer uses the second one. Neither shows secrets or internal details.
+5. **Every copy reports its health.** One check says that the program is running. Another says that it is ready for requests. The load balancer uses the second one. It answers quickly, also when the database is slow or down. Neither shows secrets or internal details.
 6. **Copies start and stop cleanly.** A stopping copy takes no new requests and finishes or hands back its current work.
 7. **Old and new versions work side by side.** During a release both run at once, so a database change must work with both.
 8. **Settings come from outside the program.** Every copy uses the same build. Secrets come from our secret manager.
