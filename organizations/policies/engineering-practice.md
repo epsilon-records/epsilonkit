@@ -1,7 +1,7 @@
 ---
 id: engineering-practice
 title: Engineering practice
-version: 1
+version: 2
 status: active
 owner: Nathaniel Houk
 effective_date: 2026-12-23
@@ -14,4 +14,13 @@ supersedes: null
 - Paste the commands together with enough of their output to show the fix was verified: a short excerpt showing the passing result. Bare commands cannot be checked by a reviewer, so a result is what makes the record useful.
 - This applies to any ticket closed by an agent or employee, including small fixes.
 
-Approved by the owner on 2026-12-23.
+## Storybook
+
+This is a rule for engineering and design. It applies to every product and site that has a Storybook.
+
+- A change that adds, changes or removes a component, a state, a prop or a visual variant updates Storybook in the same pull request. Removing a component also removes its stories.
+- Storybook must build without errors on the final commit.
+- If a UI change needs no Storybook update, the pull request says why in one line. An example is a fix that changes nothing people can see.
+- The second agent who reviews the final commit checks this. A missing or outdated story means the change is not finished, so the review does not pass.
+
+Approved by the owner on 2026-12-23. Storybook added by the owner on 2026-12-24 (EPSILON-824).
