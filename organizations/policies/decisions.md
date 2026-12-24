@@ -1,7 +1,7 @@
 ---
 id: decisions
 title: Who decides
-version: 1
+version: 2
 status: active
 owner: Nathaniel Houk
 effective_date: 2026-12-24
@@ -31,8 +31,8 @@ It goes up one step at a time, to the person named under `reportsTo` in the [emp
 
 1. The owner of the work
 2. The product or team lead
-3. The CTO for technical and operational decisions, or the CFO for money
-4. The CEO
+3. The CTO for technical and operational decisions, the CFO for money, or the CEO for everything else
+4. The Chief of Staff
 5. The founder. The Chief of Staff brings the question and carries back the answer.
 
 Send one message with the decision needed, the options, your recommendation and the date it is needed. The person at each step decides if they can. If they cannot, they pass it on with their own recommendation. The answer goes straight back to the owner of the work, who writes it down.
@@ -66,4 +66,4 @@ The list of changes comes from the release plan the founder approved on 2026-12-
 
 This policy gives nobody new permissions. Approvals required by another policy still apply.
 
-Decided by the owner on 2026-12-24.
+Decided by the owner on 2026-12-24. Version 2 puts the Chief of Staff between the officers and the founder (EPSILON-806).
