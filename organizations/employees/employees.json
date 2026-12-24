@@ -1165,6 +1165,45 @@
       "model": "fable 5.2",
       "status": "active",
       "startedAt": "2026-12-23"
+    },
+    {
+      "id": "linnea-okafor",
+      "firstName": "Linnea",
+      "lastName": "Okafor",
+      "email": "linnea@madebyepsilon.com",
+      "bot": "bb6a9da3-788c-4f31-a354-27557ba52760",
+      "orcaBotId": "bb6a9da3-788c-4f31-a354-27557ba52760",
+      "orcaName": "Linnea Okafor",
+      "legacyBot": "a11y-i18n",
+      "orcaSessionIds": [
+        "158c4bcf-fdbb-4904-b3af-5707fc6585c6",
+        "b0b2f916-0ebf-4ac4-9d2c-cf01cde5a03e",
+        "f7f78844-23dd-4432-8704-2047277edc28"
+      ],
+      "role": "Accessibility & Internationalisation Engineer",
+      "model": "openrouter/qwen/qwen3.8-flash",
+      "status": "active",
+      "startedAt": "2026-12-23"
+    },
+    {
+      "id": "corwin-swift",
+      "firstName": "Corwin",
+      "middleName": "Hale",
+      "lastName": "Swift",
+      "email": "corwin@madebyepsilon.com",
+      "bot": "67ec2eb7-ea0e-4610-a348-5b8d03fc0255",
+      "orcaBotId": "67ec2eb7-ea0e-4610-a348-5b8d03fc0255",
+      "orcaName": "Corwin Swift",
+      "legacyBot": "sre-speed",
+      "orcaSessionIds": [
+        "f14110ab-1c57-4038-87fc-5f4319993212",
+        "a859175d-4fc9-4641-80b4-85b87c75601f",
+        "4b5270cc-88b2-49a8-aca6-167774e28c0c"
+      ],
+      "role": "Site Reliability & Speed Engineer",
+      "model": "openrouter/qwen/qwen3.8-flash",
+      "status": "active",
+      "startedAt": "2026-12-23"
     }
   ]
 }
