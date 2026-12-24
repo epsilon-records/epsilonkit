@@ -6,15 +6,16 @@ import { runCommandSync } from './powershell-runner.mjs'
 import { captureBaseline } from './window-watch.mjs'
 import { locateInstalledExe } from './installer-steps.mjs'
 import { findDaemonProcesses } from './daemon-processes.mjs'
+import { EXE_NAME } from './product-names.mjs'
 import { discoverInstallRegistryState } from './registry-shortcut-backup.mjs'
 
 // Sync with the taskkill /IM names in customUnInstall, config/nsis/orca-installer-hooks.nsh.
-const UNINSTALLER_KILLED_IMAGES = new Set(['orca.exe', 'orca-terminal-daemon.exe'])
+const UNINSTALLER_KILLED_IMAGES = new Set([EXE_NAME.toLowerCase(), 'orca-terminal-daemon.exe'])
 
-// Find app processes by excluding daemon-entry.js from Orca.exe command lines.
+// Find app processes by excluding daemon-entry.js from EpsilonKit.exe command lines.
 export function findAppProcesses() {
   const command = [
-    `$procs = @(Get-CimInstance Win32_Process -Filter "Name = 'Orca.exe'" -ErrorAction SilentlyContinue |`,
+    `$procs = @(Get-CimInstance Win32_Process -Filter "Name = '${EXE_NAME}'" -ErrorAction SilentlyContinue |`,
     `  Where-Object { -not ($_.CommandLine -match 'daemon-entry\\.js') })`,
     `$out = @($procs | ForEach-Object {`,
     `  [pscustomobject]@{ pid = $_.ProcessId; commandLine = $_.CommandLine } })`,
@@ -98,7 +99,7 @@ export function preflight({
     const listing = appProcesses.map((p) => `  pid ${p.pid}: ${p.commandLine}`).join('\n')
     throw new Error(
       `Refusing to run: ${appProcesses.length} Orca app process(es) are already running that ` +
-        `this harness did not start. The test build's uninstaller force-kills every Orca.exe of ` +
+        `this harness did not start. The test build's uninstaller force-kills every ${EXE_NAME} of ` +
         `this user. Close them first:\n${listing}`
     )
   }

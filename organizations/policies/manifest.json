@@ -51,6 +51,13 @@
       "path": "engineering-practice.md",
       "version": 1,
       "status": "active"
+    },
+    {
+      "id": "versions-and-commits",
+      "title": "Versions and commit messages",
+      "path": "versions-and-commits.md",
+      "version": 1,
+      "status": "active"
     }
   ]
 }

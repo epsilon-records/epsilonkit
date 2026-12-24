@@ -1,6 +1,8 @@
 // Update profiles: cold-restore requires old-daemon death/new daemon, new-terminal input and no flashes.
 // survival requires unchanged daemon, live marker, original-session echo/Ctrl+C and no flashes.
 
+import { PRODUCT_NAME } from './product-names.mjs'
+
 const CONSOLE_HOST_PROCESSES = new Set([
   'powershell',
   'pwsh',
@@ -11,7 +13,7 @@ const CONSOLE_HOST_PROCESSES = new Set([
 ])
 
 // The app's own windows are expected on relaunch and never count as a flash.
-const APP_OWNER_PROCESSES = new Set(['orca', 'electron'])
+const APP_OWNER_PROCESSES = new Set([PRODUCT_NAME.toLowerCase(), 'electron'])
 
 // Count canary-titled or new non-app console/terminal-host windows as flashes; attribute only by title/owner, not conhost command-line guesses.
 export function classifyWindowEvents(events, { canary }) {

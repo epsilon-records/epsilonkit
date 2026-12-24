@@ -6,6 +6,7 @@ import { existsSync, mkdirSync, copyFileSync, writeFileSync, readdirSync, rmSync
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { runCommandJson, runCommandSync } from './powershell-runner.mjs'
+import { PRODUCT_NAME } from './product-names.mjs'
 
 const UNINSTALL_ROOT = 'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall'
 const APP_ROOT = 'HKCU\\Software'
@@ -18,7 +19,7 @@ export function discoverInstallRegistryState({ failClosed = false } = {}) {
     `$uninstallName = $null; $displayName = $null; $displayVersion = $null; $uninstallString = $null`,
     `foreach ($k in @(Get-ChildItem $un -ErrorAction SilentlyContinue)) {`,
     `  $dn = $k.GetValue('DisplayName'); $il = $k.GetValue('InstallLocation')`,
-    `  if ($dn -eq 'Orca' -or ($il -and $il -match '\\\\Programs\\\\orca')) {`,
+    `  if ($dn -eq '${PRODUCT_NAME}' -or ($il -and $il -match '\\\\Programs\\\\${PRODUCT_NAME}')) {`,
     `    $uninstallName = $k.PSChildName; $displayName = $dn; $displayVersion = $k.GetValue('DisplayVersion')`,
     `    $us = $k.GetValue('UninstallString'); if ($us) { $uninstallString = $us }`,
     `  }`,
@@ -26,7 +27,7 @@ export function discoverInstallRegistryState({ failClosed = false } = {}) {
     `$appName = $null; $installLocation = $null`,
     `foreach ($k in @(Get-ChildItem 'HKCU:\\Software' -ErrorAction SilentlyContinue)) {`,
     `  $il = $k.GetValue('InstallLocation'); $sn = $k.GetValue('ShortcutName')`,
-    `  if ($il -and ($sn -eq 'Orca' -or $il -match 'orca')) {`,
+    `  if ($il -and ($sn -eq '${PRODUCT_NAME}' -or $il -match '${PRODUCT_NAME}')) {`,
     `    $appName = $k.PSChildName; $installLocation = $il`,
     `  }`,
     `}`,
@@ -50,7 +51,7 @@ export function discoverInstallRegistryState({ failClosed = false } = {}) {
   }
 }
 
-/** The two directories NSIS writes Orca shortcuts into: Start Menu + Desktop. */
+/** The two directories NSIS writes EpsilonKit shortcuts into: Start Menu + Desktop. */
 export function shortcutDirs() {
   const appData =
     process.env.APPDATA ?? path.join(process.env.USERPROFILE ?? '', 'AppData', 'Roaming')
@@ -68,7 +69,7 @@ function resolveDesktopDir() {
   return path.join(process.env.USERPROFILE ?? '', 'Desktop')
 }
 
-/** Read-only: list Orca *.lnk shortcuts under the given dirs (recursive). */
+/** Read-only: list EpsilonKit *.lnk shortcuts under the given dirs (recursive). */
 export function discoverOrcaShortcuts(dirs = shortcutDirs()) {
   const found = []
   for (const dir of dirs) {
@@ -91,7 +92,11 @@ function collectOrcaLnks(dir, out) {
     const full = path.join(dir, entry.name)
     if (entry.isDirectory()) {
       collectOrcaLnks(full, out)
-    } else if (entry.isFile() && /\.lnk$/i.test(entry.name) && /orca/i.test(entry.name)) {
+    } else if (
+      entry.isFile() &&
+      /\.lnk$/i.test(entry.name) &&
+      entry.name.toLowerCase().includes(PRODUCT_NAME.toLowerCase())
+    ) {
       out.push(full)
     }
   }

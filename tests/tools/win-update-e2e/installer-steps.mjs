@@ -1,4 +1,4 @@
-// Drive per-user oneClick NSIS /S install/update/uninstall. Discover Orca.exe under Programs with case tolerance; install directory casing varies.
+// Drive per-user oneClick NSIS /S install/update/uninstall. Discover EpsilonKit.exe under Programs with case tolerance; install directory casing varies.
 
 import { existsSync, mkdtempSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -6,9 +6,7 @@ import path from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { assertWin32 } from './platform-guard.mjs'
 import { runCommandSync } from './powershell-runner.mjs'
-
-const PRODUCT_NAME = 'Orca'
-const EXE_NAME = 'Orca.exe'
+import { EXE_NAME, PRODUCT_NAME, UNINSTALLER_NAME } from './product-names.mjs'
 
 /** Programs root that per-user oneClick NSIS installs into. */
 function programsRoot() {
@@ -120,7 +118,7 @@ function waitForInstalledExe(timeoutMs, installDir = null, expectedVersion = nul
   return null
 }
 
-// Use fixed isolated installDir/Orca.exe or case-tolerant per-user Programs discovery.
+// Use fixed isolated installDir/EpsilonKit.exe or case-tolerant per-user Programs discovery.
 export function locateInstalledExe(installDir = null) {
   if (installDir) {
     const exe = path.join(installDir, EXE_NAME)
@@ -147,7 +145,7 @@ export function getExeVersion(exePath) {
 
 /**
  * Read the full installed app version from the unpacked CLI package metadata (which carries the
- * exact patch version even when Orca.exe's PE FileVersion/ProductVersion is pinned to major.minor).
+ * exact patch version even when EpsilonKit.exe's PE FileVersion/ProductVersion is pinned to major.minor).
  */
 export function getInstalledAppVersion(exePath) {
   const metadataPath = path.join(
@@ -197,7 +195,7 @@ export function silentUninstall(installDir, { allowDefaultLocation = false } = {
     return false
   }
   const exeDir = resolved
-  const uninstaller = path.join(exeDir, `Uninstall ${PRODUCT_NAME}.exe`)
+  const uninstaller = path.join(exeDir, UNINSTALLER_NAME)
   if (!existsSync(uninstaller)) {
     return false
   }
