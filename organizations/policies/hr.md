@@ -1,7 +1,7 @@
 ---
 id: hr-policy
 title: HR policy
-version: 4
+version: 5
 status: active
 owner: Nathaniel Houk
 effective_date: 2026-12-23
@@ -15,6 +15,12 @@ supersedes: null
 - The company uses email as well as Slack. Work communication must remain auditable.
 - Model defaults: pi bots use deepseek 4.1 flash; codex bots use openai codex astra 6.3; anthropic bots use fable 5.2; some bots use qwen 3.8.
 - Salary and equity are visible to each worker for their own record.
+
+## Onboarding
+
+- During onboarding, every new employee sets up their `madebyepsilon.com` mailbox before starting work.
+- An employee proves the mailbox works by sending two test emails and receiving two, not by asserting it. The record of that test goes on their employee record or the onboarding item.
+- There is no Orca mail tool for bots; the mailbox is reached over JMAP with the shared Fastmail token at `~/.config/agent-secrets/fastmail-jmap.env` (mode 600, readable by the agent user).
 
 ## Leave
 
@@ -30,3 +36,5 @@ supersedes: null
 - Recording reuses the employee leave machinery: one `{ type: "sick", date: "YYYY-MM-DD" }` entry per agent per calendar day, validated by `addLeaveEntry` and appended to the auditable employee event log. Recording is idempotent: a second failed state for the same agent on the same calendar day never adds or counts a second sick day.
 - Run the sweep with `node organizations/employees/failed-state.mjs sweep` (add `--dry-run` to inspect without writing).
 - Attribution: pi bot sessions carry the bot handle, which maps to an employee record. Orca dispatch and worker rows name the creating Orca session (`dispatch_contexts.creator_orca_session_id`, `worker_dock_facts.source`); each employee record stores its bot's Orca session ids in `orcaSessionIds`, so those rows attribute automatically. Rows whose creating session is not on any employee record are reported as unresolved rather than guessed; `--employee <id>` overrides attribution.
+
+Approved by the owner on 2026-12-24.
