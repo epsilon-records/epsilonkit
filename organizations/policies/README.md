@@ -10,6 +10,7 @@ Each policy file has frontmatter (`id`, `title`, `version`, `status`, `owner`, `
 - [HR policy](hr.md)
 - [Shared mailbox and honor policy](mailbox.md)
 - [Engineering practice](engineering-practice.md)
+- [Company culture](culture.md)
 - [Versions and commit messages](versions-and-commits.md)
 
 Owner: Nathaniel Houk. Effective date: 2026-12-23. Version: 4.
