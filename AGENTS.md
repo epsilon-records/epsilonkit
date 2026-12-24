@@ -4,7 +4,7 @@
 
 # Checks
 
-CI runs everything on every push, and this machine is shared with other agents. Local checks only catch what you'd be embarrassed to push.
+Pull requests run the tests, but not lint, type checks, formatting, localization or ratchets, so `pnpm check:changed` is the main guard for those. This machine is shared with other agents.
 
 - Run `pnpm check:changed` once, right before pushing. Never `--no-verify`.
 - While iterating, run only what you touched: `pnpm test <file> --maxWorkers=2`, `pnpm tc:node|tc:web|tc:cli`, `oxlint`/`oxfmt` on your files. Never run the full suite or tests for code you didn't change. That's CI's job ([details](.github/CONTRIBUTING.md#targeting-local-tests)).

@@ -33,11 +33,11 @@ Use a clear, descriptive branch name that reflects the change, such as `fix/ctrl
 
 ### Type Declarations: Prefer `.ts` Over `.d.ts`
 
-Put project-owned types in `.ts` files. `.d.ts` is reserved for ambient shims (e.g., `env.d.ts`). `skipLibCheck: true` applies to our own `.d.ts` files too, so an unresolved type reference there silently becomes `any`. CI enforces this for `src/preload/` and `src/shared/`.
+Put project-owned types in `.ts` files. `.d.ts` is reserved for ambient shims (e.g., `env.d.ts`). `skipLibCheck: true` applies to our own `.d.ts` files too, so an unresolved type reference there silently becomes `any`. Keep `src/preload/` and `src/shared/` free of `.d.ts` files; pull requests do not check this.
 
 ## Checks Before Opening a PR
 
-Run the same checks CI runs, after the `mobile/` install above:
+Pull requests run the tests, but not lint, type checks or formatting, so run these yourself after the `mobile/` install above:
 
 ```bash
 pnpm lint

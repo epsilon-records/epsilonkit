@@ -56,14 +56,6 @@ on:
       - 'native/windows-power/**'
       - 'native/windows-registry/**'
       - 'native/windows-security/**'
-  pull_request:
-    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
-    paths:
-      - '.github/actions/desktop-rust-cache/**'
-      - '.github/workflows/ci-cache-warmup.yml'
-      - '.github/actions/prepare-headless-compiler/**'
-      - 'config/scripts/runtime-verification/headless-detector/headless-detector-compiler-cache.mjs'
-      - '.github/actions/prepare-wayland-clipboard/**'
 
 permissions:
   contents: read
