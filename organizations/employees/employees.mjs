@@ -61,6 +61,7 @@ export function validateEmployee(employee) {
     'startedAt',
     'reportsTo',
     'notes',
+    'owns',
     'leave'
   ]
   for (const key of Object.keys(employee)) {
@@ -105,6 +106,29 @@ export function validateEmployee(employee) {
   }
   if (employee.orcaBotId !== undefined && employee.orcaBotId !== employee.bot) {
     errors.push(`employee ${employee.id}.orcaBotId must match bot`)
+  }
+  if (employee.owns !== undefined) {
+    if (!Array.isArray(employee.owns)) {
+      errors.push(`employee ${employee.id}.owns must be an array`)
+    } else {
+      employee.owns.forEach((entry, index) => {
+        if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+          errors.push(`employee ${employee.id}.owns[${index}] must be an object`)
+          return
+        }
+        for (const key of Object.keys(entry)) {
+          if (!['product', 'interim'].includes(key)) {
+            errors.push(`employee ${employee.id}.owns[${index}] has unknown field ${key}`)
+          }
+        }
+        if (typeof entry.product !== 'string' || !ID_RE.test(entry.product)) {
+          errors.push(`employee ${employee.id}.owns[${index}].product must be a product id`)
+        }
+        if (entry.interim !== undefined && typeof entry.interim !== 'boolean') {
+          errors.push(`employee ${employee.id}.owns[${index}].interim must be a boolean`)
+        }
+      })
+    }
   }
   if (employee.leave !== undefined) {
     if (!Array.isArray(employee.leave)) {
@@ -180,6 +204,7 @@ export function validateEmployees(data) {
   }
   const ids = new Set()
   const emails = new Set()
+  const ownedProducts = new Set()
   for (const employee of data.employees) {
     errors.push(...validateEmployee(employee))
     if (ids.has(employee.id)) {
@@ -190,6 +215,12 @@ export function validateEmployees(data) {
       errors.push(`duplicate employee email: ${employee.email}`)
     }
     emails.add(employee.email)
+    for (const entry of Array.isArray(employee.owns) ? employee.owns : []) {
+      if (ownedProducts.has(entry?.product)) {
+        errors.push(`product ${entry?.product} has more than one owner`)
+      }
+      ownedProducts.add(entry?.product)
+    }
   }
   return errors
 }
