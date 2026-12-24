@@ -59,7 +59,7 @@ Describe a security fix without details an attacker could use before the release
 - The description says in detail what changed, why, and how it was tested.
 - Squash-merge each pull request on its own. Never squash several together, because their types would be lost.
 - The pull request title becomes the commit subject, so write it in the format above. The description becomes the commit body.
-- The one exception is merging official Orca into EpsilonKit, which stays a merge commit.
+- The one exception to squashing is merging official Orca into EpsilonKit. That also goes through a pull request, but stays a merge commit.
 
 ## Choosing the version
 
