@@ -15,13 +15,12 @@ import { savedChatUiWithTerminalDefaultView } from '../../applying-settings/term
 
 import type { StoreRuntimeState } from '../store-runtime-state'
 import {
-  seedChatHome,
   EXISTING_PROFILE_ON_COHORT_KEYS,
   isTelemetryOnlyProfile,
   NEW_PROFILE_COHORT_SEEDS,
   NEW_PROFILE_UI_SEEDS,
   ONE_SHOT_MIGRATION_MARKERS,
-  withSidebarSectionsIntro
+  seedFirstLoad
 } from './new-profile-cohort-seeds'
 import { isPlainRecord } from '../../../../shared/validation/plain-record'
 
@@ -37,11 +36,7 @@ export class LoadedCohortMigrationOperations {
   /** Freezes each rollout's new-or-existing cohort on first load, before a save makes a fresh install look existing. */
   migrateCohortSeeds(state: PersistedState, fileExistedOnLoad: boolean): PersistedState {
     const existingProfile = fileExistedOnLoad && !isTelemetryOnlyProfile(state)
-    if (!existingProfile) {
-      this.runtime.loadNeedsSave = true
-      state = seedChatHome(state)
-    }
-    state = withSidebarSectionsIntro(state, existingProfile, this.runtime)
+    state = seedFirstLoad(state, existingProfile, this.runtime)
     for (const key of [
       'tabSwitchKeybindingSeed',
       'searchKeybindingSeed',

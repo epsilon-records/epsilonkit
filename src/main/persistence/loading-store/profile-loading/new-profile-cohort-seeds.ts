@@ -206,7 +206,7 @@ export function seedTelemetryOnlyProfileJson(rawJson: string): string {
   })
 }
 
-export function seedChatHome(state: PersistedState): PersistedState {
+function seedChatHome(state: PersistedState): PersistedState {
   return {
     ...state,
     onboarding: chatFirstOnboarding(),
@@ -216,6 +216,19 @@ export function seedChatHome(state: PersistedState): PersistedState {
       showThreadsSection: NEW_PROFILE_COHORT_SEEDS.showThreadsSection
     }
   }
+}
+
+/** Opens a new profile on chat, then applies the sidebar introduction every profile gets. */
+export function seedFirstLoad(
+  state: PersistedState,
+  existingProfile: boolean,
+  runtime: Parameters<typeof withSidebarSectionsIntro>[2]
+): PersistedState {
+  if (!existingProfile) {
+    runtime.loadNeedsSave = true
+    state = seedChatHome(state)
+  }
+  return withSidebarSectionsIntro(state, existingProfile, runtime)
 }
 
 // Chat creates Home on first send. Seeding it earlier opens a shell over the composer.
