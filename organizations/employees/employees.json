@@ -73,9 +73,7 @@
       "orcaBotId": "2d6bc890-f2fe-47a8-9c72-a5e575208896",
       "orcaName": "Sonora Hartmann",
       "legacyBot": "epsilon-audio",
-      "orcaSessionIds": [
-        "faa25479-539f-4ff8-af90-ef3f8a60915d"
-      ]
+      "orcaSessionIds": ["faa25479-539f-4ff8-af90-ef3f8a60915d"]
     },
     {
       "id": "epsilon-chess",
@@ -260,9 +258,7 @@
       "orcaBotId": "56839820-390d-4bb7-9c51-df00d228a260",
       "orcaName": "Calliope Mercer",
       "legacyBot": "marketing",
-      "orcaSessionIds": [
-        "14fe5837-515c-421c-9c13-f9a995d7eb59"
-      ]
+      "orcaSessionIds": ["14fe5837-515c-421c-9c13-f9a995d7eb59"]
     },
     {
       "id": "natehouk",
@@ -278,9 +274,7 @@
       "orcaBotId": "bf99c790-0c3f-4dc9-a75f-736839d549cf",
       "orcaName": "Webster Page",
       "legacyBot": "natehouk",
-      "orcaSessionIds": [
-        "454e540f-37e7-44ba-b810-5f641e332e5d"
-      ]
+      "orcaSessionIds": ["454e540f-37e7-44ba-b810-5f641e332e5d"]
     },
     {
       "id": "offsuit",
@@ -296,9 +290,7 @@
       "orcaBotId": "eb67fd0d-9313-4086-ad48-4bf594a50f6d",
       "orcaName": "Ante Offsuit",
       "legacyBot": "offsuit",
-      "orcaSessionIds": [
-        "1d1220d3-f54b-434a-8abe-6213fad55450"
-      ]
+      "orcaSessionIds": ["1d1220d3-f54b-434a-8abe-6213fad55450"]
     },
     {
       "id": "pokerkit",
@@ -384,9 +376,7 @@
       "orcaBotId": "dd8f92aa-7804-4af6-bd12-9ff5b8a64d40",
       "orcaName": "Beacon Canon",
       "legacyBot": "seo-geo",
-      "orcaSessionIds": [
-        "9fadff93-1701-4bfa-910f-36b232518aab"
-      ]
+      "orcaSessionIds": ["9fadff93-1701-4bfa-910f-36b232518aab"]
     },
     {
       "id": "tunemash",
@@ -603,9 +593,7 @@
       "orcaBotId": "7e03ec9e-5b0a-4c70-b866-6adf9420a87b",
       "orcaName": "Octavia Sterling",
       "legacyBot": "ceo",
-      "orcaSessionIds": [
-        "5fbf1297-0c04-4022-a68f-24ea490a9413"
-      ],
+      "orcaSessionIds": ["5fbf1297-0c04-4022-a68f-24ea490a9413"],
       "role": "Chief Executive",
       "model": "fable 5.2",
       "status": "active",
@@ -621,9 +609,7 @@
       "orcaBotId": "d604ee25-b9e3-49ff-8a5d-b2605c1d4d35",
       "orcaName": "Florin Castellan",
       "legacyBot": "cfo",
-      "orcaSessionIds": [
-        "e692faa7-5d5b-4139-81eb-e18bef764364"
-      ],
+      "orcaSessionIds": ["e692faa7-5d5b-4139-81eb-e18bef764364"],
       "role": "Chief Financial Officer",
       "model": "fable 5.2",
       "status": "active",
@@ -639,9 +625,7 @@
       "orcaBotId": "27554044-408c-4dc3-b89c-30a8f9690f68",
       "orcaName": "Tycho Brandt",
       "legacyBot": "cto",
-      "orcaSessionIds": [
-        "2d3a1ef4-a883-423a-8b8d-a8c567f39b4b"
-      ],
+      "orcaSessionIds": ["2d3a1ef4-a883-423a-8b8d-a8c567f39b4b"],
       "role": "Chief Technology Officer",
       "model": "fable 5.2",
       "status": "active",
