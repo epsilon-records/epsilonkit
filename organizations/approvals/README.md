@@ -94,26 +94,55 @@ PR #19 merged at `dc4e784`, security code sign-off at `6ec97a5`):
 
 Gate records map to `kind`s `approval_request`, `approval_decision`,
 `approval_reminder`, `approval_expiry` on `channel: approval`, source
-`epsilonkit-approval-gate`, with the request evidence in an `event` block and
-`item_id`/`items` linking back to the Orca item.
+`epsilonkit-approval-gate`. Our `requestId` is the record's `source_ref`; the
+`kind` carries the action. Approvals are ordinary message records (`class:
+standard`), never sensitive-reasoning, so a decision is readable without an
+owner/auditor step-up. The evidence is in an `event` block and
+`item_id`/`items` link back to the Orca item.
 
-### Assumptions to confirm with item 749 (flagged, not invented)
+### Read-back (still stubbed until item 797 enables the console)
 
-1. **Read-back is a stub.** The published OpenAPI has no `source`/`source_ref`
-   filter, and the ingest credential is write-only ("bots have write-only
-   ingest credentials and cannot read/search the archive"). `archive-client.mjs`
-   therefore assumes a reader grant (session role viewer/auditor) and filters
-   approval records by `channel=approval` + `kind=approval_*` + `q=<requestId>`,
-   rebuilding the gate record from the `event` block. Confirm the filter and the
-   grant before enabling.
-2. **Append-only writes.** The gate assumes `POST /ingest` is append-only and
-   idempotent by `dedupe`; it never updates or deletes. It also assumes the
-   archive is authoritative, so a decision that is not in the archive does not
-   count.
-3. **Ids.** The archive assigns `rec_*` ids; the gate keys on its own
-   `requestId` carried in `source_ref`/`q`, not on the archive id.
-4. **`head`.** `archive.head()` is read from `GET /coverage`; confirm which
-   endpoint exposes the current `{seq, hash}`.
+The gate holds **no archive read token and no viewer or auditor grant**. Ingest
+stays write-only. Read-back goes through the EpsilonKit audit console surface
+(or the approved server-side proxy), which holds the scoped viewer session
+server-side; `archive-client.mjs` only calls that surface (`readSurface`).
+
+There is **no dedicated approval read endpoint and no `source_ref` filter** in
+the published OpenAPI yet. Infrastructure is documenting an additive
+`source_ref` filter before the console freeze. Until it exists the stub:
+
+- calls `GET /api/archive/v1/messages/search` with `channel=approval` and
+  `kind=approval_<action>` as the base;
+- over a **bounded `since` window** (default 30 days) and a bounded page cap;
+- then matches `source_ref` **client-side** (never free-text `q`, which is for
+  human search and is not an exact-key contract).
+
+This is explicitly **not a complete scan**: a record older than the window or
+past the page cap is not returned. The returned array carries a non-enumerable
+`readBack` object with `complete: false`, `exactSourceRefFilter: false`,
+`truncated`, and the window, so no caller can mistake it for a full scan.
+
+### Integrity, not coverage
+
+`head` comes from `integrity.seq` in our own ingest response and the
+search/envelope `integrity {seq, record_hash, prev_hash}` — **not `/coverage`**,
+which is a capture-coverage and health check. `GET /integrity/verify` is how a
+window gets proven when proof is needed; the client exposes
+`verifyIntegrity({fromSeq, toSeq})` through the console surface.
+
+### Remaining assumptions (flagged, not invented)
+
+1. **`source_ref` filter.** Assumed additive, to be documented in the OpenAPI
+   before the console freeze; until then the bounded window plus client-side
+   matching above, never presented as complete.
+2. **Console read path.** Assumed the EpsilonKit audit console (or approved
+   server-side proxy) exposes a scoped viewer search and an integrity verify;
+   the exact surface shape is the stub in `archive-client.mjs`.
+3. **Append-only writes.** Assumes `POST /ingest` is append-only and idempotent
+   by `dedupe`; the archive is authoritative, so a decision not in the archive
+   does not count.
+4. **Ids.** The archive assigns `rec_*` ids; the gate keys on its own
+   `requestId` in `source_ref`, not the archive id.
 
 Production deployment, retention, KMS/WORM and separate Unix users are item
 797 and are **not** done; the client is written but not enabled.
