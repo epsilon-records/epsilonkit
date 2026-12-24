@@ -35,17 +35,23 @@ A change by hand is allowed only to stop an outage.
 
 1. Save the old records first, then make the smallest change that works.
 2. Tell Rune Voss at once: what changed, when and why.
-3. Open a pull request right after that puts the same change in dnscontrol. It is finished when the preview shows 0 changes.
+3. Open a pull request right after that puts the same change in dnscontrol. It is finished when the preview shows 0 changes. dnscontrol skips records that Netlify manages, so for those update the list in the zone file and check the live record instead.
 
 ## What dnscontrol cannot do
 
 Some things cannot be written in dnscontrol. They still need a pull request and the same approval before anyone changes them:
 
-- **Adding a domain to a Netlify site.** Netlify then creates its own record. List it in the comment at the top of the zone file.
+- **Adding a name from one of our own zones to a Netlify site, or removing it.** Netlify then creates or removes its own record. Update the list at the top of the zone file.
 - **Creating or removing a zone.** Add or remove its zone file in the same pull request.
 - **Nameservers and other registrar settings.** Write the change in the pull request.
 - **The few records that the README lists as exceptions.**
 
+## Customers' own domains
+
 DNS that a customer runs is theirs. We tell them which records to set and do not change it for them.
+
+A product, such as LabelKit, may connect a customer's domain to our Netlify site by itself once the customer has proved control of it. That needs no pull request, because it changes nothing in our zones.
+
+This does not apply to names in our own zones. Do not connect one through a product. Use a pull request, as above.
 
 Decided by the owner on 2026-12-24 (EPSILON-814).
