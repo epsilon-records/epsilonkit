@@ -65,6 +65,13 @@
       "path": "decisions.md",
       "version": 1,
       "status": "active"
+    },
+    {
+      "id": "forks",
+      "title": "Forks and upstream updates",
+      "path": "forks.md",
+      "version": 1,
+      "status": "active"
     }
   ]
 }
