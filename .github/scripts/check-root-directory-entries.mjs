@@ -16,33 +16,7 @@ const REVIEWED_ROOT_ENTRIES = new Set([
   '.coderabbit.yaml',
   '.mcp.json',
   'cloud',
-  'opencode.json',
-  // Temporary: restored after dfa0912d6a5 deleted them from main (EPSILON-708). Remove once main carries them.
-  '.gitattributes',
-  '.gitignore',
-  '.husky',
-  '.oxfmtrc.json',
-  '.oxlintrc.json',
-  'AGENTS.md',
-  'Casks',
-  'LICENSE',
-  'README.md',
-  'components.json',
-  'config',
-  'docs',
-  'electron.vite.config.ts',
-  'examples',
-  'mobile',
-  'native',
-  'orca.yaml',
-  'package.json',
-  'pnpm-lock.yaml',
-  'pnpm-workspace.yaml',
-  'resources',
-  'skills',
-  'src',
-  'tests',
-  'tsconfig.json'
+  'opencode.json'
 ])
 
 function checkRootDirectoryEntries(argv) {

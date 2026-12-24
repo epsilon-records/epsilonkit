@@ -61,6 +61,17 @@ const NON_UNIT_TEST_RUNNERS = [
     sources: ['tests/tools/benchmarks/bot-chat-tree/vitest.bot-chat-tree-bench.config.ts'],
     mirrors: ["'tests/tools/benchmarks/bot-chat-tree/bot-chat-tree-notices-benchmark.ts'"]
   },
+  ...[
+    'organizations/registry.test.mjs',
+    'organizations/employees/employees.test.mjs',
+    'organizations/employees/failed-state.test.mjs',
+    'organizations/policies/manifest.test.mjs'
+  ].map((file) => ({
+    name: `organization registry (${file})`,
+    include: [file],
+    sources: ['.github/workflows/organization-registry.yml'],
+    mirrors: [`node --test ${file}`]
+  })),
   {
     name: 'mobile',
     include: ['mobile/src/**/*.test.ts', 'mobile/src/**/*.test.tsx', 'mobile/scripts/**/*.test.ts'],
