@@ -1,0 +1,158 @@
+/* Generated from tokens.json v1.0.0. Do not edit. */
+@layer tokens {
+  :root {
+    color-scheme: light;
+    --accent: #c6f432;
+    --on-accent: #000000;
+    --accent-soft: color-mix(in srgb, var(--accent) 45%, #ffffff);
+    --accent-ink: var(--text);
+    --accent-border: var(--line);
+    --bg: color-mix(in srgb, var(--accent) 18%, #ffffff);
+    --surface: #ffffff;
+    --surface-2: var(--accent-soft);
+    --line: #000000;
+    --line-control: #000000;
+    --line-strong: #000000;
+    --border-width: 2px;
+    --text: #000000;
+    --text-strong: #000000;
+    --soft: #1f1f1f;
+    --muted: #333333;
+    --ok: #1c7a43;
+    --warn: #8a5a00;
+    --danger: #b3261e;
+    --ok-fill: #05e17a;
+    --warn-fill: #facc00;
+    --danger-fill: #ff4d50;
+    --on-danger: #000000;
+    --code-bg: #111111;
+    --code-fg: #f4f4f2;
+    --font-body: 'Space Grotesk', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+    --font-display: var(--font-body);
+    --weight-base: 500;
+    --weight-heading: 700;
+    --step--1: 0.833rem;
+    --step-0: 1rem;
+    --step-1: 1.2rem;
+    --step-2: 1.44rem;
+    --step-3: clamp(1.6rem, 1.4rem + 1vw, 1.73rem);
+    --step-4: clamp(1.9rem, 1.5rem + 2vw, 2.07rem);
+    --step-5: clamp(2.3rem, 1.6rem + 3.4vw, 2.49rem);
+    --step-6: clamp(2.7rem, 1.6rem + 5.4vw, 3.75rem);
+    --leading: 1.5;
+    --leading-tight: 1.05;
+    --measure: 68ch;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --space-8: 64px;
+    --space-9: 96px;
+    --radius-sm: 5px;
+    --radius: 5px;
+    --radius-pill: 999px;
+    --shadow-x: 4px;
+    --shadow-y: 4px;
+    --shadow: var(--shadow-x) var(--shadow-y) 0 0 var(--line-strong);
+    --elev-1: var(--shadow);
+    --elev-pop: 8px 8px 0 0 var(--line-strong);
+    --focus-width: 2px;
+    --focus-offset: 3px;
+    --focus-color: var(--text);
+    --dur-1: 100ms;
+    --dur-2: 200ms;
+    --dur-3: 300ms;
+    --dur-4: 500ms;
+    --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --ease-tick: cubic-bezier(0.34, 1.3, 0.64, 1);
+    --pulse: 484ms;
+  }
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --bg: #17191d;
+    --surface: #2a2e36;
+    --surface-2: color-mix(in srgb, var(--accent) 22%, #2a2e36);
+    --line-control: #f4f4f2;
+    --text: #f4f4f2;
+    --text-strong: #ffffff;
+    --soft: #e2e4e8;
+    --muted: #d2d4d8;
+    --ok: #7fd69a;
+    --warn: #ffd166;
+    --danger: #ff8a80;
+  }
+  @media (prefers-color-scheme: dark) {
+  :root[data-theme='system'] {
+    color-scheme: dark;
+    --bg: #17191d;
+    --surface: #2a2e36;
+    --surface-2: color-mix(in srgb, var(--accent) 22%, #2a2e36);
+    --line-control: #f4f4f2;
+    --text: #f4f4f2;
+    --text-strong: #ffffff;
+    --soft: #e2e4e8;
+    --muted: #d2d4d8;
+    --ok: #7fd69a;
+    --warn: #ffd166;
+    --danger: #ff8a80;
+  }
+  }
+  [data-signal] {
+    --signal-ground: #ffffff;
+    --signal-text: #241056;
+    --signal-lime: #416000;
+    --signal-cyan: #00647e;
+    --signal-pink: #ae0067;
+    --signal-glow: none;
+  }
+  :root[data-theme='dark'] [data-signal], [data-signal='dark'] {
+    --signal-ground: #11131a;
+    --signal-text: #edfaff;
+    --signal-lime: #c6ff32;
+    --signal-cyan: #38f6ff;
+    --signal-pink: #ff86dc;
+    --signal-glow: 0 0 10px color-mix(in srgb, currentColor 15%, transparent);
+  }
+  @media (prefers-color-scheme: dark) {
+  :root[data-theme='system'] [data-signal] {
+    --signal-ground: #11131a;
+    --signal-text: #edfaff;
+    --signal-lime: #c6ff32;
+    --signal-cyan: #38f6ff;
+    --signal-pink: #ff86dc;
+    --signal-glow: 0 0 10px color-mix(in srgb, currentColor 15%, transparent);
+  }
+  }
+  @media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 0ms;
+    --dur-2: 0ms;
+    --dur-3: 0ms;
+    --dur-4: 0ms;
+    --pulse: 0ms;
+  }
+  }
+  :root[data-product='labelkit'] { --accent: #c6f432; }
+  :root[data-product='label-site'] { --accent: #c6f432; }
+  :root[data-product='audiokit'] { --accent: #ffb547; }
+  :root[data-product='plugins'] { --accent: #5cc3a3; }
+  :root[data-product='eurorack'] { --accent: #4fb3e8; }
+  :root[data-product='epsilon-chess'] { --accent: #c6f432; }
+  :root[data-product='madebyepsilon'] { --accent: #c6f432; }
+  :root[data-product='afterhour'] { --accent: #ff693c; }
+  :root[data-product='epsilonkit'] { --accent: #284fff; --on-accent: #ffffff; }
+  :root[data-product='jumpthru'] { --accent: #ae95ff; }
+  :root[data-product='tunemash'] { --accent: #ff86dc; }
+  :root[data-product='creativekit'] { --accent: #5fe3ee; }
+  :root[data-product='offsuit'] { --accent: #abefae; }
+  :root[data-product='epsilonkit-id'] { --accent: #284fff; --on-accent: #ffffff; }
+  :root[data-product='graphkit'] { --accent: #284fff; --on-accent: #ffffff; }
+  :root[data-product='benchkit'] { --accent: #284fff; --on-accent: #ffffff; }
+  :root[data-product='raykit'] { --accent: #284fff; --on-accent: #ffffff; }
+  :root[data-product='pokerkit'] { --accent: #284fff; --on-accent: #ffffff; }
+}
