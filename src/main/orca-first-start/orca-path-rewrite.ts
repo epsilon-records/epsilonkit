@@ -19,10 +19,7 @@ export function orcaPathReplacements(
       `${source.userData}${separator}${folder}`,
       `${target.userData}${separator}${folder}`
     ]),
-    [
-      `${source.home}${separator}bots${separator}`,
-      `${target.home}${separator}bots${separator}`
-    ]
+    [`${source.home}${separator}bots${separator}`, `${target.home}${separator}bots${separator}`]
   ])
 }
 
@@ -31,8 +28,7 @@ export function createPathRewrite(
   target: OrcaSetupLocation
 ): PathRewrite {
   const replacements = orcaPathReplacements(source, target)
-  return (text) =>
-    replacements.reduce((result, [from, to]) => result.replaceAll(from, to), text)
+  return (text) => replacements.reduce((result, [from, to]) => result.replaceAll(from, to), text)
 }
 
 /** Rewrites every string and key, because workspace ids can hold a folder path. */

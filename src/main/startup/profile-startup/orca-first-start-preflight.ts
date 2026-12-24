@@ -8,9 +8,22 @@ import {
 } from '../../orca-first-start/orca-first-start'
 import { findOrcaSetup, ORCA_SETUP_SOURCE_ENV } from '../../orca-first-start/orca-setup-location'
 import { getDefaultWorkspaceDir } from '../../../shared/orca-profiles/constants'
+import { isBackgroundLaunch } from '../../window/activation/foreground-activation-policy'
+import { handleMainProcessPreflightFailure } from '../main-process-preflight-failure'
+
+/** Returns false when the copy failed and the start has to stop. */
+export function completeOrcaFirstStart(userDataPath: string, isServeMode: boolean): boolean {
+  try {
+    runOrcaFirstStart({ userDataPath, showSummary: !isServeMode && !isBackgroundLaunch() })
+    return true
+  } catch (error) {
+    handleMainProcessPreflightFailure(error)
+    return false
+  }
+}
 
 /** Runs once, under the profile lock and before any store opens. Throws when the copy fails. */
-export function runOrcaFirstStart(options: { userDataPath: string; showSummary: boolean }): void {
+function runOrcaFirstStart(options: { userDataPath: string; showSummary: boolean }): void {
   // Development and test starts use throwaway profiles, so they copy only when asked to.
   if (!app.isPackaged && !process.env[ORCA_SETUP_SOURCE_ENV]) {
     return

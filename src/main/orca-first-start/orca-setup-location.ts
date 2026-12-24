@@ -52,6 +52,7 @@ export function findOrcaSetup(args: {
   if (resolve(location.userData) === resolve(args.targetUserData)) {
     return null
   }
-  return existsSync(join(location.userData, ORCA_PROFILE_INDEX_FILE)) ? { ...location, recordedAs }
+  return existsSync(join(location.userData, ORCA_PROFILE_INDEX_FILE))
+    ? { ...location, recordedAs }
     : null
 }

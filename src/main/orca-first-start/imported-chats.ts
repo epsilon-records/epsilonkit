@@ -65,9 +65,7 @@ export function prepareImportedChats(
     const records = db
       .prepare('SELECT session_id, record_json FROM agent_session_records')
       .all() as { session_id: string; record_json: string }[]
-    const update = db.prepare(
-      'UPDATE agent_session_records SET record_json=? WHERE session_id=?'
-    )
+    const update = db.prepare('UPDATE agent_session_records SET record_json=? WHERE session_id=?')
     for (const row of records) {
       const record = toImportedChatRecord(JSON.parse(row.record_json) as JsonObject, options)
       update.run(JSON.stringify(record), row.session_id)
@@ -102,5 +100,8 @@ function rewriteAttachmentPaths(
     `UPDATE journal_items SET ${assignments.join(', ')},
        wire_version=NULL, wire_bytes=NULL, wire_json=NULL, wire_blob=NULL
      WHERE ${matches}`
-  ).run(...CHAT_ITEM_PATH_COLUMNS.flatMap(() => [from, to]), ...CHAT_ITEM_PATH_COLUMNS.map(() => from))
+  ).run(
+    ...CHAT_ITEM_PATH_COLUMNS.flatMap(() => [from, to]),
+    ...CHAT_ITEM_PATH_COLUMNS.map(() => from)
+  )
 }

@@ -91,8 +91,7 @@ import {
   acquireDesktopProfileLockOrExplain,
   handleMainProcessPreflightFailure
 } from './main-process-preflight-failure'
-import { runOrcaFirstStart } from './profile-startup/orca-first-start-preflight'
-import { isBackgroundLaunch } from '../window/activation/foreground-activation-policy'
+import { completeOrcaFirstStart } from './profile-startup/orca-first-start-preflight'
 import { ensureWindowsAppDataPath } from './windows-startup/windows-app-data-path'
 
 export type MainProcessPreflightOptions = {
@@ -271,13 +270,7 @@ function initializeMainProcessPreflight(options: MainProcessPreflightOptions): b
   if (!skip && !bypass && !acquireDesktopProfileLockOrExplain(getCanonicalUserDataPath())) {
     return false
   }
-  try {
-    runOrcaFirstStart({
-      userDataPath: getCanonicalUserDataPath(),
-      showSummary: !state.isServeMode && !isBackgroundLaunch()
-    })
-  } catch (error) {
-    handleMainProcessPreflightFailure(error)
+  if (!completeOrcaFirstStart(getCanonicalUserDataPath(), state.isServeMode)) {
     return false
   }
   state.profileStateAdmission = acquireProfileStateRuntimeAdmission(getCanonicalUserDataPath())

@@ -29,11 +29,7 @@ import { copyLiveDatabase } from './copy-live-database'
 import { prepareImportedChats } from './imported-chats'
 import { prepareImportedItems } from './imported-items'
 import { toImportedProfileState, type ImportedProfileCounts } from './imported-profile-state'
-import {
-  COPIED_USER_DATA_FOLDERS,
-  createPathRewrite,
-  type PathRewrite
-} from './orca-path-rewrite'
+import { COPIED_USER_DATA_FOLDERS, createPathRewrite, type PathRewrite } from './orca-path-rewrite'
 import {
   ORCA_PROFILE_INDEX_FILE,
   type OrcaSetupLocation,

@@ -36100,5 +36100,11 @@
   "repoBaseRefPicker": {
     "wslDistroStopped": "WSL distro '{{distro}}' is not running.",
     "startAndRetry": "Start and retry"
+  },
+  "orcaFirstStart": {
+    "failed": "EpsilonKit could not copy your Orca setup. Orca was not changed. Open EpsilonKit again to retry. Reason: {{reason}}",
+    "title": "Your Orca setup was copied",
+    "copied": "Copied from Orca: {{bots}} bots, {{chats}} chats, {{items}} items, {{automations}} automations and {{projects}} projects, with your settings.",
+    "detail": "All bots are paused and all automations are off, so nothing runs twice. Pause a bot in Orca before you turn it on here.\n\nSign in again to: your account, Slack, Linear, GitHub connections, Google, Telegram, other connected services, extra Claude and Codex accounts, and paired phones and servers.\n\nNot copied: open terminals, running work, messages between bots and usage history. Orca was not changed."
   }
 }
