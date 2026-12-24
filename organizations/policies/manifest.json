@@ -79,6 +79,13 @@
       "path": "forks.md",
       "version": 1,
       "status": "active"
+    },
+    {
+      "id": "dns",
+      "title": "DNS changes",
+      "path": "dns.md",
+      "version": 1,
+      "status": "active"
     }
   ]
 }
