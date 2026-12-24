@@ -149,7 +149,6 @@ const PORTABLE_SETTING_CHECKS = {
   // Agents and chat
   defaultTuiAgent: (value) =>
     value === null || value === 'blank' || (typeof value === 'string' && isTuiAgent(value)),
-  agentDefaultSurface: oneOf('agentDefaultSurface')('chat', 'terminal'),
   nativeChatAutoName: bool,
   nativeChatScrollToLatestOnSend: bool,
   nativeChatTurnDiffSummary: bool,
