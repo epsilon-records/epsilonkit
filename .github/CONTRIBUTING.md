@@ -37,7 +37,7 @@ Put project-owned types in `.ts` files. `.d.ts` is reserved for ambient shims (e
 
 ## Checks Before Opening a PR
 
-Pull requests run the tests, but not lint, type checks or formatting, so run these yourself after the `mobile/` install above:
+Pull requests run the tests and desktop type checks, but not lint or formatting, so run these yourself after the `mobile/` install above:
 
 ```bash
 pnpm lint
