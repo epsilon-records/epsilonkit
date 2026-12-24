@@ -37,3 +37,7 @@ EpsilonKit integrations that create an organization, repo or property should cal
 
 - `ECOSYSTEM_SYNC_TOKEN`: optional GitHub token (fine-grained PAT or GitHub App token) with contents:read and actions:write/dispatch permission on the target website repo. Without it, the workflow validates only and the change stays auditable in the PR.
 - Netlify deploys from the website repo's default branch; no deploy token is stored in EpsilonKit.
+
+## Policies
+
+Bot setup policies live in `organizations/policies/` and are indexed from [BOT_POLICIES.md](../BOT_POLICIES.md).
