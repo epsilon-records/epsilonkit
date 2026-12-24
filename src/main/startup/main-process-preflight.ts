@@ -91,6 +91,8 @@ import {
   acquireDesktopProfileLockOrExplain,
   handleMainProcessPreflightFailure
 } from './main-process-preflight-failure'
+import { runOrcaFirstStart } from './profile-startup/orca-first-start-preflight'
+import { isBackgroundLaunch } from '../window/activation/foreground-activation-policy'
 import { ensureWindowsAppDataPath } from './windows-startup/windows-app-data-path'
 
 export type MainProcessPreflightOptions = {
@@ -267,6 +269,15 @@ function initializeMainProcessPreflight(options: MainProcessPreflightOptions): b
   }
   // Electron's lock fences desktops; the shared profile lock also fences orcad serve.
   if (!skip && !bypass && !acquireDesktopProfileLockOrExplain(getCanonicalUserDataPath())) {
+    return false
+  }
+  try {
+    runOrcaFirstStart({
+      userDataPath: getCanonicalUserDataPath(),
+      showSummary: !state.isServeMode && !isBackgroundLaunch()
+    })
+  } catch (error) {
+    handleMainProcessPreflightFailure(error)
     return false
   }
   state.profileStateAdmission = acquireProfileStateRuntimeAdmission(getCanonicalUserDataPath())
