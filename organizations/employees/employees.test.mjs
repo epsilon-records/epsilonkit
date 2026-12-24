@@ -113,3 +113,10 @@ test('pay is rejected because this repository is public', () => {
   data.employees[0].compensation = {};
   assert.match(validateEmployees(data).join(), /must not include compensation/);
 });
+
+test('personal and cast details are rejected because this repository is public', () => {
+  assert.doesNotMatch(readFileSync(DEFAULT_FILE, 'utf8'), /"profile"/);
+  const data = loadEmployees(DEFAULT_FILE);
+  data.employees[0].profile = { pronouns: 'they/them' };
+  assert.match(validateEmployees(data).join(), /must not include profile/);
+});
