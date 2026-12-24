@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "message", "choices"],
+  "properties": {
+    "kind": { "type": "string", "enum": ["question", "done"] },
+    "message": { "type": "string" },
+    "choices": { "type": "array", "items": { "type": "string" } }
+  }
+}
