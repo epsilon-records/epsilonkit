@@ -66,7 +66,7 @@ pnpm start
 
 ## Media budget & large assets
 
-To prevent binary bloat in the public `stablyai/orca` repository, `pnpm check:media` (enforced in `.github/workflows/docs.yml`) enforces:
+To prevent binary bloat in the public `stablyai/orca` repository, `pnpm check:media` (enforced in `.github/workflows/docs.yml` when a release deploys) enforces:
 
 - **No video or GIF binaries in `docs/site/public/`** (`.gif`, `.mp4`, `.mov`, `.webm`, etc.). Animated demo clips resolve via `src/lib/demoMedia.mjs` from `NEXT_PUBLIC_DOCS_MEDIA_BASE` (defaulting to Cloudflare R2 at `https://media.orca.dev/docs`).
 - **250 KB max per static image** under `docs/site/public/` (prefer compressed WebP/AVIF screenshots) and **3 MB total budget** for `docs/site/public/`.
@@ -74,7 +74,7 @@ To prevent binary bloat in the public `stablyai/orca` repository, `pnpm check:me
 
 ## SEO checks & structured data
 
-`pnpm check:seo` (also enforced in CI) verifies every MDX page has a unique `title`, a unique meta `description` (40–220 chars), and zero broken internal `/docs/...` links.
+`pnpm check:seo` (also enforced when a release deploys) verifies every MDX page has a unique `title`, a unique meta `description` (40–220 chars), and zero broken internal `/docs/...` links.
 
 - Every page emits canonical `https://orca.dev/docs/...` URLs, `openGraph` / `twitter` metadata with per-page 1200×630 OG PNGs, `googleBot` large-preview directives, and JSON-LD structured data (`BreadcrumbList`, `TechArticle`, `SoftwareApplication` on `/docs`, and `FAQPage` on `/docs/troubleshooting`).
 - `src/app/robots.ts` returns `Disallow: /` on the standalone `*.vercel.app` deployment so search engines never duplicate-index the preview/origin host, while `https://orca.dev/robots.txt` (marketing zone) keeps `https://orca.dev/docs/*` fully indexable.
@@ -153,16 +153,14 @@ deployment needs `basePath`, first move the route tree to an unprefixed
    checks out the tag's exact commit. Remove the old marketing docs routes in a
    follow-up after the proxy is stable.
 
-`.github/workflows/docs.yml` runs credential-free checks for every pull request.
-It intentionally does not deploy PR previews: a PR-controlled build must not
-receive Vercel credentials. A maintainer can add a separate trusted preview
+`.github/workflows/docs.yml` does not run on pull requests. Run the checks above
+locally before merging. It intentionally does not deploy PR previews: a
+PR-controlled build must not receive Vercel credentials. A maintainer can add a separate trusted preview
 workflow later. Production deploys only from an authorized stable desktop release: an exact
 `vX.Y.Z` tag, a published non-prerelease release, and the
 `github-actions[bot]` release author. Manual dispatch must run from the default
 branch and name an existing release that meets the same checks. Mobile,
-prerelease, draft, and human-authored releases are skipped. Fork pull requests
-remain build-only because GitHub does not expose deployment secrets to fork
-jobs.
+prerelease, draft, and human-authored releases are skipped.
 
 ## Versioning
 
