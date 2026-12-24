@@ -10,5 +10,6 @@ Each policy file has frontmatter (`id`, `title`, `version`, `status`, `owner`, `
 - [HR policy](hr.md)
 - [Shared mailbox and honor policy](mailbox.md)
 - [Engineering practice](engineering-practice.md)
+- [Risky change approval](change-approval.md)
 
 Owner: Nathaniel Houk. Effective date: 2026-12-23. Version: 4.

@@ -51,6 +51,13 @@
       "path": "engineering-practice.md",
       "version": 1,
       "status": "active"
+    },
+    {
+      "id": "change-approval",
+      "title": "Risky change approval",
+      "path": "change-approval.md",
+      "version": 1,
+      "status": "active"
     }
   ]
 }

@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://epsilonkit.co/schemas/approval-gate-v1.json",
+  "title": "EpsilonKit shared approval gate v1",
+  "description": "Contract for a gated request and the archive ingest event that records it. Validation of record transitions lives in gate.mjs; this schema documents the wire shape.",
+  "$defs": {
+    "requestType": {
+      "enum": ["destructive-change", "key-rotation", "legal-contract", "strategic-decision", "standard"]
+    },
+    "changeKind": {
+      "enum": ["deletion", "force-push", "data-drop", "production-migration", "key-rotation", "spend", "spend-above-limit", "standard"]
+    },
+    "request": {
+      "type": "object",
+      "required": [
+        "requestId", "requestType", "title", "change", "why", "whatChanges",
+        "blastRadius", "rollback", "evidenceLinks", "requestedBy", "reviewers",
+        "createdAt", "expiresAt"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "requestId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,62}$" },
+        "requestType": { "$ref": "#/$defs/requestType" },
+        "title": { "type": "string", "minLength": 1 },
+        "summary": { "type": "string" },
+        "ticket": { "type": "string" },
+        "change": {
+          "type": "object",
+          "required": ["kind", "description", "target"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "$ref": "#/$defs/changeKind" },
+            "description": { "type": "string", "minLength": 1 },
+            "target": { "type": "string", "minLength": 1 },
+            "amountUsd": { "type": "number", "minimum": 0 },
+            "destructive": { "type": "boolean" }
+          }
+        },
+        "risk": { "enum": ["low", "medium", "high", "critical"] },
+        "why": { "type": "string", "minLength": 1 },
+        "whatChanges": { "type": "string", "minLength": 1 },
+        "blastRadius": { "type": "string", "minLength": 1 },
+        "rollback": { "type": "string", "minLength": 1 },
+        "evidenceLinks": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^https?://" }
+        },
+        "requestedBy": { "type": "string", "minLength": 1 },
+        "reviewers": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "ttlHours": { "type": "number", "exclusiveMinimum": 0 },
+        "supersedes": { "type": ["string", "null"] },
+        "notes": { "type": "string" }
+      }
+    },
+    "decision": {
+      "type": "object",
+      "required": ["kind", "requestId", "decision", "reviewer", "at", "changeFingerprint"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "const": "decision" },
+        "requestId": { "type": "string" },
+        "decision": { "enum": ["approved", "rejected"] },
+        "reviewer": { "type": "string", "minLength": 1 },
+        "note": { "type": ["string", "null"] },
+        "changeFingerprint": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "archiveEvent": {
+      "type": "object",
+      "description": "POST /api/archive/v1/ingest event. Settled write contract, item 749 (epsilon-infrastructure audit_archive/openapi.json).",
+      "required": ["source", "source_ref", "channel", "kind", "occurred_at", "dedupe", "class", "position", "blocks"],
+      "properties": {
+        "source": { "type": "string" },
+        "source_ref": { "type": "string" },
+        "channel": { "type": "string" },
+        "kind": { "enum": ["approval_request", "approval_decision", "approval_reminder", "approval_expiry"] },
+        "occurred_at": { "type": "string", "format": "date-time" },
+        "class": { "enum": ["standard", "sensitive-reasoning"] },
+        "dedupe": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "position": { "type": "integer" },
+        "item_id": { "type": "string" },
+        "task_id": { "type": "string" },
+        "run_id": { "type": "string" },
+        "session_id": { "type": "string" },
+        "participants": {
+          "type": "object",
+          "required": ["from", "to"],
+          "properties": {
+            "from": { "type": "object" },
+            "to": { "type": "array", "items": { "type": "object" } }
+          }
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["type", "text"],
+            "properties": {
+              "type": { "enum": ["subject", "text", "event", "attachment", "reasoning", "tool_input", "tool_output"] },
+              "text": { "type": "string" }
+            }
+          }
+        },
+        "secret_warnings": { "type": "array", "items": { "type": "object" } }
+      }
+    }
+  },
+  "oneOf": [
+    { "$ref": "#/$defs/request" },
+    { "$ref": "#/$defs/decision" },
+    { "$ref": "#/$defs/archiveEvent" }
+  ]
+}
