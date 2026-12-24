@@ -33,6 +33,7 @@ import {
   type ConnectorBotShare
 } from '../../shared/connector-share-contract'
 import type { AgentCard } from '../../shared/bots/agent-card-contract'
+import { botPersonNames } from '../../shared/bots/bot-person-name'
 import { agentCardOf } from '../../shared/bots/shared-agent-card'
 import type { RuntimeStore } from '../runtime/construction/runtime-store-contract'
 
@@ -234,12 +235,15 @@ export function connectorBots(
       ? [...slack, ...others.slice(0, maxBotWorkspaces)]
       : [...slack, ...others].slice(0, maxBotWorkspaces)
   // Every bot a cloud's pages take; the hello picks an older cloud's first maxHelloBots.
-  return (store.getBots?.() ?? [])
+  const bots = (store.getBots?.() ?? [])
     .filter((bot) => plain(bot.id, maxBotIdLength))
     .slice(0, maxHelloBots * maxBotPages)
-    .map((bot) => ({
+  // Why: the cloud names a bot's new Slack app after this, and people expect "First Last" there.
+  const names = botPersonNames(bots.map((bot) => bot.name))
+  return bots
+    .map((bot, index) => ({
       id: bot.id,
-      name: displayText(bot.name),
+      name: displayText(names[index] ?? bot.name),
       agent: bot.agent,
       // The cloud reads these as Slack user ids; another source's people go in their workspace below.
       members: memberIds(botMembersFrom(bot.members, 'slack'), maxBotMemberIdLength, maxBotMembers),
