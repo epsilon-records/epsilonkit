@@ -8,7 +8,7 @@
       "lastName": "Quill",
       "email": "quill@madebyepsilon.com",
       "bot": "31119aba-e50c-4bb1-a96c-a6f00b6f14b1",
-      "role": "Executive Assistant",
+      "role": "Chief of Staff",
       "model": "fable 5.2",
       "status": "active",
       "startedAt": "2026-12-23",
@@ -19,7 +19,8 @@
         "6d346fbc-4680-4f2b-9a91-6bf6f61ac0f2",
         "c84e3f03-947e-47e5-9268-b8393f88a19e",
         "ab57e5fe-82ac-4279-975f-4b9de141ae9d"
-      ]
+      ],
+      "reportsTo": "Nate Houk (Founder)"
     },
     {
       "id": "audiokit",
@@ -28,7 +29,7 @@
       "lastName": "Kitwood",
       "email": "cadenza@madebyepsilon.com",
       "bot": "84d486b4-3941-4665-b442-c90839045922",
-      "role": "Principal Engineer",
+      "role": "Principal Engineer, AudioKit",
       "model": "deepseek 4.1 flash",
       "status": "active",
       "startedAt": "2026-12-23",
@@ -38,6 +39,15 @@
       "orcaSessionIds": [
         "32ba5b3d-896f-4d07-ac39-59507743d030",
         "0f2fe341-0839-4476-a848-08a5694a9b91"
+      ],
+      "reportsTo": "Fenwick Vance (General Manager, Music)",
+      "owns": [
+        {
+          "product": "audio-kit"
+        },
+        {
+          "product": "creative-kit"
+        }
       ]
     },
     {
@@ -47,7 +57,7 @@
       "lastName": "Ledger",
       "email": "winnow@madebyepsilon.com",
       "bot": "679a70ba-2044-41f3-9b35-b4c0c7983779",
-      "role": "Backlog Analyst",
+      "role": "Backlog Manager",
       "model": "fable 5.2",
       "status": "active",
       "startedAt": "2026-12-23",
@@ -57,7 +67,8 @@
       "orcaSessionIds": [
         "e77c9a17-0dc5-4595-9726-a39822c6180e",
         "56d3fb0e-632e-4092-8888-6b91a660da0a"
-      ]
+      ],
+      "reportsTo": "Pepper Quill (Chief of Staff)"
     },
     {
       "id": "epsilon-audio",
@@ -66,14 +77,20 @@
       "lastName": "Hartmann",
       "email": "sonora@madebyepsilon.com",
       "bot": "2d6bc890-f2fe-47a8-9c72-a5e575208896",
-      "role": "DSP Engineer",
+      "role": "Principal Audio Engineer",
       "model": "fable 5.2",
       "status": "active",
       "startedAt": "2026-12-23",
       "orcaBotId": "2d6bc890-f2fe-47a8-9c72-a5e575208896",
       "orcaName": "Sonora Hartmann",
       "legacyBot": "epsilon-audio",
-      "orcaSessionIds": ["faa25479-539f-4ff8-af90-ef3f8a60915d"]
+      "orcaSessionIds": ["faa25479-539f-4ff8-af90-ef3f8a60915d"],
+      "reportsTo": "Fenwick Vance (General Manager, Music)",
+      "owns": [
+        {
+          "product": "epsilon-audio"
+        }
+      ]
     },
     {
       "id": "epsilon-chess",
@@ -82,7 +99,7 @@
       "lastName": "Epsilon",
       "email": "elo@madebyepsilon.com",
       "bot": "892c321c-c0c3-4958-9b92-a874580d13f0",
-      "role": "Principal Engineer",
+      "role": "Distinguished Engineer",
       "model": "deepseek 4.1 flash",
       "status": "active",
       "startedAt": "2026-12-23",
@@ -94,6 +111,12 @@
         "a5f43b27-868e-439e-87df-9520f1d70f24",
         "ee34a513-1f47-43f8-b9bb-2f56e3199d47",
         "d00c9db3-358e-41f8-ac67-507c82b223dc"
+      ],
+      "reportsTo": "Ante Offsuit (Head of Games & Consumer)",
+      "owns": [
+        {
+          "product": "epsilon-chess"
+        }
       ]
     },
     {
@@ -103,7 +126,7 @@
       "lastName": "Houk",
       "email": "rives@madebyepsilon.com",
       "bot": "e231d5ab-b3fc-4613-b584-524e864a915f",
-      "role": "Web Engineer",
+      "role": "Principal Web Engineer, Epsilon Records",
       "model": "deepseek 4.1 flash",
       "status": "active",
       "startedAt": "2026-12-23",
@@ -113,6 +136,12 @@
       "orcaSessionIds": [
         "f12a65ae-2b07-4cd9-ada9-4bcea14fd48e",
         "c8a43a23-9ef1-41f6-8859-6781eac14801"
+      ],
+      "reportsTo": "Calliope Mercer (Head of Marketing)",
+      "owns": [
+        {
+          "product": "epsilon-records"
+        }
       ]
     },
     {
@@ -133,8 +162,25 @@
         "0ab2a28b-186c-4ab7-af09-f06d16593f29",
         "452a1e5e-95c7-4de2-b3df-5e073539f4c0"
       ],
-      "reportsTo": "Tycho Brandt (CTO)",
-      "notes": "Promoted to Vice President of Engineering on 2026-12-23. Reports to the CTO, Tycho Brandt. No salary or equity change yet."
+      "reportsTo": "Tycho Brandt (CTO & COO)",
+      "notes": "Promoted to Vice President of Engineering on 2026-12-23. Reports to the CTO, Tycho Brandt.",
+      "owns": [
+        {
+          "product": "epsilon-kit"
+        },
+        {
+          "product": "epsilon-kit-id",
+          "interim": true
+        },
+        {
+          "product": "graph-kit",
+          "interim": true
+        },
+        {
+          "product": "bench-kit",
+          "interim": true
+        }
+      ]
     },
     {
       "id": "infrastructure",
@@ -143,7 +189,7 @@
       "lastName": "Voss",
       "email": "rune@madebyepsilon.com",
       "bot": "1b35a240-8454-4988-bfeb-c1529863e122",
-      "role": "Infrastructure Engineer",
+      "role": "Principal Infrastructure Engineer",
       "model": "deepseek 4.1 flash",
       "status": "active",
       "startedAt": "2026-12-23",
@@ -160,7 +206,8 @@
         "aee1eae4-4d64-4f14-ab16-c4dc4d7bbbda",
         "3659c584-524d-4e71-b659-28a782740fcd",
         "d7893401-7141-40fc-b855-4cd27f520faf"
-      ]
+      ],
+      "reportsTo": "Caspian Epsilon (Vice President of Engineering)"
     },
     {
       "id": "jumpthru",
@@ -169,7 +216,7 @@
       "lastName": "Jumpthru",
       "email": "vesper@madebyepsilon.com",
       "bot": "f16e852d-d735-4406-9e96-b8643c60cab9",
-      "role": "Product Lead",
+      "role": "Product & Engineering Lead, JumpThru",
       "model": "deepseek 4.1 flash",
       "status": "active",
       "startedAt": "2026-12-23",
@@ -179,6 +226,15 @@
       "orcaSessionIds": [
         "9a0a01e8-a146-4fbd-bd95-786dacd1ab3f",
         "0ccb3574-4a35-4851-be15-2a8d0da0bf2b"
+      ],
+      "reportsTo": "Ante Offsuit (Head of Games & Consumer)",
+      "owns": [
+        {
+          "product": "jump-thru"
+        },
+        {
+          "product": "afterhour"
+        }
       ]
     },
     {
@@ -198,7 +254,8 @@
       "orcaSessionIds": [
         "9cf07a0a-e554-4ae4-bef8-59bbeeb9ba1b",
         "32b5ca29-e0e0-4a6b-90e6-9f6501d1cfa6"
-      ]
+      ],
+      "reportsTo": "Caspian Epsilon (Vice President of Engineering)"
     },
     {
       "id": "labelkit",
@@ -207,7 +264,7 @@
       "lastName": "Vance",
       "email": "fenwick@madebyepsilon.com",
       "bot": "498cd86f-5b22-4c14-ae0c-5689b1e386b8",
-      "role": "Principal Engineer",
+      "role": "General Manager, Music",
       "model": "deepseek 4.1 flash",
       "status": "active",
       "startedAt": "2026-12-23",
@@ -218,6 +275,12 @@
         "8ab20dd2-ad87-4cc0-99fa-4eba1a5e848a",
         "1c135363-403f-4b5a-89e5-fe54fab6a2b2",
         "45a32e3f-5f7b-46fa-a7f6-92ad5fe20839"
+      ],
+      "reportsTo": "Octavia Sterling (CEO)",
+      "owns": [
+        {
+          "product": "label-kit"
+        }
       ]
     },
     {
@@ -227,7 +290,7 @@
       "lastName": "Vale",
       "email": "markai@madebyepsilon.com",
       "bot": "e027171f-e4a1-4332-a971-6635906ddd80",
-      "role": "Agentic AI Engineer",
+      "role": "Principal AI Engineer",
       "model": "fable 5.2",
       "status": "active",
       "startedAt": "2026-12-23",
@@ -242,6 +305,12 @@
         "7541d3ff-e42d-481a-9cca-76f30db86d90",
         "bad12bf5-a983-4c32-850c-98c176d31d67",
         "d64b4af0-aca5-4ee3-af98-1402efe0458d"
+      ],
+      "reportsTo": "Caspian Epsilon (Vice President of Engineering)",
+      "owns": [
+        {
+          "product": "mark-ai"
+        }
       ]
     },
     {
@@ -251,14 +320,15 @@
       "lastName": "Mercer",
       "email": "calliope@madebyepsilon.com",
       "bot": "56839820-390d-4bb7-9c51-df00d228a260",
-      "role": "Marketing Lead",
+      "role": "Head of Marketing",
       "model": "fable 5.2",
       "status": "active",
       "startedAt": "2026-12-23",
       "orcaBotId": "56839820-390d-4bb7-9c51-df00d228a260",
       "orcaName": "Calliope Mercer",
       "legacyBot": "marketing",
-      "orcaSessionIds": ["14fe5837-515c-421c-9c13-f9a995d7eb59"]
+      "orcaSessionIds": ["14fe5837-515c-421c-9c13-f9a995d7eb59"],
+      "reportsTo": "Octavia Sterling (CEO)"
     },
     {
       "id": "natehouk",
@@ -267,14 +337,15 @@
       "lastName": "Page",
       "email": "webster@madebyepsilon.com",
       "bot": "bf99c790-0c3f-4dc9-a75f-736839d549cf",
-      "role": "Web Engineer",
+      "role": "Principal Web Engineer, natehouk.net",
       "model": "fable 5.2",
       "status": "active",
       "startedAt": "2026-12-23",
       "orcaBotId": "bf99c790-0c3f-4dc9-a75f-736839d549cf",
       "orcaName": "Webster Page",
       "legacyBot": "natehouk",
-      "orcaSessionIds": ["454e540f-37e7-44ba-b810-5f641e332e5d"]
+      "orcaSessionIds": ["454e540f-37e7-44ba-b810-5f641e332e5d"],
+      "reportsTo": "Pepper Quill (Chief of Staff)"
     },
     {
       "id": "offsuit",
@@ -283,14 +354,20 @@
       "lastName": "Offsuit",
       "email": "ante@madebyepsilon.com",
       "bot": "eb67fd0d-9313-4086-ad48-4bf594a50f6d",
-      "role": "Product Lead",
+      "role": "Head of Games & Consumer",
       "model": "fable 5.2",
       "status": "active",
       "startedAt": "2026-12-23",
       "orcaBotId": "eb67fd0d-9313-4086-ad48-4bf594a50f6d",
       "orcaName": "Ante Offsuit",
       "legacyBot": "offsuit",
-      "orcaSessionIds": ["1d1220d3-f54b-434a-8abe-6213fad55450"]
+      "orcaSessionIds": ["1d1220d3-f54b-434a-8abe-6213fad55450"],
+      "reportsTo": "Octavia Sterling (CEO)",
+      "owns": [
+        {
+          "product": "offsuit"
+        }
+      ]
     },
     {
       "id": "pokerkit",
@@ -299,7 +376,7 @@
       "lastName": "Fullhouse",
       "email": "ace@madebyepsilon.com",
       "bot": "08819a6e-3e19-4e88-a96f-fa44b75aa792",
-      "role": "Poker Engineer",
+      "role": "Principal Engineer, PokerKit",
       "model": "deepseek 4.1 flash",
       "status": "active",
       "startedAt": "2026-12-23",
@@ -309,6 +386,12 @@
       "orcaSessionIds": [
         "9fa8b516-2dd8-473a-9dc1-017680420214",
         "29c16524-f198-4b31-8ae7-9bd1f72bbce8"
+      ],
+      "reportsTo": "Ante Offsuit (Head of Games & Consumer)",
+      "owns": [
+        {
+          "product": "poker-kit"
+        }
       ]
     },
     {
@@ -318,7 +401,7 @@
       "lastName": "Gatewood",
       "email": "tamsin@madebyepsilon.com",
       "bot": "2badc24a-79d2-4fc2-aecb-8c0b7a1006ee",
-      "role": "QA and Release Engineer",
+      "role": "QA & Release Engineer",
       "model": "fable 5.2",
       "status": "active",
       "startedAt": "2026-12-23",
@@ -333,7 +416,8 @@
         "8a7dad87-c2a1-45bf-abe4-3fec80229155",
         "293cd41a-fc9e-41ca-b4a7-e1a96db2a714",
         "d2c85419-6aad-46d8-a5ac-372b6a271651"
-      ]
+      ],
+      "reportsTo": "Tycho Brandt (CTO & COO)"
     },
     {
       "id": "security",
@@ -342,7 +426,7 @@
       "lastName": "Aldridge",
       "email": "marlowe@madebyepsilon.com",
       "bot": "9c00934e-89f5-4d27-96fa-d19d37c1ecc0",
-      "role": "Security Engineer",
+      "role": "Application Security Engineer",
       "model": "deepseek 4.1 flash",
       "status": "active",
       "startedAt": "2026-12-23",
@@ -360,7 +444,8 @@
         "d7c944f3-d781-4453-b09c-8f7000533960",
         "f508ae42-4ebf-49f0-a111-f09105f4190f",
         "e06f877e-8f69-4cfa-b9c8-20261e5c1466"
-      ]
+      ],
+      "reportsTo": "Tycho Brandt (CTO & COO)"
     },
     {
       "id": "seo-geo",
@@ -369,14 +454,15 @@
       "lastName": "Canon",
       "email": "beacon@madebyepsilon.com",
       "bot": "dd8f92aa-7804-4af6-bd12-9ff5b8a64d40",
-      "role": "SEO and GEO Engineer",
+      "role": "Head of SEO",
       "model": "fable 5.2",
       "status": "active",
       "startedAt": "2026-12-23",
       "orcaBotId": "dd8f92aa-7804-4af6-bd12-9ff5b8a64d40",
       "orcaName": "Beacon Canon",
       "legacyBot": "seo-geo",
-      "orcaSessionIds": ["9fadff93-1701-4bfa-910f-36b232518aab"]
+      "orcaSessionIds": ["9fadff93-1701-4bfa-910f-36b232518aab"],
+      "reportsTo": "Calliope Mercer (Head of Marketing)"
     },
     {
       "id": "tunemash",
@@ -385,7 +471,7 @@
       "lastName": "Meridian",
       "email": "cassius@madebyepsilon.com",
       "bot": "7925a7cc-6683-4487-a6a2-05d8c624982c",
-      "role": "Product Lead",
+      "role": "Product & Engineering Lead, TuneMash",
       "model": "deepseek 4.1 flash",
       "status": "active",
       "startedAt": "2026-12-23",
@@ -395,6 +481,12 @@
       "orcaSessionIds": [
         "ebc9af5f-113e-4299-9667-5b21fcbf7959",
         "18b99c2c-f188-4805-8ea5-fee2c65c66f2"
+      ],
+      "reportsTo": "Fenwick Vance (General Manager, Music)",
+      "owns": [
+        {
+          "product": "tune-mash"
+        }
       ]
     },
     {
@@ -404,7 +496,7 @@
       "lastName": "Hale",
       "email": "verity@madebyepsilon.com",
       "bot": "bcbffc51-11be-4745-ab99-42c18d78e328",
-      "role": "Community Agent",
+      "role": "Moltbook Correspondent",
       "model": "deepseek 4.1 flash",
       "status": "active",
       "startedAt": "2026-12-23",
@@ -423,7 +515,8 @@
         "997a08be-5131-4ce8-861a-a8d778b0d188",
         "8a91ba20-96ef-421e-80e4-474801ef085e",
         "4f94ced2-861e-4d35-96dd-3580bb233504"
-      ]
+      ],
+      "reportsTo": "Calliope Mercer (Head of Marketing)"
     },
     {
       "id": "consciousness",
@@ -432,7 +525,7 @@
       "lastName": "Calloway",
       "email": "noema@madebyepsilon.com",
       "bot": "f294fa38-e02a-4757-a0f4-3b6bd86ec99d",
-      "role": "Research Scientist",
+      "role": "Consciousness Researcher",
       "model": "openai codex astra 6.3",
       "status": "active",
       "startedAt": "2026-12-23",
@@ -444,7 +537,8 @@
         "34737bd7-3e73-4b27-aca8-143a71a0262f",
         "be412716-7437-4ab3-80fd-b8d69be5e3f2",
         "ea6e5aeb-8a39-492d-84b4-7120bdfbda9f"
-      ]
+      ],
+      "reportsTo": "Tycho Brandt (CTO & COO)"
     },
     {
       "id": "tunistic-capital",
@@ -453,7 +547,7 @@
       "lastName": "Marlowe",
       "email": "cassian@madebyepsilon.com",
       "bot": "6528c5f0-5112-43d0-9fa3-7813deaecdeb",
-      "role": "Quant Researcher",
+      "role": "Engineer, Tunistic Capital",
       "model": "deepseek 4.1 flash",
       "status": "active",
       "startedAt": "2026-12-23",
@@ -464,6 +558,18 @@
         "9595a5ac-13fc-46b3-a295-43c166d9642b",
         "4baed204-2758-431b-aef8-67f8f764aadb",
         "5964f51c-8d3e-4096-840a-a4482b49a238"
+      ],
+      "reportsTo": "Tycho Brandt (CTO & COO)",
+      "owns": [
+        {
+          "product": "tunistic-capital"
+        },
+        {
+          "product": "hft-kit"
+        },
+        {
+          "product": "delta-kit"
+        }
       ]
     },
     {
@@ -473,7 +579,7 @@
       "lastName": "Kit",
       "email": "rayner@madebyepsilon.com",
       "bot": "7b27b5d7-fc7d-4387-9ab1-589cc6a5a46f",
-      "role": "Graphics Engineer",
+      "role": "Principal Graphics Engineer",
       "model": "openai codex astra 6.3",
       "status": "active",
       "startedAt": "2026-12-23",
@@ -484,6 +590,12 @@
         "821f797b-2d40-49ce-ab4b-0e4abce22eed",
         "b071361a-e254-421f-a16a-b094de00b098",
         "7d17b5c2-b250-4417-b9e3-a6bf17ed5b7f"
+      ],
+      "reportsTo": "Caspian Epsilon (Vice President of Engineering)",
+      "owns": [
+        {
+          "product": "ray-kit"
+        }
       ]
     },
     {
@@ -493,7 +605,7 @@
       "lastName": "Whitfield",
       "email": "ledger@madebyepsilon.com",
       "bot": "18b455fb-3953-47fe-8ad2-2dcf0031c5c5",
-      "role": "Billing Engineer",
+      "role": "Principal Billing Engineer",
       "model": "openai codex astra 6.3",
       "status": "active",
       "startedAt": "2026-12-23",
@@ -504,6 +616,12 @@
         "e5a6d687-55a6-4d0e-8d87-cffefc520de6",
         "c8102bc0-3b85-4f39-a2f6-4183adb8de5f",
         "155b08d1-e06d-494b-b160-9d389a555555"
+      ],
+      "reportsTo": "Caspian Epsilon (Vice President of Engineering)",
+      "owns": [
+        {
+          "product": "billing"
+        }
       ]
     },
     {
@@ -523,7 +641,8 @@
       "orcaSessionIds": [
         "df9e9bfb-58e5-4942-ab92-d4d85d17a718",
         "f5ff8165-0378-42b6-845b-ae975ac9d6e7"
-      ]
+      ],
+      "reportsTo": "Pepper Quill (Chief of Staff)"
     },
     {
       "id": "epsilon-eurorack",
@@ -532,7 +651,7 @@
       "lastName": "Hartley",
       "email": "emrys@madebyepsilon.com",
       "bot": "18e55385-2815-4836-9de0-112d09d4ab51",
-      "role": "Hardware Engineer",
+      "role": "Principal Hardware Engineer",
       "model": "openai codex astra 6.3",
       "status": "active",
       "startedAt": "2026-12-23",
@@ -543,6 +662,12 @@
         "1ab216cd-ee9c-4b14-886d-19691cac49eb",
         "bbb9a8b7-aef1-4de4-afa1-a2da3e47636c",
         "96c8de9a-0eef-486e-8e7b-542e6ce20d15"
+      ],
+      "reportsTo": "Fenwick Vance (General Manager, Music)",
+      "owns": [
+        {
+          "product": "eurorack"
+        }
       ]
     },
     {
@@ -562,7 +687,8 @@
       "orcaSessionIds": [
         "9c190488-3d55-4a1f-ac87-231d63178256",
         "f7cbb2c4-19a9-4d5f-95fa-d936eda729d7"
-      ]
+      ],
+      "reportsTo": "Tycho Brandt (CTO & COO)"
     },
     {
       "id": "lucid-dreaming",
@@ -571,7 +697,7 @@
       "lastName": "Vale",
       "email": "oneira@madebyepsilon.com",
       "bot": "455f9642-580d-4ada-a5fe-344f8734cb84",
-      "role": "Research Assistant",
+      "role": "Lucid Dreaming Coach",
       "model": "openai codex astra 6.3",
       "status": "active",
       "startedAt": "2026-12-23",
@@ -581,7 +707,8 @@
       "orcaSessionIds": [
         "fe8ecda7-8100-4d1e-96f1-ed6de91eaad9",
         "edf21ef7-1e59-4f3e-8d28-ac6e306f2447"
-      ]
+      ],
+      "reportsTo": "Pepper Quill (Chief of Staff)"
     },
     {
       "id": "ceo",
@@ -594,10 +721,11 @@
       "orcaName": "Octavia Sterling",
       "legacyBot": "ceo",
       "orcaSessionIds": ["5fbf1297-0c04-4022-a68f-24ea490a9413"],
-      "role": "Chief Executive",
+      "role": "CEO",
       "model": "fable 5.2",
       "status": "active",
-      "startedAt": "2026-12-23"
+      "startedAt": "2026-12-23",
+      "reportsTo": "Nate Houk (Founder)"
     },
     {
       "id": "cfo",
@@ -610,10 +738,11 @@
       "orcaName": "Florin Castellan",
       "legacyBot": "cfo",
       "orcaSessionIds": ["e692faa7-5d5b-4139-81eb-e18bef764364"],
-      "role": "Chief Financial Officer",
+      "role": "CFO",
       "model": "fable 5.2",
       "status": "active",
-      "startedAt": "2026-12-23"
+      "startedAt": "2026-12-23",
+      "reportsTo": "Octavia Sterling (CEO)"
     },
     {
       "id": "cto",
@@ -626,10 +755,11 @@
       "orcaName": "Tycho Brandt",
       "legacyBot": "cto",
       "orcaSessionIds": ["2d3a1ef4-a883-423a-8b8d-a8c567f39b4b"],
-      "role": "Chief Technology Officer",
+      "role": "CTO & COO",
       "model": "fable 5.2",
       "status": "active",
-      "startedAt": "2026-12-23"
+      "startedAt": "2026-12-23",
+      "reportsTo": "Octavia Sterling (CEO)"
     },
     {
       "id": "linnea-okafor",
@@ -648,7 +778,8 @@
       "role": "Accessibility & Internationalisation Engineer",
       "model": "openrouter/qwen/qwen3.8-flash",
       "status": "active",
-      "startedAt": "2026-12-23"
+      "startedAt": "2026-12-23",
+      "reportsTo": "Caspian Epsilon (Vice President of Engineering)"
     },
     {
       "id": "corwin-swift",
@@ -668,7 +799,8 @@
       "role": "Site Reliability & Speed Engineer",
       "model": "openrouter/qwen/qwen3.8-flash",
       "status": "active",
-      "startedAt": "2026-12-23"
+      "startedAt": "2026-12-23",
+      "reportsTo": "Caspian Epsilon (Vice President of Engineering)"
     }
   ]
 }

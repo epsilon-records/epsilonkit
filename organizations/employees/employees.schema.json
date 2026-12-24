@@ -67,6 +67,23 @@
           "reportsTo": {
             "type": "string"
           },
+          "owns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["product"],
+              "additionalProperties": false,
+              "properties": {
+                "product": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{1,62}$"
+                },
+                "interim": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
           "notes": {
             "type": "string"
           },

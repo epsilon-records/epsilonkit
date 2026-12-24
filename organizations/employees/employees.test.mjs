@@ -202,6 +202,14 @@ test('orcaSessionIds are optional Orca session UUID lists', () => {
   )
 })
 
+test('a product cannot have two owners', () => {
+  const data = loadEmployees(DEFAULT_FILE)
+  data.employees[0].owns = [{ product: 'shared-product' }]
+  assert.deepEqual(validateEmployees(data), [])
+  data.employees[1].owns = [{ product: 'shared-product', interim: true }]
+  assert.deepEqual(validateEmployees(data), ['product shared-product has more than one owner'])
+})
+
 test('pay is rejected because this repository is public', () => {
   assert.doesNotMatch(readFileSync(DEFAULT_FILE, 'utf8'), /salary(Usd|Note)|equity(Percent|Extra)/)
   const data = loadEmployees(DEFAULT_FILE)
