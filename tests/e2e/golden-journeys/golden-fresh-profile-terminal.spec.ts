@@ -1,3 +1,4 @@
+import { mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import type { ElectronApplication, Page } from '@stablyai/playwright-test'
 import { test } from '../desktop/electron-fixtures/orca-app'
@@ -28,6 +29,52 @@ test.use({
   screenshot: 'off',
   trace: { mode: 'retain-on-failure', screenshots: false, snapshots: false }
 })
+
+/** A new EpsilonKit profile skips setup, opens no shell and waits on the chat composer. */
+async function assertFreshProfileOpensChat(page: Page): Promise<void> {
+  await expect(page.getByRole('heading', { name: 'Ask anything', exact: true })).toBeVisible({
+    timeout: 30_000
+  })
+  await expect(page.getByRole('textbox', { name: 'New chat', exact: true })).toBeEditable()
+  await expect(page.locator('[data-onboarding-modal]')).toHaveCount(0)
+  const profile = await page.evaluate(async () => ({
+    surface: (await window.api.settings.get()).agentDefaultSurface,
+    outcome: (await window.api.onboarding.get()).outcome,
+    repos: (await window.api.repos.list()).length
+  }))
+  expect(profile).toEqual({ surface: 'chat', outcome: 'dismissed', repos: 0 })
+}
+
+/** Puts the profile where an older version left it: terminal default, Home open, setup unfinished. */
+async function reopenUnfinishedSetup(electronApp: ElectronApplication, page: Page): Promise<void> {
+  const homePath = await electronApp.evaluate(({ app }) => app.getPath('home'))
+  const home = join(homePath, 'orca', 'projects', 'Home')
+  mkdirSync(home, { recursive: true })
+  const repoId = await page.evaluate(async (path) => {
+    const added = await window.api.repos.add({ path, kind: 'folder' })
+    if ('error' in added) {
+      throw new Error(added.error)
+    }
+    await window.api.settings.set({ agentDefaultSurface: 'terminal' })
+    await window.api.onboarding.update({ closedAt: null, outcome: null, lastCompletedStep: -1 })
+    return added.repo.id
+  }, home)
+  await page.reload()
+  await waitForSessionReady(page)
+  await expect
+    .poll(() =>
+      page.evaluate(async (id) => {
+        const store = window.__store!.getState()
+        await store.fetchWorktrees(id)
+        const worktree = window.__store!.getState().worktreesByRepo[id]?.[0]
+        if (worktree) {
+          store.setActiveWorktree(worktree.id)
+        }
+        return Boolean(worktree)
+      }, repoId)
+    )
+    .toBe(true)
+}
 
 async function completeOnboarding(page: Page): Promise<void> {
   const footer = page.locator('[data-onboarding-modal] footer')
@@ -228,8 +275,13 @@ for (const arm of ['control', 'treatment'] as const) {
   test.describe(arm, () => {
     test.use({ orcaAppExtraEnv: { ORCA_E2E_ONBOARDING_AGENT_SURFACE_ARM: arm } })
 
-    test('fresh profile opens a live Home terminal @golden', async ({ electronApp, orcaPage }) => {
+    test('fresh profile opens chat, and unfinished setup opens a live Home terminal @golden', async ({
+      electronApp,
+      orcaPage
+    }) => {
       await waitForSessionReady(orcaPage)
+      await assertFreshProfileOpensChat(orcaPage)
+      await reopenUnfinishedSetup(electronApp, orcaPage)
       const modal = orcaPage.locator('[data-onboarding-modal]')
       const title = modal.getByRole('heading', { name: 'How do you want to work with agents?' })
       await expect(title).toBeVisible({ timeout: 30_000 })
