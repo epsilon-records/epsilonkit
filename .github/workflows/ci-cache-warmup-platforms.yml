@@ -70,12 +70,6 @@ on:
       - 'resources/build/icon.ico'
       - 'mobile/Gemfile'
       - 'mobile/Gemfile.lock'
-  pull_request:
-    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
-    paths:
-      - '.github/actions/desktop-rust-cache/**'
-      - '.github/workflows/ci-cache-warmup-platforms.yml'
-      - '.github/workflows/ci-cache-warmup-platform-jobs.yml'
 
 permissions:
   contents: read

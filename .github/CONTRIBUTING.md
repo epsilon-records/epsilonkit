@@ -35,17 +35,17 @@ New to the code? Start with [`docs/ARCHITECTURE.md`](https://github.com/stablyai
 
 ### Type Declarations: Prefer `.ts` Over `.d.ts`
 
-Put project-owned types in `.ts` files. `.d.ts` is reserved for ambient shims (e.g., `env.d.ts`). `skipLibCheck: true` applies to our own `.d.ts` files too, so an unresolved type reference there silently becomes `any`. CI enforces this for `src/preload/` and `src/shared/`.
+Put project-owned types in `.ts` files. `.d.ts` is reserved for ambient shims (e.g., `env.d.ts`). `skipLibCheck: true` applies to our own `.d.ts` files too, so an unresolved type reference there silently becomes `any`. Keep `src/preload/` and `src/shared/` free of `.d.ts` files; pull requests do not check this.
 
 ## Checks Before Opening a PR
 
-Run this once, right before pushing:
+Pull requests run the tests and desktop type checks, but not lint or formatting. Run this once, right before pushing, after the `mobile/` install above:
 
 ```bash
 pnpm check:changed
 ```
 
-It runs the checks your changed files need. CI runs the full lint, typecheck, test, and build, so you do not need to run those locally.
+It runs the checks your changed files need. CI runs the full tests and desktop type checks, so you do not need to run those locally.
 
 While iterating, run only what you touched. For typechecks use `pnpm tc` (or `pnpm tc:node`, `pnpm tc:web`, `pnpm tc:cli`); run `pnpm tc:node` after editing shared tests.
 

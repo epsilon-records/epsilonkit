@@ -1,6 +1,7 @@
 import { appendFileSync, readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 
+// Draft runs are titled `unit draft`, so they never match a ready run's identity.
 export function prCheckRunTitle({ number, sourceSha, workflowSha, unitMode = 'full' }) {
   return `PR ${number} | source ${sourceSha} | workflow ${workflowSha} | unit ${unitMode}`
 }

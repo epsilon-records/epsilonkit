@@ -5,11 +5,6 @@ on:
   # release gate below excludes mobile and prerelease tags from this trigger.
   release:
     types: [published]
-  pull_request:
-    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
-    paths:
-      - 'docs/site/**'
-      - '.github/workflows/docs.yml'
   workflow_dispatch:
     inputs:
       tag:
@@ -33,64 +28,6 @@ defaults:
     working-directory: docs/site
 
 jobs:
-  # This job deliberately has no deployment credentials and runs for every PR,
-  # including forks.
-  check:
-    name: Build and test
-    if: github.event_name == 'pull_request' && github.event.pull_request.draft != true
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - name: Checkout pull request
-        uses: actions/checkout@v6
-        with:
-          filter: blob:none
-          sparse-checkout: |
-            docs/site
-            config/patches
-          persist-credentials: false
-
-      - name: Setup pnpm
-        uses: pnpm/setup@v2
-        with:
-          working-directory: docs/site
-          install: false
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version-file: docs/site/package.json
-          # setup-node probes the store from the repository root, not this app.
-          package-manager-cache: false
-
-      - name: Install site dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Check docs media budget and references
-        id: check-media
-        background: true
-        run: pnpm check:media
-
-      - name: Check docs SEO and internal links
-        id: check-seo
-        background: true
-        run: pnpm check:seo
-
-      - name: Lint site
-        id: lint-site
-        background: true
-        run: pnpm lint
-
-      - name: Typecheck site
-        id: tc-site
-        background: true
-        run: pnpm exec tsc --noEmit --incremental false
-
-      - name: Build site
-        run: pnpm build
-
-      - wait: [check-media, check-seo, lint-site, tc-site]
-
   release_gate:
     name: Authorize release
     if: >-

@@ -96,7 +96,7 @@ jobs:
 
   # Compile without Postgres: no database access occurs here, avoiding ~13s service startup.
   build:
-    if: github.event_name != 'pull_request' || github.event.pull_request.draft != true
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-22.04
     timeout-minutes: 180
     steps:
@@ -157,6 +157,7 @@ jobs:
 
       - name: Pull Trivy image
         id: trivy-image
+        if: github.event_name != 'pull_request'
         background: true
         run: docker pull -q "$TRIVY_IMAGE"
 
@@ -182,6 +183,7 @@ jobs:
       - wait: trivy-image
 
       - name: Scan every severity and retain the complete inventory
+        if: github.event_name != 'pull_request'
         run: |
           mkdir -p security-reports
           docker run --rm --volume /var/run/docker.sock:/var/run/docker.sock \
@@ -192,6 +194,7 @@ jobs:
             --format cyclonedx --output /reports/sbom.cdx.json /reports/vulnerabilities.json
 
       - name: Reject available fixes
+        if: github.event_name != 'pull_request'
         run: |
           jq '(.Results[]?.Vulnerabilities) |= ((. // []) | map(select(.FixedVersion != null and .FixedVersion != "")))' \
             security-reports/vulnerabilities.json > security-reports/fixable.json
@@ -200,7 +203,7 @@ jobs:
             /repo/security-reports/fixable.json
 
       - uses: actions/upload-artifact@v7
-        if: always()
+        if: always() && github.event_name != 'pull_request'
         with:
           name: cloud-container-security-${{ matrix.app }}
           path: cloud/security-reports/

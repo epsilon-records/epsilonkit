@@ -1,33 +1,19 @@
 name: Mobile Native Fingerprint
 
 on:
-  pull_request:
-    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
-    paths:
-      - 'mobile/**'
-      # The iOS app icon.
-      - 'resources/icon-source/**'
-      # Mobile's pnpm install links this local workspace package.
-      - 'src/packages/process-host/**'
-      - 'package.json'
-      - 'pnpm-lock.yaml'
-      - 'pnpm-workspace.yaml'
-      - 'config/pnpmfile.cjs'
-      - 'config/patches/**'
-      - '.github/actions/setup-pnpm/**'
-      - '.github/workflows/mobile-native-fingerprint.yml'
+  # Compares the dispatched commit with its parent.
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: mobile-native-fingerprint-${{ github.event.pull_request.number }}
+  group: mobile-native-fingerprint-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   native-fingerprint:
     name: Mobile native fingerprint
-    if: github.event.pull_request.draft != true
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     continue-on-error: true

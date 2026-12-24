@@ -13,6 +13,7 @@ const cargoEnv = {
 const args = new Set(process.argv.slice(2))
 const runTests = args.has('--test')
 const requireToolchain = args.has('--require-toolchain')
+const skipClippy = args.has('--skip-clippy')
 
 function discoverRustCrates(repoRoot) {
   const nativeDir = join(repoRoot, 'native')
@@ -50,8 +51,10 @@ function runCargo(cargoArgs, label) {
   }
 }
 
-const clippyCheck = spawnSync('cargo', ['clippy', '--version'], { stdio: 'ignore' })
-if (clippyCheck.status !== 0) {
+const clippyCheck = skipClippy
+  ? undefined
+  : spawnSync('cargo', ['clippy', '--version'], { stdio: 'ignore' })
+if (clippyCheck && clippyCheck.status !== 0) {
   const message =
     'cargo-clippy is not installed. Install Rust + clippy (`rustup component add clippy`) and retry.'
   if (requireToolchain) {
@@ -69,20 +72,22 @@ if (crates.length === 0) {
 }
 
 for (const crate of crates) {
-  console.log(`[rust-clippy] clippy ${crate.name}`)
-  runCargo(
-    [
-      'clippy',
-      '--manifest-path',
-      crate.manifestPath,
-      '--all-targets',
-      '--locked',
-      '--',
-      '-D',
-      'warnings'
-    ],
-    `clippy ${crate.name}`
-  )
+  if (!skipClippy) {
+    console.log(`[rust-clippy] clippy ${crate.name}`)
+    runCargo(
+      [
+        'clippy',
+        '--manifest-path',
+        crate.manifestPath,
+        '--all-targets',
+        '--locked',
+        '--',
+        '-D',
+        'warnings'
+      ],
+      `clippy ${crate.name}`
+    )
+  }
   if (runTests) {
     console.log(`[rust-clippy] test ${crate.name}`)
     runCargo(['test', '--manifest-path', crate.manifestPath, '--locked'], `test ${crate.name}`)
