@@ -2,10 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "EpsilonKit employee records",
   "type": "object",
-  "required": [
-    "schema_version",
-    "employees"
-  ],
+  "required": ["schema_version", "employees"],
   "additionalProperties": false,
   "properties": {
     "schema_version": {
@@ -61,13 +58,7 @@
             "minLength": 1
           },
           "status": {
-            "enum": [
-              "candidate",
-              "hired",
-              "active",
-              "paused",
-              "departed"
-            ]
+            "enum": ["candidate", "hired", "active", "paused", "departed"]
           },
           "startedAt": {
             "type": "string",
@@ -84,16 +75,10 @@
             "items": {
               "type": "object",
               "additionalProperties": false,
-              "required": [
-                "type",
-                "date"
-              ],
+              "required": ["type", "date"],
               "properties": {
                 "type": {
-                  "enum": [
-                    "sick",
-                    "vacation"
-                  ]
+                  "enum": ["sick", "vacation"]
                 },
                 "date": {
                   "type": "string",
