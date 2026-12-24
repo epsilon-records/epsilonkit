@@ -35,7 +35,7 @@ It runs every Wednesday at 09:00 UTC, the day after the weekly release, so a syn
 
 - **Take the whole release.** Do not pick single features out of it; that makes later syncs harder. Turn off a feature we do not want.
 - **Keep ours:** the EpsilonKit name and branding, `organizations/`, our policies, our licence terms and our release settings. Always keep upstream's copyright and licence notices.
-- **Workflows:** keep our version of `.github/workflows`. Leave out new upstream workflows until Rune has checked what they run, cost and can access.
+- **Workflows:** keep our version of `.github/workflows`, with one exception: carry over the changes that the new code needs, such as a renamed script or a changed build step. List them in the pull request. Leave out new upstream workflows until Rune has checked what they run, cost and can access.
 - **Keep our code separate.** Put new work in our own files and change upstream's files only where we must. Each change to an upstream file is a possible conflict every week.
 
 ## Conflicts
@@ -58,7 +58,9 @@ Who approves the merge:
 - **The first two weekly syncs:** Nate.
 - **After that, no conflicts and all checks passing:** it merges automatically, once the weekly release process is in use for that fork.
 - **With conflicts:** it merges after the code owner's review and all checks passing.
-- **Changed licence terms, or a risk of losing or converting users' stored data:** Nate, always.
+- **Large deletions, or changes to workflows, sign-in, permissions, secrets, licence terms or how users' data is stored:** Nate, always, even with no conflicts.
+
+If a sync changes how users' data is stored, the pull request says how to go back, before it is merged. A plain revert could leave users with data the older version cannot read.
 
 If a merged sync breaks main, revert it the same day. To take it again later, first revert that revert; otherwise git treats the changes as already merged.
 

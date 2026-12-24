@@ -1,7 +1,7 @@
 ---
 id: decisions
 title: Who decides
-version: 1
+version: 2
 status: active
 owner: Nathaniel Houk
 effective_date: 2026-12-24
@@ -59,11 +59,11 @@ These always go to the founder, with a recommendation:
   - Legal text, licences and privacy
   - Large deletions
   - Pull requests from people outside the company
-  - Official Orca updates into EpsilonKit
+  - Official Orca updates into EpsilonKit, except the weekly updates that the [fork policy](forks.md) lets merge without the founder
 - Emails to customers and the first public release of an app
 
 The list of changes comes from the release plan the founder approved on 2026-12-24 (EPSILON-736).
 
 This policy gives nobody new permissions. Approvals required by another policy still apply.
 
-Decided by the owner on 2026-12-24.
+Decided by the owner on 2026-12-24. Version 2 adds the exception for weekly fork updates (EPSILON-801).
