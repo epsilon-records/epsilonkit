@@ -116,7 +116,7 @@ afterEach(() => {
 type ProofOptions = Partial<Parameters<typeof startAgentHookBirthProof>[1]>
 type ProveInput = ProofOptions & { saved?: boolean }
 
-function createAsyncTestStore(
+function createFirstLoadStore(
   dir: string,
   savedState?: string,
   writeDomains: () => Promise<void> = async () => {}
@@ -142,6 +142,16 @@ function createAsyncTestStore(
       close: noop
     } satisfies AsyncProfileStateAuthority
   })
+}
+
+/** A new profile whose setup is still open on the terminal. EpsilonKit itself starts on chat with setup closed. */
+function createAsyncTestStore(...args: Parameters<typeof createFirstLoadStore>): Store {
+  const store = createFirstLoadStore(...args)
+  if (store.profileBornThisLoad) {
+    store.updateSettings({ agentDefaultSurface: 'terminal' })
+    store.updateOnboarding({ closedAt: null })
+  }
+  return store
 }
 
 function gateFirstWrite() {
@@ -585,6 +595,17 @@ it('uses the saved choice when setup closes first, and cannot replay a settled C
   store.updateSettings({ agentDefaultSurface: 'terminal' })
   expect(advanceAgentHookAdmission(store)).toBeNull()
   expect(store.getSettings().agentStatusHooksEnabled).toBe(false)
+})
+
+it('settles a new chat-first profile at once and leaves terminal hooks off', async () => {
+  const store = createFirstLoadStore(makeTempDir('orca-birth-chat-first-'))
+  await startProof(store)
+  expect(store.getSettings()).toMatchObject({
+    agentDefaultSurface: 'chat',
+    agentStatusHooksEnabled: false,
+    agentHookAdmission: { version: 3, phase: 'settled', autoOff: true }
+  })
+  expect(advanceAgentHookAdmission(store)).toBeNull()
 })
 
 it('rechecks Later during the waiting flush and releases the unchanged CLI choice only once', async () => {

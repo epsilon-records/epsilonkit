@@ -756,6 +756,9 @@ it.each(['chat', 'terminal'] as const)(
   async (last) => {
     vi.stubEnv('XDG_CONFIG_HOME', home.path)
     let store = kimiStore(createStore())
+    // EpsilonKit starts with setup closed on chat; this covers a setup that is still open.
+    store.updateSettings({ agentDefaultSurface: 'terminal' })
+    store.updateOnboarding({ closedAt: null, outcome: null })
     const first = last === 'chat' ? 'terminal' : 'chat'
     const start = () =>
       startAgentHookBirthProof(store, { rootTrace: 'absent', readFootprint: async () => 'absent' })
