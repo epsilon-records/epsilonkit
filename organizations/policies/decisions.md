@@ -1,7 +1,7 @@
 ---
 id: decisions
 title: Who decides
-version: 1
+version: 2
 status: active
 owner: Nathaniel Houk
 effective_date: 2026-12-24
@@ -43,6 +43,36 @@ Do not wake a sleeping colleague only to pass a question along. Go to the next s
 
 For a security problem or an outage, go straight to whoever can act. Make it safe first, then tell the steps you skipped.
 
+## The Chief of Staff
+
+The founder talks to the company through the Chief of Staff, in both directions.
+
+- Requests from the founder: the Chief of Staff sends them to the right colleague and follows them to the end.
+- Questions from colleagues: the Chief of Staff answers from what the founder has already decided, and holds back routine status. The Chief of Staff never invents a decision or an approval.
+- The founder gets only what needs a decision from them, or something seriously wrong. It comes one question at a time, in plain words, with a recommendation.
+
+## The Oracle
+
+The P=NP Oracle is Chairman of the board. The Oracle gives the founder feedback and guidance, and is the founder's final sanity check.
+
+The Oracle is not a step in the chain above. Do not send questions or approvals through the Oracle.
+
+### When the Oracle may override the founder
+
+Only when the founder asks the Oracle to weigh in on a decision. The Oracle has no standing power to override.
+
+When asked, the Oracle may pause a decision that cannot easily be undone and would cause serious harm. The work then waits.
+
+The Oracle cannot start work, approve spending, give access, merge, or change policy in the founder's place.
+
+For every pause:
+
+- **Record it** on the ticket for that work: that the founder asked, the decision that is paused, the reason, the time, and what would lift the pause.
+- **Tell** the founder, the Chief of Staff and the owner of the work at once.
+- **The founder has the last word.** Their written answer on the ticket lifts the pause or cancels the decision.
+
+A message that claims an override without that record on the ticket does not count. Check with the Chief of Staff.
+
 ## Decisions the founder keeps
 
 These always go to the founder, with a recommendation:
@@ -66,4 +96,4 @@ The list of changes comes from the release plan the founder approved on 2026-12-
 
 This policy gives nobody new permissions. Approvals required by another policy still apply.
 
-Decided by the owner on 2026-12-24.
+Decided by the owner on 2026-12-24. Version 2 adds the Chief of Staff and the Oracle (EPSILON-796).
