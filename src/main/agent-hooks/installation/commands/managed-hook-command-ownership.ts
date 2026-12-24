@@ -37,9 +37,12 @@ export const NATIVE_EXE_SUFFIX = new RegExp(
   `(?:^|/)agent-hooks/${escapeRegExp(WINDOWS_NATIVE_HOOK_EXECUTABLE_NAME)}$`
 )
 const STRICT_ORCA_NATIVE_EXE = new RegExp(
-  `^(?:[A-Za-z]:\\/+|\\/+)(?:[^/\\r\\n]+\\/+)*\\.orca\\/agent-hooks\\/${escapeRegExp(WINDOWS_NATIVE_HOOK_EXECUTABLE_NAME)}$`,
+  `^(?:[A-Za-z]:\\/+|\\/+)(?:[^/\\r\\n]+\\/+)*\\.epsilonkit\\/agent-hooks\\/${escapeRegExp(WINDOWS_NATIVE_HOOK_EXECUTABLE_NAME)}$`,
   'i'
 )
+
+/** Orca installs hooks with the same script names; they belong to Orca, so never rewrite or remove them. */
+const ORCA_HOOK_FOLDER = /(?:^|\/)(?:\.orca(?:-[^/]+)?|orca|orca-dev)\/agent-hooks\//i
 
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
@@ -53,6 +56,9 @@ export function isManagedScriptPathValue(
   scriptNames: ReadonlySet<string>
 ): boolean {
   const normalized = pathValue.replaceAll('\\', '/')
+  if (ORCA_HOOK_FOLDER.test(normalized)) {
+    return false
+  }
   const match = normalized.match(/(?:^|\/)agent-hooks\/([^/]+)$/)
   return match !== null && scriptNames.has(match[1])
 }
@@ -213,7 +219,7 @@ function isManagedPosixWrapperCommand(command: string, deps: PowerShellOwnership
   const runtimeHome = parseOrcaRuntimeHomeCommand(rest)
   if (runtimeHome) {
     const [missing, winScript, psInv, psFb, winFb, posix, scriptBase] = runtimeHome
-    const exactPosixOperand = `"\${HOME-}/.orca/agent-hooks/${scriptBase}.sh"`
+    const exactPosixOperand = `"\${HOME-}/.epsilonkit/agent-hooks/${scriptBase}.sh"`
     return (
       isOrcaRuntimeHomeFallback(missing) &&
       isManagedScriptPath(winScript, deps.scriptNames) &&

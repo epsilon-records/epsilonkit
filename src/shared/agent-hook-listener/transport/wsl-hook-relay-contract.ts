@@ -40,7 +40,7 @@ export type WslFsResult<T extends object = object> = ({ ok: true } & T) | WslFsF
 /** Restart-stable per-instance endpoint directory. Rewrite the same file so surviving agents discover fresh port/token values. */
 export function wslHookRelayEndpointDir(guestHome: string, instanceKey: string): string {
   const home = guestHome.endsWith('/') ? guestHome.slice(0, -1) : guestHome
-  return `${home}/.orca-wsl/agent-hooks/instance-${instanceKey}`
+  return `${home}/.epsilonkit-wsl/agent-hooks/instance-${instanceKey}`
 }
 
 /** Keep instance keys shell/path-inert on both sides of the boundary. */

@@ -163,8 +163,8 @@ it('skips sign-in keys when copying defaults and keeps the account’s own sign-
 })
 
 const command = (command: string) => ({ type: 'command', command })
-const managed = command('/home/user/.orca/agent-hooks/claude-hook.sh')
-const statusLine = command('/home/user/.orca/agent-hooks/claude-statusline.sh')
+const managed = command('/home/user/.epsilonkit/agent-hooks/claude-hook.sh')
+const statusLine = command('/home/user/.epsilonkit/agent-hooks/claude-statusline.sh')
 
 function accountFixture() {
   const userHome = join(dir, 'personal')
@@ -421,7 +421,7 @@ it.each(['settings.json', 'settings.local.json'])(
   }
 )
 
-const latest = command('/home/other/.orca/agent-hooks/claude-statusline.sh')
+const latest = command('/home/other/.epsilonkit/agent-hooks/claude-statusline.sh')
 const userA = command('user-a')
 const userB = command('user-b')
 const edit = command('account')

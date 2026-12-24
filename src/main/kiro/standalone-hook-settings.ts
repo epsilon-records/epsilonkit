@@ -7,7 +7,7 @@ import {
   kiroListHookRunsManagedCommand
 } from './hook-settings'
 
-export const KIRO_STANDALONE_HOOKS_FILE_NAME = 'orca-agent-status.json'
+export const KIRO_STANDALONE_HOOKS_FILE_NAME = 'epsilonkit-agent-status.json'
 
 /** V3 triggers (kiro-cli 2.27+); the docs' `PromptSubmit`/`AgentStop` spellings are dropped on load. */
 export const KIRO_STANDALONE_HOOK_TRIGGERS = [

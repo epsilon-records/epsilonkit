@@ -148,7 +148,7 @@ describe('managed hook selection', () => {
     const cursorConfigPath = join(testHome, '.cursor', 'hooks.json')
     const sentinel = JSON.stringify({
       version: 1,
-      hooks: { stop: [{ command: '/stale/.orca/agent-hooks/cursor-hook.sh' }] }
+      hooks: { stop: [{ command: '/stale/.epsilonkit/agent-hooks/cursor-hook.sh' }] }
     })
     writeFileSync(cursorConfigPath, sentinel, 'utf8')
 
@@ -183,7 +183,7 @@ describe('managed hook selection', () => {
       ['kimi', 'not_installed', undefined],
       ['openclaude', 'not_installed', undefined]
     ])
-    const scriptDir = join(testHome, '.orca', 'agent-hooks')
+    const scriptDir = join(testHome, '.epsilonkit', 'agent-hooks')
     mkdirSync(scriptDir, { recursive: true })
     const cursorScript = join(scriptDir, managedScriptFileName('cursor'))
     writeFileSync(cursorScript, 'untouched')

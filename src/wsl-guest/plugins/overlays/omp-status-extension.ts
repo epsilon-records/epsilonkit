@@ -5,7 +5,7 @@ export function writeRelayOmpStatusExtension(homeDir: string, source: string): s
   const directory = join(homeDir, '.orca-relay', 'omp-managed-status-extension')
   try {
     mkdirSync(directory, { recursive: true })
-    const path = join(directory, 'orca-agent-status.ts')
+    const path = join(directory, 'epsilonkit-agent-status.ts')
     try {
       if (!readFileSync(path, 'utf8').includes('@orca-managed-pi-extension')) {
         return null

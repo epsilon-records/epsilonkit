@@ -115,7 +115,7 @@ const CLEARED_ENV_KEYS =
   'CLAUDE_CONFIG_DIR CODEX_HOME ORCA_CODEX_HOME QWEN_HOME QWEN_CONFIG_DIR QWEN_CLI_HOME QODER_CONFIG_DIR QODER_CLI_HOME QODERCN_CONFIG_DIR QODERCN_CLI_HOME FACTORY_HOME_OVERRIDE GROK_HOME COPILOT_HOME HERMES_HOME KIRO_HOME KIMI_CODE_HOME JCODE_HOME DSH_HOME ZCODE_CLI_SETTINGS_FILE XDG_CONFIG_HOME PI_CODING_AGENT_DIR PRIME_AGENT_CODING_AGENT_DIR PI_CONFIG_DIR'.split(
     ' '
   )
-const CLAUDE_CMD = '/bin/sh ~/.orca/agent-hooks/claude-hook.sh'
+const CLAUDE_CMD = '/bin/sh ~/.epsilonkit/agent-hooks/claude-hook.sh'
 const ps64 = (script: string): string => Buffer.from(script, 'utf16le').toString('base64')
 const stopCmd = (command: string): string => JSON.stringify({ hooks: { Stop: [{ command }] } })
 const createdDirs: string[] = []
@@ -369,9 +369,9 @@ describe('readLocalAgentHookFootprint', () => {
   it('returns unknown on damaged, bounded, invalid-override, startup-var, symlink, and timed-out inputs', async () => {
     const benignPs = ps64('Write-Output "ok"')
     const orcaPs = ps64(
-      "$p = Join-Path $env:USERPROFILE '.orca\\agent-hooks\\claude-hook.cmd'; & $p"
+      "$p = Join-Path $env:USERPROFILE '.epsilonkit\\agent-hooks\\claude-hook.cmd'; & $p"
     )
-    const oversizedPs = ps64(`'${' '.repeat(50_000)}'; '.orca\\agent-hooks\\claude-hook.cmd'`)
+    const oversizedPs = ps64(`'${' '.repeat(50_000)}'; '.epsilonkit\\agent-hooks\\claude-hook.cmd'`)
     const psStop = (...cmds: string[]) =>
       JSON.stringify({
         hooks: { Stop: cmds.map((c) => ({ command: `powershell -EncodedCommand ${c}` })) }
@@ -507,7 +507,7 @@ describe('readLocalAgentHookFootprint', () => {
       }
       writeFile(
         join(home, '.cursor', 'hooks.json'),
-        stopCmd('/bin/sh ~/.orca/agent-hooks/cursor-hook.sh')
+        stopCmd('/bin/sh ~/.epsilonkit/agent-hooks/cursor-hook.sh')
       )
       writeFile(join(home, '.kiro', 'agents', 'a1.json'), '{"hooks":{}}\n')
       const [hit, gate, done] = [deferred(), deferred(), deferred()]
@@ -534,13 +534,13 @@ describe('readLocalAgentHookFootprint', () => {
 
   it('returns present for backups, symlinks, launch settings, and raw-text edge cases', async () => {
     const encodedPs = ps64(
-      "$p = Join-Path $env:USERPROFILE '.orca\\agent-hooks\\claude-hook.cmd'; & $p"
+      "$p = Join-Path $env:USERPROFILE '.epsilonkit\\agent-hooks\\claude-hook.cmd'; & $p"
     )
     const staticCases: [string, string, string | Buffer][] = [
       [
         'nested duplicate-key hook',
         '.claude/settings.json',
-        '{"hooks":{"Stop":[{"hooks":[{"timeout":{},"hooks":[{"command":"~/.orca/agent-hooks/claude-hook.sh"}]}]}]},"hooks":{}}'
+        '{"hooks":{"Stop":[{"hooks":[{"timeout":{},"hooks":[{"command":"~/.epsilonkit/agent-hooks/claude-hook.sh"}]}]}]},"hooks":{}}'
       ],
       ['win wrapper name', '.cursor/hooks.json', stopCmd('cursor-before-submit-prompt-hook.cmd')],
       [
@@ -558,8 +558,8 @@ describe('readLocalAgentHookFootprint', () => {
         '.dsh/cordis.patch.yml',
         '# >>> orca-managed-dsh-hooks (managed by Orca; do not edit) >>>\n'
       ],
-      ['grok cleanup marker', '.grok/hooks/orca-status.json.orca-cleaned-symlink', '{}'],
-      ['nul amp plugin', '.config/amp/plugins/orca-agent-status.ts', Buffer.alloc(32)],
+      ['grok cleanup marker', '.grok/hooks/epsilonkit-status.json.orca-cleaned-symlink', '{}'],
+      ['nul amp plugin', '.config/amp/plugins/epsilonkit-agent-status.ts', Buffer.alloc(32)],
       [
         'encoded ps',
         '.claude/settings.json',
@@ -582,7 +582,7 @@ describe('readLocalAgentHookFootprint', () => {
         [
           'kiro list hook',
           '.kiro/agents/custom.json',
-          '{"hooks":[{"trigger":"Stop","action":{"command":"/home/u/.orca/agent-hooks/kiro-hook.sh"}}]}'
+          '{"hooks":[{"trigger":"Stop","action":{"command":"/home/u/.epsilonkit/agent-hooks/kiro-hook.sh"}}]}'
         ],
         [
           'kiro v3 hook name',
@@ -624,7 +624,7 @@ describe('readLocalAgentHookFootprint', () => {
           writeFile(join(h, '.claude', 'settings.json'), Buffer.from([0x7b, 0xff, 0xfe]))
           writeFile(
             join(h, '.cursor', 'hooks.json'),
-            stopCmd('/bin/sh ~/.orca/agent-hooks/cursor-hook.sh')
+            stopCmd('/bin/sh ~/.epsilonkit/agent-hooks/cursor-hook.sh')
           )
         }
       ]

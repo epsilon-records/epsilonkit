@@ -168,12 +168,12 @@ describe('removePluginHookFiles', () => {
     const pinnedOmpDir = join(root, 'omp-pinned')
     const customXdg = join(root, 'xdg')
 
-    const managedPi = seedPiExtension(customPiDir, 'orca-agent-status.ts', true)
+    const managedPi = seedPiExtension(customPiDir, 'epsilonkit-agent-status.ts', true)
     const userPi = seedPiExtension(customPiDir, 'orca-titlebar-spinner.ts', false)
-    const managedPrime = seedPiExtension(customPrimeDir, 'orca-agent-status.ts', true)
-    const managedOmp = seedPiExtension(customOmpDir, 'orca-agent-status.ts', true)
-    const pinnedOmp = seedPiExtension(pinnedOmpDir, 'orca-agent-status.ts', true)
-    const openCodePlugin = join(customXdg, 'opencode', 'plugins', 'orca-opencode-status.js')
+    const managedPrime = seedPiExtension(customPrimeDir, 'epsilonkit-agent-status.ts', true)
+    const managedOmp = seedPiExtension(customOmpDir, 'epsilonkit-agent-status.ts', true)
+    const pinnedOmp = seedPiExtension(pinnedOmpDir, 'epsilonkit-agent-status.ts', true)
+    const openCodePlugin = join(customXdg, 'opencode', 'plugins', 'epsilonkit-opencode-status.js')
     mkdirSync(join(customXdg, 'opencode', 'plugins'), { recursive: true })
     writeFileSync(openCodePlugin, 'process.env.ORCA_AGENT_HOOK_PORT\n')
 
@@ -231,10 +231,10 @@ describe('removePluginHookFiles', () => {
         ].join('\n')}\n`
       )
 
-      const piFile = seedPiExtension(rcPiDir, 'orca-agent-status.ts', true)
-      const primeFile = seedPiExtension(rcPrimeDir, 'orca-agent-status.ts', true)
-      const ompFile = seedPiExtension(rcOmpDir, 'orca-agent-status.ts', true)
-      const openCodeFile = join(rcXdgDir, 'opencode', 'plugins', 'orca-opencode-status.js')
+      const piFile = seedPiExtension(rcPiDir, 'epsilonkit-agent-status.ts', true)
+      const primeFile = seedPiExtension(rcPrimeDir, 'epsilonkit-agent-status.ts', true)
+      const ompFile = seedPiExtension(rcOmpDir, 'epsilonkit-agent-status.ts', true)
+      const openCodeFile = join(rcXdgDir, 'opencode', 'plugins', 'epsilonkit-opencode-status.js')
       mkdirSync(join(rcXdgDir, 'opencode', 'plugins'), { recursive: true })
       writeFileSync(openCodeFile, 'process.env.ORCA_AGENT_HOOK_PORT\n')
 
@@ -260,9 +260,9 @@ describe('removePluginHookFiles', () => {
       // readShellStartupEnvVar installs are orphaned, and PI_CONFIG_DIR='.' resolves to ~/agent.
       const profileBashPi = join(homeDir, 'bash-profile-pi')
       const dotProfileBashPi = join(homeDir, 'dot-profile-pi')
-      const profileBashFile = seedPiExtension(profileBashPi, 'orca-agent-status.ts', true)
-      const dotProfileBashFile = seedPiExtension(dotProfileBashPi, 'orca-agent-status.ts', true)
-      const dotOmpFile = seedPiExtension(join(homeDir, 'agent'), 'orca-agent-status.ts', true)
+      const profileBashFile = seedPiExtension(profileBashPi, 'epsilonkit-agent-status.ts', true)
+      const dotProfileBashFile = seedPiExtension(dotProfileBashPi, 'epsilonkit-agent-status.ts', true)
+      const dotOmpFile = seedPiExtension(join(homeDir, 'agent'), 'epsilonkit-agent-status.ts', true)
       writeFileSync(
         join(homeDir, '.bash_profile'),
         'export PI_CODING_AGENT_DIR="$HOME/bash-profile-pi"\nexport PI_CONFIG_DIR="."\n'
@@ -289,7 +289,7 @@ describe('removePluginHookFiles', () => {
     dirs.push(root)
     const homeDir = join(root, 'home')
     const defaultOmpDir = join(homeDir, '.omp', 'agent')
-    const ompFile = seedPiExtension(defaultOmpDir, 'orca-agent-status.ts', true)
+    const ompFile = seedPiExtension(defaultOmpDir, 'epsilonkit-agent-status.ts', true)
 
     const envDefaultOverlap = { PI_CODING_AGENT_DIR: defaultOmpDir }
     expect(
@@ -301,7 +301,7 @@ describe('removePluginHookFiles', () => {
     expect(existsSync(ompFile)).toBe(false)
 
     const sharedRelocated = join(root, 'shared-agent')
-    const sharedFile = seedPiExtension(sharedRelocated, 'orca-agent-status.ts', true)
+    const sharedFile = seedPiExtension(sharedRelocated, 'epsilonkit-agent-status.ts', true)
     const envShared = {
       PI_CODING_AGENT_DIR: sharedRelocated,
       PRIME_AGENT_CODING_AGENT_DIR: sharedRelocated
@@ -322,7 +322,7 @@ describe('removePluginHookFiles', () => {
       dirs.push(root)
       const homeDir = join(root, 'home')
       const defaultPiDir = join(homeDir, '.pi', 'agent')
-      const managedFile = seedPiExtension(defaultPiDir, 'orca-agent-status.ts', true)
+      const managedFile = seedPiExtension(defaultPiDir, 'epsilonkit-agent-status.ts', true)
       const aliasDir = join(root, 'pi-alias')
       symlinkSync(defaultPiDir, aliasDir)
 
@@ -367,10 +367,10 @@ describe('removePluginHookFiles', () => {
     const root = mkdtempSync(join(tmpdir(), 'orca-invalid-env-hook-files-'))
     dirs.push(root)
     const homeDir = join(root, 'home')
-    const defaultPiFile = seedPiExtension(join(homeDir, '.pi', 'agent'), 'orca-agent-status.ts')
+    const defaultPiFile = seedPiExtension(join(homeDir, '.pi', 'agent'), 'epsilonkit-agent-status.ts')
     const relativeTargetDir = join(root, 'relative-pi-target')
-    const relativeTargetFile = seedPiExtension(relativeTargetDir, 'orca-agent-status.ts')
-    const escapedFile = seedPiExtension(join(root, 'outside', 'agent'), 'orca-agent-status.ts')
+    const relativeTargetFile = seedPiExtension(relativeTargetDir, 'epsilonkit-agent-status.ts')
+    const escapedFile = seedPiExtension(join(root, 'outside', 'agent'), 'epsilonkit-agent-status.ts')
     const relativeOverride = relative(process.cwd(), relativeTargetDir)
     const env = {
       // Cross-drive Windows runners (D: cwd vs C: tmpdir) return an absolute path from relative().
