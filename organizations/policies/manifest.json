@@ -58,6 +58,13 @@
       "path": "versions-and-commits.md",
       "version": 1,
       "status": "active"
+    },
+    {
+      "id": "decisions",
+      "title": "Who decides",
+      "path": "decisions.md",
+      "version": 1,
+      "status": "active"
     }
   ]
 }
