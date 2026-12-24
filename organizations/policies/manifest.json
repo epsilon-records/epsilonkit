@@ -79,6 +79,13 @@
       "path": "dns.md",
       "version": 2,
       "status": "active"
+    },
+    {
+      "id": "brand-identity",
+      "title": "Brand identity kit",
+      "path": "brand.md",
+      "version": 1,
+      "status": "active"
     }
   ]
 }
