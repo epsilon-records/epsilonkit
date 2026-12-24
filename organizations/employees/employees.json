@@ -685,6 +685,26 @@
       "model": "openrouter/qwen/qwen3.8-flash",
       "status": "active",
       "startedAt": "2026-12-23"
+    },
+    {
+      "id": "mireya-solano",
+      "firstName": "Mireya",
+      "lastName": "Solano",
+      "email": "mireya@madebyepsilon.com",
+      "bot": "bf0ba741-0825-4d8e-aaba-d0b1f0bd57b4",
+      "orcaBotId": "bf0ba741-0825-4d8e-aaba-d0b1f0bd57b4",
+      "orcaName": "Mireya Solano",
+      "legacyBot": "musickit",
+      "orcaSessionIds": [
+        "b75464b3-1040-469d-a3df-dbffdce57eee",
+        "9b27995f-40ee-4474-9a49-4af205626535",
+        "9b3ad0bb-3c68-4089-ad46-0b7c0d2fbcf9"
+      ],
+      "role": "Product & Engineering Lead, MusicKit",
+      "model": "claude-opus-5-6",
+      "status": "hired",
+      "startedAt": "2026-12-24",
+      "notes": "Runs at low reasoning effort."
     }
   ]
 }
