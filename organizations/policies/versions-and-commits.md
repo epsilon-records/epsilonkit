@@ -55,6 +55,8 @@ Describe a security fix without details an attacker could use before the release
 
 ## Pull requests
 
+- Nothing goes to main directly, in any repository. Every change goes through a pull request.
+- The description says in detail what changed, why, and how it was tested.
 - Squash-merge each pull request on its own. Never squash several together, because their types would be lost.
 - The pull request title becomes the commit subject, so write it in the format above. The description becomes the commit body.
 - The one exception is merging official Orca into EpsilonKit, which stays a merge commit.
@@ -68,3 +70,5 @@ Describe a security fix without details an attacker could use before the release
 5. Below 1.0.0, a breaking change bumps the minor version instead.
 6. A commit in another style, or with an unknown type, counts as a patch. That app's release waits until a person has checked it.
 7. An app without a release tag starts from the version it has now. A person confirms its first release number.
+
+Approved by the owner on 2026-12-24.
