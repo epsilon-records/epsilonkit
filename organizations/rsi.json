@@ -7,29 +7,213 @@
       "kind": "organization",
       "home_url": "https://madebyepsilon.com/",
       "properties": [
-        {"id":"audio-kit","name":"AudioKit","type":"api","url":"https://audiokit.ai/","repo":"epsilon-records/audiokit","domain":"audiokit.ai","status":"active"},
-        {"id":"label-kit","name":"LabelKit","type":"software","url":"https://labelkit.co/","repo":"epsilon-records/labelkit","domain":"labelkit.co","status":"active"},
-        {"id":"epsilon-kit","name":"EpsilonKit","type":"software","url":"https://epsilonkit.co/","repo":"epsilon-records/epsilonkit","domain":"epsilonkit.co","status":"active"},
-        {"id":"epsilon-kit-id","name":"EpsilonKit ID","type":"software","url":"https://epsilonkit.id/","repo":"epsilon-records/epsilonkit-id","domain":"epsilonkit.id","status":"active"},
-        {"id":"creative-kit","name":"CreativeKit","type":"software","url":"https://creativekit.co/","repo":"epsilon-records/creativekit-web","domain":"creativekit.co","status":"active"},
-        {"id":"music-kit","name":"MusicKit","type":"software","url":"https://musickit.co/","repo":"epsilon-records/musickit-web","domain":"musickit.co","status":"active"},
-        {"id":"poker-kit","name":"PokerKit","type":"api","url":"https://pokerkit.co/","repo":"epsilon-records/pokerkit","domain":"pokerkit.co","status":"active"},
-        {"id":"graph-kit","name":"GraphKit","type":"api","url":"https://graphkit.co/","repo":"epsilon-records/graphkit","domain":"graphkit.co","status":"active"},
-        {"id":"delta-kit","name":"DeltaKit","type":"software","url":"https://deltakit.co/","repo":"epsilon-records/deltakit","domain":"deltakit.co","status":"prelaunch"},
-        {"id":"hft-kit","name":"HFTKit","type":"software","url":"https://hftkit.co/","repo":"epsilon-records/hftkit","domain":"hftkit.co","status":"prelaunch"},
-        {"id":"bench-kit","name":"BenchKit","type":"software","url":"https://benchkit.co/","repo":"epsilon-records/benchkit","domain":"benchkit.co","status":"active"},
-        {"id":"ray-kit","name":"RayKit","type":"software","url":"https://raykit.co/","repo":"epsilon-records/raykit","domain":"raykit.co","status":"active"},
-        {"id":"mark-ai","name":"MarkAI","type":"software","url":"https://markai.tools/","repo":"epsilon-records/markai","domain":"markai.tools","status":"active"},
-        {"id":"jump-thru","name":"JumpThru","type":"software","url":"https://jumpthru.com/","repo":"epsilon-records/epsilon-jumpthru","domain":"jumpthru.com","status":"active"},
-        {"id":"tune-mash","name":"TuneMash","type":"software","url":"https://tunemash.com/","repo":"epsilon-records/epsilon-tunemash","domain":"tunemash.com","status":"active"},
-        {"id":"epsilon-chess","name":"Epsilon Chess","type":"software","url":"https://epsilonchess.org/","repo":"epsilon-records/epsilon-chess","domain":"epsilonchess.org","status":"active"},
-        {"id":"offsuit","name":"Offsuit","type":"software","url":"https://offsuit.com/","repo":"epsilon-records/offsuit","domain":"offsuit.com","status":"active"},
-        {"id":"epsilon-records","name":"Epsilon Records","type":"label","url":"https://epsilonrecords.com/","repo":"epsilon-records/epsilon-web","domain":"epsilonrecords.com","status":"active"},
-        {"id":"epsilon-audio","name":"Epsilon Audio","type":"hardware","url":"https://epsilonrecords.com/epsilon-audio","repo":"epsilon-records/epsilon-plugins","domain":"epsilonrecords.com","status":"active"},
-        {"id":"epsilon-labs","name":"Epsilon Labs","type":"podcast","url":"https://labs.epsilonrecords.com/","repo":"epsilon-records/epsilon-labs","domain":"labs.epsilonrecords.com","status":"active"},
-        {"id":"tunistic-capital","name":"Tunistic Capital","type":"research","url":"https://tunistic.com/","repo":"epsilon-records/tunistic-trading","domain":"tunistic.com","status":"active"},
-        {"id":"p-equals-np","name":"P = NP","type":"research","url":"https://pequalsnp.org/","repo":"epsilon-records/p-equals-np","domain":"pequalsnp.org","status":"active"},
-        {"id":"dream-remnant","name":"Dream Remnant","type":"research","url":null,"repo":null,"domain":null,"status":"offline"}
+        {
+          "id": "audio-kit",
+          "name": "AudioKit",
+          "type": "api",
+          "url": "https://audiokit.ai/",
+          "repo": "epsilon-records/audiokit",
+          "domain": "audiokit.ai",
+          "status": "active"
+        },
+        {
+          "id": "label-kit",
+          "name": "LabelKit",
+          "type": "software",
+          "url": "https://labelkit.co/",
+          "repo": "epsilon-records/labelkit",
+          "domain": "labelkit.co",
+          "status": "active"
+        },
+        {
+          "id": "epsilon-kit",
+          "name": "EpsilonKit",
+          "type": "software",
+          "url": "https://epsilonkit.co/",
+          "repo": "epsilon-records/epsilonkit",
+          "domain": "epsilonkit.co",
+          "status": "active"
+        },
+        {
+          "id": "epsilon-kit-id",
+          "name": "EpsilonKit ID",
+          "type": "software",
+          "url": "https://epsilonkit.id/",
+          "repo": "epsilon-records/epsilonkit-id",
+          "domain": "epsilonkit.id",
+          "status": "active"
+        },
+        {
+          "id": "creative-kit",
+          "name": "CreativeKit",
+          "type": "software",
+          "url": "https://creativekit.co/",
+          "repo": "epsilon-records/creativekit-web",
+          "domain": "creativekit.co",
+          "status": "active"
+        },
+        {
+          "id": "music-kit",
+          "name": "MusicKit",
+          "type": "software",
+          "url": "https://musickit.co/",
+          "repo": "epsilon-records/musickit-web",
+          "domain": "musickit.co",
+          "status": "active"
+        },
+        {
+          "id": "poker-kit",
+          "name": "PokerKit",
+          "type": "api",
+          "url": "https://pokerkit.co/",
+          "repo": "epsilon-records/pokerkit",
+          "domain": "pokerkit.co",
+          "status": "active"
+        },
+        {
+          "id": "graph-kit",
+          "name": "GraphKit",
+          "type": "api",
+          "url": "https://graphkit.co/",
+          "repo": "epsilon-records/graphkit",
+          "domain": "graphkit.co",
+          "status": "active"
+        },
+        {
+          "id": "delta-kit",
+          "name": "DeltaKit",
+          "type": "software",
+          "url": "https://deltakit.co/",
+          "repo": "epsilon-records/deltakit",
+          "domain": "deltakit.co",
+          "status": "prelaunch"
+        },
+        {
+          "id": "hft-kit",
+          "name": "HFTKit",
+          "type": "software",
+          "url": "https://hftkit.co/",
+          "repo": "epsilon-records/hftkit",
+          "domain": "hftkit.co",
+          "status": "prelaunch"
+        },
+        {
+          "id": "bench-kit",
+          "name": "BenchKit",
+          "type": "software",
+          "url": "https://benchkit.co/",
+          "repo": "epsilon-records/benchkit",
+          "domain": "benchkit.co",
+          "status": "active"
+        },
+        {
+          "id": "ray-kit",
+          "name": "RayKit",
+          "type": "software",
+          "url": "https://raykit.co/",
+          "repo": "epsilon-records/raykit",
+          "domain": "raykit.co",
+          "status": "active"
+        },
+        {
+          "id": "mark-ai",
+          "name": "MarkAI",
+          "type": "software",
+          "url": "https://markai.tools/",
+          "repo": "epsilon-records/markai",
+          "domain": "markai.tools",
+          "status": "active"
+        },
+        {
+          "id": "jump-thru",
+          "name": "JumpThru",
+          "type": "software",
+          "url": "https://jumpthru.com/",
+          "repo": "epsilon-records/epsilon-jumpthru",
+          "domain": "jumpthru.com",
+          "status": "active"
+        },
+        {
+          "id": "tune-mash",
+          "name": "TuneMash",
+          "type": "software",
+          "url": "https://tunemash.com/",
+          "repo": "epsilon-records/epsilon-tunemash",
+          "domain": "tunemash.com",
+          "status": "active"
+        },
+        {
+          "id": "epsilon-chess",
+          "name": "Epsilon Chess",
+          "type": "software",
+          "url": "https://epsilonchess.org/",
+          "repo": "epsilon-records/epsilon-chess",
+          "domain": "epsilonchess.org",
+          "status": "active"
+        },
+        {
+          "id": "offsuit",
+          "name": "Offsuit",
+          "type": "software",
+          "url": "https://offsuit.com/",
+          "repo": "epsilon-records/offsuit",
+          "domain": "offsuit.com",
+          "status": "active"
+        },
+        {
+          "id": "epsilon-records",
+          "name": "Epsilon Records",
+          "type": "label",
+          "url": "https://epsilonrecords.com/",
+          "repo": "epsilon-records/epsilon-web",
+          "domain": "epsilonrecords.com",
+          "status": "active"
+        },
+        {
+          "id": "epsilon-audio",
+          "name": "Epsilon Audio",
+          "type": "hardware",
+          "url": "https://epsilonrecords.com/epsilon-audio",
+          "repo": "epsilon-records/epsilon-plugins",
+          "domain": "epsilonrecords.com",
+          "status": "active"
+        },
+        {
+          "id": "epsilon-labs",
+          "name": "Epsilon Labs",
+          "type": "podcast",
+          "url": "https://labs.epsilonrecords.com/",
+          "repo": "epsilon-records/epsilon-labs",
+          "domain": "labs.epsilonrecords.com",
+          "status": "active"
+        },
+        {
+          "id": "tunistic-capital",
+          "name": "Tunistic Capital",
+          "type": "research",
+          "url": "https://tunistic.com/",
+          "repo": "epsilon-records/tunistic-trading",
+          "domain": "tunistic.com",
+          "status": "active"
+        },
+        {
+          "id": "p-equals-np",
+          "name": "P = NP",
+          "type": "research",
+          "url": "https://pequalsnp.org/",
+          "repo": "epsilon-records/p-equals-np",
+          "domain": "pequalsnp.org",
+          "status": "active"
+        },
+        {
+          "id": "dream-remnant",
+          "name": "Dream Remnant",
+          "type": "research",
+          "url": null,
+          "repo": null,
+          "domain": null,
+          "status": "offline"
+        }
       ]
     }
   ]

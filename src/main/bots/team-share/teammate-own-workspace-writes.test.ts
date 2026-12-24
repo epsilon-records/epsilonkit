@@ -463,6 +463,8 @@ it("offers a teammate a Windows host's own shells and opens their pick in their 
 
 it("starts a worker from a teammate's terminal in the Home in their own workspace, never the owner's", async () => {
   const { r, K, probe, openTerminal, ownersTerminal } = await teammateHome()
+  // New profiles default to chat, whose worker is covered by the next test.
+  r.profile.updateSettings({ agentDefaultSurface: 'terminal' })
   const asker = await openTerminal('mate-desk')
   await chatTabCommandsSettled()
   try {
