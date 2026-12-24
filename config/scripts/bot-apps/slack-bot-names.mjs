@@ -6,6 +6,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
+import { createInterface } from 'node:readline/promises'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { isDeepStrictEqual, parseArgs, stripVTControlCharacters } from 'node:util'
 import { botPersonNames } from '../../../src/shared/bots/bot-person-name.ts'
@@ -15,6 +16,14 @@ const DISPLAY_NAME_MAX = 80
 // Slack takes about one apps.manifest.update a minute from a configuration token.
 const UPDATE_GAP_MS = 61_000
 const MAX_RATE_LIMIT_WAITS = 3
+const RETRY_WAITS_MS = [5_000, 20_000]
+// Slack failing on its side; the same call can work a moment later.
+const PASSING_ERRORS = new Set([
+  'fatal_error',
+  'internal_error',
+  'request_timeout',
+  'service_unavailable'
+])
 const TOKEN_ERRORS = new Set([
   'account_inactive',
   'invalid_auth',
@@ -28,7 +37,8 @@ const USAGE = `Usage: node config/scripts/bot-apps/slack-bot-names.mjs [options]
 
   (no options)        show old and new names; change nothing
   --only '<name>'     only this bot, by First Last or full name; repeat for more
-  --apply             change the names in Slack
+  --confirm           show old and new names, then ask before changing them
+  --apply             change the names in Slack without asking
   --restore <file>    put back the names saved in this file (preview unless --apply)
   --team <id>         the Slack workspace, when bots are in more than one
   --state <file>      Orca's profile-state.db, when it is not in the usual place`
@@ -97,7 +107,29 @@ export function readBots(statePath) {
   }
 }
 
+/** Calls Slack, trying again when the network or Slack itself fails for a moment. */
 export function slackClient(token, { fetch = globalThis.fetch, wait = sleep, log } = {}) {
+  const once = slackCaller(token, { fetch, wait, log })
+  return async (method, body) => {
+    for (let tries = 0; ; tries++) {
+      try {
+        return await once(method, body)
+      } catch (error) {
+        const passing =
+          !(error instanceof SlackError) ||
+          PASSING_ERRORS.has(error.code) ||
+          error.code.startsWith('HTTP 5')
+        if (!passing || tries >= RETRY_WAITS_MS.length) {
+          throw error
+        }
+        log?.(`  ${shown(error.message)}; trying again.`)
+        await wait(RETRY_WAITS_MS[tries])
+      }
+    }
+  }
+}
+
+function slackCaller(token, { fetch, wait, log }) {
   return async (method, body) => {
     for (let waits = 0; ; waits++) {
       const response = await fetch(`https://slack.com/api/${method}`, {
@@ -157,24 +189,30 @@ export function withNames(manifest, { app, display }) {
 const shown = (text) => stripVTControlCharacters(String(text ?? '(none)')).replace(/\p{Cc}/gu, '')
 const describe = ({ app, display }) => `app "${shown(app)}", display "${shown(display)}"`
 
-/** Previews, or with `apply` makes, each target's name change. Returns counts; one bad app never stops
- *  the rest, a bad token does. */
+/** Previews, or with `apply` makes, each target's name change. Returns every target's outcome: one bad
+ *  app never stops the rest, and a rejected token leaves the rest marked as not reached. */
 export async function changeNames({ targets, call, apply, backupDir, log, wait = sleep }) {
-  const counts = { right: 0, changed: 0, wouldChange: 0, failed: 0 }
+  const outcomes = []
+  const end = (target, outcome, reason) => outcomes.push({ target, outcome, reason })
   let updatedBefore = false
+  let rejected
   for (const target of targets) {
+    if (rejected) {
+      end(target, 'not reached', rejected)
+      continue
+    }
     try {
       const { manifest } = await call('apps.manifest.export', { app_id: target.appId })
       const old = namesOf(manifest)
       const next = withNames(manifest, target.names)
       if (isDeepStrictEqual(next, manifest)) {
-        counts.right++
+        end(target, 'already right')
         log(`${target.label}: already right`)
         continue
       }
       log(`${target.label}: ${describe(old)} -> ${describe(target.names)}`)
       if (!apply) {
-        counts.wouldChange++
+        end(target, 'would change')
         continue
       }
       if (updatedBefore) {
@@ -195,19 +233,33 @@ export async function changeNames({ targets, call, apply, backupDir, log, wait =
       if (!isDeepStrictEqual(after.manifest, next)) {
         throw new Error('Slack accepted the change, but its manifest is not exactly what was sent')
       }
-      counts.changed++
+      end(target, 'changed')
       log(
         `  Changed and checked.${answer.permissions_updated ? ' Slack says to reinstall it.' : ''}`
       )
     } catch (error) {
-      if (TOKEN_ERRORS.has(error.code)) {
-        throw error
-      }
-      counts.failed++
+      end(target, 'failed', shown(error.message))
       log(`${target.label}: FAILED, ${shown(error.message)}`)
+      if (TOKEN_ERRORS.has(error.code)) {
+        rejected = `Slack stopped accepting the token (${error.code})`
+      }
     }
   }
-  return counts
+  return outcomes
+}
+
+/** Names every bot under its outcome, so none can be missed without being listed. */
+export function report(outcomes, unconnected = []) {
+  const groups = Map.groupBy(outcomes, ({ outcome }) => outcome)
+  const lines = [...groups].flatMap(([outcome, entries]) => [
+    `${outcome} (${entries.length}):`,
+    ...entries.map(({ target, reason }) => `  ${target.label}${reason ? `: ${reason}` : ''}`)
+  ])
+  if (unconnected.length > 0) {
+    lines.push(`no Slack app in Orca, so not checked (${unconnected.length}):`)
+    lines.push(...unconnected.map((name) => `  ${name}`))
+  }
+  return lines.join('\n')
 }
 
 export function restoreTarget(file) {
@@ -257,6 +309,7 @@ async function main() {
   const { values } = parseArgs({
     options: {
       apply: { type: 'boolean', default: false },
+      confirm: { type: 'boolean', default: false },
       help: { type: 'boolean', default: false },
       only: { type: 'string', multiple: true, default: [] },
       restore: { type: 'string' },
@@ -270,29 +323,61 @@ async function main() {
   }
   const state =
     values.state ?? join(homedir(), '.config/orca/profiles/local-default/profile-state.db')
+  const bots = values.restore ? [] : readBots(state)
   const targets = values.restore
     ? [restoreTarget(values.restore)]
-    : slackBots(readBots(state), values).map((bot) => ({
+    : slackBots(bots, values).map((bot) => ({
         appId: bot.appId,
         label: bot.name,
         names: { app: bot.name, display: bot.name }
       }))
+  const unconnected =
+    values.only.length > 0
+      ? []
+      : bots.filter((bot) => !(bot.slackApps?.length || bot.slack)).map((bot) => bot.name)
   console.log(`${targets.length} Slack app${targets.length === 1 ? '' : 's'} to check.`)
   const token = checkToken(await askHidden('Slack configuration access token (hidden): '))
   const stamp = new Date().toISOString().replace(/[:.]/g, '-')
-  const counts = await changeNames({
-    targets,
-    call: slackClient(token, { log: console.log }),
-    apply: values.apply,
-    backupDir: join(homedir(), '.local/state/epsilonkit/slack-manifests', stamp),
-    log: console.log
-  })
-  console.log(
-    values.apply
-      ? `Changed ${counts.changed}, already right ${counts.right}, failed ${counts.failed}.`
-      : `Preview only, nothing changed. Would change ${counts.wouldChange}, already right ${counts.right}, failed ${counts.failed}. Add --apply to change them.`
-  )
-  process.exitCode = counts.failed > 0 ? 1 : 0
+  const folder = join(homedir(), '.local/state/epsilonkit')
+  const change = (chosen, apply) =>
+    changeNames({
+      targets: chosen,
+      call: slackClient(token, { log: console.log }),
+      apply,
+      backupDir: join(folder, 'slack-manifests', stamp),
+      log: console.log
+    })
+  let outcomes = await change(targets, values.apply)
+  const waiting = outcomes.filter(({ outcome }) => outcome === 'would change')
+  if (values.confirm && !values.apply && waiting.length > 0) {
+    const minutes = waiting.length
+    const answer = await ask(
+      `\nChange these ${waiting.length} apps now? It takes about ${minutes} minute${minutes === 1 ? '' : 's'}. Type yes: `
+    )
+    if (answer.trim().toLowerCase() === 'yes') {
+      const changed = await change(
+        waiting.map(({ target }) => target),
+        true
+      )
+      outcomes = [...outcomes.filter(({ outcome }) => outcome !== 'would change'), ...changed]
+    }
+  }
+  const text = report(outcomes, unconnected)
+  const reports = join(folder, 'slack-name-reports')
+  mkdirSync(reports, { recursive: true, mode: 0o700 })
+  const file = join(reports, `${stamp}.txt`)
+  writeFileSync(file, `${text}\n`, { mode: 0o600, flag: 'wx' })
+  console.log(`\n${text}\n\nSaved this report: ${file}`)
+  process.exitCode = outcomes.some(({ outcome }) => /failed|not reached/.test(outcome)) ? 1 : 0
+}
+
+async function ask(question) {
+  const prompt = createInterface({ input: process.stdin, output: process.stdout })
+  try {
+    return await prompt.question(question)
+  } finally {
+    prompt.close()
+  }
 }
 
 if (process.argv[1] === import.meta.filename) {

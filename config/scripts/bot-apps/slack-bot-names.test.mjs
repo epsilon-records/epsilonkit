@@ -5,6 +5,7 @@ import { afterEach, beforeEach, expect, it } from 'vitest'
 import {
   changeNames,
   checkToken,
+  report,
   restoreTarget,
   slackBots,
   slackClient
@@ -17,6 +18,7 @@ let waits
 let apps
 let calls
 let limitNext
+let dropNext
 
 const manifest = (name) => ({
   _metadata: { major_version: 1 },
@@ -33,6 +35,10 @@ async function mockSlack(url, { headers, body }) {
   calls.push([method, input.app_id])
   const answer = (value, status = 200, extra = {}) =>
     new Response(JSON.stringify(value), { status, headers: extra })
+  if (dropNext > 0) {
+    dropNext--
+    throw new TypeError('fetch failed')
+  }
   if (limitNext > 0) {
     limitNext--
     return answer({ ok: false, error: 'ratelimited' }, 429, { 'retry-after': '7' })
@@ -53,6 +59,10 @@ async function mockSlack(url, { headers, body }) {
 const target = (appId, name) => ({ appId, label: name, names: { app: name, display: name } })
 const log = (line) => lines.push(line)
 const wait = async (ms) => void waits.push(ms)
+const count = (outcomes) =>
+  Object.fromEntries(
+    [...Map.groupBy(outcomes, ({ outcome }) => outcome)].map(([key, list]) => [key, list.length])
+  )
 const run = (targets, apply, { token = TOKEN, dir = 'run' } = {}) =>
   changeNames({
     targets,
@@ -69,6 +79,7 @@ beforeEach(() => {
   waits = []
   calls = []
   limitNext = 0
+  dropNext = 0
   apps = { A1: manifest('pepper-quill-personal-assistant'), A2: manifest('Rune Voss') }
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
@@ -76,7 +87,7 @@ afterEach(() => rmSync(root, { recursive: true, force: true }))
 it('previews without changing or saving anything', async () => {
   const before = structuredClone(apps)
   const counts = await run([target('A1', 'Pepper Quill'), target('A2', 'Rune Voss')], false)
-  expect(counts).toEqual({ right: 1, changed: 0, wouldChange: 1, failed: 0 })
+  expect(count(counts)).toEqual({ 'already right': 1, 'would change': 1 })
   expect(apps).toEqual(before)
   expect(calls.every(([method]) => method === 'apps.manifest.export')).toBe(true)
   expect(readdirSync(root)).toEqual([])
@@ -86,7 +97,7 @@ it('previews without changing or saving anything', async () => {
 
 it('changes only the two names, after saving the original privately', async () => {
   const original = structuredClone(apps.A1)
-  expect(await run([target('A1', 'Pepper Quill')], true)).toMatchObject({ changed: 1, failed: 0 })
+  expect(count(await run([target('A1', 'Pepper Quill')], true))).toEqual({ changed: 1 })
   const expected = structuredClone(original)
   expected.display_information.name = 'Pepper Quill'
   expected.features.bot_user.display_name = 'Pepper Quill'
@@ -98,32 +109,50 @@ it('changes only the two names, after saving the original privately', async () =
   expect(lines.join('\n') + readFileSync(backup, 'utf8')).not.toContain(TOKEN)
 
   calls = []
-  expect(await run([target('A1', 'Pepper Quill')], true)).toMatchObject({ right: 1, changed: 0 })
+  expect(count(await run([target('A1', 'Pepper Quill')], true))).toEqual({ 'already right': 1 })
   expect(calls).toEqual([['apps.manifest.export', 'A1']])
 
-  expect(await run([restoreTarget(backup)], true, { dir: 'undo' })).toMatchObject({ changed: 1 })
+  expect(count(await run([restoreTarget(backup)], true, { dir: 'undo' }))).toEqual({ changed: 1 })
   expect(apps.A1).toEqual(original)
 })
 
 it('spaces updates a minute apart and obeys a rate limit', async () => {
   apps.A2 = manifest('rune-voss')
   limitNext = 1
-  expect(await run([target('A1', 'Pepper Quill'), target('A2', 'Rune Voss')], true)).toMatchObject({
-    changed: 2
-  })
+  const both = [target('A1', 'Pepper Quill'), target('A2', 'Rune Voss')]
+  expect(count(await run(both, true))).toEqual({ changed: 2 })
   expect(waits).toEqual([7000, 61_000])
 })
 
-it('carries on past one bad app, and stops at a bad token', async () => {
+it('carries on past one bad app, and lists every bot a rejected token left out', async () => {
   const targets = [
     target('GONE', 'Ada Vale'),
     target('A2', 'A name much longer than Slack allows'),
     target('A1', 'Pepper Quill')
   ]
-  expect(await run(targets, true)).toMatchObject({ failed: 2, changed: 1 })
+  expect(count(await run(targets, true))).toEqual({ failed: 2, changed: 1 })
   calls = []
-  await expect(run(targets, true, { token: 'xoxe.xoxp-wrong' })).rejects.toThrow('invalid_auth')
+  const stopped = await run(targets, true, { token: 'xoxe.xoxp-wrong' })
   expect(calls).toHaveLength(1)
+  expect(report(stopped, ['Elo Epsilon'])).toBe(
+    [
+      'failed (1):',
+      '  Ada Vale: apps.manifest.export: invalid_auth',
+      'not reached (2):',
+      '  A name much longer than Slack allows: Slack stopped accepting the token (invalid_auth)',
+      '  Pepper Quill: Slack stopped accepting the token (invalid_auth)',
+      'no Slack app in Orca, so not checked (1):',
+      '  Elo Epsilon'
+    ].join('\n')
+  )
+})
+
+it('tries again after a dropped connection, then gives up on that app only', async () => {
+  dropNext = 2
+  expect(count(await run([target('A1', 'Pepper Quill')], true))).toEqual({ changed: 1 })
+  dropNext = 3
+  const both = [target('A2', 'Rune Voss'), target('A1', 'Pepper Quill')]
+  expect(count(await run(both, true, { dir: 'again' }))).toEqual({ failed: 1, 'already right': 1 })
 })
 
 it('takes only an access token', () => {
