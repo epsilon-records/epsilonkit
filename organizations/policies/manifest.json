@@ -63,7 +63,14 @@
       "id": "decisions",
       "title": "Who decides",
       "path": "decisions.md",
-      "version": 2,
+      "version": 3,
+      "status": "active"
+    },
+    {
+      "id": "forks",
+      "title": "Forks and upstream updates",
+      "path": "forks.md",
+      "version": 1,
       "status": "active"
     }
   ]
