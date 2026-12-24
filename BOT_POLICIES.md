@@ -13,3 +13,5 @@ Policy changes require a reviewed PR with version/supersedes updates in frontmat
 - [Company policy manifest](organizations/policies/manifest.json) (editable in the GUI or by manifest; `organizations/policies/manifest.mjs` validates it)
 
 Employee records and the hiring flow live in [organizations/employees](organizations/employees/README.md).
+
+The [company manual](organizations/policies/company-manual.md) is a non-policy index of draft pages. Drafts are for owner review and are not in force; follow the active policies above.

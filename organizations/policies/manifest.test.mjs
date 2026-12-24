@@ -12,10 +12,12 @@ test('company policy manifest is valid and lists the HR policy and channels', ()
   assert.ok(
     manifest.policies.some((p) => p.id === 'hr-policy' && p.path === 'hr.md' && p.version === 4)
   )
-  assert.ok(manifest.policies.every((p) => p.version >= 1 && p.status === 'active'))
+  assert.ok(
+    manifest.policies.every((p) => p.version >= 1 && ['active', 'draft'].includes(p.status))
+  )
 })
 
-test('manifest versions match policy frontmatter', () => {
+test('manifest versions and statuses match policy frontmatter', () => {
   for (const policy of loadManifest().policies) {
     const text = readFileSync(join(DIR, policy.path), 'utf8')
     assert.match(
@@ -23,6 +25,7 @@ test('manifest versions match policy frontmatter', () => {
       new RegExp(`^version: ${policy.version}$`, 'm'),
       `${policy.id} version drift`
     )
+    assert.match(text, new RegExp(`^status: ${policy.status}$`, 'm'), `${policy.id} status drift`)
   }
 })
 
@@ -58,13 +61,13 @@ test('invalid manifests are rejected', () => {
 test('setPolicy and setChannel edit the manifest in place', () => {
   const manifest = loadManifest()
   setPolicy(manifest, {
-    id: 'security',
-    title: 'Security policy',
+    id: 'example-policy',
+    title: 'Example policy',
     path: 'hr.md',
     version: 1,
     status: 'active'
   })
-  assert.ok(manifest.policies.some((p) => p.id === 'security'))
+  assert.ok(manifest.policies.some((p) => p.id === 'example-policy'))
   setChannel(manifest, 'slack', false)
   assert.equal(manifest.channels.slack, false)
   assert.deepEqual(validateManifest(manifest), [])
