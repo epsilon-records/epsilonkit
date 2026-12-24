@@ -2,6 +2,7 @@
 
 import { existsSync, readdirSync } from 'node:fs'
 import path from 'node:path'
+import { EXE_NAME, PRODUCT_NAME, UNINSTALLER_NAME } from './product-names.mjs'
 
 const VALID_PROFILES = new Set(['cold-restore', 'survival'])
 
@@ -53,7 +54,7 @@ Options:
                            (--updated /S) instead of as a manual /S install
   --daemon-fallback        Launch the app with a LOCALAPPDATA too deep for the
                            relocated daemon host, so the terminal daemon runs
-                           from the install folder's Orca.exe
+                           from the install folder's EpsilonKit.exe
   -h, --help               Show this help
 `
 
@@ -84,11 +85,11 @@ export function parseArgs(argv) {
   return { ...opts, errors }
 }
 
-/** Default per-user oneClick install location: %LOCALAPPDATA%\Programs\Orca. */
+/** Default per-user oneClick install location: %LOCALAPPDATA%\Programs\EpsilonKit. */
 function defaultInstallDir() {
   const localAppData =
     process.env.LOCALAPPDATA ?? path.join(process.env.USERPROFILE ?? '', 'AppData', 'Local')
-  return path.join(localAppData, 'Programs', 'Orca')
+  return path.join(localAppData, 'Programs', PRODUCT_NAME)
 }
 
 /** True if `child` is equal to, inside, or an ancestor of `parent` (case-insensitive). */
@@ -109,7 +110,7 @@ function pathsOverlap(a, b) {
 
 /** A prior harness install directory carries both the app exe and its uninstaller. */
 function looksLikeHarnessInstall(dir) {
-  return existsSync(path.join(dir, 'Orca.exe')) && existsSync(path.join(dir, 'Uninstall Orca.exe'))
+  return existsSync(path.join(dir, EXE_NAME)) && existsSync(path.join(dir, UNINSTALLER_NAME))
 }
 
 // Isolated /D must be last/unquoted, spaces-free, disjoint from the real install and not an unrelated nonempty directory.
@@ -147,7 +148,7 @@ export function validateInstallDir(installDir) {
     if (entries.length > 0 && !looksLikeHarnessInstall(installDir)) {
       errors.push(
         `--install-dir "${installDir}" is a non-empty directory that does not look like a ` +
-          `prior harness install (no Orca.exe + "Uninstall Orca.exe"). Refusing to overwrite ` +
+          `prior harness install (no ${EXE_NAME} + "${UNINSTALLER_NAME}"). Refusing to overwrite ` +
           `unrelated files. Point at an empty or non-existent directory.`
       )
     }
