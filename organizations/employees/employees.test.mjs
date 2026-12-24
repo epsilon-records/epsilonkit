@@ -67,6 +67,8 @@ test('names, email domain and status are validated', () => {
   assert.throws(() => updateEmployee(data, hired.id, { email: 'grace@example.com' }))
   assert.throws(() => updateEmployee(data, hired.id, { status: 'fired' }))
   assert.throws(() => updateEmployee(data, hired.id, { firstName: '123' }))
+  assert.equal(updateEmployee(data, hired.id, { firstName: 'P=NP' }).firstName, 'P=NP')
+  assert.throws(() => updateEmployee(data, hired.id, { firstName: '=NP' }))
   updateEmployee(data, hired.id, { middleName: 'Brewster', status: 'active' })
   assert.equal(showEmployee(data, hired.id).middleName, 'Brewster')
   assert.equal(showEmployee(data, 'grace@madebyepsilon.com').id, hired.id)
