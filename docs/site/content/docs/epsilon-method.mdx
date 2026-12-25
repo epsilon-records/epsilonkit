@@ -1,0 +1,49 @@
+---
+title: The Epsilon Method
+description: How Epsilon builds software with AI agents — a frozen, testable spec, a test-first one-shot build, then agile iteration against a living spec — and how it differs from spec-driven development.
+---
+
+AI coding agents are fast at building and terrible at guessing. Most teams using them have
+discovered the same failure in a new costume: the agent confidently builds the wrong thing,
+each fix drifts further from the intent, and the "spec" becomes a transcript of last week's
+chat history. The industry calls this spec drift. We think it's a process problem with a
+process answer.
+
+## The Epsilon Method
+
+The Epsilon Method is how we build at Epsilon. Three phases:
+
+1. **Spec.** Write one complete, testable specification and freeze it as the contract — every
+   behavior, interface, edge case, and non-goal, with acceptance criteria you can derive
+   tests from mechanically.
+2. **One-shot.** Agents build the entire implementation from that spec, test-first: the tests
+   come before the code, 100% of new code is coverage-gated in CI, and mutation testing
+   proves the tests actually test. No hand-coding around the gaps.
+3. **Iterate.** Then agile: small, fast changes on a sprint cadence — with the rule that the
+   spec moves with every behavior change. The contract stays alive or the change doesn't
+   merge.
+
+## How this differs from "spec-driven development"
+
+"Spec-driven development" (and "spec-driven AI coding") is the current name for writing a
+spec before letting agents generate code from it. We agree with the premise and share the
+vocabulary — but in practice the term describes a tool behavior, not a method, and it leaves
+out the parts that make the difference:
+
+- **Freeze vs. scratchpad.** Most spec-driven tools treat the spec as a living document that
+  edits itself mid-build. We freeze the contract during the one-shot precisely to kill spec
+  drift — the failure where the target moves while the agents are sprinting toward it.
+- **One-shot vs. stepwise generation.** Spec-driven tools usually generate feature by
+  feature, letting coherence emerge. We build the whole described system at once from the
+  complete spec, because an agent with the full contract produces a more consistent system
+  than one working from N slices.
+- **Waterfall-grade upfront, agile-grade after.** Spec-driven development borrows upfront
+  design without saying why it was forbidden for thirty years. We say it: implementation cost
+  collapsed, so the old waterfall-vs-agile tradeoff no longer describes the territory. Spec
+  like waterfall, build like it's free, iterate like agile.
+- **The spec survives the launch.** In most tooling the spec rots once code exists. Ours is
+  versioned, diffed in every PR, consumed by agents as their ground truth, and enforced by
+  tests written first — metrics (spec drift, cycle time, rework) tell us when it's rotting.
+
+Spec-driven AI coding is a capability. The Epsilon Method is the discipline that makes it
+ship.

@@ -113,6 +113,8 @@ docs/**
 !docs/mobile-terminal-shortcut-bar.md
 !docs/connectors/
 !docs/connectors/**
+!docs/epsilon-method.md
+!docs/epsilon-patterns.md
 
 .stably/*
 !.stably/docs/
