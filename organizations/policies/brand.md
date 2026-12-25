@@ -12,7 +12,7 @@ supersedes: null
 
 Epsilon looks like well-made hardware: flat colour, black lines, hard shadows, and one lit panel. Every Epsilon site and app uses this kit, with the exceptions under [Scope](#scope).
 
-Nate made the main choices (logo, neon, accents, Figma) on 24 December 2026. Figma is the only source of truth for design. That replaces `knowledge` shared decision 0058, which kept design in code only.
+Nate made the main choices (logo, neon, accents, Penpot) on 24 December 2026. Penpot is the only source of truth for design. That replaces `knowledge` shared decision 0058, which kept design in code only.
 
 ## Scope
 
@@ -22,24 +22,24 @@ Nate decided this on 25 December 2026.
 - Offsuit uses the kit for its site, menus and pages. Only the game table may keep its own card-room look.
 - The P = NP site and the Epsilon Chess book keep their own design. The kit does not apply to them.
 
-## Figma comes first
+## Penpot comes first
 
-Brand values are edited only in Figma. `tokens.json` is exported from Figma and is never edited by hand. `build.mjs` generates `tokens.css` from it.
+Brand values are edited only in Penpot. `tokens.json` is exported from Penpot and is never edited by hand. `build.mjs` generates `tokens.css` from it.
 
-**This starts once the round trip works:** load `tokens.json` into Figma, export it, convert it, and get an identical `tokens.css`. Until then, a value changes by pull request to `tokens.json`.
+**This starts once the round trip works:** load `tokens.json` into Penpot, export it, convert it, and get an identical `tokens.css`. Until then, a value changes by pull request to `tokens.json`.
 
-1. **Change it in Figma.** The Epsilon brand file holds every value as a variable, plus the components and screens.
-2. **Export it.** The keeper exports the variables from Figma, and a converter writes `tokens.json`. The converter fails on a missing, extra or renamed token and on invalid CSS.
+1. **Change it in Penpot.** The Epsilon brand file holds every value as a variable, plus the components and screens.
+2. **Export it.** The keeper exports the variables from Penpot, and a converter writes `tokens.json`. The converter fails on a missing, extra or renamed token and on invalid CSS.
 3. **Build and check.** `build.mjs` generates `tokens.css`. Its check fails on a stale file, a colour pair under 4.5:1, or two product accents that look alike.
-4. **Review it.** The change goes through a pull request that links the Figma file. If a check fails, fix the value in Figma and export again.
+4. **Review it.** The change goes through a pull request that links the Penpot file. If a check fails, fix the value in Penpot and export again.
 5. **Ship it.** Sites and apps take the new version of the tokens.
 
 - `tokens.json`, `build.mjs` and `tokens.css` live in `organizations/brand/`, next to these policies.
 - Every site and app commits the generated `tokens.css` with `tokens.lock.json`, which records its version, source commit and SHA-256. CI runs `check-tokens.mjs` and fails if they don't match. Nobody edits the copy or copies single values by hand.
-- A CSS formula, such as a colour mix, is stored in Figma as text. If designers need the colour, it also has a colour variable, and the converter fails if the two differ.
+- A CSS formula, such as a colour mix, is stored in Penpot as text. If designers need the colour, it also has a colour variable, and the converter fails if the two differ.
 - A colour, type size, radius, border, shadow or duration written directly in a product's CSS is a bug.
 - Each product sets `data-product`. That changes its accent, and the ink on it if needed. Nothing else changes.
-- If Figma and a live site differ, Figma is right and the site is fixed.
+- If Penpot and a live site differ, Penpot is right and the site is fixed.
 
 ## Palette
 
@@ -131,11 +131,11 @@ Neobrutalism is the building. Cyberpunk is one lit sign on it.
 - Use gradients, blurred shadows, glass effects or thin grey rules.
 - Raise every box on a page.
 - Rely on colour alone to carry meaning.
-- Add a new colour, font or shadow in one product. Propose it in Figma first.
+- Add a new colour, font or shadow in one product. Propose it in Penpot first.
 - Put jokes or decoration where people pay, sign or lose data.
 
 ## Who keeps it
 
-- Nate approves changes to the look. A change starts in Figma, then reaches `tokens.json` through a reviewed pull request, with a new version.
-- The Design System Keeper (EPSILON-819, not yet hired) owns the Figma file and the export, and checks on a schedule that Figma, `tokens.json` and the live sites match.
-- How components look is set in Figma. How they behave is described in the design canon: `shared/design/components.md` in the `knowledge` repository.
+- Nate approves changes to the look. A change starts in Penpot, then reaches `tokens.json` through a reviewed pull request, with a new version.
+- The Design System Keeper (EPSILON-819, not yet hired) owns the Penpot file and the export, and checks on a schedule that Penpot, `tokens.json` and the live sites match.
+- How components look is set in Penpot. How they behave is described in the design canon: `shared/design/components.md` in the `knowledge` repository.
