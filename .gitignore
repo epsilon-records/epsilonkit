@@ -113,6 +113,16 @@ docs/**
 !docs/connectors/
 !docs/connectors/**
 
+# The Epsilon book (docs/book/README.md): sources are durable docs; render/export output stays ignored.
+!docs/book/
+!docs/book/src/
+!docs/book/src/**
+!docs/book/book.toml
+!docs/book/mermaid-init.js
+!docs/book/export.mjs
+!docs/book/README.md
+!docs/book/CHANGELOG.md
+
 .stably/*
 !.stably/docs/
 .playwright-cli
@@ -165,3 +175,7 @@ ci-shards/
 /.build/windows-native-benchmark/
 
 .local/static-analysis-research/
+
+# The Epsilon book: mdBook render output and export artifacts are built, not committed (docs/book/README.md).
+docs/book/book/
+docs/book/dist/
