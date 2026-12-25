@@ -1,0 +1,14 @@
+---
+title: Gateway API
+description: OpenAPI reference for the EpsilonKit gateway HTTP API, covering request routing and session fan-out endpoints.
+---
+
+# Gateway API
+
+import { OpenApiSection } from '@/components/docs/OpenApiSection'
+
+The gateway sits between EpsilonKit clients and the agent runtime, routing
+requests and fanning sessions out to workers. This page renders
+`docs/openapi/gateway.yaml` when it exists.
+
+<OpenApiSection apiId="gateway" />

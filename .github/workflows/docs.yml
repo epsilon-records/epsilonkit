@@ -207,6 +207,12 @@ jobs:
       - name: Check docs SEO and internal links
         run: pnpm check:seo
 
+      - name: Check OpenAPI specs
+        run: pnpm check:openapi
+
+      - name: Check brand kit tokens
+        run: pnpm check:brand
+
       - name: Lint site
         run: pnpm lint
 

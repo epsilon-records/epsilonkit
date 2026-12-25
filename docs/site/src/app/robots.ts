@@ -1,9 +1,9 @@
 import type { MetadataRoute } from 'next'
 
 /**
- * Prevent crawlers from indexing the standalone docs Vercel origin directly.
- * https://orca.dev/robots.txt is served by the marketing zone and continues to
- * allow full indexing of https://orca.dev/docs/*.
+ * Prevent crawlers from indexing the standalone docs deployment origin directly.
+ * https://epsilonkit.co/robots.txt is served by the marketing zone and governs
+ * indexing of the canonical https://docs.epsilonkit.co/* pages.
  */
 export default function robots(): MetadataRoute.Robots {
   return {

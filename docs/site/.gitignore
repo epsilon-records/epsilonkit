@@ -7,3 +7,6 @@ next-env.d.ts
 *.tsbuildinfo
 .env
 .env.*
+
+# Synced from repo-root docs/openapi/ by scripts/sync-openapi.mjs
+content/openapi/
