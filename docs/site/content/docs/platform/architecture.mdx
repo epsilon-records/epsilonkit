@@ -1,0 +1,524 @@
+---
+title: 'The Epsilon stack: architecture & repo separation'
+description: 'How Epsilon Kernel, EpsilonOS, the Epsilon CEO control plane, and the EpsilonKit / Pi harness layer together, and which repositories hold each piece.'
+---
+
+**Status:** architecture proposal, revision 1 (one-shot design, EPSILON-828 / EPSILON-873)
+**Owner:** Nate Houk — asked by Nate via Pepper Quill
+**Repository:** `epsilon-records/epsilon-os`
+**Companion document:** [design.md](/docs/platform/epsilon-os) — the EpsilonOS host layer in detail
+
+---
+
+## 1. Purpose
+
+This document describes the whole Epsilon stack as a layered system — from
+bare metal to model providers — and proposes the repository separation that
+lets five independently-evolving pieces coexist without merge friction. It
+answers three questions the migration off the upstream product (EPSILON-873) forces us to
+settle in the open:
+
+1. What is each layer responsible for, and what is its boundary?
+2. How do we keep forked upstreams (the engine lineage and Pi) from contaminating the
+   products built on top of them?
+3. Which repositories should exist, what goes in each, and why does isolation
+   matter?
+
+## 2. The stack
+
+<Mermaid
+  chart={`
+flowchart TB
+  subgraph L5["Models"]
+    M1[(hosted LLM APIs)] --- M2[(local/fallback models)]
+  end
+  subgraph L4["Agent harness — EpsilonKit / Pi"]
+    PI["pi engine: tools, sessions, skills,<br/>extensions, themes"]
+  end
+  subgraph L3["Control plane — Epsilon CEO"]
+    ITEMS[Items / task DAGs] --- CHAT[Chats] --- AUTO[Automations] --- APPR[Approvals inbox] --- CONN["Connectors: GitHub, Linear, Slack, Google"] --- MEM[Memory]
+  end
+  subgraph L2["Host runtime — EpsilonOS"]
+    SCHED[Scheduler + budgets] --- SAND[Sandboxes / isolation tiers] --- BUS[Session bus] --- DAEMON[epsilond + multi-tenant servers]
+  end
+  subgraph L1["Metal — Epsilon Kernel"]
+    MK[("epsilon-kernel microkernel:<br/>now QEMU + control plane, later bare metal")] --- LIN[(Linux hosts meanwhile)]
+  end
+
+DOOR["Epsilon Code — developer CLI/TUI<br/>(the human door into the harness)"]
+
+DOOR -->|sessions, review, messages| PI
+L5 -->|completions via gateway| PI
+L3 <-->|dispatch / worker_done / approvals| L2
+L2 <--> PI
+L1 <--> L2
+L3 -.->|Organization as Code, telemetry| L2
+`}
+/>
+
+### 2.1 Epsilon Kernel (metal) — `epsilon-kernel`
+
+A small 64-bit PC microkernel in Rust (currently a QEMU-resident learning
+system). Per **EPSILON-828** its charter is twofold: near-term, it _powers the
+control plane_ — the bootstrap server, the infra GitHub app, Salt-managed
+networking, and a one-command node install (EPSILON-823); long-term, it
+becomes the bare-metal OS that turns a node into a member of the Epsilon
+network — "the CoreOS dream." Until it matures, EpsilonOS runs on Linux; the
+kernel boundary is hidden behind the Kernel Abstraction Layer (design.md §6)
+so that the swap is a backend change, not a rewrite.
+
+### 2.2 EpsilonOS (host) — `epsilon-os`
+
+The host and runtime layer: scheduler, resource and _budget_ limits,
+per-agent sandboxes, the `epsilond` daemon, multi-tenant servers, and the
+durable session bus. It is deliberately **not** a kernel and **not** the
+orchestrator: it executes agent work on one machine under contracts set from
+above, and exposes placement-relevant capacity and telemetry upward. Full
+design: [design.md](/docs/platform/epsilon-os).
+
+### 2.3 Epsilon CEO (orchestrator / control plane) — product monorepo
+
+The company's operating system in the product sense: items and task DAGs,
+chats, automations, connectors (GitHub, Linear, Slack, Google), memory, usage
+and cost tracking, and the approvals inbox that keeps humans in the loop. Epsilon
+CEO decides _what_ runs and _where_ (which host, which tenant, which budget);
+EpsilonOS decides _how_ it runs. **EPSILON-873** retires the upstream product and moves the
+company onto Epsilon CEO end-to-end — headless server install, one-bot-at-a-time
+migration, shared services moved, then a dogfood week that feeds the
+self-improving (RSI) loop. The open naming question recorded there — whether
+"Epsilon CEO" is the product with [epsilon.codes](https://epsilon.codes) as
+the engine, or epsilon.codes is the product — is a branding decision; this
+architecture assumes the stable form: **Epsilon CEO = product/control plane,
+epsilon.codes (Epsilon Code) = the developer door**, and both ship from one
+product monorepo (§4) so the answer can flip without moving code.
+
+### 2.4 EpsilonKit / Pi (the agent harness) — `epsilonkit`
+
+The engine that actually runs agent sessions: tools, permission modes, skills,
+extensions, themable TUI, session JSONL, subagents, and the
+coordinator/worker protocol (`ask`, `note`, `escalation`, `worker_done`).
+EpsilonKit (the desktop workspace and CLI, built on the upstream engine lineage) and `pi` (the
+harness core, upstream `earendil-works/pi`) share one engine package; **both**
+upstreams are tracked with the same dedicated-branch strategy (§3), and the
+plugin platform built on these extension points is specified in §5. EpsilonOS
+treats any harness that satisfies the sandbox contract (design.md §5.1) as
+interchangeable; the reference harness is ours.
+
+### 2.5 Models
+
+Hosted LLM APIs plus fallback chains, reached only through the **model
+gateway** so that budgets, spend attribution, and provider failover are
+enforced in one place. Agents never hold provider credentials; the gateway
+holds the ledger that the EpsilonOS scheduler reserves against.
+
+### 2.6 Epsilon Code (the door)
+
+A developer CLI/TUI (`epsilon.codes`) — the human-facing door into the same
+harness and control plane the bots use: start a session in a repo, review
+agent diffs, answer an agent's `ask`, approve an escalation from the inbox,
+watch the fleet. It speaks the _identical_ dispatch/mail protocols as Epsilon
+CEO's automations, so a human and an automation are two clients of one
+system. This is what "dogfooding" means concretely: every gap a developer
+hits through the door becomes a ticket against the stack that served it.
+
+## 3. Upstream strategy: the engine lineage and Pi
+
+**The engine lineage we forked and Pi are the two upstreams we integrate,
+the first by fork, the second by dependency.** `epsilon-records/epsilonkit`
+forks the upstream MIT-licensed engine project (© 2026 Lovecast Inc.; our
+original contributions under MITNC-1.0), and the harness core tracks `earendil-works/pi` (the
+`pi-coding-agent`, `pi-tui`, `pi-ai`, … packages). Forks rot when product code
+grows on top of upstream code: every merge becomes a conflict, and every
+conflict tempts a rewrite. We therefore isolate **both** forks by
+construction, with one shared mechanism:
+
+1. **One package owns all upstream-derived code: the `engine` package.** No
+   product code lives inside `engine`; no engine code lives outside it.
+   `engine/` carries a `UPSTREAM.md` manifest listing each upstream (the engine lineage, Pi), its remote, the last-synced commit per upstream, and the applied
+   patch series — and a CI rule fails any PR touching `engine/**` unless it
+   originates from a sync bot or carries the upstream-sync label.
+2. **A dedicated `upstream` branch tracks the fork lineage.** The branch is
+   kept mechanically equal to the upstreams' main branches plus our minimal,
+   rebased patch queue. Product development happens on `main`, where
+   `engine/` is treated as a sealed dependency that developers do not
+   hand-edit.
+3. **A weekly scripted sync opens PRs that touch only that package.** A
+   scheduled job: fetch upstreams → update `upstream` (rebase each patch
+   queue; Pi first, it is smaller) → diff the resulting `engine/` tree →
+   open a PR on the product repo whose file list is _exclusively_
+   `engine/**` plus the lockfile. A path filter in CI closes any such PR
+   that includes other paths. One script runs both syncs from per-upstream
+   config; a future third upstream is a config entry, not a new strategy.
+4. **CI and review gate adoption.** The sync PR must pass the full build/test
+   suite against product code before a human approves; breakages are fixed by
+   product-side adapters or by extending our patch queue — never by editing
+   upstream files in product branches. Queue commits stay individually small,
+   documented, and annotated so the queue remains human-readable forever.
+
+Consequence: product code never conflicts with upstream, because product
+developers never edit upstream files, and upstream changes from either family
+arrive as isolated, reviewable, revertible events.
+
+<Mermaid
+  chart={`
+flowchart LR
+  subgraph UP["Upstreams (never hand-edited)"]
+    OU[stablyai/orca main]
+    PU[earendil-works/pi main]
+  end
+  subgraph EK["epsilon-records/epsilonkit"]
+    UB["upstream branch<br/>= engine + pi at pinned commits<br/>+ patch queues, engine package only"]
+    MN[main branch<br/>product code + sealed engine/]
+    SYNC[weekly sync bot<br/>per-upstream config]
+    PRQ["sync PRs:<br/>paths = engine/** only"]
+  end
+  OU -->|fetch| SYNC
+  PU -->|fetch| SYNC
+  SYNC -->|rebase patch queues| UB
+  UB -->|"diff engine/ tree"| PRQ
+  PRQ -->|CI + review| MN
+  MN -.->|never edits engine files outside sync PRs| UB
+`}
+/>
+
+## 4. Repository separation
+
+Five repos, each with one reason to change:
+
+<Mermaid
+  chart={`
+flowchart TB
+  SPEC[("epsilon-spec<br/>docs/specs: protocols, RFCs, ADRs,<br/>organization-as-code schemas")]
+  KIT[("epsilonkit<br/>engine/harness — the ONLY<br/>upstream-tracking repo,<br/>tracks the upstream engine + Pi")]
+  PROD[("epsilon — product monorepo<br/>Epsilon Code + Epsilon CEO<br/>no upstream code")]
+  OS[("epsilon-os<br/>host runtime: epsilond, KAL,<br/>scheduler, sandboxes, bus")]
+  KER[("epsilon-kernel<br/>microkernel, metal")]
+
+SPEC -.->|defines contracts consumed by all| KIT & PROD & OS & KER
+PROD -->|depends on engine as a versioned package| KIT
+PROD -->|drives hosts via dispatch API| OS
+OS -->|kal-epsilon backend, when mature| KER
+KIT -->|harness runs inside| OS
+`}
+/>
+
+| Repo                         | Contains                                                                                                                                                                                                    | Never contains                                            | Upstream                                                |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------- |
+| `epsilonkit`                 | the `engine` package (upstream-derived harness: engine/`pi` tools, sessions, TUI, plus `earendil-works/pi` packages), EpsilonKit app shell, plugin SDK, harness docs                                        | Epsilon CEO product logic, EpsilonOS daemons, credentials | **yes — the upstream engine _and_ Pi, isolated per §3** |
+| `epsilon` (product monorepo) | Epsilon Code CLI/TUI, Epsilon CEO control plane (items, chats, automations, approvals, connectors, memory), product web/static, billing-adjacent product services                                           | any forked/upstream code; kernel/OS internals             | no                                                      |
+| `epsilon-os`                 | `epsilond` (Rust), KAL (linux + epsilon backends), scheduler, sandbox tiers, session bus, gitsrv/egress/gateway supervisors, this design                                                                    | agent-harness internals, product UI                       | no                                                      |
+| `epsilon-kernel`             | microkernel, boot/loaders, drivers-as-servers, node image build (EPSILON-823/828)                                                                                                                           | EpsilonOS policy layers, product code                     | no (reference OSes cited, not forked)                   |
+| `epsilon-spec`               | cross-repo contracts: dispatch/mail envelope schemas, KAL interface + conformance suite, harness sandbox contract, plugin manifest + marketplace index schemas, Organization-as-Code schemas, RFCs and ADRs | implementations                                           | no                                                      |
+
+### 4.1 The rule for what goes where
+
+> **Engine code lives only in `epsilonkit`. Anything a human or automation
+> ships as product lives in the product monorepo. Anything that owns a
+> machine's agent capacity lives in `epsilon-os`. Anything that owns metal
+> lives in `epsilon-kernel`. Anything two or more of these must _agree on_
+> is specified in `epsilon-spec` first, then implemented.**
+
+Decision procedure for a new component `X`:
+
+1. Does `X` contain upstream-derived source (the engine lineage or Pi)? → `epsilonkit`,
+   inside `engine/` boundaries (or it is a port to product code with upstream
+   attribution).
+2. Does `X` change what customers/users see or decide? → product monorepo.
+3. Does `X` run on a host and manage sandboxes, budgets, or mail? →
+   `epsilon-os`.
+4. Does `X` boot hardware or provide kernel services? → `epsilon-kernel`.
+5. Does `X` define how two of the above talk? → `epsilon-spec` (schema +
+   conformance tests), stubs land with each implementation.
+6. Ties break toward the _more isolated_ repo: a dependency may point
+   downward (spec ← everyone; kernel ← os; engine ← product) but never
+   sideways; cycles are a design bug — split the contract into `epsilon-spec`.
+
+### 4.2 Why isolation matters
+
+- **Merge hygiene.** The weekly upstream engine and Pi syncs stay _mechanical_ diffs
+  confined to `engine/`. Product velocity never pauses for upstream rebases,
+  and upstream never sees our product internals — the patch queue to rebase
+  stays small enough to keep human-readable forever.
+- **License and IP boundaries.** Upstream MIT, our fork MITNC-1.0, private
+  product code, and (planned) open EpsilonOS/kernel licensing live in
+  different repos with different license files, CI license audits, and — per
+  `epsilon-organization` precedent — different secret handling (pay records
+  and credentials never enter public or forked repos). Isolation makes the
+  audit trivial: check the repo, check the `engine/` manifest.
+- **Security blast radius.** `epsilonkit` consumes upstream code on a weekly
+  cadence — the supply-chain-riskiest repo in the org. Keeping it a pure
+  _engine dependency_ means a compromised upstream change lands in a sandboxed
+  harness, not in the control plane that holds connectors, vaults, and
+  approvals. `epsilon` (product) and `epsilon-os` contain zero upstream
+  source and can carry stricter review rules.
+- **Independent release cadence.** The engine tracks its upstreams weekly; the
+  product ships daily; EpsilonOS ships per phase (design.md §8); the kernel
+  ships when a book chapter lands. One repo per cadence keeps tags and
+  rollbacks meaningful.
+- **Agent-ownership (RSI).** EPSILON-873's self-improving loop needs agents to
+  own repos with scoped write access. Small, single-responsibility repos let us
+  grant per-repo permissions (a kernel-fix bot need not write to the billing
+  service), keep CI fast enough for an agent to close the loop, and make
+  `worker_done` evidence (PR link + tests) meaningful.
+- **Clarity of contracts.** Cross-repo interfaces exist only as schemas in
+  `epsilon-spec` with conformance suites — agreements, not accidental imports.
+
+### 4.3 Migration and gaps
+
+The separation above needs **two new GitHub repositories**:
+
+1. `epsilon-records/epsilon` — the product monorepo (name and
+   epsilon.codes branding question per EPSILON-873 §0 is owner's to settle;
+   the repo architecture is indifferent to it). Created empty with CODEOWNERS
+   for `code/` vs `ceo/` subtrees.
+2. `epsilon-records/epsilon-spec` — the docs/specs repo. Created by seeding
+   it with the draft envelope schemas (dispatch, mail, KAL, harness contract)
+   currently drafted in `design.md` §§4–6, after which EpsilonOS docs cite it.
+
+No other new repos are required: `epsilon-os`, `epsilon-kernel`,
+`epsilonkit`, and `epsilon-ceo` (as the existing product-site repo, which
+freezes or folds into the monorepo once `epsilon` exists) already cover the
+rest. The plugin marketplace index (§5) starts as a subtree of the product
+monorepo; a dedicated `epsilon-plugins` index repo is a _later_ split if
+listing volume or third-party publishers warrant it, not a prerequisite.
+Existing services (`epsilon-engineering`, `epsilon-billing`, …) remain
+as-is; the rule (§4.1) applies prospectively to their next moves.
+
+## 5. Extensibility: plugin architecture and marketplace
+
+EpsilonKit/Pi is an extensible harness, and the ecosystem strategy is: **make
+plugins the only way non-core behavior enters the harness, and make the
+sandbox contract the only way plugins reach the machine.** That keeps the
+fork small (§3) — most needs are met by plugins against stable extension
+points, not patches to upstream — and keeps enforcement in one place
+(design.md §5.4).
+
+### 5.1 Extension points
+
+One first-class mechanism, four families of registration against it:
+
+| Family              | Registers                                                                        | Examples                                                    |
+| ------------------- | -------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| **Tools**           | invokable functions with JSON-schema parameters, permission class, and cost hint | new file/image/DB tools; engine-style `orchestration` tools |
+| **Prompt-layer**    | skills, slash-commands/templates, system-prompt fragments, subagent definitions  | `orca-cli`, review checklists                               |
+| **Lifecycle hooks** | event subscriptions (session start, tool-use, message, stop) with typed payloads | auto-format, guardrails, telemetry                          |
+| **Surface/runtime** | model providers, TUI/UI themes and panels, MCP bridges, keybindings              | new providers; `epsilon` brand theme                        |
+
+Rule: an extension point earns its place only if two consumers exist or a
+public API is promised; otherwise it stays a plugin composing existing
+points (DRY at the architecture level — see §5.6).
+
+### 5.2 The plugin manifest
+
+Every plugin ships `plugin.json` (schema owned by `epsilon-spec`):
+
+```jsonc
+{
+  "id": "codes.epsilon.plugins/approval-tagger",
+  "version": "1.4.2", // semver
+  "engines": { "pi": ">=1.10 <2" }, // compatible engine range
+  "entry": "dist/index.js", // or "skills/" for prompt-only
+  "extensions": {
+    // what it registers
+    "tools": [{ "name": "tag", "permission": "write" }],
+    "hooks": ["message:new", "session:stop"],
+    "skills": ["skills/review/SKILL.md"]
+  },
+  "capabilities": {
+    // requested reach (§5.3)
+    "fs": { "read": ["workspace/**"], "write": ["workspace/.approvals/**"] },
+    "exec": false,
+    "net": ["linear.app", "api.github.com"],
+    "bus": { "topics": ["item:*"] },
+    "secrets": ["scope:linear-readonly"]
+  },
+  "signature": { "key": "epsilon-marketplace-2026", "alg": "ed25519" },
+  "provenance": { "repo": "epsilon-records/…", "commit": "…" }
+}
+```
+
+### 5.3 Capability model
+
+Capabilities are **requested, granted, and intersected** — never assumed:
+
+- A plugin's declared `capabilities` are intersected with (a) the user/tenant
+  grants for that plugin, and (b) the sandbox policy of the dispatch it runs
+  in. The intersection is the plugin's effective reach; a request outside it
+  fails closed with a typed error the agent can `ask` about.
+- Grants flow through the same brokers as everything else: `fs` paths are
+  Landlock/mount scopes; `net` domains are egress-broker allow-list entries;
+  `secrets` are short-lived broker-minted tokens; `bus` topics are tenant-
+  partitioned mailbox names. EpsilonOS therefore _attests_ a session's
+  installed plugin set and capability fingerprint (design.md §5.4) — the
+  host audit record answers "what could run, with what reach?" without
+  reading plugin code.
+
+### 5.4 Sandboxing plugins
+
+Three placement tiers, chosen by signature + capability width:
+
+1. **In-process** (signed, capabilities ⊆ \{fs:workspace, prompt-layer}):
+   zero-IPC latency; harness permission prompts gate `exec`-class tools.
+2. **Child process** (unsigned or wider caps): runs inside the same sandbox
+   with capabilities stripped to the granted set; RPC over the harness bus.
+3. **Sidecar** (needs host reach beyond the sandbox, e.g. a provider plugin
+   with its own keyring): a separate, separately-capped helper process
+   managed by EpsilonOS as part of the dispatch — still broker-only egress,
+   still journaled.
+
+Plugins never gain privilege by being installed; they gain only what the
+intersection allows, wherever they run.
+
+### 5.5 Versioning, compatibility, discovery and install
+
+- **Semver + engine ranges.** Breaking extension-point changes follow the
+  API stability tiers in `epsilon-spec` (stable / preview / internal) with an
+  N-1 deprecation window; the engine emits warnings at registration time.
+- **Compatibility CI.** The marketplace runs each listed plugin's test-kit
+  against every supported `pi` version nightly; a failing matrix marks the
+  plugin _quarantined_ (installable with a warning) then _delisted_. This is
+  also the harness's own regression suite from upstream syncs (§3).
+- **Marketplace index.** A signed, append-only JSON index (schema in
+  `epsilon-spec`) listing plugins, versions, capability summaries, and
+  signatures. Phase 1 lives as a subtree of the product monorepo; publishers
+  submit PRs (human or agent), CI verifies signature, provenance, capability
+  rationale, and the compat matrix, and a review gate controls listing.
+- **Install.** `epsilon plugin search|install|pin|remove` (Epsilon Code) and
+  the EpsilonKit UI browse flow hit the same index; installs are per-profile
+  and per-tenant, pinned by lockfile (exact version + signature), mirrored
+  through the egress allow-list so sandboxes install offline from the broker.
+- **Updates are policy events.** A new version requesting _widened_
+  capabilities surfaces in the Epsilon CEO approvals inbox before it can run
+  in a dispatch; capability-shrinking updates flow silently.
+
+### 5.6 How it stays DRY
+
+- **One registration API, four families.** Everything is a call against the
+  same extension registry; docs, examples, and the plugin SDK derive from one
+  schema in `epsilon-spec`.
+- **Core features eat the dog food.** Skills, subagents, orchestration tools,
+  and the MCP bridge ship as first-party plugins against the public API — if
+  core needs an unpublished hook, that is a bug to fix by promoting the hook,
+  not by special-casing core.
+- **SDK from the engine package.** The TypeScript plugin SDK is published
+  from `engine/` during sync runs, so plugin authors and core share exactly
+  one type system, one version clock, zero copies.
+- **Marketplace ≠ second runtime.** The index stores metadata and pointers;
+  installation resolves through the same package machinery the harness
+  already uses. No parallel distribution channel.
+
+## 6. Engineering standards
+
+Owner directive (25 Dec), applied stack-wide:
+
+### 6.1 Rust-first
+
+**Decision:** Rust everywhere it can be. Concretely: all of `epsilon-kernel`
+(already Rust), all of EpsilonOS (`epsilond`, KAL, session bus, policy
+engine, brokers — design.md §3.3), the marketplace index service, CLI/TUI
+_binaries_ that do real work (Epsilon Code's core is a Rust binary embedding
+the sealed engine over stdio/IPC), and all enforcement code without
+exception. **The named places it cannot be, and why:** (a) the harness engine
+and plugin SDK — **TypeScript**, because it is upstream code under the fork
+strategy (§3) and a rewrite forfeits the plugin ecosystem and both patch
+queues; (b) EpsilonKit desktop UI — **TypeScript/Electron**, same reason, and
+no enforcement role; (c) low-risk product tooling (site builds like
+`epsilon-ceo/build.py`, data glue) — **Python**, existing tooling, never
+privileged; (d) infrastructure config — **Salt/YAML+Python DSL**, the
+EPSILON-828 chosen standard. The invariant: _whatever enforces isolation,
+budgets, identity, or attestation is Rust; exceptions live above the
+boundaries and reach them only via specified protocols._
+
+### 6.2 Design patterns and code quality
+
+- **SOTA idioms, boringly applied.** Explicit state machines at every
+  lifecycle (design.md §4.7 is normative); newtypes for every identifier
+  (`SessionId`, `DispatchId`, `TenantId`) — no stringly-typed seams;
+  `thiserror` at API boundaries, typed errors mirrored into the spec schemas;
+  ports-and-adapters wherever a spec contract exists (KAL, bus, gateway,
+  plugin registry); no boolean-parameter APIs where an enum or capability
+  type says it better; `Result` everywhere, no panics across FFI or daemon
+  boundaries.
+- **DRY with a rule of three.** Duplication is debt only after the third
+  occurrence; before that, clarity wins. Schemas, types, and protocol docs
+  are generated from one source (`epsilon-spec`) so they cannot drift.
+- **No code smells, by CI.** `clippy -D warnings` with pedantic sets and
+  `unsafe` prohibited outside audited `unsafe_policy.md`-listed modules;
+  `rustfmt`; `oxlint`/`oxfmt` and strict TS (`no any` without a justified
+  comment) on the engine/product side; `gitleaks`/secret-scan; dependency
+  review (supply-chain posture per §4.2). Lint suppressions require an
+  inline reason and an issue link; bare `#[allow]` fails review.
+- **Extensive doc comments.** Every public item carries rustdoc/TSDoc: what,
+  invariants, failure modes, and a link to the spec section it implements;
+  every crate/package README states its single reason to exist; every
+  protocol has a Mermaid diagram and a sequence description; module-level
+  docs explain _why_, functions explain _what_. The documentation bar is
+  part of review: an undocumented public API is an unfinished PR.
+- **Tests as executable specs.** Conformance suites (design.md §7.4) and the
+  escape suite run in CI on every PR to enforcement code; fuzz targets for
+  parsers; golden transcripts for harness behavior so upstream syncs (§3)
+  show behavior drift, not just compile drift.
+
+## 7. End-to-end flow: one ticket, one agent
+
+How a unit of work traverses the stack — the same path whether it starts from
+Epsilon Code, a Slack message, or a scheduled automation:
+
+<Mermaid
+  chart={`
+sequenceDiagram
+  actor H as Human (Epsilon Code / Slack)
+  participant CEO as Epsilon CEO
+  participant OS as epsilond (EpsilonOS host)
+  participant SB as sandbox + Pi harness
+  participant GW as model gateway
+  H->>CEO: item / ticket (EPSILON-xxx)
+  CEO->>CEO: plan task DAG, pick host (capacity+tenant policy)
+  CEO->>OS: dispatch(task, budget, tier)
+  OS->>SB: admit lease, spawn tier-C sandbox, inject session envelope
+  loop until done
+    SB->>GW: completion (reserve vs budget)
+    SB->>OS: bus note/phase/heartbeat
+    SB->>CEO: ask(question) → routed to approvals/chat inbox
+    H-->>CEO: reply / gate_decision
+  end
+  SB->>OS: worker_done(summary, outcome, files, PR link)
+  OS->>CEO: relay + usage record (cpu, tokens, $)
+  CEO->>H: review PR, merge via connector (GitHub)
+  OS->>OS: journal sealed, sandbox reclaimed
+`}
+/>
+
+Every arrow on that diagram is specified in `epsilon-spec`; the harness box
+comes from `epsilonkit`; the two daemon boxes from `epsilon-os` and the
+product monorepo; and the metal box underneath is Linux today and
+epsilon-kernel by design (EPSILON-828).
+
+## 8. Summary
+
+- **Layers:** kernel (metal/control plane) → OS (host runtime) → CEO
+  (orchestrator) → Kit/Pi (harness) → models, with Epsilon Code as the human
+  door into the harness at the same protocol level as the orchestrator.
+- **Upstreams:** the engine lineage and Pi, each confined to the one `engine` package on
+  one `upstream` branch, arriving only through CI- and review-gated weekly
+  sync PRs with small, documented patch queues.
+- **Extensibility:** plugins against one registry — tools, prompt-layer,
+  hooks, surfaces — with manifests whose capability claims are enforced as
+  sandbox policy and a signed marketplace index gated by compat CI.
+- **Standards:** Rust-first (exceptions named and confined), SOTA-but-boring
+  patterns, DRY with a rule of three, CI-enforced smell and doc discipline.
+- **Repos:** `epsilonkit` (isolated engine), `epsilon` (product monorepo),
+  `epsilon-os`, `epsilon-kernel`, `epsilon-spec` — one reason to change each,
+  downward-only dependencies, contracts externalized.
+- The isolation of fork, license, and security boundaries is what lets the
+  EPSILON-873 dogfood/RSI loop run at daily cadence without merge drag —
+  while EPSILON-828 quietly matures the ground beneath it.
+
+---
+
+_Design proposal; where it contradicts code, code wins. Discuss in
+`epsilon-os` issues with EPSILON-828 / EPSILON-873 referenced._
+
+---
+
+_Pulled from the platform repositories for publication here; the source document is [`os-architecture.md`](https://github.com/epsilon-records/epsilon-os/blob/main/docs/architecture.md)._

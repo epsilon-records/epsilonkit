@@ -1,0 +1,592 @@
+---
+title: Total observability of agent work
+description: 'Recording agent reasoning, communication, and decisions end to end: the event schema, trustworthy storage, session replay, and the privacy boundaries.'
+---
+
+**Status:** design proposal, revision 1 (EPSILON-891)
+**Owner:** Nate Houk — asked by Nate via Pepper Quill
+**Repository:** `epsilon-records/epsilon-os`
+**Companion documents:** [design.md](/docs/platform/epsilon-os) (host layer, session bus, journals),
+[architecture.md](/docs/platform/architecture) (stack, plugin model), [safety.md](/docs/platform/safety)
+(consent-adjacent controls, guardrail events, constitution enforcement)
+
+---
+
+## Abstract
+
+EpsilonOS agents are episodic, highly privileged, economically metered
+processes that read untrusted content and act on the organization's behalf.
+design.md §3.1 G7 states the goal — _"every action traceable to an agent
+identity, dispatch, and budget line"_ — and §4.7 makes the session journal the
+system's memory of truth. This document specifies **full surveillance of
+agent work**: the complete recording of prompts, model reasoning, tool calls
+and results, inter-agent and human-agent communications, approvals, and
+decisions, at per-step granularity, under a storage regime strong enough that
+the record can serve as evidence — tamper-evident, encrypted, tenant-
+isolated, access-controlled, and read-audited.
+
+The design choices are: **OpenTelemetry with the GenAI semantic conventions
+as the backbone** (traces/spans/events, so Epsilon's telemetry interoperates
+with the industry's tooling and with future third-party harnesses); a
+**structured event log** (typed, versioned, JSON-per-line) as the durable
+record of truth that OTLP exporters, replay, and analytics all derive from;
+and **session replay** — cursor-based re-execution against disposable compute
+— as the operational payoff. Because recording everything is a privacy and
+security act in itself, the same rigor is applied downward: redaction before
+write, never-recorded categories (secrets, credentials), crypto-shredding for
+GDPR erasure, retention schedules with legal hold, and a strict read path
+where _reading the surveillance record is itself a surveilled act_.
+
+## 1. Why full capture, and for whom
+
+Three constituencies consume the record, and each demands a slightly
+different property:
+
+| Constituency               | Question they ask                                               | Required property                                              |
+| -------------------------- | --------------------------------------------------------------- | -------------------------------------------------------------- |
+| **Engineering (RSI loop)** | Why did the agent fail / burn budget / pick that approach?      | Replayability, step-level causal links, token/cost attribution |
+| **Security**               | What did a compromised or injected agent see, decide, and send? | Completeness, tamper-evidence, read audit (safety.md)          |
+| **Governance / legal**     | What did we authorize, approve, and do with whose data?         | Retention, legal hold, evidentiary integrity, DSR support      |
+
+Partial capture serves none of them well. The security case is decisive: a
+prompt-injection incident (safety.md §3) is only investigable if the exact
+model-visible bytes — every retrieved page, tool result, and inter-agent
+message, plus what the model _thought and did_ in response — survive
+reproducibly. An incomplete journal silently converts an incident
+investigation into archaeology. The GDPR and cost objections are answered in
+§6 and §7, not by weakening capture.
+
+### 1.1 Relationship to the session journal (design.md §4.5, §4.7)
+
+The session bus already persists every mailbox message durably, and each
+session has an append-only journal that "defines resumability." This document
+**supersedes the journal's ad-hoc shape with the event schema of §4** and
+extends it beyond mail traffic to the full reasoning/tool chain. The rule
+"compute disposable, state durable" is kept: the event log is a first-class
+tenant of the durable-state set, alongside worktrees and mailboxes.
+
+## 2. What is captured: the full chain
+
+Every unit of agent-visible or agent-produced information becomes one or
+more spans/events. The capture surface:
+
+1. **Model calls (complete).** System prompt, full message history _as sent_,
+   tool schemas advertised, sampling parameters, provider, model version,
+   response content, refusal content, finish reason, token usage, latency,
+   and any provider-returned reasoning artifacts (§2.2).
+2. **Model reasoning / thinking.** Extended-thinking blocks and reasoning
+   summaries exactly as the provider exposes them; where providers return
+   opaque or encrypted reasoning (e.g. encrypted reasoning items), the
+   ciphertext and its metadata are recorded, not dropped — the record shows
+   _that_ and _when_ reasoning occurred even where content is provider-held.
+3. **Tool activity.** Every invocation: tool name, plugin id and capability
+   fingerprint that provided it, validated arguments (post-redaction, §5.3),
+   exit status, result payload (truncated to a cap with a content hash of the
+   full payload retained in blob storage, §4.4), wall/CPU time, and the
+   sandbox tier and egress destination the call touched.
+4. **File and VCS effects.** Worktree diffs attributable to a session
+   (content-addressed), commits, pushes through `gitsrv`, PR/thread links.
+5. **Communications.** All session-bus envelopes (`dispatch`, `ask`,
+   `reply`, `note`, `escalation`, `gate_decision`, `worker_done`,
+   `heartbeat`, `phase`) with `(tenant, dispatch, session, seq)` — the bus
+   journal feeds the event log rather than being a second source of truth —
+   plus relayed traffic to/from Epsilon CEO connectors (Slack, Linear,
+   GitHub, email).
+6. **Approvals and decisions.** Every gate: who/what approved (human identity
+   or automation id), what was shown to the approver (§6.4 — the approval UI
+   is an external-content sink too), the decision, latency, and which
+   constitution rule (safety.md §7) triggered or would have triggered.
+7. **Policy decisions.** Allow/deny verdicts from the guardrail classifiers
+   and the CEL/Rego enforcement layer, with rule ids and matched evidence —
+   denies are as interesting as allows.
+8. **Resource and spend records.** Per-step token/$ deltas reconciled against
+   the model gateway ledger; cgroup usage samples; lease renewals (§4.4 of
+   design.md).
+9. **Session lifecycle.** Spawn/attest/freeze/resume/kill transitions with
+   reason codes, sandbox config fingerprint, plugin set fingerprint, image
+   digest.
+
+### 2.1 Provenance tags on every payload
+
+Each recorded content part carries a provenance stamp — this is the join key
+between observability and injection defense:
+
+`origin ∈ {system, operator, coordinator, peer-agent, model, tool, web,
+email, ticket, pr-comment, file, markai-doc, plugin, unknown}`
+
+Provenance is assigned by the harness at the trust boundary (the fetch, the
+bus delivery, the tool result), not by the content, and is recorded on the
+span so that replay and audits can answer "where did the model see this?"
+
+### 2.2 Reasoning capture and provider constraints
+
+| Provider surface              | What we record                                                                          | Notes                                                               |
+| ----------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Anthropic extended thinking   | Thinking blocks (signature-verified), incl. `redacted_thinking` placeholders            | Blocks are returned in-band; recorded verbatim as `reasoning` parts |
+| OpenAI reasoning models       | `reasoning` summary text where available; encrypted reasoning item ciphertext otherwise | Ciphertext is opaque-but-provable: recorded with `opaque: true`     |
+| Local / epsilon-hosted models | Full chain-of-thought if the decoding exposes it                                        | No external constraint; logits/probs optional per cost tier (§7)    |
+
+Thinking content is _model output about the task_, not a user utterance:
+re-identification and privilege-leak risk is real (a model may quote secret
+text in its reasoning), so reasoning parts pass the same redaction pipeline
+(§5.3) as tool results before write.
+
+### 2.3 OpenTelemetry GenAI semantic conventions as backbone
+
+Spans use the `gen_ai.*` attribute namespace so third-party tooling (and
+auditors) can read our traces without learning an Epsilon dialect:
+
+- **Trace** = one session (or one task DAG with parent links across
+  sessions). `gen_ai.conversation.id = session_id`; W3C `traceparent` is
+  propagated into the session bus envelope, so a coordinator↔worker ask/reply
+  is a single distributed trace.
+- **Spans**: `enter` (agent turn), `invoke_chat` / `generate_content`
+  (`gen_ai.operation.name`, `gen_ai.provider.name`, `gen_ai.request.model`,
+  `gen_ai.response.model`, `gen_ai.usage.input_tokens`,
+  `gen_ai.usage.output_tokens`), `execute_tool` (`gen_ai.tool.name`,
+  `gen_ai.tool.call.id`, `gen_ai.tool.type`), plus Epsilon extension spans
+  (`sandbox.lifecycle`, `policy.check`, `approval.gate`, `bus.deliver`,
+  `egress.request`) namespaced `epsilon.*`.
+- **Events**: OTel _logs_ (not span events) carry large payloads — prompt,
+  completion, tool result — linked by `gen_ai.prompt`/`gen_ai.completion`
+  content-capture events, enabled per policy (content capture is opt-in in
+  the OTel spec; we opt in, and gate it per tenant/§6).
+- **Resource attributes**: `epsilon.tenant.id`, `epsilon.dispatch.id`,
+  `epsilon.sandbox.tier`, `epsilon.plugin.fingerprint`,
+  `epsilon.sandbox.image_digest`.
+
+<Mermaid
+  chart={`
+flowchart TB
+  subgraph SPAN["session trace (trace_id = session_id)"]
+    T0[epsilon.dispatch.admit]
+    T1[enter turn #7] --> C1[invoke_chat gpt-x<br/>gen_ai.usage.*]
+    T1 --> E1[execute_tool bash]
+    E1 --> EG[epsilon.egress.request<br/>destination=registry.npmjs.org]
+    T1 --> P1[epsilon.policy.check<br/>rule=fs-workspace-only, verdict=allow]
+    T2[bus.deliver reply<br/>traceparent linked] --> T3[enter turn #8]
+    T3 --> A1[approval.gate<br/>rule=irreversible-push, verdict=deny→escalate]
+  end
+  C1 -.->|event link| BLOB[(content blob store<br/>prompt/completion/thinking)]
+  E1 -.->|event link| BLOB
+`}
+/>
+
+## 3. Architecture of the pipeline
+
+<Mermaid
+  chart={`
+flowchart LR
+  subgraph SB["sandbox"]
+    H[Pi harness<br/>OTel SDK] -->|OTLP| AGG
+    PLG[plugins<br/>hooks: message, tool-use] --> H
+  end
+  subgraph HOST["epsilond (Rust)"]
+    BUS[session bus journal] --> AGG[obs collector]
+    GW[model gateway] -->|call records + ledger| AGG
+    EB[egress broker] -->|requests + verdicts| AGG
+    POL[policy engine] -->|verdicts| AGG
+    AGG --> RED[redaction &<br/>classification]
+    RED --> APP[append writer<br/>hash chain]
+    APP --> HOT[hot store<br/>OTel/hot DB 7d]
+    APP --> OBJ[(object store<br/>segments, WORM)]
+    HOT --> IDX[index/query svc]
+    OBJ --> GLACIER[(cold: compressed<br/>90d → archive)]
+  end
+  IDX --> VIEW[Epsilon Code viewer<br/>+ replay engine]
+  OBJ --> LEGAL[legal hold export]
+`}
+/>
+
+Principles:
+
+1. **Local-first, at-least-once, exactly-sequenced.** Every producer writes
+   to a host-side collector over a sandbox-attached channel (bus socket /
+   vsock); the collector assigns the authoritative per-session sequence
+   number and fsyncs before acknowledging. Sandboxed code cannot skip or
+   rewrite its own record: the _observer is outside the observed_, matching
+   design.md's rule that the broker is the chokepoint.
+2. **Event log is truth; OTLP is a view.** The canonical artifact is the
+   structured event log (§4) sealed into hash-chained segments (§5.4). OTel
+   exporters (to Jaeger/Tempo/Honeycomb-style backends) and the analytics
+   index are derived readers. This survives OTel vendor churn and keeps
+   evidentiary records independent of any dashboard's retention.
+3. **Backpressure without loss.** If the collector is down, producers buffer
+   in sandbox-visible ring buffers, then in the broker; heartbeats carry
+   pending-bytes gauges; admission halts new dispatches past a watermark
+   rather than dropping records (observability loss is a safety incident —
+   it emits `epsilon.obs.health.degraded` to the CEO approvals inbox).
+
+## 4. The event schema
+
+JSON Lines, one event per line; schema name+version embedded; every event:
+
+```jsonc
+{
+  "v": 1, // schema version (epsilon-spec owned)
+  "ev": "model.completion", // event type, dotted namespace
+  "sid": "ses_01H…",
+  "did": "dsp_01H…",
+  "tid": "ten_acme",
+  "seq": 4187, // per-session, gapless, authoritative
+  "ts": "2026-06-14T09:12:33.482117Z", // collector write time (µs, host clock, monotonic-tagged)
+  "origin_ts": "2026-06-14T09:12:33.301Z", // producer time
+  "trace": { "trace_id": "…", "span_id": "…", "parent": "…" },
+  "actor": {
+    "kind": "agent",
+    "id": "pi",
+    "plugin": null,
+    "model": { "provider": "anthropic", "name": "…", "version": "…" }
+  },
+  "prov": "model", // provenance per §2.1
+  "redacted": false,
+  "redactions": [], // §5.3 summary: [{rule:"aws-key", count:1}]
+  "payload": {/* type-specific */}, // inline if < 8 KiB, else {blob_ref, sha256, bytes, mime}
+  "chain": { "prev": "h:…", "self": "h:…" } // §5.4
+}
+```
+
+Event types (first-class list, stable in `epsilon-spec`; new types are
+additive-only):
+
+| `ev`                                     | Payload highlights                                                                                         |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `session.start` / `session.end`          | sandbox tier+attest fingerprint, plugin set, image digest, exit reason, totals                             |
+| `prompt.assembled`                       | ordered parts with provenance, tool schemas hash, system-prompt hash, spotlighting scheme (safety.md §5.2) |
+| `model.request`                          | params, budget reservation id                                                                              |
+| `model.response`                         | parts: text / tool_calls / reasoning (opaque flag), finish reason, usage tokens                            |
+| `model.thinking`                         | reasoning blocks / summaries / ciphertext ref (§2.2), signature verify status                              |
+| `tool.invoke`                            | tool, plugin id, args (post-redaction), capability used                                                    |
+| `tool.result`                            | status, exit code, duration, result ref, egress dest if networked                                          |
+| `fs.effect`                              | worktree paths touched, diff blob refs                                                                     |
+| `bus.send` / `bus.recv`                  | envelope type, counterpart, mailbox, seq, relayed-to (CEO/Slack/…)                                         |
+| `approval.request` / `approval.decision` | gate id, policy rule, shown-content hash, decider identity, latency                                        |
+| `policy.verdict`                         | engine (cel/rego), rule id, input fingerprint, verdict, matched evidence                                   |
+| `guardrail.hit`                          | classifier, input ref, score, action taken                                                                 |
+| `egress.request` / `egress.result`       | destination, method, allow/deny, bytes, credential scope used                                              |
+| `spend.record`                           | tokens in/out/cached, $, ledger balance after                                                              |
+| `lifecycle`                              | admitted/spawned/frozen/resumed/killed + reason code                                                       |
+| `obs.health`                             | buffer depth, drop counters (drops are events, never silent)                                               |
+
+<Mermaid
+  chart={`
+erDiagram
+  SESSION ||--o{ TURN : contains
+  TURN ||--o{ MODEL_EVENT : "request/response/thinking"
+  TURN ||--o{ TOOL_EVENT : "invoke/result"
+  TOOL_EVENT ||--o| EGRESS_EVENT : may trigger
+  SESSION ||--o{ BUS_EVENT : sends/receives
+  SESSION ||--o{ APPROVAL_EVENT : gates
+  POLICY_VERDICT }o--|| TURN : "annotates"
+  SESSION ||--o{ SEGMENT : "sealed into (hash chain)"
+  SEGMENT ||--o{ BLOB : "content-addressed refs"
+`}
+/>
+
+## 5. Storage: making the record trustworthy
+
+### 5.1 Encryption
+
+- **In transit:** every hop is mTLS (host boundary, CEO bridge) or a
+  sandbox-scoped Unix/vsock channel authenticated by the session token; no
+  plaintext OTLP anywhere on a network.
+- **At rest:** per-tenant data-encryption keys (DEKs) envelope-encrypted by a
+  KMS master key; every segment, blob, and index shard encrypted with the
+  _tenant's_ DEK. Keys never cross tenant boundaries; a stolen replica
+  without KMS access is ciphertext. Per-tenant keys are what make
+  crypto-shredding (§6.3) cheap and decisive.
+
+### 5.2 Tenant isolation
+
+Isolation mirrors design.md §4.6 exactly: separate keyrings, separate object
+store prefixes with IAM boundaries, separate index shards and mailbox
+partitions, separate audit streams. Cross-tenant joins exist only for the
+platform-operator capacity view (counts and timings, never content).
+No agent can read any observability store — not even its own — except
+through its session's append channel; the observer is outside the observed.
+
+### 5.3 Redaction before write (never-after)
+
+The redactor runs in the collector, _before_ the append writer; unredacted
+raw bytes are never persisted. Rules:
+
+1. **Secret patterns** — high-recall scanners (gitleaks-class entropy +
+   vendor patterns, plus structured checks for JWTs, PEM blocks, cloud keys)
+   replace matches with `[REDACTED:rule]` and record only the rule id and
+   count. A _hash_ of the redacted value goes into a security index so that
+   "did secret X ever transit an agent?" remains answerable without storing X.
+2. **PII classification** — NER + patterns for names/emails/phone/payment
+   identifiers; action per tenant policy: mask, tokenize (pseudonymize with a
+   tenant-held mapping table), or tag for stricter access class (§5.5).
+3. **Customer credentials** — never stored (§8), including in reasoning
+   blocks; credential-shaped strings appearing in tool results for an
+   allowed destination (e.g. a login page fetch) are redacted and flagged.
+4. **Fail-closed** — redactor crash or timeout halts the pipeline
+   (backpressure, §3.3), it does not bypass: _an unavailable redactor is an
+   outage, not an exception path._
+5. **Determinism** — redaction decisions are part of the event (`redactions`
+   array) so replay (§7) and audits see the same record.
+
+### 5.4 Tamper evidence: hash-chained, sealed, anchored
+
+- **Hash chain.** Each segment (fixed event count / time window) has a
+  header: `h(n) = SHA-256(h(n-1) ‖ canonical(segment_n))`, seeded per session
+  and continuing across sessions of a tenant into a **tenant chain**. Every
+  event carries `chain.self/prev` so gaps or edits are locally detectable.
+- **Sealing.** On `session.end` (or window close), the collector writes a
+  signed **seal** (ed25519 over the head hash, signed by the host attestation
+  key) into a separate write path, and objects enter WORM/immutability
+  retention where the storage backend offers it.
+- **Anchoring.** Hourly, the head of each tenant chain is anchored to an
+  external append-only medium (a transparency log or the `epsilon-records`
+  audit repo). Repudiation then requires breaking the chain _and_ the anchor
+  history — the record is court-adjacent, not merely "we promise it's ours".
+- **Operational note.** `epsilond` is the sole writer for a tenant chain on
+  a host; host-crash forks are resolved by the anchor timeline (design.md
+  §4.7 recovery), never by rewriting segments.
+
+### 5.5 Read access control and read audit
+
+Writing safely is half; reading is the other half.
+
+- **Access classes:** `E0` metadata/metrics (aggregate counts, timings,
+  spend — broad internal read), `E1` redacted content (prompt/response text,
+  tool results post-§5.3), `E2` sensitive (unmasked PII fields, reasoning
+  content, approval payloads), `E3` security-incident views (may rejoin
+  redaction tokens within one tenant, break-glass).
+- **Principals:** humans via Epsilon Code / CEO console with an explicit role
+  from Epsilon CEO's RBAC; agents — _including security-review agents_ — get
+  the same treatment as humans, never a bypass: an injected agent with read
+  rights over global history is the exfiltration tool a perfect record hands
+  the adversary. Default agent access: own session only.
+- **Every read is itself an event** (`E*` audit stream): principal, purpose
+  string, query fingerprint, tenant, classes touched. Threshold alerts
+  (bulk reads, cross-tenant metadata scans, off-hours E2/E3) fire into the
+  approvals inbox.
+- **Break-glass:** time-boxed, dual-authorization (two humans, or human +
+  standing automation with owner pre-grant), fully recorded, retro-reviewed.
+
+### 5.6 Retention schedule
+
+| Tier                       | Contents                                              | Default                     |
+| -------------------------- | ----------------------------------------------------- | --------------------------- |
+| Hot (7 d)                  | full events, indexed, queryable                       | interactive viewer + replay |
+| Warm (90 d)                | full events, compressed segments, partial index       | incident response           |
+| Archive (7 y, E1+E2)       | sealed segments only, object-lock                     | legal/tax/IP provenance     |
+| Metadata-only (indefinite) | E0 aggregates, chain heads, seals, redaction rule ids | capacity + audit-of-audit   |
+
+Retention is _per data class and per tenant policy_, applied at the segment
+level; archives are restored-on-demand with read audit (never in place).
+
+### 5.7 Cost controls
+
+Full capture is not free; controls without losing evidentiary completeness:
+
+1. **Payload offloading** — only span _attributes_ ride the OTLP/analytic
+   path; bodies go to content-addressed blob refs (dedup: identical system
+   prompts stored once per tenant per digest).
+2. **Tiered fidelity** — token/usage and lifecycle data at 100% always;
+   content bodies at 100% for security-relevant spans (all tool results, all
+   external provenance, all denies/escalations, all sessions touching prod or
+   customer data) and sampled (configurable, hash-of-session deterministic)
+   for trusted internal read-only workloads — sampling _records that it
+   sampled_ (`obs.health`), so completeness of the _metadata_ layer never
+   depends on the sample.
+3. **Compression & batching** — zstd per segment, OTLP batch with size/deadline,
+   gateway call records piggyback the ledger row rather than a second write.
+4. **Budget line** — observability spend is its own tenant budget vector in
+   admission (design.md §4.4), so observability cannot starve the work it
+   observes; watermark policy prefers _fidelity downgrade_ before _drop_
+   (drop requires an explicit operator override).
+
+## 6. Privacy, GDPR, and the data map
+
+### 6.1 Character of the data
+
+Session content frequently embeds personal data (emails, tickets, code
+comments with names) and may reveal the _model-side persona_ of employees
+(working notes). For GDPR purposes: Epsilon (controller) processes it under
+**legitimate interests / contract performance** with a documented DPIA
+(art. 35) — full surveillance of _machine_ work with incidental human data.
+Where an employee is _also_ a data subject in the record (their messages to
+an agent), transparency notices and internal access (art. 15) apply; the
+viewer is built so that a named-subject query is a supported, audited
+operation, not a scavenger hunt.
+
+### 6.2 Data map
+
+<Mermaid
+  chart={`
+flowchart LR
+  subgraph SRC["sources"]
+    MP[model prompts/<br/>responses/thinking]
+    TC[tool calls/results]
+    MS[bus messages]
+    AP[approvals]
+    RES[usage/spend]
+  end
+  subgraph PROC["processing (collector, on-host, Rust)"]
+    CLASS[provenance +<br/>classification]
+    RED[redaction §5.3]
+    CHAIN[hash chain]
+  end
+  subgraph STG["storage"]
+    HOT; OBJ[(warm/archive)]; IDXN[index]
+  end
+  subgraph RCV["recipients / reads"]
+    ENG[engineering replay]
+    SEC[security IR]
+    LEGAL[legal export]
+    DS[DSR responses]
+  end
+  MP & TC & MS & AP & RES --> CLASS --> RED --> CHAIN --> HOT & OBJ
+  HOT --> IDXN
+  IDXN --> ENG & SEC & DS
+  OBJ --> LEGAL
+`}
+/>
+
+| Category                         | Personal data?                      | Class                     | Storage        | Retention               | Legal basis / handling                     |
+| -------------------------------- | ----------------------------------- | ------------------------- | -------------- | ----------------------- | ------------------------------------------ |
+| Prompts/completions/tool results | possible (names, emails in content) | E1 (E2 if unredacted PII) | §5 store       | 7/90 d, 7 y archive     | Leg. interest; DPIA; redaction default     |
+| Model reasoning blocks           | possible                            | E2                        | §5 store       | same                    | E2 controls; provider-opaque parts flagged |
+| Inter-agent/human chat           | yes when human in thread            | E1/E2                     | bus + events   | 90 d / archive          | Transparency notice to employees           |
+| Approvals (who approved what)    | identity of approver                | E2                        | sealed events  | 7 y                     | Accountability/legal obligation            |
+| Secrets, customer credentials    | —                                   | **never recorded (§8)**   | —              | —                       | fail-closed redactor                       |
+| E0 metrics/spend                 | no content                          | E0                        | analytics      | indefinite (aggregated) | —                                          |
+| Read-audit stream                | operator identities                 | E2                        | separate store | 2 y                     | security interest                          |
+
+### 6.3 Rights and erasure vs. append-only
+
+The tension is explicit and resolved as follows: **crypto-shredding**.
+Erasure requests (art. 17) execute by destroying the tenant DEK for the
+affected key scope (per-subject scopes are possible because classification
+(§5.3.2) tokenizes subjects), rendering sealed segments unrecoverable while
+the chain remains verifiably intact (the head hashes still validate — we
+prove we cannot tamper _and_ we can no longer read). Legal hold suspends
+auto-expiry (segments flagged in a hold survive the schedule), and a hold
+itself is an E2 event with an owner and reason, reviewed quarterly. Where
+erasure conflicts with a legal obligation to retain, the obligation prevails
+and is recorded as such (art. 17(3)) with a DPO touchpoint. Pseudonymized
+(§5.3.2) events keep replay/analysis utility while the mapping table alone
+falls within the erasure scope.
+
+### 6.4 Approvals as data sinks
+
+Approval prompts shown to humans quote external content; the record stores
+what was shown (hash + redacted body) so a social-engineering campaign on
+approvers ("approve this, it's urgent — from the CEO bot") is reconstructable
+in E2 access. The safety implication is symmetric and belongs to
+safety.md §6.
+
+## 7. Session replay
+
+Two replay modes, both cursor-based (design.md §4.7):
+
+1. **Record-replay (deterministic view).** Feed the event stream to the
+   viewer: full transcript with provenance, tool I/O, thinking where
+   available, spend timeline, policy verdicts. This is inspection, not
+   re-execution — the primary RSI-loop tool ("why did it do that?").
+2. **Re-execution (live re-run).** Re-dispatch the same task envelope into a
+   fresh sandbox with: the same worktree state (gitsrv pin at session start —
+   _the worktree digest is a recorded span attribute_), the same
+   system-prompt/plugin/image fingerprints (attest output checked), and the
+   gateway in _replay mode_: `model.request` calls whose context hash matches
+   a recorded one return the recorded completion. Divergences (cache miss)
+   are marked and, per policy, either halt or fall through to a live call —
+   the divergence itself is an event. Re-execution answers "would it do it
+   again, and where exactly does behavior fork?"
+
+<Mermaid
+  chart={`
+sequenceDiagram
+  participant V as viewer / replayer (Epsilon Code)
+  participant E as event store (tenant DEK)
+  participant D as epsilond admission
+  participant S as fresh sandbox (same image+plugin fingerprints)
+  participant G as model gateway (replay mode)
+  V->>E: read session spans by cursor
+  V->>D: re-dispatch(task envelope, replay=recorded-context)
+  D->>S: spawn, attest digest == original? (else halt E2 alert)
+  S->>G: completion(ctx_hash)
+  G->>E: lookup ctx_hash
+  G-->>S: recorded response (or MISS → policy: halt|live)
+  S->>D: journal diff vs recorded actions
+  D-->>V: fork report + divergent events
+`}
+/>
+
+Replay respects access classes: re-execution requires an E1 role plus an
+owner-tagged purpose (it can trigger live side effects on fall-through);
+the _act of replaying_ is journaled.
+
+## 8. Never recorded
+
+Hard prohibitions — enforced in the redactor (fail-closed), asserted by
+CI scanners over collector code, and tested in the escape suite
+(design.md §7.3):
+
+- Provider API keys, OAuth tokens, refresh tokens, session-broker-minted
+  credentials — agents never hold these (design.md §4.3), and nothing that
+  _does_ hold them (gateway, broker, KMS) emits their material into events.
+- Customer credentials and payment data (PCI-class), password files,
+  private keys, vault contents.
+- Full contents of tenant secrets files even when referenced by a tool
+  error: only path + fingerprint.
+- Raw binary payloads above blob caps: hash + metadata only.
+- Anything from a _different tenant_ (the pipeline has no cross-tenant
+  content path by construction — §5.2).
+- Health/reasoning data of humans from non-work channels; connector pulls
+  are scoped to work objects by Epsilon CEO connectors.
+
+## 9. Threats and countermeasures (self-referential summary)
+
+| Threat                                   | Countermeasure                                                                                      |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Agent suppresses/rewrites its own record | collector outside sandbox; seq assigned at write; no read/bypass path for agents                    |
+| Storage operator edits history           | chain + external anchor (WORM); reads of old segments require seals to verify                       |
+| Redactor bypass                          | fail-closed; redaction rules in `epsilon-spec` with conformance tests; raw-bytes path doesn't exist |
+| Insider mass-read                        | E2/E3 ACLs, read audit, threshold alerts, break-glass dual-auth                                     |
+| Exfil via dashboards                     | viewer queries are policy-checked (egress-brokered), exports watermarked                            |
+| Collector DoS / partition                | backpressure halts admission (visible, safe) rather than dropping                                   |
+| Erasure vs. audit conflict               | crypto-shredding keeps chain verifiability; legal hold precedence recorded                          |
+
+## 10. Implementation plan
+
+| Phase | Deliverable                                                                                                                                   | Exit criterion                                                        | Links        |
+| ----- | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ------------ |
+| O0    | Schema v1 + event taxonomy in `epsilon-spec`; OTel semconv mapping table; collector crate skeleton (Rust)                                     | schema conformance fixtures pass                                      | this doc     |
+| O1    | Harness OTel SDK integration (Pi engine, hooks family, architecture.md §5.1); gateway + egress + bus producers; host collector with seq/fsync | single-tenant end-to-end trace of one bot session                     | design P1    |
+| O2    | Redactor (secret + PII), E0/E1 split, blob offload, tenant DEKs; viewer in Epsilon Code                                                       | redaction suite: planted secret/PII corpus → zero raw in store        | design P1–P2 |
+| O3    | Hash chain + sealing + anchoring; WORM tier; read-audit + RBAC + break-glass                                                                  | tamper/repudiation tests; read-of-record is audited                   | design P2–P3 |
+| O4    | Record-replay UI; re-execution mode in gateway; attest-equality gate                                                                          | one historical incident replayed to fork point                        | design P3    |
+| O5    | GDPR ops: DSR subject search, crypto-shred tooling, legal hold, DPIA doc, retention automation                                                | simulated erasure request exercised on live tenant                    | design P3–P4 |
+| O6    | Cost tiering: sampling policy, budget-vector admission, capacity tuning                                                                       | content storage $/session < target at 100% security-relevant fidelity | design P4    |
+
+Owner decisions needed: default retention numbers for external tenants;
+whether E2 access includes a "security-review agent" role class at launch
+(recommended: no, humans only, until safety.md §7 constitution tooling lands).
+
+## 11. References
+
+1. OpenTelemetry. _Semantic conventions for generative AI_ (`gen_ai.*`
+   spans/events) and the OTLP exporter spec; opt-in content capture.
+2. OpenTelemetry. _Logs data model_ and OTLP logs signal.
+3. W3C. _Trace Context_ (`traceparent`).
+4. Houk, N. _EpsilonOS design_ (design.md §4.5–4.7, G7) and _The Epsilon
+   Stack_ (architecture.md §5.3–5.4) — this repo.
+5. EU GDPR arts. 5, 15–17, 30, 35; EDPB guidance on legitimate interests.
+6. AWS S3 Object Lock / WORM retention; Certificate Transparency-style
+   anchoring (Laurie, Langley, Kastenbauer, RFC 6962).
+7. Anthropic. _Extended thinking_ and thinking-signature documentation;
+   OpenAI. _Reasoning models_ (encrypted reasoning items).
+8. Gitleaks/truffleHog pattern sets for secret detection (pattern basis, §5.3).
+
+---
+
+_Design proposal; where it contradicts code, code wins — file an issue
+against `epsilon-os` citing EPSILON-891._
+
+---
+
+_Pulled from the platform repositories for publication here; the source document is [`os-observability.md`](https://github.com/epsilon-records/epsilon-os/blob/main/docs/observability.md)._

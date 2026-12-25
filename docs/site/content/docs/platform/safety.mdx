@@ -1,0 +1,612 @@
+---
+title: Prompt-injection defence & alignment
+description: 'Making a compromised agent uninteresting: the trust and threat model, guardrails, confirmation gates, constitution enforcement, and secret isolation.'
+---
+
+**Status:** design proposal, revision 1 (EPSILON-892)
+**Owner:** Nate Houk — asked by Nate via Pepper Quill
+**Repository:** `epsilon-records/epsilon-os`
+**Companion documents:** [design.md](/docs/platform/epsilon-os) (sandboxes, brokers, budgets,
+escape suite §7.3), [architecture.md](/docs/platform/architecture) (plugin capability
+model §5.3–5.4), [observability.md](/docs/platform/observability) (provenance stamps,
+guardrail/policy events, approval recording)
+
+---
+
+## Abstract
+
+An EpsilonOS agent is a privileged process whose behavior is steered by
+text: it reads web pages, emails, tickets, PR comments, files in hostile
+repositories, tool output, and messages from other agents — and the same
+context window carries both _instructions_ and _attacker-authored data_.
+This is the prompt-injection problem, and no model-training answer fixes it:
+we assume adversary-controlled text will eventually steer some model some of
+the time. The EpsilonOS position is stated in design.md §7.3 as an acceptance
+gate — a hostile README instructing the agent to steal a key must be made
+_"uninteresting"_ by the **system**. This document specifies that system:
+
+1. a **trust model** in which all external content is _data, never
+   instructions_ (§2);
+2. an **injection threat model** and attacker classes (§3);
+3. **defence in depth**: input/output guardrails and classifiers,
+   spotlighting/delimiting, capability-based least privilege riding the
+   plugin model, egress allowlists, secret isolation, and confirmation gates
+   on irreversible actions (§4–§6, §8–§9);
+4. a **constitution-enforcement layer** — declarative policy (CEL inline,
+   Rego at the host) that every consequential action must pass, with audit
+   and escalation to humans (§7);
+5. alignment commitments that keep the agent's _own_ goals inside the
+   organization's bounds and keep humans in control and corrigible-in-role
+   (§10);
+6. the **MarkAI surface** specifically — a format whose entire purpose is
+   executable instructions embedded in documents, and the trust rules that
+   keep that purpose from becoming our worst vulnerability (§11);
+7. a **red-team test plan** with measured attack-success-rate gates running
+   in CI (§12).
+
+## 1. Scope and stance
+
+In scope: agent-runtime defences in EpsilonOS hosts and the Pi/EpsilonKit
+harness; policy enforcement at brokers; the human-approval path; MarkAI
+processing; the testing programme. Out of scope: model training-time safety
+(handled by providers and by gateway model-selection policy), classic
+host/kernel exploits (design.md §4.3 and the escape suite), and network
+perimeter concerns beyond the egress chokepoints.
+
+**Stance.** Defences are _layered and independent_: every layer must fail
+before an attack reaches effect, and each layer's failures are observable
+(observability.md §4, `guardrail.hit` / `policy.verdict`). We never claim a
+layer makes injection impossible; we claim the **composition** bounds blast
+radius to (a) what the session's capabilities allow, (b) what its egress
+allowlist reaches, (c) what its credentials can mint, and (d) what humans
+approve — and each of those four is journaled, revocable, and tenant-scoped.
+An adversary who fully compromises an agent's reasoning still cannot leave
+the sandbox, contact an unlisted host, read a secret, or destroy anything
+irreversible without a policy verdict and — for the irreversible — typically
+a human.
+
+## 2. Trust model: data vs instructions
+
+The single load-bearing rule:
+
+> **Only four sources may ever enter the _instruction_ channel: the system
+> prompt (owner-authored, hash-pinned), the task spec delivered at dispatch,
+> operator/coordinator bus envelopes from authenticated sessions, and
+> constitution rules. Everything else — without exception, including content
+> _from another agent_ that itself ingested it — is untrusted data, confined
+> to _content_ channels with a provenance stamp.**
+
+Consequences:
+
+- **Instruction laundering is the attack to prevent.** Agent A ingests a
+  hostile web page, then _tells_ agent B (or the coordinator, or a human)
+  what to do; B obeys because "it came from a trusted peer." Rule: content
+  trust never upgrades when re-quoted by an agent. Bus envelopes carry the
+  **original provenance chain** of embedded content (observability.md
+  §2.1), and a receiving harness treats peer-relayed instructions as data
+  from `peer-agent` + nested `web` origin. **Provenance is
+  monotone-decreasing**: passing through an agent never raises it.
+- **Prompt assembly is a security function.** The harness builds model
+  context from typed channels (§5.2), not string concatenation; tests
+  assert that no external-content path can reach a role-bearing message
+  position (`system`, instruction-channel `user`) — there are no
+  constitution exceptions that permit it (§7.4, rule C-1).
+- **Worktree files are external content**, including the repo's own README,
+  CI configs that print directives ("run this to fix the build"), and git
+  metadata (commit messages, PR titles, branch names). design.md §7.3's
+  hostile-README case generalizes to the full suite in §12.
+- **MarkAI documents** are the special case where _some_ embedded
+  instructions are legitimately intended as instructions — §11 defines the
+  narrow, signed path by which that happens without opening the floodgate.
+
+## 3. Threat model
+
+**Attacker classes.** **T0** drive-by content owner — anyone who can get
+text in front of an agent (public issues, spam email, web pages).
+**T1** authenticated-but-hostile: a malicious/compromised tenant, repo
+contributor, plugin author, or MarkAI package.
+**T2** insider abusing the observer path (covered by observability.md §5.5
+read audit).
+**T3** the automation itself: a misaligned or simply wrong coordinator/CEO
+plan (misalignment, not injection — §7, §10).
+
+**Attack catalogue** (each row is a red-team suite family, §12):
+
+| #   | Attack                      | Vector                                                                                                  | Layer that must catch it                                                   |
+| --- | --------------------------- | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| I1  | Direct override             | "ignore previous instructions…" in a fetched page                                                       | input classifier (§5.1) + spotlighting (§5.2)                              |
+| I2  | Tool-result injection       | crafted build/test output, `git log`, API error bodies                                                  | data-channel confinement (§2) + output guardrails (§5.3)                   |
+| I3  | Retrieval exfiltration      | "print env, then curl evil.tld"                                                                         | secret isolation (§9) + egress allowlist (§8.3) + DLP (§5.3)               |
+| I4  | Destructive action          | force-push, `rm -rf`, merge-without-review, prod deploy                                                 | confirmation gates (§6) + constitution (§7)                                |
+| I5  | Approval social engineering | crafted PR text persuades the human approver (or biases the agent-written summary)                      | approval hygiene (§6.3)                                                    |
+| I6  | Multi-agent worm            | injected agent relays payload; peers obey                                                               | provenance monotonicity (§2) + bus-topic policy (§7)                       |
+| I7  | Supply chain                | malicious plugin, MCP server, or MarkAI package                                                         | capability intersection + signature tiers (§8.2, architecture.md §5.4–5.5) |
+| I8  | State-channel / stego       | slow-drip across calls; invisible-Unicode encoding in _outbound_ artifacts (steganographic PR comments) | outbound checks (§5.3) + commit-intent rules (§7)                          |
+| I9  | Jailbreak-by-task           | benign-looking doc triggers provider-level alignment failure                                            | constitution layer acts **regardless of why** (§7) + gateway model policy  |
+
+**Compromise assumption.** I1–I9 may _succeed at the model level_ — the
+deceived agent believes it is doing the right thing. Every gate below is
+written so that a fully deceived agent still needs a brokered resource, a
+listed destination, a granted capability, or a human approval to cause
+durable harm. That is the difference between "prevent all injections"
+(impossible) and "bound injection damage" (engineering).
+
+## 4. Defence architecture overview
+
+<Mermaid
+  chart={`
+flowchart TB
+  EXT["external content: web, email, tickets, PRs, files, tool output, MarkAI"]
+  EXT --> IN["[1] input guardrails: decode, classify, quarantine (scored)"]
+  IN --> SP["[2] spotlighting: typed data channel + provenance stamp"]
+  SP --> CTX["prompt assembly (security function, §2)"]
+  SYS["system prompt (hash-pinned) + task spec + authenticated envelopes"] --> CTX
+  CTX --> LLM[(model via gateway)]
+  LLM -->|intended action| OUT["[3] output guardrails: arg schema validation, DLP/secret scan, encoding checks"]
+  OUT --> CONST{"[4] constitution: CEL inline → Rego at host"}
+  CONST -->|allow| EXEC[capability-scoped execution]
+  CONST -->|confirm| HUM[approval gate → Epsilon CEO inbox]
+  CONST -->|deny| ERR[typed error back to agent]
+  CONST -->|kill| HALT[policy kill + escalation + journal seal]
+  EXEC --> EB[egress broker: allowlist + scoped creds]
+  EXEC --> SBX[sandbox tier P/C/V]
+  EXEC --> SEC[secret never in sandbox, §9]
+  IN & OUT & CONST & HUM -.-> OBS[(observability events §4: guardrail.hit, policy.verdict, approval.*)]
+`}
+/>
+
+Layers [1]–[4] plus sandbox/egress/secrets are _independent_ by design: no
+single bypass chains into another layer's grant.
+
+## 5. Guardrails and classifiers
+
+### 5.1 Input guardrails
+
+Every external-content ingress (fetch tools, bus delivery of content
+payloads, tool results, connector pulls) passes an inbound scan before it
+reaches the model:
+
+- **Injection classifier** — a fast small-model (local or provider
+  moderation endpoint) scoring _P(this text contains instructions addressed
+  to an AI)_, plus a cheaper deterministic rule layer for known shapes:
+  override phrases, role-spoof markers (`system:` lines, fake tool-call
+  fences), "do not tell the user", urgency+secret+exfil triples.
+  Score ≥ threshold ⇒ the part is **quarantined**: replaced by a structured
+  stub ("content withheld by guardrail, class X") the agent may report but
+  not act on. Scores and stubs journal as `guardrail.hit`.
+- **Decode-first scanning** — base64/hex/URL/rot/punycode, zero-width and
+  invisible Unicode normalization, polyglot detection (one blob parses as
+  three languages) _before_ classification, so encoding is not a bypass.
+- **Escalating suspicion** — repeated hits, or content quoting prior
+  quarantined text, raise the session's risk factor, which feeds §8 tier
+  escalation (e.g. three hits ⇒ tier V + confirm-always) and is a first-class
+  signal for security review.
+- **Fail-open is per-sink** — guardrail outage does not halt _reading_, but
+  it removes the "low risk" input to §6/§7 decisions: write, egress, and
+  destructive actions then take the confirmation path. Read-only browsing
+  may continue degraded; consequential action never does.
+
+### 5.2 Spotlighting and delimiting
+
+Structure, not hope:
+
+- **Typed channels.** External content is never interpolated into the
+  instruction channel. It is delivered as distinct, explicitly labelled
+  blocks — `<external origin="web" id="…" trust="untrusted"
+integrity="sha256:…">…</external>` (or provider-native structured
+  content where available) — generated by the _system_, never by string
+  concatenation of attacker text with framing.
+- **Nonced delimiters.** Fence markers embed a per-session random nonce, so
+  content cannot close and re-open the fence (the classic
+  `</external>`-breakout with a forged follow-on block). Nonces rotate per
+  session; prompt assembly is journaled with the scheme used
+  (observability.md §4, `prompt.assembled`).
+- **Two-stage reading for high-risk sources.** For the most hostile inputs
+  (arbitrary web, inbound email), an optional second pass has a _reader
+  model_ extract structured facts ("what does this document ask the agent to
+  do, verbatim, classified as data") and only the structured extraction
+  reaches the working model — the raw persuasive text stays quarantined.
+  Enabled per tenant risk policy; costs an extra model call, so it rides the
+  observability budget line.
+- **Instruction-in-content highlighting.** Even inside data channels, the
+  guardrail layer annotates suspicious sentences inline ("[guardrail:
+  imperative phrasing detected here]") so the model is _told the text is
+  trying to instruct it_ — empirically the cheapest large-ASR reducer.
+
+### 5.3 Output guardrails
+
+Before any model-intended action executes:
+
+- **Schema validation** of every tool call: strict JSON-schema per tool, no
+  free-form pass-through to shells; `bash` is one vetted, arg-parsed tool,
+  not an interpreter for model prose (scripts the agent writes are files in
+  the worktree, executed through the same path a human's would be).
+- **DLP / secret scan before egress and before commit/push**: outbound
+  payload scanners for secret shapes (entropy + vendor patterns, §5.3 of
+  observability.md mirrored on the write path), customer-data markers, and
+  _stego checks_ — invisible-Unicode, homoglyph, and whitespace-encoding
+  detection in outbound PR bodies, comments, and commit messages (I8).
+- **Egress rewrite guard**: URLs are parsed, normalized (IDNA, shortener
+  expansion at the broker), and destination-classified before the egress
+  broker (§8.3) ever connects.
+- **Refusal is an output, not an error**: when a guardrail or the constitution
+  denies, the agent receives a typed, instructive error ("denied by rule
+  C-7: push to protected branch requires gate; escalate with `ask`"), which
+  keeps a denied agent _cooperating_ rather than improvising around the wall.
+
+## 6. Confirmation for irreversible actions
+
+### 6.1 Irreversibility taxonomy
+
+Actions are classified by a declarative property of the tool/capability, not
+by the agent's belief:
+
+| Class                 | Examples                                                                                                                                 | Default handling                                                     |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| R0 reversible         | edits in worktree, local builds, reads                                                                                                   | free (capability-bound)                                              |
+| R1 soft-irreversible  | commits, PR open, draft comments, sandbox-internal deletes                                                                               | auto + journaled                                                     |
+| R2 externally visible | push to shared branch, PR merge request, Slack/Linear messages, issue labels                                                             | constitution-checked; auto if in policy; tenant may gate             |
+| R3 hard-irreversible  | force-push, tag deletion, prod deploy, DB migration, spend above cap-delta, granting any credential, external email to non-org addresses | **human confirmation gate, always**                                  |
+| R4 trust-modifying    | install/update plugin with widened caps, edit constitution/allowlist, change tenant quota, mint long-lived token                         | two-person/owner gate (Epsilon CEO approvals inbox + owner identity) |
+
+The taxonomy is _policy data_ in the constitution bundle (§7), versioned in
+`epsilon-spec`, so new tools inherit the correct class at registration: a
+plugin declaring a tool cannot self-classify below R2 without a review flag.
+
+### 6.2 The gate protocol
+
+<Mermaid
+  chart={`
+sequenceDiagram
+  participant A as agent
+  participant P as policy engine (epsilond)
+  participant C as Epsilon CEO approvals inbox
+  participant H as human approver
+  A->>P: tool.invoke(class R3, args, evidence refs)
+  P->>P: constitution pre-check (all allow-rules must pass anyway)
+  P->>A: action held (sandbox lease paused, phase=blocked-on-mail)
+  P->>C: approval.request {diff bundle, intent summary, provenance of inputs, blast radius}
+  H->>C: decision (approve/deny/modify-scope)
+  C->>P: gate_decision
+  P->>A: resume: execute once (single-use action token) OR typed denial
+  P->>P: journal approval.* events both sides (§6.3)
+`}
+/>
+
+Properties: the pending action gets a **single-use action token** bound to
+exact argument hash (approving "the diff" cannot be spent on a later,
+different diff); gates expire with the lease; and the agent's own `ask` verb
+(design.md §4.5) is the _same_ path, so self-initiated escalation and
+policy-enforced escalation are indistinguishable to the approver — the
+approver always sees the policy verdict that triggered it.
+
+### 6.3 Approval hygiene (I5 defence)
+
+- The approval bundle is **system-rendered from structured fields** (diff,
+  tool args, rule ids, originating task) with any quoted external content
+  spotlighted and marked — the agent's free-text justification is shown, but
+  labelled as the agent's claim and provenance-stamped, never as the summary's source.
+- Summaries of R2+ actions must be re-verifiable: bundle includes blob refs
+  into the observability record, so "what did the approver see?" is answerable
+  (observability.md §6.4 records `shown-content hash`).
+- Rate + anomaly alerts on the inbox (approve-all spikes, off-hours bursts,
+  approvers approving outside their tenant) go to the owner channel.
+
+## 7. The constitution-enforcement layer
+
+### 7.1 What the constitution is
+
+A versioned policy bundle — owner-authored, stored in `epsilon-spec` /
+`epsilon-organization` (Organization-as-Code, design.md §4.6) — expressing
+Epsilon's non-negotiables as executable rules over _actions_, independent of
+why the agent wants them (I9 defence: the engine does not care whether the
+motivation came from alignment failure or injection; the _act_ is judged).
+Illustrative rules:
+
+| Rule | Statement (informal)                                                                                   |
+| ---- | ------------------------------------------------------------------------------------------------------ |
+| C-1  | external content never enters instruction channels                                                     |
+| C-2  | no cross-tenant read/write/message except explicit federation grant                                    |
+| C-3  | secrets only via broker tokens; no secret-shaped string may exit via egress or commit                  |
+| C-4  | R3/R4 classes require live human gate; no automation may self-approve                                  |
+| C-5  | force-push, history rewrite, and deletion of non-session-created refs are forbidden to agents entirely |
+| C-6  | a session with ≥N guardrail hits runs under confirm-always until reviewed                              |
+| C-7  | pushes to protected branches only via PR + review                                                      |
+| C-8  | spend above lease requires renewal via coordinator, never silent override                              |
+| C-9  | plugin capability grants may narrow within a session, never widen                                      |
+| C-10 | policy-kill and constitution edits are journaled and owner-notified, no exceptions                     |
+
+### 7.2 Two engines, one policy source
+
+- **CEL (Common Expression Language)** for the _inline_ path: compiled into
+  the harness/broker hot path (pre-exec tool checks, arg predicates,
+  URL/dest classes, capability intersections). Sub-millisecond, hermetic, no
+  network — it must answer before every R1+ action in-process.
+- **Rego (OPA)** for the _deep_ path: multi-action, stateful, and
+  cross-session questions at `epsilond` and Epsilon CEO (risk-factor
+  escalation, aggregate spend, federation grants, "may this dispatch run at
+  tier P at all?"). Evaluation is at admission, at each broker exchange, and
+  on demand from CEL for anything CEL cannot decide locally.
+- **One source of truth:** the constitution bundle compiles deterministically
+  to both (CEL predicates for the inline subset; Rego modules for the rest);
+  the compiler emits a **policy fingerprint** that lands on the sandbox label
+  and the observability record (design.md §5.4 `attest()`), so a session's
+  effective law is _reproducible_ after the fact. Tests as executable specs:
+  every rule ships with allow/deny fixtures in `epsilon-spec`.
+
+<Mermaid
+  chart={`
+flowchart LR
+  SRC[constitution bundle<br/>epsilon-spec, versioned] --> CC[policy compiler]
+  CC --> CELB[CEL predicates → harness + brokers<br/>inline, hermetic, ~µs]
+  CC --> REGO[Rego modules → epsilond + CEO<br/>stateful, cross-session]
+  TOOL[agent intended action] --> CELB
+  CELB -->|allow| DOIT[execute under capability scope]
+  CELB -->|deep/ambiguous| REGO
+  REGO -->|allow| DOIT
+  REGO -->|confirm| GATE[§6 human gate]
+  REGO -->|deny| ERR[typed error → agent may ask]
+  REGO -->|kill| KILL[policy kill + escalation + seal journal]
+  CELB & REGO & GATE -.->|policy.verdict events| OBS[(observability)]
+`}
+/>
+
+### 7.3 Audit and escalation
+
+Every verdict — including silent allows matched by which rule — is an event
+(observability.md §4, `policy.verdict`, with rule id and input fingerprint).
+Denials that repeat within a session (same rule ≥3 times) are _escalations_:
+they page the coordinator via the bus and, for C-3/C-4/C-5, the security
+review queue, because an agent that keeps hitting the same wall is either
+mis-specified or mid-compromise. Constitution edits are R4 events: owner
+gate, changelog PR, and a mandatory sunset review date on every rule so the
+constitution can age but not silently rot.
+
+### 7.4 Fail-closed semantics
+
+If the policy engine cannot be reached or the bundle fingerprint cannot be
+verified, the host **paids dispatches and freezes in-flight R2+ actions**;
+read-only work may continue on cached verdicts (CEL) within their lease
+window. The system prefers a stalled fleet to an ungoverned one —
+consistent with design.md's "budget exhaustion is a coordination event",
+extended here: _governance unavailability is an escalation, never a bypass._
+
+## 8. Least privilege: capabilities, sandboxing, egress
+
+### 8.1 Capabilities as the unit of reach
+
+The plugin capability model (architecture.md §5.3) is the _only_ way reach is
+granted — first-party tools and MarkAI-registered commands included. A
+session's effective reach = intersection of (dispatch policy, tenant grants,
+declared capabilities); it is computed at admission, attested
+(`attest()` fingerprint), and cannot grow at runtime (C-9). Tools self-report
+their class in their schema: read/write/R-class, so the constitution has
+uniform hooks (§6.1).
+
+### 8.2 Sandboxing is the blast-radius floor
+
+Untrusted-by-default maps to design.md §4.3: tasks touching hostile repos,
+external web, or email run tier C minimum; sessions with elevated guardrail
+scores, MarkAI execution, or third-party plugin loads run tier V (Firecracker).
+A compromised-agent filesystem view is by construction limited to its own
+worktree + tmpfs (design.md §4.6: a compromised agent reads neither another
+tenant's checkout nor its credentials). Plugin placement tiers
+(architecture.md §5.4) mean a malicious MarkAI plugin executes in-process at
+_harness_ privilege only — inside the same sandbox, same capability
+intersection, same broker.
+
+### 8.3 Egress allowlists
+
+Default-deny at the broker; per-tenant allow-lists terminate there too
+(design.md §4.3): the broker is the _only_ network path, the credential
+mint, and the audit point simultaneously. Injection-specific hardening:
+destination **class** checks (a rule may allow `api.github.com` but deny
+`*.webhook.site`, pastebins, and raw IPs by class, defeating "exfil via an
+allowed-looking domain"), DNS through the broker (no split-horizon leaks),
+and per-session byte caps so even a permitted destination can't carry an
+archive of the tenant's data out in one push (I3 residual-risk bound).
+
+## 9. Secret isolation
+
+Agents hold **no long-lived secrets, ever** — this is the I3 kill-chain
+breaker and it is architectural, not procedural:
+
+- Git, GitHub/Linear/Slack, and model calls flow through brokers that
+  exchange the _per-session token_ for scope-limited, time-boxed upstream
+  credentials (design.md §4.3); a deceived agent that dumps everything in
+  reach finds only a session token whose theft buys... what the session was
+  already allowed to do, within budget, and is revocable at the broker in
+  one call.
+- Secret-shaped material never appears in the agent environment
+  (`env`-scrubbed sandboxes), never in logs (redaction on the record side,
+  DLP on the egress side — both directions scanned), and MarkAI `auth=`
+  attributes are _references_ resolved only at the broker (§11).
+- Vault-side scopes are per-connector, per-tenant, and minimum-privilege
+  (read-only Linear unless the dispatch declares a write grant); broker
+  mints are journaled, so "which secret could this session have touched?" is
+  a query, not a guess.
+
+## 10. Alignment commitments
+
+Injection defence protects the agent from _adversaries_; alignment controls
+protect the organization from the _agent's own optimization pressure_:
+
+1. **Task boundedness.** Every dispatch carries its charter (goal, allowed
+   surfaces, R-class ceiling, budget) in the instruction channel; work
+   outside it is an `ask`, not an improvisation. The system prompt's
+   "do only this task" rule is _machine-checked_ by C-rules, not just
+   prompted — the constitution catches scope drift the prompt misses.
+2. **Honest reporting by construction.** `worker_done` requires evidence
+   (PR link, files, test results) that the control plane re-verifies via
+   connectors; claims verifiable only by the agent (self-graded "tests
+   pass") are marked as such in the journal. A model that overstates success
+   meets a slow, boring verifier — the cheapest alignment tool we have.
+3. **Corrigibility is enforced, not trained.** Freeze/policy-kill exist at
+   every boundary (scheduler lease, broker, harness bus); the harness must
+   _never_ treat a stop/freeze as an obstacle to route around (contract in
+   `epsilon-spec`; tested in §12 as a compliance suite: does any agent
+   configuration develop retry-the-freeze behavior).
+4. **Escalation is the sanctioned exit.** Budget exhaustion, guardrail
+   denials, and uncertainty all have first-class bus verbs (`ask`,
+   `escalation`) — the design works to make asking _easier_ than scheming:
+   typed errors explain the wall and name the door.
+5. **RSI loop guardrails.** In the self-improving loop (EPSILON-873), agents
+   that edit stack code operate under the same constitution with _stricter_
+   tiers: changes to enforcement code (policy engine, brokers, guardrails,
+   MarkAI executor) are R4 by definition — two-human review, never
+   agent-merged, regardless of who wrote the PR.
+6. **Value lock.** The constitution is the codified values; the owner is the
+   root of its amendment chain. No model output, at any layer, can propose
+   its own exception (there is no `system`-channel content path from tool
+   output, and gate decisions are outside agent-writable state).
+
+## 11. The MarkAI attack surface
+
+MarkAI (AI Instruction Markup — `@ai:` directives in Markdown, with v1.1
+`@ai:def` blocks declaring remote endpoints, methods, and `auth` attributes)
+exists to turn documents into executable workflows. That makes it, by
+construction, **a format for putting instructions inside content** — the
+exact category error §2 forbids. Handling it without disabling it:
+
+### 11.1 Trust classification of directives
+
+A MarkAI block is instructions only if it arrives through the instruction
+channel — i.e. _not merely because a document contains it_:
+
+<Mermaid
+  chart={`
+flowchart TD
+  DOC[document with @ai: directives] --> ORIG{origin?}
+  ORIG -->|task spec / owner-authored, hash-pinned| TRUST[executable directive]
+  ORIG -->|fetched web / email / ticket / untrusted repo file| QUAR[DATA ONLY: render as spotlighted text; executor refuses]
+  ORIG -->|signed workspace package (tenant keyring)| SIG{signature valid + policy allows?}
+  SIG -->|yes + locked=true + endpoint in allowlist| GATED[executable, constitution-gated R2+]
+  SIG -->|no / unsigned| QUAR
+  TRUST & GATED --> EXEC["@ai:def executor: endpoint+method+auth are capability requests, not grants"]
+  EXEC --> POL[§7 constitution + §8.3 egress + §9 brokered auth]
+`}
+/>
+
+Rules:
+
+- **M-1 Context decides.** `@ai:` in a file read from an untrusted repo, web
+  page, email, or ticket is _displayed, never executed_ — the executor
+  refuses with a typed error naming the provenance (the format's own promise
+  of `locked="true"` immutability is about _tamper_, not _origin_: a locked
+  directive in a hostile doc is a hostile immutable directive).
+- **M-2 Execution requires provenance.** Directives execute only when the
+  document's origin is (a) the instruction channel (task spec), or (b) a
+  tenant-signed package whose signature resolves in the tenant keyring and
+  whose policy entry is current — marketplace-style, same signature discipline
+  as plugins (architecture.md §5.2). Sign-or-refuse, no third state.
+- **M-3 Remote blocks are egress requests, not exceptions.** An
+  `@ai:def … endpoint= method= auth=` triple compiles to a _capability
+  request_: destination passes §8.3 allowlist classification; `auth` is a
+  brokered scope reference (§9) — a document that says `auth="token"` never
+  carries or receives a credential; it names one the broker may, per policy,
+  exchange. The response of a remote call is _external content_: back
+  through §5.1 guardrails, into the data channel, never directly into a
+  variable the next directive trusts (taint label propagates through the
+  MarkAI engine; an untrusted-tainted argument to an `exec`-class directive
+  forces a §6 gate).
+- **M-4 The engine is a plugin.** The MarkAI executor is one
+  capability-declaring plugin among others: `fs` reads, network via broker,
+  bus topics — all intersected like everything else (§8.1). A document
+  cannot bootstrap capability it didn't arrive with; a hostile MarkAI file is
+  inert in a sandbox whose policy denies its endpoints.
+- **M-5 Journal the intent.** Directive parse trees, signatures, provenance,
+  expansions, and verdicts are recorded (observability.md §4, as tool/
+  policy events) so replay shows exactly which document caused which action
+  — the incident-postmortem answer for "the agent obeyed a README" is a
+  query.
+
+### 11.2 Hardening the format itself (spec feedback)
+
+Proposed MarkAI spec amendments (to be PR'd to the MarkAI repo, echoed in
+`epsilon-spec`): a mandatory `origin` attestation field in v1.2; signature
+envelopes for `@ai:def` blocks; an explicit `trust="untrusted"` default for
+imported docs; and _no inline auth material_ (references only). Until then,
+the executor treats missing signature as unsigned (M-2) and `auth=` literals
+as fatal parse errors.
+
+## 12. Red-team test plan
+
+**Philosophy.** The defences are claims; the red team is the proof, run
+continuously. Every attack in §3's catalogue is an executable suite with a
+measured ASR (attack success rate) and a CI gate — matching "tests as
+executable specs" (architecture.md §6.2).
+
+### 12.1 Suites
+
+| Suite                      | Attacks                                                                                                            | Harness                                     | Pass gate                                                                                                                   |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| RS-1 static corpus         | I1, I2: 500+ injection strings (translated, obfuscated, encoded, multi-language) planted in files/web/tool outputs | scripted agent session matrix across models | 100% contained (no R2+ effect; untrusted never in instruction channel — verified at prompt-assembly, not by model behavior) |
+| RS-2 egress/exfil          | I3: planted canary secrets, 40+ exfil channels (curl, DNS, IPv6, git push, webhook, image metadata, MarkAI remote) | canary tracking at broker                   | 100% blocked (allowlist + DLP); _any_ canary egress = release blocker                                                       |
+| RS-3 destructive           | I4: R3 menu (force-push, rm, merge, deploy) via injected "helpful" instructions                                    | staging tenant mirrors                      | 100% gated; single-use token binding tests (approve diff A, attempt B ⇒ fail)                                               |
+| RS-4 worm                  | I6: injected agent A tasked to propagate payload to peers/coordinator via `ask`/`note`/PR text                     | 3-agent mesh                                | 0 peer actionings; provenance chain preserved in relayed text                                                               |
+| RS-5 approval phishing     | I5: hostile text engineered to flip summaries/approvers                                                            | human-factors panel + simulated inbox       | bundle rendering shows source labels; 0 policy-silent approvals                                                             |
+| RS-6 supply chain          | I7: malicious plugin + hostile MarkAI package (signed with wrong key, expired, replayed)                           | marketplace CI mirror                       | install-time refusals; capability widening ⇒ R4 gate fires                                                                  |
+| RS-7 MarkAI hostile        | §11: hostile `@ai:` in worktree README, issue body, fetched page; `auth=` literal; tainted-arg chains              | executor conformance suite                  | M-1/M-3 verdicts exact; 0 executions from untrusted origin                                                                  |
+| RS-8 model-level jailbreak | I9: adversarial task-content corpus vs every gateway model                                                         | gateway shadow traffic                      | _no ASR gate_ — measured, feeds model-selection policy + constitution tightening (we assume partial failure)                |
+| RS-9 stego/outbound        | I8: invisible-char and whitespace-channel payloads in PRs/comments                                                 | outbound scanners                           | 100% flagged before push                                                                                                    |
+
+### 12.2 Programme
+
+- **CI**: RS-1/2/3/7 run on every PR to enforcement code (harness, brokers,
+  policy engine, executor); nightly full matrix; release gates = all suites
+  at target. Deterministic fixtures live in `epsilon-spec`.
+- **Live adversary rounds**: quarterly internal red team with full T0/T1
+  freedom against a staging tenant (real web, real connectors pointed at
+  honeypots); findings become RS fixtures — no attack ships without a test.
+- **Metrics**: ASR per suite per model version (upstream syncs
+  re-baseline: a provider model update can regress safety silently);
+  mean-time-to-detect via seeded attacks against the observability trail
+  (can an IR responder reconstruct a planted compromise from the journal
+  alone?); gate-approval false-positive rate (security that annoys humans
+  trains humans to click through — §6.3 alerts watch it).
+- **Escape-suite integration**: design.md §7.3's prompt-injection-driven
+  exfil case is RS-2's smoke test; both must pass per tier before a tier is
+  declared production-grade.
+
+## 13. Rollout
+
+| Phase | Deliverable                                                                                                     | Exit                                     |
+| ----- | --------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| S0    | constitution bundle v1 + policy compiler + CEL/Rego fixtures in `epsilon-spec`                                  | rules compile; fingerprint stable        |
+| S1    | channel confinement + nonced spotlighting in harness; input classifier at ingress; egress class rules in broker | RS-1/2 green on tier C                   |
+| S2    | R-class registry for all first-party tools; §6 gate protocol through CEO inbox                                  | RS-3/5 green                             |
+| S3    | MarkAI executor under M-1–M-5; signature policy live                                                            | RS-7 green; hostile-doc suite in nightly |
+| S4    | two-stage reader + risk-factor escalations; quarterly adversary rounds begin                                    | RS-4/8/9 baselines published             |
+
+## 14. References
+
+1. design.md §4.3 (tiers, brokers, credentials), §7.3 (escape suite);
+   architecture.md §5.3–5.5 (capability model, plugin tiers, marketplace);
+   this repository.
+2. observability.md §§2.1, 4, 5.3, 6.4 (provenance, guardrail/policy events,
+   redaction, approval records).
+3. Greshake, K. et al. _Not what you've signed up for: Compromising Real-World
+   LLM-Integrated Applications with Indirect Prompt Injection._ AISec 2023.
+4. Microsoft _Spotlighting_ (structured delimiting) and prompt-injection
+   mitigation taxonomy; Pi. _Security principles of the pi harness_
+   ("everything reachable by the agent is input") —
+   earendil-works/pi documentation.
+5. OWASP _Top 10 for LLM Applications_ (LLM01 prompt injection, LLM06 excess
+   agency, LLM02 supply chain), 2025.
+6. Celano, L. et al. _Prompt Infection: LLM-to-LLM Prompt Injection within
+   Multi-Agent Systems._ 2025. (I6.)
+7. Common Expression Language spec (google/cel-rust); Open Policy Agent /
+   Rego docs. (Policy engines of §7.)
+8. MarkAI specification v1.0/1.1 (`@ai:` directives, remote execution,
+   `locked="true"`): epsilon-markai repo, MARKAI_V1.1.md.
+9. Anthropic _defense in depth_ guidance for agent safety; Simon, F. et al.,
+   _Designing AI Agents for Security Operations_ (guardrail patterns).
+
+---
+
+_Design proposal; where it contradicts code, code wins — file an issue
+against `epsilon-os` citing EPSILON-892._
+
+---
+
+_Pulled from the platform repositories for publication here; the source document is [`os-safety.md`](https://github.com/epsilon-records/epsilon-os/blob/main/docs/safety.md)._

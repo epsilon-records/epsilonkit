@@ -5,7 +5,7 @@ description: Threaded feed of agent completions, blocking states, response previ
 
 The **Agents** entry in the sidebar opens a threaded feed of agent events across every worktree — completions, blocking questions, unread state, and worktree creation. It complements the per-worktree [notifications](/docs/notifications) view by giving you one chronological surface to triage from.
 
-The entry is on by default. It shows an unread badge when new events have arrived since you last visited; clicking an entry jumps you to the matching worktree and pane — the same handoff Orca does from a system notification.
+The entry is on by default. It shows an unread badge when new events have arrived since you last visited; clicking an entry jumps you to the matching worktree and pane — the same handoff EpsilonKit does from a system notification.
 
 Use `Cmd+F` on macOS or `Ctrl+F` on Windows and Linux to focus the feed filter. When the embedded terminal has focus, the same shortcut stays with the terminal instead.
 
@@ -15,7 +15,7 @@ The feed header reflects the active filter. Right-click an agent row for its act
 
 Enable **Settings → Experimental → Activity Center**, then open **Activity** for a single newest-first inbox. It brings together finished agent turns, agents waiting on you, bot items in **Needs you**, and bot access requests. Running work and dispatched child workers do not appear in this inbox. A dot on the Activity button signals that there is something to review; select an entry to open it.
 
-Agent rows lead with the project's icon (hover it for the name) and show the agent's icon at the bottom right. Rows from Home, folder workspaces and standalone terminals have no project, so they show a house, folder or terminal icon instead.
+Agent rows lead with the project's icon and name, and show the agent's icon at the bottom right. Rows from folder workspaces and standalone terminals have no project, so they show a folder or terminal icon instead.
 
 Read rows stay in the inbox until you clear them. Use **Unreads** to filter the list, or **Select** to mark several rows read or unread or clear them together. Items that still need your input cannot be cleared. Read, unread, and clear state syncs across paired devices.
 
@@ -36,9 +36,9 @@ Threads are grouped by status — running agents stay pinned at the top so you c
 
 ## Interplay with notifications
 
-The Agents feed doesn't replace the [header bell](/docs/notifications) or system notifications — those still fire on agent-finished pings. The feed is the catch-up surface when you've been away from Orca: instead of scrolling each worktree to find what changed, scan it.
+The Agents feed doesn't replace the [header bell](/docs/notifications) or system notifications — those still fire on agent-finished pings. The feed is the catch-up surface when you've been away from EpsilonKit: instead of scrolling each worktree to find what changed, scan it.
 
 ## Next steps
 
 - [Notifications & Inbox](/docs/notifications) — system pings, the header bell, and per-category tuning.
-- [Agents & sessions](/docs/model/agents-sessions) — how Orca tracks the working/idle/blocked transitions this feed surfaces.
+- [Agents & sessions](/docs/model/agents-sessions) — how EpsilonKit tracks the working/idle/blocked transitions this feed surfaces.
