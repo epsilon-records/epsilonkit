@@ -30,10 +30,6 @@ on:
       - 'config/scripts/test-runtime/**'
       - 'config/scripts/tool-invocation/pinned-bun-executable.mjs'
       - 'config/scripts/workspace/source-exports/**'
-  pull_request:
-    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
-    paths:
-      - '.github/workflows/ci-cache-warmup-unit-transforms.yml'
 
 permissions:
   contents: read
