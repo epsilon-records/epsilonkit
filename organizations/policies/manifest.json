@@ -107,6 +107,13 @@
       "path": "worker-continuity.md",
       "version": 1,
       "status": "active"
+    },
+    {
+      "id": "privacy",
+      "title": "Privacy and end-to-end encryption",
+      "path": "privacy.md",
+      "version": 1,
+      "status": "active"
     }
   ]
 }
