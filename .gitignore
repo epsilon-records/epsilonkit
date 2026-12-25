@@ -97,6 +97,8 @@ docs/**
 !docs/
 !docs/site/
 !docs/site/**
+!docs/openapi/
+!docs/openapi/**
 !docs/assets/
 !docs/assets/**
 !docs/readme/
@@ -166,3 +168,6 @@ ci-shards/
 /.build/windows-native-benchmark/
 
 .local/static-analysis-research/
+
+# Local Netlify folder
+.netlify

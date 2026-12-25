@@ -70,11 +70,12 @@ function resolveDocFilePath(relativePath: string): string {
 }
 
 export function getDocGithubEditUrl(relativePath: string): string {
-  return `https://github.com/stablyai/orca/blob/main/docs/site/${docsVersioning.current.sourceDir}/${relativePath}`
+  return `https://github.com/epsilon-records/epsilonkit/blob/main/docs/site/${docsVersioning.current.sourceDir}/${relativePath}`
 }
 
 export function getDocRawMarkdownPath(slug?: string[]): string {
-  // The orca.dev proxy only forwards `/docs` and `/docs/*`, so `/docs.md` never reaches this app there.
+  // Keep every page's markdown under `/docs/...` so proxies that only forward
+  // `/docs` and `/docs/*` (the old marketing-zone setup) still reach this app.
   return slug && slug.length > 0 ? `/docs/${slug.join('/')}.md` : '/docs/index.md'
 }
 
@@ -113,7 +114,7 @@ export function readCleanDocMarkdown(relativePath: string, title: string, url: s
     .replace(/\n{3,}/g, '\n\n')
     .trim()
 
-  return `# ${title}\n\nSource: https://orca.dev${url}\n\n${cleaned}\n`
+  return `# ${title}\n\nSource: https://docs.epsilonkit.co${url}\n\n${cleaned}\n`
 }
 
 export type FaqItem = {

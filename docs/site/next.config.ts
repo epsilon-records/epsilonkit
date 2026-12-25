@@ -2,8 +2,16 @@ import { createMDX } from 'fumadocs-mdx/next'
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
-  // Keep this zone's Next assets separate from the marketing zone.
-  assetPrefix: '/docs-static',
+  // Docs now run standalone on docs.epsilonkit.co, so assets stay under /_next
+  // (the old `/docs-static` assetPrefix only existed for the marketing-zone proxy).
+  // Raw-markdown/FAQ/prerender re-execution reads these at runtime inside the
+  // server handler bundle (e.g. Netlify Lambda); trace them into the function.
+  outputFileTracingIncludes: {
+    '/docs/**': ['./content/docs/**', './content/openapi/**', './.source/**'],
+    '/docs/raw/**': ['./content/docs/**', './.source/**'],
+    '/docs/og/**': ['./public/docs/**', './src/assets/fonts/**'],
+    '/docs/llms.txt': ['./content/docs/**', './.source/**']
+  },
   turbopack: {
     root: process.cwd()
   },
