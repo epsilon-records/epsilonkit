@@ -8,7 +8,7 @@ const SAFE_WINDOWS_CMD_FILE_PATH = /^[A-Za-z]:\\(?:[A-Za-z0-9_.~-]+\\)*[A-Za-z0-
 const SAFE_WINDOWS_CMD_EXE_PATH = /^[A-Za-z]:\\(?:[A-Za-z0-9_.~-]+\\)*System32\\cmd\.exe$/i
 const SAFE_ORCA_MANAGED_WINDOWS_CMD_PATH =
   /^[A-Za-z]:\\(?:[A-Za-z0-9_.~-]+\\)*\.epsilonkit\\agent-hooks\\[A-Za-z0-9_.~-]+$/i
-const ORCA_AGENT_HOOKS_SEGMENT = /(?:^|[\\/])\.orca[\\/]agent-hooks[\\/][^\\/\s"']+$/i
+const ORCA_AGENT_HOOKS_SEGMENT = /(?:^|[\\/])\.epsilonkit[\\/]agent-hooks[\\/][^\\/\s"']+$/i
 
 const GUARDED_CMD_PATTERN =
   /^([^\s;&|<>\r\n"']+)\s+\/d\s+\/v:off\s+\/c\s+"if exist ([^\s;&|<>\r\n"'()^%!]+) \(call ([^\s;&|<>\r\n"'()^%!]+) 2>nul \|\| exit \/b 0\)(?: else \(echo \{\}\))?"$/i
@@ -221,7 +221,7 @@ export function shouldRepairOrphanedWindowsHookCommand(command: string): boolean
   if (encodedMatch) {
     try {
       const decoded = Buffer.from(encodedMatch[1], 'base64').toString('utf16le')
-      return /[\\/]\.orca[\\/]agent-hooks[\\/]/i.test(decoded)
+      return /[\\/]\.epsilonkit[\\/]agent-hooks[\\/]/i.test(decoded)
     } catch {
       return false
     }

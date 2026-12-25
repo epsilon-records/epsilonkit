@@ -110,7 +110,7 @@ it('leaves a fresh chat desktop empty for the composer while retaining terminal 
 
 it('reserves a new Home without adopting existing files or reseeding on restart', async () => {
   const options = { ...profile(), initializeHomeWorkspace: true }
-  const projects = join(dirname(options.dataFile), 'orca', 'projects')
+  const projects = join(dirname(options.dataFile), 'epsilonkit', 'projects')
   mkdirSync(join(projects, 'Home'), { recursive: true })
   writeFileSync(join(projects, 'Home', 'private.txt'), 'existing')
   const fresh = await start(options)
@@ -127,7 +127,7 @@ it('reserves a new Home without adopting existing files or reseeding on restart'
 
 it('reuses the Home a launch reserved before it died without saving', async () => {
   const options = { ...profile(), initializeHomeWorkspace: true }
-  const projects = join(dirname(options.dataFile), 'orca', 'projects')
+  const projects = join(dirname(options.dataFile), 'epsilonkit', 'projects')
   const reservation = `${options.databaseFile}.initial-home`
   const first = await createInitialHomeProject(reservation)
   expect(first?.path).toBe(join(projects, 'Home'))
@@ -157,12 +157,12 @@ it('keeps a fresh workspace outside a redirected projects directory', async () =
   const home = dirname(options.dataFile)
   const target = join(home, 'elsewhere')
   mkdirSync(target)
-  mkdirSync(join(home, 'orca'))
-  symlinkSync(target, join(home, 'orca', 'projects'), 'junction')
-  mkdirSync(join(home, 'Orca Home'))
+  mkdirSync(join(home, 'epsilonkit'))
+  symlinkSync(target, join(home, 'epsilonkit', 'projects'), 'junction')
+  mkdirSync(join(home, 'EpsilonKit Home'))
 
   const fresh = await start(options)
-  const path = join(home, 'Orca Home 2')
+  const path = join(home, 'EpsilonKit Home 2')
   expect(fresh.getRepos()[0]).toMatchObject({ kind: 'folder', path })
   expect(readdirSync(path)).toEqual([])
   expect(readdirSync(target)).toEqual([])
@@ -171,12 +171,12 @@ it('keeps a fresh workspace outside a redirected projects directory', async () =
 it('does not create projects inside an existing Orca checkout', async () => {
   const options = { ...profile(), initializeHomeWorkspace: true }
   const home = dirname(options.dataFile)
-  const checkout = join(home, 'orca')
+  const checkout = join(home, 'epsilonkit')
   mkdirSync(checkout)
   writeFileSync(join(checkout, '.git'), 'gitdir: ../main/.git/worktrees/orca')
 
   const fresh = await start(options)
-  expect(fresh.getRepos()[0]?.path).toBe(join(home, 'Orca Home'))
+  expect(fresh.getRepos()[0]?.path).toBe(join(home, 'EpsilonKit Home'))
   expect(readdirSync(checkout)).toEqual(['.git'])
 })
 
@@ -210,7 +210,7 @@ it('preserves the original home folder and active workspace through migration an
     await close(store)
   }
   expect(existsSync(join(home, 'orca'))).toBe(false)
-  expect(existsSync(join(home, 'Orca Home'))).toBe(false)
+  expect(existsSync(join(home, 'EpsilonKit Home'))).toBe(false)
 })
 
 it('leaves a saved empty profile empty without creating a Home directory', async () => {

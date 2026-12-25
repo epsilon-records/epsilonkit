@@ -124,6 +124,28 @@ it.skipIf(process.platform === 'win32')(
 )
 
 describe.skipIf(process.platform !== 'linux')('Linux packaged CLI ownership', () => {
+  it('never claims an Orca command name for an AppImage', async () => {
+    const home = mkdtempSync(join(tmpdir(), 'epsilonkit-appimage-'))
+    try {
+      const status = await new CliInstaller({
+        platform: 'linux',
+        isPackaged: true,
+        resourcesPath: join(home, 'mount/resources'),
+        homePath: home,
+        userDataPath: home,
+        execPath: join(home, 'mount/epsilonkit-ide'),
+        appPath: home,
+        localAppDataPath: home,
+        appImagePath: join(home, 'EpsilonKit.AppImage'),
+        processPathEnv: ''
+      }).getStatus()
+      expect(status.commandName).toBe('epsilonkit')
+      expect(status.commandPath).toBe(join(home, '.local/bin/epsilonkit'))
+    } finally {
+      removeTreeSync(home)
+    }
+  })
+
   it.each([true, false])(
     'keeps package and Orca links intact (package link present: %s)',
     async (managed) => {

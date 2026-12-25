@@ -311,7 +311,7 @@ describe('v-next Windows pane-guarded hook command reader compatibility', () => 
     const kiroV3 = {
       hooks: [
         {
-          name: 'orca-agent-status-agentSpawn',
+          name: 'epsilonkit-agent-status-agentSpawn',
           trigger: 'agentSpawn',
           action: { type: 'command', command: cmdCases[15][1] }
         },
@@ -528,7 +528,7 @@ describe('v-next Windows pane-guarded hook command reader compatibility', () => 
       )
     ).toBe(false)
     const agyAltConfig = {
-      'orca-status': {
+      'epsilonkit-status': {
         PostAgent: [
           { bash: agyAltCmd, args: ['mine'] },
           { bash: agyAltCmd, Args: ['mine'] },
@@ -537,7 +537,7 @@ describe('v-next Windows pane-guarded hook command reader compatibility', () => 
       }
     }
     expect(removeInstalledConfig(agyAltConfig)).toBe(true)
-    expect(agyAltConfig['orca-status'].PostAgent).toEqual([
+    expect(agyAltConfig['epsilonkit-status'].PostAgent).toEqual([
       { bash: agyAltCmd, args: ['mine'] },
       { bash: agyAltCmd, Args: ['mine'] }
     ])
@@ -580,7 +580,7 @@ describe('v-next Windows pane-guarded hook command reader compatibility', () => 
     const kiroWithArgs = {
       hooks: [
         {
-          name: 'orca-agent-status-agentSpawn',
+          name: 'epsilonkit-agent-status-agentSpawn',
           trigger: 'agentSpawn',
           action: {
             type: 'command',

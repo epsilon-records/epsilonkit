@@ -11,8 +11,8 @@ import {
 import { claudeLaunchResumesTranscript } from './claude-structured-launch-home'
 
 describe('Claude chat resume on a desktop-managed WSL host', () => {
-  const savedHome = '/home/wsl/.local/share/orca/claude-profiles/previous/home'
-  const managedHome = '/home/wsl/.local/share/orca/claude-profiles/selected/home'
+  const savedHome = '/home/wsl/.local/share/epsilonkit/claude-profiles/previous/home'
+  const managedHome = '/home/wsl/.local/share/epsilonkit/claude-profiles/selected/home'
   const systemHome = join(homedir(), '.claude')
 
   it('uses the desktop selection for both the probe and the restart', async () => {

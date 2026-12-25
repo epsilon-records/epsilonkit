@@ -108,7 +108,7 @@ const PASS_ATTEMPTS = 3
 // a launch may pass a home already resolved through a link (say the store moved to another disk).
 function allowedRoots(): string[] {
   const home = homedir()
-  const roots = [home, join(home, '.local', 'share', 'orca', 'codex-accounts')]
+  const roots = [home, join(home, '.local', 'share', 'epsilonkit', 'codex-accounts')]
   try {
     for (const line of readFileSync('/proc/mounts', 'utf-8').split('\n')) {
       const [, mountPoint, type, options = ''] = line.split(' ')

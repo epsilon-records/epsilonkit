@@ -28,8 +28,8 @@ const ORCA_BUNDLE_ID = 'com.epsilonrecords.epsilonkit'
 // Cask tokens from Casks/orca.rb and Casks/orca@rc.rb.
 const ORCA_CASKS = ['epsilonkit', 'epsilonkit@rc']
 const CASKROOMS = ['/opt/homebrew/Caskroom', '/usr/local/Caskroom']
-const LINUX_PACKAGE_NAME = 'orca-ide'
-const LINUX_PACKAGE_EXECUTABLE = '/opt/Orca/orca-ide'
+const LINUX_PACKAGE_NAME = 'epsilonkit-ide'
+const LINUX_PACKAGE_EXECUTABLE = '/opt/EpsilonKit/epsilonkit-ide'
 
 function pathExists(path: string): Promise<boolean> {
   return access(path).then(

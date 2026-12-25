@@ -15,7 +15,7 @@ import {
 } from './hermes-managed-plugin-session-env'
 export { HERMES_VISUALS_PROMPT_SECTION_ID }
 
-export const HERMES_PLUGIN_NAME = 'orca-status'
+export const HERMES_PLUGIN_NAME = 'epsilonkit-status'
 export const HERMES_PLUGIN_MARKER = 'Managed by Orca. Do not edit; changes may be overwritten.'
 
 export const HERMES_EVENTS = [
@@ -102,7 +102,7 @@ EVENTS = ${JSON.stringify(HERMES_EVENTS)}
 # chat's here, by Hermes session id; only these names go through Hermes' bash wrapper (Windows'
 # bash -c caps at ~8 KiB), and \`orca\` loads the rest from the session file before connecting.
 SESSION_ENV_NAMES = ${JSON.stringify(HERMES_SESSION_ENV_NAMES)}
-# <home>/plugins/orca-status/__init__.py -> <home>/<sessions dir>
+# <home>/plugins/epsilonkit-status/__init__.py -> <home>/<sessions dir>
 SESSION_ENV_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "${HERMES_SESSION_ENV_DIR}")
 # Why: under \`plugins.isolation: host\` Hermes loads plugins in a child, so the mark name pairs the
 # served gateway pid with this writer's pid; Orca filters by served pid without reading other marks.

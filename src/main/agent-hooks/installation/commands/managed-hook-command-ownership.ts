@@ -44,6 +44,9 @@ const STRICT_ORCA_NATIVE_EXE = new RegExp(
 /** Orca installs hooks with the same script names; they belong to Orca, so never rewrite or remove them. */
 const ORCA_HOOK_FOLDER = /(?:^|\/)(?:\.orca(?:-[^/]+)?|orca|orca-dev)\/agent-hooks\//i
 
+export const isOrcaHookPath = (path: string): boolean =>
+  ORCA_HOOK_FOLDER.test(path.replaceAll('\\', '/'))
+
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }
@@ -55,10 +58,10 @@ export function isManagedScriptPathValue(
   pathValue: string,
   scriptNames: ReadonlySet<string>
 ): boolean {
-  const normalized = pathValue.replaceAll('\\', '/')
-  if (ORCA_HOOK_FOLDER.test(normalized)) {
+  if (isOrcaHookPath(pathValue)) {
     return false
   }
+  const normalized = pathValue.replaceAll('\\', '/')
   const match = normalized.match(/(?:^|\/)agent-hooks\/([^/]+)$/)
   return match !== null && scriptNames.has(match[1])
 }

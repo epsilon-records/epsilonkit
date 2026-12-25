@@ -1,5 +1,6 @@
 import { posix, win32 } from 'node:path'
 import { normalizeRuntimePathForComparison } from '../../../../shared/file-access/cross-platform-path'
+import { isOrcaHookPath } from '../../../agent-hooks/installation/commands/managed-hook-command-ownership'
 import { getManagedScriptPath } from '../definitions/codex-hook-definition'
 
 // Enumerate retired forms to avoid deleting live hooks shared with other builds.
@@ -17,6 +18,9 @@ const ENCODED_POWERSHELL =
 const DECODED_LAUNCHER_PATH = /^if \(Test-Path -LiteralPath ('(?:[^']|'')*') -PathType Leaf\) /
 
 function isAgentHooksScript(scriptPath: string, fileName: string): boolean {
+  if (isOrcaHookPath(scriptPath)) {
+    return false
+  }
   const pathApi = scriptPath.includes('\\') ? win32 : posix
   return (
     pathApi.basename(scriptPath).toLowerCase() === fileName &&

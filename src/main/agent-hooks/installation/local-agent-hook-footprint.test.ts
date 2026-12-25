@@ -270,7 +270,7 @@ describe('readLocalAgentHookFootprint', () => {
       }
       const before = snapshotTree(home)
       await install(home)
-      for (const rel of ['.orca', 'userData', join('.config', 'orca')]) {
+      for (const rel of ['.epsilonkit', 'userData', join('.config', 'epsilonkit')]) {
         rmSync(join(home, rel), { recursive: true, force: true })
       }
       const changed = Object.entries(snapshotTree(home))
@@ -361,7 +361,7 @@ describe('readLocalAgentHookFootprint', () => {
     expect(await readWin()).toBe('absent')
     if (process.platform === 'win32') {
       win.env.JCODE_HOME = join(win.home, 'custom-jcode')
-      writeFile(join(win.env.JCODE_HOME, 'config.toml'), '# BEGIN ORCA AGENT STATUS HOOKS')
+      writeFile(join(win.env.JCODE_HOME, 'config.toml'), '# BEGIN EPSILONKIT AGENT STATUS HOOKS')
       expect(await readWin()).toBe('present')
     }
   })
@@ -484,7 +484,7 @@ describe('readLocalAgentHookFootprint', () => {
     expect(lowerWin.hasInvalidOverride).toBe(false)
     expect(
       lowerWin.fileProbes.some(
-        (p) => p.path.includes('C:\\custom') && p.path.endsWith('orca-titlebar-spinner.ts')
+        (p) => p.path.includes('C:\\custom') && p.path.endsWith('epsilonkit-titlebar-spinner.ts')
       )
     ).toBe(true)
 
@@ -556,7 +556,7 @@ describe('readLocalAgentHookFootprint', () => {
       [
         'truncated dsh marker',
         '.dsh/cordis.patch.yml',
-        '# >>> orca-managed-dsh-hooks (managed by Orca; do not edit) >>>\n'
+        '# >>> epsilonkit-managed-dsh-hooks (managed by EpsilonKit; do not edit) >>>\n'
       ],
       ['grok cleanup marker', '.grok/hooks/epsilonkit-status.json.orca-cleaned-symlink', '{}'],
       ['nul amp plugin', '.config/amp/plugins/epsilonkit-agent-status.ts', Buffer.alloc(32)],
@@ -568,8 +568,8 @@ describe('readLocalAgentHookFootprint', () => {
       ['shared config .bak', '.claude/settings.json.bak', stopCmd(CLAUDE_CMD)],
       [
         'orca-named .bak',
-        '.codex/orca-agent-status.config.toml.bak',
-        '# BEGIN ORCA AGENT STATUS HOOKS\n'
+        '.codex/epsilonkit-agent-status.config.toml.bak',
+        '# BEGIN EPSILONKIT AGENT STATUS HOOKS\n'
       ]
     ]
     if (process.platform !== 'win32') {
@@ -577,7 +577,7 @@ describe('readLocalAgentHookFootprint', () => {
         [
           'hermes profile yaml',
           '.hermes/profiles/work/config.yaml',
-          'plugins:\n  enabled:\n    - orca-status\n'
+          'plugins:\n  enabled:\n    - epsilonkit-status\n'
         ],
         [
           'kiro list hook',
@@ -587,7 +587,7 @@ describe('readLocalAgentHookFootprint', () => {
         [
           'kiro v3 hook name',
           '.kiro/agents/custom.json',
-          '{"hooks":[{"name":"orca-agent-status-SessionStart","action":{"command":"echo ok"}}]}'
+          '{"hooks":[{"name":"epsilonkit-agent-status-SessionStart","action":{"command":"echo ok"}}]}'
         ]
       )
     }
@@ -606,7 +606,7 @@ describe('readLocalAgentHookFootprint', () => {
         'pi launch settings',
         (h) => {
           const dir = join(h, 'custom-pi')
-          writeFile(join(dir, 'extensions', 'orca-titlebar-spinner.ts'), '')
+          writeFile(join(dir, 'extensions', 'epsilonkit-titlebar-spinner.ts'), '')
           return { agentDefaultEnv: { pi: { PI_CODING_AGENT_DIR: dir } } }
         }
       ],

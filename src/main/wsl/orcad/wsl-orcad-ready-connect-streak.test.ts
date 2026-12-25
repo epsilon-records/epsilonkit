@@ -65,7 +65,10 @@ const transport = {
 }
 // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the mocked steps only name the target.
 const conn = transport as unknown as OrcadHostTransport
-const key = orcadLaunchBlockStreakKey(conn, '/home/u/.orca-remote/.orcad-activation-transaction')
+const key = orcadLaunchBlockStreakKey(
+  conn,
+  '/home/u/.epsilonkit-remote/.orcad-activation-transaction'
+)
 let clockMs = 0
 
 beforeEach(() => {

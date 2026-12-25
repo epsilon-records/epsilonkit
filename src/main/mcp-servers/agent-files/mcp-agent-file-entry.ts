@@ -67,7 +67,7 @@ export function mcpAgentFileHeldPath(path: string, userDataPath: string): string
 export function mcpAgentFileMarkers(userDataPath: string): ManagedTomlMarkers {
   const tag = instanceHash(userDataPath).slice(0, 12)
   return {
-    startMarker: `# BEGIN ORCA MCP SERVERS ${tag}`,
-    endMarker: `# END ORCA MCP SERVERS ${tag}`
+    startMarker: `# BEGIN EPSILONKIT MCP SERVERS ${tag}`,
+    endMarker: `# END EPSILONKIT MCP SERVERS ${tag}`
   }
 }

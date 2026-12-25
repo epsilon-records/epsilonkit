@@ -247,7 +247,7 @@ it('stays legacy and writes nothing when the local footprint reader finds an exi
   mkdirSync(join(home, '.claude'), { recursive: true })
   writeFileSync(
     join(home, '.claude', 'settings.json'),
-    JSON.stringify({ hooks: { Stop: [{ hooks: [{ command: 'orca-agent-status stop' }] }] } })
+    JSON.stringify({ hooks: { Stop: [{ hooks: [{ command: 'epsilonkit-agent-status stop' }] }] } })
   )
   const store = createAsyncTestStore(scope)
   await startProof(store, { readFootprint: localFootprint(home) })
@@ -577,8 +577,8 @@ it('treats every Orca data root, inherited custom root, SQLite-only entry, and s
     'user-data/orca-profile-index.json.bak',
     'user-data/orca-data.json',
     'user-data/orca-profile-state.sqlite',
-    'home/.orca/marker',
-    'home/.orca-remote/marker',
+    'home/.epsilonkit/marker',
+    'home/.epsilonkit-remote/marker',
     'home/.config/orca/x',
     'home/.local/share/Orca/x',
     'home/Library/Application Support/orca-dev/x',

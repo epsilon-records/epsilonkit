@@ -60,7 +60,7 @@ const AGENT_SPECS: Record<AgentHookTarget, AgentFootprintSpec> = {
   codex: {
     homeDir: '.codex',
     configFiles: ['hooks.json', 'config.toml'],
-    orcaNamedFiles: ['orca-agent-status.config.toml'],
+    orcaNamedFiles: ['epsilonkit-agent-status.config.toml'],
     homeEnv: ['CODEX_HOME']
   },
   qoder: cliSettingsSpec('.qoder', ['QODER_CONFIG_DIR'], 'QODER_CLI_HOME'),

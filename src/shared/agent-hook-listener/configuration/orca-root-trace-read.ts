@@ -73,7 +73,7 @@ export function knownOrcaAccountRoots(
     ...new Set([
       ...inheritedRoots,
       join(home, '.epsilonkit'),
-      join(home, '.orca-remote'),
+      join(home, '.epsilonkit-remote'),
       ...parents.flatMap((parent) => ORCA_FOLDER_NAMES.map((name) => join(parent, name)))
     ])
   ]

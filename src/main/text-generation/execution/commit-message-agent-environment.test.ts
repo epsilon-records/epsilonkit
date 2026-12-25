@@ -5,7 +5,7 @@ import {
   type CommitMessageAgentRuntimeTarget
 } from './commit-message-agent-environment'
 
-const WSL_CONFIG_DIR = '/home/user/.local/share/orca/claude-profiles/wsl-account/home'
+const WSL_CONFIG_DIR = '/home/user/.local/share/epsilonkit/claude-profiles/wsl-account/home'
 const HOST_CONFIG_DIR =
   'C:\\Users\\user\\AppData\\Roaming\\orca\\claude-profiles\\host-account\\home'
 

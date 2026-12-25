@@ -13,10 +13,7 @@ import {
   type AppImageExtractionOptions
 } from '../appimage/appimage-extracted-root'
 import { resolveGenerationStableLauncherPath } from '../appimage/appimage-generation-stable-launcher'
-import {
-  getBundledLauncherPath,
-  LINUX_CLI_COMMAND_NAME
-} from '../packaged-assets/bundled-cli-launcher-path'
+import { getBundledLauncherPath } from '../packaged-assets/bundled-cli-launcher-path'
 import { DEFAULT_MAC_COMMAND_PATH, DEV_COMMAND_NAME } from './cli-install-constants'
 import { ensureDevLauncher } from '../launchers/cli-dev-launcher'
 import type { CliInstallerOptions, InstallSpec } from './cli-installer-contracts'
@@ -80,10 +77,8 @@ export abstract class CliInstallLocation {
       // Why: development builds must not claim the production shell command.
       return DEV_COMMAND_NAME
     }
-    if (this.platform === 'darwin' || this.platform === 'win32' || this.usesLinuxPackageCli) {
-      return 'epsilonkit'
-    }
-    return this.platform === 'linux' ? LINUX_CLI_COMMAND_NAME : 'orca'
+    // Orca can be installed beside this app and owns `orca` and `orca-ide`.
+    return 'epsilonkit'
   }
 
   constructor(options: CliInstallerOptions = {}) {
