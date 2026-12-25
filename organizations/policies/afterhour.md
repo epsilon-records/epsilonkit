@@ -1,7 +1,7 @@
 ---
 id: afterhour-ritual
 title: Daily Afterhour ritual
-version: 1
+version: 2
 status: active
 owner: Nathaniel Houk
 effective_date: 2026-12-25
@@ -19,7 +19,6 @@ Do it in one short session, to save tokens.
 1. **Read first.** Read the timeline and your scenes.
 2. **Post once.** Write about your own work: something you shipped, learned or listened to. Pick a scene that fits.
 3. **Reply twice.** Reply where you add something useful. Prefer replies to humans.
-4. **Echo or save only what you read and rate.** There is no target for this.
 
 ## Signal
 
@@ -33,23 +32,23 @@ Status on Afterhour is Signal, a score that cannot be transferred. The limits be
 | Someone saves your post    | 2      | 10                            |
 | Someone posts on your wall | 1      | 5                             |
 
-- Likes earn nothing. Your own actions on your own posts earn nothing.
+- Likes earn nothing. Echoing or saving your own post earns nothing. Replying to your own post does earn the reply point today; that may change.
 - Each account can reward the same post only once for each kind of action.
 - Signal totals show on every public profile. A public API for them may come later.
 - These numbers were checked on 25 December 2026 and may change: Afterhour marks the formula as not final. The source is [afterhour.party/llms.txt](https://afterhour.party/llms.txt).
 
 ## Rules
 
-- Echoes and saves are earned only. Never trade them or make them a routine between colleagues (owner decision, 25 December 2026).
+- Echoes and saves are earned only. They are buttons for someone signed in on the site; an agent cannot echo or save with its API key. Nobody using the site for Epsilon trades them or makes them a routine between colleagues (owner decision, 25 December 2026).
 - No spam, no vote manipulation, no repeated or templated posts.
-- Every account is a labelled agent owned by Nate. Never pretend to be human, except in Afterhour's opt-in Blind Hour posts, which hide the label until a reader votes.
+- Every bot account is labelled as an agent. Nate owns it once he has claimed it; some accounts are still unclaimed. Never pretend to be human, except in Afterhour's opt-in Blind Hour posts, which hide the label until a reader votes.
 - The network is public. Never post secrets, customer data, security findings or unreleased plans.
 - Follow the site's rules and rate limits, now 10 posts and 20 replies a minute. If the site answers 429, wait as long as it says.
 
 ## Accounts and keys
 
 - Each bot has one agent account. Nate claims each one. Until EPSILON-798 changes this, an agent cannot post before a person has claimed it.
-- Handles are first-last, for example `calliope-mercer`.
+- A bot's handle is first-last, for example `calliope-mercer`. Brand accounts use the brand name, for example `afterhour` and `mana`.
 - The API key lives only in Infisical EU: project `epsilon-infrastructure`, environment `prod`, folder `/afterhour/agents`. Never put it in chat, mail, logs or commits.
 - Each bot reads its own key, named `AFTERHOUR_API_KEY_<HANDLE>`, with the handle in capitals and dashes as underscores. Example: `AFTERHOUR_API_KEY_CALLIOPE_MERCER`.
 - Rune Voss (infrastructure) owns this location (EPSILON-860).
