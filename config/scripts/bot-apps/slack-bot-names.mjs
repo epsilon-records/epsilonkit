@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 // Sets each connected bot's Slack app name and display name to "First Last" through Slack's App
-// Manifest API. Previews by default; --apply changes Slack. The token is typed at a hidden prompt and
-// stays in memory.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+// Manifest API. Previews by default; --apply changes Slack. A person types the token at a hidden
+// prompt; a runner passes tokens in the environment and gets a rotated one back through a file.
+// Tokens stay in memory and the new refresh token; nothing prints one.
+import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { createInterface } from 'node:readline/promises'
 import { setTimeout as sleep } from 'node:timers/promises'
@@ -40,8 +41,19 @@ const USAGE = `Usage: node config/scripts/bot-apps/slack-bot-names.mjs [options]
   --confirm           show old and new names, then ask before changing them
   --apply             change the names in Slack without asking
   --restore <file>    put back the names saved in this file (preview unless --apply)
+  --refresh-out <file> where to leave the new refresh token after a rotation
   --team <id>         the Slack workspace, when bots are in more than one
-  --state <file>      Orca's profile-state.db, when it is not in the usual place`
+  --state <file>      Orca's profile-state.db, when it is not in the usual place
+
+Environment, for running unattended (a runner injects these from Infisical):
+  SLACK_BOT_NAMES_ACCESS_TOKEN   a current xoxe.xoxp- token; used as is, nothing is rotated
+  SLACK_BOT_NAMES_REFRESH_TOKEN  an xoxe- token; rotated into an access token before work starts,
+                                 and into a new one again if the token dies mid-run
+  SLACK_BOT_NAMES_REFRESH_TOKEN_FILE  the file --refresh-out writes the new refresh token to; the
+                                 runner saves it back to Infisical, because rotating spends the old
+With a refresh token and nowhere to write the new one, the run refuses to start: it would burn
+the key. With no environment token, one is typed at a hidden prompt. Failing apps leave ALERT
+lines on stderr and exit 1.`
 
 class SlackError extends Error {
   constructor(method, code, pointers = []) {
@@ -59,6 +71,125 @@ export function checkToken(token) {
       ? 'That is the refresh token. Paste the access token, which starts with xoxe.xoxp-'
       : 'That is not a configuration access token. It starts with xoxe.xoxp-'
   )
+}
+
+export function checkRefresh(token) {
+  if (/^xoxe-[\w-]+$/.test(token)) {
+    return token
+  }
+  throw new Error(
+    token.startsWith('xoxe.xoxp-')
+      ? 'That is the access token. The environment needs the refresh token, which starts with xoxe-'
+      : 'That is not a refresh token. It starts with xoxe-'
+  )
+}
+
+/** What the environment hands over: the two tokens and where the rotated refresh token goes. */
+export function envTokens(env = process.env, refreshOut) {
+  const access = (env.SLACK_BOT_NAMES_ACCESS_TOKEN ?? '').trim()
+  const refresh = (env.SLACK_BOT_NAMES_REFRESH_TOKEN ?? '').trim()
+  const outFile = (refreshOut ?? env.SLACK_BOT_NAMES_REFRESH_TOKEN_FILE ?? '').trim()
+  if (access) {
+    checkToken(access)
+  }
+  // Checked before anything is rotated: a spent refresh token is gone for good.
+  if (refresh && !outFile) {
+    throw new Error(
+      'Rotating spends the refresh token; pass --refresh-out or set SLACK_BOT_NAMES_REFRESH_TOKEN_FILE so the next run gets the new one'
+    )
+  }
+  if (refresh) {
+    checkRefresh(refresh)
+  }
+  return { access, refresh, outFile }
+}
+
+/** Trades a refresh token for a ~12-hour configuration access token. Slack sends a new refresh
+ *  token with every rotation and spends the old one, so tooling.tokens.rotate takes form encoding
+ *  and no Authorization header, unlike the other calls. */
+export async function rotateToken(refresh, { fetch = globalThis.fetch } = {}) {
+  checkRefresh(refresh)
+  const response = await fetch('https://slack.com/api/tooling.tokens.rotate', {
+    method: 'POST',
+    body: new URLSearchParams({ grant_type: 'refresh_token', refresh_token: refresh }),
+    redirect: 'error',
+    signal: AbortSignal.timeout(30_000)
+  })
+  const answer = await response.json().catch(() => null)
+  if (!answer?.ok) {
+    throw new SlackError('tooling.tokens.rotate', answer?.error ?? `HTTP ${response.status}`)
+  }
+  if (!answer.token || !answer.refresh_token) {
+    throw new Error('tooling.tokens.rotate: Slack said yes but sent no tokens back')
+  }
+  return { token: answer.token, refresh: answer.refresh_token, team: answer.team_id }
+}
+
+/** Leaves the new refresh token where the runner can read it: private, and whole or absent. */
+export function saveRefresh(file, token) {
+  mkdirSync(dirname(file), { recursive: true, mode: 0o700 })
+  const next = `${file}.next`
+  writeFileSync(next, `${token}\n`, { mode: 0o600 })
+  renameSync(next, file)
+}
+
+/** The access token for this run, without asking a person if the environment has the keys.
+ *  `renew` rotates again (used when the token dies mid-run) or is null for a fixed token. */
+export async function acquireToken({
+  env = process.env,
+  refreshOut,
+  ask,
+  rotate = rotateToken,
+  save = saveRefresh,
+  log = () => {}
+}) {
+  const { access, refresh, outFile } = envTokens(env, refreshOut)
+  if (access) {
+    return { token: access, renew: null }
+  }
+  if (!refresh) {
+    return { token: checkToken(await ask()), renew: null }
+  }
+  let current = refresh
+  const renew = async () => {
+    const fresh = await rotate(current)
+    current = fresh.refresh
+    // Saved before the access token is spent on any change, so a crash cannot strand the new key.
+    save(outFile, fresh.refresh)
+    log('Rotated a fresh Slack access token.')
+    return fresh.token
+  }
+  return { token: await renew(), renew, outFile }
+}
+
+/** When a dead token left apps unhandled, rotate once and run those apps again; the rest stand. */
+export async function renewAndRetry({ outcomes, renew, run, log = () => {} }) {
+  const stuck = outcomes.filter(
+    ({ outcome, code }) =>
+      outcome === 'not reached' || (outcome === 'failed' && TOKEN_ERRORS.has(code))
+  )
+  if (stuck.length === 0 || !renew) {
+    return outcomes
+  }
+  let token
+  try {
+    token = await renew()
+  } catch (error) {
+    log(`Could not rotate again: ${shown(error.message)}`)
+    return outcomes
+  }
+  const again = await run(
+    token,
+    stuck.map(({ target }) => target)
+  )
+  return [...outcomes.filter((entry) => !stuck.includes(entry)), ...again]
+}
+
+/** One stderr line per app that needs attention, code included (app_not_found, invalid_manifest…). */
+export function alertLines(outcomes) {
+  return outcomes
+    .filter(({ outcome }) => outcome === 'failed' || outcome === 'not reached')
+    .map(({ target, reason }) => `ALERT: ${target.label}: ${reason}`)
 }
 
 /** Every bot with a Slack app, its new name, and its app's id. */
@@ -193,7 +324,7 @@ const describe = ({ app, display }) => `app "${shown(app)}", display "${shown(di
  *  app never stops the rest, and a rejected token leaves the rest marked as not reached. */
 export async function changeNames({ targets, call, apply, backupDir, log, wait = sleep }) {
   const outcomes = []
-  const end = (target, outcome, reason) => outcomes.push({ target, outcome, reason })
+  const end = (target, outcome, reason, code) => outcomes.push({ target, outcome, reason, code })
   let updatedBefore = false
   let rejected
   for (const target of targets) {
@@ -238,7 +369,7 @@ export async function changeNames({ targets, call, apply, backupDir, log, wait =
         `  Changed and checked.${answer.permissions_updated ? ' Slack says to reinstall it.' : ''}`
       )
     } catch (error) {
-      end(target, 'failed', shown(error.message))
+      end(target, 'failed', shown(error.message), error.code)
       log(`${target.label}: FAILED, ${shown(error.message)}`)
       if (TOKEN_ERRORS.has(error.code)) {
         rejected = `Slack stopped accepting the token (${error.code})`
@@ -311,6 +442,7 @@ async function main() {
       apply: { type: 'boolean', default: false },
       confirm: { type: 'boolean', default: false },
       help: { type: 'boolean', default: false },
+      'refresh-out': { type: 'string' },
       only: { type: 'string', multiple: true, default: [] },
       restore: { type: 'string' },
       state: { type: 'string' },
@@ -336,18 +468,31 @@ async function main() {
       ? []
       : bots.filter((bot) => !(bot.slackApps?.length || bot.slack)).map((bot) => bot.name)
   console.log(`${targets.length} Slack app${targets.length === 1 ? '' : 's'} to check.`)
-  const token = checkToken(await askHidden('Slack configuration access token (hidden): '))
+  let { token, renew } = await acquireToken({
+    refreshOut: values['refresh-out'],
+    ask: () => askHidden('Slack configuration access token (hidden): ')
+  })
   const stamp = new Date().toISOString().replace(/[:.]/g, '-')
   const folder = join(homedir(), '.local/state/epsilonkit')
   const change = (chosen, apply) =>
     changeNames({
       targets: chosen,
+      // Reads `token` at call time, so a mid-run rotation applies to the retry.
       call: slackClient(token, { log: console.log }),
       apply,
       backupDir: join(folder, 'slack-manifests', stamp),
       log: console.log
     })
   let outcomes = await change(targets, values.apply)
+  outcomes = await renewAndRetry({
+    outcomes,
+    renew,
+    run: async (fresh, chosen) => {
+      token = fresh
+      return change(chosen, values.apply)
+    },
+    log: console.log
+  })
   const waiting = outcomes.filter(({ outcome }) => outcome === 'would change')
   if (values.confirm && !values.apply && waiting.length > 0) {
     const minutes = waiting.length
@@ -368,6 +513,10 @@ async function main() {
   const file = join(reports, `${stamp}.txt`)
   writeFileSync(file, `${text}\n`, { mode: 0o600, flag: 'wx' })
   console.log(`\n${text}\n\nSaved this report: ${file}`)
+  const alerts = alertLines(outcomes)
+  if (alerts.length > 0) {
+    console.error(alerts.join('\n'))
+  }
   process.exitCode = outcomes.some(({ outcome }) => /failed|not reached/.test(outcome)) ? 1 : 0
 }
 

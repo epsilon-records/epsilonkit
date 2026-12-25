@@ -3,15 +3,23 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, expect, it } from 'vitest'
 import {
+  acquireToken,
+  alertLines,
   changeNames,
+  checkRefresh,
   checkToken,
+  envTokens,
+  renewAndRetry,
   report,
   restoreTarget,
+  rotateToken,
+  saveRefresh,
   slackBots,
   slackClient
 } from './slack-bot-names.mjs'
 
 const TOKEN = 'xoxe.xoxp-1-mock-token'
+const REFRESH = 'xoxe-1-mock-refresh'
 let root
 let lines
 let waits
@@ -159,6 +167,162 @@ it('takes only an access token', () => {
   expect(checkToken(TOKEN)).toBe(TOKEN)
   expect(() => checkToken('xoxe-1-refresh')).toThrow('refresh token')
   expect(() => checkToken('xoxb-bot')).toThrow('not a configuration access token')
+})
+
+it('takes only a refresh token', () => {
+  expect(checkRefresh(REFRESH)).toBe(REFRESH)
+  expect(() => checkRefresh(TOKEN)).toThrow('access token')
+  expect(() => checkRefresh('xoxb-bot')).toThrow('not a refresh token')
+})
+
+it('rotates a form-encoded request with no auth header, and keeps both new tokens', async () => {
+  let request
+  const fetch = async (url, init) => {
+    request = { url, ...init }
+    return new Response(
+      JSON.stringify({ ok: true, token: TOKEN, refresh_token: 'xoxe-1-next', team_id: 'T9' })
+    )
+  }
+  expect(await rotateToken(REFRESH, { fetch })).toEqual({
+    token: TOKEN,
+    refresh: 'xoxe-1-next',
+    team: 'T9'
+  })
+  expect(request.url).toBe('https://slack.com/api/tooling.tokens.rotate')
+  expect(request.headers).toBeUndefined()
+  expect(String(request.body)).toBe(`grant_type=refresh_token&refresh_token=${REFRESH}`)
+
+  const refused = async () =>
+    new Response(JSON.stringify({ ok: false, error: 'invalid_refresh_token' }))
+  await expect(rotateToken(REFRESH, { fetch: refused })).rejects.toThrow(
+    'tooling.tokens.rotate: invalid_refresh_token'
+  )
+  await expect(rotateToken('xoxb-bot', { fetch })).rejects.toThrow('not a refresh token')
+})
+
+it('refuses to rotate when the new key would have nowhere to go, without spending the old one', () => {
+  expect(() => envTokens({ SLACK_BOT_NAMES_REFRESH_TOKEN: REFRESH })).toThrow(
+    'SLACK_BOT_NAMES_REFRESH_TOKEN_FILE'
+  )
+  expect(envTokens({}, 'keep/here')).toEqual({ access: '', refresh: '', outFile: 'keep/here' })
+})
+
+it('works unattended: env access first, then rotation with the new key saved before use', async () => {
+  const out = join(root, 'runner', 'refresh.token')
+  const seen = []
+  let next = 0
+  const rotate = async (current) => {
+    seen.push(current)
+    return { token: `xoxe.xoxp-1-fresh-${next++}`, refresh: `xoxe-1-after-${next}` }
+  }
+  const asked = () => {
+    throw new Error('prompted a person who is not there')
+  }
+  const fixed = await acquireToken({
+    env: { SLACK_BOT_NAMES_ACCESS_TOKEN: TOKEN },
+    ask: asked,
+    rotate,
+    save: () => {
+      throw new Error('saved')
+    }
+  })
+  expect(fixed).toEqual({ token: TOKEN, renew: null })
+
+  const log = []
+  const rotated = await acquireToken({
+    env: { SLACK_BOT_NAMES_REFRESH_TOKEN: REFRESH, SLACK_BOT_NAMES_REFRESH_TOKEN_FILE: out },
+    ask: asked,
+    rotate,
+    save: saveRefresh,
+    log: (line) => log.push(line)
+  })
+  expect(rotated.token).toBe('xoxe.xoxp-1-fresh-0')
+  // The spent key is already replaced where the runner reads it, before any change is attempted.
+  expect(readFileSync(out, 'utf8')).toBe('xoxe-1-after-1\n')
+  expect(statSync(out).mode & 0o777).toBe(0o600)
+  expect(await rotated.renew()).toBe('xoxe.xoxp-1-fresh-1')
+  expect(seen).toEqual([REFRESH, 'xoxe-1-after-1'])
+  expect(readFileSync(out, 'utf8')).toBe('xoxe-1-after-2\n')
+  expect(log.join('\n')).not.toContain('xoxe')
+
+  const typed = await acquireToken({ env: {}, ask: async () => TOKEN, rotate, save: saveRefresh })
+  expect(typed).toEqual({ token: TOKEN, renew: null })
+})
+
+it('writes the whole new key or none of it', () => {
+  const out = join(root, 'deep', 'refresh.token')
+  saveRefresh(out, REFRESH)
+  expect(readFileSync(out, 'utf8')).toBe(`${REFRESH}\n`)
+  expect(readdirSync(join(root, 'deep'))).toEqual(['refresh.token'])
+  expect(statSync(out).mode & 0o777).toBe(0o600)
+})
+
+it('rotates once when the token dies mid-run, then finishes only the apps it lost', async () => {
+  const targets = [target('A1', 'Pepper Quill'), target('A2', 'Rune Voss')]
+  const dead = async () => {
+    throw Object.assign(new Error('apps.manifest.export: token_expired'), {
+      code: 'token_expired'
+    })
+  }
+  const lost = await changeNames({
+    targets,
+    apply: true,
+    call: dead,
+    backupDir: join(root, 'lost'),
+    log,
+    wait
+  })
+  expect(lost.map(({ outcome }) => outcome)).toEqual(['failed', 'not reached'])
+
+  let retried
+  const done = await renewAndRetry({
+    outcomes: lost,
+    renew: async () => 'xoxe.xoxp-1-rotated',
+    run: async (token, chosen) => {
+      retried = { token, labels: chosen.map((one) => one.label) }
+      return chosen.map((one) => ({ target: one, outcome: 'already right' }))
+    }
+  })
+  expect(retried).toEqual({
+    token: 'xoxe.xoxp-1-rotated',
+    labels: ['Pepper Quill', 'Rune Voss']
+  })
+  expect(done.map(({ outcome }) => outcome)).toEqual(['already right', 'already right'])
+
+  let passes = 0
+  const still = await renewAndRetry({
+    outcomes: done,
+    renew: async () => {
+      passes++
+      return 'unused'
+    },
+    run: async () => {
+      throw new Error('ran again')
+    }
+  })
+  expect([passes, still]).toEqual([0, done])
+
+  const broke = await renewAndRetry({
+    outcomes: lost,
+    renew: async () => {
+      throw Object.assign(new Error('tooling.tokens.rotate: invalid_refresh_token'), {
+        code: 'invalid_refresh_token'
+      })
+    },
+    run: async () => {
+      throw new Error('ran after a failed rotation')
+    },
+    log
+  })
+  expect(broke.map(({ outcome }) => outcome)).toEqual(['failed', 'not reached'])
+  expect(lines.join('\n')).toContain('invalid_refresh_token')
+  expect(lines.join('\n')).not.toContain('xoxe.xoxp')
+})
+
+it('alerts on every app that did not end well, with Slack’s code', async () => {
+  const gone = await run([target('GONE', 'Ada Vale')], true)
+  expect(alertLines(gone)).toEqual(['ALERT: Ada Vale: apps.manifest.export: app_not_found'])
+  expect(alertLines(await run([target('A1', 'Pepper Quill')], true))).toEqual([])
 })
 
 it('finds each connected bot’s app and new name', () => {
