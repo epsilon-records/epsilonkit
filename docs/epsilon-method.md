@@ -5,7 +5,8 @@ testable spec, one-shot the implementation with agents, then iterate in agile lo
 the spec kept alive as the contract.
 
 Owner: Nate Houk. Named and first described by the owner on 25 December; asked by Nate via
-Pepper Quill. The reusable engineering patterns the method leans on are catalogued in
+Pepper Quill. The engineering discipline within it is **EXP — Epsilon Extreme Programming**
+(pronounced "experience"). The reusable patterns the method leans on are catalogued in
 [Epsilon Patterns](epsilon-patterns.md).
 
 ## Why an AI-era method is needed
@@ -142,7 +143,7 @@ The spec dies when reading it stops being useful. Four mechanisms prevent that:
 ## TDD and coverage
 
 The spec is only a contract if something enforces it. That something is the test suite,
-which under this method is built test-first and measured to the last line.
+which under EXP is built test-first and measured to the last line.
 
 **Always write the test first.** In both the one-shot and iterate phases, no
 implementation is written before the test that specifies it. The order is fixed: spec
@@ -190,23 +191,26 @@ purchased by skipping spec updates — that shows up as spec drift climbing and 
 climbing a sprint later. The failure mode of "waterfall-washing" is a frozen spec nobody
 dares edit — that shows up as cycle time exploding in the spec phase.
 
-## Naming: Epsilon Method vs. XEP
+## Naming: Epsilon Method vs. EXP
 
-The umbrella process is the **Epsilon Method**. If a punchy internal name for the
-engineering discipline inside it — test-first, 100% coverage, mutation-gated, spec as
-contract — is wanted, **Extreme Epsilon Programming (XEP)** is the candidate, in the
-tradition of Extreme Programming. Pros and cons:
+Two names for one idea, split by scope. The umbrella process — spec, one-shot, iterate — is
+the **Epsilon Method**. The engineering discipline inside it (test-first, 100% coverage,
+mutation-gated, spec as contract) is **EXP — Epsilon Extreme Programming**, in the tradition
+of Extreme Programming. EXP is short for "experience" and pronounced "experience": the
+punchy name is meant to be said as the word it abbreviates, so saying the discipline's name
+also says what it produces — the experience that turns a frozen spec into shipped software.
 
-|                  | XEP (Extreme Epsilon Programming)                                                                                                              | Epsilon Method                                    |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| **Memorability** | Punchy, quotable, signals deliberate intensity                                                                                                 | Plain, describes itself                           |
-| **Precision**    | Names the discipline (TDD, coverage gates), not the whole process                                                                              | Names the whole spec → one-shot → iterate process |
-| **Connotation**  | "Extreme" invites "too aggressive" pushback before the idea is heard; XP baggage (pair programming, weekly metaphors) people may wrongly infer | No baggage; works in external docs and marketing  |
-| **Necessity**    | Internally useful shorthand when distinguishing culture from process                                                                           | One name is simpler if no shorthand is needed     |
+|                  | EXP (Epsilon Extreme Programming)                                                        | Epsilon Method                                                |
+| ---------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| **Scope**        | The discipline and the friendly name: TDD, coverage gates, mutation testing, no-smell CI | The whole process: spec → one-shot → iterate                  |
+| **Memorability** | Punchy, quotable, one word — and that word is "experience"                               | Plain, describes itself                                       |
+| **Usage**        | Internal culture: how we write and check code                                            | Docs, positioning, external explanation: how we plan and ship |
+| **Risk**         | Stretched to mean the whole process, blurring the freeze/one-shot rules                  | Too bland as a rallying name for the discipline itself        |
 
-Default to **Epsilon Method** in all docs, externally and internally. Adopt **XEP** only
-as informal internal shorthand if the team starts wanting to name the discipline apart
-from the process; it is not required by anything in this document.
+Use **Epsilon Method** when referring to the process and **EXP** when referring to the
+engineering discipline; neither replaces the other. Where a sentence needs one name for
+everything in this document, **Epsilon Method** is the umbrella and EXP is a named part of
+it.
 
 ## In one paragraph
 

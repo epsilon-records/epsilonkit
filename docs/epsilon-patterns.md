@@ -1,7 +1,8 @@
 # Epsilon Patterns
 
-A catalogue of the engineering patterns the [Epsilon Method](epsilon-method.md) relies on.
-Each is a reusable solution to a recurring problem in this codebase, written for the era of
+A catalogue of the engineering patterns behind the [Epsilon Method](epsilon-method.md) and
+its discipline, **EXP — Epsilon Extreme Programming** (pronounced "experience"). Each is a
+reusable solution to a recurring problem in this codebase, written for the era of
 AI-agent-built software: patterns that keep an agent's output coherent, reviewable, and
 cheap to change.
 
