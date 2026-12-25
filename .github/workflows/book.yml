@@ -1,0 +1,122 @@
+name: Epsilon book
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'docs/book/**'
+      - 'docs/site/content/docs/book/**'
+      - 'config/scripts/book/**'
+      - '.github/workflows/book.yml'
+  push:
+    tags:
+      - 'epsilon-book-v*'
+
+permissions:
+  contents: read
+
+env:
+  MDBOOK_VERSION: 0.4.51
+
+jobs:
+  build:
+    name: Build (HTML, PDF, EPUB)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Install mdBook
+        run: |
+          set -euo pipefail
+          curl -sSfL -o mdbook.tar.gz \
+            "https://github.com/rust-lang/mdBook/releases/download/v${MDBOOK_VERSION}/mdbook-v${MDBOOK_VERSION}-x86_64-unknown-linux-gnu.tar.gz"
+          sudo tar xzf mdbook.tar.gz -C /usr/local/bin mdbook
+          mdbook --version
+
+      - name: Install export tools
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pandoc libnss3 libnspr4
+          npx -y @puppeteer/browsers install chrome-headless-shell@stable --path "$RUNNER_TEMP/browsers"
+          echo "BOOK_CHROME=$(find "$RUNNER_TEMP/browsers" -type f -name 'chrome-headless-shell' | head -1)" >> "$GITHUB_ENV"
+
+      - name: mdBook HTML build
+        run: mdbook build docs/book
+
+      - name: Verify docs-site sync is committed and current
+        run: |
+          set -euo pipefail
+          node config/scripts/book/sync-book-to-site.mjs
+          git add --intent-to-add docs/site/content/docs/book
+          git diff --exit-code -- docs/site/content/docs/book || {
+            echo "::error::docs/site/content/docs/book is out of sync with docs/book/src. Run 'pnpm book:sync' and commit the result."
+            exit 1
+          }
+
+      - name: Export PDF and EPUB
+        run: node docs/book/export.mjs
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: epsilon-book-build
+          path: |
+            docs/book/dist/epsilon-book.pdf
+            docs/book/dist/epsilon-book.epub
+            docs/book/book/
+          if-no-files-found: error
+
+  release:
+    name: Publish preprint release
+    if: startsWith(github.ref, 'refs/tags/epsilon-book-v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Install mdBook
+        run: |
+          set -euo pipefail
+          curl -sSfL -o mdbook.tar.gz \
+            "https://github.com/rust-lang/mdBook/releases/download/v${MDBOOK_VERSION}/mdbook-v${MDBOOK_VERSION}-x86_64-unknown-linux-gnu.tar.gz"
+          sudo tar xzf mdbook.tar.gz -C /usr/local/bin mdbook
+
+      - name: Install export tools
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pandoc libnss3 libnspr4
+          npx -y @puppeteer/browsers install chrome-headless-shell@stable --path "$RUNNER_TEMP/browsers"
+          echo "BOOK_CHROME=$(find "$RUNNER_TEMP/browsers" -type f -name 'chrome-headless-shell' | head -1)" >> "$GITHUB_ENV"
+
+      - name: Export PDF and EPUB (builds HTML via mdbook)
+        run: node docs/book/export.mjs
+
+      - name: Zip HTML build
+        run: cd docs/book && zip -qr ../../epsilon-book-html.zip book
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          VERSION="${GITHUB_REF_NAME#epsilon-book-}"
+          gh release create "$GITHUB_REF_NAME" \
+            docs/book/dist/epsilon-book.pdf \
+            docs/book/dist/epsilon-book.epub \
+            epsilon-book-html.zip \
+            --title "Epsilon: The Method, the Discipline, and the Patterns — ${VERSION}" \
+            --latest=false \
+            --notes-file <(printf '%s\n' \
+              "Preprint ${VERSION} of the Epsilon book." \
+              "" \
+              "- **PDF** — print edition rendered from the mdBook HTML with headless Chromium (Mermaid diagrams rasterised)." \
+              "- **EPUB** — reading edition from pandoc (Mermaid sources included; diagram images require the PDF/HTML edition)." \
+              "- **HTML** — full site build." \
+              "" \
+              "Source and changelog: docs/book/ in this repository. Comments: file against EPSILON-879.")

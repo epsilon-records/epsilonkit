@@ -1,0 +1,26 @@
+# mdBook configuration for "Epsilon: The Method, the Discipline, and the Patterns".
+# Build:  mdbook build            (from this directory)
+# Serve:  mdbook serve            (live reload while writing)
+# Site sync: pnpm book:sync  (root of the repo) — mirrors src/ into docs/site/content/docs/book
+[book]
+title = "Epsilon: The Method, the Discipline, and the Patterns"
+authors = ["Nate Houk (owner); written for him via Pepper Quill"]
+description = "Building software with AI agents without losing the specification: the Epsilon Method, Epsilon Extreme Programming (EXP), and a catalogue of Epsilon Patterns."
+language = "en"
+multilingual = false
+src = "src"
+
+[build]
+build-dir = "book"
+
+[output.html]
+smart-punctuation = true
+mathjax-support = false
+additional-js = ["mermaid-init.js"]
+git-repository-url = "https://github.com/epsilon-records/epsilonkit"
+git-repository-icon = "fa-github"
+edit-url-template = "https://github.com/epsilon-records/epsilonkit/edit/main/{path}"
+
+[output.html.fold]
+enable = true
+level = 1
