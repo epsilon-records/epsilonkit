@@ -7,7 +7,7 @@ import { ImagePlaceholder } from '@/components/docs/prose'
 
 The terminal is the heart of an EpsilonKit worktree: xterm.js under the hood — the same renderer VS Code uses — reshaped around how agents actually behave. Tabs carry agent identity and live state, panes are owned by a background daemon so work survives window quits, and your Ghostty or Warp setup follows you in.
 
-_(Rendering and the PTY daemon are engine internals shared with Orca / Pi; the workflow surface above them is EpsilonKit's.)_
+_(Rendering and the PTY daemon are engine internals from the same lineage as Pi; the workflow surface above them is EpsilonKit's.)_
 
 <ImagePlaceholder
   src="/docs/videos/ghostty-style-terminal.mp4"
@@ -224,4 +224,4 @@ Quick Commands save terminal commands you run often, such as `npm run dev`, `pnp
 
 Each command has a label, command text, and scope. Use **Global** for commands that apply everywhere, or **Project** to show the command only in worktrees for a specific repo. The tab-bar button opens a fresh terminal tab and runs the command; the terminal context menu can insert commands into the current terminal. Use the copy control on a command row (Settings list, tab-bar menu, or [mobile Quick Commands](/docs/mobile#quick-commands)) to put the command body on the clipboard.
 
-When you work with a paired [Remote EpsilonKit Server](/docs/remote-servers) (or another execution host), the picker can show **local and remote** collections side by side, labeled by host (for example _Local Mac_ and _Orca Server_). **Saved on** is where the command is stored; running a command still executes in the terminal or workspace where you invoke it — so a client-owned command can run inside a remote worktree. Older servers that do not advertise multi-host Quick Commands fall back to the local-only list.
+When you work with a paired [Remote EpsilonKit Server](/docs/remote-servers) (or another execution host), the picker can show **local and remote** collections side by side, labeled by host (for example _Local Mac_ and _Remote server_). **Saved on** is where the command is stored; running a command still executes in the terminal or workspace where you invoke it — so a client-owned command can run inside a remote worktree. Older servers that do not advertise multi-host Quick Commands fall back to the local-only list.

@@ -7,10 +7,10 @@ Open-source product documentation for [EpsilonKit](https://epsilonkit.co), serve
 
 This package is a **self-contained Next.js app**. It is intentionally **not** a root monorepo workspace member, so installing Electron app dependencies does not pull Next/fumadocs.
 
-> Note: the product docs under `content/docs/` still describe the shipped
-> `orca` CLI because the binary is still named `orca` on macOS/Windows. The CLI
-> rename to `eki` is tracked separately (EPSILON-882); docs content will be
-> rebranded in that ticket, not here.
+> The product docs under `content/docs/` are written for EpsilonKit and document
+> the CLI as `eki`. Builds still install the binary under its legacy engine
+> name until the rename ships (EPSILON-882); pages carry a note where that
+> matters.
 
 ## Local development
 

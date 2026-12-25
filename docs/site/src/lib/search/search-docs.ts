@@ -84,7 +84,7 @@ function toTerms(text: string): string[] {
 
 const STOP_WORDS = new Set(
   toTerms(
-    'a an and are be can do does for from how i in is it my of on or orca the to what when where which with you your'
+    'a an and are be can do does for from how i in is it my of on or the to what when where which with you your'
   )
 )
 

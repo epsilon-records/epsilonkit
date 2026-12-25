@@ -7,7 +7,7 @@ import { Callout, ImagePlaceholder } from '@/components/docs/prose'
 
 A Remote EpsilonKit Server splits the app in two: one machine does the work — projects, worktrees, terminals, provider accounts, agent sessions — while another machine only draws the UI. Your laptop becomes a window onto a runtime that never sleeps.
 
-The pairing protocol and headless runtime are engine components shared with Orca / Pi; this page is the engine reference for that transport, applied to EpsilonKit servers. The easiest setup needs no CLI at all: EpsilonKit desktop on both machines over [Tailscale](https://tailscale.com/) — `eki serve` is only for headless hosts.
+The pairing protocol and headless runtime are engine components from the same lineage as Pi; this page is the engine reference for that transport, applied to EpsilonKit servers. The easiest setup needs no CLI at all: EpsilonKit desktop on both machines over [Tailscale](https://tailscale.com/) — `eki serve` is only for headless hosts.
 
 <Callout title="Beta">
   Remote EpsilonKit Servers are beta. Keep the server and client on a private network path you
@@ -139,7 +139,7 @@ Use `eki serve` when the host should run without the desktop window—for exampl
 Install EpsilonKit and its bundled CLI on the server, then run:
 
 <Callout title="On Linux, start it with orca-ide serve">
-  The Linux CLI is named `orca-ide`, because GNOME Orca's screen reader already owns
+  The Linux CLI is named `orca-ide`, because the GNOME desktop's built-in screen reader already owns
   `/usr/bin/orca`. A packaged `eki serve` does write a bare `orca` into `~/.local/bin`, but only
   while it is starting, so that shim can never be the command that starts the server. Read `orca
   serve` as `orca-ide serve` throughout this page when the host is Linux. See [Install →

@@ -5,7 +5,7 @@ description: What product-usage telemetry EpsilonKit collects, how it differs fr
 
 import { ImagePlaceholder } from '@/components/docs/prose'
 
-This page describes optional product-usage telemetry in packaged EpsilonKit desktop builds, what it excludes, and how to opt out. Accounts, mobile connections, notifications, and other online features have separate data flows, described below. EpsilonKit — an independent fork of Orca by Epsilon Records — has not published a separate policy yet, so the [engine's Privacy Policy](https://orca.dev/privacy) is the reference today. Until EpsilonKit's own collector ships, some of this traffic transits the engine's infrastructure; variable names (`ORCA_TELEMETRY_DISABLED`) and stored identifiers still carry the engine prefix.
+This page describes optional product-usage telemetry in packaged EpsilonKit desktop builds, what it excludes, and how to opt out. Accounts, mobile connections, notifications, and other online features have separate data flows, described below. EpsilonKit, built by Epsilon Records, has not published a separate policy yet; the engine project's published privacy policy is the reference until one ships. Until EpsilonKit's own collector ships, some of this traffic transits the engine's infrastructure; variable names (`ORCA_TELEMETRY_DISABLED`) and stored identifiers still carry the engine prefix.
 
 ## Summary
 
@@ -49,7 +49,7 @@ Remote structured-chat agent-start events are delivered on a best-effort basis t
 - **Support and diagnostics** process material you submit, which can contain project or personal information. Review diagnostic bundles, screenshots, and other attachments before sharing them.
 - **Customer-selected AI providers and agents** receive the context needed for your requested inference under their own terms and your configuration. We do not use customer code or prompts to train our own models; EpsilonKit telemetry settings do not change another provider's training or retention settings.
 
-Turning off optional product telemetry does not turn off processing needed for separately enabled features, erase historical records, or disable your configured AI providers. Website analytics also has a separate scope; see the [Privacy Policy](https://orca.dev/privacy).
+Turning off optional product telemetry does not turn off processing needed for separately enabled features, erase historical records, or disable your configured AI providers. Website analytics also has a separate scope; see the engine project's published Privacy Policy.
 
 ## How to opt out
 

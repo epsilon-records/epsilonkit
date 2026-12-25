@@ -5,7 +5,7 @@ description: Coordinate multi-agent Runs, tasks, supervised workers, messages, a
 
 import { Callout } from '@/components/docs/prose'
 
-Orchestration is EpsilonKit's structured multi-agent layer: a **Run** (namespace + coordinator inbox), **Tasks**, **Dispatches**, supervised **workers**, messages, and decision gates. The run model is engine behavior shared with Orca / Pi; enabling and defaults here are EpsilonKit's.
+Orchestration is EpsilonKit's structured multi-agent layer: a **Run** (namespace + coordinator inbox), **Tasks**, **Dispatches**, supervised **workers**, messages, and decision gates. The run model is engine behavior from the same lineage as Pi; enabling and defaults here are EpsilonKit's.
 
 Use it when you need ownership, completion tracking, or a DAG. To send another agent a one-way message, use `eki orchestration send --to <terminal handle or orca_session_id:<id>> --subject "<topic>" --body "<message>"`; it needs no Run or Task. For full ownership handoffs without supervision, use `worktree create --agent` or `agent launch` from the `orca-cli` skill.
 

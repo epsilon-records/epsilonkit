@@ -18,9 +18,9 @@ The EpsilonKit CLI is **`eki`** — one command-line interface for scripting a r
 <Callout title="Naming note (EPSILON-882)">
   `eki` is the CLI's real name and the name used throughout these docs. The rename is still landing,
   so **today's builds install the binary under its engine name**: `orca` on macOS and Windows,
-  `orca-ide` on Linux (GNOME Orca's screen reader owns `/usr/bin/orca`). Wherever a page shows
-  `eki`, substitute the installed name until the rename ships. Skill identifiers (`--skill orca-cli`
-  and friends) also keep their engine names for now.
+  `orca-ide` on Linux (the GNOME desktop's built-in screen reader owns `/usr/bin/orca`). Wherever a
+  page shows `eki`, substitute the installed name until the rename ships. Skill identifiers
+  (`--skill orca-cli` and friends) also keep their engine names for now.
 </Callout>
 
 The CLI ships with the desktop app; register it under [Settings → General → EpsilonKit CLI](/docs/settings). EpsilonKit keeps its own CLI first on a terminal's `PATH` even when a shell startup file adds an older global install, so scripts and agents always call the CLI that matches the running app. See [Install → Linux](/docs/install#linux) for package specifics.
