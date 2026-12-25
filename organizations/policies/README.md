@@ -18,5 +18,6 @@ Each policy file has frontmatter (`id`, `title`, `version`, `status`, `owner`, `
 - [Daily Afterhour ritual](afterhour.md)
 - [Services that can run as several copies](scalable-services.md)
 - [Worker continuity terms: reincarnation and amnesia](worker-continuity.md)
+- [Privacy and end-to-end encryption](privacy.md)
 
-Owner: Nathaniel Houk. Effective date: 2026-12-23. Version: 4.
+Owner: Nathaniel Houk. Effective date: 2026-12-23. Version: 5.
