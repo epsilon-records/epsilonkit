@@ -14,5 +14,7 @@ Each policy file has frontmatter (`id`, `title`, `version`, `status`, `owner`, `
 - [Who decides](decisions.md)
 - [Forks and upstream updates](forks.md)
 - [DNS changes](dns.md)
+- [Brand identity kit](brand.md)
+- [Daily Afterhour ritual](afterhour.md)
 
 Owner: Nathaniel Houk. Effective date: 2026-12-23. Version: 4.
