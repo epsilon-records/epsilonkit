@@ -10,9 +10,17 @@ supersedes: null
 
 # Brand identity kit
 
-Epsilon looks like well-made hardware: flat colour, black lines, hard shadows, and one lit panel. Every Epsilon site and app uses this kit.
+Epsilon looks like well-made hardware: flat colour, black lines, hard shadows, and one lit panel. Every Epsilon site and app uses this kit, with the exceptions under [Scope](#scope).
 
 Nate made the main choices (logo, neon, accents, Figma) on 24 December 2026. Figma is the only source of truth for design. That replaces `knowledge` shared decision 0058, which kept design in code only.
+
+## Scope
+
+Nate decided this on 25 December 2026.
+
+- The EpsilonKit app follows the kit fully.
+- Offsuit uses the kit for its site, menus and pages. Only the game table may keep its own card-room look.
+- The P = NP site and the Epsilon Chess book keep their own design. The kit does not apply to them.
 
 ## Figma comes first
 
@@ -54,7 +62,7 @@ Brand values are edited only in Figma. `tokens.json` is exported from Figma and 
 | CreativeKit                                                     | Cyan `#5fe3ee`            |
 | Offsuit                                                         | Mint `#abefae`            |
 
-Every other product uses lime until its own accent is approved here, including the Epsilon Audio page. Review MusicKit before it launches.
+Every other product uses lime until its own accent is approved here, including the Epsilon Audio page. MusicKit, DeltaKit, HFTKit, MarkAI and Epsilon Labs will each get their own accent once Nate approves the colour. Review MusicKit before it launches.
 
 **Made by Epsilon:** every product site carries the line "Made by Epsilon" with the Epsilon mark in black on house lime `#c6f432`, whatever the product's accent. Lime is the one colour people learn as Epsilon.
 
