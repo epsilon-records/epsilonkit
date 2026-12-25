@@ -22,6 +22,7 @@ jobs:
         .github/actions/setup-pnpm
         config
         mobile
+        resources/icon-source
         src/packages
 
     defaults:

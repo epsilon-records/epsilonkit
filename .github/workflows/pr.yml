@@ -241,6 +241,11 @@ jobs:
 
       - wait: full-source
 
+      - name: Start shipped WSL helpers and verify account settings
+        run: |
+          node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/remote-host-build/wsl-guest/build-wsl-guest.mjs
+          node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/remote-host-build/wsl-guest/smoke-wsl-accounts.mjs
+
       - name: Decide whether the orcad terminal smoke runs
         id: orcad-smoke-scope
         env:
@@ -265,7 +270,9 @@ jobs:
         if: steps.orcad-smoke-scope.outputs.run == 'true'
         env:
           ORCA_BACKGROUND_LAUNCH: '1'
-        run: pnpm run smoke:orcad-terminal
+        run: |
+          pnpm run smoke:orcad-terminal
+          node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/runtime-verification/packaged-main/smoke-helper-entries.mjs
 
   typecheck:
     name: typecheck

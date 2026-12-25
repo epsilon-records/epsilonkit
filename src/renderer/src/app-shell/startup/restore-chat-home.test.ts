@@ -12,7 +12,7 @@ function startup() {
       agentDefaultSurface: 'chat',
       experimentalActivityCenter: true,
       experimentalAppRail: true,
-      experimentalThreadsView: true
+      showThreadsSection: true
     },
     activeView: 'terminal',
     activeWorktreeId: 'repo',
@@ -80,7 +80,7 @@ it('preserves explicit terminal mode', () => {
   const { state, restore, activateTab, setSidebarBody } = startup()
   state.settings = getDefaultSettings('/home/dev')
   state.settings.agentDefaultSurface = 'terminal'
-  state.settings.experimentalThreadsView = true
+  state.settings.showThreadsSection = true
   restore()
   expect(activateTab).not.toHaveBeenCalled()
   expect(setSidebarBody).not.toHaveBeenCalled()
