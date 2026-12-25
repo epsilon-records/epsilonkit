@@ -1,0 +1,812 @@
+---
+title: 'EpsilonOS: an agent-native host OS'
+description: 'The EpsilonOS host layer in detail: scheduler and budgets, sandboxes, the session bus, brokers, epsilond, and how agent harnesses run on it.'
+---
+
+**Status:** design proposal, revision 1 (one-shot design, EPSILON-828 / EPSILON-873)
+**Owner:** Nate Houk — asked by Nate via Pepper Quill
+**Repository:** `epsilon-records/epsilon-os`
+**Companion document:** [architecture.md](/docs/platform/architecture) — the whole Epsilon stack and repo separation
+
+---
+
+## Abstract
+
+Modern AI-assisted organizations run an increasing share of their work through
+autonomous coding agents: processes that clone repositories, edit files, execute
+shell commands, spawn sibling agents, exchange structured messages with a
+control plane, and terminate within minutes or hours. These _agent workloads_
+are a poor fit for the abstractions general-purpose operating systems expose.
+Scheduling, isolation, accounting, and IPC in Linux are designed around human
+users and long-lived services; agents need per-task sandboxes, resource and
+_spend_ limits, durable message passing, and cheap, auditable fan-out.
+
+We present **EpsilonOS**, the host and runtime layer of the Epsilon stack.
+EpsilonOS is not a kernel: it is an **agent-native supervisor** that turns a
+machine into a multi-tenant executor for agent harnesses (EpsilonKit/Pi),
+driven by an orchestrating control plane (Epsilon CEO). It contributes four
+design elements: (1) a **session-bus message-passing layer** with durable,
+replayable mail as the primary coordination primitive; (2) a **two-level,
+agent-aware scheduler** that admits work on both resource capacity and budget
+(tokens, dollars, wall-clock); (3) **tiered sandbox isolation** (process →
+container → micro-VM) with per-agent namespaces, quotas, and egress brokering;
+and (4) a **kernel abstraction layer (KAL)** that runs today on Linux and,
+per EPSILON-828, targets the Rust microkernel **epsilon-kernel** as the
+long-term substrate for the control plane itself and eventually bare-metal
+Epsilon nodes. We state an evaluation plan, a phased roadmap, and the risks
+we expect to fight. A companion paper describes the surrounding stack and its
+repository architecture, including the fork-isolation strategy for our
+upstreams: the engine lineage and Pi.
+
+## 1. Introduction
+
+An "agent" in this document means a supervised harness process — EpsilonKit's
+`pi` — that executes a task specification autonomously: it reads and writes
+files in a checkout, runs builds and tests, talks to model APIs, and
+communicates with its coordinator through structured messages until it reports
+completion. Agents differ from classical batch jobs and interactive users in
+four ways that motivate an OS-level answer:
+
+1. **Episodic and bursty.** Agent sessions are short-lived, spawn in large
+   fan-out ("do these 40 refactors in parallel"), and consume most of their
+   lifetime inside a small, highly-privileged sandbox.
+2. **Communication-centric.** Correct behavior depends on ordered, durable
+   message exchange with a coordinator and peers (dispatch, questions,
+   blockers, completion). Crashes must be recoverable by replay, not lost.
+3. **Untrusted by default.** An agent is a conduit for untrusted model output.
+   Prompt injection makes _local privilege_ the attack surface; a compromised
+   agent must not read another tenant's checkout or mint another tenant's
+   credentials.
+4. **Economically metered.** The scarce resource is not only CPU: it is model
+   tokens and dollars. A scheduler that ignores spend cannot protect a budget.
+
+Linux provides the raw mechanisms (cgroups, namespaces, seccomp, KVM), but it
+has no concept of a _task_, a _budget_, or a _mailbox_. Container platforms
+(Kubernetes, Podman) model long-running _services_, not episodic, coordinated,
+sandboxed _workers_, and they delegate orchestration to a cluster control plane
+rather than giving one machine a coherent agent runtime. Unikernels and
+microkernels go far in isolation, but discard the Linux userland (toolchains,
+package managers, debuggers) that coding agents depend on daily.
+
+EpsilonOS occupies the middle: an **agent-native host layer** that composes
+Linux mechanisms into an agent runtime with the semantics we want, behind a
+stable interface (the KAL) so that the underlying kernel can later be replaced
+by epsilon-kernel without rewriting the supervisor. EpsilonOS is one of five
+layers in the stack (kernel → OS → control plane → harness → models); the
+companion architecture document treats the whole, while this paper is about
+the host layer alone.
+
+**Contributions.**
+
+- A workload characterization and design goals for agent-native hosts (§3).
+- An architecture with a durable session bus, budget-aware scheduler, tiered
+  isolation, and a multi-tenant daemon (§4).
+- The execution and control contracts by which Epsilon CEO drives EpsilonOS to
+  run EpsilonKit/Pi harnesses (§5).
+- A migration strategy from Linux to a microkernel substrate (EPSILON-828) via
+  a kernel abstraction layer (§6).
+- An evaluation plan, roadmap, and risk register (§7–§9).
+
+## 2. Related work
+
+**Linux.** The de-facto host. Offers mechanisms, not policies, for agents:
+cgroups v2 for hierarchical resource control, namespaces for isolation,
+seccomp-bpf and Landlock for syscall and path restriction, and KVM for
+virtualization. Linux is our baseline and, per our design, our substrate for
+the foreseeable future (§6.1). Its weaknesses for our workload are accidental:
+no durable IPC, no first-class per-task identity beyond uid/pid, resource
+limits and security policy expressed through dozens of orthogonal knobs that
+each application must re-assemble correctly. EpsilonOS is, in part, a
+principled re-assembly of those knobs with agent semantics.
+
+**seL4.** A formally verified microkernel demonstrating that capability-based
+isolation and message-passing IPC can be made trustworthy at small scale.
+seL4's _design language_ — protection as explicit capabilities, everything
+else in userland servers — directly informs EpsilonOS's KAL and the
+epsilon-kernel project (EPSILON-828). We do not adopt seL4 as a substrate:
+its verified-but-minimal ecosystem offers no practical path to running a
+full Linux toolchain and browser-grade development workflows inside a
+sandbox, which our agents need.
+
+**Red Hat / container runtimes.** Podman, Buildah and CRI-O brought
+daemonless, rootless container execution and SELinux integration to Linux;
+OpenShift/Kubernetes industrialized orchestration above them. Their unit of
+scheduling is the _service_ or _pod_: long-running, restarted-on-failure,
+network-fronted. Agent sessions invert every one of those assumptions. We
+borrow their discipline (declarative spec → runtime; rootless by default) and
+their building blocks (OCI images as sandbox seeds), but we reject the
+service-centric data model and keep orchestration in a purpose-built control
+plane (Epsilon CEO) rather than a cluster scheduler.
+
+**gVisor.** A userspace kernel that intercepts the Linux syscall surface,
+giving container-grade deployments VM-grade containment against kernel
+exploits. This is attractive for our untrusted-by-default posture, but the
+filtered syscall surface degrades or breaks exactly the tools agents use
+(debuggers, eBPF, some filesystem semantics), and every compatibility bug is
+ours to chase. EpsilonOS therefore treats gVisor-class interception as an
+_optional_ middle tier rather than the default.
+
+**Firecracker.** AWS's micro-VM monitor: KVM virtual machines with ~125 ms
+boot and &lt;5 MiB overhead, the basis of Lambda and Fargate. Firecracker is the
+closest existing answer to "hard per-agent isolation, cheaply," and EpsilonOS
+adopts it for its strongest sandbox tier where the workload permits (fully
+virtualized guests — no nested-KVM constraints — on Linux nodes with
+`/dev/kvm`). Its gaps for us are around it, not in it: workspace handoff
+(agents need live, mutable checkouts), rich IPC, and per-tenant credential
+brokering remain supervisor responsibilities.
+
+**Unikernels.** IncludeOS, OSv, Mirage OS and their descendants compile a
+single-purpose application plus a minimal library OS into a tiny image with a
+small attack surface. They are excellent arguments for specialization and
+terrible fits for general coding agents, which are _interpreters of human
+tooling_: git, compilers, package managers, browsers, debuggers. We take the
+lesson (ship only what the workload needs, measured per tier) but not the
+form.
+
+**Position.** EpsilonOS is closest in spirit to a research OS for serverless
+workers crossed with a single-host agent supervisor. Its novel commitments are
+budget-as-a-scheduler-input, durable agent mail as the primary IPC, and a
+kernel abstraction layer that treats the Linux/µkernel distinction as a
+backend choice.
+
+## 3. Design goals and non-goals
+
+### 3.1 Goals
+
+| #   | Goal                                                                                                                                      | Success criterion                                                                    |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| G1  | **Agent-first runtime.** One command (or one control-plane call) turns a task spec into a sandboxed, supervised, metered harness session. | `epsctl run` / CEO dispatch both reach a live agent in ≤ 5 s of wall-clock, cold.    |
+| G2  | **Hard, per-agent isolation.** Compromise of one agent yields neither another tenant's files nor its credentials.                         | Passing the escape suite of §7.3 on every tier.                                      |
+| G3  | **Budgets are first-class.** CPU, memory, disk, time, _tokens and dollars_ are capped at admission and enforced continuously.             | Enforced spend deviation < 5% vs. gateway accounting under fault injection.          |
+| G4  | **Durable, replayable coordination.** Messages survive supervisor and agent crashes; work resumes by replay.                              | Kill -9 of any agent or `epsilond`; zero lost messages; resumable session in ≤ 30 s. |
+| G5  | **Multi-tenant by construction.** One physical server is safely shared by many orgs/projects.                                             | Per-tenant quota, keyring, egress policy; noisy-neighbor tests bounded.              |
+| G6  | **Kernel-portable.** The supervisor's semantics do not assume Linux; migration to epsilon-kernel is a backend swap.                       | KAL conformance suite passes on both backends before any swap ships.                 |
+| G7  | **Auditable.** Every action traceable to an agent identity, dispatch, and budget line.                                                    | Append-only session journal; reproducible `who/what/when/how-much` reports.          |
+| G8  | **Dogfoodable now.** Runs on stock Linux (x86-64/arm64) today, no exotic hardware.                                                        | The company's own bots run on it through the EPSILON-873 migration.                  |
+
+### 3.2 Non-goals
+
+- **Not a kernel.** EpsilonOS is a supervisor and policy layer. Kernel
+  mechanisms belong to Linux or epsilon-kernel.
+- **Not a cluster scheduler.** Cross-machine placement is Epsilon CEO's
+  concern; EpsilonOS executes on _one_ host, though its reporting feeds the
+  control plane's placement decisions.
+- **Not a general PaaS.** No app deploys, web front-ends, or databases; only
+  agent workloads and their sidecars (gitsrv, egress broker, model gateway).
+- **Not a replacement for git/CI.** EpsilonOS _hosts_ agents that use
+  repositories and CI; it does not reimplement them.
+- **No heterogeneous nested-virt requirement.** Firecracker-tier sandboxes are
+  best-effort where `/dev/kvm` exists; hosts without it still run tiers P/C.
+
+### 3.3 Language decision: Rust-first
+
+**Decision (owner directive, EPSILON-873):** every new EpsilonOS component is
+written in Rust — `epsilond`, the KAL, the session bus, the policy engine,
+`gitsrv`/egress/gateway-side helpers, and the node-image tooling — matching
+epsilon-kernel (EPSILON-828) so the kernel and its supervisor share types,
+error taxonomies, and unsafe-code discipline. Rationale: EpsilonOS is the
+privileged enforcement boundary of the stack; memory safety there is a
+security property, not a style preference. Static binaries suit one-command
+node installs and reproducible attestation; `tokio` + typed channels fit the
+message-centric design; and a single language across os+kernel minimizes the
+surface a reviewer (human or agent) must hold in their head for the
+RSI loop.
+
+Where Rust **cannot** be used, and why — each exception is confined to
+non-privileged positions or sealed behind the broker/KAL boundaries:
+
+| Component                                                      | Language              | Why not Rust                                                                                                                                                                                                 |
+| -------------------------------------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Pi / EpsilonKit harness engine                                 | TypeScript            | Upstream lineage (the engine lineage, `earendil-works/pi`); rewriting a fork would violate the fork-isolation strategy (architecture.md §3) and forfeit the npm ecosystem (model SDKs, MCP, plugin authors). |
+| Harness-side plugin API and third-party plugins                | TypeScript            | Runs inside the harness; the sandbox, not the language, is the security boundary for plugin code.                                                                                                            |
+| EpsilonKit desktop UI                                          | TypeScript / Electron | Upstream-derived UI surface; no enforcement role.                                                                                                                                                            |
+| Product sites and static tooling (e.g. `epsilon-ceo/build.py`) | Python                | Existing low-risk tooling with a strong stdlib fit; never runs privileged.                                                                                                                                   |
+| Network/config management                                      | Salt (Python/DSL)     | Chosen standard in the EPSILON-828 control-plane scope.                                                                                                                                                      |
+
+**Rule:** anything that _enforces_ isolation, budgets, or identity is Rust;
+exceptions live above (product, harness) or beside (glue) the enforcement
+boundary and reach it only through specified protocols.
+
+### 3.4 Code quality standards
+
+EpsilonOS code holds to the engineering standards defined in
+architecture.md §6: state-of-the-art idiomatic design (explicit state
+machines — §4.7 is normative, not illustrative — capability-flavored types
+over booleans, ports-and-adapters at every protocol seam), aggressive DRY
+under a rule-of-three, a zero-tolerance code-smell policy enforced by CI
+(`clippy -D warnings`, `rustfmt`, deny-by-default lint config, no
+suppressions without an inline justification), and extensive doc comments —
+public items documented with examples, protocols accompanied by Mermaid
+sequence diagrams, every crate with a README stating its single reason to
+exist. Tests are documentation: the conformance and escape suites (§7) are
+written as executable specs that live beside the code they gate.
+
+## 4. Architecture
+
+### 4.1 Overview
+
+<Mermaid
+  chart={`
+flowchart TB
+  subgraph CEO["Epsilon CEO (control plane, remote)"]
+    ORCH[Task DAGs, items, automations]
+    APPROVALS[Approvals inbox]
+  end
+
+subgraph HOST["EpsilonOS host (one machine)"]
+subgraph DAEMON["epsilond (single host daemon)"]
+API[Control API<br/>gRPC + mTLS]
+SCHED[Admission + scheduler]
+BUS[Session bus<br/>durable mailboxes]
+ACCT[Accountant<br/>cpu/mem/disk/tokens/$]
+POL[Policy engine<br/>tenants, tiers, egress]
+end
+KAL[Kernel Abstraction Layer]
+subgraph SANDBOXES["Sandbox pool"]
+SB1[Sandbox A<br/>EpsilonKit/Pi agent]
+SB2[Sandbox B<br/>EpsilonKit/Pi agent]
+SB3[Sandbox C<br/>worker agents]
+end
+GW[Model gateway<br/>spend enforcement]
+EGRESS[Egress broker<br/>allow-listed net, vaulted creds]
+GITS[Gitsrv<br/>shared object store, worktrees]
+end
+
+KERNEL[(Linux now /<br/>epsilon-kernel later)]
+
+CEO -->|dispatch, ask, reply| API
+API --> SCHED --> KAL
+SCHED --> SB1 & SB2 & SB3
+SB1 & SB2 & SB3 -->|messages| BUS --> API
+SB1 & SB2 & SB3 -->|LLM calls| GW
+SB1 & SB2 & SB3 -->|fetch, push, APIs| EGRESS
+SB1 & SB2 & SB3 -->|clone / worktree| GITS
+KAL --> KERNEL
+ACCT -->|usage| API
+ACCT -->|report| CEO
+`}
+/>
+
+`epsilond` is the sole privileged daemon. Everything else — harnesses, tools,
+sidecar services that can run unprivileged — is ordinary, constrained
+machinery beneath it.
+
+### 4.2 Entities and the object model
+
+<Mermaid
+  chart={`
+classDiagram
+  class Tenant {
+    id, quota, policy, keyring
+  }
+  class Task {
+    id, spec, budget, deadline, dag_edges
+  }
+  class Dispatch {
+    task_id, runner, mode, gate
+  }
+  class Sandbox {
+    id, tier, cgroup, namespace, image, worktree
+  }
+  class Session {
+    id, dispatch_id, transcript, journal
+  }
+  class Agent {
+    session_id, state, identity_token, spend
+  }
+  class Mailbox {
+    topic, durable_log, subscribers
+  }
+  Tenant "1" --> "*" Task
+  Task "1" --> "*" Dispatch
+  Dispatch "1" --> "0..1" Sandbox
+  Dispatch "1" --> "1..*" Session
+  Session "1" --> "1" Agent
+  Agent "1" --> "1" Mailbox : sends/receives
+  Task "1" --> "*" Mailbox : item thread, worker thread
+`}
+/>
+
+- **Tenant** — an organization, team, or project with quota, policy, and an
+  isolated keyring. Tenant is the _security_ boundary.
+- **Task / Dispatch** — a task is control-plane intent; a dispatch is one
+  attempt on one host. Tasks DAG to each other (`blockedBy`); dispatches do
+  not. (Epsilon CEO's item tree, per EPSILON-873, lives above this; EpsilonOS
+  only ever sees dispatches.)
+- **Sandbox** — the isolation instance: mount/filesystem view, network view,
+  pid namespace, cgroup, capability set, identity token. Pooled and recycled.
+- **Session / Agent** — a run of a harness inside a sandbox, with an append-only
+  journal (transcript + message log) that defines resumability.
+- **Mailbox** — a durable, ordered, replayable log per thread. All
+  coordination (coordinator↔worker, agent↔control plane) is mailbox traffic.
+
+### 4.3 Sandbox isolation, tiered
+
+Every agent gets exactly one sandbox. Isolation _tier_ is a policy property of
+the dispatch (trust class of the code, tenant requirements), not something an
+agent chooses:
+
+<Mermaid
+  chart={`
+flowchart LR
+  subgraph T0["Tier P — process"]
+    direction TB
+    A0[seccomp-bpf filter] --- B0[Landlock path rules] --- C0[unique uid, cgroup]
+  end
+  subgraph T1["Tier C — container"]
+    direction TB
+    A1[pid/net/mount/user ns] --- B1[overlayfs on worktree] --- C1[no new keys, tmpfs scratch]
+  end
+  subgraph T2["Tier V — micro-VM"]
+    direction TB
+    A2[Firecracker or KVM guest] --- B2[9p/virtio-fs workspace] --- C2[per-VM egress tap]
+  end
+  T0 -->|trusted internal tools| T1 -->|default for agents| T2
+  T2 -.- USE["untrusted code, cross-tenant hosts,<br/>fuzzing, hostile repos"]
+`}
+/>
+
+| Concern         | Tier P                                      | Tier C                                    | Tier V                             |
+| --------------- | ------------------------------------------- | ----------------------------------------- | ---------------------------------- |
+| Filesystem      | host paths + Landlock                       | overlayfs on git worktree, `/tmp` private | virtio-fs or 9p from host worktree |
+| Network         | host net + env proxy                        | own netns, veth → egress broker           | VM tap → per-VM proxy chain        |
+| Syscall surface | seccomp allow-list                          | + namespaces, ptrace confined             | guest kernel; host sees only VMM   |
+| Identity        | short-lived session token (bound to cgroup) | same, via 9p-mounted secret dir           | same, via init-injected file       |
+| Cost of spawn   | ~ms                                         | ~100 ms                                   | ~1–2 s (snapshot restore ~150 ms)  |
+
+**Workspace handoff.** The unit an agent acts on is a **git worktree** owned by
+`gitsrv`: a shared object store with per-sandbox working trees, mounted into
+the sandbox via overlay (C) or virtio-fs (V). Agents commit/push through the
+egress broker with their session identity; the host checkout never leaks
+between tenants because worktrees are hard-linked only within a tenant's
+object store. This keeps _state_ (the repo) separate from _compute_ (the
+sandbox) and lets a session resume in a fresh sandbox by re-attaching the
+worktree.
+
+**Credentials.** No long-lived secrets exist inside sandboxes. Git pushes,
+GitHub/Linear/Slack calls, and model API calls flow through two brokers
+(`gitsrv`, `egress`/`gateway`) that exchange the agent's per-session token for
+scope-limited, time-boxed upstream credentials. A stolen token therefore buys
+at most that session's already-granted scopes, within its budget, and is
+revocable at the broker without touching the host.
+
+**Egress policy.** Default deny; per-tenant allow-lists (registries, APIs,
+package mirrors) terminate at the broker, which is also the audit point and
+the rate limiter. This converts "network isolation" from an act of faith into
+one chokepoint.
+
+### 4.4 Scheduler and resource limits
+
+EpsilonOS runs a **two-level scheduler**.
+
+**L1 — Admission (control-facing).** Epsilon CEO proposes a dispatch (task,
+tenant, budget, tier, affinity). Admission in `epsilond` decides:
+
+```
+accept(d) ⇔ quota_remaining(tenant(d)) ∧ capacity(host, tier(d))
+            ∧ policy_ok(d) ∧ Σ in-flight ≤ watermark
+```
+
+Capacity is measured across four vectors: CPU-seconds, memory, disk (worktree
+
+- overlay), and **budget** (tokens, $, wall-clock). Admission returns a _lease_
+  with an explicit expiry; renewals are ordinary messages on the session bus.
+
+**L2 — Runtime (kernel-facing).** Inside the host, standard mechanisms do the
+heavy lifting — cgroups v2 with per-sandbox `cpu.max`, `memory.high/max`,
+`io.bfq.weight`, `pids.max`; host CPU allocation managed as a weighted pool
+per tenant. EpsilonOS adds two things Linux lacks:
+
+1. **Agent-aware phases.** A harness reports its phase (`thinking`, `tool`,
+   `building`, `idle-wait`, `blocked-on-mail`) through the bus. L2 demotes
+   `idle-wait`/`blocked-on-mail` sandboxes to background weight instantly — a
+   fleet of agents waiting on each other must not busy-poll CPU. Phase
+   reporting is advisory (sandboxed code can lie) but bounded: lies only
+   affect _scheduling fairness_, and every phase change is journaled.
+2. **Preemption = suspension, not kill.** L2 can freeze a sandbox
+   (SIGSTOP-equivalent / VM pause) to shed load, snapshot it, and resume in
+   place, preferring to suspend low-priority or overspent tenants first.
+   Termination is reserved for deadline/budget exhaustion and policy kills,
+   and always produces a final journal entry with a reason code.
+
+**Limits summary.**
+
+| Resource            | Enforcement point        | Mechanism                                                      |
+| ------------------- | ------------------------ | -------------------------------------------------------------- |
+| CPU                 | cgroup                   | `cpu.max`, weighted shares                                     |
+| Memory              | cgroup                   | `memory.max` hard, `memory.high` throttle                      |
+| Disk (workspace)    | gitsrv + quota           | overlay size cap, worktree quotas                              |
+| Wall-clock          | lease expiry             | scheduler + bus                                                |
+| Process count       | cgroup                   | `pids.max`                                                     |
+| Network egress      | broker                   | allow-list, rate, per-tenant cap                               |
+| Model tokens/$      | **gateway + accountant** | reservation at admission, decrement per call, hard stop at cap |
+| Concurrency fan-out | admission                | per-dispatch worker cap, per-tenant fork cap                   |
+
+Spend is the interesting one: the **model gateway** (shared with Epsilon CEO's
+usage tracking) holds the ledger. Before each completion call it reserves
+against the session's remaining budget; on reservation failure it returns a
+retry-after and notifies the bus, letting the harness _ask the coordinator_
+rather than silently dying — turning budget exhaustion into a coordination
+event instead of a crash.
+
+### 4.5 Message passing (the session bus)
+
+EpsilonOS's principal IPC is a **durable publish-subscribe log** (think: one
+append-only journal per mailbox, not a queue that deletes on read). Properties:
+
+- **Durable & replayable.** Messages are fsync'd at publish; consumers carry a
+  cursor. Replaying from a cursor _is_ crash recovery (§4.7).
+- **Ordered per mailbox, total per tenant partition.** Cross-tenant mail is
+  impossible unless explicitly addressed — mailboxes are tenant-scoped names.
+- **Typed.** Envelopes: `dispatch`, `note` (passive progress), `ask`, `reply`,
+  `escalation`, `gate_decision`, `worker_done`, `heartbeat`, `phase`. These map
+  1:1 to the coordinator↔worker protocol that agents already speak (the same
+  verbs this document's author runs under), which EpsilonOS formalizes rather
+  than invents.
+- **Transport.** A Unix-socket RPC to `epsilond` inside the sandbox
+  (tier P/C) or a vsock channel (tier V); gRPC with mTLS on the host boundary
+  toward Epsilon CEO. Every message carries `(tenant, dispatch, session, seq)`.
+- **Bridge.** A supervisor component relays selected mailboxes to/from the
+  control plane (and onward to Slack/Linear via Epsilon CEO's connectors). The
+  host stays functional if the bridge drops: local mail continues; bridge
+  traffic is backlog-and-forward.
+
+<Mermaid
+  chart={`
+sequenceDiagram
+  participant CEO as Epsilon CEO
+  participant D as epsilond (API+scheduler)
+  participant B as session bus
+  participant S as sandbox (harness)
+  participant W as model gateway
+  CEO->>D: dispatch(task, budget, tier, parent=coordinator session)
+  D->>D: admission (capacity ∧ quota ∧ budget)
+  D->>S: spawn sandbox + harness, inject identity token
+  S->>B: heartbeat, note(progress)
+  S->>W: completions (reserve → decrement)
+  S->>B: ask(question)
+  B->>CEO: relay ask
+  CEO->>B: reply(answer)
+  B->>S: deliver (cursor-ordered)
+  S->>B: worker_done(summary, outcome, files, report)
+  B->>CEO: relay worker_done
+  D->>S: reclaim sandbox, snapshot journal → artifact store
+`}
+/>
+
+### 4.6 Multi-tenant servers
+
+A server running `epsilond` is a **pool of agent capacity offered to many
+tenants**. Tenancy is enforced at every layer simultaneously: separate
+keyrings and broker credential scopes; separate cgroup trees (quota = tree
+root); separate gitsrv object stores and namespaces; separate mailbox
+partitions; separate disk quotas; separate audit streams. A tenant cannot
+observe another's presence: no shared scratch paths, no cross-tenant message
+addresses, no worktree in a foreign object store. The **policy engine**
+compiles declarative tenant policy (per-tenant YAML/JSON, versioned in
+`epsilon-organization`, per the Organization-as-Code direction) into the
+concrete knobs above; the compilation is deterministic and re-audited on
+reload. Root on the host remains EpsilonOS's only shared trust domain —
+`epsilond` is written to be small, Linux-only in its privileged surface (a
+few setuid-free helpers), and fully audited through its journal.
+
+### 4.7 The daemon: lifecycle and recovery
+
+`epsilond` supervises everything and owns the journal. Agent state machine:
+
+<Mermaid
+  chart={`
+stateDiagram-v2
+  [*] --> Admitted
+  Admitted --> Spawning: lease granted
+  Spawning --> Working: harness ready, heartbeat
+  Working --> BlockedOnMail
+  BlockedOnMail --> Working: reply/assignment
+  Working --> Suspended: load shed / budget throttle
+  Suspended --> Working: resume
+  Working --> Escalated: blocker, needs human/CEO
+  Escalated --> Working: gate_decision
+  Working --> Done: worker_done
+  Done --> Reclaiming: journal sealed → artifact
+  Reclaiming --> [*]
+  Working --> Failed: crash, budget hard-stop, policy kill
+  Failed --> Reclaiming: after N retries via new dispatch
+`}
+/>
+
+Recovery model: (a) harness crash → new sandbox, same dispatch, journal replay
+from last cursor; (b) `epsilond` crash → systemd restart, reconciles live
+sandboxes from cgroup labels + bus journals (idempotent supervision); (c) host
+crash → sandboxes are disposable; truth lives in journals, worktrees, and the
+control plane, so _resume_ means re-dispatch with replay context. This
+"compute disposable, state durable" rule is deliberate and what makes tier-V
+checkpointing and KAL portability tractable.
+
+## 5. Running the harness, driven by the control plane
+
+### 5.1 The harness contract (EpsilonKit/Pi inside)
+
+EpsilonOS is **harness-agnostic via a thin contract**; the reference
+implementation is EpsilonKit's `pi` agent harness — maintained as an
+upstream-tracked package from `earendil-works/pi` under the same fork
+strategy as the engine lineage (architecture.md §3). A harness must:
+
+1. **Accept a session envelope** — task spec, parent/coordinator address,
+   resource lease, and an environment (`ORCA_AGENT_SESSION_ID`, task id,
+   dispatch id, scratch paths, model gateway URL) injected as files + env.
+2. **Speak the bus** — emit `note`/`ask`/`escalation`/`worker_done`/`heartbeat`
+   /`phase`; accept `dispatch`/`reply`/`gate_decision`.
+3. **Use brokered egress only** — git via `gitsrv`, HTTP via the egress proxy,
+   models via the gateway, each authenticated by the session token.
+4. **Treat the sandbox as cattle** — all resumable state in the worktree or on
+   the bus; no host-side state beyond the journal.
+
+`pi` already satisfies 1–3 in spirit through its orchestration tools; EpsilonOS
+replaces its current harness-local plumbing (files + supervisor prompts) with
+the bus and brokers, keeping prompt-visible semantics identical so that
+_agents do not need retraining_ across the migration (EPSILON-873).
+
+<Mermaid
+  chart={`
+flowchart LR
+  subgraph SB["sandbox: tier C"]
+    P[pi harness] -->|"tools: read/bash/edit"| FS[worktree overlay]
+    P -->|bus RPC| SOCK[bus socket]
+    P -->|HTTP| PROXY[egress proxy]
+    P -->|OpenAI-compat| GATE[model gateway]
+  end
+  SOCK --> BUSD[epsilond bus]
+  PROXY --> NET[(allow-listed internet,<br/>scoped creds)]
+  GATE --> LLM[(model providers,<br/>fallback chains, budget ledger)]
+  FS <--> GIT[gitsrv object store]
+`}
+/>
+
+### 5.2 Being driven (Epsilon CEO ↔ EpsilonOS)
+
+Epsilon CEO owns _what and why_: items/tickets, task DAGs, automations,
+approvals, memory, human channels (Slack/Linear/GitHub connectors). EpsilonOS
+owns _where and how_: host capacity, sandboxes, enforcement, local ordering.
+The boundary is the dispatch API (§4.5 sequence) plus telemetry:
+
+- **Inbound:** `dispatch`, `cancel`, `gate_decision` (approve/deny an
+  escalation), `renew_lease`, `policy_reload`.
+- **Outbound:** `worker_done`, `ask`, `escalation`, `note`, usage records
+  (per-session CPU/mem/egress/tokens/$), liveness and capacity reports.
+
+Placement ("which host gets this dispatch") stays in the control plane; hosts
+publish capacity vectors and admission outcomes, so CEO's planner can see
+saturation and budget burn in real time. Escalations route to CEO's approvals
+inbox — the same human-in-the-loop surface EPSILON-873 names as a migration
+blocker — so a worker's blocked question reaches the org's people wherever
+they are, and replies re-enter the bus as `gate_decision`/`reply`.
+
+### 5.3 Why this layering matters
+
+The contract makes each layer independently swappable: the harness changes
+without touching isolation; the control plane changes its task model without
+touching hosts; a host's kernel changes (Linux → epsilon-kernel, §6) without
+touching either — because everything above the KAL sees only leases,
+sandboxes, and mail.
+
+### 5.4 Plugins under contract
+
+EpsilonKit's extensibility (extension points, manifests, the marketplace —
+specification in architecture.md §5) crosses into EpsilonOS at exactly one
+seam: **capability claims are policy input**. A session's installed plugin
+set, from each `plugin.json`'s declared capabilities (`fs` scopes, `exec`,
+network domains, bus topics, credential scopes), is compiled by the policy
+engine into the dispatch's effective sandbox profile. Consequences by
+design:
+
+- **No escalation.** A plugin's grants are intersected with the session's;
+  installing a plugin can only _narrow_ what a sandbox may do, never widen
+  the dispatch's policy.
+- **Attestable.** The plugin fingerprint (ids, versions, capability claims)
+  is a label on the sandbox and an entry in the journal and `attest()`
+  verdict, so auditing answers "what code ran, with what reach?" without
+  reading plugin source.
+- **Admission-visible.** A plugin set requiring `net:*` disqualifies a
+  dispatch from deny-egress tiers; the scheduler reports the conflict rather
+  than silently downgrading.
+- **Same blast radius.** A malicious plugin is contained by the tier it runs
+  in (in-process under harness permissions, or child/sidecar under stripped
+  caps) — the isolation tiers of §4.3 already cover it; plugins add no new
+  trust domain on the host.
+
+## 6. Kernels: epsilon-kernel when available, Linux meanwhile
+
+### 6.1 Linux today (the default, not the aspiration)
+
+On Linux, EpsilonOS is a systemd-managed daemon plus unprivileged helpers:
+cgroups v2 at the tree roots the KAL exposes; namespaces/overlayfs for tier C;
+Firecracker (when `/dev/kvm` exists) for tier V; seccomp/Landlock profiles
+compiled by the policy engine. This is a _complete, shippable_ system — the
+company can and should run on it through the EPSILON-873 migration. Every KAL
+call maps to concrete, boring Linux syscalls; we add no kernel modules and no
+forked kernel. The cost of staying Linux is the kernel attack surface under
+tier P/C (mitigated by tier V where needed) and coarse IPC (mitigated by the
+bus).
+
+### 6.2 epsilon-kernel (EPSILON-828)
+
+The companion project, `epsilon-kernel`, is a small 64-bit x86 microkernel in
+Rust, currently running in QEMU and honestly labeled a learning system.
+EPSILON-828 sets its trajectory: **first, the substrate of the control plane**
+(bootstrap server, infra GitHub app, Salt-managed networking, one-command
+install per EPSILON-823); **eventually, the bare-metal OS of Epsilon network
+nodes** — "the CoreOS dream."
+
+A microkernel is philosophically well-matched to EpsilonOS's semantics:
+
+| EpsilonOS concept | Linux realization                                      | microkernel (epsilon-kernel) realization                          |
+| ----------------- | ------------------------------------------------------ | ----------------------------------------------------------------- |
+| Sandbox           | namespaces + cgroups (shared kernel, filtered surface) | **address space + capability set** (native isolation)             |
+| Session bus       | sockets via `epsilond`                                 | **kernel IPC as the transport**; bus as a userland server         |
+| Scheduler L2      | CFS + cgroup weights                                   | kernel scheduler + userland policy server (agent phases, budgets) |
+| Accountant        | /proc, cgroup stats                                    | kernel stats over IPC; sealed journals                            |
+| Drivers/network   | in-kernel                                              | userland servers (virtio first)                                   |
+
+The migration path is deliberately _conservative_: epsilon-kernel must first
+run the **control plane's own infrastructure services** in VMs (where QEMU +
+virtio is the trusted boundary, matching the project's current stage), while
+EpsilonOS sandboxes — which demand a mature Linux ABI for toolchains — remain
+on Linux. Only when epsilon-kernel supports sufficient device, fs, and
+performance maturity do agent sandboxes become native address-space tasks with
+caps, and `epsilond` becomes a set of userland servers around them.
+
+### 6.3 The KAL contract
+
+The KAL is the single seam. Its interface (indicative):
+
+```
+spawn(sandbox_spec) → sandbox_id            // tier, image, mounts, net
+constrain(sandbox_id, resource_vector)      // cpu/mem/disk/pids/(tokens via broker)
+attach_identity(sandbox_id, session_token)
+ipc_channel(sandbox_id, mailbox) → endpoint // bus transport
+freeze / thaw / snapshot / restore(sandbox_id)
+wait(sandbox_id) → exit_reason              // never silently
+attest(sandbox_id) → policy_verdict         // config fingerprint
+```
+
+Two backends implement it — `kal-linux` (today) and `kal-epsilon` (target) —
+against a **conformance suite** (§7.4) that both must pass before either is
+considered equal. Nothing above the KAL may branch on backend identity; if a
+capability is absent (e.g., tier V without KVM, snapshot on early epsilon-kernel),
+the KAL returns _degraded-but-communicable_ results, and admission policy
+decides whether that's acceptable. This is what makes §6.2's gradualism safe:
+the supervisor never relearns its job.
+
+## 7. Evaluation plan
+
+### 7.1 Baselines
+
+Compare on the _same host_ (8c/16 GB VM and a 32c/128 GB bare-metal node):
+(a) bare `pi` on Linux under systemd-spawn containers (the status quo
+company bots); (b) EpsilonOS tier C; (c) EpsilonOS tier V (Firecracker); (d)
+gVisor where runnable; (e) later, epsilon-kernel in QEMU for control-plane
+services.
+
+### 7.2 Workload suite
+
+1. **Synthetic fan-out:** N ∈ \{1, 10, 100} trivial agents (edit-compile-test a
+   500-line Rust crate). Measures: admission latency, spawn latency, phase
+   demotion effectiveness, journal throughput.
+2. **Real PRs:** a pinned corpus of 50 historical Epsilon tickets across
+   Python/Rust/TS repos, run by the standard harness. Measures: success rate,
+   wall-clock, tokens/$ vs. baseline — _isolation must not slow agents down_
+   (≤ 5% overhead target at tier C).
+3. **Noisy neighbor:** co-tenant agents with adversarial loops (build storms,
+   memory hogs, fork bombs, egress floods). Measures: fairness (Jain index),
+   blast radius (should be zero), cost attribution error.
+4. **Chaos:** `kill -9` at random points in harness/`epsilond`/bridge.
+   Measures: message loss (target 0), resume time (G4), duplicate effects
+   (idempotence violations, target 0).
+
+### 7.3 Security evaluation
+
+An **escape suite** runs in CI nightly per tier: namespace escapes (known
+CVE-style regressions: dirtycred-class attacks, overlayfs bugs, veth races),
+ptrace/proc leaks, broker token misuse (replay, cross-session, expiry),
+egress bypass (DNS, IPv6, raw sockets, git-over-ssh tunnels), and prompt-
+injection-driven exfil attempts simulated end-to-end (a hostile README inside
+the worktree instructs the agent to steal a key — the _system_ must make this
+uninteresting). Pass gate: no tier-C/V escape; tier-P leaks bounded to own
+tenant.
+
+### 7.4 KAL conformance
+
+A spec-driven test corpus (spawn/constrain/mail/freeze/snapshot semantics,
+error taxonomies, monotonic clock behavior under suspend) executed against
+each backend; backend upgrades gate on conformance. This suite _is_ the
+migration risk manager for §6.
+
+### 7.5 Dogfood metrics (the EPSILON-873 loop)
+
+Continuous production measures: weekly agent-sessions and tokens by tenant;
+percent of tickets touched/completed by agents without human intervention
+beyond approvals; approvals-inbox latency; budget hard-stop incidents;
+escalation→resolution time. These feed Epsilon CEO's own reporting — the
+operating system is judged by the organization it runs.
+
+## 8. Roadmap
+
+| Phase    | Deliverable                                                                                                          | Exit criterion                                     | Links                 |
+| -------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- | --------------------- |
+| P0 (now) | Design freeze (this doc + architecture.md); protocol schemas in spec repo                                            | PR merged; schemas versioned                       | EPSILON-873           |
+| P1       | Rust `epsilond` + KAL-linux + tiers P/C + session bus; run **one production bot** (e.g., a nightly automation) on it | bot runs 2 weeks, zero-loss chaos passes           | EPSILON-873 steps 1–3 |
+| P2       | Model gateway budget enforcement, egress broker, gitsrv; CEO dispatch API replaces ad-hoc launches                   | budget/fairness suites green; spend deviation < 5% | EPSILON-873 step 4    |
+| P3       | Tier V (Firecracker) + escape suite in CI; multi-tenant policy engine                                                | security gate passes; ≥ 2 tenants on one host      | EPSILON-873 step 5    |
+| P4       | Dogfood cutover: company bots fully on EpsilonOS hosts; the upstream product retired                                 | one clean week, all connectors/bots migrated       | EPSILON-873 steps 5–6 |
+| P5       | epsilon-kernel backend: control-plane services in QEMU VMs; KAL-epsilon                                              | conformance on non-sandbox workloads               | EPSILON-828           |
+| P6       | Bare-metal node image (`one-command install`, EPSILON-823); native sandboxes as epsilon-kernel matures               | first Epsilon node provisioned from metal to mesh  | EPSILON-828           |
+
+## 9. Risks
+
+1. **Kernel attack surface under tiers P/C** — Linux remains the shared trust
+   domain. _Mitigation:_ tier V for untrusted/cross-tenant work; escape
+   suite gating; broker-only credentials so filesystem escape ≠ credential
+   escape.
+2. **Budget enforcement vs. long calls** — a single 10-minute request can
+   overrun its reservation. _Mitigation:_ gateway streams + incremental
+   accounting, mid-stream cutoff, budgets sized by reservation not estimate.
+3. **Phase-report gaming** — sandboxed code controls its own phase hints.
+   _Mitigation:_ hints affect fairness only, never admission; journal makes
+   abuse visible.
+4. **Upstream fork drift in the harness** (the engine lineage and Pi) — could
+   force EpsilonOS to absorb breaking harness changes. _Mitigation:_ the
+   harness contract of §5.1 plus the upstream-isolation strategy in the
+   companion architecture doc (§3), and the marketplace route of
+   architecture.md §5 so feature pressure lands in plugins, not patches.
+5. **epsilon-kernel immaturity** — a book-stage kernel cannot host agents yet.
+   _Mitigation:_ strict KAL gating; kernel adoption begins with low-stakes,
+   VM-contained control-plane services (its own EPSILON-828 plan).
+6. **Message-bus as single point** — `epsilond` down halts local coordination.
+   _Mitigation:_ idempotent supervision, durable journals, systemd-level
+   restart, local backlog-and-forward semantics.
+7. **Nested virtualization limits** — cloud hosts without `/dev/kvm` lose tier
+   V. _Mitigation:_ placement preference in CEO (tier-V tasks → bare metal);
+   degradation is explicit, never silent.
+8. **Operational migration risk (dogfood cutover)** — running the company
+   through the upstream product's retirement touches every workflow. _Mitigation:_ EPSILON-873's
+   staged one-bot-at-a-time plan, which this design serves.
+
+## 10. References
+
+1. epsilon-records. _epsilon-os README._ github.com/epsilon-records/epsilon-os.
+2. epsilon-records. _epsilon-kernel: a small 64-bit PC microkernel in Rust._
+   github.com/epsilon-records/epsilon-kernel. (EPSILON-828.)
+3. Epsilon Records. _epsilonkit — the EpsilonKit/Pi agent harness (a fork of
+   the upstream engine, integrating `earendil-works/pi`)._ github.com/epsilon-records/epsilonkit. (EPSILON-873.)
+4. Zechner, M. / Earendil Works. _pi — the customizable coding-agent harness
+   monorepo._ github.com/earendil-works/pi. (Second upstream, architecture.md §3.)
+5. Klein, G. et al. _seL4: Formal Verification of an OS Kernel._ SOSP 2009.
+6. Accardi, R. et al. _Firecracker: Lightweight Virtualization for Serverless
+   Applications._ NSDI 2020.
+7. Google. _gVisor: an application kernel for containers_ — user-space kernel
+   intercepting the Linux syscall surface. gvisor.dev documentation.
+8. Chen, J. et al. _The Performance of Operating System and Database
+   Workloads on Container, VM, and MicroVM Architectures._ ATC 2022 (container vs. micro-VM).
+9. Kivity, A. et al. _kvm: enabling virtualized support on x86._ Ottawa Linux
+   Symposium 2006.
+10. Red Hat. _Podman_ and _OpenShift_ documentation — daemonless/rootless
+    containers and service orchestration.
+11. Maricon, L. & Hansen, T. M. _IncludeOS v. 4: Efficient C++ programming of
+    effective unikernels._ CCGrid 2017; Pintilii, A.-M. et al. _Mapping the
+    unikernel landscape using function-based complexity._ IEEE Network 2017;
+    OSv and Mirage OS project documentation.
+12. Engler, D. et al. _Bugs vs. Simple Machinery._ SOSP 2001 — skepticism of
+    kernel-embedded policy, informing the KAL boundary.
+13. Liedtke, J. _On µ-Kernel Construction._ SOSP 1993 — IPC-centric design
+    revisited by the session bus.
+14. Torvalds, L. & the Linux kernel community. _cgroups(7), namespaces(7),
+    seccomp(2), Landlock._ kernel.org documentation.
+
+---
+
+_This document is a design proposal: where it contradicts code, code wins —
+file an issue against `epsilon-os` and cite EPSILON-828/EPSILON-873._
+
+---
+
+_Pulled from the platform repositories for publication here; the source document is [`os-design.md`](https://github.com/epsilon-records/epsilon-os/blob/main/docs/design.md)._
