@@ -107,6 +107,104 @@
       "path": "worker-continuity.md",
       "version": 1,
       "status": "active"
+    },
+    {
+      "id": "communication",
+      "title": "Communication and Collaboration Policy",
+      "path": "communication.md",
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "org-and-roles",
+      "title": "Organization, Roles and Accountability",
+      "path": "org-and-roles.md",
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "work-remote",
+      "title": "Remote Work, Working Time and Focus Policy",
+      "path": "work-remote.md",
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "onboarding-offboarding",
+      "title": "Onboarding, Provisioning and Offboarding Policy",
+      "path": "onboarding-offboarding.md",
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "performance",
+      "title": "Performance, Feedback, Compensation and Recognition Policy",
+      "path": "performance.md",
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "engineering",
+      "title": "Engineering Standards and Change Management Policy",
+      "path": "engineering.md",
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "data-privacy",
+      "title": "Data Protection and Privacy Policy",
+      "path": "data-privacy.md",
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "ai-usage",
+      "title": "AI Usage, Autonomy and Audit Policy",
+      "path": "ai-usage.md",
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "spend-and-vendors",
+      "title": "Spend, Budgets, Procurement and Vendor Policy",
+      "path": "spend-and-vendors.md",
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "security",
+      "title": "Security Policy",
+      "path": "security.md",
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "incident-response",
+      "title": "Incident Response and Postmortem Policy",
+      "path": "incident-response.md",
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "legal",
+      "title": "Legal, Intellectual Property and Compliance Policy",
+      "path": "legal.md",
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "marketing",
+      "title": "Marketing, Brand and External Communications Policy",
+      "path": "marketing.md",
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "conduct",
+      "title": "Ethics, Conduct and Sustainability Policy",
+      "path": "conduct.md",
+      "version": 1,
+      "status": "draft"
     }
   ]
 }

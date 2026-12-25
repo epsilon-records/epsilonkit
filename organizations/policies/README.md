@@ -19,4 +19,23 @@ Each policy file has frontmatter (`id`, `title`, `version`, `status`, `owner`, `
 - [Services that can run as several copies](scalable-services.md)
 - [Worker continuity terms: reincarnation and amnesia](worker-continuity.md)
 
+## Company manual (draft)
+
+The [company manual](company-manual.md) is a non-policy index, so it is not in `manifest.json`. The pages below are listed there with status `draft`. They are not in force until the owner activates them; the active policies above apply.
+
+- [Communication and Collaboration Policy](communication.md)
+- [Organization, Roles and Accountability](org-and-roles.md)
+- [Remote Work, Working Time and Focus Policy](work-remote.md)
+- [Onboarding, Provisioning and Offboarding Policy](onboarding-offboarding.md)
+- [Performance, Feedback, Compensation and Recognition Policy](performance.md)
+- [Engineering Standards and Change Management Policy](engineering.md)
+- [Data Protection and Privacy Policy](data-privacy.md)
+- [AI Usage, Autonomy and Audit Policy](ai-usage.md)
+- [Spend, Budgets, Procurement and Vendor Policy](spend-and-vendors.md)
+- [Security Policy](security.md)
+- [Incident Response and Postmortem Policy](incident-response.md)
+- [Legal, Intellectual Property and Compliance Policy](legal.md)
+- [Marketing, Brand and External Communications Policy](marketing.md)
+- [Ethics, Conduct and Sustainability Policy](conduct.md)
+
 Owner: Nathaniel Houk. Effective date: 2026-12-23. Version: 4.
