@@ -100,6 +100,13 @@
       "path": "scalable-services.md",
       "version": 1,
       "status": "active"
+    },
+    {
+      "id": "worker-continuity",
+      "title": "Worker continuity terms: reincarnation and amnesia",
+      "path": "worker-continuity.md",
+      "version": 1,
+      "status": "active"
     }
   ]
 }
