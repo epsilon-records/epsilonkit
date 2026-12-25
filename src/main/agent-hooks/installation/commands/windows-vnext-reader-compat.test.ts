@@ -54,10 +54,10 @@ const psBody = (
 
 describe('v-next Windows pane-guarded hook command reader compatibility', () => {
   it('recognizes, replaces without duplicating, and removes every v-next Windows form across all agents', () => {
-    const devHooks = 'C:\\Users\\dev\\.orca\\agent-hooks'
-    const spHooks = 'C:\\Users\\Alice Smith\\.orca\\agent-hooks'
-    const uniHooks = 'C:\\Users\\李\\.orca\\agent-hooks'
-    const pctHooks = 'C:\\Users\\B %B\\.orca\\agent-hooks'
+    const devHooks = 'C:\\Users\\dev\\.epsilonkit\\agent-hooks'
+    const spHooks = 'C:\\Users\\Alice Smith\\.epsilonkit\\agent-hooks'
+    const uniHooks = 'C:\\Users\\李\\.epsilonkit\\agent-hooks'
+    const pctHooks = 'C:\\Users\\B %B\\.epsilonkit\\agent-hooks'
     const userHook = { type: 'command' as const, command: 'echo user-hook', timeout: 10 }
 
     // 1. Guarded cmd forms (unquoted caret, quoted, shell-neutral, argv, cmd-inline) + #65488 caret.
@@ -207,7 +207,7 @@ describe('v-next Windows pane-guarded hook command reader compatibility', () => 
 
     // 3. Unencoded PowerShell for Qwen Code, Qoder, and Qoder CN.
     for (const script of ['qwen-code-hook.cmd', 'qoder-hook.cmd', 'qoder-cn-hook.cmd']) {
-      const unencoded = `${psPane('{}')}$scriptPath = Join-Path $env:USERPROFILE '.orca\\agent-hooks\\${script}'; if (Test-Path -LiteralPath $scriptPath -PathType Leaf) { & $scriptPath; exit $LASTEXITCODE }; Write-Output '{}'; exit 0`
+      const unencoded = `${psPane('{}')}$scriptPath = Join-Path $env:USERPROFILE '.epsilonkit\\agent-hooks\\${script}'; if (Test-Path -LiteralPath $scriptPath -PathType Leaf) { & $scriptPath; exit $LASTEXITCODE }; Write-Output '{}'; exit 0`
       const m = createManagedCommandMatcher(script)
       expect(m(unencoded), script).toBe(true)
       expect(
@@ -311,7 +311,7 @@ describe('v-next Windows pane-guarded hook command reader compatibility', () => 
     const kiroV3 = {
       hooks: [
         {
-          name: 'orca-agent-status-agentSpawn',
+          name: 'epsilonkit-agent-status-agentSpawn',
           trigger: 'agentSpawn',
           action: { type: 'command', command: cmdCases[15][1] }
         },
@@ -398,8 +398,8 @@ describe('v-next Windows pane-guarded hook command reader compatibility', () => 
   })
 
   it('preserves user-edited v-next lookalikes and stays linear on malformed inputs', () => {
-    const devHooks = 'C:\\Users\\dev\\.orca\\agent-hooks'
-    const spHooks = 'C:\\Users\\Alice Smith\\.orca\\agent-hooks'
+    const devHooks = 'C:\\Users\\dev\\.epsilonkit\\agent-hooks'
+    const spHooks = 'C:\\Users\\Alice Smith\\.epsilonkit\\agent-hooks'
     const mClaude = createManagedCommandMatcher('claude-hook.cmd')
     const mCursor = isCursorManagedCommand
     const mGrok = createManagedCommandMatcher('grok-hook.cmd')
@@ -528,7 +528,7 @@ describe('v-next Windows pane-guarded hook command reader compatibility', () => 
       )
     ).toBe(false)
     const agyAltConfig = {
-      'orca-status': {
+      'epsilonkit-status': {
         PostAgent: [
           { bash: agyAltCmd, args: ['mine'] },
           { bash: agyAltCmd, Args: ['mine'] },
@@ -537,7 +537,7 @@ describe('v-next Windows pane-guarded hook command reader compatibility', () => 
       }
     }
     expect(removeInstalledConfig(agyAltConfig)).toBe(true)
-    expect(agyAltConfig['orca-status'].PostAgent).toEqual([
+    expect(agyAltConfig['epsilonkit-status'].PostAgent).toEqual([
       { bash: agyAltCmd, args: ['mine'] },
       { bash: agyAltCmd, Args: ['mine'] }
     ])
@@ -580,7 +580,7 @@ describe('v-next Windows pane-guarded hook command reader compatibility', () => 
     const kiroWithArgs = {
       hooks: [
         {
-          name: 'orca-agent-status-agentSpawn',
+          name: 'epsilonkit-agent-status-agentSpawn',
           trigger: 'agentSpawn',
           action: {
             type: 'command',
@@ -607,7 +607,7 @@ describe('v-next Windows pane-guarded hook command reader compatibility', () => 
     const psCopMis = copB(copEnv, 'SessionStart')
     const psCopLeg = copB(copEnv)
     const psCopDup = copB(`${copEnv}${copEnv}`, 'Stop')
-    const psJc = psBody('C:\\Users\\B %B\\.orca\\agent-hooks\\jcode-hook.cmd')
+    const psJc = psBody('C:\\Users\\B %B\\.epsilonkit\\agent-hooks\\jcode-hook.cmd')
     const psAgy = psBody(`${spHooks}\\antigravity-pre-tool-use.cmd`)
     const snWrap = `C:/Windows/System32/cmd.exe /d/v:off/c "(${PANE_CMD} (echo {}& exit 0)) & ${encodePs(psSn)}"`
     const qWrap = `C:\\Windows\\System32\\cmd.exe /d /v:off /c "(${PANE_CMD} (echo {}& exit 0)) & ${encodePs(psCop)}"`
@@ -647,11 +647,11 @@ describe('v-next Windows pane-guarded hook command reader compatibility', () => 
       [
         rt.replace('case "${HOME-}" in ', 'case "${HOME-}" in /custom) echo user ;; '),
         rt.replace(
-          '/bin/sh "${HOME-}/.orca/agent-hooks/claude-hook.sh"',
+          '/bin/sh "${HOME-}/.epsilonkit/agent-hooks/claude-hook.sh"',
           '/bin/sh "/custom/agent-hooks/claude-hook.sh"'
         ),
         rt.replace(
-          '[ -f "${HOME-}/.orca/agent-hooks/claude-hook.sh" ]',
+          '[ -f "${HOME-}/.epsilonkit/agent-hooks/claude-hook.sh" ]',
           '[ -f "/custom/agent-hooks/claude-hook.sh" ]'
         ),
         `${rt.slice(0, rt.lastIndexOf(' ;; *) ') + 7)}if ${'[ -n "${HOME-}" ]; then /agent-hooks/claude-hook.sh; elif '.repeat(2000)}bad; then bad; fi ;; esac; fi`,

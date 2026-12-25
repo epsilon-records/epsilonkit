@@ -15,6 +15,8 @@ export const RELEASE_CHANNEL_LABELS: Readonly<Record<ReleaseChannel, string>> = 
 export const HOURLY_RELEASE_REPO = 'stablyai/orca-hourly'
 export const ADHOC_RELEASE_REPO = 'stablyai/orca-adhoc'
 export const MAIN_RELEASE_REPO = 'stablyai/orca'
+/** EpsilonKit servers update from EpsilonKit's own releases, never from Orca's. */
+export const SERVER_RELEASE_REPO = 'epsilon-records/epsilonkit'
 
 /** The dev channels, each published to its own repo rather than the main one. */
 const DEDICATED_REPO_CHANNELS = ['hourly', 'adhoc'] as const

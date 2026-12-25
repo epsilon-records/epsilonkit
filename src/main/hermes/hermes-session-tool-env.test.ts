@@ -74,9 +74,9 @@ const writeMark = (name: string, generation: string) =>
 
 beforeEach(async () => {
   home = await mkdtemp(join(tmpdir(), 'orca-hermes-session-env-'))
-  await mkdir(join(home, 'plugins', 'orca-status'), { recursive: true })
-  await writeFile(join(home, 'plugins', 'orca-status', '__init__.py'), getPluginInitSource())
-  await writeFile(join(home, 'config.yaml'), 'plugins:\n  enabled: [orca-status]\n')
+  await mkdir(join(home, 'plugins', 'epsilonkit-status'), { recursive: true })
+  await writeFile(join(home, 'plugins', 'epsilonkit-status', '__init__.py'), getPluginInitSource())
+  await writeFile(join(home, 'config.yaml'), 'plugins:\n  enabled: [epsilonkit-status]\n')
 })
 
 afterEach(async () => {
@@ -118,7 +118,7 @@ describe('publishHermesSessionToolEnv', () => {
     await markGateway(HERMES_PLUGIN_GENERATION)
     await writeFile(
       join(home, 'config.yaml'),
-      'plugins:\n  enabled: [orca-status]\n  disabled: [orca-status]\n'
+      'plugins:\n  enabled: [epsilonkit-status]\n  disabled: [epsilonkit-status]\n'
     )
     await expect(publish('bot', () => true, {})).rejects.toMatchObject({
       reason: 'botToolsNeedStatusHooks'
@@ -210,7 +210,7 @@ describe('publishHermesSessionToolEnv', () => {
     })
     await writeFile(join(sessionsDir(), 'closed-bot.json'), JSON.stringify({ orcaBot: '1' }))
     try {
-      const pluginFile = join(home, 'plugins', 'orca-status', '__init__.py')
+      const pluginFile = join(home, 'plugins', 'epsilonkit-status', '__init__.py')
       const script = [
         'import importlib.util, json, os, sys, types',
         'spec = importlib.util.spec_from_file_location("orca_status", sys.argv[1])',

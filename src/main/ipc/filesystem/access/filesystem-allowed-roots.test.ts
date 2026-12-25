@@ -240,8 +240,8 @@ describe('getAllowedRoots cache invalidation', () => {
       const fallbackWorkspaceDir = 'C:\\workspaces'
       const ubuntuHome = '\\\\wsl.localhost\\Ubuntu\\home\\dev'
       const debianHome = '\\\\wsl.localhost\\Debian\\home\\dev'
-      const ubuntuMirroredRoot = resolve(win32.join(ubuntuHome, 'orca', 'workspaces'))
-      const debianMirroredRoot = resolve(win32.join(debianHome, 'orca', 'workspaces'))
+      const ubuntuMirroredRoot = resolve(win32.join(ubuntuHome, 'epsilonkit', 'workspaces'))
+      const debianMirroredRoot = resolve(win32.join(debianHome, 'epsilonkit', 'workspaces'))
       const resolvedFallbackRoot = resolve(fallbackWorkspaceDir)
 
       store.updateSettings({ workspaceDir: fallbackWorkspaceDir })
@@ -342,7 +342,7 @@ describe('getAllowedRoots cache invalidation', () => {
       runtimeMocks.runtimes = new Map([['repo-web', wsl]])
 
       const roots = await getAllowedRoots(store)
-      expect(roots).toContain(resolve(win32.join(ubuntuHome, 'orca', 'workspaces')))
+      expect(roots).toContain(resolve(win32.join(ubuntuHome, 'epsilonkit', 'workspaces')))
       expect(roots).toContain(resolve('C:\\Users\\dev\\orca\\workspaces'))
     } finally {
       Object.defineProperty(process, 'platform', platformDescriptor)

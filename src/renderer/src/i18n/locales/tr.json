@@ -4500,7 +4500,7 @@
         }
       },
       "claudeAgentRowView": {
-        "subagentNavigationSetup": "Ayarlar → Ajanlar bölümünde Claude CLI alt ajan kısayollarını açın, ardından Orca'da Claude 2.1.300+ başlatın. keybindings.json dosyasında Ctrl+Alt+G, H veya V tuşlarının hâlâ command:orca-agent-view komutuna atandığını kontrol edin.",
+        "subagentNavigationSetup": "Ayarlar → Ajanlar bölümünde Claude CLI alt ajan kısayollarını açın, ardından Orca'da Claude 2.1.300+ başlatın. keybindings.json dosyasında Ctrl+Alt+G, H veya V tuşlarının hâlâ command:epsilonkit-agent-view komutuna atandığını kontrol edin.",
         "permissionPrompt": "Ajanlar arasında geçiş yapmadan önce Claude'un izin istemini yanıtlayın.",
         "openParentConversation": "Üst konuşmayı aç",
         "parentViewFailed": "Claude, üst konuşmayı açamadı. Claude bölmesinde yeniden deneyin.",
@@ -15831,8 +15831,8 @@
             "unverifiable": "Tamamlanamadı: Orca bu sunucuda nelerin çalıştığını doğrulayamadı. Ana makineye erişilebildiğinde yeniden deneyin.",
             "migration": "Tamamlanamadı: bu sunucuya taşıma işlemi henüz bitmedi. Önce bu işlemi sürdürün.",
             "deferred": "Henüz tamamlanamadı: sunucu bu işleme hazır değil. Daha sonra yeniden deneyin.",
-            "stopIncomplete": "Tamamlanamadı: Orca mevcut sunucunun kapandığını doğrulayamadığı için güncellemeyi başlatmadı. Yeniden denemeden önce ana makinede ~/.orca-remote altındaki sunucu kurulum klasöründe bulunan orcad.log dosyasını kontrol edin.",
-            "rollbackStopIncomplete": "Tamamlanamadı: Orca mevcut sunucunun kapandığını doğrulayamadığı için önceki sürüme dönmedi. Yeniden denemeden önce ana makinede ~/.orca-remote altındaki sunucu kurulum klasöründe bulunan orcad.log dosyasını kontrol edin.",
+            "stopIncomplete": "Tamamlanamadı: Orca mevcut sunucunun kapandığını doğrulayamadığı için güncellemeyi başlatmadı. Yeniden denemeden önce ana makinede ~/.epsilonkit-remote altındaki sunucu kurulum klasöründe bulunan orcad.log dosyasını kontrol edin.",
+            "rollbackStopIncomplete": "Tamamlanamadı: Orca mevcut sunucunun kapandığını doğrulayamadığı için önceki sürüme dönmedi. Yeniden denemeden önce ana makinede ~/.epsilonkit-remote altındaki sunucu kurulum klasöründe bulunan orcad.log dosyasını kontrol edin.",
             "failed": "Orca bu işlemi sunucuda tamamlayamadı. Yeniden deneyin.",
             "wslMoveRunning": "Tamamlanamadı: bu sunucuya bir proje taşınıyor. Taşıma bittiğinde Orca sunucuyu günceller.",
             "recoveryRequired": "Tamamlanamadı: yarıda kesilen bir güncelleme veya durdurma işlemi bu ana makineyi kilitliyor. Orca sunuyorsa Kurtar veya Durdurmayı iptal et seçeneğini kullanın, ardından yeniden deneyin.",
@@ -15887,7 +15887,7 @@
           "behindNoTemplate": "Bu uygulamanın güncelleyemediği bir Orca sunucusu sürümü çalışıyor; bu derlemede bu ana makine için sunucu bulunmuyor.",
           "behindMigrating": "Orca sunucusu çalışıyor; proje taşıma işlemi tamamlandıktan sonra güncellenecek.",
           "behindCheckFailed": "Orca sunucusu çalışıyor; Orca sunucunun bu uygulamadan eski olup olmadığını denetleyemedi.",
-          "runtimeNoexec": "Bu ana makine ~/.orca-remote dizininden program çalıştırmaya izin vermediği için Orca sunucusunu burada başlatamıyor. Bu genellikle ev klasörünün noexec ile bağlandığı anlamına gelir. Ana makinenin yöneticisinden burada program çalıştırılmasına izin vermesini isteyin, ardından yeniden bağlanın.",
+          "runtimeNoexec": "Bu ana makine ~/.epsilonkit-remote dizininden program çalıştırmaya izin vermediği için Orca sunucusunu burada başlatamıyor. Bu genellikle ev klasörünün noexec ile bağlandığı anlamına gelir. Ana makinenin yöneticisinden burada program çalıştırılmasına izin vermesini isteyin, ardından yeniden bağlanın.",
           "setupContactLost": "Orca sunucusunu kurarken bu ana makineyle bağlantısını kaybetti. Ana makinede hiçbir şey durdurulmadı. Devam etmek için yeniden bağlanın.",
           "nodeDownloadBlocked": "Orca sunucusunun ihtiyaç duyduğu Node.js ne bu bilgisayarda ne de bu ana makinede indirilebildi. Bir Node.js yansı adresi kullanın veya her iki makinenin ağ bağlantısını kontrol edin.",
           "nodeDownloadBlockedNoMirror": "Orca sunucusunun ihtiyaç duyduğu Node.js ne bu bilgisayarda ne de bu ana makinede indirilebildi. Her iki makinenin ağ veya proxy ayarlarını kontrol edin, ardından yeniden bağlanın.",
@@ -31415,7 +31415,7 @@
       "wslSettingUp": "Kuruluyor…",
       "wslSetup": {
         "waiting": "{{distro}} bekleniyor…",
-        "installing": "Orca'nın sunucusu ~/.orca-remote konumuna yükleniyor",
+        "installing": "Orca'nın sunucusu ~/.epsilonkit-remote konumuna yükleniyor",
         "connecting": "Bağlanıyor",
         "installingHint": "İlk seferde Linux Node çalışma zamanı da indirilir.",
         "failedTitle": "{{distro}} kurulamadı",

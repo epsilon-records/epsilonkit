@@ -197,7 +197,7 @@ export function getConfigEnablement(config: HermesConfig): {
   }
 }
 
-/** A named profile's passthrough, refreshed only while the user keeps orca-status enabled there; a
+/** A named profile's passthrough, refreshed only while the user keeps epsilonkit-status enabled there; a
  *  profile Hermes runs (`wanted`) also gets it enabled unless the user disabled it. Null skips the profile. */
 export function refreshProfileOrcaStatusContent(
   content: string | null,

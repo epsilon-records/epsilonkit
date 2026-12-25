@@ -148,7 +148,7 @@ describe('managed hook selection', () => {
     const cursorConfigPath = join(testHome, '.cursor', 'hooks.json')
     const sentinel = JSON.stringify({
       version: 1,
-      hooks: { stop: [{ command: '/stale/.orca/agent-hooks/cursor-hook.sh' }] }
+      hooks: { stop: [{ command: '/stale/.epsilonkit/agent-hooks/cursor-hook.sh' }] }
     })
     writeFileSync(cursorConfigPath, sentinel, 'utf8')
 
@@ -183,7 +183,7 @@ describe('managed hook selection', () => {
       ['kimi', 'not_installed', undefined],
       ['openclaude', 'not_installed', undefined]
     ])
-    const scriptDir = join(testHome, '.orca', 'agent-hooks')
+    const scriptDir = join(testHome, '.epsilonkit', 'agent-hooks')
     mkdirSync(scriptDir, { recursive: true })
     const cursorScript = join(scriptDir, managedScriptFileName('cursor'))
     writeFileSync(cursorScript, 'untouched')
@@ -219,7 +219,7 @@ describe('managed hook selection', () => {
     await Promise.all([install, remove])
     const config = join(testHome, '.kimi-code', 'config.toml')
     const contents = existsSync(config) ? readFileSync(config, 'utf8') : ''
-    expect(contents).not.toContain('orca-managed-kimi-hooks')
+    expect(contents).not.toContain('epsilonkit-managed-kimi-hooks')
     await expect(
       installManagedAgentHooks(settings, {
         agents: ['kimi'],
@@ -241,7 +241,7 @@ describe('managed hook selection', () => {
       { ...admitted, agentCmdOverrides: overrides },
       { agents: ['kimi'] }
     )
-    expect(readFileSync(path, 'utf8')).toContain('orca-managed-kimi-hooks')
+    expect(readFileSync(path, 'utf8')).toContain('epsilonkit-managed-kimi-hooks')
     await applyAgentStatusHooksEnabled(
       true,
       {

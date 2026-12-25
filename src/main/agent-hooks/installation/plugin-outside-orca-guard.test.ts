@@ -44,7 +44,7 @@ afterEach(() => {
 function transpileToCommonJs(source: string): string {
   const withoutImportMeta = source.replaceAll(
     'import.meta.url',
-    JSON.stringify(pathToFileURL('/orca-sentinel/plugins/orca-opencode-status.js').href)
+    JSON.stringify(pathToFileURL('/orca-sentinel/plugins/epsilonkit-opencode-status.js').href)
   )
   return ts.transpileModule(withoutImportMeta, {
     compilerOptions: {

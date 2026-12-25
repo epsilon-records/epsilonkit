@@ -2607,7 +2607,7 @@ M 1157 src/main/cli/appimage/appimage-extracted-root.ts
 F 1157 0 b0 - 1:1
 M 1158 src/main/cli/appimage/appimage-registration-lock.ts
 F 1158 0 b0 - 1:1
-M 1159 src/main/cli/launchers/linux-bare-orca-dispatcher.ts
+M 1159 src/main/cli/launchers/bare-orca-cli-script.ts
 F 1159 0 b0 - 1:1
 M 1160 src/main/cli/launchers/linux-terminal-orca-cli-shim.ts
 F 1160 0 b0 - 1:1

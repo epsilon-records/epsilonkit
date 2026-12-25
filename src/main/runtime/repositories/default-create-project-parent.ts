@@ -27,5 +27,5 @@ export function getDefaultCreateProjectParent(
 }
 
 export function defaultProjectsDirectory(home: string): string {
-  return join(home, 'orca', 'projects')
+  return join(home, 'epsilonkit', 'projects')
 }

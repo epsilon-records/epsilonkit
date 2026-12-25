@@ -48,7 +48,7 @@ async function assertFreshProfileOpensChat(page: Page): Promise<void> {
 /** Puts the profile where an older version left it: terminal default, Home open, setup unfinished. */
 async function reopenUnfinishedSetup(electronApp: ElectronApplication, page: Page): Promise<void> {
   const homePath = await electronApp.evaluate(({ app }) => app.getPath('home'))
-  const home = join(homePath, 'orca', 'projects', 'Home')
+  const home = join(homePath, 'epsilonkit', 'projects', 'Home')
   mkdirSync(home, { recursive: true })
   const repoId = await page.evaluate(async (path) => {
     const added = await window.api.repos.add({ path, kind: 'folder' })
@@ -268,7 +268,7 @@ async function assertLiveHomeTerminal(electronApp: ElectronApplication, orcaPage
       },
       { message: 'fresh terminal should start in the Home project' }
     )
-    .toContain(normalizePath(join(homePath, 'orca', 'projects', 'Home')))
+    .toContain(normalizePath(join(homePath, 'epsilonkit', 'projects', 'Home')))
 }
 
 for (const arm of ['control', 'treatment'] as const) {

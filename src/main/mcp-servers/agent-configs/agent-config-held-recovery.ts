@@ -7,7 +7,7 @@ import { isDefinitiveAbsence } from '../../../shared/errors/definitive-filesyste
 import { errnoCodeOrUnknown } from '../../../shared/errors/errno-code'
 import { linkWithoutReplacing } from '../../filesystem/link-without-replacing'
 
-const HELD_MARKER = '.orca-publishing'
+const HELD_MARKER = '.epsilonkit-publishing'
 
 /** Per-publish held path so concurrent Orca processes never clobber each other's in-flight hold. */
 export const newHeldPathOf = (target: string): string =>

@@ -19,9 +19,9 @@ let home: string
 beforeEach(async () => {
   installed.version = '0.23.1'
   home = await mkdtemp(join(tmpdir(), 'orca-create-support-identity-'))
-  await mkdir(join(home, 'plugins', 'orca-status'), { recursive: true })
-  await writeFile(join(home, 'plugins', 'orca-status', '__init__.py'), getPluginInitSource())
-  await writeFile(join(home, 'config.yaml'), 'plugins:\n  enabled: [orca-status]\n')
+  await mkdir(join(home, 'plugins', 'epsilonkit-status'), { recursive: true })
+  await writeFile(join(home, 'plugins', 'epsilonkit-status', '__init__.py'), getPluginInitSource())
+  await writeFile(join(home, 'config.yaml'), 'plugins:\n  enabled: [epsilonkit-status]\n')
 })
 
 afterEach(async () => {

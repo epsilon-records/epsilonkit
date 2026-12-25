@@ -9,12 +9,12 @@ export type LogStreamChild = ChildProcessByStdio<Writable, Readable, Readable>
 
 // TCC can attribute terminal access to the detached helper independently of the main app.
 const ORCA_RESPONSIBLE_IDENTIFIERS = new Set([
-  'com.stablyai.orca',
-  'com.stablyai.orca.helper',
-  'com.stablyai.orca.dev',
-  'com.stablyai.orca.dev.helper',
-  'com.stablyai.orca.local',
-  'com.stablyai.orca.local.helper'
+  'com.epsilonrecords.epsilonkit',
+  'com.epsilonrecords.epsilonkit.helper',
+  'com.epsilonrecords.epsilonkit.dev',
+  'com.epsilonrecords.epsilonkit.dev.helper',
+  'com.epsilonrecords.epsilonkit.local',
+  'com.epsilonrecords.epsilonkit.local.helper'
 ])
 
 const WATCHED_SERVICES = new Set([

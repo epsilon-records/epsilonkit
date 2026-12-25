@@ -1,4 +1,4 @@
-// Shared profile state root: standard setups share `~/.orca`, isolated profiles stay under `<userData>`.
+// Shared profile state root: standard setups share `~/.epsilonkit`, isolated profiles stay under `<userData>`.
 import { homedir } from 'node:os'
 import { basename, dirname, join } from 'node:path'
 import { getAppEnvironment, hasAppEnvironment } from '../../shared/app-lifecycle/app-environment'
@@ -13,7 +13,7 @@ export type ProfileStatePaths = {
 }
 
 // A shared-home SSH server's per-machine data root, `~/.orca-<machine key prefix>`.
-const MACHINE_DATA_ROOT = /^\.orca-[a-f0-9]{8}$/u
+const MACHINE_DATA_ROOT = /^\.epsilonkit-[a-f0-9]{8}$/u
 
 function defaultAppDataPath(home: string): string {
   if (process.platform === 'darwin') {
@@ -28,7 +28,7 @@ function defaultAppDataPath(home: string): string {
 function resolveProfileStatePaths(userDataPath?: string): ProfileStatePaths {
   const home = homedir()
   const hasEnv = hasAppEnvironment()
-  const userData = userDataPath ?? (hasEnv ? getCanonicalUserDataPath() : join(home, '.orca'))
+  const userData = userDataPath ?? (hasEnv ? getCanonicalUserDataPath() : join(home, '.epsilonkit'))
   const appData = hasEnv ? getAppEnvironment().getPath('appData') : defaultAppDataPath(home)
   return {
     userData,
@@ -38,34 +38,34 @@ function resolveProfileStatePaths(userDataPath?: string): ProfileStatePaths {
   }
 }
 
-/** `~/.orca` for every profile a real setup runs on (desktop, shared dev, orcad's defaults,
+/** `~/.epsilonkit` for every profile a real setup runs on (desktop, shared dev, orcad's defaults,
  *  shared-home servers), `<userData>` for any other data folder so isolated runs stay self-contained. */
 export function profileStateRoot(paths: ProfileStatePaths = resolveProfileStatePaths()): string {
   // Case-folded: app.setName can recase a default profile's path on case-insensitive disks.
   const comparable = (path: string) => normalizeRuntimePathForComparison(path).toLowerCase()
   const userData = comparable(paths.userData)
   const standardProfiles = [
-    join(paths.appData, 'orca'),
-    join(paths.appData, 'orca-dev'),
-    join(paths.home, '.orca'),
-    ...(paths.xdgDataHome ? [join(paths.xdgDataHome, 'Orca')] : [])
+    join(paths.appData, 'epsilonkit'),
+    join(paths.appData, 'epsilonkit-dev'),
+    join(paths.home, '.epsilonkit'),
+    ...(paths.xdgDataHome ? [join(paths.xdgDataHome, 'EpsilonKit')] : [])
   ].map(comparable)
   const machineDataRoot =
     comparable(dirname(paths.userData)) === comparable(paths.home) &&
     MACHINE_DATA_ROOT.test(basename(userData))
   return standardProfiles.includes(userData) || machineDataRoot
-    ? join(paths.home, '.orca')
+    ? join(paths.home, '.epsilonkit')
     : paths.userData
 }
 
-/** Connector state folder: `~/.orca/<connector>` on standard profiles, `<userData>/<connector>` otherwise. */
+/** Connector state folder: `~/.epsilonkit/<connector>` on standard profiles, `<userData>/<connector>` otherwise. */
 export function connectorStateFolder(
   connector: string,
   userDataPath?: string,
   paths?: Omit<ProfileStatePaths, 'userData'>
 ): string {
   const resolved = paths
-    ? { ...paths, userData: userDataPath ?? join(paths.home, '.orca') }
+    ? { ...paths, userData: userDataPath ?? join(paths.home, '.epsilonkit') }
     : resolveProfileStatePaths(userDataPath)
   return join(profileStateRoot(resolved), connector)
 }

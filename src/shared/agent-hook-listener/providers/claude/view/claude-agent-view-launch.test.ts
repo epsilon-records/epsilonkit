@@ -6,9 +6,9 @@ import {
 import { withClaudeAgentViewPlugin } from './claude-agent-view-launch'
 
 const MAC_PLUGIN_DIR =
-  '/Users/dev/Library/Application Support/orca/claude-agent-view/843c8369f39e6a9d4c63/orca-agent-view'
+  '/Users/dev/Library/Application Support/orca/claude-agent-view/843c8369f39e6a9d4c63/epsilonkit-agent-view'
 const WIN_PLUGIN_DIR =
-  'C:\\Users\\Jo Smith\\AppData\\Roaming\\orca\\claude-agent-view\\abc\\orca-agent-view'
+  'C:\\Users\\Jo Smith\\AppData\\Roaming\\orca\\claude-agent-view\\abc\\epsilonkit-agent-view'
 
 describe('withClaudeAgentViewPlugin', () => {
   it('places --plugin-dir after permission and resume flags (#69344)', () => {

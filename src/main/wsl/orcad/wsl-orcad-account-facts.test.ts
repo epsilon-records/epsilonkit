@@ -18,7 +18,7 @@ import { withWslHostLinuxUser } from './wsl-orcad-host-user'
 
 // A managed orcad's argv as `ps -eo uid=,args=` prints it; it listens on 6800 or the next free port.
 const ROOT_ORCAD =
-  '    0 /root/.orca-remote/1.4.274/node /root/.orca-remote/1.4.274/orcad.js --json --bind 127.0.0.1 --port 6768'
+  '    0 /root/.epsilonkit-remote/1.4.274/node /root/.epsilonkit-remote/1.4.274/orcad.js --json --bind 127.0.0.1 --port 6768'
 
 function run(command: string): ReturnType<typeof readWslAccountFacts> {
   const [userLine = '', keyLine = '', peerLine = ''] = execFileSync('sh', ['-c', command], {
@@ -58,12 +58,12 @@ describe.skipIf(process.platform === 'win32')('WSL account facts probe', () => {
   it("names the server's own account, not its su parent's", () => {
     const dir = mkdtempSync(join(tmpdir(), 'orca-wsl-facts-'))
     dirs.push(dir)
-    const orcad = '/srv/.orca-remote/1.4.274/orcad.js --json --bind 127.0.0.1 --port 6768'
+    const orcad = '/srv/.epsilonkit-remote/1.4.274/orcad.js --json --bind 127.0.0.1 --port 6768'
     const lines = [
-      `    0 su nobody -s /bin/sh -c /srv/.orca-remote/1.4.274/node ${orcad}`,
-      `    0 /usr/bin/su nobody -s /bin/sh -c /srv/.orca-remote/1.4.274/node ${orcad}`,
-      `    0 sh -c /srv/.orca-remote/1.4.274/node ${orcad}`,
-      `65534 /srv/.orca-remote/1.4.274/node --max-old-space-size=4096 ${orcad}`
+      `    0 su nobody -s /bin/sh -c /srv/.epsilonkit-remote/1.4.274/node ${orcad}`,
+      `    0 /usr/bin/su nobody -s /bin/sh -c /srv/.epsilonkit-remote/1.4.274/node ${orcad}`,
+      `    0 sh -c /srv/.epsilonkit-remote/1.4.274/node ${orcad}`,
+      `65534 /srv/.epsilonkit-remote/1.4.274/node --max-old-space-size=4096 ${orcad}`
     ]
     writeFileSync(join(dir, 'ps'), `${lines.join('\n')}\n`)
     const facts = run(wslAccountFactsCommand({ processes: `cat '${join(dir, 'ps')}'` }))
@@ -77,7 +77,7 @@ describe.skipIf(process.platform === 'win32')('WSL account facts probe', () => {
   ])('names a server whose runtime path has a space (%s)', (_label, shell) => {
     const dir = mkdtempSync(join(tmpdir(), 'orca-wsl-facts-'))
     dirs.push(dir)
-    const home = '/home/dev box/.orca-remote'
+    const home = '/home/dev box/.epsilonkit-remote'
     const orcad = `${home}/1.4.274/orcad.js --json --bind 127.0.0.1 --port 6768`
     const lines = [
       `    0 su nobody -s /bin/sh -c ${home}/bun-runtime ${orcad}`,
@@ -154,7 +154,7 @@ describe.skipIf(process.platform === 'win32')('WSL account facts probe', () => {
     const me = String(process.getuid?.())
     const orcad = (home: string): string[] => [
       'node',
-      `${home}/.orca-remote/1.4.274/orcad.js`,
+      `${home}/.epsilonkit-remote/1.4.274/orcad.js`,
       '--json',
       '--bind',
       '127.0.0.1'

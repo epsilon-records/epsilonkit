@@ -22,8 +22,8 @@ const AGENTS: [string, string[]][] = [
   ['antigravity', ['~/.gemini/config/hooks.json']],
   ['cursor', ['~/.cursor/hooks.json']],
   ['copilot', ['~/.copilot/hooks/orca.json']],
-  ['grok', ['~/.grok/hooks/orca-status.json']],
-  ['opencode', ['~/.config/opencode/plugins/orca-opencode-status.js']],
+  ['grok', ['~/.grok/hooks/epsilonkit-status.json']],
+  ['opencode', ['~/.config/opencode/plugins/epsilonkit-opencode-status.js']],
   [
     'pi',
     [
@@ -72,12 +72,12 @@ function makePlan(
       detail: null
     },
     backgroundService: {
-      location: 'launchd · com.stablyai.orca.serve',
+      location: 'launchd · com.epsilonrecords.epsilonkit.serve',
       state: state('service'),
       detail: null
     },
     hookScripts: {
-      location: '~/.orca/agent-hooks',
+      location: '~/.epsilonkit/agent-hooks',
       state: state('scripts'),
       detail: state('scripts') === 'kept-shared' ? 'Still used by codex.' : null
     },

@@ -31,7 +31,7 @@ import {
 } from './orcad-remote-windows-node'
 
 const WINDOWS_HOST = getRemoteHostPlatform('win32-x64')
-const BASE_DIR = 'C:/Users/alice/.orca-remote'
+const BASE_DIR = 'C:/Users/alice/.epsilonkit-remote'
 const SLOT_DIR = `${BASE_DIR}/orcad-0.1.0+deadbeef`
 
 function slotRuntimeOutput(runtime: string, entry?: string): string {
@@ -121,15 +121,15 @@ function createFakeWindowsTransport(
 describe('orcadWindowsNodeCommandLine', () => {
   it('normalizes bare drive executables and backslashed slot paths across host-op, preflight, launch, and stop shapes', () => {
     const hostOp = orcadWindowsSlotOpCommand(WINDOWS_HOST, SLOT_DIR, 'slot-runtime', [
-      'C:\\Users\\alice\\.orca-remote\\orcad-0.1.0+deadbeef'
+      'C:\\Users\\alice\\.epsilonkit-remote\\orcad-0.1.0+deadbeef'
     ])
     expect(hostOp).not.toContain('\\')
     expect(hostOp).not.toContain('powershell.exe')
     expect(hostOp).toContain(`${orcadWindowsPinnedNodePath(WINDOWS_HOST, BASE_DIR)} `)
 
     const nodeSlotAnswer = slotRuntimeOutput(
-      'C:\\Users\\alice\\.orca-remote\\runtimes\\node-abc\\node.exe',
-      'C:\\Users\\alice\\.orca-remote\\orcad-0.1.0+deadbeef\\orcad-server.js'
+      'C:\\Users\\alice\\.epsilonkit-remote\\runtimes\\node-abc\\node.exe',
+      'C:\\Users\\alice\\.epsilonkit-remote\\orcad-0.1.0+deadbeef\\orcad-server.js'
     )
     const runtime = readWindowsOrcadSlotRuntime(nodeSlotAnswer)
     const entry = readWindowsOrcadSlotEntry(nodeSlotAnswer, WINDOWS_HOST, SLOT_DIR)
@@ -140,14 +140,14 @@ describe('orcadWindowsNodeCommandLine', () => {
       'C:\\Users\\alice\\.orca'
     ])
     expect(preflight).toBe(
-      'C:/Users/alice/.orca-remote/runtimes/node-abc/node.exe ' +
-        'C:/Users/alice/.orca-remote/orcad-0.1.0+deadbeef/orcad-server.js ' +
+      'C:/Users/alice/.epsilonkit-remote/runtimes/node-abc/node.exe ' +
+        'C:/Users/alice/.epsilonkit-remote/orcad-0.1.0+deadbeef/orcad-server.js ' +
         `${ORCAD_PROFILE_PREFLIGHT_FLAG} "1234-nonce" C:/Users/alice/.orca`
     )
 
     // Older host scripts omit the entry marker and fall back to orcad.js.
     const legacyAnswer = slotRuntimeOutput(
-      'C:\\Users\\alice\\.orca-remote\\runtimes\\node-abc\\node.exe'
+      'C:\\Users\\alice\\.epsilonkit-remote\\runtimes\\node-abc\\node.exe'
     )
     const legacyEntry = readWindowsOrcadSlotEntry(legacyAnswer, WINDOWS_HOST, SLOT_DIR)
     const legacyPreflight = orcadWindowsNodeCommandLine(readWindowsOrcadSlotRuntime(legacyAnswer), [
@@ -156,8 +156,8 @@ describe('orcadWindowsNodeCommandLine', () => {
       '1234-nonce'
     ])
     expect(legacyPreflight).toBe(
-      'C:/Users/alice/.orca-remote/runtimes/node-abc/node.exe ' +
-        'C:/Users/alice/.orca-remote/orcad-0.1.0+deadbeef/orcad.js ' +
+      'C:/Users/alice/.epsilonkit-remote/runtimes/node-abc/node.exe ' +
+        'C:/Users/alice/.epsilonkit-remote/orcad-0.1.0+deadbeef/orcad.js ' +
         `${ORCAD_PROFILE_PREFLIGHT_FLAG} "1234-nonce"`
     )
 
@@ -179,8 +179,8 @@ describe('orcadWindowsNodeCommandLine', () => {
     expect(launch).not.toContain('\\')
     expect(launch).not.toContain('powershell.exe')
     expect(launch).toContain(
-      'C:/Users/alice/.orca-remote/runtimes/node-abc/node.exe ' +
-        'C:/Users/alice/.orca-remote/orcad-0.1.0+deadbeef/orcad-server.js '
+      'C:/Users/alice/.epsilonkit-remote/runtimes/node-abc/node.exe ' +
+        'C:/Users/alice/.epsilonkit-remote/orcad-0.1.0+deadbeef/orcad-server.js '
     )
     expect(launch).toContain('"ORCA_USER_DATA=C:/Users/Alice Smith/.orca"')
 
@@ -188,49 +188,49 @@ describe('orcadWindowsNodeCommandLine', () => {
       entry,
       ORCAD_COMPLETE_MANAGED_STOP_FLAG,
       ORCAD_MANAGED_STOP_REQUEST_FILE_FLAG,
-      'C:\\Users\\alice\\.orca-remote\\orcad-0.1.0+deadbeef\\.orcad-stop-command-1.json'
+      'C:\\Users\\alice\\.epsilonkit-remote\\orcad-0.1.0+deadbeef\\.orcad-stop-command-1.json'
     ])
     expect(stop).toBe(
-      'C:/Users/alice/.orca-remote/runtimes/node-abc/node.exe ' +
-        'C:/Users/alice/.orca-remote/orcad-0.1.0+deadbeef/orcad-server.js ' +
+      'C:/Users/alice/.epsilonkit-remote/runtimes/node-abc/node.exe ' +
+        'C:/Users/alice/.epsilonkit-remote/orcad-0.1.0+deadbeef/orcad-server.js ' +
         `${ORCAD_COMPLETE_MANAGED_STOP_FLAG} ${ORCAD_MANAGED_STOP_REQUEST_FILE_FLAG} ` +
-        'C:/Users/alice/.orca-remote/orcad-0.1.0+deadbeef/.orcad-stop-command-1.json'
+        'C:/Users/alice/.epsilonkit-remote/orcad-0.1.0+deadbeef/.orcad-stop-command-1.json'
     )
   })
 
   it('keeps spaced, apostrophe, UNC, and standalone executables on the compact PowerShell wrapper', () => {
-    const spaced = orcadWindowsNodeCommandLine('C:\\Users\\Alice Smith\\.orca-remote\\node.exe', [
-      'C:\\Users\\Alice Smith\\.orca-remote\\orcad.js',
-      '--flag'
-    ])
+    const spaced = orcadWindowsNodeCommandLine(
+      'C:\\Users\\Alice Smith\\.epsilonkit-remote\\node.exe',
+      ['C:\\Users\\Alice Smith\\.epsilonkit-remote\\orcad.js', '--flag']
+    )
     expect(spaced).toBe(
       'powershell.exe -NoProfile -NonInteractive -Command ' +
-        `"& 'C:/Users/Alice Smith/.orca-remote/node.exe' 'C:/Users/Alice Smith/.orca-remote/orcad.js' '--flag'"`
+        `"& 'C:/Users/Alice Smith/.epsilonkit-remote/node.exe' 'C:/Users/Alice Smith/.epsilonkit-remote/orcad.js' '--flag'"`
     )
     expect(spaced).not.toContain('-EncodedCommand')
 
-    const apostrophe = orcadWindowsNodeCommandLine("C:\\Users\\Ann O'Lee\\.orca-remote\\node.exe", [
-      "C:\\Users\\Ann O'Lee\\.orca-remote\\orcad.js",
-      "Ann O'Lee"
-    ])
+    const apostrophe = orcadWindowsNodeCommandLine(
+      "C:\\Users\\Ann O'Lee\\.epsilonkit-remote\\node.exe",
+      ["C:\\Users\\Ann O'Lee\\.epsilonkit-remote\\orcad.js", "Ann O'Lee"]
+    )
     expect(apostrophe).toBe(
       'powershell.exe -NoProfile -NonInteractive -Command ' +
-        `"& 'C:/Users/Ann O''Lee/.orca-remote/node.exe' 'C:/Users/Ann O''Lee/.orca-remote/orcad.js' 'Ann O''Lee'"`
+        `"& 'C:/Users/Ann O''Lee/.epsilonkit-remote/node.exe' 'C:/Users/Ann O''Lee/.epsilonkit-remote/orcad.js' 'Ann O''Lee'"`
     )
 
-    const unc = orcadWindowsNodeCommandLine('\\\\fileserver\\share\\.orca-remote\\node.exe', [
-      '\\\\fileserver\\share\\.orca-remote\\orcad.js',
+    const unc = orcadWindowsNodeCommandLine('\\\\fileserver\\share\\.epsilonkit-remote\\node.exe', [
+      '\\\\fileserver\\share\\.epsilonkit-remote\\orcad.js',
       '\\\\fileserver\\share',
       'C:\\'
     ])
     expect(unc).toBe(
       'powershell.exe -NoProfile -NonInteractive -Command ' +
-        `"& '//fileserver/share/.orca-remote/node.exe' '//fileserver/share/.orca-remote/orcad.js' '//fileserver/share' 'C:/'"`
+        `"& '//fileserver/share/.epsilonkit-remote/node.exe' '//fileserver/share/.epsilonkit-remote/orcad.js' '//fileserver/share' 'C:/'"`
     )
 
     // Standalone slot-runtime carries an empty entry and scrubs Bun env vars case-insensitively.
     const standaloneAnswer = slotRuntimeOutput(
-      'C:\\Users\\alice\\.orca-remote\\orcad-0.1.0+deadbeef\\ORCAD.EXE',
+      'C:\\Users\\alice\\.epsilonkit-remote\\orcad-0.1.0+deadbeef\\ORCAD.EXE',
       ''
     )
     const standaloneRuntime = readWindowsOrcadSlotRuntime(standaloneAnswer)
@@ -243,7 +243,7 @@ describe('orcadWindowsNodeCommandLine', () => {
     ])
     expect(standalone).toBe(
       'powershell.exe -NoProfile -NonInteractive -Command ' +
-        `"Remove-Item Env:BUN_BE_BUN,Env:BUN_OPTIONS -ErrorAction SilentlyContinue; & 'C:/Users/alice/.orca-remote/orcad-0.1.0+deadbeef/ORCAD.EXE' '${ORCAD_PROFILE_PREFLIGHT_FLAG}' '1234-nonce'"`
+        `"Remove-Item Env:BUN_BE_BUN,Env:BUN_OPTIONS -ErrorAction SilentlyContinue; & 'C:/Users/alice/.epsilonkit-remote/orcad-0.1.0+deadbeef/ORCAD.EXE' '${ORCAD_PROFILE_PREFLIGHT_FLAG}' '1234-nonce'"`
     )
     const uncStandalone = orcadWindowsNodeCommandLine(
       '\\\\fileserver\\share\\orcad-0.1.0\\orcad.exe',

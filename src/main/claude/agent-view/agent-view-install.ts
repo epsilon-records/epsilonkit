@@ -174,6 +174,10 @@ export async function removeClaudeAgentViewRemote(
     })
   }
   if (legacy?.owner === ownership.owner) {
-    await renamePlain(sftp, root, posix.join(configDir, `orca-agent-view-retired-${randomUUID()}`))
+    await renamePlain(
+      sftp,
+      root,
+      posix.join(configDir, `epsilonkit-agent-view-retired-${randomUUID()}`)
+    )
   }
 }

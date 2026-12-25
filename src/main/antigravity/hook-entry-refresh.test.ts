@@ -32,7 +32,8 @@ import { MAX_ANTIGRAVITY_HOOK_TIMEOUT_SECONDS } from './hooks-json-bundle'
 import { AntigravityHookService } from './hook-service'
 
 const configPath = (): string => join(home.dir, '.gemini', 'config', 'hooks.json')
-const oldCommand = '/old/.orca/agent-hooks/antigravity-hook.sh'
+const installedBundle = () => JSON.parse(readFileSync(configPath(), 'utf8'))['epsilonkit-status']
+const oldCommand = '/old/.epsilonkit/agent-hooks/antigravity-hook.sh'
 
 function seed(raw: string): void {
   mkdirSync(dirname(configPath()), { recursive: true })
@@ -43,7 +44,7 @@ function seedWindowsLaunchers(): void {
   if (process.platform !== 'win32') {
     return
   }
-  const dir = join(home.dir, '.orca', 'agent-hooks')
+  const dir = join(home.dir, '.epsilonkit', 'agent-hooks')
   mkdirSync(dir, { recursive: true })
   for (const name of [
     'antigravity-hook.cmd',
@@ -69,10 +70,10 @@ afterEach(() => {
 
 describe('Antigravity startup hook refresh', () => {
   it('refreshes an existing script without writing config that has no Orca commands', async () => {
-    seed('{ "orca-status": { "Stop": [{"command":"echo user"}] }, "other": 1 }\n')
+    seed('{ "epsilonkit-status": { "Stop": [{"command":"echo user"}] }, "other": 1 }\n')
     const scriptPath = join(
       home.dir,
-      '.orca',
+      '.epsilonkit',
       'agent-hooks',
       process.platform === 'win32' ? 'antigravity-hook.cmd' : 'antigravity-hook.sh'
     )
@@ -83,14 +84,14 @@ describe('Antigravity startup hook refresh', () => {
 
     expect(readFileSync(scriptPath, 'utf8')).not.toBe('obsolete script')
     expect(readFileSync(configPath(), 'utf8')).toBe(
-      '{ "orca-status": { "Stop": [{"command":"echo user"}] }, "other": 1 }\n'
+      '{ "epsilonkit-status": { "Stop": [{"command":"echo user"}] }, "other": 1 }\n'
     )
     expect(existsSync(`${configPath()}.bak`)).toBe(false)
   })
 
   it('refreshes stale owned commands in place and keeps user entries byte-for-byte', async () => {
     seedWindowsLaunchers()
-    seed(`{ "orca-status": {
+    seed(`{ "epsilonkit-status": {
   "PreToolUse": [{"command":"echo shadowed user"}],
   "PreToolUse": [{ "matcher" : "*", "hooks": [
     { "type" : "command", "command" : "echo user", "timeout":1e1 },
@@ -109,12 +110,12 @@ describe('Antigravity startup hook refresh', () => {
     expect(raw).toContain('"Stop": [{ "command": "echo untouched", "label": "\\u0041" }]')
     expect(raw).toContain('"other-bundle": { "Stop" : [ {"command":"echo other"} ] }')
     const config = JSON.parse(raw)
-    expect(Object.keys(config['orca-status'])).toEqual(['PreToolUse', 'Stop'])
-    const hook = config['orca-status'].PreToolUse[0].hooks[1]
+    expect(Object.keys(config['epsilonkit-status'])).toEqual(['PreToolUse', 'Stop'])
+    const hook = config['epsilonkit-status'].PreToolUse[0].hooks[1]
     expect(hook.async).toBe(true)
     expect(hook.command).not.toContain('/old/')
-    expect(config['orca-status'].PreToolUse[0].hooks[2]).not.toHaveProperty('args')
-    expect(config['orca-status'].PreToolUse[0].hooks[2].command).not.toContain('/old/')
+    expect(config['epsilonkit-status'].PreToolUse[0].hooks[2]).not.toHaveProperty('args')
+    expect(config['epsilonkit-status'].PreToolUse[0].hooks[2].command).not.toContain('/old/')
     if (process.platform !== 'win32') {
       const result = spawnSync('/bin/sh', ['-c', hook.command], {
         input: '{}',
@@ -132,7 +133,7 @@ describe('Antigravity startup hook refresh', () => {
   it('rejects a concurrent edit instead of replacing the newer file', async () => {
     seedWindowsLaunchers()
     seed(
-      `{"orca-status":{"PreToolUse":[{"hooks":[{"type":"command","command":${JSON.stringify(oldCommand)}}]}]}}`
+      `{"epsilonkit-status":{"PreToolUse":[{"hooks":[{"type":"command","command":${JSON.stringify(oldCommand)}}]}]}}`
     )
     const read = vi.mocked(fsPromises.readFile).getMockImplementation()!
     let changed = false
@@ -163,16 +164,16 @@ describe('Antigravity startup hook refresh', () => {
         rmSync(
           join(
             home.dir,
-            '.orca',
+            '.epsilonkit',
             'agent-hooks',
             missing === 'core' ? 'antigravity-hook.cmd' : 'antigravity-pre-tool-use.cmd'
           )
         )
         const guard =
-          "if (Test-Path -LiteralPath 'C:/old/.orca/agent-hooks/antigravity-hook.ps1' -PathType Leaf) { & 'C:/old/.orca/agent-hooks/antigravity-hook.ps1'; exit $LASTEXITCODE }; exit 0"
+          "if (Test-Path -LiteralPath 'C:/old/.epsilonkit/agent-hooks/antigravity-hook.ps1' -PathType Leaf) { & 'C:/old/.epsilonkit/agent-hooks/antigravity-hook.ps1'; exit $LASTEXITCODE }; exit 0"
         const command = `powershell -NoProfile -EncodedCommand ${Buffer.from(guard, 'utf16le').toString('base64')}`
         seed(
-          `{ "orca-status": { "PreToolUse": [{ "matcher": "*", "hooks": [{"type":"command", "command": ${JSON.stringify(command)}}] }] } }\n`
+          `{ "epsilonkit-status": { "PreToolUse": [{ "matcher": "*", "hooks": [{"type":"command", "command": ${JSON.stringify(command)}}] }] } }\n`
         )
         const raw = readFileSync(configPath(), 'utf8')
         await new AntigravityHookService().refreshManagedScripts()
@@ -193,7 +194,7 @@ describe('Antigravity startup hook refresh', () => {
       expect((await service.install()).state).toBe('installed')
 
       const installed = JSON.parse(readFileSync(configPath(), 'utf8'))
-      const bundle = installed['orca-status']
+      const bundle = installed['epsilonkit-status']
       for (const event of ANTIGRAVITY_EVENTS) {
         const entry =
           event.schema === 'tool' ? bundle[event.eventName][0].hooks[0] : bundle[event.eventName][0]
@@ -211,7 +212,7 @@ describe('Antigravity startup hook refresh', () => {
       writeFileSync(configPath(), `${JSON.stringify(installed, null, 2)}\n`)
 
       await service.refreshManagedScripts()
-      const afterRefresh = JSON.parse(readFileSync(configPath(), 'utf8'))['orca-status']
+      const afterRefresh = installedBundle()
       expect(afterRefresh.PreInvocation[0].timeout).toBe(25)
       expect(afterRefresh.PostInvocation[0].timeout).toBe(30)
       expect(afterRefresh.Stop[0].timeout).toBe(MAX_ANTIGRAVITY_HOOK_TIMEOUT_SECONDS)
@@ -226,23 +227,20 @@ describe('Antigravity startup hook refresh', () => {
       // Repair float, string, zero, and negative timeouts on refresh, then verify reinstall keeps valid custom values.
       for (const bad of [30.5, '45', 0, -1]) {
         const next = JSON.parse(readFileSync(configPath(), 'utf8'))
-        next['orca-status'].PostInvocation[0].timeout = bad
+        next['epsilonkit-status'].PostInvocation[0].timeout = bad
         writeFileSync(configPath(), `${JSON.stringify(next, null, 2)}\n`)
         await service.refreshManagedScripts()
-        expect(
-          JSON.parse(readFileSync(configPath(), 'utf8'))['orca-status'].PostInvocation[0].timeout,
-          String(bad)
-        ).toBe(30)
+        expect(installedBundle().PostInvocation[0].timeout, String(bad)).toBe(30)
       }
 
       const beforeReinstall = JSON.parse(readFileSync(configPath(), 'utf8'))
-      beforeReinstall['orca-status'].PostInvocation[0].timeout =
+      beforeReinstall['epsilonkit-status'].PostInvocation[0].timeout =
         MAX_ANTIGRAVITY_HOOK_TIMEOUT_SECONDS + 1
-      beforeReinstall['orca-status'].PreToolUse[0].hooks[1].timeout = 45
+      beforeReinstall['epsilonkit-status'].PreToolUse[0].hooks[1].timeout = 45
       writeFileSync(configPath(), `${JSON.stringify(beforeReinstall, null, 2)}\n`)
 
       expect((await service.install()).state).toBe('installed')
-      const afterReinstall = JSON.parse(readFileSync(configPath(), 'utf8'))['orca-status']
+      const afterReinstall = installedBundle()
       expect(afterReinstall.PreInvocation[0].timeout).toBe(25)
       expect(afterReinstall.PostInvocation[0].timeout).toBe(30)
       expect(afterReinstall.Stop[0].timeout).toBe(MAX_ANTIGRAVITY_HOOK_TIMEOUT_SECONDS)
@@ -255,15 +253,14 @@ describe('Antigravity startup hook refresh', () => {
       // Stale legacy PowerShell entries (both single-command and split args form) refresh cleanly
       // in one pass, upgrading timeout 10 -> 30 and filling missing timeout without overlapping edits.
       const legacyPs = wrapWindowsHookCommand(
-        'C:\\old\\.orca\\agent-hooks\\antigravity-pre-tool-use.cmd'
+        'C:\\old\\.epsilonkit\\agent-hooks\\antigravity-pre-tool-use.cmd'
       )
       const [psExe, ...psArgs] = legacyPs.split(' ')
       seed(
-        `{"orca-status":{"PreToolUse":[{"matcher":"*","hooks":[{"type":"command","command":${JSON.stringify(legacyPs)},"timeout":10},{"type":"command","command":${JSON.stringify(psExe)},"args":${JSON.stringify(psArgs)}}]}]}}\n`
+        `{"epsilonkit-status":{"PreToolUse":[{"matcher":"*","hooks":[{"type":"command","command":${JSON.stringify(legacyPs)},"timeout":10},{"type":"command","command":${JSON.stringify(psExe)},"args":${JSON.stringify(psArgs)}}]}]}}\n`
       )
       await service.refreshManagedScripts()
-      const upgradedHooks = JSON.parse(readFileSync(configPath(), 'utf8'))['orca-status']
-        .PreToolUse[0].hooks
+      const upgradedHooks = installedBundle().PreToolUse[0].hooks
       expect(upgradedHooks[0].timeout).toBe(30)
       expect(upgradedHooks[0].command).not.toBe(legacyPs)
       expect(upgradedHooks[1].timeout).toBe(30)
@@ -281,17 +278,18 @@ describe('Antigravity startup hook refresh', () => {
       const service = new AntigravityHookService()
       expect((await service.install()).state).toBe('installed')
       const installed = JSON.parse(readFileSync(configPath(), 'utf8'))
-      expect(installed['orca-status'].PreInvocation[0].timeout).toBe(10)
-      expect(installed['orca-status'].PreToolUse[0].hooks[0].timeout).toBe(10)
+      expect(installed['epsilonkit-status'].PreInvocation[0].timeout).toBe(10)
+      expect(installed['epsilonkit-status'].PreToolUse[0].hooks[0].timeout).toBe(10)
 
-      installed['orca-status'].PreInvocation[0].timeout = 5
-      installed['orca-status'].PostInvocation[0].timeout = MAX_ANTIGRAVITY_HOOK_TIMEOUT_SECONDS + 1
-      installed['orca-status'].Stop[0].timeout = MAX_ANTIGRAVITY_HOOK_TIMEOUT_SECONDS
-      installed['orca-status'].PreToolUse[0].hooks[0].timeout = 35
+      installed['epsilonkit-status'].PreInvocation[0].timeout = 5
+      installed['epsilonkit-status'].PostInvocation[0].timeout =
+        MAX_ANTIGRAVITY_HOOK_TIMEOUT_SECONDS + 1
+      installed['epsilonkit-status'].Stop[0].timeout = MAX_ANTIGRAVITY_HOOK_TIMEOUT_SECONDS
+      installed['epsilonkit-status'].PreToolUse[0].hooks[0].timeout = 35
       writeFileSync(configPath(), `${JSON.stringify(installed, null, 2)}\n`)
 
       expect((await service.install()).state).toBe('installed')
-      const afterReinstall = JSON.parse(readFileSync(configPath(), 'utf8'))['orca-status']
+      const afterReinstall = installedBundle()
       expect(afterReinstall.PreInvocation[0].timeout).toBe(5)
       expect(afterReinstall.PostInvocation[0].timeout).toBe(10)
       expect(afterReinstall.Stop[0].timeout).toBe(MAX_ANTIGRAVITY_HOOK_TIMEOUT_SECONDS)
@@ -305,7 +303,7 @@ describe('Antigravity startup hook refresh', () => {
     const service = new AntigravityHookService()
     expect((await service.install()).state).toBe('installed')
     const initial = JSON.parse(readFileSync(configPath(), 'utf8'))
-    initial['orca-status'].PreInvocation[0].command = oldCommand
+    initial['epsilonkit-status'].PreInvocation[0].command = oldCommand
     writeFileSync(configPath(), `${JSON.stringify(initial, null, 2)}\n`)
 
     const read = vi.mocked(fsPromises.readFile).getMockImplementation()!
@@ -315,7 +313,7 @@ describe('Antigravity startup hook refresh', () => {
         injected = true
         const userEdit = JSON.parse(readFileSync(configPath(), 'utf8'))
         userEdit['user-task'] = { Stop: [{ type: 'command', command: 'echo user-task' }] }
-        userEdit['orca-status'].Stop[0].timeout = 90
+        userEdit['epsilonkit-status'].Stop[0].timeout = 90
         writeFileSync(configPath(), `${JSON.stringify(userEdit, null, 2)}\n`)
       }
       return read(...args)
@@ -326,8 +324,8 @@ describe('Antigravity startup hook refresh', () => {
     expect(result.state).toBe('installed')
     const merged = JSON.parse(readFileSync(configPath(), 'utf8'))
     expect(merged['user-task']).toEqual({ Stop: [{ type: 'command', command: 'echo user-task' }] })
-    expect(merged['orca-status'].PreInvocation[0].command).not.toBe(oldCommand)
-    expect(merged['orca-status'].Stop[0].timeout).toBe(90)
+    expect(merged['epsilonkit-status'].PreInvocation[0].command).not.toBe(oldCommand)
+    expect(merged['epsilonkit-status'].Stop[0].timeout).toBe(90)
 
     // Sustained concurrent writes exhaust retries and return a race error without clobbering user bytes.
     let counter = 0
@@ -400,7 +398,7 @@ describe('Antigravity startup hook refresh', () => {
 
     // Make the existing remote config need a write so writeTextFileRemoteAtomic stages a temp file.
     const stale = JSON.parse(readFileSync(remoteConfigPath, 'utf8'))
-    stale['orca-status'].PreInvocation[0].command = oldCommand
+    stale['epsilonkit-status'].PreInvocation[0].command = oldCommand
     writeFileSync(remoteConfigPath, `${JSON.stringify(stale, null, 2)}\n`)
 
     let injected = false
@@ -410,7 +408,7 @@ describe('Antigravity startup hook refresh', () => {
           injected = true
           const userEdit = JSON.parse(readFileSync(remoteConfigPath, 'utf8'))
           userEdit['user-task'] = { Stop: [{ type: 'command', command: 'echo remote-user' }] }
-          userEdit['orca-status'].Stop[0].timeout = 90
+          userEdit['epsilonkit-status'].Stop[0].timeout = 90
           writeFileSync(remoteConfigPath, `${JSON.stringify(userEdit, null, 2)}\n`)
         }
       }
@@ -422,10 +420,10 @@ describe('Antigravity startup hook refresh', () => {
     expect(merged['user-task']).toEqual({
       Stop: [{ type: 'command', command: 'echo remote-user' }]
     })
-    expect(merged['orca-status'].Stop[0].timeout).toBe(90)
+    expect(merged['epsilonkit-status'].Stop[0].timeout).toBe(90)
 
     const staleForRace = JSON.parse(readFileSync(remoteConfigPath, 'utf8'))
-    staleForRace['orca-status'].PreInvocation[0].command = oldCommand
+    staleForRace['epsilonkit-status'].PreInvocation[0].command = oldCommand
     writeFileSync(remoteConfigPath, `${JSON.stringify(staleForRace, null, 2)}\n`)
 
     let counter = 0
@@ -488,18 +486,18 @@ describe('Antigravity startup hook refresh', () => {
       const service = new AntigravityHookService()
       service.setWindowsRuntimePathProvider(async () => 'C:\\Orca\\Orca.exe')
       expect((await service.install()).state).toBe('installed')
-      const current = JSON.parse(readFileSync(configPath(), 'utf8'))['orca-status']
+      const current = installedBundle()
       const preCmd = JSON.stringify(current.PreInvocation[0].command)
       const postCmd = JSON.stringify(current.PostInvocation[0].command)
       const stopCmd = JSON.stringify(current.Stop[0].command)
       const legacyPs = wrapWindowsHookCommand(
-        'C:\\old\\.orca\\agent-hooks\\antigravity-pre-tool-use.cmd'
+        'C:\\old\\.epsilonkit\\agent-hooks\\antigravity-pre-tool-use.cmd'
       )
       const [psExe, ...psArgs] = legacyPs.split(' ')
       const postToolCmd = JSON.stringify(current.PostToolUse[0].hooks[0].command)
 
       seed(
-        `{ "orca-status": {\n` +
+        `{ "epsilonkit-status": {\n` +
           `  "PreInvocation": [{"type":"command","Command":${preCmd},"timeout":45.0}],\n` +
           `  "PostInvocation": [{"type":"command","command":${postCmd},"timeout":4.5e1}],\n` +
           `  "Stop": [{"type":"command","command":${stopCmd},"Timeout":15,"TIMEOUT":55}],\n` +
@@ -516,7 +514,7 @@ describe('Antigravity startup hook refresh', () => {
       expect(refreshedRaw).not.toContain('"TIMEOUT"')
       expect(refreshedRaw).not.toContain('"Command"')
       expect(refreshedRaw).not.toContain('"timeout":"45"')
-      const refreshed = JSON.parse(refreshedRaw)['orca-status']
+      const refreshed = JSON.parse(refreshedRaw)['epsilonkit-status']
       expect(refreshed.PreInvocation[0].timeout).toBe(45)
       expect(refreshed.PostInvocation[0].timeout).toBe(45)
       expect(refreshed.Stop[0].timeout).toBe(55)
@@ -526,10 +524,10 @@ describe('Antigravity startup hook refresh', () => {
 
       // Also verify case-insensitive "Command" deduplication and last-wins "Timeout"/"TIMEOUT" through install().
       seed(
-        `{ "orca-status": { "Stop": [{"type":"command","Command":${stopCmd},"Timeout":15,"TIMEOUT":65}], "PreToolUse": [{"matcher":"*","hooks":[{"type":"command","Command":${JSON.stringify(current.PreToolUse[0].hooks[0].command)},"Timeout":20,"TIMEOUT":70}]}] } }\n`
+        `{ "epsilonkit-status": { "Stop": [{"type":"command","Command":${stopCmd},"Timeout":15,"TIMEOUT":65}], "PreToolUse": [{"matcher":"*","hooks":[{"type":"command","Command":${JSON.stringify(current.PreToolUse[0].hooks[0].command)},"Timeout":20,"TIMEOUT":70}]}] } }\n`
       )
       expect((await service.install()).state).toBe('installed')
-      const reinstalled = JSON.parse(readFileSync(configPath(), 'utf8'))['orca-status']
+      const reinstalled = installedBundle()
       expect(reinstalled.Stop).toHaveLength(1)
       expect(reinstalled.Stop[0].timeout).toBe(65)
       expect(reinstalled.Stop[0]).not.toHaveProperty('Timeout')
@@ -546,14 +544,14 @@ describe('Antigravity startup hook refresh', () => {
     const service = new AntigravityHookService()
     // 1. Nested user hook with stale Orca launcher path + custom args must NOT be treated as managed.
     seed(
-      `{"orca-status":{"PreToolUse":[{"matcher":"*","hooks":[{"type":"command","command":${JSON.stringify(oldCommand)},"args":["--custom"]}]}]}}\n`
+      `{"epsilonkit-status":{"PreToolUse":[{"matcher":"*","hooks":[{"type":"command","command":${JSON.stringify(oldCommand)},"args":["--custom"]}]}]}}\n`
     )
     expect(service.getStatus()).toMatchObject({
       state: 'not_installed',
       managedHooksPresent: false
     })
     expect((await service.install()).state).toBe('installed')
-    expect(JSON.parse(readFileSync(configPath(), 'utf8'))['orca-status'].PreToolUse).toEqual([
+    expect(installedBundle().PreToolUse).toEqual([
       {
         matcher: '*',
         hooks: [{ type: 'command', command: oldCommand, args: ['--custom'] }]
@@ -564,17 +562,17 @@ describe('Antigravity startup hook refresh', () => {
     // 2. Null entries in direct/nested arrays must not throw during refreshManagedScripts.
     seedWindowsLaunchers()
     seed(
-      `{"orca-status":{"Stop":[null,{"type":"command","command":${JSON.stringify(oldCommand)},"timeout":10}],"PreToolUse":[null,{"matcher":"*","hooks":[null,{"type":"command","command":${JSON.stringify(oldCommand)},"timeout":10}]}]}}\n`
+      `{"epsilonkit-status":{"Stop":[null,{"type":"command","command":${JSON.stringify(oldCommand)},"timeout":10}],"PreToolUse":[null,{"matcher":"*","hooks":[null,{"type":"command","command":${JSON.stringify(oldCommand)},"timeout":10}]}]}}\n`
     )
     await expect(service.refreshManagedScripts()).resolves.toBeUndefined()
-    const afterNullRefresh = JSON.parse(readFileSync(configPath(), 'utf8'))['orca-status']
+    const afterNullRefresh = installedBundle()
     expect(afterNullRefresh.Stop[0]).toBeNull()
     expect(afterNullRefresh.Stop[1].command).not.toBe(oldCommand)
     expect(afterNullRefresh.PreToolUse[1].hooks[1].command).not.toBe(oldCommand)
 
     // 3. Repeated mixed-case keys follow raw token order (Go encoding/json semantics), not JSON.parse order.
     seed(
-      `{"orca-status":{"Stop":[{"Command":"echo first","COMMAND":${JSON.stringify(oldCommand)},"Command":"echo user"}]}}\n`
+      `{"epsilonkit-status":{"Stop":[{"Command":"echo first","COMMAND":${JSON.stringify(oldCommand)},"Command":"echo user"}]}}\n`
     )
     expect(service.getStatus()).toMatchObject({
       state: 'not_installed',
@@ -583,21 +581,21 @@ describe('Antigravity startup hook refresh', () => {
     expect((await service.remove()).state).toBe('not_installed')
     expect(readFileSync(configPath(), 'utf8')).toContain('"echo user"')
     expect((await service.install()).state).toBe('installed')
-    const afterMixedInstall = JSON.parse(readFileSync(configPath(), 'utf8'))['orca-status']
+    const afterMixedInstall = installedBundle()
     expect(afterMixedInstall.Stop).toHaveLength(2)
     expect(afterMixedInstall.Stop[0].Command).toBe('echo user')
 
     // Repeated mixed-case Timeout: raw order Timeout:15, TIMEOUT:45, Timeout:70 -> 70 on both refresh and install.
     seed(
-      `{"orca-status":{"Stop":[{"type":"command","command":${JSON.stringify(oldCommand)},"Timeout":15,"TIMEOUT":45,"Timeout":70}]}}\n`
+      `{"epsilonkit-status":{"Stop":[{"type":"command","command":${JSON.stringify(oldCommand)},"Timeout":15,"TIMEOUT":45,"Timeout":70}]}}\n`
     )
     await service.refreshManagedScripts()
-    expect(JSON.parse(readFileSync(configPath(), 'utf8'))['orca-status'].Stop[0].timeout).toBe(70)
+    expect(installedBundle().Stop[0].timeout).toBe(70)
     seed(
-      `{"orca-status":{"Stop":[{"type":"command","command":${JSON.stringify(oldCommand)},"Timeout":15,"TIMEOUT":45,"Timeout":70}]}}\n`
+      `{"epsilonkit-status":{"Stop":[{"type":"command","command":${JSON.stringify(oldCommand)},"Timeout":15,"TIMEOUT":45,"Timeout":70}]}}\n`
     )
     expect((await service.install()).state).toBe('installed')
-    expect(JSON.parse(readFileSync(configPath(), 'utf8'))['orca-status'].Stop[0].timeout).toBe(70)
+    expect(installedBundle().Stop[0].timeout).toBe(70)
   })
 
   it('follows true Go last-key-wins order, case-insensitive Args, and field-level deletion on remove', async () => {
@@ -605,7 +603,7 @@ describe('Antigravity startup hook refresh', () => {
     seedWindowsLaunchers()
 
     // 1. Later "Command" overrides earlier lowercase "command".
-    const laterCommandRaw = `{"orca-status":{"Stop":[{"command":${JSON.stringify(oldCommand)},"Command":"echo user"}]}}\n`
+    const laterCommandRaw = `{"epsilonkit-status":{"Stop":[{"command":${JSON.stringify(oldCommand)},"Command":"echo user"}]}}\n`
     seed(laterCommandRaw)
     expect(service.getStatus()).toMatchObject({
       state: 'not_installed',
@@ -616,21 +614,21 @@ describe('Antigravity startup hook refresh', () => {
     expect((await service.remove()).state).toBe('not_installed')
     expect(readFileSync(configPath(), 'utf8')).toBe(laterCommandRaw)
     expect((await service.install()).state).toBe('installed')
-    const afterLaterCmdInstall = JSON.parse(readFileSync(configPath(), 'utf8'))['orca-status'].Stop
+    const afterLaterCmdInstall = installedBundle().Stop
     expect(afterLaterCmdInstall).toHaveLength(2)
     expect(afterLaterCmdInstall[0]).toEqual({ command: oldCommand, Command: 'echo user' })
 
     // 2. Later "Timeout" overrides earlier lowercase "timeout" on both refresh and install.
-    const laterTimeoutRaw = `{"orca-status":{"Stop":[{"type":"command","command":${JSON.stringify(oldCommand)},"timeout":15,"Timeout":70}]}}\n`
+    const laterTimeoutRaw = `{"epsilonkit-status":{"Stop":[{"type":"command","command":${JSON.stringify(oldCommand)},"timeout":15,"Timeout":70}]}}\n`
     seed(laterTimeoutRaw)
     await service.refreshManagedScripts()
-    expect(JSON.parse(readFileSync(configPath(), 'utf8'))['orca-status'].Stop[0].timeout).toBe(70)
+    expect(installedBundle().Stop[0].timeout).toBe(70)
     seed(laterTimeoutRaw)
     expect((await service.install()).state).toBe('installed')
-    expect(JSON.parse(readFileSync(configPath(), 'utf8'))['orca-status'].Stop[0].timeout).toBe(70)
+    expect(installedBundle().Stop[0].timeout).toBe(70)
 
     // 3. Case-insensitive "Args" on nested hooks is respected across status, refresh, remove, and install.
-    const upperArgsRaw = `{"orca-status":{"PreToolUse":[{"matcher":"*","hooks":[{"type":"command","Command":${JSON.stringify(oldCommand)},"Args":["--custom"]}]}]}}\n`
+    const upperArgsRaw = `{"epsilonkit-status":{"PreToolUse":[{"matcher":"*","hooks":[{"type":"command","Command":${JSON.stringify(oldCommand)},"Args":["--custom"]}]}]}}\n`
     seed(upperArgsRaw)
     expect(service.getStatus()).toMatchObject({
       state: 'not_installed',
@@ -641,23 +639,21 @@ describe('Antigravity startup hook refresh', () => {
     expect((await service.remove()).state).toBe('not_installed')
     expect(readFileSync(configPath(), 'utf8')).toBe(upperArgsRaw)
     expect((await service.install()).state).toBe('installed')
-    expect(JSON.parse(readFileSync(configPath(), 'utf8'))['orca-status'].PreToolUse[0]).toEqual({
+    expect(installedBundle().PreToolUse[0]).toEqual({
       matcher: '*',
       hooks: [{ type: 'command', Command: oldCommand, Args: ['--custom'] }]
     })
 
     // 4. Field-level deletion: remove() strips managed command while preserving sibling user bash field.
     seed(
-      `{"orca-status":{"Stop":[{"command":${JSON.stringify(oldCommand)},"bash":"echo mine"}]}}\n`
+      `{"epsilonkit-status":{"Stop":[{"command":${JSON.stringify(oldCommand)},"bash":"echo mine"}]}}\n`
     )
     expect(service.getStatus()).toMatchObject({ state: 'partial', managedHooksPresent: true })
     expect(await service.remove()).toMatchObject({
       state: 'not_installed',
       managedHooksPresent: false
     })
-    expect(JSON.parse(readFileSync(configPath(), 'utf8'))['orca-status'].Stop).toEqual([
-      { bash: 'echo mine' }
-    ])
+    expect(installedBundle().Stop).toEqual([{ bash: 'echo mine' }])
   })
 
   it('protects direct entries with custom Args, preserves later Hooks arrays, and ignores null command/timeout overrides', async () => {
@@ -665,7 +661,7 @@ describe('Antigravity startup hook refresh', () => {
     seedWindowsLaunchers()
 
     // 1. Direct Stop entry with custom Args must be protected identically to nested hooks.
-    const directArgsRaw = `{"orca-status":{"Stop":[{"Command":${JSON.stringify(oldCommand)},"Args":["--custom"]}]}}\n`
+    const directArgsRaw = `{"epsilonkit-status":{"Stop":[{"Command":${JSON.stringify(oldCommand)},"Args":["--custom"]}]}}\n`
     seed(directArgsRaw)
     expect(service.getStatus()).toMatchObject({
       state: 'not_installed',
@@ -676,13 +672,13 @@ describe('Antigravity startup hook refresh', () => {
     expect((await service.remove()).state).toBe('not_installed')
     expect(readFileSync(configPath(), 'utf8')).toBe(directArgsRaw)
     expect((await service.install()).state).toBe('installed')
-    expect(JSON.parse(readFileSync(configPath(), 'utf8'))['orca-status'].Stop[0]).toEqual({
+    expect(installedBundle().Stop[0]).toEqual({
       Command: oldCommand,
       Args: ['--custom']
     })
 
     // 2. Later case-insensitive "Hooks" array overrides earlier "hooks" and preserves user hooks.
-    const laterHooksRaw = `{"orca-status":{"PreToolUse":[{"matcher":"*","hooks":[{"command":"echo earlier","Command":${JSON.stringify(oldCommand)}}],"Hooks":[{"command":"echo mine"}]}]}}\n`
+    const laterHooksRaw = `{"epsilonkit-status":{"PreToolUse":[{"matcher":"*","hooks":[{"command":"echo earlier","Command":${JSON.stringify(oldCommand)}}],"Hooks":[{"command":"echo mine"}]}]}}\n`
     seed(laterHooksRaw)
     expect(service.getStatus()).toMatchObject({
       state: 'not_installed',
@@ -693,19 +689,18 @@ describe('Antigravity startup hook refresh', () => {
     expect((await service.remove()).state).toBe('not_installed')
     expect(readFileSync(configPath(), 'utf8')).toBe(laterHooksRaw)
     expect((await service.install()).state).toBe('installed')
-    expect(JSON.parse(readFileSync(configPath(), 'utf8'))['orca-status'].PreToolUse[0]).toEqual({
+    expect(installedBundle().PreToolUse[0]).toEqual({
       matcher: '*',
       hooks: [{ command: 'echo earlier', Command: oldCommand }],
       Hooks: [{ command: 'echo mine' }]
     })
 
     // 3. JSON null on Command / Timeout is a Go encoding/json no-op (does not hide stale command or wipe timeout).
-    const nullOverrideRaw = `{"orca-status":{"Stop":[{"type":"command","command":${JSON.stringify(oldCommand)},"Command":null,"timeout":65,"Timeout":null}]}}\n`
+    const nullOverrideRaw = `{"epsilonkit-status":{"Stop":[{"type":"command","command":${JSON.stringify(oldCommand)},"Command":null,"timeout":65,"Timeout":null}]}}\n`
     seed(nullOverrideRaw)
     expect(service.getStatus()).toMatchObject({ state: 'partial', managedHooksPresent: true })
     await service.refreshManagedScripts()
-    const afterNullOverrideRefresh = JSON.parse(readFileSync(configPath(), 'utf8'))['orca-status']
-      .Stop[0]
+    const afterNullOverrideRefresh = installedBundle().Stop[0]
     expect(afterNullOverrideRefresh.command).not.toBe(oldCommand)
     expect(afterNullOverrideRefresh).not.toHaveProperty('Command')
     expect(afterNullOverrideRefresh.timeout).toBe(65)
@@ -720,13 +715,12 @@ describe('Antigravity startup hook refresh', () => {
 
     seed(nullOverrideRaw)
     expect((await service.install()).state).toBe('installed')
-    const afterNullOverrideInstall = JSON.parse(readFileSync(configPath(), 'utf8'))['orca-status']
-      .Stop
+    const afterNullOverrideInstall = installedBundle().Stop
     expect(afterNullOverrideInstall).toHaveLength(1)
     expect(afterNullOverrideInstall[0].timeout).toBe(65)
   })
 
-  it('upgrades bare Windows .cmd entries on install and startup refresh even when ~/.orca/agent-hooks is missing, and removes them cleanly', async () => {
+  it('upgrades bare Windows .cmd entries on install and startup refresh even when ~/.epsilonkit/agent-hooks is missing, and removes them cleanly', async () => {
     const platform = process.platform
     const previousRoot = process.env.SystemRoot
     Object.defineProperty(process, 'platform', { configurable: true, value: 'win32' })
@@ -734,15 +728,15 @@ describe('Antigravity startup hook refresh', () => {
       const service = new AntigravityHookService()
       const runtimeProvider = vi.fn(async () => 'C:\\Orca\\Orca.exe')
       service.setWindowsRuntimePathProvider(runtimeProvider)
-      const barePreTool = 'C:/Users/alice/.orca/agent-hooks/antigravity-pre-tool-use.cmd'
-      const bareStop = 'C:/Users/alice/.orca/agent-hooks/antigravity-stop.cmd'
+      const barePreTool = 'C:/Users/alice/.epsilonkit/agent-hooks/antigravity-pre-tool-use.cmd'
+      const bareStop = 'C:/Users/alice/.epsilonkit/agent-hooks/antigravity-stop.cmd'
       const foreignStop = 'C:/team/agent-hooks/antigravity-stop.cmd'
       const legacyReadToEndPreTool = wrapWindowsHookCommand(
-        'C:\\Users\\Jane Doe\\.orca\\agent-hooks\\antigravity-pre-tool-use.cmd'
+        'C:\\Users\\Jane Doe\\.epsilonkit\\agent-hooks\\antigravity-pre-tool-use.cmd'
       )
       seed(
         `${JSON.stringify({
-          'orca-status': {
+          'epsilonkit-status': {
             PreToolUse: [
               {
                 matcher: '*',
@@ -762,10 +756,10 @@ describe('Antigravity startup hook refresh', () => {
       )
 
       // Startup refresh repairs orphaned bare and ReadToEnd PowerShell Orca entries even when
-      // ~/.orca/agent-hooks is absent, without resolving the runtime path or touching non-.orca paths.
+      // ~/.epsilonkit/agent-hooks is absent, without resolving the runtime path or touching non-.orca paths.
       await service.refreshManagedScripts()
       expect(runtimeProvider).not.toHaveBeenCalled()
-      const afterOrphanRefresh = JSON.parse(readFileSync(configPath(), 'utf8'))['orca-status']
+      const afterOrphanRefresh = installedBundle()
       expect(afterOrphanRefresh.PreToolUse[0].hooks[0]).toEqual({
         type: 'command',
         command: 'echo user-pre-tool',
@@ -788,7 +782,7 @@ describe('Antigravity startup hook refresh', () => {
       process.env.SystemRoot = 'D:\\Custom Windows'
       expect((await service.install()).state).toBe('installed')
       expect((await service.install()).state).toBe('installed')
-      const installed = JSON.parse(readFileSync(configPath(), 'utf8'))['orca-status']
+      const installed = installedBundle()
       expect(installed.Stop).toHaveLength(1)
       expect(service.getStatus()).toMatchObject({ state: 'installed', managedHooksPresent: true })
       expect(await service.remove()).toMatchObject({
@@ -796,7 +790,7 @@ describe('Antigravity startup hook refresh', () => {
         managedHooksPresent: false
       })
       expect(JSON.parse(readFileSync(configPath(), 'utf8'))).toEqual({
-        'orca-status': {
+        'epsilonkit-status': {
           PreToolUse: [
             {
               matcher: '*',
@@ -821,23 +815,26 @@ describe('Antigravity startup hook refresh', () => {
     try {
       const service = new AntigravityHookService()
       const legacyReadToEnd = wrapWindowsHookCommand(
-        'C:\\Users\\Jane Doe\\.orca\\agent-hooks\\antigravity-pre-tool-use.cmd'
+        'C:\\Users\\Jane Doe\\.epsilonkit\\agent-hooks\\antigravity-pre-tool-use.cmd'
       )
       const [psExe, ...psArgs] = legacyReadToEnd.split(' ')
       const safeGuardScript =
-        "if (Test-Path -LiteralPath 'C:/Users/Jane Doe/.orca/agent-hooks/antigravity-pre-tool-use.cmd' -PathType Leaf) { & 'C:/Users/Jane Doe/.orca/agent-hooks/antigravity-pre-tool-use.cmd'; exit $LASTEXITCODE }; exit 0"
+        "if (Test-Path -LiteralPath 'C:/Users/Jane Doe/.epsilonkit/agent-hooks/antigravity-pre-tool-use.cmd' -PathType Leaf) { & 'C:/Users/Jane Doe/.epsilonkit/agent-hooks/antigravity-pre-tool-use.cmd'; exit $LASTEXITCODE }; exit 0"
       const safePsArgs = [
         '-NoProfile',
         '-EncodedCommand',
         Buffer.from(safeGuardScript, 'utf16le').toString('base64')
       ]
       const customPsArgs = [...psArgs, '--custom']
-      const orphanedCmdArgs = ['/c', 'C:\\Users\\alice\\.orca\\agent-hooks\\antigravity-stop.cmd']
+      const orphanedCmdArgs = [
+        '/c',
+        'C:\\Users\\alice\\.epsilonkit\\agent-hooks\\antigravity-stop.cmd'
+      ]
       const foreignCmdArgs = ['/c', 'C:\\team\\agent-hooks\\antigravity-stop.cmd']
 
       seed(
         `${JSON.stringify({
-          'orca-status': {
+          'epsilonkit-status': {
             PreToolUse: [
               {
                 matcher: '*',
@@ -858,7 +855,7 @@ describe('Antigravity startup hook refresh', () => {
 
       await service.refreshManagedScripts()
 
-      const after = JSON.parse(readFileSync(configPath(), 'utf8'))['orca-status']
+      const after = installedBundle()
       expect(after.PreToolUse[0].hooks[0]).not.toHaveProperty('args')
       expect(after.PreToolUse[0].hooks[0].command).toMatch(/if exist |-EncodedCommand /i)
       expect(after.PreToolUse[0].hooks[0].command).not.toBe(legacyReadToEnd)
