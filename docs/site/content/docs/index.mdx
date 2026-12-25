@@ -1,37 +1,40 @@
 ---
-title: What is Orca?
-description: 'Orca is the open-source desktop IDE for running Claude Code, Codex, Gemini CLI, and other coding agents side by side in isolated git worktrees.'
+title: What is EpsilonKit?
+description: 'EpsilonKit is the open-source, chat-first desktop workspace for building software with AI agents: parallel git worktrees, real agent terminals, and serious diff review.'
 ---
 
-import { Callout, ImagePlaceholder } from '@/components/docs/prose'
+import { Callout } from '@/components/docs/prose'
 
-Orca is a desktop IDE for running multiple AI coding agents side by side. Every task gets its own git worktree, its own agent terminal, and its own browser tab — so you can fan out work across Claude Code, Codex, Cursor CLI, and friends without stashing, branch-juggling, or losing flow.
+EpsilonKit is a desktop workspace for building software with AI agents — one workspace for your coding agents. You start with a conversation, EpsilonKit puts the work in its own git worktree with its own agent terminal and browser tab, and you review the resulting diff next to your code before anything lands. Fan out across Claude Code, Codex, Cursor CLI, and other agents without stashing, branch-juggling, or losing flow. EpsilonKit is an independent fork of Orca, maintained by [Epsilon Records](https://epsilonkit.co).
 
-<ImagePlaceholder
-  src="/docs/videos/orca-split-screen.mp4"
-  caption="Orca main window: sidebar of worktrees, split panes with agent terminals and a diff view"
-/>
+![EpsilonKit workspace: project sidebar, terminal tabs, and a diff view side by side](/docs/epsilonkit/epsilonkit-workspace-light.png)
 
-## When to use Orca
+## When to use EpsilonKit
 
-- You want three agents trying the same bug in parallel and to pick the winner.
-- You want to review AI-generated diffs seriously before you ship them.
-- You already pay for Claude Code, Codex, or Cursor CLI and want one place to orchestrate them.
-- You want agents to run remotely — over SSH, on a self-hosted Orca server, or in an on-demand VM — without giving up your IDE.
-- You want an AI teammate with its own name, memory, and automations that people can reach from Slack, GitHub, or Linear. See [Bots](/docs/bots).
+- You want several agents to attempt the same bug in parallel and you want to pick the winner.
+- You read diffs before you ship them, and you want tooling that takes that review seriously.
+- You already pay for agent CLIs like Claude Code, Codex, or Cursor CLI and want one desk to run them from.
+- You want work to keep running when your laptop closes — on an SSH box, a machine you own, or per-workspace cloud environments.
+- You want persistent AI teammates with their own name, memory, and schedules that people can reach from Slack, GitHub, or Linear. See [Bots](/docs/bots).
 
 ## Who it's for
 
-Orca is designed for people who already write code for a living and want to use AI as leverage — not as a replacement. It assumes you read diffs, care about commits, and keep a worktree tidy. If you're looking for a no-code tool, Orca is not that.
+EpsilonKit is built for working engineers who use AI as leverage, not as a replacement. It assumes you read diffs, care about commit hygiene, and like a tidy worktree. If you want a no-code prompt box, this isn't it.
 
-## What Orca is not
+## What EpsilonKit is not
 
-- **Not a model.** Orca runs agents you already use — bring your own Claude, Codex, or OpenCode subscription.
-- **Not a git replacement.** Every worktree is a real git worktree. You can `cd` in and use plain git whenever you want.
-- **Not a hosted VPS product.** Orca runs on your desktop by default. Remote compute uses machines and cloud accounts you control — [SSH targets](/docs/ssh), [self-hosted Orca servers](/docs/remote-servers), or [Cloud VMs / per-workspace environments](/docs/ways-to-run#4-cloud-vms-per-workspace-environments).
+- **Not a model.** EpsilonKit drives agents you already subscribe to — bring your own Claude, Codex, or OpenCode credentials.
+- **Not a git wrapper's wrapper.** Every workspace is a real `git worktree` on disk. Open a terminal and use plain git whenever you like.
+- **Not a hosted cloud service.** The app runs on your machine by default, and remote work runs on infrastructure you control — [SSH targets](/docs/ssh), [EpsilonKit servers](/docs/remote-servers), or [per-workspace environments](/docs/ways-to-run#4-cloud-vms-per-workspace-environments).
+
+<Callout title="Engine heritage">
+  EpsilonKit is built on the same agent-orchestration engine as [Orca](https://orca.dev) and Pi.
+  Where these docs describe engine internals — worktree lifecycle, the terminal daemon, the remote
+  protocol — they are an **engine reference**; the product surface, defaults, and releases are
+  EpsilonKit's own.
+</Callout>
 
 <Callout title="Next steps">
-  Head to [Install](/docs/install), then walk through [Your first 3-agent
-  session](/docs/first-session) — the single most important page in these docs. When you're ready to
-  move agents off the laptop, start with [Ways to run Orca](/docs/ways-to-run).
+  Start with [Install](/docs/install), then run [Your first parallel session](/docs/first-session)
+  end to end. Ready to move agents off the laptop? Read [Ways to run](/docs/ways-to-run).
 </Callout>
