@@ -48,6 +48,26 @@ const ratio = (a, b) => {
   return (x + 0.05) / (y + 0.05)
 }
 const mix = (a, p, b) => a.map((v, i) => v * p + b[i] * (1 - p))
+// Reads a token as the browser would, following var() and color-mix() for one theme and product.
+const color = (value, mode, product) => {
+  const ref = value.match(/^var\(--([\w-]+)\)$/)
+  if (ref) {
+    return token(ref[1], mode, product)
+  }
+  const mixed = value.match(/^color-mix\(in srgb, (\S+) (\d+)%, (\S+)\)$/)
+  if (mixed) {
+    const [, a, percent, b] = mixed
+    return mix(color(a, mode, product), percent / 100, color(b, mode, product))
+  }
+  if (!/^#([\da-f]{3}|[\da-f]{6})$/i.test(value)) {
+    throw new Error(`cannot check the contrast of ${value}`)
+  }
+  return rgb(value)
+}
+const token = (name, mode, product) => {
+  const themed = mode === 'dark' ? t.dark[name] : undefined
+  return color(product[name] ?? (themed ?? t.base[name]).$value, mode, product)
+}
 const B = (n) => rgb(t.base[n].$value),
   D = (n) => rgb(t.dark[n].$value)
 const rows = []
@@ -55,9 +75,17 @@ const need = (name, a, b, min) => rows.push([name, ratio(a, b), min])
 for (const [p, v] of Object.entries(t.products)) {
   const a = rgb(v.accent)
   need(`${p}: ink on accent`, rgb(v['on-accent'] ?? t.base['on-accent'].$value), a, 4.5)
-  need(`${p}: muted on ground`, B('muted'), mix(a, 0.18, [255, 255, 255]), 4.5)
-  need(`${p}: text on accent-soft`, B('text'), mix(a, 0.45, [255, 255, 255]), 4.5)
-  need(`${p}: dark text on surface-2`, D('text'), mix(a, 0.22, rgb('#2a2e36')), 4.5)
+  for (const mode of ['light', 'dark']) {
+    const pair = (ink, ground) =>
+      need(`${p}: ${mode} ${ink} on ${ground}`, token(ink, mode, v), token(ground, mode, v), 4.5)
+    for (const ink of ['text', 'muted', 'ok', 'warn']) {
+      for (const ground of ['bg', 'accent-soft', 'surface-2']) {
+        pair(ink, ground)
+      }
+    }
+    // --danger misses 4.5:1 on the soft fills, so README.md says not to use it there.
+    pair('danger', 'bg')
+  }
 }
 for (const n of ['ok', 'warn', 'danger']) {
   need(`light ${n} on surface`, B(n), B('surface'), 4.5)

@@ -1,7 +1,7 @@
 ---
 id: brand-identity
 title: Brand identity kit
-version: 1
+version: 2
 status: active
 owner: Nathaniel Houk
 effective_date: 2026-12-24
@@ -12,7 +12,7 @@ supersedes: null
 
 Epsilon looks like well-made hardware: flat colour, black lines, hard shadows, and one lit panel. Every Epsilon site and app uses this kit.
 
-Nate made the main choices (logo, neon, accents, Figma) on 24 December 2026. Figma is the only source of truth for design. That replaces decision 0058, which kept design in code only.
+Nate made the main choices (logo, neon, accents, Figma) on 24 December 2026. Figma is the only source of truth for design. That replaces `knowledge` shared decision 0058, which kept design in code only.
 
 ## Figma comes first
 
@@ -27,7 +27,7 @@ Brand values are edited only in Figma. `tokens.json` is exported from Figma and 
 5. **Ship it.** Sites and apps take the new version of the tokens.
 
 - `tokens.json`, `build.mjs` and `tokens.css` live in `organizations/brand/`, next to these policies.
-- Every site and app commits the generated `tokens.css` with a file recording its version, source commit and SHA-256. CI fails if they don't match. Nobody edits the copy or copies single values by hand.
+- Every site and app commits the generated `tokens.css` with `tokens.lock.json`, which records its version, source commit and SHA-256. CI runs `check-tokens.mjs` and fails if they don't match. Nobody edits the copy or copies single values by hand.
 - A CSS formula, such as a colour mix, is stored in Figma as text. If designers need the colour, it also has a colour variable, and the converter fails if the two differ.
 - A colour, type size, radius, border, shadow or duration written directly in a product's CSS is a bug.
 - Each product sets `data-product`. That changes its accent, and the ink on it if needed. Nothing else changes.
@@ -38,6 +38,7 @@ Brand values are edited only in Figma. `tokens.json` is exported from Figma and 
 - Ground is a light tint of the product's accent. Surfaces are white. Lines and text are black.
 - The accent is a flat fill. It is never text or link colour on a light ground.
 - Light is the default and dark is a choice on the theme switch. Afterhour is the one exception: it is dark by default.
+- Text on the accent uses `--on-accent`. Text on `--accent-soft` uses `--text`.
 - State always has a word or icon with its colour.
 
 | Product                                                         | Accent                    |
@@ -129,4 +130,4 @@ Neobrutalism is the building. Cyberpunk is one lit sign on it.
 
 - Nate approves changes to the look. A change starts in Figma, then reaches `tokens.json` through a reviewed pull request, with a new version.
 - The Design System Keeper (EPSILON-819, not yet hired) owns the Figma file and the export, and checks on a schedule that Figma, `tokens.json` and the live sites match.
-- How components look is set in Figma. How they behave is described in the design canon's `components.md`.
+- How components look is set in Figma. How they behave is described in the design canon: `shared/design/components.md` in the `knowledge` repository.

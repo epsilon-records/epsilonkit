@@ -1,11 +1,10 @@
-/* Generated from tokens.json v1.0.0. Do not edit. */
+/* Generated from tokens.json v1.1.0. Do not edit. */
 @layer tokens {
   :root {
     color-scheme: light;
     --accent: #c6f432;
     --on-accent: #000000;
     --accent-soft: color-mix(in srgb, var(--accent) 45%, #ffffff);
-    --accent-ink: var(--text);
     --accent-border: var(--line);
     --bg: color-mix(in srgb, var(--accent) 18%, #ffffff);
     --surface: #ffffff;
@@ -18,8 +17,8 @@
     --text-strong: #000000;
     --soft: #1f1f1f;
     --muted: #333333;
-    --ok: #1c7a43;
-    --warn: #8a5a00;
+    --ok: #13512d;
+    --warn: #613f00;
     --danger: #b3261e;
     --ok-fill: #05e17a;
     --warn-fill: #facc00;
@@ -74,6 +73,7 @@
   }
   :root[data-theme='dark'] {
     color-scheme: dark;
+    --accent-soft: color-mix(in srgb, var(--accent) 22%, #2a2e36);
     --bg: #17191d;
     --surface: #2a2e36;
     --surface-2: color-mix(in srgb, var(--accent) 22%, #2a2e36);
@@ -82,13 +82,14 @@
     --text-strong: #ffffff;
     --soft: #e2e4e8;
     --muted: #d2d4d8;
-    --ok: #7fd69a;
+    --ok: #8ddaa5;
     --warn: #ffd166;
     --danger: #ff8a80;
   }
   @media (prefers-color-scheme: dark) {
   :root[data-theme='system'] {
     color-scheme: dark;
+    --accent-soft: color-mix(in srgb, var(--accent) 22%, #2a2e36);
     --bg: #17191d;
     --surface: #2a2e36;
     --surface-2: color-mix(in srgb, var(--accent) 22%, #2a2e36);
@@ -97,7 +98,7 @@
     --text-strong: #ffffff;
     --soft: #e2e4e8;
     --muted: #d2d4d8;
-    --ok: #7fd69a;
+    --ok: #8ddaa5;
     --warn: #ffd166;
     --danger: #ff8a80;
   }
