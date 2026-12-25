@@ -106,6 +106,7 @@ docs/**
 !docs/STYLEGUIDE.md
 !docs/glossary.md
 !docs/development.md
+!docs/plugin-architecture.md
 !docs/styleguide/
 !docs/styleguide/**
 !docs/agents-md-refs/
