@@ -1,16 +1,24 @@
 ---
 id: engineering
 title: Engineering Standards and Change Management Policy
-version: 1
+version: 2
 status: draft
 owner: Nathaniel Houk
-effective_date: 2026-12-23
+effective_date: 2026-12-26
 supersedes: null
 ---
 
 # Engineering Standards and Change Management Policy
 
 > **Status: draft.** Items marked **PROPOSED** need the owner's decision. Items marked **Accepted** restate existing decisions in the private knowledge repository or the owner-approved baseline in `epsilonkit` PR #8. Operational state is kept in the private knowledge repository.
+
+This page is the Epsilon Engineering Handbook: the one place that says how we build, review and ship. Version 2 (26 December 2026, EPSILON-1060) adds the approved target architecture, replaces the weekly Tuesday release hold with nightly releases, and adds the rules for work tracking, infrastructure as code and monitoring pauses.
+
+**How to read it.** Three more labels separate what is true today from what we are building towards:
+
+- **Current** — how things work today. Follow it now.
+- **Target** — approved by the owner, not built yet or only partly built. Do not behave as if it exists. Work towards it through the tickets named next to it.
+- **Decided, not automated yet** — the rule is in force, and people or agents carry it out by hand until the automation exists.
 
 ## 1. Purpose
 
@@ -32,17 +40,24 @@ All first-party code, infrastructure-as-code, CI workflows, documentation, promp
 
 ### 3.2 Branches, pull requests and review
 
-- **Accepted — branch/PR discipline:** Work on a feature branch cut from current `origin/main`; open a PR; never push to `main`; delete branches once merged. Merge history is linear; PRs are squash/rebase merged.
+- **Accepted — branch/PR discipline:** Work on a feature branch cut from current `origin/main`; open a PR; never push to `main`; delete branches once merged. Merge history is linear; PRs are squash merged, one commit on `main` per pull request, with a message in the format in [versions-and-commits.md](versions-and-commits.md).
+- **Accepted — Storybook for UI changes:** A pull request that adds, changes or removes a component, state, prop or visual variant updates Storybook in the same pull request, and Storybook builds without errors on the final commit. The full rule is in [engineering-practice.md](engineering-practice.md).
 - **Accepted — review:** PRs receive automated review. A fresh review agent also reviews risky changes (auth/credentials, billing/payments, migrations, schema/access rules, CI workflows, deploy/host config, env vars); findings are blocking or minor and signed. Review comments are re-read before merging; unanswered findings block merge except non-security follow-ups.
 - **Accepted — don't wait on CI during work:** Workers open the PR, run local fast checks and comment on the issue, then move on; CI and review are handled in the next scheduled run. Use one commit per fix round to limit repeated reviews.
 - **Accepted — review/merge honesty:** Treat findings as claims to verify; fix real issues including security in the same PR; reply once to nitpicks with reason; list unfixed items in report. Do not merge with unread findings or red checks. Public repos are public: no internal secrets or vulnerability details in public PRs.
 - **PROPOSED — PR hygiene:** Keep PRs small and one-concern; include summary, risk, test evidence, links to Linear issue/decision, screenshots for UI, rollout/rollback notes for risky changes, and explicit "not done"/follow-ups. Require at least one human/oracle approval per approval rules; CODEOWNERS review for sensitive paths once teams exist.
 - **PROPOSED — branch protection:** Require a PR before merge, required status checks (CI, secrets, security), review by owner/Oracle/review agent for sensitive paths, no force pushes/deletions on `main`, signed commits where feasible, and linear history. Current settings are kept in the private knowledge repository.
 
-### 3.3 Release train, CI and cost frugality
+### 3.3 Nightly releases, CI and cost frugality
 
-- **Accepted — batched production deploys:** Product merges are batched to limit production deploys; outage fixes are excepted. The owner approves the merge list, the Oracle executes approved merges, and contract changes wait for consumer replies. **PROPOSED:** document release authority in a decision record.
+- **Accepted — nightly releases replace the Tuesday hold:** The owner lifted the weekly Tuesday release hold on 26 December 2026. Every product merges, releases and deploys once a night at midnight Europe/Amsterdam, with required checks and a rollback available (EPSILON-736). The earlier rules are withdrawn: the Tuesday 16:00 release, the Friday 16:00 release before it, and the rule that only a list the owner approved that Tuesday goes out.
+- **Decided, not automated yet:** The nightly run is being automated under EPSILON-736. Until a repository's nightly job exists and has run cleanly once, release engineering carries out the same steps by hand for that repository, following 5.3.
+- **Accepted — what may go out:** A pull request is eligible when it is not a draft, its required checks are green on the exact head commit, its required reviews are done and no blocking finding is unanswered. Eligible pull requests are squash merged in dependency order. Nothing else is merged to make the night's release. Contract changes wait for their consumers' replies.
+- **Accepted — one production deploy a day:** Each site and service is deployed to production at most once a day, by the nightly release. Test on previews in between. An outage or security fix may go out at once, as in [decisions.md](decisions.md) under urgent cases: make it safe first, then tell the people you skipped.
+- **Accepted — release notes and versions:** Each release bumps the version from the commits since the last release ([versions-and-commits.md](versions-and-commits.md)) and lists every change with links to the pull requests. Security fixes are listed without details an attacker could use. If an app has not changed, nothing is released for it.
 - **Accepted — deploy verification:** After deploy, verify deploy state, startup logs, error monitoring and a real request. "CI is green" is not evidence; verify in the running system.
+- **Accepted — rollback:** The previous release stays deployable. When verification fails, roll back first and investigate afterwards. A rollback is recorded on the ticket with what was rolled back, when, and how it was confirmed.
+- **PROPOSED:** document release authority in a decision record, including who may merge and deploy when release engineering is unavailable.
 - **Accepted — CI frugality:** Prefer fast, targeted and parallel jobs; run expensive checks only for relevant changes; group routine dependency updates and apply security updates immediately; deploy only on runtime changes. Do not buy plans or add vendors without the owner.
 - **PROPOSED — CI standards:** CI should be fast, deterministic and proportionate; required jobs on every PR: formatting/lint, typecheck/build, unit/integration tests affected, secret scan, dependency/security checks where configured; no silently skipping tests or disabling checks; flaky tests quarantined only with owner-visible issue, count and expiry; cache/dependency updates batched; don't rerun expensive jobs repeatedly without a change. Keep local fast checks runnable for agents/workers. Any cost increase or new runner/plan needs owner approval.
 - **PROPOSED — release checklist:** For each production release: approvals recorded; CI green on exact SHA including security checks; contract consumer sign-off; migrations reviewed and reversible/forward plan known; backup verified where needed; feature flags/rollback plan known; post-deploy verification assigned. Hotfix path: owner/incident approval, smallest change, same checks unless outage prevents, postmortem/retro follow-up.
@@ -71,17 +86,53 @@ All first-party code, infrastructure-as-code, CI workflows, documentation, promp
 
 - **Accepted:** Follow the recorded stack and design conventions; design guidelines live in code; component previews use mocked data only. Each repo's `AGENTS.md` is authoritative for commands and structure.
 
+### 3.8 Architecture: current systems and target architecture
+
+- **Current — separate repositories and pipelines:** Each product lives in its own repository with its own stack, checks and deploy. Websites publish from their main branch, and services are deployed one by one. Each repository's `AGENTS.md` and decision records say how that product is built and run. There is no shared monorepo, no shared backend and no shared release pipeline today.
+- **Target — one Rust modular monolith with separate Kits (approved by the owner on 26 December 2026, EPSILON-1056 and EPSILON-1057):**
+  - One monorepo and one pipeline.
+  - One shared backend, written in Rust as modules with clear boundaries, for identity, billing, permissions, observability and APIs.
+  - Each Kit stays a separate product, with its own SDK, subscription and frontend on top of the shared backend.
+  - Monitoring and recovery stay independent of the monolith, so a failure in the monolith cannot take down what detects it or what restores it.
+  - Every repository is mapped to one of four outcomes: a crate in the monorepo, a client, an independent service, or an archive candidate. A project that stays outside has its reason written down.
+- **Migration status on 26 December 2026:**
+  - The audit of every repository (EPSILON-1056) is in progress. The first coverage pass is done. No repository has cleared the audit.
+  - The staged refactors (EPSILON-1057) have not started. No refactor pull request is open.
+  - Where the monorepo lives is an open decision for the owner (see section 9).
+- **Rules while we migrate:**
+  - Until a project has moved, its current repository, checks and deploy are the truth. Do not write code, documentation or runbooks that assume the monolith exists.
+  - A repository moves only after it has cleared the audit, with its risks, tests and rollback criteria written down.
+  - Each move is a staged, reversible pull request with compatibility tests. Git history is kept. The live service keeps running until the new one is verified in production.
+  - This migration is the recorded exception to "no blanket rewrites" in 3.1. It does not allow rewriting a project outside these steps.
+- Per-project status is tracked in Linear under EPSILON-1057. Update this section when a project moves or the status changes.
+
+### 3.9 Work tracking and pull request workflow
+
+- **Accepted — Linear is the source of truth for work:** Every piece of work has a Linear ticket, and its state, owner and evidence live there. Chat, mail and board messages point to the ticket and do not replace it. The rules for closing a ticket with proof and for adding ideas to an existing ticket are in [engineering-practice.md](engineering-practice.md).
+- **Accepted — three sources, three subjects:** Linear says what work exists and where it stands. Decision records say what was decided (3.1). The code on `main` and the running system say what the product does. When two of them disagree, fix the one that is out of date in the same change.
+- **Current — pull requests:** Branches and pull requests are made with plain `git` and the `gh` command, one pull request per concern.
+- **Target — Graphite for stacked pull requests:** Work that needs several dependent changes is split into a stack of small pull requests, managed with Graphite, and each one is reviewed and squash merged in order. Graphite is not set up in any repository yet. **PROPOSED:** approve the Graphite account and its cost, the repositories it is switched on for, and how it works with required checks, before anyone depends on it.
+
+### 3.10 Infrastructure as code and monitoring pauses
+
+- **Current — DigitalOcean and DNS are code:** Everything in DigitalOcean changes only through Terraform ([digitalocean.md](digitalocean.md)), and every DNS change goes through dnscontrol ([dns.md](dns.md)), each as a reviewed pull request.
+- **Target — all infrastructure is code:** Hosting, deploy settings, monitoring checks and alert rules for every provider are described in a repository and changed through reviewed pull requests. Until a provider is covered, a change made by hand is recorded on its ticket with what changed and why, and is followed by a pull request once that provider is in code.
+- **Accepted — secrets:** Secrets live in the secret manager (Infisical) and reach programs at run time. In tickets, pull requests, chat, logs and this handbook, name the Infisical path and the key, never the value. The full rules are in 3.5 and [security.md](security.md).
+- **Accepted — monitoring is paused only for maintenance:** A monitor or alert may be paused only for planned maintenance on the thing it watches. The pause covers only the affected check, has an end time, and is written on the ticket before it starts. When the work ends, switch the check back on and confirm it reports healthy. Never pause monitoring to silence a failing check, during an incident, or to make a release look clean.
+- **PROPOSED:** the longest pause allowed without the owner, and who may pause a production monitor.
+
 ## 4. Roles and responsibilities
 
-| Role                                               | Responsibilities                                                                                                                                          |
-| -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Owner                                              | Approves decisions, scope/stack/hosting changes, release lists, plans/vendors/spend; final escalation; incident owner                                     |
-| Oracle                                             | Reviews merge list/PRs/review and deploys; enforces gates; writes/updates decision records and digest; checks service status; only one who asks the owner |
-| Orchestrators / tech leads                         | Plan/dispatch work, enforce repo standards, manage review backlog, verify deploys, keep specs/runbooks current                                            |
-| Author (human/agent)                               | Follow decision records/standards; branch/PR; tests and evidence; sign messages; never merge/deploy without authority; no secrets                         |
-| Reviewers (CodeRabbit, review agent, peers/Oracle) | Review against contracts/decisions and failure paths; post blocking/minor findings; verify security/authorization; no rubber-stamping                     |
-| Security audit routines                            | Scheduled read-only audits; file findings in Linear; report critical/high                                                                                 |
-| Every engineer/agent                               | Least privilege, secret hygiene, documentation, incident reporting, blameless learning                                                                    |
+| Role                                               | Responsibilities                                                                                                                                  |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Owner                                              | Approves decisions, scope/stack/hosting changes, plans/vendors/spend; final escalation; incident owner                                            |
+| Release engineering                                | Runs the nightly release: checks eligibility, squash merges in dependency order, deploys, verifies production, rolls back when verification fails |
+| Oracle                                             | Chairman of the board; not a step in approvals or releases (see [decisions.md](decisions.md))                                                     |
+| Orchestrators / tech leads                         | Plan/dispatch work, enforce repo standards, manage review backlog, verify deploys, keep specs/runbooks current                                    |
+| Author (human/agent)                               | Follow decision records/standards; branch/PR; tests and evidence; sign messages; never merge/deploy without authority; no secrets                 |
+| Reviewers (CodeRabbit, review agent, peers/Oracle) | Review against contracts/decisions and failure paths; post blocking/minor findings; verify security/authorization; no rubber-stamping             |
+| Security audit routines                            | Scheduled read-only audits; file findings in Linear; report critical/high                                                                         |
+| Every engineer/agent                               | Least privilege, secret hygiene, documentation, incident reporting, blameless learning                                                            |
 
 ## 5. Procedures
 
@@ -98,15 +149,19 @@ All first-party code, infrastructure-as-code, CI workflows, documentation, promp
 2. Fill PR template/description: issue link, what/why, risk, test evidence, rollback, screenshots if UI.
 3. Wait for/respond to CI and review asynchronously (don't idle-wait in worker sessions).
 4. Address findings in one commit per round; reply to resolved threads; list unfixed items.
-5. When ready (CI green, review handled, consumer sign-off for contracts), put forward to Oracle/merge list; owner approval unless a recorded exception applies.
-6. Merge via Oracle/authorized path; delete branch automatically; verify deploy in running system; record result on issue/status; update docs/status issue.
+5. When ready (CI green, review handled, consumer sign-off for contracts), mark the pull request ready for review. It goes out with the next nightly release. A decision that is outside your area, affects another team or cannot easily be undone moves up as in [decisions.md](decisions.md).
+6. Release engineering squash merges it in the nightly release; the branch is deleted automatically; verify the deploy in the running system; record the result on the Linear ticket; update the documentation.
 
-### 5.3 Release window
+### 5.3 Nightly release
 
-1. Before window: confirm each product's approved PRs, heads, CI/review, dependency order, migrations/rollout plan.
-2. Review the batch and post one merge list; no merges/deploys unless the owner has given a recorded approval for the listed heads.
-3. When owner approves: the Oracle merges in order; contract changes wait for consumers.
-4. Verify deploys (state, logs, error monitoring, live request); any failure follows incident path; outage fix may deploy immediately with owner/incident approval.
+Runs once a night at midnight Europe/Amsterdam, by the nightly job where it exists and by release engineering where it does not yet.
+
+1. List the eligible pull requests for each product with `gh pr view`: not a draft, required checks green on the exact head commit, required reviews done, no unanswered blocking finding. Leave the others for the next night and say why on the pull request.
+2. Work out the dependency order. Contract changes wait for their consumers. Check migrations and the rollback for each risky change.
+3. Squash merge in that order. Bump versions and write the release notes from the commits.
+4. Deploy, then verify each product: deploy state, startup logs, error monitoring and a real request.
+5. If verification fails, roll back to the previous release, confirm it is healthy, and follow the incident path. Do not push a second fix forward that night unless it is an outage fix.
+6. Record on the tickets what was released, what was held back, and the evidence.
 
 ### 5.4 Secret exposure or vulnerability
 
@@ -144,6 +199,9 @@ All first-party code, infrastructure-as-code, CI workflows, documentation, promp
 
 - **PROPOSED:** Approve documentation/PR/review templates, required checks per repo, CODEOWNERS/reviewer rules, branch protection standard.
 - **PROPOSED:** Approve how release authority is documented. Approve release checklist/hotfix rules and release automation scope.
+- **OPEN — where the Rust monorepo lives:** a new private repository, the existing private `epsilon` repository, or inside `epsilonkit`. `epsilonkit` is public and a fork, and billing must not live in a public repository. No refactor pull request starts before this is decided (EPSILON-1057).
+- **OPEN — fork sync day:** [forks.md](forks.md) runs the weekly upstream sync on Wednesday, "the day after the weekly release". With nightly releases that reason no longer holds. Confirm the day and how long a sync waits on `main` before it ships.
+- **PROPOSED:** Approve Graphite (3.9), the longest monitoring pause without the owner (3.10), and the order in which providers move to infrastructure as code.
 - **PROPOSED:** Approve secret-management standard, rotation schedule/ownership, break-glass vault and secret-name visibility scope.
 - **PROPOSED:** Approve CI standards/frugality budgets, flaky-test quarantine rules, test expectations and security scan coverage/tooling.
 - **PROPOSED:** Confirm postmortem home and follow-up SLA; approve security audit finding SLAs and fix-session approach.

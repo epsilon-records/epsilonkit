@@ -1,7 +1,7 @@
 ---
 id: versions-and-commits
 title: Versions and commit messages
-version: 1
+version: 2
 status: active
 owner: Nathaniel Houk
 effective_date: 2026-12-24
@@ -10,7 +10,7 @@ supersedes: null
 
 # Versions and commit messages
 
-Every app follows [semver](https://semver.org), and every commit on main says what changed in one format. The weekly release reads those commits to choose the next version. This applies to new commits only. Never rewrite history to match it.
+Every app follows [semver](https://semver.org), and every commit on main says what changed in one format. Each release reads those commits to choose the next version. This applies to new commits only. Never rewrite history to match it.
 
 ## Commit messages
 
@@ -71,4 +71,4 @@ Describe a security fix without details an attacker could use before the release
 6. A commit in another style, or with an unknown type, counts as a patch. That app's release waits until a person has checked it.
 7. An app without a release tag starts from the version it has now. A person confirms its first release number.
 
-Approved by the owner on 2026-12-24.
+Approved by the owner on 2026-12-24. Version 2 (2026-12-26, EPSILON-1060) says "each release" where it said "the weekly release", because the owner replaced weekly releases with nightly ones.
