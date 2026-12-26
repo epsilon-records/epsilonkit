@@ -108,6 +108,7 @@ All first-party code, infrastructure-as-code, CI workflows, documentation, promp
   - Two monorepos, `epsilon-private` and `epsilon-public` (owner decision of 26 December 2026, in his words: "epsilon-public and epsilon-private"). Both repositories were created on 26 December 2026 and hold only a README. The boundary rules below are proposed staff wording; the owner has not commented on them:
     - `epsilon-private` is the default. It holds the shared backend, billing, identity and anything not cleared for release.
     - `epsilon-public` holds only code meant to be open, such as SDKs and open-source Kits, each with its licence checked.
+    - Public first-party code is licensed `AGPL-3.0-or-later` when people use it over a network and `GPL-3.0-or-later` otherwise (owner decision of 26 December 2026). The full policy is in [legal.md](legal.md), section 3.3.
     - Private code may depend on public code. Public code never depends on private code, and its checks must pass without private access.
     - Moving code from private to public needs the owner's approval, plus a secret scan and a licence check that cover the Git history as well as the files.
     - Forks of outside projects, and monitoring and recovery, stay in their own repositories.

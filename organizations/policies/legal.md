@@ -1,10 +1,10 @@
 ---
 id: legal
 title: Legal, Intellectual Property and Compliance Policy
-version: 1
+version: 2
 status: draft
 owner: Nathaniel Houk
-effective_date: 2026-12-23
+effective_date: 2026-12-26
 supersedes: null
 ---
 
@@ -39,7 +39,16 @@ All intellectual property created or used by Epsilon Records (code, audio, music
 ### 3.3 Software licensing and open-source
 
 - **Accepted — repository visibility:** Treat everything written in a public repository as public. Private repositories are confidential, and private code must not leave Epsilon's control without the owner's approval.
-- **PROPOSED — licence policy:** Default proprietary/all-rights-reserved for internal/product code unless a decision states otherwise. For open-source releases, use a recorded standard licence with SPDX identifier, NOTICE/Copyright, contributor terms and security/export review. Dependency licence allowlist **PROPOSED**: MIT, Apache-2.0, BSD-2/3-Clause, ISC, 0BSD, CC0/public domain allowed with notices; LGPL/MPL/EPL require legal/architecture review; GPL/AGPL/SSPL/Commons Clause or non-commercial/field-of-use/model licences require owner/legal approval before use in products or distribution. No licence text changes, removal of notices or relicensing without owner approval. Generate/check third-party notices for distributed binaries/apps/SDKs. Any licence ambiguity or audit finding is recorded and resolved before release.
+- **Accepted — free software licences for public code (owner decision of 26 December 2026):** Asked "Should GPLv3 and AGPLv3 replace MITNC across your public code?", the owner chose "Replace MITNC with GPL/AGPL". His stated aim: "per the philsophy and strongly held beliefs of FSF and RSM". The policy below is the wording put to him with that choice:
+  - `AGPL-3.0-or-later` for anything people use over a network.
+  - `GPL-3.0-or-later` for other public first-party code: plugins, apps, libraries and firmware.
+  - Private repositories keep their current terms until they are released. The licence is chosen at release, under this policy.
+  - Third-party code keeps its own licence and notices. This includes the Orca code in EpsilonKit, DPF and NanoVG.
+  - Copies already released keep the terms they were released under. Do not rewrite Git history or old releases.
+  - Repositories already on MIT, and MIT-licensed examples inside other repositories, are not changed by this decision. A change there is proposed to the owner case by case.
+  - Each public repository changes in one pull request that updates `LICENSE`, the README, package metadata, SPDX headers and the dependency licence checks together. The owner reviews every one before it merges.
+  - Before each change, check who holds the copyright, including outside contributors whose agreement may be needed, and check that every dependency and SDK is GPL-compatible. Record a blocker instead of working around it.
+- **PROPOSED — licence policy:** Default proprietary/all-rights-reserved for internal/product code unless a decision states otherwise. For open-source releases, use a recorded standard licence with SPDX identifier, NOTICE/Copyright, contributor terms and security/export review. Dependency licence allowlist **PROPOSED**: MIT, Apache-2.0, BSD-2/3-Clause, ISC, 0BSD, CC0/public domain allowed with notices; LGPL/MPL/EPL require legal/architecture review; GPL/AGPL/SSPL/Commons Clause or non-commercial/field-of-use/model licences require owner/legal approval before use in products or distribution. For public code released under the GPL or AGPL decision above, this allowlist needs revising, since GPL-compatible dependencies are then acceptable and GPL-incompatible ones are not (**PROPOSED**, not yet decided). No licence text changes, removal of notices or relicensing without owner approval. Generate/check third-party notices for distributed binaries/apps/SDKs. Any licence ambiguity or audit finding is recorded and resolved before release.
 - **PROPOSED — open-source contribution policy:** Employees/contractors/agents may contribute to third-party OSS only with owner approval, under the project's contribution terms (CLA/DCO) after checking license compatibility and no company confidential code/secrets/customer data. Do not contribute code that Epsilon cannot license, or disclose patent/confidential material. Contributions to Epsilon repos follow repo `AGENTS.md`/CONTRIBUTING terms and review; no external contributor gets write access without owner approval and IP/licence terms. Security vulnerabilities in Epsilon repos follow coordinated disclosure (owner-approved contact/process; no public disclosure without fix/plan).
 - **PROPOSED — licence/trademark auditing:** Run periodic dependency/license checks in CI (e.g. cargo deny, license checker, SBOM where practical); review licence changes in dependency updates; keep notice files for public distributions; handle DMCA/takedown complaints promptly via owner/legal; record licence exceptions with expiry.
 
