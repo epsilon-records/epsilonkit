@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "sessions": [
+    {
+      "sessionId": "local-66e2ec14-7459-40c3-b7a2-603570a8ef5c",
+      "agentSlug": "claude-code",
+      "model": "claude",
+      "startedAt": "2026-12-26T11:10:01.534Z",
+      "endedAt": "2026-12-26T11:13:33.985Z",
+      "branch": "natehouk/company-manual-update",
+      "summary": "No summary",
+      "filesChanged": [],
+      "promptCount": 0,
+      "linesAdded": 0,
+      "linesRemoved": 0,
+      "openTodos": [],
+      "promptTextWithheld": true
+    }
+  ],
+  "commits": [],
+  "tombstones": [],
+  "closedTodos": [],
+  "manualTodos": [],
+  "archivedTodos": [],
+  "archivedDecisions": []
+}
