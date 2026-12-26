@@ -105,7 +105,7 @@ All first-party code, infrastructure-as-code, CI workflows, documentation, promp
 
 - **Current — separate repositories and pipelines:** Each product lives in its own repository with its own stack, checks and deploy. Websites publish from their main branch, and services are deployed one by one. Each repository's `AGENTS.md` and decision records say how that product is built and run. There is no shared monorepo, no shared backend and no shared release pipeline today.
 - **Target — one Rust modular monolith with separate Kits (approved by the owner on 26 December 2026, EPSILON-1056 and EPSILON-1057):**
-  - Two monorepos, `epsilon-private` and `epsilon-public` (owner decision of 26 December 2026, in his words: "epsilon-public and epsilon-private"). Neither repository exists yet. The boundary rules below are staff wording:
+  - Two monorepos, `epsilon-private` and `epsilon-public` (owner decision of 26 December 2026, in his words: "epsilon-public and epsilon-private"). Both repositories were created on 26 December 2026 and hold only a README. The boundary rules below are proposed staff wording; the owner has not commented on them:
     - `epsilon-private` is the default. It holds the shared backend, billing, identity and anything not cleared for release.
     - `epsilon-public` holds only code meant to be open, such as SDKs and open-source Kits, each with its licence checked.
     - Private code may depend on public code. Public code never depends on private code, and its checks must pass without private access.
@@ -119,9 +119,14 @@ All first-party code, infrastructure-as-code, CI workflows, documentation, promp
 - **Migration status on 26 December 2026:**
   - The audit of every repository (EPSILON-1056) is in progress. The first coverage pass is done. No repository has cleared the audit.
   - The staged refactors (EPSILON-1057) have not started. No refactor pull request is open.
-  - Where the code will live is decided: `epsilon-private` and `epsilon-public`. Creating the repositories, moving code and changing any repository's visibility are not approved yet.
+  - Where the code will live is decided: `epsilon-private` and `epsilon-public`. The owner approved starting the migration on 26 December 2026. No code has been imported yet.
 - **Rules while we migrate:**
   - Until a project has moved, its current repository, checks and deploy are the truth. Do not write code, documentation or runbooks that assume the monolith exists.
+  - Nothing is imported into `epsilon-public` until the owner approves that project by name. Changing a repository's visibility is not approved.
+  - Before each import, the project's full Git history is scanned for secrets.
+  - Production keeps deploying from the old repository until the monorepo version is verified. Until then the old repository is the source of truth.
+  - After the switch, the monorepo is the source of truth and the old repository becomes a read-only copy synced one way from it. Its open pull requests are moved or closed first. No edits in both places.
+  - No repository is archived until the owner says so, repository by repository.
   - A repository moves only after it has cleared the audit, with its risks, tests and rollback criteria written down.
   - Each move is a staged, reversible pull request with compatibility tests. Git history is kept. The live service keeps running until the new one is verified in production.
   - This migration is the recorded exception to "no blanket rewrites" in 3.1. It does not allow rewriting a project outside these steps.
@@ -221,7 +226,7 @@ Runs once a night at midnight Europe/Amsterdam, by the nightly job where it exis
 - **PROPOSED:** Approve documentation/PR/review templates, required checks per repo, CODEOWNERS/reviewer rules, branch protection standard.
 - **PROPOSED:** Approve how release authority is documented. Approve release checklist/hotfix rules and release automation scope.
 - **OPEN — the pipeline across two monorepos:** the target was approved as one monorepo and one pipeline. With `epsilon-private` and `epsilon-public` (3.8), decide whether each has its own pipeline or both share one definition, and how a release that spans both is ordered.
-- **PROPOSED:** Approve creating `epsilon-private` and `epsilon-public`, and the boundary rules in 3.8. No refactor pull request starts before the repositories exist (EPSILON-1057).
+- **PROPOSED:** Approve the boundary rules between `epsilon-private` and `epsilon-public` in 3.8.
 - **OPEN — fork sync day:** [forks.md](forks.md) runs the weekly upstream sync on Wednesday, "the day after the weekly release". With nightly releases that reason no longer holds. Confirm the day and how long a sync waits on `main` before it ships.
 - **OPEN — websites that publish on every merge:** A website that publishes from `main` deploys on each merge, so several merges in one night would break the one production deploy a day rule (3.3). Decide how the night's changes reach such a site as one deploy.
 - **OPEN — merge authority in the AI usage policy:** [ai-usage.md](ai-usage.md) still says the owner approves a daily merge list and the Oracle carries out the merges. Reconcile it with the nightly release.
