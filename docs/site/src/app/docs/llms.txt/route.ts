@@ -1,19 +1,19 @@
 import { source } from '@/lib/source'
 import { getDocRawMarkdownPath } from '@/lib/docs-metadata'
 
-const SITE_URL = 'https://orca.dev'
+const SITE_URL = 'https://docs.epsilonkit.co'
 
 export const dynamic = 'force-static'
 
 export function GET(): Response {
   const pages = source.getPages()
   const lines: string[] = [
-    '# Orca Documentation',
+    '# EpsilonKit Documentation',
     '',
-    '> Orca is the open-source Agent Development Environment (ADE) for running Claude Code, Codex, Gemini CLI, Cursor CLI, and other coding agents side by side in isolated git worktrees.',
+    '> EpsilonKit is the open-source Agent Development Environment (ADE) for running Claude Code, Codex, Gemini CLI, Cursor CLI, and other coding agents side by side in isolated git worktrees.',
     '',
     `Canonical site: ${SITE_URL}/docs`,
-    `Source repository: https://github.com/stablyai/orca/tree/main/docs/site`,
+    `Source repository: https://github.com/epsilon-records/epsilonkit/tree/main/docs/site`,
     '',
     '## All documentation pages',
     ''

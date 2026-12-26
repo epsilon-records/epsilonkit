@@ -1,0 +1,36 @@
+---
+title: The Epsilon Platform
+description: 'EpsilonOS and Epsilon Kernel: the host operating system and capability-based microkernel beneath the EpsilonKit workspace, with architecture, safety, and observability designs.'
+---
+
+import { Callout } from '@/components/docs/prose'
+
+The rest of these docs describe **EpsilonKit** — the desktop workspace you run, built on the same engine lineage as Pi. This section describes what sits **under** it: the Epsilon Platform.
+
+The platform is the stack Epsilon Records is building so agent work runs on infrastructure the company controls end to end:
+
+| Layer         | Component                                           | What it is                                                                                                                |
+| ------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Metal         | **[Epsilon Kernel](/docs/platform/epsilon-kernel)** | A capability-based microkernel in Rust for fleets of untrusted AI agents — today a QEMU learning system, later bare metal |
+| Host          | **[EpsilonOS](/docs/platform/epsilon-os)**          | An agent-native host OS: scheduler with budgets, sandboxes, a session bus, and brokers for egress, secrets, and git       |
+| Control plane | Epsilon CEO                                         | Items, task DAGs, automations, approvals, and connectors that dispatch work to hosts                                      |
+| Harness       | **EpsilonKit / Pi**                                 | The agent engine and workspace these docs cover — sessions, tools, skills, review                                         |
+
+Read [The Epsilon stack](/docs/platform/architecture) for how the layers are separated and which repositories hold each piece.
+
+## Design documents
+
+These pages are published copies of the platform repositories' design docs, kept here so the architecture is readable end to end:
+
+- [The Epsilon stack: architecture & repo separation](/docs/platform/architecture) — the layered system and the repository boundaries that keep forked upstreams (the engine lineage and Pi) from contaminating the products built on top
+- [EpsilonOS](/docs/platform/epsilon-os) — the host layer in detail: epsilond, sandboxes, budgets, the session bus, and how harnesses run on it
+- [Total observability of agent work](/docs/platform/observability) — recording reasoning, communication, and decisions; the event schema, trustworthy storage, and replay
+- [Prompt-injection defence & alignment](/docs/platform/safety) — the trust and threat model, guardrails, constitution enforcement, and making a compromised agent uninteresting
+- [Epsilon Kernel](/docs/platform/epsilon-kernel) — the capability-based microkernel design: servers, boot path, and staging
+
+<Callout title="Engine vs platform">
+  EpsilonKit documentation describes a product that runs today. Platform documentation describes
+  systems under construction — where a design is still a proposal, the document says so in its
+  status line. Don't read platform capabilities into the EpsilonKit guides, and don't treat the
+  workspace's current engine-backed hosting (see [Ways to run](/docs/ways-to-run)) as EpsilonOS.
+</Callout>

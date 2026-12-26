@@ -1,64 +1,70 @@
 ---
 title: Migrate from Conductor
-description: Open your Conductor worktrees in Orca, move your setup scripts, and resume your agent sessions — including Conductor Cloud work before Cloud shuts down.
+description: Open your Conductor worktrees in EpsilonKit, port setup scripts to project YAML, resume agent sessions, and rescue Conductor Cloud work before shutdown.
 ---
 
 import { Callout } from '@/components/docs/prose'
 
-Conductor and Orca share the same model: every task gets its own git worktree on its own branch, with an agent working inside it. Conductor workspaces are ordinary git worktrees, so Orca opens them in place. Nothing is copied or moved, and uncommitted changes stay where they are.
+Conductor and EpsilonKit share the same unit of work: one git worktree per task, its own branch, an
+agent inside it. Conductor workspaces are ordinary worktrees, so EpsilonKit opens them where they
+lie — nothing is copied, and uncommitted changes stay put.
 
-Timeline: Conductor Cloud shuts down on November 20, 2026, and the Conductor desktop app is supported until early 2027.
+Timeline: Conductor Cloud shuts down November 20, 2026; the Conductor desktop app is supported into
+early 2027.
 
-<Callout title="Used Conductor Cloud?">
-  Cloud workspaces aren't on your Mac, so Orca can't see them yet. Before the steps below, save that
-  work with [Move your Conductor Cloud work](#move-your-conductor-cloud-work) at the end of this
-  page. Conductor Cloud becomes read-only on **November 13, 2026** and starts deleting cloud data on
-  **November 20, 2026**.
+<Callout title="Conductor Cloud users first">
+  Cloud workspaces live off your machine, so EpsilonKit can't see them yet. Do [Move your Conductor
+  Cloud work](#move-your-conductor-cloud-work) at the bottom of this page first. Cloud goes
+  read-only on **November 13, 2026** and starts deleting data on **November 20, 2026**.
 </Callout>
 
 ## At a glance
 
-| Conductor                                  | Orca                                                                                                                                          |
-| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Workspace                                  | [Worktree](/docs/model/worktrees) — its own branch, files, and agent terminals                                                                |
-| `~/conductor/workspaces/<repo>/<name>`     | Shown in Orca where they are (hidden by default); new Orca workspaces go in Orca's workspace folder                                           |
-| `conductor.json` setup and archive scripts | `scripts.setup` and `scripts.archive` in `orca.yaml`                                                                                          |
-| Run button and actions                     | [Quick Commands](/docs/terminal#quick-commands) — one click opens a terminal tab and runs it                                                  |
-| `CONDUCTOR_ROOT_PATH`                      | `ORCA_ROOT_PATH` — Orca still sets `CONDUCTOR_ROOT_PATH` for setup and archive scripts                                                        |
-| `CONDUCTOR_WORKSPACE_PATH`                 | `ORCA_WORKTREE_PATH`                                                                                                                          |
-| `CONDUCTOR_WORKSPACE_NAME`                 | `ORCA_WORKSPACE_NAME`                                                                                                                         |
-| `CONDUCTOR_PORT`                           | None — Orca doesn't assign ports                                                                                                              |
-| Archive workspace                          | Delete the worktree                                                                                                                           |
-| Diff, PRs, and checks                      | [Diff viewer](/docs/review/diff-viewer), [Commit & push](/docs/review/commit-push), [GitHub](/docs/review/github)                             |
-| Chat                                       | [Chat UI](/docs/agents/native-chat) — turn it on in **Settings → Agents → Open agents as → Chat**                                             |
-| Conductor Cloud                            | A [Remote Orca Server](/docs/remote-servers) or [Cloud VMs](/docs/ways-to-run#4-cloud-vms-per-workspace-environments) on machines you control |
-| iOS app                                    | [Orca mobile](/docs/mobile) for iOS and Android                                                                                               |
+| Conductor                                  | EpsilonKit                                                                                                                              |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Workspace                                  | [Worktree](/docs/model/worktrees) — branch, files, agent terminals, all its own                                                         |
+| `~/conductor/workspaces/<repo>/<name>`     | Opened in place (hidden until you show them); new EpsilonKit worktrees go to EpsilonKit's workspace folder                              |
+| `conductor.json` setup and archive scripts | `scripts.setup` / `scripts.archive` in the [project YAML](/docs/model/orca-yaml)                                                        |
+| Run button and actions                     | [Quick Commands](/docs/terminal#quick-commands) — one click opens a terminal tab and runs it                                            |
+| `CONDUCTOR_ROOT_PATH`                      | `ORCA_ROOT_PATH` — the engine still exports `CONDUCTOR_ROOT_PATH` to setup and archive scripts                                          |
+| `CONDUCTOR_WORKSPACE_PATH`                 | `ORCA_WORKTREE_PATH`                                                                                                                    |
+| `CONDUCTOR_WORKSPACE_NAME`                 | `ORCA_WORKSPACE_NAME`                                                                                                                   |
+| `CONDUCTOR_PORT`                           | Nothing — EpsilonKit doesn't assign per-worktree ports                                                                                  |
+| Archive workspace                          | Delete the worktree                                                                                                                     |
+| Diff, PRs, checks                          | [Diff viewer](/docs/review/diff-viewer), [Commit & push](/docs/review/commit-push), [GitHub](/docs/review/github)                       |
+| Chat                                       | [Chat UI](/docs/agents/native-chat) — **Settings → Agents → Open agents as → Chat**                                                     |
+| Conductor Cloud                            | A [paired EpsilonKit server](/docs/remote-servers) or [cloud VM environments](/docs/ways-to-run#4-cloud-vms-per-workspace-environments) |
+| iOS app                                    | [EpsilonKit mobile](/docs/mobile) for iOS and Android                                                                                   |
 
 ## 1. Add your repos
 
-[Install Orca](/docs/install), then click **Add project** at the top of the sidebar and pick the **same checkout Conductor used** — not a fresh clone. Conductor's workspaces are worktrees of that checkout, and Orca finds them through it.
+[Install EpsilonKit](/docs/install), then **Add project** and pick the **same checkout Conductor
+used** — not a fresh clone. Conductor's workspaces are worktrees of that checkout, and EpsilonKit
+discovers them through it.
 
-Not sure which checkout that is? Run this inside any Conductor workspace:
+Unsure which checkout that was? From inside any Conductor workspace:
 
 ```bash
 git rev-parse --path-format=absolute --git-common-dir
 ```
 
-It prints a path ending in `.git`. The folder containing it is the checkout to add.
+The path ends in `.git`; its parent folder is the checkout to add.
 
 ## 2. Show your Conductor worktrees
 
-Orca hides worktrees it didn't create until you choose to show them.
+EpsilonKit hides worktrees it didn't create until you say otherwise.
 
-1. Open the project's actions menu in the sidebar and choose **Show hidden worktrees** (it reads **Hide non-Orca worktrees** when they're shown by default).
-1. In **Non-Orca worktrees**, click **Show** next to each Conductor workspace still listed as hidden. They usually live under `~/conductor/workspaces/`, or in a `.conductor/` folder inside the repo on older Conductor versions.
+1. In the sidebar, open the project's actions menu → **Show hidden worktrees** (the item reads
+   **Hide non-EpsilonKit worktrees** once they're visible).
+1. In **Non-EpsilonKit worktrees**, click **Show** for each Conductor workspace. They normally sit
+   under `~/conductor/workspaces/`, or in a repo-local `.conductor/` folder on older versions.
 
-Each one keeps its path, branch, and uncommitted changes. Orca doesn't run setup on them — they're already set up.
+Paths, branches, and uncommitted changes are preserved. EpsilonKit doesn't run setup on them —
+they're already set up. Missing from the list? Confirm ownership with `git worktree list` in the
+checkout from step 1.
 
-If a workspace is missing from the list, run `git worktree list` in the checkout from step 1 to confirm it belongs to that repo.
-
-<Callout title="Don't archive these in Conductor">
-  Archiving a workspace in Conductor deletes its folder, which is now also your Orca worktree. Quit
+<Callout title="Stop archiving in Conductor">
+  Archiving inside Conductor deletes the folder — which is now your EpsilonKit worktree too. Quit
   Conductor instead.
 </Callout>
 
@@ -66,21 +72,26 @@ If a workspace is missing from the list, run `git worktree list` in the checkout
 
 ### Let an agent do it
 
-Open a worktree in the repo and ask your agent:
+Open a worktree and hand this to your agent:
 
 ```text
-Convert this repo's Conductor config (conductor.json or .conductor/settings.toml) into orca.yaml,
-following https://orca.dev/docs/migrate-from-conductor. Map CONDUCTOR_* variables to ORCA_*,
-drop CONDUCTOR_PORT, and list the run actions so I can save them as Quick Commands.
+Convert this repo's Conductor config (conductor.json or .conductor/settings.toml) into the
+EpsilonKit project file (orca.yaml today, eki.yaml after the CLI rename), following
+/docs/migrate-from-conductor. Map CONDUCTOR_* variables to their ORCA_* equivalents, drop
+CONDUCTOR_PORT, and list the run actions so I can save them as Quick Commands.
 ```
 
-To do it by hand, pick one of the two options below for setup and archive scripts (if you do both, see the note after them), then save your run actions as Quick Commands.
+Or port by hand with Option A or B below, then save run actions as Quick Commands. Doing both? Read
+the note after them.
 
 ### Option A: save the detected command (just you)
 
-When a project has a `conductor.json` and no Orca setup yet, the sidebar shows an **Add a setup script** card: _Found a setup command in conductor.json_. Click **Save local setup**. Orca saves the `setup` and `archive` scripts as local commands in **Settings → Repository**, then runs `setup` in every new worktree in that project and `archive` before deleting one. The run script is skipped — save it as a [Quick Command](#run-button-and-actions-quick-commands) — and `.conductor/settings.toml` isn't read, so copy its commands by hand.
+With a `conductor.json` present and no EpsilonKit setup configured, the sidebar shows an **Add a
+setup script** card. Click **Save local setup** and EpsilonKit stores `setup` and `archive` as
+local commands under **Settings → Repository** — `setup` runs in every new worktree, `archive` runs
+before deletion. The run script is skipped (save it as a [Quick Command](#run-button-and-actions-quick-commands)), and `.conductor/settings.toml` isn't read — copy those commands over yourself.
 
-### Option B: commit `orca.yaml` (your whole team)
+### Option B: commit the project file (your whole team)
 
 Put the scripts in `orca.yaml` at the repo root:
 
@@ -93,97 +104,126 @@ scripts:
     docker compose down
 ```
 
-- `setup` runs in each new worktree right after Orca creates it.
-- `archive` runs before Orca deletes a worktree.
-
-Merge `orca.yaml` to your default branch and pull it into the checkout from step 1. New worktrees read `setup` from the branch they start from, and deletes read `archive` from that checkout. See [Worktrees](/docs/model/worktrees) for the full lifecycle.
+`setup` runs in each new worktree right after creation; `archive` runs before one is deleted. Merge
+the file to your default branch and pull it into the checkout from step 1. New worktrees read
+`setup` from the branch they start from; deletes read `archive` from the primary checkout. Full
+lifecycle in [Worktrees](/docs/model/worktrees).
 
 <Callout title="Did both?">
-  If you saved the card before adding `orca.yaml`, the project's **Command source & orca.yaml**
-  setting (**Settings → Repository**) is **Local only**, which ignores `orca.yaml` scripts. Set it
-  to **orca.yaml only**. Avoid **Run both** here — it runs the local commands and the `orca.yaml`
-  scripts back to back, so the same migrated commands would run twice.
+  Saving the card first sets the project's **Command source** (**Settings → Repository**) to **Local
+  only**, which ignores `orca.yaml` scripts. Switch it to **project YAML only**. Avoid **Run both**
+  during a migration — the migrated commands would execute twice.
 </Callout>
 
 ### Run button and actions: Quick Commands
 
-Conductor's Run button and named actions become [Quick Commands](/docs/terminal#quick-commands). Save each one once — a label and the command, such as `bun dev` or `bun test` — with **Add Command** in **Settings → Quick Commands**, or **+ Command** in the Quick Commands menu on a worktree's tab bar. Choose **Project** scope to show it only in this repo's worktrees, or **Global** for every repo.
-
-Run one from the Quick Commands button in any worktree's tab bar: Orca opens a fresh terminal tab in that worktree and runs it. Right-click a terminal to insert a command into it instead. The same list is on [Orca mobile](/docs/mobile#quick-commands), and it works in worktrees on a [Remote Orca Server](/docs/remote-servers).
+Conductor's Run button and named actions become [Quick Commands](/docs/terminal#quick-commands).
+Save each once — label plus command, like `bun dev` — via **Add Command** under **Settings → Quick
+Commands**, or **+ Command** in a worktree's tab-bar menu. **Project** scope limits it to this
+repo; **Global** covers every repo. Running one opens a fresh terminal tab in the worktree and
+executes it; right-click a terminal to insert instead. The same list reaches [EpsilonKit
+mobile](/docs/mobile#quick-commands) and worktrees on a [paired server](/docs/remote-servers).
 
 ### Variables and ports
 
-Scripts that read `CONDUCTOR_ROOT_PATH` keep working — Orca sets it to the same path as `ORCA_ROOT_PATH`. Replace `CONDUCTOR_WORKSPACE_PATH` with `ORCA_WORKTREE_PATH` (or just use the current directory) and `CONDUCTOR_WORKSPACE_NAME` with `ORCA_WORKSPACE_NAME`.
+`CONDUCTOR_ROOT_PATH` keeps working — EpsilonKit sets it beside `ORCA_ROOT_PATH`. Swap
+`CONDUCTOR_WORKSPACE_PATH` for `ORCA_WORKTREE_PATH` (or use the current directory) and
+`CONDUCTOR_WORKSPACE_NAME` for `ORCA_WORKSPACE_NAME`.
 
-Orca doesn't reserve ports per worktree, so drop `--port $CONDUCTOR_PORT`. Most dev servers pick a free port on their own.
-
-Copying `.env` in `setup` works, but you can list gitignored files in `.worktreeinclude` instead and Orca copies them into every new worktree. See [Shared directories & gitignored files](/docs/model/worktrees#shared-directories--gitignored-files).
+No per-worktree port reservation exists, so drop `--port $CONDUCTOR_PORT`; dev servers find free
+ports themselves. Copying `.env` in `setup` still works, but gitignored files listed in
+`.worktreeinclude` are carried into every new worktree automatically — see [Shared directories &
+gitignored files](/docs/model/worktrees#shared-directories--gitignored-files).
 
 ## 4. Pick up your agents
 
-Claude Code, Codex, Cursor CLI, and the other [supported agents](/docs/agents/supported) use the subscriptions and keys you already have.
+Claude Code, Codex, Cursor CLI and the rest of the [supported agents](/docs/agents/supported) use
+the subscriptions and keys you already have.
 
-### Turn on Chat UI for the Conductor chat look
+### Chat UI for the Conductor feel
 
-Orca opens agents in their own terminal CLI by default. For a chat view like Conductor's, with rich messages, visuals, and images, open **Settings → Agents** and under **Open agents as** choose **Chat**. New sessions for supported agents, including Claude Code and Codex, then open as chats. If some agents stay in the terminal because you chose CLI for them before, click **Set all to Chat** in the confirmation. You can still pick Chat or CLI for each agent in that page's **Installed** list. See [Chat UI](/docs/agents/native-chat).
+EpsilonKit launches agents in their native CLI by default. For Conductor's chat experience — rich
+messages, visuals, images — go to **Settings → Agents** and set **Open agents as → Chat**. New
+sessions for supported agents open as chats; agents you previously pinned to CLI stay there until
+you click **Set all to Chat**, and each agent's **Installed** row keeps its own choice. Details:
+[Chat UI](/docs/agents/native-chat).
 
 ### Resume a Conductor conversation
 
-To pick up a Conductor conversation, select the worktree, open the right sidebar's **Agents** tab ([Agent Session History](/docs/agents/session-history)), find the session, and click **Resume**. Orca lists every transcript the agent CLI saved in its usual place, like `~/.claude` for Claude Code. To continue a Claude Code or Codex conversation as a chat, choose **Resume in New Chat** from the session's menu instead. Because the worktree keeps its path, `claude --resume` in its terminal works too. Claude Code removes sessions older than 30 days by default, so older chats may be gone.
+Select the worktree, open the right sidebar's **Agents** tab ([Agent Session
+History](/docs/agents/session-history)), find the transcript, click **Resume**. EpsilonKit lists
+every session the agent CLI stored in its normal location (`~/.claude` for Claude Code). To continue
+a Claude Code or Codex conversation inside Chat UI, use **Resume in New Chat** from the session's
+menu. Worktree paths are unchanged, so `claude --resume` in its terminal works as well. Claude Code
+prunes sessions older than 30 days by default — ancient chats may be gone.
 
-To keep a copy of every Conductor chat, use Conductor's **Settings → Account → Export data**. Orca can't import that export.
+Conductor's **Settings → Account → Export data** keeps you a copy of every cloud chat; EpsilonKit
+can't import that export.
 
 ## 5. Retire Conductor
 
-1. Quit Conductor and move it to the Trash.
-1. Keep `~/conductor/workspaces/` (or the repo's `.conductor/` folder) while any of your worktrees still live there — deleting it deletes your work.
-1. When you finish with an old worktree, delete it from Orca. Orca runs your archive script, removes the folder, and deletes the branch if it's fully merged (unmerged branches are kept — see [Preserved branches](/docs/model/worktrees#preserved-branches)).
-1. After the last old worktree is gone, run `git worktree prune` in each repo. Then you can delete `~/conductor/workspaces/` and any `.conductor/` folders.
+1. Quit Conductor and trash it.
+1. Keep `~/conductor/workspaces/` (or the repo's `.conductor/`) while any worktree still lives there — deleting it deletes your work.
+1. When an old worktree is done, delete it from EpsilonKit: the archive script runs, the folder goes, and a fully merged branch goes with it (unmerged branches are kept — [Preserved branches](/docs/model/worktrees#preserved-branches)).
+1. After the last one, run `git worktree prune` in each repo, then delete `~/conductor/` and any `.conductor/` folders.
 
 <Callout title="Check before deleting ~/conductor/">
-  If a project you added in Orca lives under `~/conductor/` (common after **Transfer to local**),
-  that folder is the repository every one of its worktrees depends on. Keep it, or move your work to
-  another clone first.
+  A project added to EpsilonKit from under `~/conductor/` (common after **Transfer to local**) is
+  the repository its worktrees depend on. Keep it, or move the work to another clone first.
 </Callout>
 
 ## Move your Conductor Cloud work
 
-On **November 13, 2026**, Conductor Cloud becomes read-only: you can read chats and export data, but agents stop taking messages. On **November 20, 2026**, it shuts down and Conductor starts deleting cloud data.
+November 13, 2026: Conductor Cloud goes read-only — chats readable, exports available, agents stop
+taking messages. November 20, 2026: shutdown, data deletion begins.
 
-Orca doesn't host machines. Cloud work moves to your Mac, or to an always-on machine you control.
+EpsilonKit hosts nothing for you. Cloud work lands on your machine, or on an always-on machine you
+control.
 
 ### Save your work
 
-Do this before November 13 if you can.
+Before November 13 if at all possible.
 
-1. **Push every branch.** Commit everything, including new files (`git add -A`), and push. Gitignored files like `.env` aren't pushed — copy them somewhere safe.
-1. **Export your chats.** In Conductor, open **Settings → Account → Export data**. It's your only copy of cloud chats.
+1. **Push every branch.** Commit everything including new files (`git add -A`) and push. Gitignored
+   files like `.env` don't travel — copy them out.
+1. **Export your chats.** Conductor → **Settings → Account → Export data**. That's the only copy.
 
-### Continue on your Mac
+### Continue on your machine
 
-1. In Conductor, right-click the cloud workspace and choose **Transfer to local**. This moves the workspace and its chats to your Mac.
+1. In Conductor, right-click the cloud workspace → **Transfer to local**. Workspace and chats move
+   to your Mac.
 1. Follow steps 1–4 above.
 
-A transferred workspace can be attached to Conductor's own copy of the repo under `~/conductor/` instead of your clone. Run `git rev-parse --path-format=absolute --git-common-dir` inside it. If the path is under `~/conductor/`, add that folder as the project. Or, since the branch is pushed, create a new worktree in your usual clone and choose that remote branch under **Branch from** in the New Workspace composer.
+A transferred workspace may attach to Conductor's own clone under `~/conductor/` instead of yours.
+Run `git rev-parse --path-format=absolute --git-common-dir` inside it; if the answer is under
+`~/conductor/`, add that folder as the project — or, since the branch is pushed, make a fresh
+worktree in your usual clone with **Branch from** pointing at the remote branch.
 
-### Keep agents running with your laptop closed
+### Keep agents running with the laptop closed
 
-Cloud workspaces kept working while you were away. In Orca, run agents on a machine you own — see [Ways to run Orca](/docs/ways-to-run):
+Cloud workspaces ran while you were away; EpsilonKit can do the same on hardware you own — [Ways to
+run](/docs/ways-to-run):
 
-- **[Remote Orca Server](/docs/remote-servers)** — keep Orca running on a Mac mini, home server, or cloud VM, and connect from your laptop or [phone](/docs/mobile). Agents keep going when your laptop sleeps.
-- **[SSH](/docs/ssh)** — run worktrees on any SSH host while the UI stays on your laptop.
-- **[Cloud VMs](/docs/ways-to-run#4-cloud-vms-per-workspace-environments)** — give each worktree its own sandbox or VM from a provider you already use, like Fly, Modal, or Vercel Sandbox.
+- **Paired [EpsilonKit server](/docs/remote-servers)** — a Mac mini, home server, or cloud VM
+  running the app headlessly; connect from your laptop or [phone](/docs/mobile). Agents keep
+  working through laptop sleep.
+- **[SSH](/docs/ssh)** — worktrees on any SSH host while the UI stays local.
+- **[Cloud VMs](/docs/ways-to-run#4-cloud-vms-per-workspace-environments)** — a sandbox per
+  worktree from a provider you already use: Fly, Modal, Vercel Sandbox.
 
-Install and sign in to `git` and your agent CLIs on that machine; your laptop's logins don't carry over. Then create a worktree from your pushed branch and tell the agent where to pick up — for example, _"Continue the work on this branch. Read the last commits and the open PR first."_
+Install `git` and your agent CLIs and sign in on that machine — laptop credentials don't follow you.
+Create the worktree from your pushed branch and orient the agent: _"Continue this branch. Read the
+last commits and the open PR first."_
 
-### Move your routines
+### Rebuild your routines
 
-Rebuild each Conductor routine as an [Orca automation](/docs/cli/automations), created on your Remote Orca Server so it runs on schedule while your laptop is off.
+Each Conductor routine becomes an [EpsilonKit automation](/docs/cli/automations), created on the
+paired server so the schedule runs while your laptop is dark.
 
 ## Related
 
-- [Your first 3-agent session](/docs/first-session)
+- [Your first parallel session](/docs/first-session)
 - [Worktrees](/docs/model/worktrees)
 - [Agent session history](/docs/agents/session-history)
-- [Ways to run Orca](/docs/ways-to-run)
+- [Ways to run](/docs/ways-to-run)
 - [Troubleshooting](/docs/troubleshooting)

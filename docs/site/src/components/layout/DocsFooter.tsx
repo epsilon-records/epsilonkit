@@ -3,8 +3,6 @@ import Image from 'next/image'
 import { FooterPixelKelp } from './FooterPixelKelp'
 import siteChrome from './site-chrome.json'
 
-// Chrome links, copy, and pixel kelp config are shared via `./site-chrome.json`
-// with `stablyai/orca-marketing-website/src/components/layout/site-chrome.json`.
 const SITE_ORIGIN = siteChrome.brand.siteOrigin
 const currentYear = new Date().getFullYear()
 
@@ -30,7 +28,7 @@ export function DocsFooter() {
         <div className="grid gap-12 md:grid-cols-[1.4fr_repeat(3,1fr)]">
           <div>
             <a href={SITE_ORIGIN} className="inline-flex items-center gap-2.5 text-white">
-              <Image src="/docs/logo.svg" alt="" width={32} height={20} />
+              <Image src="/docs/logo.svg" alt="" width={28} height={24} />
               <span className="text-[15px] font-semibold tracking-[-0.02em]">
                 {siteChrome.brand.name}
               </span>

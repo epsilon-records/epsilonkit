@@ -1,29 +1,17 @@
 import type { FaqItem } from './docs-metadata'
 
-const SITE_URL = 'https://orca.dev'
+const SITE_URL = 'https://docs.epsilonkit.co'
 
 const ORGANIZATION = {
   '@type': 'Organization',
-  name: 'Lovecast Inc. d/b/a Stably AI',
-  legalName: 'Lovecast Inc. d/b/a Stably AI',
-  url: 'https://stably.ai',
+  name: 'Epsilon Records',
+  legalName: 'Epsilon Records',
+  url: 'https://epsilonkit.co',
   logo: {
     '@type': 'ImageObject',
     url: `${SITE_URL}/docs/logo.svg`
   },
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: '2261 Market Street, STE 31863',
-    addressLocality: 'San Francisco',
-    addressRegion: 'CA',
-    postalCode: '94114',
-    addressCountry: 'US'
-  },
-  sameAs: [
-    'https://github.com/stablyai/orca',
-    'https://x.com/orca_build',
-    'https://discord.gg/fzjDKHxv8Q'
-  ]
+  sameAs: ['https://github.com/epsilon-records/epsilonkit']
 } as const
 
 export type BreadcrumbItem = {
@@ -82,7 +70,7 @@ export function buildDocJsonLd({
       publisher: ORGANIZATION,
       isPartOf: {
         '@type': 'WebSite',
-        name: 'Orca Docs',
+        name: 'EpsilonKit Docs',
         url: `${SITE_URL}/docs`
       }
     }
@@ -91,14 +79,14 @@ export function buildDocJsonLd({
   if (isIndexPage) {
     graph.push({
       '@type': 'SoftwareApplication',
-      name: 'Orca',
+      name: 'EpsilonKit',
       applicationCategory: 'DeveloperApplication',
       operatingSystem: 'macOS, Windows, Linux',
       url: SITE_URL,
       downloadUrl: `${SITE_URL}/download`,
-      license: 'https://github.com/stablyai/orca/blob/main/LICENSE',
+      license: 'https://github.com/epsilon-records/epsilonkit/blob/main/LICENSE',
       description:
-        'Orca is the open-source Agent Development Environment (ADE) for running Claude Code, Codex, Gemini CLI, Cursor CLI, and other coding agents in parallel across isolated git worktrees.',
+        'EpsilonKit is the open-source Agent Development Environment (ADE) for running Claude Code, Codex, Gemini CLI, Cursor CLI, and other coding agents in parallel across isolated git worktrees.',
       offers: {
         '@type': 'Offer',
         price: '0',

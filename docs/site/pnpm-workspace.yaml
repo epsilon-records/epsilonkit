@@ -3,6 +3,7 @@ minimumReleaseAge: 4320
 allowBuilds:
   esbuild: true
   sharp: true
+  vue-demi: false
 
 overrides:
   # @vercel/cli-config@0.2.4 (via @vercel/oidc) still pins zod@4.1.11; GHSA-mrhx-c7xc-m3w5 is fixed in 4.6.6.

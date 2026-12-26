@@ -1,0 +1,754 @@
+---
+title: 'Epsilon Kernel: a capability-based microkernel'
+description: 'A small 64-bit Rust microkernel for fleets of untrusted AI agents: capability design, servers, boot path, and how it relates to EpsilonOS.'
+---
+
+**Author:** Nate Houk (owner). Design commissioned by Nate via Pepper Quill.
+**Status:** Draft for review · **Ticket:** [EPSILON-828](https://linear.app/epsilon-records/issue/EPSILON-828) · **First circulated:** December 2026
+
+---
+
+## Abstract
+
+We present the design of epsilon-kernel, a bare-metal 64-bit microkernel
+written in Rust whose privileged core provides only address spaces, threads,
+a capability store, synchronous IPC with zero-copy transfer buffers, timers,
+and interrupt dispatch. Everything else — every driver, every filesystem,
+the network stack, and the bootstrap of an entire operating system — runs as
+an unprivileged user-space server that can be revoked, restarted, and
+updated without kernel cooperation. The kernel's design target is not the
+desktop or the general-purpose server, but a specific workload: a fleet of
+owned machines, each running thousands of mutually untrusted, crash-prone,
+resource-greedy AI agents, and managed by a control plane that the machine
+itself boots into. We argue that the capability model — no task can address
+memory, time, or devices it does not hold an unforgeable right to — is the
+natural enforcement layer for that workload, where process isolation plus
+cgroups plus seccomp on a monolithic kernel is a bolt-on. The kernel is a
+long-horizon project, explicitly off the operational critical path: its
+short-term artifact is a book and course that builds a teaching version of
+it chapter by chapter, and its evaluation plan is a staged set of
+benchmarks and isolation experiments against a Linux baseline. We describe
+the architecture, boot path, and hardware strategy (x86_64 first, aarch64 /
+Apple silicon later), the layered system above it (EpsilonOS, the control
+plane, the agent harness, and the models), and the risks we expect to
+define the project.
+
+## 1. Introduction
+
+General-purpose operating systems are organized around a bargain struck in
+the 1960s: the kernel is privileged because it must be, and device drivers
+and services enter that privilege as a performance concession [12]. The
+microkernel tradition — the L4 lineage [11, 17], MINIX 3 [18], seL4 [7, 8],
+NOVA [16], Tock [15], and Hubris [5] — tests how small the privileged
+component can become once message passing is made cheap enough. The evidence
+accumulated over thirty years is that it can be made both cheap and small:
+Liedtke measured sub-microsecond IPC on hardware that was slow by today's
+standards [11]; seL4 was machine-verified complete to the C code it compiles
+into [7]; Hubris runs a shipping storage product on kernels that never
+allocate at run time [5].
+
+This paper designs a kernel for a workload that barely existed when those
+systems shipped: **an owned machine running many untrusted AI agents.** An
+agent is a program whose behavior is adversarial _by construction_ — it is
+steered by untrusted input (prompts, retrieved documents, tool output), it
+executes arbitrary code, and its operator cannot bound its behavior by
+reviewing it. Today's practice is containment by committee: containers (a
+shared-kernel namespace fiction), gVisor (a userspace kernel shim), or
+microVMs such as Firecracker, which trades device coverage and boot speed
+for hardware isolation at 125 ms and under 5 MiB per instance [22]. Each
+approach answers the question "how do we keep one bad agent from reading
+another's data?" but not the adjacent questions an operator of agent fleets
+lives with: _how much CPU, memory, and device access should each agent get,
+who decides, and what happens when the answer changes?_ — in the kernel's
+terms, how do we make resource enforcement **exact** (total accounting),
+**revocable** (rights can be taken back), and **inspectable** (every
+allocation has an owner)?
+
+A capability microkernel answers all three natively. A capability is an
+unforgeable kernel object that designates another object plus rights over
+it; a task can name a frame, an endpoint, an interrupt, or an MMIO range
+_only_ by holding a capability for it [9]. Because all physical memory enters
+the system as untyped capabilities held by a memory server, memory accounting
+is a conservation property of the kernel, not a heuristic of a userspace
+monitor. Hard per-task budgets (frames, pages/sec, CPU time per period, cap
+quotas, IPC queue depth) are kernel-enforced; policy for who receives what
+lives in a server. This is exactly the posture an agent fleet needs, and it
+is why we are building epsilon-kernel.
+
+The design constraints that shape the work, and which the paper states
+formally in § 3, are unusual in combination: the kernel is (a) a long-term
+infrastructure project for a company (Epsilon Records) whose near-term
+product, EpsilonOS (§ 7), ships on Linux; (b) the subject of a paid
+technical book and course, _Build a Kernel from Scratch_, whose chapters
+build a teaching version of this kernel in lockstep (§ 9), with the rule
+that **no mechanism may exist in the production kernel that does not exist
+in some chapter**; and (c) a Rust `no_std` project with a documented-unsafe
+policy inherited from its first commit. The result is a design that must stay
+small enough to teach and rigorous enough to eventually verify.
+
+**Contributions.** (1) A concrete capability-based microkernel architecture
+(§ 4) tuned for agent-workload containment semantics rather than general
+multiprogramming; (2) a boot and hardware strategy (§ 6) that keeps the QEMU
+teaching path and the real-hardware path as two entry stubs onto one kernel;
+(3) a layered system contract (§ 7) by which an AI-agent operating system and
+its control plane can be deployed as a bootable appliance image; (4) an
+evaluation plan (§ 8) with falsifiable hypotheses for why the project should
+succeed or be stopped; and (5) an honest risk register (§ 10), including the
+failure modes the literature says are most likely for projects exactly this
+size.
+
+## 2. Related work
+
+**The L4 lineage and the performance argument.** Liedtke's L4 established
+that IPC can be fast enough to make microkernels practical — 1–2 µs
+round-trips on 486-class hardware, with explicit design attention to cache
+and TLB behavior [11]. Subsequent measurements across the L4 family
+consolidated the mechanisms later kernels assumed — tasks and address
+spaces as separate objects, interrupt delivery as IPC, fine-grained page
+sharing — and priced the model on contemporary hardware [17].
+Chen et al. later measured what monolithic schedulers do to that picture
+on multicore hardware — the "scheduling anomalies" of Xen, Windows, and
+Linux on the same workloads, and their absence-by-construction on a
+deterministic microkernel [23]. NOVA extended the lineage to
+virtualization, scaling a microhypervisor core to many-core hosts [16].
+
+**seL4: the proof, and the design it validated.** seL4 is the reference
+architecture for this paper: capabilities with a retype/derive object model,
+untyped memory as the allocator's root, endpoints and asynchronous
+notifications, reply capabilities that make unblocking itself a right
+[7, 8]. Its machine-checked functional correctness established
+that the privileged core is _small enough to prove_ [7], and the follow-up
+work on cost-aware mechanism design and user-space composition (the CAmkES
+component architecture) located safety policy where it actually lives —
+above the kernel [6, 8]. We take the shape and the discipline; we do not
+take the C, and we do not claim proofs (§ 3, N5).
+
+**MINIX 3: services as the reliability unit.** Tanenbaum's reusable-OS
+thesis — drivers and servers as replaceable, restartable user processes, with
+a kernel that merely passes messages — is the direct ancestor of § 4.5's
+driver policy [18, 19]. MINIX 3's server-restart experiments measured the
+price of a crashed driver in seconds of service rather than a paniced
+machine; we adopt the restart-by-root-task policy wholesale.
+
+**Redox: the warning label.** Redox OS is the closest published system to
+ours in stated philosophy — Rust, microkernel, drivers and a network stack in
+user space, an IPC-centric init [4]. As a cautionary result, its history
+matters: performance pressure repeatedly pulled components kernel-ward and
+weakened driver isolation relative to the plan. We treat Redox's experience
+as evidence that the two laws of § 4.1 must be _merge-blocking_ rules, not
+aspirations.
+
+**Hubris and Tock: Rust mechanisms, property testing, static tables.** Hubris
+(Oxide) is the production kernel we most want to grow up to resemble:
+per-task memory regions fixed at link time, a kernel that never allocates,
+time-triggered scheduling slots for latency-critical tasks, runtime
+inspection over a debug transport, and scheduler and IPC behavior validated
+by exhaustive property tests rather than proofs [5]. Tock established the
+embedded-Rust-microkernel pattern of a tiny kernel plus services, and the
+practical argument for `no_std` Rust with a checked-unsafe policy [15].
+epsilon-kernel's `no_std`, "every unsafe has a SAFETY comment" rule comes
+from the same tradition and is enforced today by a Clippy lint in the
+repository.
+
+**Oppenheimer: the critic in the room.** Phil Oppenheimer's OS blog is the
+running, external commentary on exactly this design space: rigorous on IPC
+fast-path accounting, unsentimental about "our kernel is different" claims,
+and relentless about the two ways microkernel projects die — accidentally
+re-growing a monolith, or being slow [1]. Where this document predicts a
+number (boot time, IPC cost), it predicts it against Oppenheimer's
+criticisms as much as seL4's measurements.
+
+**Capability systems beyond kernels.** KeyKOS demonstrated the pure
+capability-machine architecture — all authority by unforgeable capability,
+hardware ring discipline, total resource accounting — a decade before L4
+matured [9]. Capsicum showed the object-capability model can be retrofitted
+into a monolithic BSD as a sandboxing mechanism (capability mode: no fd can
+ever name authority you do not already hold) [20], and CHERI showed hardware
+capabilities can enforce bounds and provenance across an entire machine [21].
+The EROS/Coyotos line carried capability engineering into the
+modern era as auditable, revocable systems [10], and these traditions bound
+our design space from the safety side (capabilities are how real isolation
+is done) and from the pragmatic side (even strong capability
+systems can be deployed incrementally, as sandbox layers, which is our
+Linux-to-kernel migration strategy in § 7).
+
+**Unikernels and microVMs: the competition for this workload.** MirageOS/
+Solo5-style unikernels [13, 14], OSv [24], and Firecracker [22] answer "many
+untrusted tenants on one machine" by making each tenant its own
+single-address-space image or hardware VM. The benchmark studies of unikernel
+performance (notably Cui et al.'s comparison of several unikernel systems
+against Linux baselines) show the model wins on boot latency and footprint
+when device models are simple [25]. We view these as alternatives, not
+allies: the unikernel forfeits _inter_-tenant services (a shared filesystem,
+a control plane, cap delegation to a neighbor), and the microVM forfeits the
+hard resource _semantics_ of § 5 (exact accounting is invisible to the host;
+revocation is reboot). The evaluation plan (§ 8) compares against both.
+
+## 3. Design goals and non-goals
+
+### 3.1 Goals
+
+- **G1 — Minimal privileged core.** The kernel implements address spaces,
+  threads, the capability store, IPC, timers, and minimal interrupt dispatch.
+  Nothing else runs in kernel mode. (§ 4.1)
+- **G2 — Total containment with exact accounting.** No task consumes memory,
+  CPU, device access, or cap authority without a capability and without it
+  being counted. (§ 4.4, § 5)
+- **G3 — Revocability.** Every grant is a kernel-visible edge in a capability
+  tree and can be cut without restarting the grantee. (§ 4.4)
+- **G4 — Faults are messages.** Page faults, cap violations, and dead-server
+  calls are structured IPC to a supervisor, never silent kernel recovery.
+  (§ 4.5)
+- **G5 — Determinism over throughput.** Scheduler decisions are pure
+  functions of (runnable set, priorities, budgets); bounded dispatch latency;
+  property-testable. (§ 4.6)
+- **G6 — Small enough to reason about.** The kernel binary and its syscall
+  surface stay within the span of a small review team; every mechanism has a
+  chapter in the book and an exhaustive test in CI.
+- **G7 — Two architectures, ordered.** x86_64 is the reference; aarch64
+  (QEMU virt first, Apple silicon as a stretch goal) is a port behind one
+  thin `arch/` interface. (§ 6)
+- **G8 — Rust with a checked-unsafe policy.** `no_std`, no `unsafe` without
+  a comment explaining why it is sound; this is a lint in the teaching tree
+  and a review-blocking rule in the production tree.
+
+### 3.2 Non-goals
+
+- **N1 — Not a Linux replacement, not now, not by compatibility.** No Linux
+  ABI, no binary compatibility ambitions, no general driver tree. EpsilonOS
+  ships on Linux; this kernel is the long-term destination (§ 7).
+- **N2 — Not a general-purpose desktop OS.** An appliance kernel for servers,
+  sandboxes, and agents.
+- **N3 — No multicore heroics.** A modest number of cores with per-CPU run
+  queues and explicit affinity; no work-stealing, no scaling to
+  hundreds-of-cores targets in v1.
+- **N4 — No POSIX compliance theater.** The guest ABI is a capability
+  syscall API plus a thin userspace libc shim (§ 7); conformance is a
+  server's problem, not the kernel's.
+- **N5 — No formal verification in v1.** The design keeps the proof seam
+  visible (small, pure kernel; total cap accounting) so that Hubris-style
+  property testing can be attempted first and seL4-style proofs later
+  (§ 10, O6), but promises neither.
+- **N6 — Not an accidental monolith.** "It's faster in the kernel" is not, by
+  itself, an admissible argument (§ 4.1).
+
+## 4. Architecture
+
+### 4.1 The privileged core and two laws
+
+The kernel occupies the highest exception level (x86_64 ring 0 / aarch64
+EL1). Its address space contains: the scheduler, the page-table manager, the
+capability store (CNodes), the IPC path, the timer subsystem, and the
+minimal interrupt dispatcher. It maintains _mechanisms only_: it enforces
+caps, priorities, and rights, and decides _who deserves them_ never. Servers
+decide that. This yields the two laws, which are enforced at review:
+
+1. **The kernel has no policy.** Any code in the kernel that chooses a
+   winner between two requesters based on _identity_ rather than on a
+   configured mechanism is rejected.
+2. **No hidden channels.** Two tasks communicate only by IPC over endpoints
+   both hold capabilities for, or by pages the kernel maps into both spaces
+   because a transfer-capability syscall said so. Shared state requires a
+   named right.
+
+### 4.2 Objects and the capability store
+
+Kernel objects are: `UntypedMemory` (a physical range not yet retyped),
+`Frame`, `Endpoint`, `Notification` (a small event word), `Reply`, `CNode`
+(a table of capability slots), `Task` (address space) and `Thread`, `IRQ`
+(handler signal), and `Device` (an MMIO or port range). A capability is an
+unforgeable triple _(type, rights, generation)_; syscalls name objects by
+index into a CNode plus generation, never by a global identifier that could
+be guessed. Untyped caps form the allocator's root: all RAM enters as untyped
+caps held by a memory server and can only be subdivided (`retype`) into
+smaller caps by their holder, so the conservation invariant _Σ live frame
+caps ≤ physical RAM_ is a kernel property (§ 5.2). CNodes form a tree;
+revoking an ancestor destroys every descendant grant (§ 5.3). There is no
+`fork`: creating a task is retype from an untyped plus explicit page-table
+construction, which keeps every authority edge deliberate and named.
+
+### 4.3 IPC
+
+IPC is the only service mechanism. Endpoints give synchronous call/reply
+(blocking rendezvous with a one-deep queue per caller slot); notifications
+give level-triggered signals; a call carries up to eight inline words, and
+bulk data moves by _transfer buffers_ — pages whose caps migrate from caller
+to callee during the call, so the kernel never copies message bytes. Reply
+capabilities make "the right to unblock task X" itself a transferable object,
+which is what makes timeouts and revocation of a stuck server
+expressible (§ 4.5). All syscalls return errors as values (`NoCap`,
+`TimedOut`, `Disconnected`); clients are required to handle them and the
+syscall specification states each call's failure set. The design goal is the
+Liedtke/seL4 budget: a cached one-way endpoint send at a few hundred
+nanoseconds and a full call/reply round-trip at low single-digit
+microseconds on the reference x86_64, because the first Oppenheimer critique
+of any new microkernel is that its fast path is imaginary [1, 11].
+
+### 4.4 Memory model
+
+Each task owns a page table the kernel builds and no task can inspect or edit
+except by syscall on a Frame/Task cap. Userspace virtual addresses have no
+cross-task meaning. Shared pages exist only as kernel-mediated double maps
+granted by cap transfer. The kernel maps the physical memory map into
+high memory (or uses direct-map equivalents on aarch64) and never maintains a
+heap: every page it needs for bookkeeping it reserves statically at boot from
+untyped memory attributed to the kernel, which is Hubris's accounting trick
+and keeps the conservation property exact [5].
+
+### 4.5 Servers: the driver and service model
+
+Drivers are ordinary tasks whose capabilities are, exactly: one Device
+(MMIO) cap, one IRQ notification cap, their own memory, and the endpoint caps
+from the static wiring table. Interrupts flow hardware → kernel (ack and a
+minimal dispatch) → a notification on the driver's IRQ cap → driver task;
+no driver instruction ever executes at exception level. A dead server's
+pending calls return `Disconnected`; the root task restarts the server and
+re-probes the device. DMA is gated by device-domain caps (registered
+contiguous regions until IOMMU ownership is settled — § 10, O2). The first
+drivers are VirtIO console/block/net under QEMU; real NVMe and NIC drivers
+follow on hardware. Filesystems, the network stack, the console compositor,
+the timer policy, and the bootstrap live above the kernel in exactly the same
+way.
+
+### 4.6 Scheduling
+
+Thirty-two fixed priorities, preemptive highest-ready-first, round-robin
+within a priority, per-CPU run queues with explicit (server-initiated)
+migration only. Every task carries a budget — runtime per period — enforced
+by the timer, so a looping agent cannot starve the node; latency-critical
+servers (console, watchdog) may claim Hubris-style time-triggered slots with
+bounded dispatch latency [5]. There are no priority-inheritance hacks because
+servers never execute on clients' threads: the recovery path for a wedged
+server is budget expiry, revocation, and restart — all of which the
+scheduler must complete within a stated time bound, which is a property we
+model-test (§ 8).
+
+### 4.7 Message-passing layout (Figure 1)
+
+Figure 1 shows the § 4.1 line: the kernel in the middle, clients and servers
+only talking _through_ it, and the bootstrap table as the sole origin of
+authority.
+
+<Mermaid
+  chart={`
+flowchart LR
+    subgraph clients["Client tasks (agent sandboxes)"]
+        A1["Agent 1<br/>own address space,<br/>cap set"]
+        A2["Agent 2<br/>own address space,<br/>cap set"]
+    end
+    subgraph kernel["epsilon-kernel — only privileged code"]
+        K["Scheduler · page tables · capability store ·<br/>endpoints · notifications · reply caps ·<br/>timer · IRQ dispatch"]
+    end
+    subgraph servers["User-space servers (restartable)"]
+        ROOT["root / bootstrap"]
+        MEM["memory server<br/>(untyped caps, retype)"]
+        FS["file server<br/+(NVMe driver)"]
+        NET["net server<br/+(NIC driver + TCP/IP)"]
+        TTY["console server"]
+    end
+    A1 -- "call: read (endpoint cap)" --> K
+    A2 -- "send: packet (endpoint cap)" --> K
+    K -- "deliver; transfer buffers" --> FS
+    K -- "deliver" --> NET
+    FS -- "reply (reply cap)" --> K
+    K -- "reply / Disconnected" --> A1
+    ROOT -. "static wiring table: initial caps" .-> K
+    MEM -. "retype → frame caps" .-> K
+    TTY --- K
+`}
+/>
+
+## 5. Why this fits fleets of untrusted agents
+
+### 5.1 Threat model
+
+The workload is: thousands of agent processes on a machine, each running
+compiler-generated code _plus_ behavior steered by adversarial, untrusted
+input (prompts, tool results, retrieved data). We assume any guest task — or
+any server — can be subverted by its tenant and will try to: read or alter
+another tenant's memory, consume unbounded CPU/memory/duration, reach
+devices or the network outside its contract, retain authority after being
+cut off, or deny service to the host. We do _not_ claim protection against
+microarchitectural side channels, cold-boot/crowbar physical attacks, or
+rowhammer-class fault injection; those are out of scope and we say so (§ 10,
+R6). The security goal is the strong, checkable one: **no tenant authority
+without a capability, no resource without an accounting entry, no
+un-revocable grant.**
+
+### 5.2 Exactness: the accounting property
+
+On Linux, a container's memory ceiling is a cgroup heuristic that the root
+user can rewrite and the kernel's page cache blurs; the question "how many
+bytes does agent _i_ own" has no precise answer. In epsilon-kernel, because
+all frames descend from untyped caps, live authority over every byte is a
+finite, enumerable relation; the invariant of § 4.2 is a kernel-checked
+conservation law, and a sandbox host (and the control plane above it) can be
+handed the cap ledger as ground truth. For a fleet whose business model is
+metering _intelligence_, exact metering is a first-class feature.
+
+### 5.3 Containment: the revocation property
+
+The operational unit is "cut an agent off now" — kill its budget (sched
+cap), revoke its endpoint caps (it starts seeing `Disconnected`), revoke its
+frames (its future faults go to the supervisor), and finally kill its Task.
+Because caps form a tree (§ 4.2), each step is O(subtree), not O(system),
+and none requires cooperation from the target. On a monolithic kernel the
+equivalent of "take this authority back, now" is process death, because the
+system cannot express partial revocation — that is exactly what an agent
+_mid-task_ needs (keep the state, drop the network).
+
+### 5.4 Containment of the infrastructure itself
+
+The same laws protect the host from the host's software: the NIC driver is a
+server that can be killed by the watchdog and restarted; a subverted control
+plane is powerful exactly to the caps in the bootstrap table — which we can
+therefore keep small and audit. Contrast: on the Linux deployment today, a
+root compromise in any one container is a root compromise of the node's
+kernel interface, and "the node" is one memory space with the agents.
+
+### 5.5 Why not microVMs or unikernels?
+
+Firecracker-style microVMs give strong confidentiality isolation but make
+inter-tenant services (shared stores, cap delegation, control-plane
+telemetry that the kernel enforces) expensive or impossible, and leave hard
+resource semantics trapped inside the guest [22]. Unikernels give fast boot
+but force static, single-purpose images and the same inter-service forfeiture
+[13, 14, 24, 25]. We expect the kernel to win this workload on **service
+composition under enforcement**: thousands of sandboxed tenants _plus_ a
+shared OS (the control plane) _plus_ exact per-tenant accounting, which
+neither competitor provides natively. The evaluation plan (§ 8) is designed
+to be able to prove us wrong on this point.
+
+## 6. Boot path and hardware support
+
+### 6.1 Current and target boot paths
+
+The teaching kernel boots under QEMU via the **PVH** protocol (Xen's ELF-note
+entry, also supported by Cloud Hypervisor and Firecracker): QEMU loads the
+kernel, enters 32-bit protected mode, and ~100 lines of hand-written
+assembly (`boot.s`) enable paging and long mode before calling the common
+`kernel_main` — the choice, its alternatives (UEFI, Limine, Multiboot, the
+`bootloader` crate), and its costs are recorded in ADR-0001 [26]. PVH boots
+no real PC. The production tree therefore adds a second entry path —
+**Limine** as the default hardware loader (ELF + memory map, long mode, no
+firmware dependence beyond a bootloader) — with **UEFI** deferred to when we
+need features Limine cannot carry, and UEFI _services_ treated as a user-space
+driver server (§ 4.5), never as kernel code [27, 28]. Both entry paths
+converge on `kernel_main(start_info)`, which makes the boot sequence below a
+single story.
+
+### 6.2 Boot sequence
+
+1. Kernel: map low memory, relocate, build page tables from the loader's
+   memory map, carve all RAM into untyped caps owned by the kernel (the root
+   of § 4.2), and create the CNode tree from a compile-time configuration
+   table (the Hubris idiom: task list, priorities, cap wiring — static,
+   inspectable, auditable) [5].
+2. Kernel: start the **root task** (a user-space bootstrap server) on the
+   boot CPU. From this line, no code runs at exception level except as a
+   result of syscalls.
+3. Root task: mount the sealed root filesystem via the file server, start the
+   memory server (handing it the RAM untypeds), then start the EpsilonOS
+   server set (§ 7). Enrollment with the control plane (§ 7.2) happens here.
+4. Secondary CPUs start on server request (INIT/SIPI or PSCI), each getting a
+   per-CPU run queue (§ 4.6).
+
+The privileged boot path is a few hundred lines, and the kernel's fallback on
+unrecoverable bootstrap failure is a halt with a fault record — never a
+silent re-entry into privileged code.
+
+### 6.3 Architecture support
+
+x86_64 is the reference: SYSCALL/SYSRET entry, 4-level paging (5-level
+optional), APIC/IO-APIC interrupts. All architecture dependence is confined
+to a thin `arch/` interface (entry, fault record, page-table ops, IRQ
+delivery, timer). aarch64 under QEMU virt is the next planned port and the
+book's porting chapters (EL1 kernel, EL0 tasks, SVC call, GIC timer/IPI).
+**Apple silicon** is a named stretch goal, not a commitment: M-series
+machines are attractive agent hosts and Asahi demonstrated that the
+firmware/platform gap can be bridged by a community, which we intend to ride
+rather than reproduce [29]. RISC-V is a possible third port with no current
+intent.
+
+## 7. EpsilonOS and the control plane
+
+### 7.1 Layering
+
+EpsilonOS is the company's operating-system product (sessions, the record
+store, the agent sandbox host, edge/HTTP front end); the **control plane**
+("Epsilon CEO") is the software that runs the company's fleet: it decides
+which agent tasks exist, budgets their resources, ingests telemetry, ships
+updates. The contract across each layer boundary is defined by the layer
+below; the kernel's promises to the layers above are exactly: cap
+enforcement, fault records, the scheduler ledger, and the IPC transport.
+Figure 2 states the stack.
+
+<Mermaid
+  chart={`
+flowchart TD
+    M["Models — LLM providers / local inference that agents call"]
+    H["Agent harness — agent loops, tool calls; one sandbox per agent"]
+    C["Control plane: Epsilon CEO — orchestration, budgets,<br/>telemetry, deploys, enrollment"]
+    O["EpsilonOS servers — sessions, record store, edge,<br/>sandbox host, POSIX-ish glue"]
+    K["epsilon-kernel — capabilities, IPC, scheduler,<br/>page tables, IRQ"]
+    B["Bare metal / QEMU — x86_64 first, aarch64 later"]
+    M -. "HTTP / IPC" .-> H
+    H --> C
+    C --> O
+    O --> K
+    K --> B
+`}
+/>
+
+A thin "POSIX-ish glue" server (a libOS shim for std-Rust services:
+sockets-as-endpoints, fds-as-caps) lets today's EpsilonOS components port
+by linking, not by rewriting — the Capsicum-lesson that capability semantics
+can host a familiar API when the right model is already there [20].
+
+### 7.2 The control plane _is_ the bootstrap
+
+"Power the control plane" (EPSILON-828) reads precisely: the control plane is
+the first service on the node — the root task enrolls the machine with the
+fleet (keypair, policy bundle, update stream), and its network contact
+precedes all other services. The control plane consumes the kernel's
+enforcement rather than reimplementing it: it installs per-sandbox budgets
+(the § 5.2 ledger), issues and revokes caps through delegated authority, and
+reads the fault/telemetry stream in a format the kernel commits to
+versioning. A node that has lost its control-plane link keeps running under
+its last policy; a node that loses its kernel has nothing to run — which is
+why the kernel's own failure surface stays this small.
+
+### 7.3 Near term: Linux, by design
+
+Until stage 3 (§ 9) passes its escape/soak gates, the shipping EpsilonOS is
+the same server set on Linux with containers as the (weaker) isolation
+primitive and the control plane running as ordinary services. The kernel
+project develops against the identical interfaces so that the move is a
+deployment decision, not a rewrite. One image — kernel + root task + server
+set, signed, atomically updated (the root filesystem is a sealed cap) — is
+the CoreOS-shaped artifact this project exists to produce.
+
+## 8. Evaluation plan
+
+This section is a protocol, written before the system is finished, so that
+failure is informative.
+
+### 8.1 Qualitative comparison
+
+|                     | epsilon-kernel (proposed)         | Linux (current)                   | seL4 (verified)             | Monolithic classic (e.g. BSD-family) |
+| ------------------- | --------------------------------- | --------------------------------- | --------------------------- | ------------------------------------ |
+| Privileged code     | sched/caps/IPC/paging/IRQ only    | whole OS incl. all drivers        | same core, machine-verified | whole OS                             |
+| Driver failure      | restart a server, seconds         | kernel panic / oops, node down    | component (CAmkES)          | panic                                |
+| Authority model     | capabilities, per-byte accounting | DAC+namespaces; root breaks all   | capabilities                | DAC                                  |
+| Revocation          | O(subtree), no tenant cooperation | kill the process, lose state      | kill                        | kill                                 |
+| Hard resource caps  | kernel-enforced budgets           | cgroups (heuristic, root-visible) | by cap accounting           | none                                 |
+| IPC                 | endpoint + zero-copy transfer     | sockets/shm (cross-domain cost)   | excellent                   | pipes/signals                        |
+| Verification status | none; property-tested             | none                              | complete (kernel code)      | none                                 |
+| Device coverage     | VirtIO + a handful                | everything                        | what you assemble           | good                                 |
+| Built for           | Epsilon agent appliance           | general compute                   | proof-grade generality      | historical                           |
+| Book/course subject | yes                               | no                                | no                          | no                                   |
+
+### 8.2 Hypotheses (falsifiable)
+
+- **H1 (performance):** one-way cached endpoint send ≤ 0.5 µs and
+  call/reply round-trip ≤ 2 µs on the x86_64 reference core (486-era L4
+  achieved 1–2 µs; our hardware is 30× faster [11]), and bulk transfer
+  bandwidth ≥ 80% of memcpy for a 1 MiB transfer-buffer message.
+- **H2 (isolation):** 100% of a standard fault-injection suite passes: kill
+  -9 each server and driver in turn, corrupt each endpoint queue, exhaust
+  each cap budget — no event produces kernel-mode execution outside syscall
+  entry, and file/network service recovery ≤ 1 s with queued calls returned
+  `Disconnected`.
+- **H3 (containment vs. the state of the art):** against an agent workload
+  (N tenants, adversarial harnesses attempting cross-reads and
+  resource-denial), the kernel matches gVisor/Firecracker-class confidentiality
+  _and_ beats both on inter-tenant service cost (shared-store IPC
+  latency, per-tenant memory overhead) [22].
+- **H4 (appliance):** boot-to-registered-node < 2 s cold under QEMU (target:
+  < 5 s on first hardware generation), and a 4-core node's total agent
+overhead (idle kernel + servers) < 2% of RAM.
+- **H5 (overhead vs. Linux):** for a representative EpsilonOS server set
+  (file + net + store + sandbox host), steady-state throughput within 80%
+  of the same workload on Linux/containers, with the § 5 exactness gains
+  demonstrated on the control plane's own metering (the win must survive
+  the tax).
+
+### 8.3 Method
+
+Microbenchmarks (IPC round-trip, bandwidth, syscall latency, context switch,
+dispatch-latency jitter) run in CI on QEMU x86_64 _and_ on the reference
+hardware node, tracked against a naive-Linux baseline and, where they
+publish, against seL4 and NOVA numbers [7, 16, 17]. Scheduler properties
+(conservation, budget exhaustion, time-triggered slot bounds) are verified by
+model-based property tests over an executable spec, in the Hubris style [5].
+Macro benchmarks: the § 8.2 H5 workload, plus an agent-chaos soak (random
+tenant kill/restart, random cap revocation, 48 h). Threats to validity:
+emulated timing until stage 2 (hardware nodes are stage 2+), single vendor
+NIC/NVMe until the driver tree grows, and our own server set rather than
+public suites — all stated rather than smoothed over.
+
+## 9. Roadmap and staging
+
+### 9.1 Process: the book is the funding mechanism
+
+epsilon-kernel is developed openly as the subject of a paid book and course,
+_Build a Kernel from Scratch_: each chapter lands in this repository as a
+tested, tagged increment (`chapter-01`, …, validated by `scripts/test.sh`
+and a CI that boots every tag and checks it fails its tests when broken).
+The teaching kernel is the kernel of this repository; the production kernel
+shares its design and its tests minus teaching constraints (a small,
+ADR-gated crate allowlist; optimizations the reader could not follow).
+The invariant "no production mechanism without a chapter" is the project's
+anti-monolith policy from the inside. Course revenue buys kernel time; the
+reader community is the contributor and early-fleet pool; the benchmarking
+exercises double as § 8's harness. (A related, non-committed thread is the
+Blood-language kernel experiment of EPSILON-831: a fork in the lab, not in
+the design.)
+
+### 9.2 Stages (ordered; not dated; none blocks EpsilonOS on Linux)
+
+| Stage                           | Exit state                                                                                         | Gate                                                                              |
+| ------------------------------- | -------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| **0 — lab (now)**               | boot→long mode, serial, panic exit; chapter spine publishes incrementally                          | addr spaces + threads + IPC exist as chapters                                     |
+| **1 — mechanism kernel (QEMU)** | § 4 complete: caps, retype, endpoints, budgets, root task, wiring table; EpsilonOS glue prototyped | "hello cluster": 3 servers + 2 clients survive each other's crashes, in CI        |
+| **2 — appliance boot**          | Limine on one x86_64 machine; VirtIO+NVMe+NIC; sealed root image; A/B updates; enrollment over NIC | a real PC boots to a registered node with no keyboard                             |
+| **3 — agents on the kernel**    | sandbox host + § 5 policies from the control plane; chaos/escape soak                              | Linux-EpsilonOS and kernel-EpsilonOS pass identical contract tests; H2/H3/H5 pass |
+| **4 — fleet + aarch64**         | owned machines in the fleet; QEMU-virt aarch64; Apple-silicon bring-up begins as community stretch | first production node serves real load with no Linux fallback                     |
+| **5 — proof-ready**             | executable scheduler/cap spec; property tests complete; syscall spec frozen                        | evidence-based decision on verification depth (§ 10, O6)                          |
+
+## 10. Risks and open questions
+
+### 10.1 Risks
+
+- **R1 — the accidental monolith.** The canonical death: a driver or a
+  policy enters the kernel "temporarily" [1]. Mitigation: the § 4.1 laws as
+  merge-blocking rules; every syscall addition requires an ADR.
+- **R2 — slow IPC.** The canonical _other_ death: purity without a fast
+  path [1, 11]. Mitigation: § 8.2 H1 benchmarks gate stage 1's exit; the
+  number is part of the spec, not an afterthought.
+- **R3 — the driver cliff.** We write drivers instead of inheriting
+  Linux's. Mitigation: appliance scope — the fleet has few device types, and
+  VirtIO-first keeps stages 0–1 hardware-free.
+- **R4 — time.** Years-scale project, business needs next quarter.
+  Mitigation: it is explicitly off the critical path (§ 7.3); every stage is
+  independently valuable (the book sells before any kernel ships).
+- **R5 — security claims outrun security code.** An advertised agent
+  containment property invites scrutiny and attack before stage 3's soak
+  tests pass. Mitigation: the README's "do not use in production" stays until
+  gates pass; external review is sought at stage 1.
+- **R6 — out-of-scope attacks read as in-scope.** Side channels and physical
+  attacks are unclaimed (§ 5.1) but likely to be assumed by readers.
+  Mitigation: the threat model is published in the book and this document
+  identically.
+- **R7 — teaching/production drift.** Two kernels, one design doc.
+  Mitigation: shared spec'd tests; production may delay a mechanism, never
+  invent one without a chapter (§ 9.1).
+
+### 10.2 Open questions
+
+- **O1** ABI shape: pure seL4-style cap-in-register vs. a Hubris-style
+  syscall-table hybrid for the POSIX glue — decided with H5 data (§ 8).
+- **O2** DMA and IOMMU ownership: kernel-managed device domains vs. a memory
+  server holding the SMMU/VT-d root [30, 31]; affects revocation semantics
+  for device memory (§ 5.3).
+- **O3** Cap revocation granularity for pages held by third-party CNodes
+  (cost of O(subtree) in practice; measured at stage 1).
+- **O4** Cross-node messaging: are remote service names _in_ the cap model
+  (fleet-as-IPC-fabric) or strictly above the kernel? Leaning "above"; the
+  temptation to say otherwise is exactly R1's shape.
+- **O5** SMP cap model: per-CPU CNodes or one global tree? Dominates the
+  revocation design; undecided until stage 1's concurrency tests.
+- **O6** Verification target: property-tested-and-frozen (Hubris posture)
+  vs. a first proof — the conservation invariant (§ 4.2) is the candidate
+  with the highest value per page of proof; decided on stage 5 evidence.
+- **O7** Time-triggered scheduling in the production ABI as a guarantee or
+  only an optional mechanism (affects what the control plane may promise).
+- **O8** aarch64 boot protocol: Limine's aarch64 path vs. EFI stub vs.
+  Asahi-loaded chain [27, 29].
+
+## Acknowledgments
+
+Design work commissioned and directed by Nate Houk via Pepper Quill
+(EPSILON-828). The ADR record in `docs/decisions/` and the repository's CI
+(`scripts/`) are the primary evidence for § 6 and § 9; Gernot Heiser's,
+Jochen Liedtke's, and Tanenbaum's published measurements are the shoulders.
+
+## References
+
+1. P. Oppenheimer, _The OS Blog_: essays on microkernel design, IPC fast
+   paths, and capability systems. https://osblog.opposops.com/ (accessed
+   Dec 2026).
+2. Xen Project, _PVH boot protocol_.
+   https://xenbits.xen.org/docs/unstable/misc/pvh.html
+3. seL4 Foundation, _The seL4 Capability API documentation_.
+   https://seL4.systems/
+4. S. Dickey and the Redox contributors, _Redox OS: a Rust microkernel
+   operating system_. https://www.redox-os.org/
+5. Oxide Computer Company, _The Hubris Architecture Manual_.
+   https://docs.hubris.dev/
+6. G. Heiser and K. Elphinstone, "seL4: From general purpose to proof,"
+   arXiv:1605.06655, 2016.
+7. G. Klein, K. Elphinstone, G. Heiser, J. Andronick, D. Cock, P. Derrin,
+   H. Falender, K. Engelhardt, R. Kolanski, M. Norrish, T. Sewell,
+   H. Tuch, S. Winwood, "seL4: Formal verification of an OS kernel,"
+   _Proc. 22nd ACM SOSP_, 2009.
+8. K. Elphinstone, G. Heiser, and G. Klein, "Cost-aware design and
+   implementation of an OS kernel," _ACM Transactions on Storage_ 10(4), 2014.
+9. N. Hardy, "KeyKOS — a capability architecture," _Computer_ 18(2), 1985.
+10. J. S. Shapiro and the EROS group, _EROS Explained: Rapid Community
+    Review Draft_, Technical Report CU-CS-890-99, University of Colorado
+    at Boulder, 1999.
+11. J. Liedtke, "Improving IPC by kernel design," _Proc. 14th ACM SOSP_, 1993.
+12. B. W. Lampson, "On the division of trust," _Proc. 4th Workshop on Hot
+    Topics in Operating Systems (HotOS IV)_, USENIX, 1993.
+13. R. Anil, G. Bournet, F. Cartron, W. Courant, et al., "Mirage LibOS: A
+    type-safe, concurrent zero-copy network stack," _Proc. 11th International
+    Conference on Network and Service Management (CNSM)_, 2015.
+14. The Solo5 contributors, _Solo5: a minimal sandbox for unikernel library
+    operating systems_. https://github.com/Solo5/solo5
+15. T. Licata, A. Levy, K. Fan, D. Tarducci, and B. Campbell, "Tock: From
+    theory to operating system practice," _Proc. USENIX ATC_, 2017.
+16. Operating Systems Research Group, TU Dresden, _The NOVA microhypervisor:
+    architecture and publications_.
+    https://os.inf.tu-dresden.de/nova/
+17. H. Härtig, M. Hohmuth, J. Liedtke, S. Schönberg, J. Steinberg, "The
+    performance of µ-kernel-based systems," _ACM Transactions on Computer
+    Systems_ 15(1), 1997.
+18. A. S. Tanenbaum and A. S. Woodhull, _Operating Systems: Design and
+    Implementation_, 3rd ed., Pearson, 2006 (the MINIX 3 system).
+19. A. S. Tanenbaum and J. Bos, "Building a reusable operating system,"
+    _Proc. 20th ACM SOSP_, 2005.
+20. R. N. M. Watson, B. Laurie, and C. Vanderpool, "Capability mode and
+    trust AVs: object-capability style security for BSD," _USENIX ;login:_
+    33(4), 2008 (Capsicum).
+21. R. N. M. Watson, J. Woodruff, J. Davis, P. G. Neumann, S. W. Moore,
+    J. Anderson, B. Chisnall, N. H. Dave, B. McDermott, and M. Roe,
+    "CHERI: A hybrid capability-system architecture for evolving software
+    and hardware," _Proceedings of the IEEE_ 104(10), 2016.
+22. S. Agache, M. DeConinck, A. Gregory, C. Li, B. O'Reilly, H. Tweedie,
+    and S. Decker, "Firecracker: Lightweight virtualization for serverless
+    applications," _Proc. 17th USENIX NSDI_, 2020.
+23. H. Chen et al., "Scheduling anomalies in multi-processor operating
+    systems," _Proc. USENIX ATC_, 2011.
+24. A. Kivity et al., "OSv: Unikernels for fast and efficient networking on
+    multicore systems," _USENIX ;login:_ 39(3), 2014.
+25. P. Cui et al., "Understanding and differentiating the performance of
+    various unikernels," _IEEE Transactions on Parallel and Distributed
+    Systems_ 32(6), 2021.
+26. epsilon-kernel, ADR-0001: "Boot through the PVH entry point, with our
+    own 64-bit switch." `docs/decisions/0001-boot-method.md`.
+27. The Limine contributors, _Limine: a simple, feature-rich,
+    portable bootloader specification_.
+    https://github.com/limine-bootloader/limine
+28. Unified Firmware Forum, _Unified Extensible Firmware Interface (UEFI)
+    Specification_. https://uefi.org/specifications
+29. The Asahi Linux project, _Linux on Apple silicon_.
+    https://asahilinux.org/
+30. Intel Corp., _Intel Virtualization Technology for Directed I/O (VT-d)_
+    architecture specification; AMD, _IOMMU_ architecture specification.
+31. Arm Ltd., _Arm System Memory Management Unit Architecture
+    Specification_.
+
+---
+
+_Pulled from the platform repositories for publication here; the source document is [`kernel-design.md`](https://github.com/epsilon-records/epsilon-kernel/blob/main/docs/design.md)._
