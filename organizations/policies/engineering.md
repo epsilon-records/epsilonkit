@@ -40,7 +40,16 @@ All first-party code, infrastructure-as-code, CI workflows, documentation, promp
 
 ### 3.2 Branches, pull requests and review
 
-- **Accepted — branch/PR discipline:** Work on a feature branch cut from current `origin/main`; open a PR; never push to `main`; delete branches once merged. Merge history is linear; PRs are squash merged, one commit on `main` per pull request, with a message in the format in [versions-and-commits.md](versions-and-commits.md).
+- **Accepted — branch/PR discipline:** Work on a feature branch cut from current `origin/main`; open a PR; never push to `main`; delete branches once merged. Merge history is linear; PRs are squash merged, one commit on `main` per pull request, with a message in the format in [versions-and-commits.md](versions-and-commits.md). The one exception is the official Orca sync into EpsilonKit, which goes through a pull request but stays a merge commit ([forks.md](forks.md)).
+- **Accepted — git workflow (owner instruction of 2026-12-26 to follow current best practice; the rules below are staff wording):**
+  - **Trunk-based, not GitFlow:** `main` is the only permanent branch and is always releasable. There is no `develop` branch. This fits nightly releases from `main`.
+  - **Short-lived branches:** aim to merge within one or two days. Split anything longer.
+  - **Small pull requests:** one logical change, with a target of under 400 changed lines, not counting generated files and lockfiles. This is a target, not a merge block.
+  - **Unfinished work:** merge it switched off behind a feature flag instead of keeping a long branch. Each flag has an owner and a removal date.
+  - **Keeping up to date:** rebase your own branch on `origin/main` before asking for review. After a rebase, push with `--force-with-lease`, never plain `--force`. Never rebase a branch someone else is using, and never rebase the official Orca sync branch.
+  - **Urgent fixes:** branch from `main`, make the smallest fix, and merge back to `main` through a pull request under the urgent case in 3.3.
+  - **Release branches, only as an exception:** use `release/x.y` when a shipped version must be supported separately, such as an app-store build or firmware. Land each fix on `main` first, then cherry-pick it.
+  - **Tags:** tag every release `vX.Y.Z` on the exact commit that shipped. [versions-and-commits.md](versions-and-commits.md) reads the last release tag for each app to work out the next version.
 - **Accepted — Storybook for UI changes:** A pull request that adds, changes or removes a component, state, prop or visual variant updates Storybook in the same pull request, and Storybook builds without errors on the final commit. The full rule is in [engineering-practice.md](engineering-practice.md).
 - **Accepted — review:** PRs receive automated review. A fresh review agent also reviews risky changes (auth/credentials, billing/payments, migrations, schema/access rules, CI workflows, deploy/host config, env vars); findings are blocking or minor and signed. Review comments are re-read before merging; unanswered findings block merge except non-security follow-ups.
 - **Accepted — don't wait on CI during work:** Workers open the PR, run local fast checks and comment on the issue, then move on; CI and review are handled in the next scheduled run. Use one commit per fix round to limit repeated reviews.
@@ -50,9 +59,9 @@ All first-party code, infrastructure-as-code, CI workflows, documentation, promp
 
 ### 3.3 Nightly releases, CI and cost frugality
 
-- **Accepted — nightly releases replace the Tuesday hold:** The owner lifted the weekly Tuesday release hold on 26 December 2026. Every product merges, releases and deploys once a night at midnight Europe/Amsterdam, with required checks and a rollback available (EPSILON-736). The earlier rules are withdrawn: the Tuesday 16:00 release, the Friday 16:00 release before it, and the rule that only a list the owner approved that Tuesday goes out.
+- **Accepted — nightly releases replace the Tuesday hold:** The owner lifted the weekly Tuesday release hold on 26 December 2026. Every product merges, releases and deploys once a night at midnight Europe/Amsterdam, with required checks and a rollback available (EPSILON-1060). The ticket for release automation, EPSILON-736, still describes the weekly Friday 16:00 release in its text and is out of date on that point. The earlier rules are withdrawn: the Tuesday 16:00 release, the Friday 16:00 release before it, and the rule that only a list the owner approved that Tuesday goes out.
 - **Decided, not automated yet:** The nightly run is being automated under EPSILON-736. Until a repository's nightly job exists and has run cleanly once, release engineering carries out the same steps by hand for that repository, following 5.3.
-- **Accepted — what may go out:** A pull request is eligible when it is not a draft, its required checks are green on the exact head commit, its required reviews are done and no blocking finding is unanswered. Eligible pull requests are squash merged in dependency order. Nothing else is merged to make the night's release. Contract changes wait for their consumers' replies.
+- **Accepted — what may go out:** A pull request is eligible when it is not a draft, its required checks are green on the exact head commit, its required reviews are done and no blocking finding is unanswered. Eligible pull requests are squash merged in dependency order. Nothing else is merged to make the night's release. Contract changes wait for their consumers' replies. The nightly release removes the Tuesday list, not other approvals: a pull request that needs the owner's approval under the decision table in [org-and-roles.md](org-and-roles.md) is eligible only once it has that approval. The official Orca sync keeps the wait set in [forks.md](forks.md) until the fork sync day in section 9 is decided.
 - **Accepted — one production deploy a day:** Each site and service is deployed to production at most once a day, by the nightly release. Test on previews in between. An outage or security fix may go out at once, as in [decisions.md](decisions.md) under urgent cases: make it safe first, then tell the people you skipped.
 - **Accepted — release notes and versions:** Each release bumps the version from the commits since the last release ([versions-and-commits.md](versions-and-commits.md)) and lists every change with links to the pull requests. Security fixes are listed without details an attacker could use. If an app has not changed, nothing is released for it.
 - **Accepted — deploy verification:** After deploy, verify deploy state, startup logs, error monitoring and a real request. "CI is green" is not evidence; verify in the running system.
@@ -111,7 +120,7 @@ All first-party code, infrastructure-as-code, CI workflows, documentation, promp
 - **Accepted — Linear is the source of truth for work:** Every piece of work has a Linear ticket, and its state, owner and evidence live there. Chat, mail and board messages point to the ticket and do not replace it. The rules for closing a ticket with proof and for adding ideas to an existing ticket are in [engineering-practice.md](engineering-practice.md).
 - **Accepted — three sources, three subjects:** Linear says what work exists and where it stands. Decision records say what was decided (3.1). The code on `main` and the running system say what the product does. When two of them disagree, fix the one that is out of date in the same change.
 - **Current — pull requests:** Branches and pull requests are made with plain `git` and the `gh` command, one pull request per concern.
-- **Target — Graphite for stacked pull requests:** Work that needs several dependent changes is split into a stack of small pull requests, managed with Graphite, and each one is reviewed and squash merged in order. Graphite is not set up in any repository yet. **PROPOSED:** approve the Graphite account and its cost, the repositories it is switched on for, and how it works with required checks, before anyone depends on it.
+- **Accepted — git is the default, not Graphite (owner decision, 2026-12-26):** Use plain `git` and the `gh` command everywhere, with small, independent pull requests. For an occasional stack, use `git rebase --update-refs` (git 2.38 or later) to move the stacked branches together. Do not use Graphite's `gt` by default: most work does not need stacks, restacking can re-run checks on every pull request above a change, it adds a vendor and possible cost, and mixing `gt` with plain git can lose track of a stack. Consider a trial only if agents are regularly stuck waiting for one pull request to merge before starting the next: one repository, one agent owning each stack.
 
 ### 3.10 Infrastructure as code and monitoring pauses
 
@@ -156,9 +165,9 @@ All first-party code, infrastructure-as-code, CI workflows, documentation, promp
 
 Runs once a night at midnight Europe/Amsterdam, by the nightly job where it exists and by release engineering where it does not yet.
 
-1. List the eligible pull requests for each product with `gh pr view`: not a draft, required checks green on the exact head commit, required reviews done, no unanswered blocking finding. Leave the others for the next night and say why on the pull request.
+1. List the open pull requests for each product with `gh pr list`, then check each candidate with `gh pr view` and `gh pr checks`: not a draft, required checks green on the exact head commit, required reviews done, no unanswered blocking finding. Leave the others for the next night and say why on the pull request.
 2. Work out the dependency order. Contract changes wait for their consumers. Check migrations and the rollback for each risky change.
-3. Squash merge in that order. Bump versions and write the release notes from the commits.
+3. Squash merge in that order; the official Orca sync stays a merge commit. Bump versions and write the release notes from the commits.
 4. Deploy, then verify each product: deploy state, startup logs, error monitoring and a real request.
 5. If verification fails, roll back to the previous release, confirm it is healthy, and follow the incident path. Do not push a second fix forward that night unless it is an outage fix.
 6. Record on the tickets what was released, what was held back, and the evidence.
@@ -201,7 +210,9 @@ Runs once a night at midnight Europe/Amsterdam, by the nightly job where it exis
 - **PROPOSED:** Approve how release authority is documented. Approve release checklist/hotfix rules and release automation scope.
 - **OPEN — where the Rust monorepo lives:** a new private repository, the existing private `epsilon` repository, or inside `epsilonkit`. `epsilonkit` is public and a fork, and billing must not live in a public repository. No refactor pull request starts before this is decided (EPSILON-1057).
 - **OPEN — fork sync day:** [forks.md](forks.md) runs the weekly upstream sync on Wednesday, "the day after the weekly release". With nightly releases that reason no longer holds. Confirm the day and how long a sync waits on `main` before it ships.
-- **PROPOSED:** Approve Graphite (3.9), the longest monitoring pause without the owner (3.10), and the order in which providers move to infrastructure as code.
+- **OPEN — websites that publish on every merge:** A website that publishes from `main` deploys on each merge, so several merges in one night would break the one production deploy a day rule (3.3). Decide how the night's changes reach such a site as one deploy.
+- **OPEN — merge authority in the AI usage policy:** [ai-usage.md](ai-usage.md) still says the owner approves a daily merge list and the Oracle carries out the merges. Reconcile it with the nightly release.
+- **PROPOSED:** Approve the longest monitoring pause without the owner (3.10), and the order in which providers move to infrastructure as code.
 - **PROPOSED:** Approve secret-management standard, rotation schedule/ownership, break-glass vault and secret-name visibility scope.
 - **PROPOSED:** Approve CI standards/frugality budgets, flaky-test quarantine rules, test expectations and security scan coverage/tooling.
 - **PROPOSED:** Confirm postmortem home and follow-up SLA; approve security audit finding SLAs and fix-session approach.
