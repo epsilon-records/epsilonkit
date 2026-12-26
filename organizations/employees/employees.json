@@ -20,7 +20,7 @@
         "c84e3f03-947e-47e5-9268-b8393f88a19e",
         "ab57e5fe-82ac-4279-975f-4b9de141ae9d"
       ],
-      "reportsTo": "Nate Houk (Founder)"
+      "reportsTo": "Octavia Sterling (President of Epsilon)"
     },
     {
       "id": "audiokit",
@@ -276,7 +276,7 @@
         "1c135363-403f-4b5a-89e5-fe54fab6a2b2",
         "45a32e3f-5f7b-46fa-a7f6-92ad5fe20839"
       ],
-      "reportsTo": "Octavia Sterling (CEO)",
+      "reportsTo": "Octavia Sterling (President of Epsilon)",
       "owns": [
         {
           "product": "label-kit"
@@ -328,7 +328,7 @@
       "orcaName": "Calliope Mercer",
       "legacyBot": "marketing",
       "orcaSessionIds": ["14fe5837-515c-421c-9c13-f9a995d7eb59"],
-      "reportsTo": "Octavia Sterling (CEO)"
+      "reportsTo": "Octavia Sterling (President of Epsilon)"
     },
     {
       "id": "natehouk",
@@ -362,7 +362,7 @@
       "orcaName": "Ante Offsuit",
       "legacyBot": "offsuit",
       "orcaSessionIds": ["1d1220d3-f54b-434a-8abe-6213fad55450"],
-      "reportsTo": "Octavia Sterling (CEO)",
+      "reportsTo": "Octavia Sterling (President of Epsilon)",
       "owns": [
         {
           "product": "offsuit"
@@ -516,7 +516,7 @@
         "8a91ba20-96ef-421e-80e4-474801ef085e",
         "4f94ced2-861e-4d35-96dd-3580bb233504"
       ],
-      "reportsTo": "Octavia Sterling (CEO)"
+      "reportsTo": "Octavia Sterling (President of Epsilon)"
     },
     {
       "id": "consciousness",
@@ -721,11 +721,11 @@
       "orcaName": "Octavia Sterling",
       "legacyBot": "ceo",
       "orcaSessionIds": ["5fbf1297-0c04-4022-a68f-24ea490a9413"],
-      "role": "CEO",
+      "role": "President of Epsilon",
       "model": "fable 5.2",
       "status": "active",
       "startedAt": "2026-12-23",
-      "reportsTo": "Pepper Quill (Chief of Staff)"
+      "reportsTo": "Nate Houk (Founder)"
     },
     {
       "id": "cfo",

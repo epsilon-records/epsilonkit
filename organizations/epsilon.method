@@ -1,0 +1,192 @@
+{
+  "version": "0.1",
+  "org": "epsilon",
+  "roles": {
+    "audiokit": {
+      "name": "Cadenza Kitwood",
+      "title": "Principal Engineer, AudioKit",
+      "reportsTo": "labelkit"
+    },
+    "backlog-cleanup": {
+      "name": "Winnow Ledger",
+      "title": "Backlog Manager",
+      "reportsTo": "personal-assistant"
+    },
+    "ceo": {
+      "name": "Octavia Sterling",
+      "title": "President of Epsilon",
+      "reportsTo": "owner"
+    },
+    "cfo": {
+      "name": "Florin Castellan",
+      "title": "CFO",
+      "reportsTo": "personal-assistant"
+    },
+    "consciousness": {
+      "name": "Noema Calloway",
+      "title": "Consciousness Researcher",
+      "reportsTo": "cto"
+    },
+    "corwin-swift": {
+      "name": "Corwin Swift",
+      "title": "Site Reliability & Speed Engineer",
+      "reportsTo": "epsilonkit"
+    },
+    "cto": {
+      "name": "Tycho Brandt",
+      "title": "CTO & COO",
+      "reportsTo": "personal-assistant"
+    },
+    "epsilon-audio": {
+      "name": "Sonora Hartmann",
+      "title": "Principal Audio Engineer",
+      "reportsTo": "labelkit"
+    },
+    "epsilon-billing": {
+      "name": "Ledger Whitfield",
+      "title": "Principal Billing Engineer",
+      "reportsTo": "epsilonkit"
+    },
+    "epsilon-chess": {
+      "name": "Elo Epsilon",
+      "title": "Distinguished Engineer",
+      "reportsTo": "offsuit"
+    },
+    "epsilon-eurorack": {
+      "name": "Emrys Hartley",
+      "title": "Principal Hardware Engineer",
+      "reportsTo": "labelkit"
+    },
+    "epsilon-records": {
+      "name": "Rives Houk",
+      "title": "Principal Web Engineer, Epsilon Records",
+      "reportsTo": "marketing"
+    },
+    "epsilonkit": {
+      "name": "Caspian Epsilon",
+      "title": "Vice President of Engineering",
+      "reportsTo": "cto"
+    },
+    "infrastructure": {
+      "name": "Rune Voss",
+      "title": "Principal Infrastructure Engineer",
+      "reportsTo": "epsilonkit"
+    },
+    "jumpthru": {
+      "name": "Vesper Jumpthru",
+      "title": "Product & Engineering Lead, JumpThru",
+      "reportsTo": "offsuit"
+    },
+    "knowledge": {
+      "name": "Kira Halden",
+      "title": "Knowledge Architect",
+      "reportsTo": "epsilonkit"
+    },
+    "labelkit": {
+      "name": "Fenwick Vance",
+      "title": "General Manager, Music",
+      "reportsTo": "ceo"
+    },
+    "linnea-okafor": {
+      "name": "Linnea Okafor",
+      "title": "Accessibility & Internationalisation Engineer",
+      "reportsTo": "epsilonkit"
+    },
+    "lucid-dreaming": {
+      "name": "Oneira Vale",
+      "title": "Lucid Dreaming Coach",
+      "reportsTo": "personal-assistant"
+    },
+    "markai": {
+      "name": "Markai Vale",
+      "title": "Principal AI Engineer",
+      "reportsTo": "epsilonkit"
+    },
+    "marketing": {
+      "name": "Calliope Mercer",
+      "title": "Head of Marketing",
+      "reportsTo": "ceo"
+    },
+    "moltbook": {
+      "name": "Verity Hale",
+      "title": "Head of Communications",
+      "reportsTo": "ceo"
+    },
+    "natehouk": {
+      "name": "Webster Page",
+      "title": "Principal Web Engineer, natehouk.net",
+      "reportsTo": "personal-assistant"
+    },
+    "offsuit": {
+      "name": "Ante Offsuit",
+      "title": "Head of Games & Consumer",
+      "reportsTo": "ceo"
+    },
+    "owner": {
+      "name": "Nate Houk",
+      "title": "Founder",
+      "escalation": "important-only"
+    },
+    "p-equals-np": {
+      "name": "Leonid Karp",
+      "title": "Research Scientist",
+      "reportsTo": "cto"
+    },
+    "p-np-oracle": {
+      "name": "P=NP Oracle",
+      "title": "Chairman of the board",
+      "reportsTo": "owner"
+    },
+    "personal-assistant": {
+      "name": "Pepper Quill",
+      "title": "Chief of Staff",
+      "reportsTo": "ceo"
+    },
+    "pokerkit": {
+      "name": "Ace Fullhouse",
+      "title": "Principal Engineer, PokerKit",
+      "reportsTo": "offsuit"
+    },
+    "qa-release": {
+      "name": "Tamsin Gatewood",
+      "title": "QA & Release Engineer",
+      "reportsTo": "cto"
+    },
+    "raykit": {
+      "name": "Rayner Kit",
+      "title": "Principal Graphics Engineer",
+      "reportsTo": "epsilonkit"
+    },
+    "samjna-studios": {
+      "name": "Thessaly Marlowe",
+      "title": "Screenplay Agent",
+      "reportsTo": "personal-assistant"
+    },
+    "security": {
+      "name": "Marlowe Aldridge",
+      "title": "Application Security Engineer",
+      "reportsTo": "cto"
+    },
+    "seo-geo": {
+      "name": "Beacon Canon",
+      "title": "Head of SEO",
+      "reportsTo": "marketing"
+    },
+    "tunemash": {
+      "name": "Cassius Meridian",
+      "title": "Product & Engineering Lead, TuneMash",
+      "reportsTo": "labelkit"
+    },
+    "tunistic-capital": {
+      "name": "Cassian Marlowe",
+      "title": "Engineer, Tunistic Capital",
+      "reportsTo": "cto"
+    }
+  },
+  "interfaces": {
+    "ceo-by-epsilon": {
+      "name": "CEO by Epsilon",
+      "routesTo": "ceo"
+    }
+  }
+}

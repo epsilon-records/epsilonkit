@@ -1,0 +1,10 @@
+{
+  "org": "epsilon",
+  "owner": {
+    "id": "owner",
+    "name": "Nate Houk",
+    "title": "Founder",
+    "escalation": "important-only",
+    "legacyReportsTo": ["Nate Houk (Founder)"]
+  }
+}

@@ -27,6 +27,8 @@ jobs:
       - run: node --test organizations/employees/failed-state.test.mjs
       - run: node --test organizations/policies/manifest.test.mjs
       - run: node --test organizations/brand/build.test.mjs
+      - run: node organizations/method/cli.mjs validate organizations/epsilon.method
+      - run: node --test organizations/method/method.test.mjs
 
   sync:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
