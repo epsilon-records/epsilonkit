@@ -45,7 +45,7 @@ All first-party code, infrastructure-as-code, CI workflows, documentation, promp
   - **Trunk-based, not GitFlow:** `main` is the only permanent branch and is always releasable. There is no `develop` branch. This fits nightly releases from `main`.
   - **Short-lived branches:** aim to merge within one or two days. Split anything longer.
   - **Small pull requests:** one logical change, with a target of under 400 changed lines, not counting generated files and lockfiles. This is a target, not a merge block.
-  - **Unfinished work:** merge it switched off behind a feature flag instead of keeping a long branch. Each flag has an owner and a removal date.
+  - **Unfinished work:** merge it switched off behind a feature flag instead of keeping a long branch. Flags use PostHog Cloud EU, called from our servers only, evaluated locally from cached definitions and kept within the free tier (decision 0052 in the private knowledge repository). Each flag has an owner, a removal date and a safe default for when PostHog is unavailable.
   - **Keeping up to date:** rebase your own branch on `origin/main` before asking for review. After a rebase, push with `--force-with-lease`, never plain `--force`. Never rebase a branch someone else is using, and never rebase the official Orca sync branch.
   - **Urgent fixes:** branch from `main`, make the smallest fix, and merge back to `main` through a pull request under the urgent case in 3.3.
   - **Release branches, only as an exception:** use `release/x.y` when a shipped version must be supported separately, such as an app-store build or firmware. Land each fix on `main` first, then cherry-pick it.
@@ -64,6 +64,12 @@ All first-party code, infrastructure-as-code, CI workflows, documentation, promp
 - **Accepted — what may go out:** A pull request is eligible when it is not a draft, its required checks are green on the exact head commit, its required reviews are done and no blocking finding is unanswered. Eligible pull requests are squash merged in dependency order. Nothing else is merged to make the night's release. Contract changes wait for their consumers' replies. The nightly release removes the Tuesday list, not other approvals: a pull request that needs the owner's approval under the decision table in [org-and-roles.md](org-and-roles.md) is eligible only once it has that approval. The official Orca sync keeps the wait set in [forks.md](forks.md) until the fork sync day in section 9 is decided.
 - **Accepted — one production deploy a day:** Each site and service is deployed to production at most once a day, by the nightly release. Test on previews in between. An outage or security fix may go out at once, as in [decisions.md](decisions.md) under urgent cases: make it safe first, then tell the people you skipped.
 - **Accepted — release notes and versions:** Each release bumps the version from the commits since the last release ([versions-and-commits.md](versions-and-commits.md)) and lists every change with links to the pull requests. Security fixes are listed without details an attacker could use. If an app has not changed, nothing is released for it.
+- **Accepted — changelog and release notes (owner instruction of 2026-12-26; the rules below are staff wording):**
+  - **Changelog:** every app keeps a `CHANGELOG.md`, newest release first, with the version, the date and the changes grouped as Added, Changed, Fixed, Security and Breaking, each linked to its pull request.
+  - **Who writes it:** the nightly release drafts the entry from the commits since the app's last release tag. Authors do not edit the changelog in feature pull requests, which avoids merge conflicts. The entry reaches `main` through the release's own pull request, because nothing is pushed to `main` directly.
+  - **Release notes:** the short, plain-language version for users: what changed, why it matters and anything they must do. They are published on the GitHub release and on the product's website. A release with no user-facing change gets no website note.
+  - **Finished means in agreement:** a release is not finished until its tag, changelog and release notes agree and the notes are live.
+  - **Security fixes:** no detail an attacker could use, in the changelog or in the notes.
 - **Accepted — deploy verification:** After deploy, verify deploy state, startup logs, error monitoring and a real request. "CI is green" is not evidence; verify in the running system.
 - **Accepted — rollback:** The previous release stays deployable. When verification fails, roll back first and investigate afterwards. A rollback is recorded on the ticket with what was rolled back, when, and how it was confirmed.
 - **PROPOSED:** document release authority in a decision record, including who may merge and deploy when release engineering is unavailable.
@@ -167,8 +173,8 @@ Runs once a night at midnight Europe/Amsterdam, by the nightly job where it exis
 
 1. List the open pull requests for each product with `gh pr list`, then check each candidate with `gh pr view` and `gh pr checks`: not a draft, required checks green on the exact head commit, required reviews done, no unanswered blocking finding. Leave the others for the next night and say why on the pull request.
 2. Work out the dependency order. Contract changes wait for their consumers. Check migrations and the rollback for each risky change.
-3. Squash merge in that order; the official Orca sync stays a merge commit. Bump versions and write the release notes from the commits.
-4. Deploy, then verify each product: deploy state, startup logs, error monitoring and a real request.
+3. Squash merge in that order; the official Orca sync stays a merge commit. Bump versions, draft each app's `CHANGELOG.md` entry from the commits since its last release tag, write the release notes and tag the release.
+4. Deploy, then verify each product: deploy state, startup logs, error monitoring and a real request. Publish the release notes on the GitHub release and the product's website, and check that the tag, changelog and notes agree.
 5. If verification fails, roll back to the previous release, confirm it is healthy, and follow the incident path. Do not push a second fix forward that night unless it is an outage fix.
 6. Record on the tickets what was released, what was held back, and the evidence.
 
