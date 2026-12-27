@@ -8,6 +8,7 @@ on:
     paths:
       - 'docs/site/**'
       - 'docs/openapi/**'
+      - 'config/patches/**'
       - '.github/workflows/docs-preview.yml'
   workflow_dispatch:
 
@@ -30,8 +31,10 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          # config/patches: the docs lockfile applies patches kept at the repository root.
           sparse-checkout: |
             docs
+            config/patches
           persist-credentials: false
 
       - uses: actions/setup-node@v6
