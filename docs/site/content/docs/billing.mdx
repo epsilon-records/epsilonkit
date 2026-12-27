@@ -1,29 +1,27 @@
 ---
-title: Billing & Credits
-description: How Epsilon billing works - prepaid credits, the monthly free allowance, credit packs, receipts, and where to see your balance.
+title: Billing & Usage
+description: How Epsilon billing works - usage rates, the monthly free allowance, what a job costs, receipts, and where billing is heading.
 ---
 
 import { Callout } from '@/components/docs/prose'
 
-Epsilon products that charge for usage share one billing service, `billing.epsilonkit.id`. It keeps your account, API keys, credit balance and receipts. Payments are handled by Stripe; the billing service never sees or stores your card number.
+Epsilon products that charge for usage share one billing service, `billing.epsilonkit.id`. It keeps your account, API keys, usage and receipts. Payments are handled by Stripe; the billing service never sees or stores your card number.
 
-## Credits
+## How usage is charged
 
-Usage is priced in prepaid credits. One credit is $0.01, and credits are always whole numbers.
+You pay for what you use, at a published rate per operation. Rates are on the [AudioKit pricing page](https://audiokit.ai/pricing/).
 
-- **Free allowance.** Every account gets 100 credits each calendar month (UTC). Unspent free credits lapse at the end of the month.
-- **Credit packs.** One-time purchases, no subscription. Credits from a pack don't expire. Packs are non-refundable.
-- **Spending order.** Your monthly free credits are spent first, then pack credits (oldest first), then any credits granted to you.
+- **Free allowance.** Every account gets $1.00 of usage each calendar month (UTC). Unused free allowance lapses at the end of the month.
+- **No subscription.** There are no setup fees or long-term contracts.
+- **Never below zero.** A job your balance can't cover fails and isn't charged.
 
-Your balance never goes below zero. A job that your balance can't cover fails with `insufficient_credits` and isn't charged.
-
-<Callout title="Credit packs are not on sale yet">
-  AudioKit is in beta, and nothing can be bought during the beta. Current rates and pack prices are on the [AudioKit pricing page](https://audiokit.ai/pricing/).
+<Callout title="Paid usage is not open yet">
+  AudioKit is in beta, and nothing can be bought during the beta. Billing is moving to metered usage with a spending cap you set yourself; this page will be updated when that opens.
 </Callout>
 
 ## What a job costs
 
-Each operation has its own rate, listed on the [AudioKit pricing page](https://audiokit.ai/pricing/). For jobs priced per audio minute:
+For jobs priced per audio minute:
 
 1. The job is accepted when your balance covers the operation's minimum.
 2. Once the audio has been measured, the job is checked against its full cost before the expensive step runs.
@@ -31,9 +29,9 @@ Each operation has its own rate, listed on the [AudioKit pricing page](https://a
 
 ## Receipts and invoices
 
-When credit packs open, each purchase goes through Stripe Checkout and you get a receipt by email. Your invoices are in the Stripe customer portal, opened from the billing settings of the product you bought in.
+Purchases go through Stripe Checkout and you get a receipt by email. Your invoices are in the Stripe customer portal, opened from the billing settings of the product you bought in.
 
 ## Related
 
-- [AudioKit pricing](https://audiokit.ai/pricing/) - rates per operation and pack prices
+- [AudioKit pricing](https://audiokit.ai/pricing/) - rates per operation
 - [AudioKit API docs](https://audiokit.ai/docs/) - getting started with the API
