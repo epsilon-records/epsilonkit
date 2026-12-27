@@ -88,11 +88,11 @@ jobs:
         if: steps.netlify_build.outcome == 'success'
         with:
           name: docs-netlify-build
+          # Why: the whole folder, since the runtime keeps routing and blobs under .netlify/v1
+          # and a draft deploy without them serves 404s. Plugins are reinstalled, not shipped.
           path: |
-            docs/site/.netlify/static
-            docs/site/.netlify/functions-internal
-            docs/site/.netlify/edge-functions
-            docs/site/.netlify/functions
+            docs/site/.netlify
+            !docs/site/.netlify/plugins
           include-hidden-files: true
           if-no-files-found: warn
           retention-days: 3
