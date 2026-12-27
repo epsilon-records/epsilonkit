@@ -38,7 +38,7 @@ it('applies current timeouts to the saved VM commands after project removal', as
   })
   store.removeProjectForHost(repo)
   await writeFile(
-    join(dir, 'orca.yaml'),
+    join(dir, 'epsilon.yaml'),
     `environmentRecipes:
   - id: dev
     name: Dev

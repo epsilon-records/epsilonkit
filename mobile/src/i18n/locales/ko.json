@@ -2106,7 +2106,7 @@
       "clearSearch": "검색 지우기"
     },
     "setupHookTrustDrawer": {
-      "description": "워크스페이스가 시작되기 전에 이 저장소의 orca.yaml이 실행됩니다. 이 저장소를 신뢰하는 경우에만 실행하세요.",
+      "description": "워크스페이스가 시작되기 전에 이 저장소의 epsilon.yaml이 실행됩니다. 이 저장소를 신뢰하는 경우에만 실행하세요.",
       "dontRun": "실행 안 함",
       "newScriptLabel": "새 설정 스크립트",
       "runHooks": "훅 실행",
@@ -2115,17 +2115,17 @@
       "scriptLabel": "설정 스크립트",
       "runArchiveTitle": "{{repoName}}의 아카이브 스크립트를 실행하시겠습니까?",
       "archiveScriptChangedTitle": "{{repoName}}의 아카이브 스크립트가 변경됨",
-      "archiveDescription": "워크스페이스가 삭제되기 전에 이 저장소의 orca.yaml이 실행됩니다. 이 저장소를 신뢰하는 경우에만 실행하세요.",
+      "archiveDescription": "워크스페이스가 삭제되기 전에 이 저장소의 epsilon.yaml이 실행됩니다. 이 저장소를 신뢰하는 경우에만 실행하세요.",
       "archiveScriptLabel": "아카이브 스크립트",
       "newArchiveScriptLabel": "새 아카이브 스크립트",
       "runOnce": "한 번만 실행",
       "alwaysTrust": "항상 신뢰",
-      "alwaysTrustScope": "항상 신뢰를 선택하면 앞으로 {{repoName}}의 orca.yaml이 바뀌어도 묻지 않고 실행합니다.",
+      "alwaysTrustScope": "항상 신뢰를 선택하면 앞으로 {{repoName}}의 epsilon.yaml이 바뀌어도 묻지 않고 실행합니다.",
       "branchDiffersTitle": "이 워크스페이스의 브랜치에 다른 설정 명령이 있습니다",
-      "branchDiffersDescription": "워크스페이스는 만들어졌지만 설정이 실행되지 않았습니다. 브랜치의 orca.yaml이 승인한 내용과 다릅니다. 이 저장소를 신뢰하는 경우에만 이 워크스페이스에서 실행하세요.",
+      "branchDiffersDescription": "워크스페이스는 만들어졌지만 설정이 실행되지 않았습니다. 브랜치의 epsilon.yaml이 승인한 내용과 다릅니다. 이 저장소를 신뢰하는 경우에만 이 워크스페이스에서 실행하세요.",
       "branchSetupLabel": "브랜치의 설정 스크립트",
-      "archiveSharedFolderDescription": "이 프로젝트의 모든 워크스페이스는 {{folder}} 폴더를 공유합니다. 이 프로젝트의 orca.yaml 아카이브 스크립트는 워크스페이스가 삭제되기 전에 그 폴더에서 실행됩니다. 이 프로젝트를 신뢰하는 경우에만 실행하세요.",
-      "archiveSharedFolderUnnamedDescription": "이 프로젝트의 모든 워크스페이스는 하나의 폴더를 공유합니다. 이 프로젝트의 orca.yaml 아카이브 스크립트는 워크스페이스가 삭제되기 전에 그 폴더에서 실행됩니다. 이 프로젝트를 신뢰하는 경우에만 실행하세요."
+      "archiveSharedFolderDescription": "이 프로젝트의 모든 워크스페이스는 {{folder}} 폴더를 공유합니다. 이 프로젝트의 epsilon.yaml 아카이브 스크립트는 워크스페이스가 삭제되기 전에 그 폴더에서 실행됩니다. 이 프로젝트를 신뢰하는 경우에만 실행하세요.",
+      "archiveSharedFolderUnnamedDescription": "이 프로젝트의 모든 워크스페이스는 하나의 폴더를 공유합니다. 이 프로젝트의 epsilon.yaml 아카이브 스크립트는 워크스페이스가 삭제되기 전에 그 폴더에서 실행됩니다. 이 프로젝트를 신뢰하는 경우에만 실행하세요."
     },
     "smartWorkspaceAdvancedFields": {
       "branchName": "브랜치 이름",
@@ -3500,7 +3500,7 @@
     },
     "createdSetupReview": {
       "hostUnsupported": "승인했습니다. 기존 워크스페이스의 설정을 실행하려면 워크스페이스 호스트의 Orca를 업데이트하세요.",
-      "changedAgain": "설정이 실행되지 않았습니다. 검토한 이후 이 워크스페이스의 orca.yaml이 다시 변경되었습니다.",
+      "changedAgain": "설정이 실행되지 않았습니다. 검토한 이후 이 워크스페이스의 epsilon.yaml이 다시 변경되었습니다.",
       "runFailed": "설정을 시작할 수 없습니다."
     },
     "groupProjects_one": "그룹 · 프로젝트 {{count}}개",
@@ -6412,7 +6412,7 @@
       "setupSubtitle": "{{name}}의 워크스페이스를 만들려면 먼저 설정 스크립트 실행 여부를 선택해야 합니다.",
       "setupTitle": "설정 스크립트를 실행하시겠습니까?",
       "skipSetupAndCreate": "설정 없이 만들기",
-      "loadApprovalsFailed": "현재 orca.yaml 승인 상태를 불러오지 못했습니다.",
+      "loadApprovalsFailed": "현재 epsilon.yaml 승인 상태를 불러오지 못했습니다.",
       "trustFailed": "설정 스크립트 신뢰 설정에 실패했습니다."
     },
     "worktreeCreateRetry": {

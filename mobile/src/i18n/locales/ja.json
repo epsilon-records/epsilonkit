@@ -2111,20 +2111,20 @@
       "clearSearch": "検索をクリア"
     },
     "setupHookTrustDrawer": {
-      "description": "このリポジトリの orca.yaml は、ワークスペースの起動前に実行されます。このリポジトリを信頼できる場合にのみ実行してください。",
+      "description": "このリポジトリの epsilon.yaml は、ワークスペースの起動前に実行されます。このリポジトリを信頼できる場合にのみ実行してください。",
       "dontRun": "実行しない",
       "runArchiveTitle": "{{repoName}} のアーカイブスクリプトを実行しますか？",
       "archiveScriptChangedTitle": "{{repoName}} のアーカイブスクリプトが変更されました",
-      "archiveDescription": "このリポジトリの orca.yaml は、ワークスペースの削除前に実行されます。このリポジトリを信頼できる場合にのみ実行してください。",
-      "archiveSharedFolderDescription": "このプロジェクトのすべてのワークスペースはフォルダー {{folder}} を共有しています。このプロジェクトの orca.yaml のアーカイブスクリプトは、ワークスペースの削除前にそこで実行されます。このプロジェクトを信頼できる場合にのみ実行してください。",
-      "archiveSharedFolderUnnamedDescription": "このプロジェクトのすべてのワークスペースは 1 つのフォルダーを共有しています。このプロジェクトの orca.yaml のアーカイブスクリプトは、ワークスペースの削除前にそこで実行されます。このプロジェクトを信頼できる場合にのみ実行してください。",
+      "archiveDescription": "このリポジトリの epsilon.yaml は、ワークスペースの削除前に実行されます。このリポジトリを信頼できる場合にのみ実行してください。",
+      "archiveSharedFolderDescription": "このプロジェクトのすべてのワークスペースはフォルダー {{folder}} を共有しています。このプロジェクトの epsilon.yaml のアーカイブスクリプトは、ワークスペースの削除前にそこで実行されます。このプロジェクトを信頼できる場合にのみ実行してください。",
+      "archiveSharedFolderUnnamedDescription": "このプロジェクトのすべてのワークスペースは 1 つのフォルダーを共有しています。このプロジェクトの epsilon.yaml のアーカイブスクリプトは、ワークスペースの削除前にそこで実行されます。このプロジェクトを信頼できる場合にのみ実行してください。",
       "archiveScriptLabel": "アーカイブスクリプト",
       "newArchiveScriptLabel": "新規アーカイブスクリプト",
       "runOnce": "今回だけ実行",
       "alwaysTrust": "常に信頼",
-      "alwaysTrustScope": "「常に信頼」を選ぶと、今後 {{repoName}} の orca.yaml が変更されても確認なしで実行します。",
+      "alwaysTrustScope": "「常に信頼」を選ぶと、今後 {{repoName}} の epsilon.yaml が変更されても確認なしで実行します。",
       "branchDiffersTitle": "このワークスペースのブランチには異なるセットアップコマンドがあります",
-      "branchDiffersDescription": "ワークスペースは作成されましたが、セットアップは実行されませんでした。ブランチの orca.yaml が承認した内容と異なります。このリポジトリを信頼できる場合にのみ、このワークスペースで実行してください。",
+      "branchDiffersDescription": "ワークスペースは作成されましたが、セットアップは実行されませんでした。ブランチの epsilon.yaml が承認した内容と異なります。このリポジトリを信頼できる場合にのみ、このワークスペースで実行してください。",
       "branchSetupLabel": "ブランチのセットアップスクリプト",
       "newScriptLabel": "新しいセットアップスクリプト",
       "runHooks": "フックを実行する",
@@ -3494,7 +3494,7 @@
     },
     "createdSetupReview": {
       "hostUnsupported": "承認しました。既存のワークスペースでセットアップを実行するには、ワークスペースのホストの Orca を更新してください。",
-      "changedAgain": "セットアップは実行されませんでした。確認した後に、このワークスペースの orca.yaml が再度変更されています。",
+      "changedAgain": "セットアップは実行されませんでした。確認した後に、このワークスペースの epsilon.yaml が再度変更されています。",
       "runFailed": "セットアップを開始できませんでした。"
     },
     "groupProjects_one": "グループ · {{count}} 件のプロジェクト",
@@ -6406,7 +6406,7 @@
       "setupSubtitle": "{{name}} でこのワークスペースを作成する前に、セットアップの実行有無を選択してください。",
       "setupTitle": "セットアップスクリプトを実行しますか?",
       "skipSetupAndCreate": "セットアップなしで作成",
-      "loadApprovalsFailed": "現在の orca.yaml の承認状態を読み込めませんでした。",
+      "loadApprovalsFailed": "現在の epsilon.yaml の承認状態を読み込めませんでした。",
       "trustFailed": "セットアップスクリプトの信頼設定に失敗しました。"
     },
     "worktreeCreateRetry": {

@@ -19,7 +19,7 @@ const candidate = {
 }
 
 describe('buildImportedHookSettings', () => {
-  it('does not pin local-only when only a local script exists so clearing it restores orca.yaml', () => {
+  it('does not pin local-only when only a local script exists so clearing it restores epsilon.yaml', () => {
     const imported = buildImportedHookSettings(repo, candidate, false)
     expect(imported.commandSourcePolicy).toBeUndefined()
 
