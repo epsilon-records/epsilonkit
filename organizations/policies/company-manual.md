@@ -74,7 +74,7 @@ The following chain is **accepted** and must not be contradicted by local practi
 | Communication                | [communication.md](communication.md)                   | draft  | Email and Slack as official channels, async-first, response norms, meetings, agent protocol via Orca, no side channels, notification etiquette |
 | Remote work and time         | [work-remote.md](work-remote.md)                       | draft  | Remote-first, Amsterdam timezone and hours, time off, focus time, on-call expectations                                                         |
 | Onboarding and offboarding   | [onboarding-offboarding.md](onboarding-offboarding.md) | draft  | Human and agent lifecycle, provisioning, credentials, decommissioning, knowledge transfer                                                      |
-| Performance and compensation | [performance.md](performance.md)                       | draft  | Feedback, reviews, compensation philosophy, promotion, recognition (human and agent)                                                           |
+| Performance and promotion    | [performance.md](performance.md)                       | draft  | Feedback, annual reviews, promotion, recognition (human and agent)                                                                             |
 | Engineering                  | [engineering.md](engineering.md)                       | draft  | Decision records, specs, PR review, release train, CI frugality, branch protection, testing, blameless postmortems, secrets, least privilege   |
 | Data and privacy             | [data-privacy.md](data-privacy.md)                     | draft  | GDPR posture, controller/contact, classification, retention, AI training/data-use boundaries, customer data                                    |
 | AI usage                     | [ai-usage.md](ai-usage.md)                             | draft  | Model/provider budgets, approval gates, autonomy classes, audit trails, prompt and playbook governance, bot defaults                           |
@@ -87,8 +87,8 @@ The following chain is **accepted** and must not be contradicted by local practi
 
 **Existing owner-approved pages in `epsilonkit` PR #8 that this manual complements, not duplicates:**
 
-- [hr.md](hr.md) — employee records for agents, names/emails, model defaults summary, salary/equity visibility, email and Slack plus auditable communication.
-- [hiring.md](hiring.md) — priority executive hires (CEO, CFO, CTO), selection criteria, salary/equity visibility.
+- [hr.md](hr.md) — employee records for agents, names/emails, model defaults summary, annual reviews and promotions, email and Slack plus auditable communication.
+- [hiring.md](hiring.md) — priority executive hires (CEO, CFO, CTO), selection criteria.
 - [finance.md](finance.md) — CFO cost-cutting mandate, vendor cost comparisons, quarterly valuation and 10-Q, annual 10-K, fiscal year.
 - [bot-defaults.md](bot-defaults.md) — default models by bot family, persona diversity, automatic application to new bots.
 
@@ -129,7 +129,7 @@ These recur across chapters; each chapter lists its own **PROPOSED** items:
 3. **Approval of this manual** — decide which pages become `active` vs remain `draft`, and whether `company-manual.md` is listed in the policy manifest or kept as the non-policy index.
 4. **Human channels and records** — approve Slack retention/export rules, and the response-time and meeting norms proposed in [communication.md](communication.md).
 5. **Working arrangements** — approve hours, core collaboration window, time-off entitlement, focus policy and on-call/incident targets in [work-remote.md](work-remote.md) and [incident-response.md](incident-response.md).
-6. **People policies** — approve onboarding/offboarding checklists, performance/review cadence, compensation philosophy and promotion criteria in [onboarding-offboarding.md](onboarding-offboarding.md) and [performance.md](performance.md).
+6. **People policies** — approve onboarding/offboarding checklists, performance/review cadence and promotion criteria in [onboarding-offboarding.md](onboarding-offboarding.md) and [performance.md](performance.md).
 7. **Security baseline** — approve the device, access-review, repository, backup/DR and secret-management standards in [security.md](security.md) and [engineering.md](engineering.md).
 8. **Privacy and AI boundaries** — approve data classification/retention, breach-response roles, GDPR lawful bases/transfers, and AI training/data-use restrictions in [data-privacy.md](data-privacy.md) and [ai-usage.md](ai-usage.md).
 9. **Finance and legal** — approve spend thresholds, budget cadence, expense limits, vendor register, IP assignment/contractor terms, open-source contribution policy and trademark guidelines in [spend-and-vendors.md](spend-and-vendors.md) and [legal.md](legal.md).

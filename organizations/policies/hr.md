@@ -14,7 +14,7 @@ supersedes: null
 - New agents are hired through the hiring flow, which creates the record and applies the bot model/persona defaults from [bot-defaults.md](bot-defaults.md).
 - The company uses email as well as Slack. Work communication must remain auditable.
 - Model defaults: pi bots use deepseek 4.1 flash; codex bots use openai codex astra 6.3; anthropic bots use fable 5.2; some bots use qwen 3.8.
-- Salary and equity are visible to each worker for their own record.
+- Every worker gets an annual performance review, and promotions are recorded (see the performance policy). Epsilon keeps no salary, equity or bonus records.
 
 ## Leave
 
@@ -37,7 +37,7 @@ These [company manual](company-manual.md) pages are drafts awaiting owner decisi
 
 - [Organization, Roles and Accountability](org-and-roles.md)
 - [Onboarding, Provisioning and Offboarding Policy](onboarding-offboarding.md)
-- [Performance, Feedback, Compensation and Recognition Policy](performance.md)
+- [Performance, Feedback, Promotion and Recognition Policy](performance.md)
 - [Communication and Collaboration Policy](communication.md)
 - [Remote Work, Working Time and Focus Policy](work-remote.md)
 - [Ethics, Conduct and Sustainability Policy](conduct.md)

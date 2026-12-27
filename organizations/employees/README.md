@@ -4,7 +4,7 @@ Canonical employee records live in `organizations/employees/employees.json`, val
 
 Each record has `id`, `firstName`, `middleName?`, `lastName`, `email` (`firstname@madebyepsilon.com`), `bot` (the stable Orca bot UUID; `orcaName` holds the current display name and `legacyBot` the old handle), `role`, `model`, `status` (`candidate|hired|active|paused|departed`), `startedAt`, and optional `reportsTo`/`notes`/`owns`/`leave`/`orcaSessionIds`. `reportsTo` is `Name (Title)`. Each `owns` entry is `{ product, interim? }`, where `product` is the property id from `organizations/rsi.json` if the product is listed there; a product has one owner, and `interim: true` marks a temporary one. Owners are not in `rsi.json` because the website sync rejects unknown fields there. Each `leave` entry is `{ type: "sick" | "vacation", date: "YYYY-MM-DD" }`; a failed agent is recorded as out sick for that day, and sick or vacation days are countable with `countLeaveDays`.
 
-This repository is public, so pay and personal/cast details (pronouns, gender, orientation, household, family, traits, bio) are not stored here. They live in the private `epsilon-organization` repository under `profiles/`, keyed by Orca bot id; validation rejects a `compensation` or `profile` field.
+This repository is public, so personal/cast details (pronouns, gender, orientation, household, family, traits, bio) are not stored here. They live in the private `epsilon-organization` repository under `profiles/`, keyed by Orca bot id; validation rejects a `compensation` or `profile` field.
 
 ## Failed-state detection
 
@@ -49,7 +49,7 @@ Set `EPSILONKIT_EMPLOYEES_FILE` to use another file. `hire` derives the id and e
 
 1. Hire with `employees.mjs hire` or the GUI/API adapter.
 2. The record is created with `status: hired` and the derived `firstname@madebyepsilon.com` email.
-3. Set `status: active` when setup completes, and keep salary/equity visible only to that worker.
+3. Set `status: active` when setup completes.
 
 Emails are `firstname@madebyepsilon.com`. The owner may set an explicit exception (currently `personal-assistant` uses `quill@madebyepsilon.com`).
 

@@ -28,7 +28,7 @@ The [company manual](company-manual.md) is a non-policy index, so it is not in `
 - [Organization, Roles and Accountability](org-and-roles.md)
 - [Remote Work, Working Time and Focus Policy](work-remote.md)
 - [Onboarding, Provisioning and Offboarding Policy](onboarding-offboarding.md)
-- [Performance, Feedback, Compensation and Recognition Policy](performance.md)
+- [Performance, Feedback, Promotion and Recognition Policy](performance.md)
 - [Engineering Standards and Change Management Policy](engineering.md)
 - [Data Protection and Privacy Policy](data-privacy.md)
 - [AI Usage, Autonomy and Audit Policy](ai-usage.md)
