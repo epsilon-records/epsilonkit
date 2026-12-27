@@ -1,0 +1,50 @@
+name: Apple hosted checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apple-hosted-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos:
+    runs-on: macos-15
+    timeout-minutes: 90
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: xcodebuild -version
+      - name: Build and test without distribution credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          export ORCA_BACKGROUND_LAUNCH=1
+          npm install --global pnpm@12.18.0
+          pnpm install --frozen-lockfile
+          pnpm run build
+          swift test --package-path native/computer-use-macos
+      - name: Run mobile tests and compile the unsigned iOS Simulator app
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd mobile
+          pnpm install --frozen-lockfile
+          pnpm test
+          pnpm exec expo prebuild --platform ios --no-install
+          cd ios
+          pod install
+          xcodebuild -workspace Orca.xcworkspace -scheme Orca -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
