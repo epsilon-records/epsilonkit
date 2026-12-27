@@ -15,7 +15,7 @@ import {
   subscribePairedHostOrcaHookTrust
 } from './remote-orca-hook-trust'
 
-describe('paired host orca.yaml hook trust concurrency invariants', () => {
+describe('paired host epsilon.yaml hook trust concurrency invariants', () => {
   beforeEach(() => {
     callRuntimeRpcMock.mockReset()
     replaceRuntimeEnvironmentRevisions([

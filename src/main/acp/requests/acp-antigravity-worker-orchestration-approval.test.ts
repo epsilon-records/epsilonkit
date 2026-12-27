@@ -220,12 +220,12 @@ describe('isAllowedAntigravityWorkerOrchestrationCommand', () => {
     expect(await check('orca-dev.exe orchestration brief --dispatch d1', winDev)).toBe(false)
   })
 
-  it('allows non-executable orca.yaml/orca/ in Windows cwd and rejects PATHEXT/UNC shadowing', async () => {
+  it('allows non-executable epsilon.yaml/orca/ in Windows cwd and rejects PATHEXT/UNC shadowing', async () => {
     const win = { orcaCliCommand: 'C:\\Orca\\bin\\orca.exe', platform: 'win32' as const }
     const withCwd = (Cwd: string) => ({
       rawInput: { BypassSandbox: true, CommandLine: WORKER_DONE_CMD, Cwd }
     })
-    await writeFile(join(workspace, 'orca.yaml'), 'version: 1\n')
+    await writeFile(join(workspace, 'epsilon.yaml'), 'version: 1\n')
     await mkdir(join(workspace, 'orca'), { recursive: true })
     expect(await check(WORKER_DONE_CMD, win)).toBe(true)
     // Reject UNC/network Cwd before touching the filesystem.

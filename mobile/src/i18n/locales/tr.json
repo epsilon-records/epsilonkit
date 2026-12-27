@@ -2115,7 +2115,7 @@
       "clearSearch": "Aramayı temizle"
     },
     "setupHookTrustDrawer": {
-      "description": "Bu repository'deki orca.yaml, çalışma alanı başlamadan önce çalıştırılır. Yalnızca bu repository'ye güveniyorsanız çalıştırın.",
+      "description": "Bu repository'deki epsilon.yaml, çalışma alanı başlamadan önce çalıştırılır. Yalnızca bu repository'ye güveniyorsanız çalıştırın.",
       "dontRun": "Çalıştırma",
       "newScriptLabel": "Yeni kurulum betiği",
       "runHooks": "Hook'ları çalıştır",
@@ -2124,16 +2124,16 @@
       "scriptLabel": "Kurulum betiği",
       "runArchiveTitle": "{{repoName}} arşivleme betiği çalıştırılsın mı?",
       "archiveScriptChangedTitle": "{{repoName}} için arşivleme betiği değişti",
-      "archiveDescription": "Bu repository'nin orca.yaml betiği çalışma alanı silinmeden önce çalışır. Yalnızca bu repository'ye güveniyorsanız çalıştırın.",
-      "archiveSharedFolderDescription": "Bu projedeki tüm çalışma alanları {{folder}} klasörünü paylaşır. Bu projenin orca.yaml arşiv betiği, çalışma alanı silinmeden önce orada çalışır. Yalnızca bu projeye güveniyorsanız çalıştırın.",
-      "archiveSharedFolderUnnamedDescription": "Bu projedeki tüm çalışma alanları tek bir klasörü paylaşır. Bu projenin orca.yaml arşiv betiği, çalışma alanı silinmeden önce orada çalışır. Yalnızca bu projeye güveniyorsanız çalıştırın.",
+      "archiveDescription": "Bu repository'nin epsilon.yaml betiği çalışma alanı silinmeden önce çalışır. Yalnızca bu repository'ye güveniyorsanız çalıştırın.",
+      "archiveSharedFolderDescription": "Bu projedeki tüm çalışma alanları {{folder}} klasörünü paylaşır. Bu projenin epsilon.yaml arşiv betiği, çalışma alanı silinmeden önce orada çalışır. Yalnızca bu projeye güveniyorsanız çalıştırın.",
+      "archiveSharedFolderUnnamedDescription": "Bu projedeki tüm çalışma alanları tek bir klasörü paylaşır. Bu projenin epsilon.yaml arşiv betiği, çalışma alanı silinmeden önce orada çalışır. Yalnızca bu projeye güveniyorsanız çalıştırın.",
       "archiveScriptLabel": "Arşivleme betiği",
       "newArchiveScriptLabel": "Yeni arşivleme betiği",
       "runOnce": "Bir kez çalıştır",
       "alwaysTrust": "Her zaman güven",
-      "alwaysTrustScope": "Her zaman güven seçeneği, {{repoName}} içindeki orca.yaml dosyasında ileride yapılacak değişiklikleri sormadan çalıştırır.",
+      "alwaysTrustScope": "Her zaman güven seçeneği, {{repoName}} içindeki epsilon.yaml dosyasında ileride yapılacak değişiklikleri sormadan çalıştırır.",
       "branchDiffersTitle": "Bu çalışma alanının branch'inde farklı kurulum komutları var",
-      "branchDiffersDescription": "Çalışma alanı oluşturuldu ancak branch'teki orca.yaml dosyası onayladığınız dosyadan farklı olduğu için kurulum çalışmadı. Bu çalışma alanında yalnızca bu repository'ye güveniyorsanız çalıştırın.",
+      "branchDiffersDescription": "Çalışma alanı oluşturuldu ancak branch'teki epsilon.yaml dosyası onayladığınız dosyadan farklı olduğu için kurulum çalışmadı. Bu çalışma alanında yalnızca bu repository'ye güveniyorsanız çalıştırın.",
       "branchSetupLabel": "Branch'in kurulum betiği"
     },
     "smartWorkspaceAdvancedFields": {
@@ -3498,7 +3498,7 @@
     },
     "createdSetupReview": {
       "hostUnsupported": "Onaylandı. Mevcut çalışma alanında kurulumu çalıştırmak için alanın bulunduğu bilgisayarda Orca’yı güncelleyin.",
-      "changedAgain": "Kurulum çalıştırılmadı: Bu çalışma alanının orca.yaml dosyası, siz inceledikten sonra yeniden değişti.",
+      "changedAgain": "Kurulum çalıştırılmadı: Bu çalışma alanının epsilon.yaml dosyası, siz inceledikten sonra yeniden değişti.",
       "runFailed": "Kurulum başlatılamadı."
     },
     "groupProjects_one": "Grup · {{count}} proje",
@@ -6326,7 +6326,7 @@
       "setupSubtitle": "Bu çalışma alanını oluşturmadan önce {{name}} için bir kurulum seçeneği belirlemeniz gerekiyor.",
       "setupTitle": "Kurulum Betiği Çalıştırılsın mı?",
       "skipSetupAndCreate": "Kurulum yapmadan oluştur",
-      "loadApprovalsFailed": "Geçerli orca.yaml onayları yüklenemedi.",
+      "loadApprovalsFailed": "Geçerli epsilon.yaml onayları yüklenemedi.",
       "trustFailed": "Kurulum betiği güvenilir olarak işaretlenemedi."
     },
     "worktreeCreateRetry": {

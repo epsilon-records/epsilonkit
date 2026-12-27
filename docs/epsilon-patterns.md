@@ -272,7 +272,7 @@ the same vocabulary as the platform; remote hosts needing narrower rights than l
 **Example.** Plugin capabilities (`terminal:send`, `workspace:read`) are an instance of the
 platform-wide model, with `trusted-worker` as an execution-profile tier. Bots document their
 own security boundary in `docs/site/content/docs/bots/security.mdx`; secrets are scoped per
-worktree in `orca.yaml` rather than ambient.
+worktree in `epsilon.yaml` rather than ambient.
 
 **Anti-pattern.** Permission checks inside feature code (each new caller can forget one);
 "admin" and "user" as the only tiers; treating a capability name as a secret; granting at

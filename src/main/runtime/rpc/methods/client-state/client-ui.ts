@@ -247,7 +247,7 @@ export const CLIENT_UI_METHODS = [
     // Keep pairing-local keys in the strict schema for older clients, then strip them here instead of rejecting their whole payload.
     handler: async (params, context) => {
       if (params.trustedOrcaHooks !== undefined && (context.plugin || !isPersonCaller(context))) {
-        throw new InvalidArgumentError('Only a person can change orca.yaml hook trust.')
+        throw new InvalidArgumentError('Only a person can change epsilon.yaml hook trust.')
       }
       const ownPhoneFilter =
         isHostOwnPhone(context) && params.hideWorkspacesFromOtherDevices !== undefined
@@ -275,7 +275,7 @@ export const CLIENT_UI_METHODS = [
     params: UiMutateOrcaHookTrust,
     handler: async (params, context) => {
       if (context.plugin || !isPersonCaller(context)) {
-        throw new InvalidArgumentError('Only a person can change orca.yaml hook trust.')
+        throw new InvalidArgumentError('Only a person can change epsilon.yaml hook trust.')
       }
       const persisted = await context.runtime.mutateOrcaHookTrust(params)
       return { ui: uiForCaller(persisted, context) }

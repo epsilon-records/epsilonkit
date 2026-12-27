@@ -43,7 +43,7 @@ afterEach(async () => {
   await closeTestStores()
 })
 
-it('enforces person-only atomic orca.yaml hook trust mutations and blocks non-person self-approval', async () => {
+it('enforces person-only atomic epsilon.yaml hook trust mutations and blocks non-person self-approval', async () => {
   const root = mkdtempSync(join(tmpdir(), 'orca-paired-hooks-trust-'))
   cleanups.push(() => rmSync(root, { recursive: true, force: true }))
 

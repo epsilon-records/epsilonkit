@@ -2115,20 +2115,20 @@
       "clearSearch": "Suche leeren"
     },
     "setupHookTrustDrawer": {
-      "description": "Die orca.yaml dieses Repositorys wird vor dem Start des Arbeitsbereichs ausgeführt. Nur ausführen, wenn das Repository vertrauenswürdig ist.",
+      "description": "Die epsilon.yaml dieses Repositorys wird vor dem Start des Arbeitsbereichs ausgeführt. Nur ausführen, wenn das Repository vertrauenswürdig ist.",
       "dontRun": "Nicht ausführen",
       "runArchiveTitle": "Archivierungsskript aus {{repoName}} ausführen?",
       "archiveScriptChangedTitle": "Archivierungsskript von {{repoName}} geändert",
-      "archiveDescription": "Die orca.yaml dieses Repositorys wird vor dem Löschen des Arbeitsbereichs ausgeführt. Nur ausführen, wenn das Repository vertrauenswürdig ist.",
-      "archiveSharedFolderDescription": "Alle Arbeitsbereiche dieses Projekts teilen sich den Ordner {{folder}}. Das Archiv-Skript aus der orca.yaml dieses Projekts wird dort vor dem Löschen des Arbeitsbereichs ausgeführt. Nur ausführen, wenn das Projekt vertrauenswürdig ist.",
-      "archiveSharedFolderUnnamedDescription": "Alle Arbeitsbereiche dieses Projekts teilen sich einen Ordner. Das Archiv-Skript aus der orca.yaml dieses Projekts wird dort vor dem Löschen des Arbeitsbereichs ausgeführt. Nur ausführen, wenn das Projekt vertrauenswürdig ist.",
+      "archiveDescription": "Die epsilon.yaml dieses Repositorys wird vor dem Löschen des Arbeitsbereichs ausgeführt. Nur ausführen, wenn das Repository vertrauenswürdig ist.",
+      "archiveSharedFolderDescription": "Alle Arbeitsbereiche dieses Projekts teilen sich den Ordner {{folder}}. Das Archiv-Skript aus der epsilon.yaml dieses Projekts wird dort vor dem Löschen des Arbeitsbereichs ausgeführt. Nur ausführen, wenn das Projekt vertrauenswürdig ist.",
+      "archiveSharedFolderUnnamedDescription": "Alle Arbeitsbereiche dieses Projekts teilen sich einen Ordner. Das Archiv-Skript aus der epsilon.yaml dieses Projekts wird dort vor dem Löschen des Arbeitsbereichs ausgeführt. Nur ausführen, wenn das Projekt vertrauenswürdig ist.",
       "archiveScriptLabel": "Archivierungsskript",
       "newArchiveScriptLabel": "Neues Archivierungsskript",
       "runOnce": "Einmal ausführen",
       "alwaysTrust": "Immer vertrauen",
-      "alwaysTrustScope": "Mit „Immer vertrauen“ werden künftige Änderungen an orca.yaml in {{repoName}} ohne Nachfrage ausgeführt.",
+      "alwaysTrustScope": "Mit „Immer vertrauen“ werden künftige Änderungen an epsilon.yaml in {{repoName}} ohne Nachfrage ausgeführt.",
       "branchDiffersTitle": "Der Branch dieses Arbeitsbereichs hat andere Einrichtungsbefehle",
-      "branchDiffersDescription": "Der Arbeitsbereich wurde erstellt, aber die Einrichtung wurde nicht ausgeführt: Die orca.yaml seines Branches weicht von der genehmigten Fassung ab. Nur in diesem Arbeitsbereich ausführen, wenn das Repository vertrauenswürdig ist.",
+      "branchDiffersDescription": "Der Arbeitsbereich wurde erstellt, aber die Einrichtung wurde nicht ausgeführt: Die epsilon.yaml seines Branches weicht von der genehmigten Fassung ab. Nur in diesem Arbeitsbereich ausführen, wenn das Repository vertrauenswürdig ist.",
       "branchSetupLabel": "Einrichtungsskript des Branches",
       "newScriptLabel": "Neues Einrichtungsskript",
       "runHooks": "Hooks ausführen",
@@ -3498,7 +3498,7 @@
     },
     "createdSetupReview": {
       "hostUnsupported": "Genehmigt. Orca auf dem Host des Arbeitsbereichs aktualisieren, um die Einrichtung für einen bestehenden Arbeitsbereich auszuführen.",
-      "changedAgain": "Die Einrichtung wurde nicht ausgeführt: Die orca.yaml dieses Arbeitsbereichs hat sich seit der Prüfung erneut geändert.",
+      "changedAgain": "Die Einrichtung wurde nicht ausgeführt: Die epsilon.yaml dieses Arbeitsbereichs hat sich seit der Prüfung erneut geändert.",
       "runFailed": "Die Einrichtung konnte nicht gestartet werden."
     },
     "groupProjects_one": "Gruppe · {{count}} Projekt",
@@ -6410,7 +6410,7 @@
       "setupSubtitle": "Für {{name}} muss vor dem Erstellen dieses Arbeitsbereichs eine Einrichtungsoption gewählt werden.",
       "setupTitle": "Einrichtungsskript ausführen?",
       "skipSetupAndCreate": "Ohne Einrichtung erstellen",
-      "loadApprovalsFailed": "Die aktuellen Genehmigungen für orca.yaml konnten nicht geladen werden.",
+      "loadApprovalsFailed": "Die aktuellen Genehmigungen für epsilon.yaml konnten nicht geladen werden.",
       "trustFailed": "Das Einrichtungsskript konnte nicht als vertrauenswürdig markiert werden."
     },
     "worktreeCreateRetry": {

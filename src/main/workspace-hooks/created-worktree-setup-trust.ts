@@ -49,7 +49,7 @@ export function checkCreatedWorktreeSetupTrust(
 
 /**
  * When a caller omits approval hashes (CLI, unarchive, older clients, or unpinned run),
- * shared orca.yaml commands may run only when the host has committed trust for this repo or content.
+ * shared epsilon.yaml commands may run only when the host has committed trust for this repo or content.
  */
 export function sharedSetupLacksApproval(
   repo: WorkspaceHookOwner,

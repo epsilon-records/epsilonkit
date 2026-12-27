@@ -23,7 +23,7 @@ import { repoSetupHooksRead } from './mobile-workspace-source-operations'
 function approvalsLoadFailed(): string {
   return translate(
     'tasks.workspaceTrustDrawers.loadApprovalsFailed',
-    'Could not load current orca.yaml approvals.'
+    'Could not load current epsilon.yaml approvals.'
   )
 }
 
@@ -257,7 +257,7 @@ export function normalizeSetupHookTrust(
   return { ...setupTrust, contentHash, scriptContent }
 }
 
-// New hosts send setupConfig (orca.yaml setup plus defaultTabs commands); older ones only the effective setup script.
+// New hosts send setupConfig (epsilon.yaml setup plus defaultTabs commands); older ones only the effective setup script.
 export function readRepoHooksSetupCommand(reply: {
   hooks?: { scripts?: { setup?: string } } | null
   setupConfig?: { command: string } | null

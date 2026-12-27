@@ -294,7 +294,7 @@ export function syncPairedHostOrcaHookTrustMutation(
       console.error('[orca-hook-trust] failed to sync trust to paired host:', error)
       if (!options.silent) {
         toast.error(
-          translate('worktree.archiveTrust.saveFailed', "Couldn't save orca.yaml approval."),
+          translate('worktree.archiveTrust.saveFailed', "Couldn't save epsilon.yaml approval."),
           {
             description: translate(
               'worktree.archiveTrust.saveFailedDescription',

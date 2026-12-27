@@ -2111,20 +2111,20 @@
       "clearSearch": "清除搜尋"
     },
     "setupHookTrustDrawer": {
-      "description": "此存放庫的 orca.yaml 會在工作區啟動前執行。請僅在信任此存放庫時執行。",
+      "description": "此存放庫的 epsilon.yaml 會在工作區啟動前執行。請僅在信任此存放庫時執行。",
       "dontRun": "不執行",
       "runArchiveTitle": "要執行 {{repoName}} 的封存指令碼嗎？",
       "archiveScriptChangedTitle": "{{repoName}} 的封存指令碼已變更",
-      "archiveDescription": "此存放庫的 orca.yaml 會在工作區刪除前執行。請僅在信任此存放庫時執行。",
-      "archiveSharedFolderDescription": "此專案的所有工作區共用資料夾 {{folder}}。此專案 orca.yaml 中的封存指令碼會在刪除工作區前於該資料夾執行。請僅在信任此專案時執行。",
-      "archiveSharedFolderUnnamedDescription": "此專案的所有工作區共用一個資料夾。此專案 orca.yaml 中的封存指令碼會在刪除工作區前於該資料夾執行。請僅在信任此專案時執行。",
+      "archiveDescription": "此存放庫的 epsilon.yaml 會在工作區刪除前執行。請僅在信任此存放庫時執行。",
+      "archiveSharedFolderDescription": "此專案的所有工作區共用資料夾 {{folder}}。此專案 epsilon.yaml 中的封存指令碼會在刪除工作區前於該資料夾執行。請僅在信任此專案時執行。",
+      "archiveSharedFolderUnnamedDescription": "此專案的所有工作區共用一個資料夾。此專案 epsilon.yaml 中的封存指令碼會在刪除工作區前於該資料夾執行。請僅在信任此專案時執行。",
       "archiveScriptLabel": "封存指令碼",
       "newArchiveScriptLabel": "新的封存指令碼",
       "runOnce": "執行一次",
       "alwaysTrust": "一律信任",
-      "alwaysTrustScope": "選擇「一律信任」後，日後 {{repoName}} 中的 orca.yaml 變更都會直接執行，不再詢問。",
+      "alwaysTrustScope": "選擇「一律信任」後，日後 {{repoName}} 中的 epsilon.yaml 變更都會直接執行，不再詢問。",
       "branchDiffersTitle": "此工作區分支的設定命令不同",
-      "branchDiffersDescription": "工作區已建立，但設定未執行：其分支的 orca.yaml 與你核准的內容不同。請僅在信任此存放庫時，在此工作區中執行。",
+      "branchDiffersDescription": "工作區已建立，但設定未執行：其分支的 epsilon.yaml 與你核准的內容不同。請僅在信任此存放庫時，在此工作區中執行。",
       "branchSetupLabel": "分支的設定指令碼",
       "newScriptLabel": "新的設定指令碼",
       "runHooks": "執行鉤子",
@@ -3494,7 +3494,7 @@
     },
     "createdSetupReview": {
       "hostUnsupported": "已核准。請更新工作區主機上的 Orca，才能為既有工作區執行設定指令碼。",
-      "changedAgain": "設定指令碼未執行：你審查後，此工作區的 orca.yaml 又有變更。",
+      "changedAgain": "設定指令碼未執行：你審查後，此工作區的 epsilon.yaml 又有變更。",
       "runFailed": "無法執行設定指令碼。"
     },
     "groupProjects_one": "群組 · {{count}} 個專案",
@@ -6406,7 +6406,7 @@
       "setupSubtitle": "建立此工作區前，請先選擇是否為 {{name}} 執行設定。",
       "setupTitle": "要執行設定指令碼嗎？",
       "skipSetupAndCreate": "略過設定並建立",
-      "loadApprovalsFailed": "無法載入目前的 orca.yaml 核准狀態。",
+      "loadApprovalsFailed": "無法載入目前的 epsilon.yaml 核准狀態。",
       "trustFailed": "無法將設定指令碼設為信任。"
     },
     "worktreeCreateRetry": {

@@ -52,7 +52,7 @@ function modalPairing(data: Record<string, unknown> | undefined) {
   return isPairedHookTrustPairing(data?.pairedTrustPairing) ? data.pairedTrustPairing : undefined
 }
 
-describe('paired host orca.yaml hook trust isolation and persistence (#72334)', () => {
+describe('paired host epsilon.yaml hook trust isolation and persistence (#72334)', () => {
   const uiSetSpy = vi.fn().mockResolvedValue(undefined)
   const originalWindow = globalThis.window
 

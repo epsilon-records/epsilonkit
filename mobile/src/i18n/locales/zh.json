@@ -2111,20 +2111,20 @@
       "clearSearch": "清除搜索"
     },
     "setupHookTrustDrawer": {
-      "description": "此仓库的 orca.yaml 会在工作区启动前运行。请仅在信任此仓库时运行",
+      "description": "此仓库的 epsilon.yaml 会在工作区启动前运行。请仅在信任此仓库时运行",
       "dontRun": "不运行",
       "runArchiveTitle": "运行 {{repoName}} 的归档脚本？",
       "archiveScriptChangedTitle": "{{repoName}} 的归档脚本已更改",
-      "archiveDescription": "此仓库的 orca.yaml 会在删除工作区之前运行，请仅在信任此仓库时运行",
-      "archiveSharedFolderDescription": "此项目的所有工作区共享文件夹 {{folder}}。此项目 orca.yaml 中的归档脚本会在删除工作区之前在该文件夹中运行，请仅在信任此项目时运行",
-      "archiveSharedFolderUnnamedDescription": "此项目的所有工作区共享一个文件夹。此项目 orca.yaml 中的归档脚本会在删除工作区之前在该文件夹中运行，请仅在信任此项目时运行",
+      "archiveDescription": "此仓库的 epsilon.yaml 会在删除工作区之前运行，请仅在信任此仓库时运行",
+      "archiveSharedFolderDescription": "此项目的所有工作区共享文件夹 {{folder}}。此项目 epsilon.yaml 中的归档脚本会在删除工作区之前在该文件夹中运行，请仅在信任此项目时运行",
+      "archiveSharedFolderUnnamedDescription": "此项目的所有工作区共享一个文件夹。此项目 epsilon.yaml 中的归档脚本会在删除工作区之前在该文件夹中运行，请仅在信任此项目时运行",
       "archiveScriptLabel": "归档脚本",
       "newArchiveScriptLabel": "新归档脚本",
       "runOnce": "运行一次",
       "alwaysTrust": "始终信任",
-      "alwaysTrustScope": "选择“始终信任”后，{{repoName}} 中 orca.yaml 的后续更改将直接运行，不再询问",
+      "alwaysTrustScope": "选择“始终信任”后，{{repoName}} 中 epsilon.yaml 的后续更改将直接运行，不再询问",
       "branchDiffersTitle": "此工作区的分支包含不同的设置命令",
-      "branchDiffersDescription": "工作区已创建，但设置脚本未运行：其分支中的 orca.yaml 与你批准的内容不同。请仅在信任此仓库时在此工作区中运行",
+      "branchDiffersDescription": "工作区已创建，但设置脚本未运行：其分支中的 epsilon.yaml 与你批准的内容不同。请仅在信任此仓库时在此工作区中运行",
       "branchSetupLabel": "分支的设置脚本",
       "newScriptLabel": "新设置脚本",
       "runHooks": "运行钩子",
@@ -3494,7 +3494,7 @@
     },
     "createdSetupReview": {
       "hostUnsupported": "已批准，请更新工作区主机上的 Orca，以便为现有工作区运行设置脚本",
-      "changedAgain": "设置脚本未运行：在你审查之后，此工作区的 orca.yaml 再次发生了更改",
+      "changedAgain": "设置脚本未运行：在你审查之后，此工作区的 epsilon.yaml 再次发生了更改",
       "runFailed": "无法启动设置脚本"
     },
     "groupProjects_one": "分组 · {{count}} 个项目",
@@ -6406,7 +6406,7 @@
       "setupSubtitle": "创建此工作区前，请选择是否运行 {{name}} 的设置脚本",
       "setupTitle": "运行设置脚本？",
       "skipSetupAndCreate": "跳过设置并创建",
-      "loadApprovalsFailed": "无法加载 orca.yaml 当前批准状态",
+      "loadApprovalsFailed": "无法加载 epsilon.yaml 当前批准状态",
       "trustFailed": "无法将设置脚本设为可信"
     },
     "worktreeCreateRetry": {
