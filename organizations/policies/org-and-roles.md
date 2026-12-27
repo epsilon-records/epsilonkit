@@ -33,7 +33,7 @@ Applies to the founder, any future employees and contractors, all AI agents, bot
 ### 3.2 Human and AI roles
 
 - **Accepted — AI employee records:** Every agent has an employee record in `epsilon-records/epsilonkit` with first, middle and last name, `@madebyepsilon.com` email, bot, role, model, status and start date, reachable through GUI, API and CLI; new agents are hired through the hiring flow and receive model/persona defaults (owner-approved `hr.md`, `hiring.md`, `bot-defaults.md` in epsilonkit PR #8).
-- **Accepted — AI chain of command:** The owner is at the top. The Oracle reports to the owner. Product orchestrators report to the Oracle. Subagents report to their orchestrator. Only the Oracle asks the owner. Oracle decisions are binding on orchestrators and subagents.
+- **Accepted — AI chain of command:** The owner is at the top. The Oracle reports to the owner. Product orchestrators report to the Oracle. Subagents report to their orchestrator. Questions for the owner follow [Who decides](decisions.md): they go up one step at a time and the Chief of Staff brings them to the owner. If the owner is unavailable for more than four hours, a decision waiting on the owner goes to the Oracle.
 - **Accepted — Codex is a worker, not a manager:** Codex takes only assigned issues in its approved repos, delivers one branch/PR per issue, runs repo checks, signs `**Codex:**`, never merges or deploys, and sends blockers to the Oracle. Codex may order/split its own existing queue when no scope, API, contract, merge or deploy is added.
 - **Accepted — standing roles change only by the owner:** Orchestrators and their routines are started, paused and resumed by the owner. Current status is kept in the private knowledge repository.
 - **Accepted — model tiering:** Match the model tier to the task, name the model for every subagent and justify top-tier use in one line. Owner-approved defaults per bot family are in `bot-defaults.md` (PR #8).
@@ -102,7 +102,7 @@ Applies to the founder, any future employees and contractors, all AI agents, bot
 
 1. Try to resolve within documented scope and authority.
 2. If blocked or outside authority, open one self-contained message using protocol v1 (`type: ask` or `blocker`, `need:` options + recommendation) to the next level.
-3. Human-facing escalation goes through the Oracle; direct owner chat is recorded back to the system.
+3. Escalation follows [Who decides](decisions.md); direct owner chat is recorded back to the system.
 4. Emergency: follow [incident-response.md](incident-response.md); agents may perform read-only diagnosis and preserve evidence, but no production write without approval.
 
 ### 5.4 Emergency authority

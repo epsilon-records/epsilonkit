@@ -85,7 +85,7 @@ We run the company on the ideas in Eric Ries's book "The Lean Startup":
 The following chain is **accepted** and must not be contradicted by local practice:
 
 - **The owner** is the final decision-maker. Reserved to the owner alone: spending money or adding a vendor, deleting anything, contracts, artist pay, hiring/compensation commitments, and anything sent outside the company.
-- **The Oracle** reports to the owner, gathers questions, translates agent messages into plain English, and makes binding decisions on matters delegated to it. Only the Oracle asks the owner.
+- **The Oracle** reports to the owner, gathers questions, translates agent messages into plain English, and makes binding decisions on matters delegated to it. Questions for the owner follow [Who decides](decisions.md): they go up one step at a time and the Chief of Staff brings them to the owner. If the owner is unavailable for more than four hours, a decision waiting on the owner goes to the Oracle.
 - **Product orchestrators** report to the Oracle; subagents and workers report to their orchestrator or coordinator. Codex is a worker with its own queue and stops at the PR.
 - **Every AI role has a human accountable owner.** Roles and accountability are detailed in [org-and-roles.md](org-and-roles.md).
 - **Every agent action must be attributable and auditable.** Agent messages use the fixed message protocol, are signed, and consequential actions have recorded approval ([communication.md](communication.md)).

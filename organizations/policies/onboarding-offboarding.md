@@ -89,15 +89,15 @@ All human hires/contractors/founders, and all AI agents, bots, orchestrators, su
 
 ## 4. Roles and responsibilities
 
-| Role                                | Responsibilities                                                                                                                               |
-| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Owner                               | Approves hiring/contracts/accounts/vendors; creates accounts/DPAs; accountable owner for all agents until delegated; approves emergency access |
-| Hiring manager / future People lead | Runs human onboarding/offboarding, role charters, leave/payroll coordination, 30/60/90 reviews                                                 |
-| Security/IT owner (PROPOSED role)   | Provisions/revokes accounts, MFA/SSO, secret manager, devices, access reviews, verifies decommission                                           |
-| Agent accountable owner             | Requests agent, defines role/autonomy/budget, supervises test task, approves pause/decommission, ensures handoff                               |
-| Oracle / orchestrators              | Ensure new agents follow worker rules and protocol; update status/issues; escalate provisioning needs; only Oracle asks the owner              |
-| Secret manager administrator        | Maintains vaults, rotation metadata, emergency access (owner)                                                                                  |
-| Departing human/agent owner         | Completes handoff, returns assets, confirms no retained credentials/data; supports knowledge transfer                                          |
+| Role                                | Responsibilities                                                                                                                                                  |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Owner                               | Approves hiring/contracts/accounts/vendors; creates accounts/DPAs; accountable owner for all agents until delegated; approves emergency access                    |
+| Hiring manager / future People lead | Runs human onboarding/offboarding, role charters, leave/payroll coordination, 30/60/90 reviews                                                                    |
+| Security/IT owner (PROPOSED role)   | Provisions/revokes accounts, MFA/SSO, secret manager, devices, access reviews, verifies decommission                                                              |
+| Agent accountable owner             | Requests agent, defines role/autonomy/budget, supervises test task, approves pause/decommission, ensures handoff                                                  |
+| Oracle / orchestrators              | Ensure new agents follow worker rules and protocol; update status/issues; escalate provisioning needs; questions for the owner follow [Who decides](decisions.md) |
+| Secret manager administrator        | Maintains vaults, rotation metadata, emergency access (owner)                                                                                                     |
+| Departing human/agent owner         | Completes handoff, returns assets, confirms no retained credentials/data; supports knowledge transfer                                                             |
 
 ## 5. Procedures
 

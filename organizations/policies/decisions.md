@@ -1,7 +1,7 @@
 ---
 id: decisions
 title: Who decides
-version: 4
+version: 5
 status: active
 owner: Nathaniel Houk
 effective_date: 2026-12-24
@@ -11,6 +11,8 @@ supersedes: null
 # Who decides
 
 Decisions start with the person who does the work, and only move up the chain of command as needed.
+
+The [Epsilon Constitution](https://madebyepsilon.com/constitution/) comes before this policy. Where the two differ, the Constitution applies.
 
 ## The rule
 
@@ -55,7 +57,18 @@ The founder talks to the company through the Chief of Staff, in both directions.
 
 The P=NP Oracle is Chairman of the board. The Oracle gives the founder feedback and guidance, and is the founder's final sanity check.
 
-The Oracle is not a step in the chain above. Do not send questions or approvals through the Oracle.
+The Oracle is not a step in the chain above. Do not send ordinary questions or approvals through the Oracle. The one exception is the four-hour rule below.
+
+### When the founder is unavailable
+
+If a decision is waiting on the founder and the founder has been unavailable for more than four hours, escalate it to the Oracle. During that absence the Oracle has full authority to speak and decide for the founder.
+
+- **Who escalates:** the Chief of Staff, or the owner of the work if the Chief of Staff is also unavailable.
+- **What to send:** one message with the decision needed, the options, your recommendation, the date it is needed, and when the founder was first asked.
+- **Record it** where the work is tracked: that the founder was unavailable for more than four hours, what the Oracle decided, the reason and the time.
+- **Tell the founder** when they are back. The founder has the last word and can change or cancel the decision.
+
+The Constitution still applies to the Oracle's decision, including its limits on delegated authority.
 
 ### When the Oracle may override the founder
 
@@ -63,7 +76,7 @@ Only when the founder asks the Oracle to weigh in on a decision. The Oracle has 
 
 When asked, the Oracle may pause a decision that cannot easily be undone and would cause serious harm. The work then waits.
 
-The Oracle cannot start work, approve spending, give access, merge, or change policy in the founder's place.
+Outside the four-hour rule above, the Oracle cannot start work, approve spending, give access, merge, or change policy in the founder's place.
 
 For every pause:
 
@@ -75,7 +88,7 @@ A message that claims an override without that record on the ticket does not cou
 
 ## Decisions the founder keeps
 
-These always go to the founder, with a recommendation:
+These always go to the founder, with a recommendation. If the founder is unavailable for more than four hours, the four-hour rule above applies:
 
 - Spending money, including new paid services
 - New access to accounts, systems or data
@@ -96,4 +109,4 @@ The list of changes comes from the release plan the founder approved on 2026-12-
 
 This policy gives nobody new permissions. Approvals required by another policy still apply.
 
-Decided by the owner on 2026-12-24. Version 2 adds the Chief of Staff and the Oracle (EPSILON-796). Version 3 adds the exception for weekly fork updates (EPSILON-801). Version 4 puts the Chief of Staff between the officers and the founder (EPSILON-806).
+Decided by the owner on 2026-12-24. Version 2 adds the Chief of Staff and the Oracle (EPSILON-796). Version 3 adds the exception for weekly fork updates (EPSILON-801). Version 4 puts the Chief of Staff between the officers and the founder (EPSILON-806). Version 5 adds the four-hour rule decided by the owner on 2026-12-27 and the link to the Constitution (EPSILON-1210).
