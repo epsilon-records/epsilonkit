@@ -90,7 +90,7 @@ function describeForDistro(
     return reading
   }
   const error = mismatchLogin
-    ? `Copilot in ${where} uses @${login}, but the Windows GitHub CLI is signed in as @${mismatchLogin}. Sign it in as @${login} to show these AI credits.`
+    ? `Copilot in ${where} uses @${login}, but the Windows GitHub CLI is signed in as @${mismatchLogin}. Sign it in as @${login} to show this AI usage.`
     : `Copilot in ${where} is signed in as @${login}, but the Windows GitHub CLI is not signed in as that account and Copilot CLI has no fresh cached usage.`
   // Why: the distro is signed in, so a missing Windows `gh` must not read as "not set up".
   return {

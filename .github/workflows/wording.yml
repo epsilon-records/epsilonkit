@@ -1,0 +1,25 @@
+name: Wording
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wording-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  wording:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # Warns only, until the owner makes it required.
+      - run: git diff -U0 HEAD^1 HEAD | node organizations/brand/check-wording.mjs money --warn

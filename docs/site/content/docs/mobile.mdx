@@ -36,7 +36,7 @@ If you have the legacy Android app, install the new `dev.orca.app` separately; i
 - Open the session sidebar to switch tabs, close finished tabs, or reach Source Control and Files; long-press a session tab for bulk close actions (**Close Other Tabs**, **Close Tabs to the Left**, **Close Tabs to the Right**). Unsaved markdown tabs and pinned tabs are skipped.
 - Open a browser session in **Web** or **Mobile** view when you need to check a responsive page from your phone. A browser tab you open on the phone keeps loading while the desktop is minimized or in its screen saver.
 - Open Source Control for a worktree or folder workspace to review changed files, stage or unstage, and commit from your phone.
-- Switch your active agent account and see usage / rate-limit state on the go. When Codex has earned reset credits, spend one from the accounts screen.
+- Switch your active agent account and see usage / rate-limit state on the go. When Codex has earned resets, use one from the accounts screen.
 - Create a workspace from mobile with the same Smart source modes as desktop: Smart, GitHub, Linear, GitLab, Branch, and Name. With **multiple connected desktops**, **New Workspace** asks which host should create it first (one connected host skips the picker).
 - Long-press a workspace and choose **Hand over** to give it to a managed agent, optionally with a goal. Orca opens a new chat with that agent.
 - Start an agent on a workspace from the phone; its tab appears on the desktop right away, and starting it does not move the desktop window to that workspace.
@@ -125,7 +125,7 @@ The mobile app exposes the same account switcher as the desktop status bar, incl
 
 When a Claude or Codex chat hits a usage limit, you can switch accounts from the chat's limit card and choose whether to continue automatically. Update the mobile app and its paired host to use these controls.
 
-When the active Codex account has earned **rate-limit reset** credits, the accounts screen shows how many are available (and when the next one expires) and a **Use reset** action. Confirming spends one credit for the current Codex target (host or WSL distro) and refreshes eligible rate-limit windows. As on the desktop, your computer keeps track of the attempt, so retrying after a flaky connection shows the real result and never spends a second credit. Outcomes include success, nothing eligible to reset, no credit left, or that a reset was already applied. See also [Usage & rate-limit tracking](/docs/agents/usage-tracking).
+When the active Codex account has earned **rate-limit resets**, the accounts screen shows how many are available (and when the next one expires) and a **Use reset** action. Confirming uses one reset for the current Codex target (host or WSL distro) and refreshes eligible rate-limit windows. As on the desktop, your computer keeps track of the attempt, so retrying after a flaky connection shows the real result and never uses a second reset. Outcomes include success, nothing eligible to reset, no reset left, or that a reset was already applied. See also [Usage & rate-limit tracking](/docs/agents/usage-tracking).
 
 ## Create a workspace
 

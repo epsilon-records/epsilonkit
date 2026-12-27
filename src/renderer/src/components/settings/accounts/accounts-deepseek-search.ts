@@ -46,7 +46,6 @@ export const DEEPSEEK_ROW_SEARCH_KEYWORDS = [
   'dsh',
   'api key',
   'balance',
-  'credits',
   'usage',
   'status bar'
 ]

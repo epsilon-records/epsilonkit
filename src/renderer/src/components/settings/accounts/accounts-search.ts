@@ -190,7 +190,7 @@ export const getAccountsGrokSearchEntries = createLocalizedCatalog(() => [
     title: translate('auto.components.settings.accounts.search.f4a8c2e1b7', 'Grok (xAI) usage'),
     description: translate(
       'auto.components.settings.accounts.search.e3b7d1f9a2',
-      'OAuth sign-in via Grok CLI (grok login) for weekly credit usage.'
+      'OAuth sign-in via Grok CLI (grok login) for weekly usage.'
     ),
     keywords: [
       ...translateSearchKeyword('auto.components.settings.accounts.search.d2c6a0e8f1', 'grok'),
@@ -199,7 +199,7 @@ export const getAccountsGrokSearchEntries = createLocalizedCatalog(() => [
         'auto.components.settings.accounts.search.cursor.kw.usage',
         'usage'
       ),
-      ...translateSearchKeyword('auto.components.stats.stats.search.d6e9f0a1b2', 'credits'),
+      ...translateSearchKeyword('auto.components.stats.stats.search.d6e9f0a1b2', 'usage'),
       ...translateSearchKeyword('auto.components.settings.accounts.search.b0a4e8c6d9', 'oauth'),
       ...translateSearchKeyword('auto.components.settings.accounts.search.a9f3d7b5c8', 'login'),
       ...translateSearchKeyword(

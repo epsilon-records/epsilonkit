@@ -84,7 +84,7 @@ export function GrokAccountsSection(): React.JSX.Element {
       }
       description={t(
         'auto.components.settings.GrokAccountsSection.f6e5d4c3b2',
-        'Shows weekly credit usage from your Grok CLI sign-in (session file ~/.grok/auth.json).'
+        'Shows weekly usage from your Grok CLI sign-in (session file ~/.grok/auth.json).'
       )}
       action={
         <a
@@ -172,14 +172,14 @@ export function GrokAccountsSection(): React.JSX.Element {
         <SearchableSetting
           title={
             usageIsWeekly
-              ? t('auto.components.settings.GrokAccountsSection.a8f3e2c1b4', 'Weekly credits')
+              ? t('auto.components.settings.GrokAccountsSection.a8f3e2c1b4', 'Weekly usage')
               : t('auto.components.settings.GrokAccountsSection.e6dadc1e2b', 'Monthly usage')
           }
           description={
             usageIsWeekly
               ? t(
                   'auto.components.settings.GrokAccountsSection.b7e2d9f0a3',
-                  'Same weekly credit % as the grok /usage screen in the terminal.'
+                  'Same weekly usage % as the grok /usage screen in the terminal.'
                 )
               : t(
                   'auto.components.settings.GrokAccountsSection.75e396bf42',

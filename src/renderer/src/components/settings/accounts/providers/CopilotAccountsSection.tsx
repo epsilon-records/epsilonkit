@@ -21,7 +21,7 @@ import { ACCOUNTS_SECTION_IDS } from '../accounts-search'
 import { appStoreActions } from '@/store/actions'
 
 const COPILOT_SETTINGS_URL = 'https://github.com/settings/copilot'
-const SEARCH_KEYWORDS = ['copilot', 'github', 'aic', 'ai credits', 'usage', 'rate limit']
+const SEARCH_KEYWORDS = ['copilot', 'github', 'aic', 'ai usage', 'usage', 'rate limit']
 
 function secondaryBucketLabel(name: string, t: Translate): string {
   if (name === COPILOT_CHAT_BUCKET_NAME) {
@@ -160,7 +160,7 @@ export function CopilotAccountsSection(): React.JSX.Element {
       }
       description={t(
         'auto.components.settings.CopilotAccountsSection.subtitle',
-        'Read credits from your local Copilot CLI login. Orca never uses or stores your GitHub token.'
+        'Read usage from your local Copilot CLI login. Orca never uses or stores your GitHub token.'
       )}
       action={
         <a
@@ -204,7 +204,7 @@ export function CopilotAccountsSection(): React.JSX.Element {
                 {readingSource
                   ? t(
                       'auto.components.settings.CopilotAccountsSection.signedInFrom',
-                      'Signed in. Orca reads AI credits from {{source}}.',
+                      'Signed in. Orca reads AI usage from {{source}}.',
                       { source: readingSource }
                     )
                   : t(
@@ -258,10 +258,10 @@ export function CopilotAccountsSection(): React.JSX.Element {
 
       {buckets.length > 0 ? (
         <SearchableSetting
-          title={t('auto.components.settings.CopilotAccountsSection.usageTitle', 'AI credits')}
+          title={t('auto.components.settings.CopilotAccountsSection.usageTitle', 'AI usage')}
           description={t(
             'auto.components.settings.CopilotAccountsSection.usageDescription',
-            'The status bar shows your remaining AI credits. Chat and Completions appear in usage details.'
+            'The status bar shows your remaining AI usage. Chat and Completions appear in usage details.'
           )}
           keywords={SEARCH_KEYWORDS}
           className="py-3"
@@ -277,7 +277,7 @@ export function CopilotAccountsSection(): React.JSX.Element {
                 <span className="text-muted-foreground">
                   {t(
                     'auto.components.settings.CopilotAccountsSection.aicRemaining',
-                    'AI credits remaining'
+                    'AI usage remaining'
                   )}
                 </span>
               </div>
@@ -317,7 +317,7 @@ export function CopilotAccountsSection(): React.JSX.Element {
           title={t('auto.components.settings.CopilotAccountsSection.usageLabel', 'Usage')}
           description={t(
             'auto.components.settings.CopilotAccountsSection.noAllowance',
-            'Copilot reported no AI credit allowance for this account.'
+            'Copilot reported no AI usage allowance for this account.'
           )}
           keywords={SEARCH_KEYWORDS}
           className="py-3"

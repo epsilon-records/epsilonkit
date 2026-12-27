@@ -14,7 +14,7 @@ export function getGrokStatusBarToggleSearchEntry(): {
     title: translate('auto.components.settings.appearance.search.ca64c95969', 'Grok usage'),
     description: translate(
       'auto.components.settings.appearance.search.e7d1b0f3a5',
-      'Show Grok weekly credit usage from Grok CLI OAuth.'
+      'Show Grok weekly usage from Grok CLI OAuth.'
     ),
     keywords: [
       ...translateSearchKeyword(
@@ -31,7 +31,7 @@ export function getGrokStatusBarToggleSearchEntry(): {
     ],
     toggleDescription: translate(
       'settings.appearance.statusBar.grokToggleDescription',
-      'Weekly credits used through your Grok CLI account.'
+      'Weekly usage from your Grok CLI account.'
     )
   }
 }

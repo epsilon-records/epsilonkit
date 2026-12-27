@@ -1293,7 +1293,7 @@
         "sshToggleDescription": "Verbindungsstatus von SSH- und entfernten Orca-Hosts.",
         "resourceUsageToggleDescription": "Öffne die Ressourcenverwaltung für CPU, Arbeitsspeicher, Sitzungen, Daemon-Steuerung und Speicherplatzanalysen.",
         "portsToggleDescription": "Ports des Arbeitsbereichs und externe lauschende Dienste anzeigen.",
-        "grokToggleDescription": "Wöchentlich verbrauchte Credits deines Grok-CLI-Kontos.",
+        "grokToggleDescription": "Wöchentliche Nutzung deines Grok-CLI-Kontos.",
         "cursorToggleDescription": "Tarifnutzung aus deiner Anmeldung bei cursor-agent oder Cursor IDE.",
         "zcodeToggleDescription": "Verbrauchtes Coding-Plan-Kontingent.",
         "museToggleDescription": "Abonnementkontingent aus der Muse CLI.",
@@ -1304,7 +1304,7 @@
         "gitBlameKeywordCommit": "Commit",
         "gitBlameToggleDescription": "Zeigt, wer die aktuelle Zeile zuletzt geändert hat und wann. Klicken, um den Commit zu öffnen.",
         "antigravityToggleDescription": "Abonnementnutzung für den aktiven Arbeitsbereich.",
-        "copilotToggleDescription": "Verbleibende KI-Credits deines Copilot-CLI-Kontos.",
+        "copilotToggleDescription": "Verbleibende KI-Nutzung deines Copilot-CLI-Kontos.",
         "deepseekToggleDescription": "API-Prepaid-Guthaben."
       },
       "menuBarIcon": {
@@ -4626,7 +4626,7 @@
           "grokAuthInvalid": "Grok-Authentifizierungsdatei ist ungültig",
           "grokAuthUnreadable": "Grok-Authentifizierungsdatei kann nicht gelesen werden",
           "grokBillingConfigMissing": "Die Grok-Abrechnungsantwort enthielt keine Konfiguration",
-          "grokBillingUsageMissing": "Die Grok-Abrechnungsantwort enthielt keine Credit-Nutzung",
+          "grokBillingUsageMissing": "Die Grok-Abrechnungsantwort enthielt keine Nutzungsdaten",
           "grokBuild2UsageUnsupported": "Grok-Nutzung ist für Anmeldungen über Grok Build 2.0 noch nicht verfügbar",
           "grokNotSignedIn": "Nicht bei Grok angemeldet — führe grok login aus",
           "grokSignInExpired": "Grok-Anmeldung abgelaufen — führe grok auf dem Computer aus, auf dem Orca läuft, und melde dich an, falls du dazu aufgefordert wirst. Eine Chatnachricht ist nicht nötig.",
@@ -4679,7 +4679,7 @@
           "copilotNoLocalSignIn": "Keine Anmeldung der GitHub Copilot CLI auf diesem Computer gefunden – führe `copilot login` in einem Terminal aus.",
           "copilotNoWslSignIn": "Keine Anmeldung der GitHub Copilot CLI in WSL ({{distro}}) gefunden – führe dort `copilot login` aus.",
           "copilotUnexpectedUsageResponse": "Unerwartete Antwort von der GitHub-Copilot-Nutzungs-API.",
-          "copilotCreditsNotReadYet": "Anmeldung der Copilot CLI gefunden, aber KI-Guthaben konnte noch nicht gelesen werden. Führe einen Copilot-CLI-Befehl aus oder melde dich mit `gh auth login` beim selben Konto an.",
+          "copilotCreditsNotReadYet": "Anmeldung der Copilot CLI gefunden, aber die KI-Nutzung konnte noch nicht gelesen werden. Führe einen Copilot-CLI-Befehl aus oder melde dich mit `gh auth login` beim selben Konto an.",
           "grokRefreshCancelled": "Aktualisierung der Grok-Nutzung wurde abgebrochen.",
           "grokCapabilityCheckFailed": "Funktionsprüfung der Grok CLI fehlgeschlagen",
           "grokUsageTimedOut": "Zeitüberschreitung bei der Grok-Nutzungsanfrage",
@@ -7495,7 +7495,7 @@
             "25d8bbde69": "Zurücksetzung wird verwendet…",
             "e159fc1fd7": "Zurücksetzung nutzen",
             "972a1ff497": "Codex-Limit zurücksetzen?",
-            "6d1042aa6f": "Für das aktive Konto wird ein Credit zum Zurücksetzen des Codex-Ratenlimits verbraucht. Das aktuelle Nutzungslimit wird sofort zurückgesetzt.",
+            "6d1042aa6f": "Für das aktive Konto wird eine Zurücksetzung des Codex-Ratenlimits verbraucht. Das aktuelle Nutzungslimit wird sofort zurückgesetzt.",
             "f077f586db": "Nicht erneut fragen",
             "c0e972d726": "Abbrechen",
             "3bbf140864": "MiniMax-Nutzung",
@@ -7516,10 +7516,10 @@
             "rateLimitResetsAvailable_other": "{{count}} Ratenlimit-Zurücksetzungen verfügbar",
             "staleCodexSessions_one": "{{count}} Codex-Sitzung verwendet noch das alte Konto.",
             "staleCodexSessions_other": "{{count}} Codex-Sitzungen verwenden noch das alte Konto.",
-            "confirmHostReset": "Für {{account}} auf {{host}} wird ein Credit zum Zurücksetzen des Codex-Ratenlimits verbraucht. Das aktuelle Nutzungslimit wird sofort zurückgesetzt.",
+            "confirmHostReset": "Für {{account}} auf {{host}} wird eine Zurücksetzung des Codex-Ratenlimits verbraucht. Das aktuelle Nutzungslimit wird sofort zurückgesetzt.",
             "4025a6f62f": "Unbegrenzt",
-            "a95969101f_one": "{{value0}} Credit",
-            "a95969101f_other": "{{value0}} Credits",
+            "a95969101f_one": "{{value0}} Nutzungseinheit",
+            "a95969101f_other": "{{value0}} Nutzungseinheiten",
             "signedOutAccounts": "Abgemeldet",
             "addAnotherAccount": "Weiteres Konto hinzufügen…",
             "windowWeeks": "{{value0}} Wo.",
@@ -7786,12 +7786,12 @@
             "fbc80d8be2": "Zen-Guthaben",
             "c03c61f53f": "Guthaben",
             "f6a27a3c0a": "{{value0}} verfügbar",
-            "7404abbece": "Nutzungs-Credits",
+            "7404abbece": "Zusätzliche Nutzung",
             "473d45cd0f": "Guthaben {{value0}}",
-            "f21b2ba897": "Credits",
+            "f21b2ba897": "Zusätzliche Nutzung",
             "56c0d70577": "Unbegrenzt",
-            "87b5bda4d3_one": "{{value0}} Credit verfügbar",
-            "87b5bda4d3_other": "{{value0}} Credits verfügbar",
+            "87b5bda4d3_one": "{{value0}} Nutzungseinheit verfügbar",
+            "87b5bda4d3_other": "{{value0}} Nutzungseinheiten verfügbar",
             "deepseek": {
               "expired": {
                 "apiKey": "Der DeepSeek-API-Schlüssel wurde abgelehnt. In den Einstellungen ersetzen."
@@ -8277,7 +8277,7 @@
             "cb2430ae6a": "Statistiken & Nutzung",
             "f8a1b2c3d4": "grok",
             "e7f0a1b2c3": "Abonnement",
-            "d6e9f0a1b2": "Credits",
+            "d6e9f0a1b2": "Nutzung",
             "a3b6c7d8e9": "grok-Nutzung",
             "9f2a3b4c5d": "xai",
             "museKeyword": "muse"
@@ -8328,12 +8328,12 @@
         },
         "GrokUsagePane": {
           "g8h9i0j1k2": "Grok-Nutzung",
-          "b2d3e4f5c6": "Wöchentliche Abonnement-Credits aus Grok CLI OAuth (~/.grok/auth.json). Gleiche Quelle wie in der Statusleiste.",
+          "b2d3e4f5c6": "Wöchentliche Abonnement-Nutzung aus Grok CLI OAuth (~/.grok/auth.json). Gleiche Quelle wie in der Statusleiste.",
           "c3e4f5a6b7": "Unter „Konten“ einrichten",
           "h9i0j1k2l3": " • {{value0}}",
           "i0j1k2l3m4": "Grok-Nutzungsdaten aktualisieren",
           "d4f5a6b7c8": "Aktualisieren",
-          "e5a6b7c8d9": "Wöchentlich verbrauchte Credits",
+          "e5a6b7c8d9": "Wöchentliche Nutzung",
           "f6b7c8d9e0": "Zurücksetzung des Abrechnungszeitraums",
           "a7b8c9d0e1": "Grok-Kontoeinstellungen"
         },
@@ -12606,7 +12606,7 @@
             "b84a5b0c8a": "Konten auf diesem Gerät oder in WSL anzeigen und hinzufügen.",
             "f8374c3151": "Den internationalen oder chinesischen Endpunkt wählen und dann ein Sitzungs-Cookie oder einen API-Schlüssel hinzufügen.",
             "f4a8c2e1b7": "Grok (xAI)-Nutzung",
-            "e3b7d1f9a2": "OAuth-Anmeldung über Grok CLI (grok login) zur Erfassung der wöchentlichen Credit-Nutzung.",
+            "e3b7d1f9a2": "OAuth-Anmeldung über Grok CLI (grok login) zur Erfassung der wöchentlichen Nutzung.",
             "d2c6a0e8f1": "grok",
             "c1b5f9d7e0": "xai",
             "b0a4e8c6d9": "OAuth",
@@ -12647,9 +12647,9 @@
             "be3a748ebb": "Claude-Konten",
             "9b6ce52c36": "MiniMax-Nutzung",
             "copilot": {
-              "description": "Das KI-Guthaben wird aus der Anmeldung in Copilot CLI auf diesem Computer ausgelesen.",
+              "description": "Die KI-Nutzung wird aus der Anmeldung in Copilot CLI auf diesem Computer ausgelesen.",
               "kw": {
-                "credits": "KI-Guthaben",
+                "credits": "KI-Nutzung",
                 "copilot": "copilot",
                 "github": "github",
                 "aic": "aic"
@@ -12889,7 +12889,7 @@
               "pr": "PR",
               "duplicate": "Duplikat"
             },
-            "e7d1b0f3a5": "Wöchentliche Credit-Nutzung von Grok über OAuth von Grok CLI anzeigen.",
+            "e7d1b0f3a5": "Wöchentliche Nutzung von Grok über OAuth von Grok CLI anzeigen.",
             "d6c0a9e2f4": "grok",
             "c5b9f8d1e3": "xai",
             "usagePercentageDisplayTitle": "Nutzung in Prozent",
@@ -12951,12 +12951,12 @@
             "2804a920ad": "gemini",
             "9660c5b2f1": "Token-Nutzung und Kosten von Gemini in der Statusleiste anzeigen.",
             "copilot": {
-              "description": "KI-Guthaben von GitHub Copilot CLI in der Statusleiste anzeigen.",
+              "description": "KI-Nutzung von GitHub Copilot CLI in der Statusleiste anzeigen.",
               "title": "Nutzung von GitHub Copilot",
               "kw": {
                 "copilot": "copilot",
                 "github": "github",
-                "aic": "KI-Credits"
+                "aic": "KI-Nutzung"
               }
             },
             "deepseekTitle": "DeepSeek-Guthaben",
@@ -14905,15 +14905,15 @@
         },
         "GrokAccountsSection": {
           "a1b2c3d4e5": "Grok (xAI)",
-          "f6e5d4c3b2": "Zeigt den wöchentlichen Credit-Verbrauch für das bei Grok CLI angemeldete Konto an (Sitzungsdatei ~/.grok/auth.json).",
+          "f6e5d4c3b2": "Zeigt die wöchentliche Nutzung für das bei Grok CLI angemeldete Konto an (Sitzungsdatei ~/.grok/auth.json).",
           "0d8e77bc40": "Dokumentation zu Grok CLI",
           "ad47a33f72": "Wird geladen…",
           "b2c3d4e5f6": "Angemeldet",
           "e5f6a7b8c9": "Nicht bei Grok CLI angemeldet",
           "f6a7b8c9d0": "In einem Terminal grok login ausführen und dann hier auf „Nutzung aktualisieren“ klicken.",
           "3325d996cb": "Nutzung aktualisieren",
-          "a8f3e2c1b4": "Wöchentliche Credits",
-          "b7e2d9f0a3": "Derselbe wöchentliche Credit-Verbrauch in % wie in der Ansicht grok /usage im Terminal.",
+          "a8f3e2c1b4": "Wöchentliche Nutzung",
+          "b7e2d9f0a3": "Dieselbe wöchentliche Nutzung in % wie in der Ansicht grok /usage im Terminal.",
           "c6d1a8f4e2": "Wird {{when}} zurückgesetzt",
           "e6dadc1e2b": "Monatliche Nutzung",
           "75e396bf42": "Enthaltene monatliche Nutzung für Grok-Konten mit einheitlicher Abrechnung.",
@@ -15667,17 +15667,17 @@
         },
         "CopilotAccountsSection": {
           "statusLoadFailed": "Der Anmeldestatus der Copilot CLI konnte nicht gelesen werden",
-          "aicRemaining": "Verbleibendes KI-Guthaben",
-          "noAllowance": "Copilot hat für dieses Konto kein KI-Guthabenkontingent gemeldet.",
+          "aicRemaining": "Verbleibende KI-Nutzung",
+          "noAllowance": "Copilot hat für dieses Konto kein KI-Nutzungskontingent gemeldet.",
           "refreshUsage": "Nutzung aktualisieren",
           "resets": "Zurücksetzung: {{when}}",
-          "usageDescription": "Die Statusleiste zeigt dein verbleibendes KI-Guthaben. Chat und Completions findest du in den Nutzungsdetails.",
+          "usageDescription": "Die Statusleiste zeigt deine verbleibende KI-Nutzung. Chat und Completions findest du in den Nutzungsdetails.",
           "usageLabel": "Nutzung",
-          "usageTitle": "KI-Guthaben",
+          "usageTitle": "KI-Nutzung",
           "ghMismatch": "GitHub CLI ist als @{{ghLogin}} angemeldet. Verwendet wird der Copilot-CLI-Cache für @{{copilotLogin}}.",
           "staleUsage": "Zuletzt bekannte Nutzung. Die letzte Aktualisierung ist fehlgeschlagen ({{reason}})",
           "signedIn": "Angemeldet",
-          "signedInFrom": "Angemeldet. Orca liest das KI-Guthaben aus der Quelle „{{source}}“.",
+          "signedInFrom": "Angemeldet. Orca liest die KI-Nutzung aus der Quelle „{{source}}“.",
           "signedInGeneric": "Auf diesem Computer über Copilot CLI angemeldet.",
           "signedOut": "Auf diesem Computer wurde keine Anmeldung bei GitHub Copilot CLI gefunden",
           "source": {
@@ -15687,7 +15687,7 @@
           "loading": "Wird geladen…",
           "settingsLink": "Copilot-Einstellungen",
           "title": "GitHub Copilot",
-          "subtitle": "Credits aus deiner lokalen Copilot-CLI-Anmeldung lesen. Orca verwendet oder speichert dein GitHub-Token niemals.",
+          "subtitle": "Nutzung aus deiner lokalen Copilot-CLI-Anmeldung lesen. Orca verwendet oder speichert dein GitHub-Token niemals.",
           "signedOutHelp": "Führe copilot login im Terminal aus und klicke hier auf „Nutzung aktualisieren“.",
           "bucketChat": "Chat",
           "bucketCompletions": "Vervollständigungen"
@@ -16851,7 +16851,7 @@
           "signedInOnHost": "Angemeldet auf {{server}}",
           "grokSubtitle": "Zeigt die von {{server}} gemeldete Grok-CLI-Nutzung.",
           "cursorSubtitle": "Zeigt die von {{server}} gemeldete Cursor-Plan-Nutzung.",
-          "copilotSubtitle": "Zeigt die von {{server}} gemeldete GitHub-Copilot-KI-Credit-Nutzung.",
+          "copilotSubtitle": "Zeigt die von {{server}} gemeldete KI-Nutzung von GitHub Copilot.",
           "grokSignedOut": "Nicht bei der Grok-CLI auf {{server}} angemeldet",
           "grokSignedOutHelp": "Führe grok login auf {{server}} aus und klicke hier auf „Nutzung aktualisieren“.",
           "cursorSignedOut": "Keine Cursor-Anmeldung auf {{server}} gefunden",
@@ -24719,13 +24719,13 @@
         "account": "Von diesem Chat verwendetes Konto",
         "retry": "Erneut versuchen",
         "resetFailed": "Die Codex-Limits konnten nicht zurückgesetzt werden. Erneut versuchen.",
-        "confirmReset": "Für {{account}} wird ein Credit zum Zurücksetzen des Codex-Ratenlimits verbraucht. Das aktuelle Nutzungslimit wird sofort zurückgesetzt.",
+        "confirmReset": "Für {{account}} wird eine Zurücksetzung des Codex-Ratenlimits verbraucht. Das aktuelle Nutzungslimit wird sofort zurückgesetzt.",
         "sharedAccount": "Aktuell geteiltes Konto",
         "outcome": {
           "reset": "Die Codex-Limits wurden zurückgesetzt.",
           "nothingToReset": "Derzeit gibt es nichts zurückzusetzen.",
-          "noCredit": "Für dieses Konto ist kein Codex-Credit zum Zurücksetzen mehr übrig.",
-          "alreadyRedeemed": "Dieser Credit zum Zurücksetzen wurde bereits verwendet."
+          "noCredit": "Für dieses Konto ist keine Codex-Zurücksetzung mehr übrig.",
+          "alreadyRedeemed": "Diese Zurücksetzung wurde bereits verwendet."
         },
         "noQuota": "Für dieses Konto ist kein Kontingent verfügbar.",
         "claudeAccount": "Claude-Konto",
@@ -25775,7 +25775,7 @@
       "meta": "{{session}} · Original bleibt unverändert",
       "modeLatestStatus": "Letzter Stand (empfohlen)",
       "modeFullTranscript": "Vollständiges Protokoll",
-      "modeFullCost": "Langsamer und verbraucht mehr von deinem Plan oder API-Guthaben.",
+      "modeFullCost": "Langsamer und verbraucht mehr von deinem Tarif oder deiner API-Nutzung.",
       "startSessionSentence": "Sitzung starten"
     },
     "status": {
@@ -28407,7 +28407,7 @@
       },
       "oauthUsage": {
         "title": "Claude-Nutzung prüfen",
-        "description": "Deine Claude-Code-Anmeldung verwenden, um Nutzung, Guthaben und inaktive Konten zu prüfen. Für reine Terminal-Daten deaktivieren.",
+        "description": "Verwende deine Claude-Code-Anmeldung, um Nutzung, zusätzliche Nutzung und inaktive Konten zu prüfen. Deaktiviere dies, um nur Terminalwerte zu verwenden.",
         "about": "Über Claude-Nutzungsprüfungen"
       },
       "organizationSuffix": "Organisation ···{{suffix}}",

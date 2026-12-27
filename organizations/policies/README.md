@@ -20,6 +20,7 @@ Each policy file has frontmatter (`id`, `title`, `version`, `status`, `owner`, `
 - [Daily Afterhour ritual](afterhour.md)
 - [Services that can run as several copies](scalable-services.md)
 - [Worker continuity terms: reincarnation and amnesia](worker-continuity.md)
+- [Words we do not use](wording.md)
 
 ## Company manual (draft)
 

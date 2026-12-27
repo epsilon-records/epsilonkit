@@ -40,12 +40,12 @@ function resetOutcomeNotice(outcome: CodexRateLimitResetOutcome): string {
     case 'noCredit':
       return translate(
         'components.native-chat.usage.outcome.noCredit',
-        'No Codex reset credit is left on this account.'
+        'No Codex reset is left on this account.'
       )
     case 'alreadyRedeemed':
       return translate(
         'components.native-chat.usage.outcome.alreadyRedeemed',
-        'That reset credit was already used.'
+        'That reset was already used.'
       )
   }
 }

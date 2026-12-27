@@ -30,7 +30,7 @@ export const KNOWN_RATE_LIMIT_ERRORS_C: RateLimitKnownError[] = [
     test: 'Copilot CLI login found, but AI credits could not be read yet. Run a Copilot CLI command or sign in to the same account with `gh auth login`.',
     key: 'auto.lib.rateLimits.errors.copilotCreditsNotReadYet',
     fallback:
-      'Copilot CLI login found, but AI credits could not be read yet. Run a Copilot CLI command or sign in to the same account with `gh auth login`.'
+      'Copilot CLI login found, but AI usage could not be read yet. Run a Copilot CLI command or sign in to the same account with `gh auth login`.'
   },
   {
     test: 'Grok usage refresh was cancelled.',

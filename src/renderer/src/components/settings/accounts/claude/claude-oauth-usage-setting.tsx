@@ -22,7 +22,7 @@ export function ClaudeOAuthUsageSetting({
   const title = t('accounts.claude.oauthUsage.title', 'Check Claude usage')
   const description = t(
     'accounts.claude.oauthUsage.description',
-    'Use your Claude Code login to check usage, credits and inactive accounts. Turn off for terminal readings only.'
+    'Use your Claude Code login to check usage, extra usage and inactive accounts. Turn off for terminal readings only.'
   )
   return (
     <SearchableSetting

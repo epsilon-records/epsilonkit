@@ -77,7 +77,7 @@ export function remoteCliHeaderCopy(
     title: t('auto.components.settings.CopilotAccountsSection.title', 'GitHub Copilot'),
     description: t(
       'auto.components.settings.RemoteCliUsageAccountsSection.copilotSubtitle',
-      'Shows GitHub Copilot AI credit usage reported by {{server}}.',
+      'Shows GitHub Copilot AI usage reported by {{server}}.',
       { server: hostLabel }
     ),
     linkLabel: t('auto.components.settings.CopilotAccountsSection.settingsLink', 'Copilot settings')

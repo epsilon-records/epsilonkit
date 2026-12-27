@@ -198,15 +198,15 @@ describe('SearchableSetting localized row filtering', () => {
       accountsEntries,
       <SettingsSearchScope entries={copilotEntries}>
         <SearchableSetting
-          title="AI credits"
-          description="Copilot credits"
-          keywords={['copilot', 'github', 'aic', 'ai credits', 'usage']}
+          title="AI usage"
+          description="Copilot usage"
+          keywords={['copilot', 'github', 'aic', 'ai usage']}
         >
           <div>copilot-row</div>
         </SearchableSetting>
       </SettingsSearchScope>
     )
-    expect(copilotTitles).toContain('AI credits')
+    expect(copilotTitles).toContain('AI usage')
 
     // Multi-row provider card (DeepSeek): narrow child-row query shows Balance row without leaking API key row.
     cleanup()

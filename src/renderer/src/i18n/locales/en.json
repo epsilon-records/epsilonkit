@@ -1278,7 +1278,7 @@
         "sshToggleDescription": "Connection status for SSH and remote Orca hosts.",
         "resourceUsageToggleDescription": "Open Resource Manager for CPU, memory, sessions, daemon controls and disk scans.",
         "portsToggleDescription": "See workspace ports and external listeners.",
-        "grokToggleDescription": "Weekly credits used through your Grok CLI account.",
+        "grokToggleDescription": "Weekly usage from your Grok CLI account.",
         "cursorToggleDescription": "Plan usage from your cursor-agent or Cursor IDE login.",
         "zcodeToggleDescription": "Coding Plan quota used.",
         "museToggleDescription": "Subscription quota from the Muse CLI.",
@@ -1290,7 +1290,7 @@
         "gitBlameToggleDescription": "See who last changed the current line and when. Click to open the commit.",
         "antigravityToggleDescription": "Subscription usage for the active workspace.",
         "deepseekToggleDescription": "Prepaid API balance.",
-        "copilotToggleDescription": "AI credits remaining on your Copilot CLI account.",
+        "copilotToggleDescription": "AI usage left on your Copilot CLI account.",
         "mistralVibeToggleDescription": "Monthly budget from the Vibe CLI."
       },
       "menuBarIcon": {
@@ -4645,7 +4645,7 @@
           "grokAuthInvalid": "Grok auth file is invalid",
           "grokAuthUnreadable": "Unable to read Grok auth file",
           "grokBillingConfigMissing": "Grok billing response did not include config",
-          "grokBillingUsageMissing": "Grok billing response did not include credit usage",
+          "grokBillingUsageMissing": "Grok billing response did not include usage",
           "grokBuild2UsageUnsupported": "Grok usage is not available yet for Grok Build 2.0 sign-ins",
           "grokNotSignedIn": "Not signed in to Grok — run grok login",
           "grokSignInExpired": "Grok sign-in expired — run grok on the computer running Orca; sign in if prompted. No chat message is needed.",
@@ -4698,7 +4698,7 @@
           "copilotNoLocalSignIn": "No GitHub Copilot CLI sign-in found on this computer — run `copilot login` in a terminal.",
           "copilotNoWslSignIn": "No GitHub Copilot CLI sign-in found in WSL ({{distro}}) — run `copilot login` there.",
           "copilotUnexpectedUsageResponse": "Unexpected response from GitHub Copilot usage API.",
-          "copilotCreditsNotReadYet": "Copilot CLI login found, but AI credits could not be read yet. Run a Copilot CLI command or sign in to the same account with `gh auth login`.",
+          "copilotCreditsNotReadYet": "Copilot CLI login found, but AI usage could not be read yet. Run a Copilot CLI command or sign in to the same account with `gh auth login`.",
           "grokRefreshCancelled": "Grok usage refresh was cancelled.",
           "grokCapabilityCheckFailed": "Grok CLI capability check failed",
           "grokUsageTimedOut": "Grok usage request timed out",
@@ -7514,8 +7514,8 @@
             "useResetTooltip_one": "Uses 1 of {{count}} reset",
             "useResetTooltip_other": "Uses 1 of {{count}} resets",
             "972a1ff497": "Reset Codex limit?",
-            "6d1042aa6f": "This uses one Codex rate-limit reset credit for the active account and resets its current usage limit immediately.",
-            "confirmHostReset": "This uses one Codex rate-limit reset credit for {{account}} on {{host}} and resets its current usage limit immediately.",
+            "6d1042aa6f": "This uses one Codex rate-limit reset for the active account and resets its current usage limit immediately.",
+            "confirmHostReset": "This uses one Codex rate-limit reset for {{account}} on {{host}} and resets its current usage limit immediately.",
             "f077f586db": "Don't ask again",
             "c0e972d726": "Cancel",
             "3bbf140864": "MiniMax Usage",
@@ -7524,8 +7524,8 @@
             "floatingTerminalNewActivity": "{{label}}, new activity",
             "4fba7dc1e7": "{{value0}} bal",
             "4025a6f62f": "Unlimited",
-            "a95969101f_one": "{{value0}} credit",
-            "a95969101f_other": "{{value0}} credits",
+            "a95969101f_one": "{{value0}} usage unit",
+            "a95969101f_other": "{{value0}} usage units",
             "codexSignInSuccess": "Signed in to Codex",
             "codexSignInError": "Codex sign-in failed. Please try again.",
             "codexSignInSuccessOnRuntime": "Signed in to Codex on {{runtime}}",
@@ -7766,12 +7766,12 @@
             "fbc80d8be2": "Zen balance",
             "c03c61f53f": "Balance",
             "f6a27a3c0a": "{{value0}} available",
-            "7404abbece": "Usage credits",
+            "7404abbece": "Extra usage",
             "473d45cd0f": "Balance {{value0}}",
-            "f21b2ba897": "Credits",
+            "f21b2ba897": "Extra usage",
             "56c0d70577": "Unlimited",
-            "87b5bda4d3_one": "{{value0}} credit available",
-            "87b5bda4d3_other": "{{value0}} credits available",
+            "87b5bda4d3_one": "{{value0}} usage unit available",
+            "87b5bda4d3_other": "{{value0}} usage units available",
             "minimax": {
               "expired": {
                 "label": "Sign-in expired",
@@ -8302,7 +8302,7 @@
             "cb2430ae6a": "Stats & Usage",
             "f8a1b2c3d4": "grok",
             "e7f0a1b2c3": "subscription",
-            "d6e9f0a1b2": "credits",
+            "d6e9f0a1b2": "usage",
             "a3b6c7d8e9": "grok usage",
             "9f2a3b4c5d": "xai",
             "museKeyword": "muse"
@@ -8353,12 +8353,12 @@
         },
         "GrokUsagePane": {
           "g8h9i0j1k2": "Grok usage",
-          "b2d3e4f5c6": "Weekly subscription credits from Grok CLI OAuth (~/.grok/auth.json). Same source as the status bar.",
+          "b2d3e4f5c6": "Weekly subscription usage from Grok CLI OAuth (~/.grok/auth.json). Same source as the status bar.",
           "c3e4f5a6b7": "Set up in Accounts",
           "h9i0j1k2l3": " • {{value0}}",
           "i0j1k2l3m4": "Refresh Grok usage",
           "d4f5a6b7c8": "Refresh",
-          "e5a6b7c8d9": "Weekly credits used",
+          "e5a6b7c8d9": "Weekly usage",
           "f6b7c8d9e0": "Billing period reset",
           "a7b8c9d0e1": "Grok account settings"
         },
@@ -12631,7 +12631,7 @@
             "b84a5b0c8a": "View and add accounts on this device or in WSL.",
             "f8374c3151": "Choose the overseas or China endpoint, then add a session cookie or API key.",
             "f4a8c2e1b7": "Grok (xAI) usage",
-            "e3b7d1f9a2": "OAuth sign-in via Grok CLI (grok login) for weekly credit usage.",
+            "e3b7d1f9a2": "OAuth sign-in via Grok CLI (grok login) for weekly usage.",
             "d2c6a0e8f1": "grok",
             "c1b5f9d7e0": "xai",
             "b0a4e8c6d9": "oauth",
@@ -12682,12 +12682,12 @@
             },
             "copilot": {
               "title": "GitHub Copilot usage",
-              "description": "AI credits read from your Copilot CLI sign-in on this computer.",
+              "description": "AI usage read from your Copilot CLI sign-in on this computer.",
               "kw": {
                 "copilot": "copilot",
                 "github": "github",
                 "aic": "aic",
-                "credits": "ai credits"
+                "credits": "ai usage"
               }
             },
             "claudePolling": "polling"
@@ -12914,7 +12914,7 @@
               "pr": "pr",
               "duplicate": "duplicate"
             },
-            "e7d1b0f3a5": "Show Grok weekly credit usage from Grok CLI OAuth.",
+            "e7d1b0f3a5": "Show Grok weekly usage from Grok CLI OAuth.",
             "d6c0a9e2f4": "grok",
             "c5b9f8d1e3": "xai",
             "usagePercentageDisplayTitle": "Usage percentages",
@@ -12981,11 +12981,11 @@
             "balance": "balance",
             "copilot": {
               "title": "GitHub Copilot usage",
-              "description": "Show GitHub Copilot CLI AI credits in the status bar.",
+              "description": "Show GitHub Copilot CLI AI usage in the status bar.",
               "kw": {
                 "copilot": "copilot",
                 "github": "github",
-                "aic": "ai credits"
+                "aic": "ai usage"
               }
             },
             "mistralVibeUsage": "Mistral Vibe usage",
@@ -14934,15 +14934,15 @@
         },
         "GrokAccountsSection": {
           "a1b2c3d4e5": "Grok (xAI)",
-          "f6e5d4c3b2": "Shows weekly credit usage from your Grok CLI sign-in (session file ~/.grok/auth.json).",
+          "f6e5d4c3b2": "Shows weekly usage from your Grok CLI sign-in (session file ~/.grok/auth.json).",
           "0d8e77bc40": "Grok CLI docs",
           "ad47a33f72": "Loading…",
           "b2c3d4e5f6": "Signed in",
           "e5f6a7b8c9": "Not signed in to Grok CLI",
           "f6a7b8c9d0": "In a terminal, run grok login, then click Refresh usage here.",
           "3325d996cb": "Refresh usage",
-          "a8f3e2c1b4": "Weekly credits",
-          "b7e2d9f0a3": "Same weekly credit % as the grok /usage screen in the terminal.",
+          "a8f3e2c1b4": "Weekly usage",
+          "b7e2d9f0a3": "Same weekly usage % as the grok /usage screen in the terminal.",
           "c6d1a8f4e2": "Resets {{when}}",
           "e6dadc1e2b": "Monthly usage",
           "75e396bf42": "Included monthly usage for Grok unified-billing accounts.",
@@ -16855,24 +16855,24 @@
             "cliCache": "Copilot CLI cache"
           },
           "title": "GitHub Copilot",
-          "subtitle": "Read credits from your local Copilot CLI login. Orca never uses or stores your GitHub token.",
+          "subtitle": "Read usage from your local Copilot CLI login. Orca never uses or stores your GitHub token.",
           "settingsLink": "Copilot settings",
           "loading": "Loading…",
           "signedIn": "Signed in",
-          "signedInFrom": "Signed in. Orca reads AI credits from {{source}}.",
+          "signedInFrom": "Signed in. Orca reads AI usage from {{source}}.",
           "signedInGeneric": "Signed in via Copilot CLI on this computer.",
           "ghMismatch": "GitHub CLI is signed in as @{{ghLogin}}; using Copilot CLI cache for @{{copilotLogin}}.",
           "signedOut": "No GitHub Copilot CLI sign-in found on this computer",
           "signedOutHelp": "Run copilot login in a terminal, then click Refresh usage here.",
           "statusLoadFailed": "Unable to read Copilot CLI sign-in",
           "refreshUsage": "Refresh usage",
-          "usageTitle": "AI credits",
-          "usageDescription": "The status bar shows your remaining AI credits. Chat and Completions appear in usage details.",
-          "aicRemaining": "AI credits remaining",
+          "usageTitle": "AI usage",
+          "usageDescription": "The status bar shows your remaining AI usage. Chat and Completions appear in usage details.",
+          "aicRemaining": "AI usage remaining",
           "resets": "Resets {{when}}",
           "staleUsage": "Last known usage — the latest refresh failed: {{reason}}",
           "usageLabel": "Usage",
-          "noAllowance": "Copilot reported no AI credit allowance for this account.",
+          "noAllowance": "Copilot reported no AI usage allowance for this account.",
           "bucketChat": "Chat",
           "bucketCompletions": "Completions"
         },
@@ -16880,7 +16880,7 @@
           "signedInOnHost": "Signed in on {{server}}",
           "grokSubtitle": "Shows Grok CLI usage reported by {{server}}.",
           "cursorSubtitle": "Shows Cursor plan usage reported by {{server}}.",
-          "copilotSubtitle": "Shows GitHub Copilot AI credit usage reported by {{server}}.",
+          "copilotSubtitle": "Shows GitHub Copilot AI usage reported by {{server}}.",
           "grokSignedOut": "Not signed in to Grok CLI on {{server}}",
           "grokSignedOutHelp": "Run grok login on {{server}}, then click Refresh usage here.",
           "cursorSignedOut": "No Cursor sign-in found on {{server}}",
@@ -24857,13 +24857,13 @@
         "account": "Account used by this chat",
         "retry": "Try again",
         "resetFailed": "Codex limits couldn’t be reset. Try again.",
-        "confirmReset": "This uses one Codex rate-limit reset credit for {{account}} and resets its current usage limit immediately.",
+        "confirmReset": "This uses one Codex rate-limit reset for {{account}} and resets its current usage limit immediately.",
         "sharedAccount": "Current shared account",
         "outcome": {
           "reset": "Codex limits were reset.",
           "nothingToReset": "Nothing to reset right now.",
-          "noCredit": "No Codex reset credit is left on this account.",
-          "alreadyRedeemed": "That reset credit was already used."
+          "noCredit": "No Codex reset is left on this account.",
+          "alreadyRedeemed": "That reset was already used."
         },
         "claudeAccount": "Claude account",
         "googleAccount": "Saved Google account",
@@ -25809,7 +25809,7 @@
       "meta": "{{session}} · original stays unchanged",
       "modeLatestStatus": "Latest status (recommended)",
       "modeFullTranscript": "Full transcript",
-      "modeFullCost": "Slower, and uses more of your plan or API credits.",
+      "modeFullCost": "Slower, and uses more of your plan or API usage.",
       "startSessionSentence": "Start session"
     },
     "status": {
@@ -28507,7 +28507,7 @@
       },
       "oauthUsage": {
         "title": "Check Claude usage",
-        "description": "Use your Claude Code login to check usage, credits and inactive accounts. Turn off for terminal readings only.",
+        "description": "Use your Claude Code login to check usage, extra usage and inactive accounts. Turn off for terminal readings only.",
         "about": "About Claude usage checks"
       },
       "organizationSuffix": "Organization ···{{suffix}}",

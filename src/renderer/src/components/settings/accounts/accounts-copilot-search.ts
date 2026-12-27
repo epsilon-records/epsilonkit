@@ -13,7 +13,7 @@ export const getAccountsCopilotSearchEntries = createLocalizedCatalog(() => [
     ),
     description: translate(
       'auto.components.settings.accounts.search.copilot.description',
-      'AI credits read from your Copilot CLI sign-in on this computer.'
+      'AI usage read from your Copilot CLI sign-in on this computer.'
     ),
     keywords: [
       ...translateSearchKeyword(
@@ -27,7 +27,7 @@ export const getAccountsCopilotSearchEntries = createLocalizedCatalog(() => [
       ...translateSearchKeyword('auto.components.settings.accounts.search.copilot.kw.aic', 'aic'),
       ...translateSearchKeyword(
         'auto.components.settings.accounts.search.copilot.kw.credits',
-        'ai credits'
+        'ai usage'
       ),
       ...translateSearchKeyword(
         'auto.components.settings.accounts.search.cursor.kw.usage',

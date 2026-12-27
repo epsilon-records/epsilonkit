@@ -123,6 +123,13 @@
       "status": "active"
     },
     {
+      "id": "wording",
+      "title": "Words we do not use",
+      "path": "wording.md",
+      "version": 1,
+      "status": "active"
+    },
+    {
       "id": "communication",
       "title": "Communication and Collaboration Policy",
       "path": "communication.md",

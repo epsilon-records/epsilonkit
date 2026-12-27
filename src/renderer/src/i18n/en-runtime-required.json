@@ -1212,8 +1212,8 @@
             "moreSshHosts_other": "Find among {{count}} more SSH hosts…"
           },
           "StatusBar": {
-            "a95969101f_one": "{{value0}} credit",
-            "a95969101f_other": "{{value0}} credits",
+            "a95969101f_one": "{{value0}} usage unit",
+            "a95969101f_other": "{{value0}} usage units",
             "claudeLimitResetsAvailable_one": "{{count}} reset available",
             "claudeLimitResetsAvailable_other": "{{count}} resets available",
             "claudeResetKindFable_one": "Fable reset",
@@ -1257,8 +1257,8 @@
             }
           },
           "tooltip": {
-            "87b5bda4d3_one": "{{value0}} credit available",
-            "87b5bda4d3_other": "{{value0}} credits available",
+            "87b5bda4d3_one": "{{value0}} usage unit available",
+            "87b5bda4d3_other": "{{value0}} usage units available",
             "rateLimitResetsAvailable_one": "{{count}} reset available",
             "rateLimitResetsAvailable_other": "{{count}} resets available"
           },
@@ -1465,7 +1465,7 @@
           "codexSignInCheckTimeout": "Timed out while checking Codex sign-in status",
           "codexSignInStatusUnavailable": "Codex sign-in status is unavailable",
           "codexTemporarilyRateLimited": "Codex usage is temporarily rate limited.",
-          "copilotCreditsNotReadYet": "Copilot CLI login found, but AI credits could not be read yet. Run a Copilot CLI command or sign in to the same account with `gh auth login`.",
+          "copilotCreditsNotReadYet": "Copilot CLI login found, but AI usage could not be read yet. Run a Copilot CLI command or sign in to the same account with `gh auth login`.",
           "copilotNoLocalSignIn": "No GitHub Copilot CLI sign-in found on this computer — run `copilot login` in a terminal.",
           "copilotNoWslSignIn": "No GitHub Copilot CLI sign-in found in WSL ({{distro}}) — run `copilot login` there.",
           "copilotUnexpectedUsageResponse": "Unexpected response from GitHub Copilot usage API.",
@@ -1482,7 +1482,7 @@
           "grokAuthInvalid": "Grok auth file is invalid",
           "grokAuthUnreadable": "Unable to read Grok auth file",
           "grokBillingConfigMissing": "Grok billing response did not include config",
-          "grokBillingUsageMissing": "Grok billing response did not include credit usage",
+          "grokBillingUsageMissing": "Grok billing response did not include usage",
           "grokBuild2UsageUnsupported": "Grok usage is not available yet for Grok Build 2.0 sign-ins",
           "grokCapabilityCheckFailed": "Grok CLI capability check failed",
           "grokNotSignedIn": "Not signed in to Grok — run grok login",

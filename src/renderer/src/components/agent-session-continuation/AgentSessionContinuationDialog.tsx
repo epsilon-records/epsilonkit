@@ -375,7 +375,7 @@ export function AgentSessionContinuationDialog({
             <p className="text-xs text-muted-foreground">
               {t(
                 'components.agentSessionContinuation.modeFullCost',
-                'Slower, and uses more of your plan or API credits.'
+                'Slower, and uses more of your plan or API usage.'
               )}
             </p>
           ) : null}

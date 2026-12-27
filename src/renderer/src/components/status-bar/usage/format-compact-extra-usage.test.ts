@@ -64,18 +64,18 @@ it('an unavailable currency balance is blank', () => {
   expect(formatCompactExtraUsage(currency(null), t)).toBe('')
 })
 
-it('pluralizes credit balances using the rounded displayed count in English', () => {
+it('pluralizes unit balances using the rounded displayed count in English', () => {
   const cases: [number, string, string][] = [
-    [-1, '0 credits', '0 credits available'],
-    [Number.NaN, '0 credits', '0 credits available'],
-    [0, '0 credits', '0 credits available'],
-    [0.4, '0 credits', '0 credits available'],
-    [0.5, '1 credit', '1 credit available'],
-    [0.8, '1 credit', '1 credit available'],
-    [1, '1 credit', '1 credit available'],
-    [1.2, '1 credit', '1 credit available'],
-    [1.5, '2 credits', '2 credits available'],
-    [40, '40 credits', '40 credits available']
+    [-1, '0 usage units', '0 usage units available'],
+    [Number.NaN, '0 usage units', '0 usage units available'],
+    [0, '0 usage units', '0 usage units available'],
+    [0.4, '0 usage units', '0 usage units available'],
+    [0.5, '1 usage unit', '1 usage unit available'],
+    [0.8, '1 usage unit', '1 usage unit available'],
+    [1, '1 usage unit', '1 usage unit available'],
+    [1.2, '1 usage unit', '1 usage unit available'],
+    [1.5, '2 usage units', '2 usage units available'],
+    [40, '40 usage units', '40 usage units available']
   ]
   for (const [balance, chip, line] of cases) {
     expect(formatCompactExtraUsage(credits(balance), t)).toBe(chip)
@@ -85,31 +85,33 @@ it('pluralizes credit balances using the rounded displayed count in English', ()
   expect(renderUncappedBalanceLine(credits(0, true), t)).toBe('Unlimited')
 })
 
-it('handles Portuguese zero, singular, and plural credit balances', async () => {
+it('handles Portuguese zero, singular, and plural unit balances', async () => {
   await i18n.changeLanguage('pt')
-  expect(formatCompactExtraUsage(credits(0), t)).toBe('0 créditos')
-  expect(renderUncappedBalanceLine(credits(0), t)).toBe('0 créditos disponíveis')
-  expect(formatCompactExtraUsage(credits(0.4), t)).toBe('0 créditos')
-  expect(formatCompactExtraUsage(credits(0.8), t)).toBe('1 crédito')
-  expect(renderUncappedBalanceLine(credits(0.8), t)).toBe('1 crédito disponível')
-  expect(formatCompactExtraUsage(credits(1.8), t)).toBe('2 créditos')
-  expect(renderUncappedBalanceLine(credits(2), t)).toBe('2 créditos disponíveis')
+  expect(formatCompactExtraUsage(credits(0), t)).toBe('0 unidades de uso')
+  expect(renderUncappedBalanceLine(credits(0), t)).toBe('0 unidades de uso disponíveis')
+  expect(formatCompactExtraUsage(credits(0.4), t)).toBe('0 unidades de uso')
+  expect(formatCompactExtraUsage(credits(0.8), t)).toBe('1 unidade de uso')
+  expect(renderUncappedBalanceLine(credits(0.8), t)).toBe('1 unidade de uso disponível')
+  expect(formatCompactExtraUsage(credits(1.8), t)).toBe('2 unidades de uso')
+  expect(renderUncappedBalanceLine(credits(2), t)).toBe('2 unidades de uso disponíveis')
   const million = formatCreditCount(1_000_000)
-  expect(formatCompactExtraUsage(credits(1_000_000), t)).toBe(`${million} créditos`)
-  expect(renderUncappedBalanceLine(credits(1_000_000), t)).toBe(`${million} créditos disponíveis`)
+  expect(formatCompactExtraUsage(credits(1_000_000), t)).toBe(`${million} unidades de uso`)
+  expect(renderUncappedBalanceLine(credits(1_000_000), t)).toBe(
+    `${million} unidades de uso disponíveis`
+  )
 })
 
-it('selects Russian one, few, and many credit forms from the rounded count', async () => {
+it('selects Russian one, few, and many unit forms from the rounded count', async () => {
   await i18n.changeLanguage('ru')
   const cases: [number, string, string][] = [
-    [0, '0 кредитов', 'Доступно 0 кредитов'],
-    [0.8, '1 кредит', 'Доступен 1 кредит'],
-    [1, '1 кредит', 'Доступен 1 кредит'],
-    [2, '2 кредита', 'Доступно 2 кредита'],
-    [4, '4 кредита', 'Доступно 4 кредита'],
-    [5, '5 кредитов', 'Доступно 5 кредитов'],
-    [11, '11 кредитов', 'Доступно 11 кредитов'],
-    [21, '21 кредит', 'Доступен 21 кредит']
+    [0, '0 единиц использования', 'Доступно 0 единиц использования'],
+    [0.8, '1 единица использования', 'Доступна 1 единица использования'],
+    [1, '1 единица использования', 'Доступна 1 единица использования'],
+    [2, '2 единицы использования', 'Доступно 2 единицы использования'],
+    [4, '4 единицы использования', 'Доступно 4 единицы использования'],
+    [5, '5 единиц использования', 'Доступно 5 единиц использования'],
+    [11, '11 единиц использования', 'Доступно 11 единиц использования'],
+    [21, '21 единица использования', 'Доступна 21 единица использования']
   ]
   for (const [balance, chip, line] of cases) {
     expect(formatCompactExtraUsage(credits(balance), t)).toBe(chip)
@@ -119,21 +121,21 @@ it('selects Russian one, few, and many credit forms from the rounded count', asy
 
 it('selects German, Spanish, and French plural forms from the rounded count', async () => {
   await i18n.changeLanguage('de')
-  expect(formatCompactExtraUsage(credits(0), t)).toBe('0 Credits')
-  expect(formatCompactExtraUsage(credits(0.8), t)).toBe('1 Credit')
-  expect(renderUncappedBalanceLine(credits(1), t)).toBe('1 Credit verfügbar')
-  expect(formatCompactExtraUsage(credits(2), t)).toBe('2 Credits')
+  expect(formatCompactExtraUsage(credits(0), t)).toBe('0 Nutzungseinheiten')
+  expect(formatCompactExtraUsage(credits(0.8), t)).toBe('1 Nutzungseinheit')
+  expect(renderUncappedBalanceLine(credits(1), t)).toBe('1 Nutzungseinheit verfügbar')
+  expect(formatCompactExtraUsage(credits(2), t)).toBe('2 Nutzungseinheiten')
 
   await i18n.changeLanguage('es')
-  expect(formatCompactExtraUsage(credits(0), t)).toBe('0 créditos')
-  expect(formatCompactExtraUsage(credits(0.8), t)).toBe('1 crédito')
-  expect(renderUncappedBalanceLine(credits(1), t)).toBe('1 crédito disponible')
-  expect(formatCompactExtraUsage(credits(2), t)).toBe('2 créditos')
+  expect(formatCompactExtraUsage(credits(0), t)).toBe('0 unidades de uso')
+  expect(formatCompactExtraUsage(credits(0.8), t)).toBe('1 unidad de uso')
+  expect(renderUncappedBalanceLine(credits(1), t)).toBe('1 unidad de uso disponible')
+  expect(formatCompactExtraUsage(credits(2), t)).toBe('2 unidades de uso')
 
   await i18n.changeLanguage('fr')
-  expect(formatCompactExtraUsage(credits(0), t)).toBe('0 crédit')
-  expect(renderUncappedBalanceLine(credits(0), t)).toBe('0 crédit disponible')
-  expect(formatCompactExtraUsage(credits(1), t)).toBe('1 crédit')
-  expect(formatCompactExtraUsage(credits(1.8), t)).toBe('2 crédits')
-  expect(renderUncappedBalanceLine(credits(2), t)).toBe('2 crédits disponibles')
+  expect(formatCompactExtraUsage(credits(0), t)).toBe('0 unité d’utilisation')
+  expect(renderUncappedBalanceLine(credits(0), t)).toBe('0 unité d’utilisation disponible')
+  expect(formatCompactExtraUsage(credits(1), t)).toBe('1 unité d’utilisation')
+  expect(formatCompactExtraUsage(credits(1.8), t)).toBe('2 unités d’utilisation')
+  expect(renderUncappedBalanceLine(credits(2), t)).toBe('2 unités d’utilisation disponibles')
 })

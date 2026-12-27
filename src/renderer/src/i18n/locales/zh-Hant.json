@@ -7739,9 +7739,9 @@
             "fbc80d8be2": "Zen 餘額",
             "c03c61f53f": "餘額",
             "f6a27a3c0a": "可用 {{value0}}",
-            "7404abbece": "用量額度",
+            "7404abbece": "額外用量",
             "473d45cd0f": "餘額 {{value0}}",
-            "f21b2ba897": "額度",
+            "f21b2ba897": "額外用量",
             "56c0d70577": "無限制",
             "87b5bda4d3_one": "可用額度 {{value0}}",
             "87b5bda4d3_other": "可用額度 {{value0}}",
@@ -25765,7 +25765,7 @@
       "meta": "{{session}} · 原始工作階段保持不變",
       "modeLatestStatus": "最新狀態（建議）",
       "modeFullTranscript": "完整記錄",
-      "modeFullCost": "速度較慢，且會使用較多的方案額度或 API 點數。",
+      "modeFullCost": "速度較慢，且會使用較多的方案額度或 API 用量。",
       "startSessionSentence": "開始工作階段"
     },
     "status": {

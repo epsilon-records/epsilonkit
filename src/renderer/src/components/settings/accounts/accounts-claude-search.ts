@@ -36,7 +36,7 @@ export const getAccountsClaudeSearchEntries = createLocalizedCatalog(() => [
     title: translate('accounts.claude.oauthUsage.title', 'Check Claude usage'),
     description: translate(
       'accounts.claude.oauthUsage.description',
-      'Use your Claude Code login to check usage, credits and inactive accounts. Turn off for terminal readings only.'
+      'Use your Claude Code login to check usage, extra usage and inactive accounts. Turn off for terminal readings only.'
     ),
     keywords: [
       ...translateSearchKeyword('auto.components.settings.accounts.search.e14049e1a8', 'claude'),

@@ -30,13 +30,13 @@ export function getExtraUsageLabel(
   t: Translate = translate
 ): string {
   if (provider === 'claude') {
-    return t('auto.components.status.bar.tooltip.7404abbece', 'Usage credits')
+    return t('auto.components.status.bar.tooltip.7404abbece', 'Extra usage')
   }
   if (provider === 'opencode-go') {
     return t('auto.components.status.bar.tooltip.fbc80d8be2', 'Zen balance')
   }
   if (provider === 'codex') {
-    return t('auto.components.status.bar.tooltip.f21b2ba897', 'Credits')
+    return t('auto.components.status.bar.tooltip.f21b2ba897', 'Extra usage')
   }
   return t('auto.components.status.bar.tooltip.c03c61f53f', 'Balance')
 }
@@ -50,9 +50,9 @@ export function renderUncappedBalanceLine(
       return t('auto.components.status.bar.tooltip.56c0d70577', 'Unlimited')
     }
     const count = roundCreditCount(balance.balance)
-    return t('auto.components.status.bar.tooltip.87b5bda4d3', '{{value0}} credits available', {
+    return t('auto.components.status.bar.tooltip.87b5bda4d3', '{{value0}} usage units available', {
       count,
-      defaultValue_one: '{{value0}} credit available',
+      defaultValue_one: '{{value0}} usage unit available',
       value0: formatCreditCount(count)
     })
   }

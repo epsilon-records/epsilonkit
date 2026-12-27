@@ -215,7 +215,7 @@
         "sshToggleDescription": "SSH 및 원격 Orca 호스트의 연결 상태입니다.",
         "resourceUsageToggleDescription": "리소스 관리자에서 CPU, 메모리, 세션, 데몬 제어 및 디스크 스캔을 확인합니다.",
         "portsToggleDescription": "워크스페이스 포트와 외부 리스너를 확인합니다.",
-        "grokToggleDescription": "Grok CLI 계정의 주간 크레딧 사용량입니다.",
+        "grokToggleDescription": "Grok CLI 계정의 주간 사용량입니다.",
         "cursorToggleDescription": "cursor-agent 또는 Cursor IDE 로그인으로 확인한 플랜 사용량입니다.",
         "zcodeToggleDescription": "Coding Plan 할당량 사용량입니다.",
         "museToggleDescription": "Muse CLI의 구독 할당량입니다.",
@@ -227,7 +227,7 @@
         "gitBlameToggleDescription": "현재 줄을 마지막으로 수정한 사람과 시간을 표시합니다. 클릭하면 커밋을 엽니다.",
         "antigravityToggleDescription": "활성 워크스페이스의 구독 사용량입니다.",
         "deepseekToggleDescription": "선불 API 잔액입니다.",
-        "copilotToggleDescription": "Copilot CLI 계정의 남은 AI 크레딧입니다."
+        "copilotToggleDescription": "Copilot CLI 계정의 남은 AI 사용량입니다."
       },
       "menuBarIcon": {
         "description": "macOS 메뉴 바에서 Orca를 열고 활동을 확인합니다.",
@@ -3571,7 +3571,7 @@
           "grokAuthInvalid": "Grok 인증 파일이 올바르지 않습니다",
           "grokAuthUnreadable": "Grok 인증 파일을 읽을 수 없습니다",
           "grokBillingConfigMissing": "Grok 결제 응답에 설정이 없습니다",
-          "grokBillingUsageMissing": "Grok 결제 응답에 크레딧 사용량이 없습니다",
+          "grokBillingUsageMissing": "Grok 결제 응답에 사용량이 없습니다",
           "grokBuild2UsageUnsupported": "Grok Build 2.0으로 로그인한 경우 아직 Grok 사용량을 확인할 수 없습니다",
           "grokNotSignedIn": "Grok에 로그인하지 않았습니다. grok login을 실행하세요",
           "grokSignInExpired": "Grok 로그인이 만료되었습니다. Orca가 실행 중인 컴퓨터에서 grok을 실행하고, 요청하면 로그인하세요. 채팅 메시지는 보내지 않아도 됩니다.",
@@ -3624,7 +3624,7 @@
           "copilotNoLocalSignIn": "이 컴퓨터에서 GitHub Copilot CLI 로그인 정보를 찾을 수 없습니다 — 터미널에서 `copilot login`을 실행하세요.",
           "copilotNoWslSignIn": "WSL({{distro}})에서 GitHub Copilot CLI 로그인 정보를 찾을 수 없습니다 — 해당 환경에서 `copilot login`을 실행하세요.",
           "copilotUnexpectedUsageResponse": "GitHub Copilot 사용량 API에서 예기치 않은 응답을 받았습니다.",
-          "copilotCreditsNotReadYet": "Copilot CLI 로그인 정보를 찾았지만 아직 AI 크레딧을 읽을 수 없습니다. Copilot CLI 명령을 실행하거나 `gh auth login`으로 같은 계정에 로그인하세요.",
+          "copilotCreditsNotReadYet": "Copilot CLI 로그인 정보를 찾았지만 아직 AI 사용량을 읽을 수 없습니다. Copilot CLI 명령을 실행하거나 `gh auth login`으로 같은 계정에 로그인하세요.",
           "grokRefreshCancelled": "Grok 사용량 새로고침이 취소되었습니다.",
           "grokCapabilityCheckFailed": "Grok CLI 기능 확인에 실패했습니다",
           "grokUsageTimedOut": "Grok 사용량 요청 시간이 초과되었습니다",
@@ -6407,8 +6407,8 @@
             "25d8bbde69": "재설정 사용 중…",
             "e159fc1fd7": "재설정 사용",
             "972a1ff497": "Codex 한도를 재설정할까요?",
-            "6d1042aa6f": "활성 계정의 Codex 요청 한도 재설정 크레딧 1개를 사용해 현재 사용량 한도를 즉시 재설정합니다.",
-            "confirmHostReset": "{{host}}의 {{account}}에 대해 Codex 요청 한도 재설정 크레딧 1개를 사용해 현재 사용량 한도를 즉시 재설정합니다.",
+            "6d1042aa6f": "활성 계정의 Codex 요청 한도 재설정 1회를 사용해 현재 사용량 한도를 즉시 재설정합니다.",
+            "confirmHostReset": "{{host}}의 {{account}}에 대해 Codex 요청 한도 재설정 1회를 사용해 현재 사용량 한도를 즉시 재설정합니다.",
             "f077f586db": "다시 묻지 않기",
             "c0e972d726": "취소",
             "3bbf140864": "MiniMax 사용량",
@@ -6417,8 +6417,8 @@
             "floatingTerminalNewActivity": "{{label}}, 새 활동",
             "4fba7dc1e7": "잔액 {{value0}}",
             "4025a6f62f": "무제한",
-            "a95969101f_one": "크레딧 {{value0}}",
-            "a95969101f_other": "크레딧 {{value0}}",
+            "a95969101f_one": "사용 단위 {{value0}}",
+            "a95969101f_other": "사용 단위 {{value0}}",
             "codexSignInSuccess": "Codex에 로그인했습니다",
             "codexSignInError": "Codex 로그인에 실패했습니다. 다시 시도해 주세요.",
             "codexSignInSuccessOnRuntime": "{{runtime}}에서 Codex에 로그인했습니다",
@@ -6635,12 +6635,12 @@
             "fbc80d8be2": "Zen 잔액",
             "c03c61f53f": "잔액",
             "f6a27a3c0a": "{{value0}} 사용 가능",
-            "7404abbece": "사용량 크레딧",
+            "7404abbece": "추가 사용량",
             "473d45cd0f": "잔액 {{value0}}",
-            "f21b2ba897": "크레딧",
+            "f21b2ba897": "추가 사용량",
             "56c0d70577": "무제한",
-            "87b5bda4d3_one": "크레딧 {{value0}} 사용 가능",
-            "87b5bda4d3_other": "크레딧 {{value0}} 사용 가능",
+            "87b5bda4d3_one": "사용 단위 {{value0}} 사용 가능",
+            "87b5bda4d3_other": "사용 단위 {{value0}} 사용 가능",
             "minimax": {
               "expired": {
                 "label": "로그인 만료",
@@ -7180,7 +7180,7 @@
             "cb2430ae6a": "통계 및 사용량",
             "f8a1b2c3d4": "grok",
             "e7f0a1b2c3": "구독",
-            "d6e9f0a1b2": "크레딧",
+            "d6e9f0a1b2": "사용량",
             "a3b6c7d8e9": "grok 사용량",
             "9f2a3b4c5d": "xai",
             "museKeyword": "muse"
@@ -7231,12 +7231,12 @@
         },
         "GrokUsagePane": {
           "g8h9i0j1k2": "Grok 사용량",
-          "b2d3e4f5c6": "Grok CLI OAuth(~/.grok/auth.json)의 주간 구독 크레딧입니다. 상태 표시줄과 같은 출처입니다.",
+          "b2d3e4f5c6": "Grok CLI OAuth(~/.grok/auth.json)의 주간 구독 사용량입니다. 상태 표시줄과 같은 출처입니다.",
           "c3e4f5a6b7": "계정에서 설정",
           "h9i0j1k2l3": " • {{value0}}",
           "i0j1k2l3m4": "Grok 사용량 새로고침",
           "d4f5a6b7c8": "새로고침",
-          "e5a6b7c8d9": "사용한 주간 크레딧",
+          "e5a6b7c8d9": "주간 사용량",
           "f6b7c8d9e0": "결제 기간 초기화",
           "a7b8c9d0e1": "Grok 계정 설정"
         },
@@ -11443,7 +11443,7 @@
             "b84a5b0c8a": "이 기기 또는 WSL에서 계정을 확인하고 추가합니다.",
             "f8374c3151": "해외 또는 중국 엔드포인트를 선택하고 세션 쿠키 또는 API 키를 추가하세요.",
             "f4a8c2e1b7": "Grok(xAI) 사용량",
-            "e3b7d1f9a2": "주간 크레딧 사용량을 위한 Grok CLI(grok login) OAuth 로그인.",
+            "e3b7d1f9a2": "주간 사용량을 위한 Grok CLI(grok login) OAuth 로그인.",
             "d2c6a0e8f1": "grok",
             "c1b5f9d7e0": "xai",
             "b0a4e8c6d9": "OAuth",
@@ -11486,9 +11486,9 @@
             "be3a748ebb": "Claude 계정",
             "9b6ce52c36": "MiniMax 사용량",
             "copilot": {
-              "description": "이 컴퓨터에서 Copilot CLI에 로그인한 계정의 AI 크레딧을 가져옵니다.",
+              "description": "이 컴퓨터에서 Copilot CLI에 로그인한 계정의 AI 사용량을 가져옵니다.",
               "kw": {
-                "credits": "AI 크레딧",
+                "credits": "AI 사용량",
                 "copilot": "copilot",
                 "github": "github",
                 "aic": "aic"
@@ -11728,7 +11728,7 @@
               "pr": "PR",
               "duplicate": "복제"
             },
-            "e7d1b0f3a5": "Grok CLI OAuth에서 Grok 주간 크레딧 사용량을 표시합니다.",
+            "e7d1b0f3a5": "Grok CLI OAuth에서 Grok 주간 사용량을 표시합니다.",
             "d6c0a9e2f4": "grok",
             "c5b9f8d1e3": "xai",
             "usagePercentageDisplayTitle": "사용량 백분율",
@@ -11790,12 +11790,12 @@
             "2804a920ad": "gemini",
             "9660c5b2f1": "상태 표시줄에 Gemini 토큰과 비용 사용량을 표시합니다.",
             "copilot": {
-              "description": "상태 표시줄에 GitHub Copilot CLI의 AI 크레딧을 표시합니다.",
+              "description": "상태 표시줄에 GitHub Copilot CLI의 AI 사용량을 표시합니다.",
               "title": "GitHub Copilot 사용량",
               "kw": {
                 "copilot": "copilot",
                 "github": "github",
-                "aic": "ai 크레딧"
+                "aic": "ai 사용량"
               }
             },
             "deepseekTitle": "DeepSeek 잔액",
@@ -13825,15 +13825,15 @@
         },
         "GrokAccountsSection": {
           "a1b2c3d4e5": "Grok (xAI)",
-          "f6e5d4c3b2": "Grok CLI 로그인에서 주간 크레딧 사용량을 표시합니다(세션 파일 ~/.grok/auth.json).",
+          "f6e5d4c3b2": "Grok CLI 로그인에서 주간 사용량을 표시합니다(세션 파일 ~/.grok/auth.json).",
           "0d8e77bc40": "Grok CLI 문서",
           "ad47a33f72": "로드 중…",
           "b2c3d4e5f6": "로그인됨",
           "e5f6a7b8c9": "Grok CLI에 로그인되어 있지 않음",
           "f6a7b8c9d0": "터미널에서 grok login을 실행한 다음 여기에서 사용량 새로고침을 클릭하세요.",
           "3325d996cb": "사용량 새로고침",
-          "a8f3e2c1b4": "주간 크레딧",
-          "b7e2d9f0a3": "터미널의 grok /usage 화면과 같은 주간 크레딧 비율입니다.",
+          "a8f3e2c1b4": "주간 사용량",
+          "b7e2d9f0a3": "터미널의 grok /usage 화면과 같은 주간 사용률입니다.",
           "c6d1a8f4e2": "{{when}}에 재설정",
           "e6dadc1e2b": "월간 사용량",
           "75e396bf42": "Grok 통합 결제 계정에 포함된 월간 사용량입니다.",
@@ -14623,17 +14623,17 @@
         },
         "CopilotAccountsSection": {
           "statusLoadFailed": "Copilot CLI 로그인 정보를 읽을 수 없습니다",
-          "aicRemaining": "남은 AI 크레딧",
-          "noAllowance": "Copilot이 이 계정에 할당된 AI 크레딧이 없다고 보고했습니다.",
+          "aicRemaining": "남은 AI 사용량",
+          "noAllowance": "Copilot이 이 계정에 할당된 AI 사용량이 없다고 보고했습니다.",
           "refreshUsage": "사용량 새로고침",
           "resets": "초기화: {{when}}",
-          "usageDescription": "상태 표시줄에 남은 AI 크레딧이 표시됩니다. 사용량 세부 정보에 Chat과 Completions가 표시됩니다.",
+          "usageDescription": "상태 표시줄에 남은 AI 사용량이 표시됩니다. 사용량 세부 정보에 Chat과 Completions가 표시됩니다.",
           "usageLabel": "사용량",
-          "usageTitle": "AI 크레딧",
+          "usageTitle": "AI 사용량",
           "ghMismatch": "GitHub CLI에 @{{ghLogin}} 계정으로 로그인되어 있습니다. @{{copilotLogin}} 계정의 Copilot CLI 캐시를 사용합니다.",
           "staleUsage": "마지막으로 확인된 사용량입니다. 최신 새로고침에 실패했습니다({{reason}})",
           "signedIn": "로그인됨",
-          "signedInFrom": "로그인되었습니다. Orca는 {{source}}에서 AI 크레딧을 읽습니다.",
+          "signedInFrom": "로그인되었습니다. Orca는 {{source}}에서 AI 사용량을 읽습니다.",
           "signedInGeneric": "이 컴퓨터에서 Copilot CLI를 통해 로그인했습니다.",
           "signedOut": "이 컴퓨터에서 GitHub Copilot CLI 로그인 정보를 찾을 수 없습니다",
           "source": {
@@ -14642,7 +14642,7 @@
           },
           "settingsLink": "Copilot 설정",
           "title": "GitHub Copilot",
-          "subtitle": "로컬 Copilot CLI 로그인에서 크레딧을 읽습니다. Orca는 GitHub 토큰을 사용하거나 저장하지 않습니다.",
+          "subtitle": "로컬 Copilot CLI 로그인에서 사용량을 읽습니다. Orca는 GitHub 토큰을 사용하거나 저장하지 않습니다.",
           "loading": "불러오는 중…",
           "signedOutHelp": "터미널에서 copilot login을 실행한 다음 여기서 사용량 새로고침을 클릭하세요.",
           "bucketChat": "채팅",
@@ -15754,7 +15754,7 @@
           "signedInOnHost": "{{server}}에 로그인됨",
           "grokSubtitle": "{{server}}에서 보고한 Grok CLI 사용량을 표시합니다.",
           "cursorSubtitle": "{{server}}에서 보고한 Cursor 요금제 사용량을 표시합니다.",
-          "copilotSubtitle": "{{server}}에서 보고한 GitHub Copilot AI 크레딧 사용량을 표시합니다.",
+          "copilotSubtitle": "{{server}}에서 보고한 GitHub Copilot AI 사용량을 표시합니다.",
           "grokSignedOut": "{{server}}에서 Grok CLI에 로그인되지 않음",
           "grokSignedOutHelp": "{{server}}에서 grok login을 실행한 다음 여기서 사용량 새로고침을 클릭하세요.",
           "cursorSignedOut": "{{server}}에서 Cursor 로그인을 찾을 수 없음",
@@ -23689,13 +23689,13 @@
         "account": "이 채팅이 사용하는 계정",
         "retry": "다시 시도",
         "resetFailed": "Codex 한도를 초기화하지 못했습니다. 다시 시도하세요.",
-        "confirmReset": "{{account}}의 Codex 요청 한도 재설정 크레딧 1개를 사용해 현재 사용량 한도를 즉시 재설정합니다.",
+        "confirmReset": "{{account}}의 Codex 요청 한도 재설정 1회를 사용해 현재 사용량 한도를 즉시 재설정합니다.",
         "sharedAccount": "현재 공유 계정",
         "outcome": {
           "reset": "Codex 한도를 초기화했습니다.",
           "nothingToReset": "지금은 초기화할 항목이 없습니다.",
-          "noCredit": "이 계정에 남은 Codex 초기화 크레딧이 없습니다.",
-          "alreadyRedeemed": "해당 초기화 크레딧은 이미 사용되었습니다."
+          "noCredit": "이 계정에 남은 Codex 초기화가 없습니다.",
+          "alreadyRedeemed": "해당 초기화는 이미 사용되었습니다."
         },
         "noQuota": "이 계정의 할당량을 확인할 수 없습니다.",
         "claudeAccount": "Claude 계정",
@@ -24680,7 +24680,7 @@
       "meta": "{{session}} · 원본은 그대로 유지됩니다",
       "modeLatestStatus": "최신 상태(권장)",
       "modeFullTranscript": "전체 기록",
-      "modeFullCost": "더 느리고 요금제나 API 크레딧을 더 많이 사용합니다.",
+      "modeFullCost": "더 느리고 요금제나 API 사용량을 더 많이 소모합니다.",
       "startSessionSentence": "세션 시작"
     },
     "terminalPane": {
@@ -28161,7 +28161,7 @@
       },
       "oauthUsage": {
         "title": "Claude 사용량 확인",
-        "description": "Claude Code 로그인으로 사용량, 크레딧 및 비활성 계정을 확인합니다. 터미널에서 읽은 사용량만 보려면 끄세요.",
+        "description": "Claude Code 로그인으로 사용량, 추가 사용량 및 비활성 계정을 확인합니다. 터미널에서 읽은 사용량만 보려면 끄세요.",
         "about": "Claude 사용량 확인 정보"
       },
       "organizationSuffix": "조직 ···{{suffix}}",

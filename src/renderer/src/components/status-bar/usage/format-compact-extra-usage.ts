@@ -20,9 +20,9 @@ export function formatCompactExtraUsage(
       return t('auto.components.status.bar.StatusBar.4025a6f62f', 'Unlimited')
     }
     const count = roundCreditCount(balance.balance)
-    return t('auto.components.status.bar.StatusBar.a95969101f', '{{value0}} credits', {
+    return t('auto.components.status.bar.StatusBar.a95969101f', '{{value0}} usage units', {
       count,
-      defaultValue_one: '{{value0}} credit',
+      defaultValue_one: '{{value0}} usage unit',
       value0: formatCreditCount(count)
     })
   }

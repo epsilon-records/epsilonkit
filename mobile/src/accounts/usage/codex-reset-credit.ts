@@ -167,7 +167,7 @@ export function getCodexResetCreditOutcomeCopy(outcome: CodexResetCreditOutcome)
         title: translate('components.codexResetCredit.noResetTitle', 'No reset available'),
         message: translate(
           'components.codexResetCredit.noResetMessage',
-          'This account has no earned reset credits available.'
+          'This account has no earned resets available.'
         )
       }
   }

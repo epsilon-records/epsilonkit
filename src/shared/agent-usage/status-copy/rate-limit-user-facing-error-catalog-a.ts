@@ -152,7 +152,7 @@ export const KNOWN_RATE_LIMIT_ERRORS_A: RateLimitKnownError[] = [
   {
     test: 'Grok billing response did not include credit usage',
     key: 'auto.lib.rateLimits.errors.grokBillingUsageMissing',
-    fallback: 'Grok billing response did not include credit usage'
+    fallback: 'Grok billing response did not include usage'
   },
   {
     test: /^Grok usage request unauthorized \(HTTP (\d+)\)$/i,

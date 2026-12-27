@@ -198,6 +198,12 @@ const CASES: Case[] = [
   ]
 ]
 
+/** Older hosts still send the previous wording, so only the displayed English differs. */
+const DISPLAYED_ENGLISH: Record<string, string> = {
+  copilotCreditsNotReadYet:
+    'Copilot CLI login found, but AI usage could not be read yet. Run a Copilot CLI command or sign in to the same account with `gh auth login`.'
+}
+
 /** Values the host put into a templated sentence; each must survive translation. */
 const PARAMS = [
   'Ubuntu-24.04',
@@ -252,11 +258,13 @@ describe('rate-limit provider error catalog C', () => {
   it.each([
     ['desktop', '../../../renderer/src/i18n/locales'],
     ['mobile', '../../../../mobile/src/i18n/locales']
-  ])('renders byte-identical English and translated zh-Hant on %s', (_surface, dir) => {
+  ])('renders the expected English and translated zh-Hant on %s', (_surface, dir) => {
     const english = translatorFor(readJson(`${dir}/en.json`))
     const zhHant = readJson(`${dir}/zh-Hant.json`)
     for (const [, key, message] of CASES) {
-      expect(formatRateLimitUserFacingError(message, english), key).toBe(message)
+      expect(formatRateLimitUserFacingError(message, english), key).toBe(
+        DISPLAYED_ENGLISH[key] ?? message
+      )
       expect(lookup(zhHant, fullKey(key)), key).toBeDefined()
       const translated = formatRateLimitUserFacingError(message, translatorFor(zhHant))
       expect(translated, key).not.toBe(message)

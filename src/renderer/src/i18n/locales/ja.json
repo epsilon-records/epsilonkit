@@ -215,7 +215,7 @@
         "sshToggleDescription": "SSH とリモート Orca ホストの接続状態。",
         "resourceUsageToggleDescription": "リソースマネージャーで CPU、メモリ、セッション、デーモン操作、ディスクスキャンを確認します。",
         "portsToggleDescription": "ワークスペースのポートと外部リスナーを確認します。",
-        "grokToggleDescription": "Grok CLI アカウントで使用した週間クレジット。",
+        "grokToggleDescription": "Grok CLI アカウントの週間使用量。",
         "cursorToggleDescription": "cursor-agent または Cursor IDE のログインから取得したプラン使用量。",
         "zcodeToggleDescription": "Coding Plan のクォータ使用量。",
         "museToggleDescription": "Muse CLI から取得したサブスクリプションのクォータ。",
@@ -227,7 +227,7 @@
         "gitBlameToggleDescription": "現在の行を最後に変更した人と日時を表示します。クリックでコミットを開きます。",
         "antigravityToggleDescription": "アクティブなワークスペースのサブスクリプション使用量。",
         "deepseekToggleDescription": "API のプリペイド残高。",
-        "copilotToggleDescription": "Copilot CLI アカウントの残り AI クレジット。"
+        "copilotToggleDescription": "Copilot CLI アカウントの残り AI 使用量。"
       },
       "menuBarIcon": {
         "description": "macOS メニューバーから Orca を開き、アクティビティを確認します。",
@@ -3552,7 +3552,7 @@
           "grokAuthInvalid": "Grok の認証ファイルが無効です",
           "grokAuthUnreadable": "Grok の認証ファイルを読み取れません",
           "grokBillingConfigMissing": "Grok の課金レスポンスに設定が含まれていませんでした",
-          "grokBillingUsageMissing": "Grok の課金レスポンスにクレジット使用量が含まれていませんでした",
+          "grokBillingUsageMissing": "Grok の課金レスポンスに使用量が含まれていませんでした",
           "grokBuild2UsageUnsupported": "Grok Build 2.0 でサインインした場合、Grok の使用量はまだ表示できません",
           "grokNotSignedIn": "Grok にサインインしていません — grok login を実行してください",
           "grokSignInExpired": "Grok のサインインの有効期限が切れました — Orca を実行しているコンピュータで grok を実行し、求められたらサインインしてください。チャットメッセージを送る必要はありません。",
@@ -3605,7 +3605,7 @@
           "copilotNoLocalSignIn": "このコンピューターに GitHub Copilot CLI のサインイン情報が見つかりません — ターミナルで `copilot login` を実行してください。",
           "copilotNoWslSignIn": "WSL ({{distro}}) に GitHub Copilot CLI のサインイン情報が見つかりません — そこで `copilot login` を実行してください。",
           "copilotUnexpectedUsageResponse": "GitHub Copilot 使用量 API から予期しない応答がありました。",
-          "copilotCreditsNotReadYet": "Copilot CLI のログイン情報は見つかりましたが、AI クレジットをまだ読み取れませんでした。Copilot CLI コマンドを実行するか、`gh auth login` で同じアカウントにサインインしてください。",
+          "copilotCreditsNotReadYet": "Copilot CLI のログイン情報は見つかりましたが、AI 使用量をまだ読み取れませんでした。Copilot CLI コマンドを実行するか、`gh auth login` で同じアカウントにサインインしてください。",
           "grokRefreshCancelled": "Grok の使用量更新がキャンセルされました。",
           "grokCapabilityCheckFailed": "Grok CLI の機能チェックに失敗しました",
           "grokUsageTimedOut": "Grok の使用量リクエストがタイムアウトしました",
@@ -6421,8 +6421,8 @@
             "floatingTerminalNewActivity": "{{label}}、新規アクティビティ",
             "4fba7dc1e7": "残高 {{value0}}",
             "4025a6f62f": "無制限",
-            "a95969101f_one": "{{value0}} クレジット",
-            "a95969101f_other": "{{value0}} クレジット",
+            "a95969101f_one": "{{value0}} 使用単位",
+            "a95969101f_other": "{{value0}} 使用単位",
             "codexSignInSuccess": "Codex にサインインしました",
             "codexSignInError": "Codex のサインインに失敗しました。もう一度お試しください。",
             "codexSignInSuccessOnRuntime": "{{runtime}} で Codex にサインインしました",
@@ -6640,12 +6640,12 @@
             "fbc80d8be2": "Zen 残高",
             "c03c61f53f": "残高",
             "f6a27a3c0a": "{{value0}} 利用可能",
-            "7404abbece": "利用クレジット",
+            "7404abbece": "追加使用量",
             "473d45cd0f": "残高 {{value0}}",
-            "f21b2ba897": "クレジット",
+            "f21b2ba897": "追加使用量",
             "56c0d70577": "無制限",
-            "87b5bda4d3_one": "利用可能 {{value0}} クレジット",
-            "87b5bda4d3_other": "{{value0}} クレジット利用可能",
+            "87b5bda4d3_one": "{{value0}} 使用単位利用可能",
+            "87b5bda4d3_other": "{{value0}} 使用単位利用可能",
             "minimax": {
               "expired": {
                 "label": "サインインの有効期限が切れました",
@@ -7185,7 +7185,7 @@
             "cb2430ae6a": "統計と使用状況",
             "f8a1b2c3d4": "grok",
             "e7f0a1b2c3": "サブスクリプション",
-            "d6e9f0a1b2": "クレジット",
+            "d6e9f0a1b2": "使用量",
             "a3b6c7d8e9": "grok の使用状況",
             "9f2a3b4c5d": "xai",
             "museKeyword": "muse"
@@ -7236,12 +7236,12 @@
         },
         "GrokUsagePane": {
           "g8h9i0j1k2": "Grok の使用状況",
-          "b2d3e4f5c6": "Grok CLI OAuth (~/.grok/auth.json) から取得した週次サブスクリプションクレジット。ステータスバーと同じ情報源です。",
+          "b2d3e4f5c6": "Grok CLI OAuth (~/.grok/auth.json) から取得した週次サブスクリプション使用量。ステータスバーと同じ情報源です。",
           "c3e4f5a6b7": "アカウントで設定",
           "h9i0j1k2l3": " • {{value0}}",
           "i0j1k2l3m4": "Grok 使用状況を更新",
           "d4f5a6b7c8": "更新",
-          "e5a6b7c8d9": "使用済み週次クレジット",
+          "e5a6b7c8d9": "週次使用量",
           "f6b7c8d9e0": "請求期間のリセット",
           "a7b8c9d0e1": "Grok アカウント設定"
         },
@@ -11487,7 +11487,7 @@
             "b84a5b0c8a": "このデバイスまたは WSL でアカウントを表示・追加します。",
             "f8374c3151": "海外または中国のエンドポイントを選び、セッション Cookie か API キーを追加します。",
             "f4a8c2e1b7": "Grok（xAI）の使用状況",
-            "e3b7d1f9a2": "週次クレジット使用量のための Grok CLI (grok login) による OAuth サインイン。",
+            "e3b7d1f9a2": "週次使用量のための Grok CLI (grok login) による OAuth サインイン。",
             "d2c6a0e8f1": "grok",
             "c1b5f9d7e0": "xai",
             "b0a4e8c6d9": "認証",
@@ -11530,9 +11530,9 @@
             "be3a748ebb": "Claude アカウント",
             "9b6ce52c36": "MiniMax 使用量",
             "copilot": {
-              "description": "このコンピューターで Copilot CLI にサインインしているアカウントの AI クレジットです。",
+              "description": "このコンピューターで Copilot CLI にサインインしているアカウントの AI 使用量です。",
               "kw": {
-                "credits": "AI クレジット",
+                "credits": "AI 使用量",
                 "copilot": "copilot",
                 "github": "github",
                 "aic": "aic"
@@ -11772,7 +11772,7 @@
               "pr": "PR",
               "duplicate": "重複"
             },
-            "e7d1b0f3a5": "Grok CLI OAuth から Grok の週次クレジット使用量を表示します。",
+            "e7d1b0f3a5": "Grok CLI OAuth から Grok の週次使用量を表示します。",
             "d6c0a9e2f4": "grok",
             "c5b9f8d1e3": "xai",
             "usagePercentageDisplayTitle": "使用率",
@@ -11834,12 +11834,12 @@
             "2804a920ad": "gemini",
             "9660c5b2f1": "Gemini トークンとコストの使用状況をステータスバーに表示します。",
             "copilot": {
-              "description": "GitHub Copilot CLI の AI クレジットをステータスバーに表示します。",
+              "description": "GitHub Copilot CLI の AI 使用量をステータスバーに表示します。",
               "title": "GitHub Copilot の使用量",
               "kw": {
                 "copilot": "copilot",
                 "github": "github",
-                "aic": "AI クレジット"
+                "aic": "AI 使用量"
               }
             },
             "deepseekTitle": "DeepSeek 残高",
@@ -13830,15 +13830,15 @@
         },
         "GrokAccountsSection": {
           "a1b2c3d4e5": "Grok (xAI)",
-          "f6e5d4c3b2": "Grok CLI サインインから週次クレジット使用量を表示します (セッションファイル ~/.grok/auth.json)。",
+          "f6e5d4c3b2": "Grok CLI サインインから週次使用量を表示します (セッションファイル ~/.grok/auth.json)。",
           "0d8e77bc40": "Grok CLI ドキュメント",
           "ad47a33f72": "読み込み中…",
           "b2c3d4e5f6": "サインイン済み",
           "e5f6a7b8c9": "Grok CLI にサインインしていません",
           "f6a7b8c9d0": "ターミナルで grok login を実行してから、ここで「使用状況を更新」をクリックしてください。",
           "3325d996cb": "使用状況を更新",
-          "a8f3e2c1b4": "週次クレジット",
-          "b7e2d9f0a3": "ターミナルの grok /usage 画面と同じ週次クレジット率です。",
+          "a8f3e2c1b4": "週次使用量",
+          "b7e2d9f0a3": "ターミナルの grok /usage 画面と同じ週次使用率です。",
           "c6d1a8f4e2": "{{when}} にリセット",
           "e6dadc1e2b": "月間の使用状況",
           "75e396bf42": "Grok の統合請求アカウントに含まれる月間使用量。",
@@ -14628,17 +14628,17 @@
         },
         "CopilotAccountsSection": {
           "statusLoadFailed": "Copilot CLI のサインイン情報を読み取れませんでした",
-          "aicRemaining": "残りの AI クレジット",
-          "noAllowance": "Copilot からこのアカウントの AI クレジット枠が報告されていません。",
+          "aicRemaining": "残りの AI 使用量",
+          "noAllowance": "Copilot からこのアカウントの AI 使用枠が報告されていません。",
           "refreshUsage": "使用量を更新",
           "resets": "リセット：{{when}}",
-          "usageDescription": "ステータスバーに残りの AI クレジットが表示されます。Chat と Completions は使用量の詳細に表示されます。",
+          "usageDescription": "ステータスバーに残りの AI 使用量が表示されます。Chat と Completions は使用量の詳細に表示されます。",
           "usageLabel": "使用量",
-          "usageTitle": "AI クレジット",
+          "usageTitle": "AI 使用量",
           "ghMismatch": "GitHub CLI では @{{ghLogin}} としてサインインしています。@{{copilotLogin}} の Copilot CLI キャッシュを使用しています。",
           "staleUsage": "最後に確認できた使用量です。直近の更新に失敗しました（{{reason}}）",
           "signedIn": "サインイン済み",
-          "signedInFrom": "サインイン済みです。Orca は {{source}} から AI クレジットを読み取ります。",
+          "signedInFrom": "サインイン済みです。Orca は {{source}} から AI 使用量を読み取ります。",
           "signedInGeneric": "このコンピューターで Copilot CLI を使ってサインインしています。",
           "signedOut": "このコンピューターで GitHub Copilot CLI のサインインが見つかりませんでした",
           "source": {
@@ -14647,7 +14647,7 @@
           },
           "settingsLink": "Copilot の設定",
           "title": "GitHub Copilot",
-          "subtitle": "ローカルの Copilot CLI ログインからクレジットを読み取ります。Orca は GitHub トークンを使用・保存しません。",
+          "subtitle": "ローカルの Copilot CLI ログインから使用量を読み取ります。Orca は GitHub トークンを使用・保存しません。",
           "loading": "読み込み中…",
           "signedOutHelp": "ターミナルで copilot login を実行してから、ここで「使用状況を更新」をクリックしてください。",
           "bucketChat": "チャット",
@@ -15759,7 +15759,7 @@
           "signedInOnHost": "{{server}} でサインイン済み",
           "grokSubtitle": "{{server}} から報告された Grok CLI の使用状況を表示します。",
           "cursorSubtitle": "{{server}} から報告された Cursor プランの使用状況を表示します。",
-          "copilotSubtitle": "{{server}} から報告された GitHub Copilot AI クレジットの使用状況を表示します。",
+          "copilotSubtitle": "{{server}} から報告された GitHub Copilot AI の使用状況を表示します。",
           "grokSignedOut": "{{server}} で Grok CLI にサインインしていません",
           "grokSignedOutHelp": "{{server}} で grok login を実行してから、ここで「使用状況を更新」をクリックしてください。",
           "cursorSignedOut": "{{server}} で Cursor のサインインが見つかりません",
@@ -24685,7 +24685,7 @@
       "meta": "{{session}} · 元のセッションは変更されません",
       "modeLatestStatus": "最新の状況（推奨）",
       "modeFullTranscript": "完全なトランスクリプト",
-      "modeFullCost": "時間がかかり、プランや API クレジットを多く消費します。",
+      "modeFullCost": "時間がかかり、プランや API の使用量を多く消費します。",
       "startSessionSentence": "セッションを開始"
     },
     "terminalPane": {
@@ -28166,7 +28166,7 @@
       },
       "oauthUsage": {
         "title": "Claude の使用量を確認",
-        "description": "Claude Code のログインで使用量、クレジット、非アクティブなアカウントを確認します。オフにするとターミナルからの情報のみを使います。",
+        "description": "Claude Code のログインで使用量、追加使用量、非アクティブなアカウントを確認します。オフにするとターミナルからの情報のみを使います。",
         "about": "Claude の使用量確認について"
       },
       "organizationSuffix": "組織 ···{{suffix}}",

@@ -51,7 +51,7 @@ export function GrokUsagePane(): React.JSX.Element {
             <p className="text-sm text-muted-foreground">
               {t(
                 'auto.components.stats.GrokUsagePane.b2d3e4f5c6',
-                'Weekly subscription credits from Grok CLI OAuth (~/.grok/auth.json). Same source as the status bar.'
+                'Weekly subscription usage from Grok CLI OAuth (~/.grok/auth.json). Same source as the status bar.'
               )}
             </p>
           </div>
@@ -121,7 +121,7 @@ export function GrokUsagePane(): React.JSX.Element {
 
       <div className="grid gap-3 md:grid-cols-2">
         <StatCard
-          label={t('auto.components.stats.GrokUsagePane.e5a6b7c8d9', 'Weekly credits used')}
+          label={t('auto.components.stats.GrokUsagePane.e5a6b7c8d9', 'Weekly usage')}
           value={weeklyPercent !== null ? `${weeklyPercent}%` : '—'}
           icon={<Sparkles className="size-4" />}
         />

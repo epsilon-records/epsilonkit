@@ -203,7 +203,7 @@ describe.skipIf(process.platform === 'win32')('readWslCopilotUsage', () => {
     expect(reading?.buckets ?? []).toEqual([])
     expect(reading?.usageMetadata?.account?.id).toBe('wsl-dev')
     expect(reading?.error).toBe(
-      'Copilot in WSL (Ubuntu) uses @wsl-dev, but the Windows GitHub CLI is signed in as @win-dev. Sign it in as @wsl-dev to show these AI credits.'
+      'Copilot in WSL (Ubuntu) uses @wsl-dev, but the Windows GitHub CLI is signed in as @win-dev. Sign it in as @wsl-dev to show this AI usage.'
     )
 
     const noGhReading = await readWslCopilotUsage(

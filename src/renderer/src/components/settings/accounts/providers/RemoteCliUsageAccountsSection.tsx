@@ -250,14 +250,14 @@ export function RemoteCliUsageAccountsSection({
         <SearchableSetting
           title={
             usage?.weekly
-              ? t('auto.components.settings.GrokAccountsSection.a8f3e2c1b4', 'Weekly credits')
+              ? t('auto.components.settings.GrokAccountsSection.a8f3e2c1b4', 'Weekly usage')
               : t('auto.components.settings.GrokAccountsSection.e6dadc1e2b', 'Monthly usage')
           }
           description={
             usage?.weekly
               ? t(
                   'auto.components.settings.GrokAccountsSection.b7e2d9f0a3',
-                  'Same weekly credit % as the grok /usage screen in the terminal.'
+                  'Same weekly usage % as the grok /usage screen in the terminal.'
                 )
               : t(
                   'auto.components.settings.GrokAccountsSection.75e396bf42',
@@ -332,10 +332,10 @@ export function RemoteCliUsageAccountsSection({
 
       {provider === 'copilot' && copilotBuckets.length > 0 ? (
         <SearchableSetting
-          title={t('auto.components.settings.CopilotAccountsSection.usageTitle', 'AI credits')}
+          title={t('auto.components.settings.CopilotAccountsSection.usageTitle', 'AI usage')}
           description={t(
             'auto.components.settings.CopilotAccountsSection.usageDescription',
-            'The status bar shows your remaining AI credits. Chat and Completions appear in usage details.'
+            'The status bar shows your remaining AI usage. Chat and Completions appear in usage details.'
           )}
           keywords={keywords}
           className="py-3"
@@ -351,7 +351,7 @@ export function RemoteCliUsageAccountsSection({
                 <span className="text-muted-foreground">
                   {t(
                     'auto.components.settings.CopilotAccountsSection.aicRemaining',
-                    'AI credits remaining'
+                    'AI usage remaining'
                   )}
                 </span>
               </div>

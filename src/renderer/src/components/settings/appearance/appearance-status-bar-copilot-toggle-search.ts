@@ -17,7 +17,7 @@ export function getCopilotStatusBarToggleSearchEntry(): {
     ),
     description: translate(
       'auto.components.settings.appearance.search.copilot.description',
-      'Show GitHub Copilot CLI AI credits in the status bar.'
+      'Show GitHub Copilot CLI AI usage in the status bar.'
     ),
     keywords: [
       ...translateSearchKeyword(
@@ -34,7 +34,7 @@ export function getCopilotStatusBarToggleSearchEntry(): {
       ),
       ...translateSearchKeyword(
         'auto.components.settings.appearance.search.copilot.kw.aic',
-        'ai credits'
+        'ai usage'
       ),
       ...translateSearchKeyword('auto.components.settings.appearance.search.00a028f25f', 'usage'),
       // Keeps the English title phrase findable after the title is translated.
@@ -45,7 +45,7 @@ export function getCopilotStatusBarToggleSearchEntry(): {
     ],
     toggleDescription: translate(
       'settings.appearance.statusBar.copilotToggleDescription',
-      'AI credits remaining on your Copilot CLI account.'
+      'AI usage left on your Copilot CLI account.'
     )
   }
 }

@@ -66,7 +66,8 @@ const NON_UNIT_TEST_RUNNERS = [
     'organizations/employees/employees.test.mjs',
     'organizations/employees/failed-state.test.mjs',
     'organizations/policies/manifest.test.mjs',
-    'organizations/brand/build.test.mjs'
+    'organizations/brand/build.test.mjs',
+    'organizations/brand/check-wording.test.mjs'
   ].map((file) => ({
     name: `organization registry (${file})`,
     include: [file],
