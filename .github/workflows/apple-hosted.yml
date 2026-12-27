@@ -34,6 +34,7 @@ jobs:
           export ORCA_BACKGROUND_LAUNCH=1
           npm install --global pnpm@12.18.0
           pnpm install --frozen-lockfile
+          pnpm -C mobile install --frozen-lockfile
           pnpm run build
           swift test --package-path native/computer-use-macos
       - name: Run mobile tests and compile the unsigned iOS Simulator app
@@ -42,9 +43,8 @@ jobs:
         run: |
           set -euo pipefail
           cd mobile
-          pnpm install --frozen-lockfile
           pnpm test
           pnpm exec expo prebuild --platform ios --no-install
           cd ios
           pod install
-          xcodebuild -workspace Orca.xcworkspace -scheme Orca -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+          xcodebuild -quiet -workspace Orca.xcworkspace -scheme Orca -destination 'generic/platform=iOS Simulator' ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build
