@@ -20,7 +20,24 @@
         "c84e3f03-947e-47e5-9268-b8393f88a19e",
         "ab57e5fe-82ac-4279-975f-4b9de141ae9d"
       ],
-      "reportsTo": "Nate Houk (Founder)"
+      "reportsTo": "Nate Houk (Founder)",
+      "owns": [
+        {
+          "product": "afterhour"
+        },
+        {
+          "product": "jump-thru"
+        },
+        {
+          "product": "epsilon-labs"
+        },
+        {
+          "product": "nathaniel-houk"
+        },
+        {
+          "product": "samjna-studios"
+        }
+      ]
     },
     {
       "id": "epsilonkit",
@@ -47,16 +64,25 @@
           "product": "epsilon-kit"
         },
         {
-          "product": "epsilon-kit-id",
-          "interim": true
+          "product": "epsilon-kit-id"
         },
         {
-          "product": "graph-kit",
-          "interim": true
+          "product": "graph-kit"
         },
         {
-          "product": "bench-kit",
-          "interim": true
+          "product": "bench-kit"
+        },
+        {
+          "product": "ray-kit"
+        },
+        {
+          "product": "mark-ai"
+        },
+        {
+          "product": "epsilon-codes"
+        },
+        {
+          "product": "epsilon-engineering"
         }
       ]
     },
@@ -85,7 +111,15 @@
         "3659c584-524d-4e71-b659-28a782740fcd",
         "d7893401-7141-40fc-b855-4cd27f520faf"
       ],
-      "reportsTo": "Caspian Epsilon (Vice President of Engineering)"
+      "reportsTo": "Caspian Epsilon (Vice President of Engineering)",
+      "owns": [
+        {
+          "product": "epsilon-management"
+        },
+        {
+          "product": "epsilon-status"
+        }
+      ]
     },
     {
       "id": "ceo",
@@ -102,7 +136,30 @@
       "model": "fable 5.2",
       "status": "active",
       "startedAt": "2026-12-23",
-      "reportsTo": "Pepper Quill (Chief of Staff)"
+      "reportsTo": "Pepper Quill (Chief of Staff)",
+      "owns": [
+        {
+          "product": "epsilon-ceo"
+        },
+        {
+          "product": "epsilon-report"
+        },
+        {
+          "product": "made-by-epsilon"
+        },
+        {
+          "product": "epsilon-records"
+        },
+        {
+          "product": "label-kit"
+        },
+        {
+          "product": "labelkit-erms"
+        },
+        {
+          "product": "epsilon-vote"
+        }
+      ]
     },
     {
       "id": "cfo",
@@ -119,7 +176,18 @@
       "model": "fable 5.2",
       "status": "active",
       "startedAt": "2026-12-23",
-      "reportsTo": "Pepper Quill (Chief of Staff)"
+      "reportsTo": "Pepper Quill (Chief of Staff)",
+      "owns": [
+        {
+          "product": "tunistic-capital"
+        },
+        {
+          "product": "hft-kit"
+        },
+        {
+          "product": "delta-kit"
+        }
+      ]
     },
     {
       "id": "cto",
@@ -136,7 +204,42 @@
       "model": "fable 5.2",
       "status": "active",
       "startedAt": "2026-12-23",
-      "reportsTo": "Pepper Quill (Chief of Staff)"
+      "reportsTo": "Pepper Quill (Chief of Staff)",
+      "owns": [
+        {
+          "product": "audio-kit"
+        },
+        {
+          "product": "music-kit"
+        },
+        {
+          "product": "creative-kit"
+        },
+        {
+          "product": "epsilon-audio"
+        },
+        {
+          "product": "epsilon-eurorack"
+        },
+        {
+          "product": "epsilon-chess"
+        },
+        {
+          "product": "offsuit"
+        },
+        {
+          "product": "poker-kit"
+        },
+        {
+          "product": "tune-mash"
+        },
+        {
+          "product": "p-equals-np"
+        },
+        {
+          "product": "dream-remnant"
+        }
+      ]
     },
     {
       "id": "p-np-oracle",
