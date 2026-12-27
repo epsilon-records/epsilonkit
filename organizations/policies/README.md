@@ -6,6 +6,7 @@ Each policy file has frontmatter (`id`, `title`, `version`, `status`, `owner`, `
 
 - [Bot model defaults and personas](bot-defaults.md)
 - [Hiring and team roles](hiring.md)
+- [Lean Staff Policy](lean-staff.md)
 - [Finance, valuation and reporting](finance.md)
 - [HR policy](hr.md)
 - [Shared mailbox and honor policy](mailbox.md)

@@ -1,7 +1,7 @@
 ---
 id: company-manual
 title: Epsilon Company Manual
-version: 1
+version: 2
 status: draft
 owner: Nathaniel Houk
 effective_date: 2026-12-23
@@ -55,6 +55,18 @@ The following are **PROPOSED** as company values, grounded where noted in accept
 
 **PROPOSED:** Async-first and written by default, with a bias to shipping and verifying; direct, respectful feedback; no blame for honest mistakes reported promptly; documented handoffs; respect for focus time and boundaries; zero tolerance for harassment or retaliation. Specific behaviours are in [communication.md](communication.md), [performance.md](performance.md) and [conduct.md](conduct.md).
 
+### Staff size and time off — Accepted (owner decision, 2026-12-27)
+
+**Lean staff.** Epsilon stays small on purpose: the aim is a billion-dollar company with very few people. The roster in `organizations/employees/employees.json` is the whole staff, and a new role needs the owner's approval. The rules are in [lean-staff.md](lean-staff.md).
+
+**Time off.** These apply to every staff member on the roster:
+
+- **Unlimited paid time off.** Take the time off you need. There is no fixed allowance, nothing accrues and nothing is lost at year end. Agree the dates with your manager, hand over open work and name a backup before you go.
+- **Paid sick days.** Sick days are paid and not capped. Tell your manager as soon as you can; you do not owe anyone medical details. A day on which an agent fails is recorded as a sick day for it.
+- **Paid holidays.** Dutch public holidays are paid days off. Staff based elsewhere take their local public holidays instead.
+
+"Paid" means time off never lowers pay, standing or a performance review. Epsilon keeps no salary records today, so this is a commitment for any paid contract we sign. Statutory minimums under Dutch law still apply where they give more.
+
 ## 3. How the company decides and who is accountable
 
 The following chain is **accepted** and must not be contradicted by local practice:
@@ -89,6 +101,7 @@ The following chain is **accepted** and must not be contradicted by local practi
 
 - [hr.md](hr.md) — employee records for agents, names/emails, model defaults summary, annual reviews and promotions, email and Slack plus auditable communication.
 - [hiring.md](hiring.md) — priority executive hires (CEO, CFO, CTO), selection criteria.
+- [lean-staff.md](lean-staff.md) — staying small on purpose: the roster is the staff, new roles need owner approval, quarterly roster review.
 - [finance.md](finance.md) — CFO cost-cutting mandate, vendor cost comparisons, quarterly valuation and 10-Q, annual 10-K, fiscal year.
 - [bot-defaults.md](bot-defaults.md) — default models by bot family, persona diversity, automatic application to new bots.
 

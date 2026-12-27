@@ -45,7 +45,7 @@ All human workers (founder, employees, contractors) and anyone coordinating with
 - **PROPOSED — sick leave and emergency leave:** Notify the owner/manager as soon as practical; no expectation to check messages; handoff only if able. Follow Dutch statutory sick-pay/contract rules; sensitive medical details are not shared in Slack and are handled confidentially per [conduct.md](conduct.md) and [data-privacy.md](data-privacy.md).
 - **PROPOSED — parental/other statutory leave:** Follow applicable Dutch law and contract; owner/CFO/accountant should document arrangements before hires start.
 - **Accepted — agents have status, not leave:** Agent employee records support status values including `candidate`, `hired`, `active`, `paused`, `departed` (epsilonkit PR #8 `employees.schema.json`). Pausing an agent/routine is a recorded operational change, not informal time off. Agents do not accrue leave.
-- **PROPOSED — no PTO for agents:** Do not "reward" agents with time off; manage capacity through pausing, model routing, budgets and schedules. Humans should not be expected to cover agent runs manually during their leave; routines continue unless deliberately disabled.
+- **Accepted — time off (owner decision, 2026-12-27):** Unlimited paid time off, paid sick days and paid holidays apply to every staff member on the roster; see the [company manual](company-manual.md). Capacity is still managed through pausing, model routing, budgets and schedules. Humans should not be expected to cover agent runs manually during their leave; routines continue unless deliberately disabled.
 
 ### 3.4 Focus time
 
