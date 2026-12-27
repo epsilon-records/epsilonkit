@@ -2,9 +2,9 @@
 id: delivery-time
 title: RSI delivery time
 version: 1
-status: proposed
+status: draft
 owner: Nathaniel Houk
-effective_date: null
+effective_date: 2026-12-27
 supersedes: null
 ---
 
