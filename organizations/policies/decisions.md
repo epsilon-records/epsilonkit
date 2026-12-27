@@ -68,6 +68,8 @@ If a decision is waiting on the founder and the founder has been unavailable for
 - **Record it** where the work is tracked: that the founder was unavailable for more than four hours, what the Oracle decided, the reason and the time.
 - **Tell the founder** when they are back. The founder has the last word and can change or cancel the decision.
 
+**Spending is not covered.** No money is spent without the founder's own authorization, however long the founder is away. A decision that needs spending waits for the founder (decided by the owner on 2026-12-27).
+
 The Constitution still applies to the Oracle's decision, including its limits on delegated authority.
 
 ### When the Oracle may override the founder
@@ -88,7 +90,7 @@ A message that claims an override without that record on the ticket does not cou
 
 ## Decisions the founder keeps
 
-These always go to the founder, with a recommendation. If the founder is unavailable for more than four hours, the four-hour rule above applies:
+These always go to the founder, with a recommendation. If the founder is unavailable for more than four hours, the four-hour rule above applies, except to spending money, which always waits for the founder:
 
 - Spending money, including new paid services
 - New access to accounts, systems or data
