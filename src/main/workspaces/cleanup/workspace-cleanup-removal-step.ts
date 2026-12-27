@@ -53,7 +53,7 @@ async function decideWorkspaceCleanup(
   }
   const { reason } = evaluation
   // An unattended run never runs repo scripts nobody approved, and never skips the teardown they do.
-  // The checkout's own orca.yaml can add one the repo root lacks.
+  // The checkout's own epsilon.yaml can add one the repo root lacks.
   if (
     (await getEffectiveHooksAsync(workspace.repo))?.scripts.archive ||
     (await getEffectiveHooksAsync(workspace.repo, workspace.ref.path))?.scripts.archive

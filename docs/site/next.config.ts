@@ -13,6 +13,12 @@ const nextConfig: NextConfig = {
         source: '/docs/index',
         destination: '/docs',
         permanent: true
+      },
+      {
+        // Why: the page moved when the config file was renamed; keep old links working.
+        source: '/docs/model/orca-yaml',
+        destination: '/docs/model/epsilon-yaml',
+        permanent: true
       }
     ]
   },

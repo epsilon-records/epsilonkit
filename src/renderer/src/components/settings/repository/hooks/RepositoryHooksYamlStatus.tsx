@@ -41,18 +41,18 @@ function getYamlStateCopy(
       return {
         heading: t(
           'worktree.archiveTrust.inspectionFailed',
-          "Couldn't load orca.yaml for approval."
+          "Couldn't load epsilon.yaml for approval."
         ),
         description: t(
           'worktree.archiveTrust.inspectionFailedDescription',
-          'Check that the repository host is reachable and orca.yaml is valid, then try again.'
+          'Check that the repository host is reachable and epsilon.yaml is valid, then try again.'
         )
       }
     case 'update-available':
       return {
         heading: t(
           'auto.components.settings.RepositoryHooksSection.623e0c9f31',
-          '`orca.yaml` could not be parsed'
+          '`epsilon.yaml` could not be parsed'
         ),
         description: t(
           'auto.components.settings.RepositoryHooksSection.aba825233f',
@@ -63,7 +63,7 @@ function getYamlStateCopy(
       return {
         heading: t(
           'auto.components.settings.RepositoryHooksSection.623e0c9f31',
-          '`orca.yaml` could not be parsed'
+          '`epsilon.yaml` could not be parsed'
         ),
         description: t(
           'auto.components.settings.RepositoryHooksSection.0cc712b823',
@@ -115,7 +115,7 @@ function ExampleTemplateCard({
       <p className="text-[10px] tracking-[0.18em] text-muted-foreground">
         {t('auto.components.settings.RepositoryHooksSection.175daba180', 'Example')}{' '}
         <code className="rounded bg-muted px-1 py-0.5">
-          {t('auto.components.settings.RepositoryHooksSection.39da2ae12f', 'orca.yaml')}
+          {t('auto.components.settings.RepositoryHooksSection.39da2ae12f', 'epsilon.yaml')}
         </code>{' '}
         {t('auto.components.settings.RepositoryHooksSection.95a0411b3e', 'template')}
       </p>
@@ -173,11 +173,11 @@ function YamlScriptsDisclosure({
                     loaded
                       ? t(
                           'auto.components.settings.RepositoryHooksSection.yamlDetected',
-                          '<yaml>orca.yaml</yaml> detected'
+                          '<yaml>epsilon.yaml</yaml> detected'
                         )
                       : t(
                           'auto.components.settings.RepositoryHooksSection.yamlNotDetected',
-                          'No <yaml>orca.yaml</yaml> detected'
+                          'No <yaml>epsilon.yaml</yaml> detected'
                         )
                   }
                   components={YAML_CODE_COMPONENTS}

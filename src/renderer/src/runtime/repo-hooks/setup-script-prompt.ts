@@ -199,7 +199,7 @@ export function buildImportedHookSettings(
     ...defaults,
     ...current,
     setupRunPolicy: current?.setupRunPolicy ?? defaults.setupRunPolicy,
-    // Why: leave local-only implicit so clearing the imported script falls back to orca.yaml.
+    // Why: leave local-only implicit so clearing the imported script falls back to epsilon.yaml.
     commandSourcePolicy:
       current?.commandSourcePolicy === 'local-only'
         ? 'local-only'

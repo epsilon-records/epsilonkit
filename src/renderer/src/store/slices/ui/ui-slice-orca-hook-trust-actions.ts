@@ -32,12 +32,15 @@ function showLocalSaveError(silent?: boolean): void {
   if (silent) {
     return
   }
-  toast.error(translate('worktree.archiveTrust.saveFailed', "Couldn't save orca.yaml approval."), {
-    description: translate(
-      'worktree.archiveTrust.saveFailedDescription',
-      'Check that the repository host is reachable, then try again.'
-    )
-  })
+  toast.error(
+    translate('worktree.archiveTrust.saveFailed', "Couldn't save epsilon.yaml approval."),
+    {
+      description: translate(
+        'worktree.archiveTrust.saveFailedDescription',
+        'Check that the repository host is reachable, then try again.'
+      )
+    }
+  )
 }
 
 function persistLocalHookTrustMutation(

@@ -4,7 +4,7 @@
   "pages": [
     "worktrees",
     "multi-repo-projects",
-    "orca-yaml",
+    "epsilon-yaml",
     "secrets-and-environment",
     "tabs-panes-splits",
     "agents-sessions",

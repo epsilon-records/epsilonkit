@@ -2107,7 +2107,7 @@ async function performLocalWorktreeCreate(
     )
     if (lacksApproval) {
       setupApprovalWarning =
-        'orca.yaml setup skipped because it was not approved; approve it in Orca or pass --setup run to run it.'
+        'epsilon.yaml setup skipped because it was not approved; approve it in Orca or pass --setup run to run it.'
     }
     // Only the approved content may run; the client re-prompts with the branch's.
     const setupDecision = setupTrustMismatch || lacksApproval ? 'skip' : args.setupDecision

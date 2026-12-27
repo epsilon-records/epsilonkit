@@ -155,16 +155,16 @@ export function RepositoryHooksSection({
           !showArchive
             ? t(
                 'settings.groupHooks.description',
-                'Run in the shared folder when creating a workspace. Local scripts stay here. Your team shares `orca.yaml`.'
+                'Run in the shared folder when creating a workspace. Local scripts stay here. Your team shares `epsilon.yaml`.'
               )
             : isFolder
               ? t(
                   'components.settings.RepositoryHooksSection.folderDescription',
-                  'Run in the shared folder when creating or removing a workspace. Local scripts stay here. Your team shares `orca.yaml`.'
+                  'Run in the shared folder when creating or removing a workspace. Local scripts stay here. Your team shares `epsilon.yaml`.'
                 )
               : t(
                   'auto.components.settings.RepositoryHooksSection.8567127a40',
-                  'Run when creating or archiving worktrees. Local scripts stay on this computer. Your team shares `orca.yaml`.'
+                  'Run when creating or archiving worktrees. Local scripts stay on this computer. Your team shares `epsilon.yaml`.'
                 )
         }
       >
@@ -307,7 +307,7 @@ export function RepositoryHooksSection({
           title={t('auto.components.settings.RepositoryHooksSection.c9bc1bfd8f', 'Advanced')}
           description={t(
             'auto.components.settings.RepositoryHooksSection.610d90fdbd',
-            'Command source and orca.yaml details.'
+            'Command source and epsilon.yaml details.'
           )}
           className="py-4"
           forceVisible={forceVisible}
