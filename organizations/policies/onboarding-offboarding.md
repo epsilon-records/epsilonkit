@@ -25,10 +25,10 @@ All human hires/contractors/founders, and all AI agents, bots, orchestrators, su
 ### 3.1 Human hiring and onboarding
 
 - **Accepted — hiring is owner-approved:** Hiring, spend and contracts are the owner's decisions; agents may draft role briefs when asked. Priority hires are CEO, CFO and CTO; selection considers temperament, vision, leadership and humour (owner-approved `hiring.md`, PR #8). Hiring needs documented legal/contract review (see [legal.md](legal.md)).
-- **Accepted — salary/equity visibility:** Each worker can see their own salary and equity record (owner-approved `hr.md` and `hiring.md`, PR #8). Compensation policy is in [performance.md](performance.md).
+- **Accepted — reviews and promotions:** Every worker gets an annual performance review and promotions are recorded; Epsilon keeps no salary, equity or bonus records. See [performance.md](performance.md).
 - **PROPOSED — pre-start requirements:** Before any access is granted: signed employment/contractor agreement, IP assignment/confidentiality terms, right-to-work/identity verification where applicable, tax/payroll setup, conflict-of-interest declaration, emergency contact, and security/privacy acknowledgement. No access before these are recorded.
 - **PROPOSED — human onboarding checklist:**
-  1. Owner/hiring manager confirms offer/contract, start date, role charter and compensation in writing; creates Linear onboarding issue.
+  1. Owner/hiring manager confirms offer/contract, start date, role charter in writing; creates Linear onboarding issue.
   2. People/owner sets up payroll/contractor and statutory records with accountant; verifies right-to-work and tax location.
   3. IT/security owner creates accounts with least privilege: company email, Slack, Linear, GitHub org (role/team), Orca, secret-manager access, and product tools only as needed; enforce MFA/SSO/hardware key where supported; do not share credentials.
   4. Issue/manage device per [security.md](security.md) device policy; ensure disk encryption, updates, screen lock and approved software.

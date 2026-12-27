@@ -49,7 +49,7 @@ It runs every Wednesday at 09:00 UTC, the day after the weekly release, so a syn
 
 Every sync needs:
 
-- All checks passing, including the secret scan, which GitHub does not currently require for merging. A false alarm needs a written reason from Marlowe Aldridge.
+- All checks passing, including the secret scan, which GitHub does not currently require for merging. A false alarm needs a written reason from the CTO.
 - A comparison showing that our own changes are still there.
 - The code owner's review of every conflict and every file that both sides changed. Automatic review tools skip pull requests this large.
 
