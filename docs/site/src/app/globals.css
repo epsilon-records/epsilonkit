@@ -405,12 +405,12 @@ figure.shiki {
   box-shadow: var(--shadow);
 }
 
+/* Fumadocs colours tokens from the light theme unless .dark is set; the specimen is always dark. */
 figure.shiki code span {
-  color: var(--shiki-dark, inherit);
+  color: var(--shiki-dark, inherit) !important;
 }
 
 /* Fumadocs cards and callouts lift the same way as every Epsilon card. */
-[data-card],
 .fd-card,
 [class*='fd-callout'] {
   border: var(--border-width) solid var(--line);
