@@ -31,8 +31,11 @@ const sentNames = (...names: string[]): string[] =>
 describe('the bot names sent to the connector cloud, which names Slack apps after them', () => {
   it('sends First Last without the title', () => {
     expect(
-      sentNames('Pepper Quill (Personal Assistant)', 'Fenwick Vance (General Manager, Music)')
-    ).toEqual(['Pepper Quill', 'Fenwick Vance'])
+      sentNames(
+        'Pepper Quill (Personal Assistant)',
+        'Rune Voss (Principal Infrastructure Engineer)'
+      )
+    ).toEqual(['Pepper Quill', 'Rune Voss'])
   })
 
   it('leaves names that are not First Last (Title) alone', () => {
