@@ -56,7 +56,7 @@ Brand values are edited only in Penpot. `tokens.json` is exported from Penpot an
 | Plugins                                                         | Malachite `#5cc3a3`       |
 | Eurorack                                                        | Azurite `#4fb3e8`         |
 | Afterhour                                                       | Orange `#ff693c`          |
-| EpsilonKit, EpsilonKit ID, GraphKit, BenchKit, RayKit, PokerKit | Blue `#284fff`, white ink |
+| EpsilonKit, Epsilon ID, GraphKit, BenchKit, RayKit, PokerKit | Blue `#284fff`, white ink |
 | JumpThru                                                        | Violet `#ae95ff`          |
 | TuneMash                                                        | Pink `#ff86dc`            |
 | CreativeKit                                                     | Cyan `#5fe3ee`            |
@@ -104,7 +104,7 @@ Neobrutalism is the building. Cyberpunk is one lit sign on it.
 - Use the mark in black on the accent, or in the accent on near-black. The EpsilonKit family uses white on blue. The "Made by Epsilon" line is always black on lime.
 - Do not stretch, rotate, outline, recolour, add a shadow to, or animate the mark.
 - The repository's licence does not cover the Epsilon name and logo, which are protected by the Epsilon Records trademark.
-- Write names exactly: Epsilon, Epsilon Records, Epsilon Audio, Epsilon Labs, Epsilon Chess, LabelKit, AudioKit, EpsilonKit, EpsilonKit ID, CreativeKit, MusicKit, PokerKit, GraphKit, DeltaKit, HFTKit, BenchKit, RayKit, MarkAI, JumpThru, TuneMash, Offsuit, Afterhour, Tunistic Capital, P = NP.
+- Write names exactly: Epsilon, Epsilon Records, Epsilon Audio, Epsilon Labs, Epsilon Chess, LabelKit, AudioKit, EpsilonKit, Epsilon ID, CreativeKit, MusicKit, PokerKit, GraphKit, DeltaKit, HFTKit, BenchKit, RayKit, MarkAI, JumpThru, TuneMash, Offsuit, Afterhour, Tunistic Capital, P = NP.
 
 ## Icons
 

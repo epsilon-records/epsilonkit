@@ -36,7 +36,7 @@
         },
         {
           "id": "epsilon-kit-id",
-          "name": "EpsilonKit ID",
+          "name": "Epsilon ID",
           "type": "software",
           "url": "https://epsilonkit.id/",
           "repo": "epsilon-records/epsilonkit-id",
