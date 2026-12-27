@@ -18,7 +18,7 @@ Set a fair, evidence-based approach to feedback, annual performance review, prom
 
 ## 2. Scope
 
-All human workers (founder, employees, contractors) and all AI agents, bots, orchestrators, workers and routines. Agent performance applies to models/prompts/autonomy and is reported to the owner.
+All human workers (founder, employees, contractors) and all AI agents, orchestrators, workers and routines. Agent performance applies to models/prompts/autonomy and is reported to the owner.
 
 ## 3. Policy statements
 
@@ -31,7 +31,7 @@ All human workers (founder, employees, contractors) and all AI agents, bots, orc
 
 ### 3.2 Annual performance reviews and feedback
 
-- **Accepted — annual performance review (owner decision, 2026-12-27):** Every staff member, human or agent, gets one written performance review a year. It records a rating, the evidence behind it and a short summary, and names the reviewer. The owner approves each review. Reviews are kept in the private `epsilon-organization` repository under `performance/annual-reviews.json`, keyed by bot id, and are never copied into this public repository.
+- **Accepted — annual performance review (owner decision, 2026-12-27):** Every staff member, human or agent, gets one written performance review a year. It records a rating, the evidence behind it and a short summary, and names the reviewer. The owner approves each review. Reviews are kept in the private `epsilon-organization` repository under `performance/annual-reviews.json`, keyed by agent id, and are never copied into this public repository.
 - **PROPOSED — continuous feedback:** Feedback is specific, timely, behavioural and recorded in writing (1:1 notes, Linear/HR file, Slack summary for quick kudos). Ask for and give feedback in both directions.
 - **PROPOSED — review cadence:** Lightweight quarterly check-ins focused on goals, blockers, growth and values; an annual formal review with self-assessment, manager/owner review and 360 feedback from regular collaborators. While the team is small, the owner conducts documented quarterly check-ins and an annual review.
 - **PROPOSED — goals and expectations:** Each human has a written role charter and 1–3 outcome goals per quarter (or project-based equivalent), agreed with the owner/manager and reviewed for changes. Goals should connect to company priorities and verified outcomes.
@@ -42,7 +42,7 @@ All human workers (founder, employees, contractors) and all AI agents, bots, orc
 ### 3.3 Agent performance and evaluation
 
 - **Accepted — weekly agent quality metrics:** Agent quality is measured weekly against a baseline: PRs merged/closed unmerged, commits per PR, review findings per PR, escalations and held items, plus token cost where known. A prompt lesson stays only if the targeted numbers move.
-- **Accepted — verification and rollback:** Prompt/protocol changes cite the issue/failed run they answer, state an observable pass test, and report pass/fail on the following runs; failed/regressing changes are reverted. Model/persona default changes approved by owner are in `bot-defaults.md` (PR #8).
+- **Accepted — verification and rollback:** Prompt/protocol changes cite the issue/failed run they answer, state an observable pass test, and report pass/fail on the following runs; failed/regressing changes are reverted. Model/persona default changes approved by owner are in `agent-defaults.md` (PR #8).
 - **PROPOSED — role scorecards:** Define per-role scorecards combining: outcome quality (verified PRs/features/docs), reliability (CI pass, incident/rework rate, follow-through), safety/compliance (unauthorised actions target zero, secrets incidents zero, audit completeness), collaboration (protocol clarity, escalation quality, handoff quality), and cost/efficiency (tokens/cost per task, model tier compliance). Use a small balanced set; avoid measuring only volume.
 - **PROPOSED — evaluation cadence:** Weekly automated quality report (accepted); monthly owner/Oracle review of agent scorecards, escalations, incidents and cost; quarterly evaluation of prompts/playbooks/model routing against a small task/eval set. Any autonomy expansion requires owner approval and evidence of reliable, safe performance.
 - **PROPOSED — agent feedback loop:** Human/orchestrator feedback to an agent must be recorded in the task record/prompt/playbook review (not only in ephemeral chat), with concrete examples and expected behaviour. An agent's "improvement" is better prompts, tools, model routing, permissions or role scope.
@@ -110,7 +110,7 @@ All human workers (founder, employees, contractors) and all AI agents, bots, orc
 ## 8. Related pages and decisions
 
 - [company-manual.md](company-manual.md), [org-and-roles.md](org-and-roles.md), [onboarding-offboarding.md](onboarding-offboarding.md), [communication.md](communication.md), [ai-usage.md](ai-usage.md), [spend-and-vendors.md](spend-and-vendors.md), [conduct.md](conduct.md)
-- `epsilon-records/epsilonkit` PR #8: [hr.md](hr.md), [hiring.md](hiring.md), [finance.md](finance.md), [bot-defaults.md](bot-defaults.md)
+- `epsilon-records/epsilonkit` PR #8: [hr.md](hr.md), [hiring.md](hiring.md), [finance.md](finance.md), [agent-defaults.md](agent-defaults.md)
 - Supporting decisions and runbooks: the private knowledge repository
 
 ## 9. Open decisions for the owner

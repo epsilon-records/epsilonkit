@@ -18,7 +18,7 @@ Define how Epsilon communicates internally and externally: official channels, re
 
 ## 2. Scope
 
-All communication for Epsilon Records work, including the founder, future employees and contractors, AI agents/bots/orchestrators/workers/subagents, scheduled routines, and Orca sessions. It covers internal coordination and external/customer channels. Marketing content approval is in [marketing.md](marketing.md); incident communication is in [incident-response.md](incident-response.md); data handling rules are in [data-privacy.md](data-privacy.md).
+All communication for Epsilon Records work, including the founder, future employees and contractors, AI agents/orchestrators/workers/subagents, scheduled routines, and Orca sessions. It covers internal coordination and external/customer channels. Marketing content approval is in [marketing.md](marketing.md); incident communication is in [incident-response.md](incident-response.md); data handling rules are in [data-privacy.md](data-privacy.md).
 
 ## 3. Policy statements
 

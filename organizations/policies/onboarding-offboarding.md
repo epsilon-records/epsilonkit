@@ -10,15 +10,15 @@ supersedes: null
 
 # Onboarding, Provisioning and Offboarding Policy
 
-> **Status: draft.** Items marked **PROPOSED** need the owner's decision. Items marked **Accepted** restate existing decisions in the private knowledge repository or the owner-approved baseline in `epsilonkit` PR #8. This page complements — and does not repeat — `hiring.md`, `hr.md`, `bot-defaults.md` and `finance.md` in epsilonkit PR #8.
+> **Status: draft.** Items marked **PROPOSED** need the owner's decision. Items marked **Accepted** restate existing decisions in the private knowledge repository or the owner-approved baseline in `epsilonkit` PR #8. This page complements — and does not repeat — `hiring.md`, `hr.md`, `agent-defaults.md` and `finance.md` in epsilonkit PR #8.
 
 ## 1. Purpose
 
-Make joining, provisioning, changing and leaving Epsilon reliable and secure for both humans and AI agents/bots. Every worker should have a clear owner, least-privilege access, an auditable identity, a handoff plan and a clean offboarding path that leaves no orphaned credentials or schedules.
+Make joining, provisioning, changing and leaving Epsilon reliable and secure for both humans and AI agents. Every worker should have a clear owner, least-privilege access, an auditable identity, a handoff plan and a clean offboarding path that leaves no orphaned credentials or schedules.
 
 ## 2. Scope
 
-All human hires/contractors/founders, and all AI agents, bots, orchestrators, subagents, workers and scheduled routines acting for Epsilon. Covers provisioning, credentials, devices, records, knowledge transfer and decommissioning. It does not replace the hiring criteria or compensation baseline in `hiring.md`/`hr.md`/`finance.md` (epsilonkit PR #8).
+All human hires/contractors/founders, and all AI agents, orchestrators, subagents, workers and scheduled routines acting for Epsilon. Covers provisioning, credentials, devices, records, knowledge transfer and decommissioning. It does not replace the hiring criteria or compensation baseline in `hiring.md`/`hr.md`/`finance.md` (epsilonkit PR #8).
 
 ## 3. Policy statements
 
@@ -38,13 +38,13 @@ All human hires/contractors/founders, and all AI agents, bots, orchestrators, su
 
 ### 3.2 Agent/bot hiring and onboarding
 
-- **Accepted — employee record required:** Every agent has an employee record in `epsilon-records/epsilonkit` with first, middle and last name, `@madebyepsilon.com` email, bot, role, model, status and start date; records are reachable by GUI, API and CLI. New agents are hired through the hiring flow, which creates the record and applies model/persona defaults from `bot-defaults.md`/`hr.md` (owner-approved, PR #8; schema in `organizations/employees/employees.schema.json`).
-- **Accepted — model defaults and personas:** Default models by bot family, diverse personas, and automatic application to new bots are in owner-approved `bot-defaults.md` (PR #8). This page does not override them; it adds lifecycle and access controls.
+- **Accepted — employee record required:** Every agent has an employee record in `epsilon-records/epsilonkit` with first, middle and last name, `@madebyepsilon.com` email, agent id, role, model, status and start date; records are reachable by GUI, API and CLI. New agents are hired through the hiring flow, which creates the record and applies model/persona defaults from `agent-defaults.md`/`hr.md` (owner-approved, PR #8; schema in `organizations/employees/employees.schema.json`).
+- **Accepted — model defaults and personas:** Default models by agent family, diverse personas, and automatic application to new agents are in owner-approved `agent-defaults.md` (PR #8). This page does not override them; it adds lifecycle and access controls.
 - **Accepted — new providers/accounts need the owner:** A new model provider is a new vendor/spend and needs the owner's approval; private code needs specific approval per provider. Agents do not create accounts or accept DPAs. Agents do not copy themselves or create self-perpetuating processes.
 - **PROPOSED — agent onboarding request:** The proposed human accountable owner opens a Linear issue describing role, purpose, scope, repos/systems, tools, model/provider, budget, autonomy class (see [ai-usage.md](ai-usage.md)), reporting line and success/verification test. Owner approval is recorded before creating the agent or granting access.
 - **PROPOSED — agent provisioning checklist:**
-  1. Create/update employee record (`status: hired` → `active`) with name, `@madebyepsilon.com` email, bot, role, model, reporting line/human owner, start date; apply `bot-defaults.md`.
-  2. Create bot identity/signature (`**<Role>:**`/session name) for Orca, GitHub, Linear and board messages; agent comments are signed.
+  1. Create/update employee record (`status: hired` → `active`) with name, `@madebyepsilon.com` email, agent id, role, model, reporting line/human owner, start date; apply `agent-defaults.md`.
+  2. Create agent identity/signature (`**<Role>:**`/session name) for Orca, GitHub, Linear and board messages; agent comments are signed.
   3. Provision least-privilege credentials only for required repos/systems: scoped GitHub tokens/apps, Orca workspace/session, Linear/GitHub board access, read/write product access as required. Store secrets in approved secret manager, never in prompts, chat, code, logs or manifests; inject via runtime environment.
   4. Configure model/provider budget and autonomy class; set stop/kill switch (pause session, disable routine, revoke token) and audit logging (Orca session retention per [ai-usage.md](ai-usage.md)).
   5. Write/refresh `AGENTS.md`/prompt/playbook with boundaries, protocol, repos, checks, escalation path and no-merge/deploy rules where applicable.
@@ -75,7 +75,7 @@ All human hires/contractors/founders, and all AI agents, bots, orchestrators, su
 - **PROPOSED — agent decommission checklist:**
   1. Decide reason/date and owner approval; set employee record status `paused` or `departed` as appropriate; note decommission reason.
   2. Disable/remove schedules and routines (cloud routines, GitHub Actions, cron/webhooks) and revoke Orca sessions. Verify no remaining triggers/self-scheduling.
-  3. Revoke tokens, API keys, bot accounts, webhooks and repo/system access; rotate any shared secret the agent could read; remove from allowlists.
+  3. Revoke tokens, API keys, agent accounts, webhooks and repo/system access; rotate any shared secret the agent could read; remove from allowlists.
   4. Archive audit/execution traces per [ai-usage.md](ai-usage.md) retention and legal hold; do not delete incident evidence.
   5. Knowledge transfer: move outstanding work/issues to a human/agent owner in Linear/board; capture playbooks, prompts, runbooks, decisions and lessons in version control; update documentation/manifest/employee registry.
   6. Remove/decommission ephemeral branches, worktrees, test data and cloud resources per [security.md](security.md) and data retention; do not delete customer data without owner approval.
@@ -107,7 +107,7 @@ All human hires/contractors/founders, and all AI agents, bots, orchestrators, su
 2. Provision minimal accounts/device per checklist; record access; enforce MFA and security acknowledgements.
 3. Run orientation and assign first outcomes; review at 30 days and 90 days; add to access review calendar.
 
-### 5.2 Start an agent/bot
+### 5.2 Start an agent
 
 1. Submit agent onboarding request with role/scope/owner/autonomy/model/budget/test plan.
 2. Owner approves (vendor/model/provider/spend if new); create employee record + defaults.
@@ -146,7 +146,7 @@ All human hires/contractors/founders, and all AI agents, bots, orchestrators, su
 ## 8. Related pages and decisions
 
 - [company-manual.md](company-manual.md), [org-and-roles.md](org-and-roles.md), [security.md](security.md), [ai-usage.md](ai-usage.md), [data-privacy.md](data-privacy.md), [performance.md](performance.md), [legal.md](legal.md), [spend-and-vendors.md](spend-and-vendors.md)
-- `epsilon-records/epsilonkit` PR #8: [hr.md](hr.md), [hiring.md](hiring.md), [bot-defaults.md](bot-defaults.md), [finance.md](finance.md), `organizations/employees/employees.schema.json`
+- `epsilon-records/epsilonkit` PR #8: [hr.md](hr.md), [hiring.md](hiring.md), [agent-defaults.md](agent-defaults.md), [finance.md](finance.md), `organizations/employees/employees.schema.json`
 - Supporting decisions and runbooks: the private knowledge repository
 
 ## 9. Open decisions for the owner

@@ -20,7 +20,7 @@ It is written for a small, AI-native company: people working with an auditable w
 
 **Scope.** This manual covers all work and conduct of Epsilon Records, its human founder/employees/contractors, its AI agents, orchestrators, workers, routines and Orca sessions, and its external communications and vendors. Product-specific technical decisions remain in each project's decision log and `AGENTS.md`.
 
-**Placement.** Canonical copies live in `epsilon-records/epsilonkit` under `organizations/policies/`, alongside the existing owner-approved pages [hr.md](hr.md), [hiring.md](hiring.md), [finance.md](finance.md) and [bot-defaults.md](bot-defaults.md). This page is a non-policy index and is not listed in [manifest.json](manifest.json); the 14 policy pages it indexes are listed there with status `draft`.
+**Placement.** Canonical copies live in `epsilon-records/epsilonkit` under `organizations/policies/`, alongside the existing owner-approved pages [hr.md](hr.md), [hiring.md](hiring.md), [finance.md](finance.md) and [agent-defaults.md](agent-defaults.md). This page is a non-policy index and is not listed in [manifest.json](manifest.json); the 14 policy pages it indexes are listed there with status `draft`.
 
 ## 2. Company facts and draft identity
 
@@ -102,7 +102,7 @@ The following chain is **accepted** and must not be contradicted by local practi
 | Performance and promotion    | [performance.md](performance.md)                       | draft  | Feedback, annual reviews, promotion, recognition (human and agent)                                                                             |
 | Engineering                  | [engineering.md](engineering.md)                       | draft  | Decision records, specs, PR review, release train, CI frugality, branch protection, testing, blameless postmortems, secrets, least privilege   |
 | Data and privacy             | [data-privacy.md](data-privacy.md)                     | draft  | GDPR posture, controller/contact, classification, retention, AI training/data-use boundaries, customer data                                    |
-| AI usage                     | [ai-usage.md](ai-usage.md)                             | draft  | Model/provider budgets, approval gates, autonomy classes, audit trails, prompt and playbook governance, bot defaults                           |
+| AI usage                     | [ai-usage.md](ai-usage.md)                             | draft  | Model/provider budgets, approval gates, autonomy classes, audit trails, prompt and playbook governance, agent defaults                         |
 | Spend and vendors            | [spend-and-vendors.md](spend-and-vendors.md)           | draft  | Spend approval, budgets, procurement, expenses, vendor management (extends `finance.md`)                                                       |
 | Security                     | [security.md](security.md)                             | draft  | Access control, device policy, incident reporting, backups and DR, least privilege                                                             |
 | Incident response            | [incident-response.md](incident-response.md)           | draft  | Ownership, on-call proposal, incident severities, response, comms, blameless postmortems                                                       |
@@ -116,9 +116,9 @@ The following chain is **accepted** and must not be contradicted by local practi
 - [hiring.md](hiring.md) — priority executive hires (CEO, CFO, CTO), selection criteria.
 - [lean-staff.md](lean-staff.md) — staying small on purpose: the roster is the staff, new roles need owner approval, quarterly roster review.
 - [finance.md](finance.md) — CFO cost-cutting mandate, vendor cost comparisons, quarterly valuation and 10-Q, annual 10-K, fiscal year.
-- [bot-defaults.md](bot-defaults.md) — default models by agent family, persona diversity, automatic application to new agents.
+- [agent-defaults.md](agent-defaults.md) — default models by agent family, persona diversity, automatic application to new agents.
 
-Recommended absorption: `org-and-roles.md` and `performance.md` should be read with `hr.md` and `hiring.md`; `spend-and-vendors.md` extends `finance.md`; `onboarding-offboarding.md` and `ai-usage.md` extend `bot-defaults.md` and `hiring.md`. Do not copy their text into new pages; link to them after placement.
+Recommended absorption: `org-and-roles.md` and `performance.md` should be read with `hr.md` and `hiring.md`; `spend-and-vendors.md` extends `finance.md`; `onboarding-offboarding.md` and `ai-usage.md` extend `agent-defaults.md` and `hiring.md`. Do not copy their text into new pages; link to them after placement.
 
 ## 5. Policy status, versioning and change control
 
@@ -168,5 +168,5 @@ These recur across chapters; each chapter lists its own **PROPOSED** items:
 ## 8. Related sources
 
 - The private knowledge repository: decision records, message protocol, glossary and runbooks.
-- `epsilon-records/epsilonkit` PR #8: `organizations/policies/` existing pages [hr.md](hr.md), [hiring.md](hiring.md), [finance.md](finance.md), [bot-defaults.md](bot-defaults.md); `organizations/employees/employees.schema.json` for employee records; `organizations/policies/manifest.mjs` for manifest validation.
+- `epsilon-records/epsilonkit` PR #8: `organizations/policies/` existing pages [hr.md](hr.md), [hiring.md](hiring.md), [finance.md](finance.md), [agent-defaults.md](agent-defaults.md); `organizations/employees/employees.schema.json` for employee records; `organizations/policies/manifest.mjs` for manifest validation.
 - The draft pages and [manifest.json](manifest.json) in this folder.

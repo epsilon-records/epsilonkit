@@ -43,7 +43,7 @@ node organizations/employees/employees.mjs update epsilonkit --status active
 node organizations/employees/employees.mjs leave epsilonkit --type sick --date 2026-12-24
 ```
 
-Set `EPSILONKIT_EMPLOYEES_FILE` to use another file. `hire` derives the id and email, applies model defaults from `organizations/policies/bot-defaults.md` when `--model` is omitted, and validates the whole registry atomically.
+Set `EPSILONKIT_EMPLOYEES_FILE` to use another file. `hire` derives the id and email, applies model defaults from `organizations/policies/agent-defaults.md` when `--model` is omitted, and validates the whole registry atomically.
 
 ## Hiring flow
 

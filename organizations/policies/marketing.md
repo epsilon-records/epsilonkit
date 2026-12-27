@@ -117,7 +117,7 @@ All public-facing communication by or about Epsilon Records and its brands (publ
 
 - [company-manual.md](company-manual.md), [communication.md](communication.md), [legal.md](legal.md), [data-privacy.md](data-privacy.md), [incident-response.md](incident-response.md), [ai-usage.md](ai-usage.md), [engineering.md](engineering.md)
 - Supporting decisions and runbooks: the private knowledge repository
-- Owner-approved baseline: [hr.md](hr.md) (communication channels), [bot-defaults.md](bot-defaults.md) (personas)
+- Owner-approved baseline: [hr.md](hr.md) (communication channels), [agent-defaults.md](agent-defaults.md) (personas)
 
 ## 9. Open decisions for the owner
 

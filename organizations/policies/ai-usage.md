@@ -10,7 +10,7 @@ supersedes: null
 
 # AI Usage, Autonomy and Audit Policy
 
-> **Status: draft.** Items marked **PROPOSED** need the owner's decision. Items marked **Accepted** restate existing decisions in the private knowledge repository or the owner-approved baseline in `epsilonkit` PR #8. This page complements `bot-defaults.md` in epsilonkit PR #8; it does not repeat model defaults or persona rules.
+> **Status: draft.** Items marked **PROPOSED** need the owner's decision. Items marked **Accepted** restate existing decisions in the private knowledge repository or the owner-approved baseline in `epsilonkit` PR #8. This page complements `agent-defaults.md` in epsilonkit PR #8; it does not repeat model defaults or persona rules.
 
 ## 1. Purpose
 
@@ -26,7 +26,7 @@ All use of AI by Epsilon: internal agent workforce (Oracle, orchestrators, Codex
 
 - **Accepted — model routing and tiering:** Match the model tier to the task: the most capable tiers are used only where justified, and routine checks use lighter tiers. Every subagent call names its model, and use of a top tier needs a one-line reason in the report. Shared prompts are model-neutral. Current routing is kept in the private knowledge repository.
 - **Accepted — new vendors/providers need the owner:** Any new model provider or vendor requires the owner's approval, and private code goes to a provider only with the owner's specific approval. Only the Oracle asks the owner. Models used in reports and commits are named.
-- **Accepted — bot defaults:** Owner-approved defaults per bot family, persona diversity and automatic application to new bots are in `bot-defaults.md` and `hr.md` (PR #8). Changing defaults or personas is an owner policy decision; this page adds budget/autonomy/audit controls around them.
+- **Accepted — agent defaults:** Owner-approved defaults per agent family, persona diversity and automatic application to new agents are in `agent-defaults.md` and `hr.md` (PR #8). Changing defaults or personas is an owner policy decision; this page adds budget/autonomy/audit controls around them.
 - **PROPOSED — provider register:** Maintain an approved-provider list with allowed models/tiers, use cases, data-classification ceiling (Public/Internal/Confidential/Personal), retention/training terms, cost cap, owner/approver and review date. No shadow AI accounts or browser extensions processing company/customer data; no personal accounts for company work; agents don't create accounts. Keep credentials in approved secret manager, never in prompts/chat.
 
 ### 3.2 Budgets and cost controls
@@ -156,7 +156,7 @@ The following **accepted** authority split is the baseline:
 ## 8. Related pages and decisions
 
 - [company-manual.md](company-manual.md), [org-and-roles.md](org-and-roles.md), [communication.md](communication.md), [engineering.md](engineering.md), [data-privacy.md](data-privacy.md), [security.md](security.md), [incident-response.md](incident-response.md), [performance.md](performance.md), [spend-and-vendors.md](spend-and-vendors.md)
-- `epsilon-records/epsilonkit` PR #8: [bot-defaults.md](bot-defaults.md), [hr.md](hr.md), [hiring.md](hiring.md), `organizations/employees/employees.schema.json`
+- `epsilon-records/epsilonkit` PR #8: [agent-defaults.md](agent-defaults.md), [hr.md](hr.md), [hiring.md](hiring.md), `organizations/employees/employees.schema.json`
 - Supporting decisions and runbooks: the private knowledge repository
 
 ## 9. Open decisions for the owner

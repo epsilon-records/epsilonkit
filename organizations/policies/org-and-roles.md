@@ -18,7 +18,7 @@ This policy defines how Epsilon Records is organized, how human and AI-agent rol
 
 ## 2. Scope
 
-Applies to the founder, any future employees and contractors, all AI agents, bots, orchestrators, workers, subagents, scheduled routines and Orca sessions acting for Epsilon Records, and any vendor or volunteer acting on the company's behalf.
+Applies to the founder, any future employees and contractors, all AI agents, orchestrators, workers, subagents, scheduled routines and Orca sessions acting for Epsilon Records, and any vendor or volunteer acting on the company's behalf.
 
 ## 3. Policy statements
 
@@ -32,13 +32,13 @@ Applies to the founder, any future employees and contractors, all AI agents, bot
 
 ### 3.2 Human and AI roles
 
-- **Accepted — AI employee records:** Every agent has an employee record in `epsilon-records/epsilonkit` with first, middle and last name, `@madebyepsilon.com` email, bot, role, model, status and start date, reachable through GUI, API and CLI; new agents are hired through the hiring flow and receive model/persona defaults (owner-approved `hr.md`, `hiring.md`, `bot-defaults.md` in epsilonkit PR #8).
+- **Accepted — AI employee records:** Every agent has an employee record in `epsilon-records/epsilonkit` with first, middle and last name, `@madebyepsilon.com` email, agent id, role, model, status and start date, reachable through GUI, API and CLI; new agents are hired through the hiring flow and receive model/persona defaults (owner-approved `hr.md`, `hiring.md`, `agent-defaults.md` in epsilonkit PR #8).
 - **Accepted — AI chain of command:** The owner is at the top. The Oracle reports to the owner. Product orchestrators report to the Oracle. Subagents report to their orchestrator. Only the Oracle asks the owner. Oracle decisions are binding on orchestrators and subagents.
 - **Accepted — Codex is a worker, not a manager:** Codex takes only assigned issues in its approved repos, delivers one branch/PR per issue, runs repo checks, signs `**Codex:**`, never merges or deploys, and sends blockers to the Oracle. Codex may order/split its own existing queue when no scope, API, contract, merge or deploy is added.
 - **Accepted — standing roles change only by the owner:** Orchestrators and their routines are started, paused and resumed by the owner. Current status is kept in the private knowledge repository.
-- **Accepted — model tiering:** Match the model tier to the task, name the model for every subagent and justify top-tier use in one line. Owner-approved defaults per bot family are in `bot-defaults.md` (PR #8).
+- **Accepted — model tiering:** Match the model tier to the task, name the model for every subagent and justify top-tier use in one line. Owner-approved defaults per agent family are in `agent-defaults.md` (PR #8).
 - **Accepted — agents do not create accounts or self-perpetuate:** agents do not create accounts, accept DPAs, copy themselves or keep themselves running beyond schedules the owner controls.
-- **PROPOSED — human accountable owner for every AI role:** Each agent, bot, routine and autonomous workflow has a named human accountable owner recorded in its employee record or runbook. Where none is recorded, the owner is accountable. An agent never holds final accountability for a consequential decision.
+- **PROPOSED — human accountable owner for every AI role:** Each agent, routine and autonomous workflow has a named human accountable owner recorded in its employee record or runbook. Where none is recorded, the owner is accountable. An agent never holds final accountability for a consequential decision.
 - **PROPOSED — role charters:** Each standing human or AI role has a one-page charter covering purpose, inputs/outputs, repositories/systems it may access, autonomy class (see [ai-usage.md](ai-usage.md)), reporting line, handoff contract and human owner.
 
 ### 3.3 Chain of command, escalation and decision rights
@@ -88,7 +88,7 @@ Applies to the founder, any future employees and contractors, all AI agents, bot
 
 1. Draft a role charter (purpose, scope, systems, autonomy, reporting line, human owner).
 2. For a human role, confirm budget/contract/hiring approval with the owner and record in Linear.
-3. For an AI role, create the employee record/status per `hr.md`/`hiring.md`/`bot-defaults.md` (PR #8), complete [onboarding-offboarding.md](onboarding-offboarding.md) provisioning, and record model/provider budget.
+3. For an AI role, create the employee record/status per `hr.md`/`hiring.md`/`agent-defaults.md` (PR #8), complete [onboarding-offboarding.md](onboarding-offboarding.md) provisioning, and record model/provider budget.
 4. Link the role in the relevant team/manual page and assign a first concrete outcome.
 5. Review at 30 days and at the policy review cadence.
 
@@ -124,7 +124,7 @@ Applies to the founder, any future employees and contractors, all AI agents, bot
 ## 8. Related pages and decisions
 
 - [company-manual.md](company-manual.md), [communication.md](communication.md), [onboarding-offboarding.md](onboarding-offboarding.md), [performance.md](performance.md), [ai-usage.md](ai-usage.md), [security.md](security.md)
-- `epsilon-records/epsilonkit` PR #8: [hr.md](hr.md), [hiring.md](hiring.md), [bot-defaults.md](bot-defaults.md), `organizations/employees/employees.schema.json`
+- `epsilon-records/epsilonkit` PR #8: [hr.md](hr.md), [hiring.md](hiring.md), [agent-defaults.md](agent-defaults.md), `organizations/employees/employees.schema.json`
 - Supporting decisions and runbooks: the private knowledge repository
 
 ## 9. Open decisions for the owner
