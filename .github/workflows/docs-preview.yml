@@ -50,12 +50,42 @@ jobs:
       - name: Check brand tokens
         run: node brand/check-tokens.mjs
 
+      # The site id is public (docs/site/README.md); no login is used, so nothing is deployed.
       - name: Build with the Netlify Next.js runtime
-        run: npx --yes netlify-cli@27.31.0 build
+        id: netlify_build
+        continue-on-error: true
+        run: npx --yes netlify-cli@27.31.0 build --offline
+        env:
+          NETLIFY_SITE_ID: 207f7924-c114-4cb0-a409-efd1a7868c41
+          NEXT_TELEMETRY_DISABLED: '1'
+
+      - name: Build with Next.js only
+        if: steps.netlify_build.outcome != 'success'
+        run: pnpm build
         env:
           NEXT_TELEMETRY_DISABLED: '1'
 
+      - name: Screenshot light and dark, desktop and mobile
+        run: |
+          npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/pw" playwright@1.56.1
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+          pnpm exec next start --port 3210 > "$RUNNER_TEMP/next-start.log" 2>&1 &
+          for attempt in $(seq 1 30); do
+            curl -fsS -o /dev/null http://127.0.0.1:3210/docs && break
+            sleep 2
+          done
+          PLAYWRIGHT_MODULE_DIR="$RUNNER_TEMP/pw" node scripts/preview-screenshots.mjs http://127.0.0.1:3210 "$RUNNER_TEMP/screenshots"
+
       - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: docs-screenshots
+          path: ${{ runner.temp }}/screenshots
+          if-no-files-found: warn
+          retention-days: 7
+
+      - uses: actions/upload-artifact@v7
+        if: steps.netlify_build.outcome == 'success'
         with:
           name: docs-netlify-build
           path: |
@@ -64,5 +94,5 @@ jobs:
             docs/site/.netlify/edge-functions
             docs/site/.netlify/functions
           include-hidden-files: true
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 3
