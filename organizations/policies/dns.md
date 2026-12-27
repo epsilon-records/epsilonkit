@@ -53,7 +53,7 @@ This is the only case where DNS may be changed by hand, because no pull request 
 
 ## Plain DNS
 
-Our zones stay at Netlify DNS. We do not move them to Cloudflare, and we do not use DNS to put a proxy, bot check or captcha in front of our sites.
+Our zones stay at Netlify DNS. We do not move them to Cloudflare, and we do not use DNS to put a proxy, agent check or captcha in front of our sites.
 
 ## What dnscontrol cannot do
 

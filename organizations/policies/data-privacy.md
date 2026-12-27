@@ -18,7 +18,7 @@ Define how Epsilon Records handles personal data, customer data and confidential
 
 ## 2. Scope
 
-All personal data and confidential/customer data processed by Epsilon Records across websites, LabelKit, AudioKit, billing, Epsilon Audio sites, newsletters, support/email, analytics, backups, AI agent sessions/prompts/audit logs, vendor tools and employee/contractor records. Applies to all humans, agents, bots and processors acting for Epsilon.
+All personal data and confidential/customer data processed by Epsilon Records across websites, LabelKit, AudioKit, billing, Epsilon Audio sites, newsletters, support/email, analytics, backups, AI agent sessions/prompts/audit logs, vendor tools and employee/contractor records. Applies to all humans, agents and processors acting for Epsilon.
 
 ## 3. Policy statements
 

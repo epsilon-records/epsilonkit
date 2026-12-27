@@ -138,7 +138,7 @@ All first-party code, infrastructure-as-code, CI workflows, documentation, promp
 
 - [company-manual.md](company-manual.md), [security.md](security.md), [incident-response.md](incident-response.md), [ai-usage.md](ai-usage.md), [data-privacy.md](data-privacy.md), [spend-and-vendors.md](spend-and-vendors.md)
 - Supporting decisions and runbooks: the private knowledge repository
-- Owner-approved baseline: [hr.md](hr.md), [finance.md](finance.md), [bot-defaults.md](bot-defaults.md) (PR #8) where relevant
+- Owner-approved baseline: [hr.md](hr.md), [finance.md](finance.md), [agent-defaults.md](agent-defaults.md) (PR #8) where relevant
 
 ## 9. Open decisions for the owner
 

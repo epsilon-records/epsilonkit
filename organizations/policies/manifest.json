@@ -11,9 +11,9 @@
   },
   "policies": [
     {
-      "id": "bot-defaults",
-      "title": "Bot model defaults and personas",
-      "path": "bot-defaults.md",
+      "id": "agent-defaults",
+      "title": "Agent model defaults and personas",
+      "path": "agent-defaults.md",
       "version": 1,
       "status": "active"
     },

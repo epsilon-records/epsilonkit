@@ -10,7 +10,7 @@ supersedes: null
 
 # Worker continuity terms: reincarnation and amnesia
 
-These are the company's official words for what happens to a worker when its model stops working or its chat is reset. Every bot, document and message uses them this way.
+These are the company's official words for what happens to a worker when its model stops working or its chat is reset. Every agent, document and message uses them this way.
 
 ## Coma
 

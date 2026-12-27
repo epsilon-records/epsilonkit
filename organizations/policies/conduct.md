@@ -18,7 +18,7 @@ Set the standards of behaviour expected from everyone working for or with Epsilo
 
 ## 2. Scope
 
-Founder, employees, interns, contractors, volunteers, vendors/partners when acting for Epsilon, and AI agents/bots/orchestrators/workers/routines and their owners. Applies in company channels (email, Slack, Orca, GitHub, Linear, video calls), during company events/travel, and in public interactions connected to company work (social media, conferences, customer/vendor interactions).
+Founder, employees, interns, contractors, volunteers, vendors/partners when acting for Epsilon, and AI agents/orchestrators/workers/routines and their owners. Applies in company channels (email, Slack, Orca, GitHub, Linear, video calls), during company events/travel, and in public interactions connected to company work (social media, conferences, customer/vendor interactions).
 
 ## 3. Policy statements
 

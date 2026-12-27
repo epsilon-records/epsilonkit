@@ -1,10 +1,10 @@
 # Organizational policies
 
-Versioned organizational policies for EpsilonKit bots, recorded from owner-approved policy text on EPSILON-674. Policies are the source of truth for bot setup and should be loaded/linked from every new bot setup.
+Versioned organizational policies for EpsilonKit agents, recorded from owner-approved policy text on EPSILON-674. Policies are the source of truth for agent setup and should be loaded/linked from every new agent setup.
 
 Each policy file has frontmatter (`id`, `title`, `version`, `status`, `owner`, `effective_date`, `supersedes`) and changes go through a reviewed PR. Bump `version` and set `supersedes` when replacing an approved policy.
 
-- [Bot model defaults and personas](bot-defaults.md)
+- [Agent model defaults and personas](agent-defaults.md)
 - [Hiring and team roles](hiring.md)
 - [Lean Staff Policy](lean-staff.md)
 - [Finance, valuation and reporting](finance.md)
