@@ -18,7 +18,7 @@ function getSectionLabel(url: string): string {
 }
 
 function getFooterTag(title: string, section: string): string {
-  return `${title} - ${section} - EpsilonKit`
+  return `${title} - ${section} - Epsilon Code`
 }
 
 function getTitleFontSize(title: string): number {

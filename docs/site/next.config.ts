@@ -2,6 +2,12 @@ import { createMDX } from 'fumadocs-mdx/next'
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
+  // Why: the Netlify image resizer returned 404 for every statically imported
+  // screenshot (EPSILON-1130), leaving a broken placeholder. The screenshots are
+  // already sized for the page, so serve the files themselves.
+  images: {
+    unoptimized: true
+  },
   // Docs now run standalone on docs.epsilonkit.co, so assets stay under /_next
   // (the old `/docs-static` assetPrefix only existed for the marketing-zone proxy).
   // Raw-markdown/FAQ/prerender re-execution reads these at runtime inside the
@@ -20,6 +26,12 @@ const nextConfig: NextConfig = {
       {
         source: '/docs/index',
         destination: '/docs',
+        permanent: true
+      },
+      {
+        // Why: the page moved when the config file was renamed; keep old links working.
+        source: '/docs/model/orca-yaml',
+        destination: '/docs/model/epsilon-yaml',
         permanent: true
       }
     ]

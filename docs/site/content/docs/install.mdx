@@ -1,13 +1,13 @@
 ---
 title: Install
-description: Get EpsilonKit on macOS, Windows (x64 and ARM64), or Linux — packaged downloads, building from source, automatic updates, and how the release channels work.
+description: Get Epsilon Code on macOS, Windows (x64 and ARM64), or Linux — packaged downloads, building from source, automatic updates, and how the release channels work.
 ---
 
 import { Callout } from '@/components/docs/prose'
 
 ## Download
 
-EpsilonKit is pre-release: app installers are staged from the [releases
+Epsilon Code is pre-release: app installers are staged from the [releases
 page](https://github.com/epsilon-records/epsilonkit/releases) as the packaging pipeline finishes its
 rename. Until published builds appear there, the current way in is from source (next section); the
 platform notes below already describe the packaged app and its artifact names, which still carry
@@ -16,7 +16,7 @@ until the rename ships.
 
 <div className="my-4 rounded-md border border-border bg-card p-4 md:hidden">
   <p className="mb-3 text-sm text-muted-foreground">
-    EpsilonKit is a desktop app. Published builds land here:
+    Epsilon Code is a desktop app. Published builds land here:
   </p>
   <a
     href="https://github.com/epsilon-records/epsilonkit/releases"
@@ -37,7 +37,7 @@ until the rename ships.
 
 ### Build from source (Linux)
 
-EpsilonKit is open source. On a graphical Linux session with Git, Node.js 24.16+, pnpm 12.18.0,
+Epsilon Code is open source. On a graphical Linux session with Git, Node.js 24.16+, pnpm 12.18.0,
 Python 3, and a C++ toolchain, a development build takes four commands:
 
 ```sh
@@ -48,28 +48,28 @@ pnpm dev:epsilonkit
 ```
 
 The setup step installs the locked dependencies, builds the CLI and desktop bundles, and verifies
-the bundled skills CLI. See [EpsilonKit Linux
+the bundled skills CLI. See [Epsilon Code Linux
 development](https://github.com/epsilon-records/epsilonkit/blob/main/docs/epsilonkit-development.md)
 for profiles, smoke tests, and container notes.
 
 ## First launch
 
-The first time EpsilonKit opens it will:
+The first time Epsilon Code opens it will:
 
 - Ask for access to your home directory so it can add repositories.
 - Offer to import `~/.claude`, `~/.codex`, and Ghostty terminal settings when they exist.
-- Land you in **chat** — EpsilonKit is chat-first. Type what you want built; switch to a terminal
+- Land you in **chat** — Epsilon Code is chat-first. Type what you want built; switch to a terminal
   under **Settings → Agents** if you'd rather drive the CLI yourself.
 
-![EpsilonKit's chat screen with the New chat field and Add project button](/docs/epsilonkit/epsilonkit-chat-light.png)
+![Epsilon Code's chat screen with the New chat field and Add project button](/docs/epsilonkit/epsilonkit-chat-light.png)
 
 ## Updates
 
-EpsilonKit watches the **stable** channel. Under **Settings → General → Updates** pick **Check**
+Epsilon Code watches the **stable** channel. Under **Settings → General → Updates** pick **Check**
 (manual check, no install), **Install** (download, install, relaunch automatically), or **Off** (no
 background checks). Existing installs default to Check. Team policy can override the local choice —
 required team updates win, and policies can hide manual checks. Automatic installs follow your
-cadence, channel, and delay settings, and EpsilonKit holds off if installing would kill a live
+cadence, channel, and delay settings, and Epsilon Code holds off if installing would kill a live
 terminal, interrupt an in-flight WSL move, or lose window state. Agent CLI update checks have their
 own switch under **Settings → Agents**.
 
@@ -98,8 +98,8 @@ Any build is also available from the [Releases page](https://github.com/epsilon-
 
 ### macOS
 
-EpsilonKit requires macOS 13.4 or later; older Macs keep their last compatible build through the
-in-app updater (upgrade macOS first, then EpsilonKit). Builds are signed and notarized. macOS may
+Epsilon Code requires macOS 13.4 or later; older Macs keep their last compatible build through the
+in-app updater (upgrade macOS first, then Epsilon Code). Builds are signed and notarized. macOS may
 still ask you to confirm on first launch — normal for any Electron app.
 
 ### Windows
@@ -115,8 +115,8 @@ inside is identical; only the update path differs, so choose on that axis:
 
 | Package      | Pick it when                                          | Updates                                                                |
 | ------------ | ----------------------------------------------------- | ---------------------------------------------------------------------- |
-| **AppImage** | You want the app to update itself, like macOS/Windows | EpsilonKit downloads and swaps the AppImage in place                   |
-| **`.deb`**   | You manage software with `apt` on Debian or Ubuntu    | EpsilonKit announces the new version and hands you the install command |
+| **AppImage** | You want the app to update itself, like macOS/Windows | Epsilon Code downloads and swaps the AppImage in place                   |
+| **`.deb`**   | You manage software with `apt` on Debian or Ubuntu    | Epsilon Code announces the new version and hands you the install command |
 | **`.rpm`**   | You use `dnf`, `yum`, or `zypper`                     | Same as `.deb`                                                         |
 
 AppImages have a stable per-architecture link (`orca-linux.AppImage` for x64,
@@ -128,10 +128,10 @@ rather than a fixed URL.
 
 #### How updating works
 
-**The AppImage self-updates.** Choose it if you want automatic updates: EpsilonKit finds a new
+**The AppImage self-updates.** Choose it if you want automatic updates: Epsilon Code finds a new
 release, you click **Update**, the file is replaced in place.
 
-**`.deb` and `.rpm` never self-update.** EpsilonKit notices the release, downloads the package, and
+**`.deb` and `.rpm` never self-update.** Epsilon Code notices the release, downloads the package, and
 shows a **Copy command** button. Paste rather than retype — every program is resolved to an
 absolute path and the package path is single-quoted, so it looks like:
 
@@ -142,27 +142,27 @@ absolute path and the package path is single-quoted, so it looks like:
 Whichever package manager exists wins: `apt`, else `dpkg -i`, for `.deb`; `zypper`, `dnf`, `yum`,
 then `rpm -Uvh` for `.rpm`. Downloads follow `XDG_CACHE_HOME`, falling back to `~/.cache`.
 
-**Quit EpsilonKit before running the command** — you are replacing the files of a live application.
-EpsilonKit deliberately will not escalate privileges for you: system installs need root, headless
+**Quit Epsilon Code before running the command** — you are replacing the files of a live application.
+Epsilon Code deliberately will not escalate privileges for you: system installs need root, headless
 servers run unprivileged, and there may be no agent to prompt. VS Code and Signal make the same
 call on `.deb`.
 
-**A distro-managed build is left alone.** A repackaged EpsilonKit — an AUR build, a Nix derivation —
+**A distro-managed build is left alone.** A repackaged Epsilon Code — an AUR build, a Nix derivation —
 is invisible to the in-app updater, which stops offering a download it could not apply. You'll still
 be told a version exists so you can update the way you normally do.
 
 #### The command line is becoming `eki`
 
-EpsilonKit ships one command-line tool for driving workspaces from scripts and agents: **`eki`**
+Epsilon Code ships one command-line tool for driving workspaces from scripts and agents: **`eki`**
 ([EPSILON-882](https://github.com/epsilon-records/epsilonkit/issues)). The rename is in progress, so
 **today's packaged builds still install the binary under its engine name** — `orca` on macOS and
 Windows, `orca-ide` on Linux (the stock GNOME screen reader owns `/usr/bin/orca`, and we won't
 shadow it). Where these docs show `eki`, substitute the installed name until the rename ships.
 
 - `.deb` and `.rpm` put the CLI on your `PATH` as `/usr/bin/orca-ide`.
-- With the AppImage, register it from [Settings → General → EpsilonKit CLI](/docs/settings); that
+- With the AppImage, register it from [Settings → General → Epsilon Code CLI](/docs/settings); that
   writes `~/.local/bin/orca-ide`.
-- Inside EpsilonKit's own terminals a bare `orca` works — the app puts a shim on the `PATH` of every
+- Inside Epsilon Code's own terminals a bare `orca` works — the app puts a shim on the `PATH` of every
   terminal it manages, so agents and scripts there behave the same as on macOS and Windows.
 - On a headless host, a packaged server start writes the short name into `~/.local/bin` while it
   boots. It is never what starts the server — the first launch always uses the package name.

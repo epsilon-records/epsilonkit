@@ -8,9 +8,9 @@ export const dynamic = 'force-static'
 export function GET(): Response {
   const pages = source.getPages()
   const lines: string[] = [
-    '# EpsilonKit Documentation',
+    '# Epsilon Code Documentation',
     '',
-    '> EpsilonKit is the open-source Agent Development Environment (ADE) for running Claude Code, Codex, Gemini CLI, Cursor CLI, and other coding agents side by side in isolated git worktrees.',
+    '> Epsilon Code is the open-source Agent Development Environment (ADE) for running Claude Code, Codex, Gemini CLI, Cursor CLI, and other coding agents side by side in isolated git worktrees.',
     '',
     `Canonical site: ${SITE_URL}/docs`,
     `Source repository: https://github.com/epsilon-records/epsilonkit/tree/main/docs/site`,

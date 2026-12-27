@@ -1,13 +1,13 @@
 ---
 title: Attribution
-description: Track line-level AI versus human code provenance in EpsilonKit's diff viewer so you can focus code reviews and audits on AI-generated changes.
+description: Track line-level AI versus human code provenance in Epsilon Code's diff viewer so you can focus code reviews and audits on AI-generated changes.
 ---
 
-When an agent writes most of your code, "who wrote this line?" stops being rhetorical. EpsilonKit records provenance for every line it observes an agent touch, so a diff tells you at a glance what came from you and what came from the machine.
+When an agent writes most of your code, "who wrote this line?" stops being rhetorical. Epsilon Code records provenance for every line it observes an agent touch, so a diff tells you at a glance what came from you and what came from the machine.
 
 ## How it works
 
-When an agent writes to a file through its tooling, EpsilonKit records the ranges. The diff viewer renders AI-originated lines with a subtle marker in the gutter. Human edits on top of AI code flip the attribution back to human.
+When an agent writes to a file through its tooling, Epsilon Code records the ranges. The diff viewer renders AI-originated lines with a subtle marker in the gutter. Human edits on top of AI code flip the attribution back to human.
 
 ## Why it matters
 
@@ -17,4 +17,4 @@ When an agent writes to a file through its tooling, EpsilonKit records the range
 
 ## Scope
 
-Attribution is local to EpsilonKit — it doesn't get committed to git. If you want persistent attribution, export the diff metadata from the diff toolbar.
+Attribution is local to Epsilon Code — it doesn't get committed to git. If you want persistent attribution, export the diff metadata from the diff toolbar.

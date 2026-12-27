@@ -1,6 +1,6 @@
 ---
 title: Your first parallel session
-description: From an empty EpsilonKit window to three agents racing the same task on isolated git worktrees, reviewed and shipped in one sitting.
+description: From an empty Epsilon Code window to three agents racing the same task on isolated git worktrees, reviewed and shipped in one sitting.
 ---
 
 import { Callout } from '@/components/docs/prose'
@@ -8,12 +8,12 @@ import { Callout } from '@/components/docs/prose'
 This is the page that explains the whole product. By the end you'll have three agents working the
 same task on three branches, and one PR shipped.
 
-![EpsilonKit sidebar with project search, bots, and Git worktrees](/docs/epsilonkit/epsilonkit-sidebar-light.png)
+![Epsilon Code sidebar with project search, bots, and Git worktrees](/docs/epsilonkit/epsilonkit-sidebar-light.png)
 
 ## 1. Add a project
 
 Press **Add project** at the top of the sidebar and either paste a repository URL or point
-EpsilonKit at a local checkout. EpsilonKit reads the git state and adopts your default branch as
+Epsilon Code at a local checkout. Epsilon Code reads the git state and adopts your default branch as
 the **base ref** — the ref every new worktree starts from. You can change it later in the repo's
 settings.
 
@@ -26,7 +26,7 @@ The workspace launcher opens with your **default agent** preselected (set it und
 Agents](/docs/settings)), or choose an empty terminal to start cold. Pick a **start-from** ref —
 usually the base ref, but any branch or commit works.
 
-EpsilonKit creates a real git worktree, checks out the branch, and opens it. Because it's plain
+Epsilon Code creates a real git worktree, checks out the branch, and opens it. Because it's plain
 git, you can `cd` into the folder and ignore the app entirely if you want.
 
 ## 3. Choose an agent
@@ -34,10 +34,10 @@ git, you can `cd` into the folder and ignore the app entirely if you want.
 Pick an agent in the launcher, or use the **agent combobox** in the worktree's terminal. Claude
 Code, Codex, Cursor CLI, and everything on the [supported list](/docs/agents/supported) launch with
 the right working directory and your existing subscription credentials. Supported agents can also
-run in [Chat UI](/docs/agents/native-chat) — EpsilonKit's own conversation surface, rich messages,
+run in [Chat UI](/docs/agents/native-chat) — Epsilon Code's own conversation surface, rich messages,
 images and all — if you choose Chat during setup or in Settings.
 
-![EpsilonKit terminal showing git status, recent commits, and the working directory](/docs/epsilonkit/epsilonkit-terminal-light.png)
+![Epsilon Code terminal showing git status, recent commits, and the working directory](/docs/epsilonkit/epsilonkit-terminal-light.png)
 
 ## 4. Race three agents on one task
 

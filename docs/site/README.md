@@ -116,7 +116,7 @@ generated/link URL together.
 ## Deploy (Netlify)
 
 The site deploys to the Netlify site `epsilonkit-docs` (id
-`207f7924-c114-4cb0-a409-efd1a786c41`); the intended production domain is
+`207f7924-c114-4cb0-a409-efd1a7868c41`); the intended production domain is
 `docs.epsilonkit.co` (DNS via dnscontrol, owned by Rune). `netlify.toml` pins
 install/build and the Netlify Next.js runtime (`@netlify/plugin-nextjs`) so the
 search, OG, raw-markdown and llms.txt routes run as server functions.
@@ -124,7 +124,7 @@ search, OG, raw-markdown and llms.txt routes run as server functions.
 ```bash
 cd docs/site
 pnpm install
-netlify link --id 207f7924-c114-4cb0-a409-efd1a786c41   # once
+netlify link --id 207f7924-c114-4cb0-a409-efd1a7868c41   # once
 netlify build
 netlify deploy --no-build --prod \
   --dir .netlify/static \

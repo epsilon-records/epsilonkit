@@ -1,45 +1,45 @@
 ---
 title: Migrate from Conductor
-description: Open your Conductor worktrees in EpsilonKit, port setup scripts to project YAML, resume agent sessions, and rescue Conductor Cloud work before shutdown.
+description: Open your Conductor worktrees in Epsilon Code, port setup scripts to project YAML, resume agent sessions, and rescue Conductor Cloud work before shutdown.
 ---
 
 import { Callout } from '@/components/docs/prose'
 
-Conductor and EpsilonKit share the same unit of work: one git worktree per task, its own branch, an
-agent inside it. Conductor workspaces are ordinary worktrees, so EpsilonKit opens them where they
+Conductor and Epsilon Code share the same unit of work: one git worktree per task, its own branch, an
+agent inside it. Conductor workspaces are ordinary worktrees, so Epsilon Code opens them where they
 lie — nothing is copied, and uncommitted changes stay put.
 
 Timeline: Conductor Cloud shuts down November 20, 2026; the Conductor desktop app is supported into
 early 2027.
 
 <Callout title="Conductor Cloud users first">
-  Cloud workspaces live off your machine, so EpsilonKit can't see them yet. Do [Move your Conductor
+  Cloud workspaces live off your machine, so Epsilon Code can't see them yet. Do [Move your Conductor
   Cloud work](#move-your-conductor-cloud-work) at the bottom of this page first. Cloud goes
   read-only on **November 13, 2026** and starts deleting data on **November 20, 2026**.
 </Callout>
 
 ## At a glance
 
-| Conductor                                  | EpsilonKit                                                                                                                              |
+| Conductor                                  | Epsilon Code                                                                                                                              |
 | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
 | Workspace                                  | [Worktree](/docs/model/worktrees) — branch, files, agent terminals, all its own                                                         |
-| `~/conductor/workspaces/<repo>/<name>`     | Opened in place (hidden until you show them); new EpsilonKit worktrees go to EpsilonKit's workspace folder                              |
-| `conductor.json` setup and archive scripts | `scripts.setup` / `scripts.archive` in the [project YAML](/docs/model/orca-yaml)                                                        |
+| `~/conductor/workspaces/<repo>/<name>`     | Opened in place (hidden until you show them); new Epsilon Code worktrees go to Epsilon Code's workspace folder                              |
+| `conductor.json` setup and archive scripts | `scripts.setup` / `scripts.archive` in the [project YAML](/docs/model/epsilon-yaml)                                                        |
 | Run button and actions                     | [Quick Commands](/docs/terminal#quick-commands) — one click opens a terminal tab and runs it                                            |
 | `CONDUCTOR_ROOT_PATH`                      | `ORCA_ROOT_PATH` — the engine still exports `CONDUCTOR_ROOT_PATH` to setup and archive scripts                                          |
 | `CONDUCTOR_WORKSPACE_PATH`                 | `ORCA_WORKTREE_PATH`                                                                                                                    |
 | `CONDUCTOR_WORKSPACE_NAME`                 | `ORCA_WORKSPACE_NAME`                                                                                                                   |
-| `CONDUCTOR_PORT`                           | Nothing — EpsilonKit doesn't assign per-worktree ports                                                                                  |
+| `CONDUCTOR_PORT`                           | Nothing — Epsilon Code doesn't assign per-worktree ports                                                                                  |
 | Archive workspace                          | Delete the worktree                                                                                                                     |
 | Diff, PRs, checks                          | [Diff viewer](/docs/review/diff-viewer), [Commit & push](/docs/review/commit-push), [GitHub](/docs/review/github)                       |
 | Chat                                       | [Chat UI](/docs/agents/native-chat) — **Settings → Agents → Open agents as → Chat**                                                     |
-| Conductor Cloud                            | A [paired EpsilonKit server](/docs/remote-servers) or [cloud VM environments](/docs/ways-to-run#4-cloud-vms-per-workspace-environments) |
-| iOS app                                    | [EpsilonKit mobile](/docs/mobile) for iOS and Android                                                                                   |
+| Conductor Cloud                            | A [paired Epsilon Code server](/docs/remote-servers) or [cloud VM environments](/docs/ways-to-run#4-cloud-vms-per-workspace-environments) |
+| iOS app                                    | [Epsilon Code mobile](/docs/mobile) for iOS and Android                                                                                   |
 
 ## 1. Add your repos
 
-[Install EpsilonKit](/docs/install), then **Add project** and pick the **same checkout Conductor
-used** — not a fresh clone. Conductor's workspaces are worktrees of that checkout, and EpsilonKit
+[Install Epsilon Code](/docs/install), then **Add project** and pick the **same checkout Conductor
+used** — not a fresh clone. Conductor's workspaces are worktrees of that checkout, and Epsilon Code
 discovers them through it.
 
 Unsure which checkout that was? From inside any Conductor workspace:
@@ -52,19 +52,19 @@ The path ends in `.git`; its parent folder is the checkout to add.
 
 ## 2. Show your Conductor worktrees
 
-EpsilonKit hides worktrees it didn't create until you say otherwise.
+Epsilon Code hides worktrees it didn't create until you say otherwise.
 
 1. In the sidebar, open the project's actions menu → **Show hidden worktrees** (the item reads
-   **Hide non-EpsilonKit worktrees** once they're visible).
-1. In **Non-EpsilonKit worktrees**, click **Show** for each Conductor workspace. They normally sit
+   **Hide non-Epsilon Code worktrees** once they're visible).
+1. In **Non-Epsilon Code worktrees**, click **Show** for each Conductor workspace. They normally sit
    under `~/conductor/workspaces/`, or in a repo-local `.conductor/` folder on older versions.
 
-Paths, branches, and uncommitted changes are preserved. EpsilonKit doesn't run setup on them —
+Paths, branches, and uncommitted changes are preserved. Epsilon Code doesn't run setup on them —
 they're already set up. Missing from the list? Confirm ownership with `git worktree list` in the
 checkout from step 1.
 
 <Callout title="Stop archiving in Conductor">
-  Archiving inside Conductor deletes the folder — which is now your EpsilonKit worktree too. Quit
+  Archiving inside Conductor deletes the folder — which is now your Epsilon Code worktree too. Quit
   Conductor instead.
 </Callout>
 
@@ -76,7 +76,7 @@ Open a worktree and hand this to your agent:
 
 ```text
 Convert this repo's Conductor config (conductor.json or .conductor/settings.toml) into the
-EpsilonKit project file (orca.yaml today, eki.yaml after the CLI rename), following
+Epsilon Code project file (epsilon.yaml), following
 /docs/migrate-from-conductor. Map CONDUCTOR_* variables to their ORCA_* equivalents, drop
 CONDUCTOR_PORT, and list the run actions so I can save them as Quick Commands.
 ```
@@ -86,14 +86,14 @@ the note after them.
 
 ### Option A: save the detected command (just you)
 
-With a `conductor.json` present and no EpsilonKit setup configured, the sidebar shows an **Add a
-setup script** card. Click **Save local setup** and EpsilonKit stores `setup` and `archive` as
+With a `conductor.json` present and no Epsilon Code setup configured, the sidebar shows an **Add a
+setup script** card. Click **Save local setup** and Epsilon Code stores `setup` and `archive` as
 local commands under **Settings → Repository** — `setup` runs in every new worktree, `archive` runs
 before deletion. The run script is skipped (save it as a [Quick Command](#run-button-and-actions-quick-commands)), and `.conductor/settings.toml` isn't read — copy those commands over yourself.
 
 ### Option B: commit the project file (your whole team)
 
-Put the scripts in `orca.yaml` at the repo root:
+Put the scripts in `epsilon.yaml` at the repo root:
 
 ```yaml
 scripts:
@@ -111,7 +111,7 @@ lifecycle in [Worktrees](/docs/model/worktrees).
 
 <Callout title="Did both?">
   Saving the card first sets the project's **Command source** (**Settings → Repository**) to **Local
-  only**, which ignores `orca.yaml` scripts. Switch it to **project YAML only**. Avoid **Run both**
+  only**, which ignores `epsilon.yaml` scripts. Switch it to **project YAML only**. Avoid **Run both**
   during a migration — the migrated commands would execute twice.
 </Callout>
 
@@ -121,12 +121,12 @@ Conductor's Run button and named actions become [Quick Commands](/docs/terminal#
 Save each once — label plus command, like `bun dev` — via **Add Command** under **Settings → Quick
 Commands**, or **+ Command** in a worktree's tab-bar menu. **Project** scope limits it to this
 repo; **Global** covers every repo. Running one opens a fresh terminal tab in the worktree and
-executes it; right-click a terminal to insert instead. The same list reaches [EpsilonKit
+executes it; right-click a terminal to insert instead. The same list reaches [Epsilon Code
 mobile](/docs/mobile#quick-commands) and worktrees on a [paired server](/docs/remote-servers).
 
 ### Variables and ports
 
-`CONDUCTOR_ROOT_PATH` keeps working — EpsilonKit sets it beside `ORCA_ROOT_PATH`. Swap
+`CONDUCTOR_ROOT_PATH` keeps working — Epsilon Code sets it beside `ORCA_ROOT_PATH`. Swap
 `CONDUCTOR_WORKSPACE_PATH` for `ORCA_WORKTREE_PATH` (or use the current directory) and
 `CONDUCTOR_WORKSPACE_NAME` for `ORCA_WORKSPACE_NAME`.
 
@@ -142,7 +142,7 @@ the subscriptions and keys you already have.
 
 ### Chat UI for the Conductor feel
 
-EpsilonKit launches agents in their native CLI by default. For Conductor's chat experience — rich
+Epsilon Code launches agents in their native CLI by default. For Conductor's chat experience — rich
 messages, visuals, images — go to **Settings → Agents** and set **Open agents as → Chat**. New
 sessions for supported agents open as chats; agents you previously pinned to CLI stay there until
 you click **Set all to Chat**, and each agent's **Installed** row keeps its own choice. Details:
@@ -151,24 +151,24 @@ you click **Set all to Chat**, and each agent's **Installed** row keeps its own 
 ### Resume a Conductor conversation
 
 Select the worktree, open the right sidebar's **Agents** tab ([Agent Session
-History](/docs/agents/session-history)), find the transcript, click **Resume**. EpsilonKit lists
+History](/docs/agents/session-history)), find the transcript, click **Resume**. Epsilon Code lists
 every session the agent CLI stored in its normal location (`~/.claude` for Claude Code). To continue
 a Claude Code or Codex conversation inside Chat UI, use **Resume in New Chat** from the session's
 menu. Worktree paths are unchanged, so `claude --resume` in its terminal works as well. Claude Code
 prunes sessions older than 30 days by default — ancient chats may be gone.
 
-Conductor's **Settings → Account → Export data** keeps you a copy of every cloud chat; EpsilonKit
+Conductor's **Settings → Account → Export data** keeps you a copy of every cloud chat; Epsilon Code
 can't import that export.
 
 ## 5. Retire Conductor
 
 1. Quit Conductor and trash it.
 1. Keep `~/conductor/workspaces/` (or the repo's `.conductor/`) while any worktree still lives there — deleting it deletes your work.
-1. When an old worktree is done, delete it from EpsilonKit: the archive script runs, the folder goes, and a fully merged branch goes with it (unmerged branches are kept — [Preserved branches](/docs/model/worktrees#preserved-branches)).
+1. When an old worktree is done, delete it from Epsilon Code: the archive script runs, the folder goes, and a fully merged branch goes with it (unmerged branches are kept — [Preserved branches](/docs/model/worktrees#preserved-branches)).
 1. After the last one, run `git worktree prune` in each repo, then delete `~/conductor/` and any `.conductor/` folders.
 
 <Callout title="Check before deleting ~/conductor/">
-  A project added to EpsilonKit from under `~/conductor/` (common after **Transfer to local**) is
+  A project added to Epsilon Code from under `~/conductor/` (common after **Transfer to local**) is
   the repository its worktrees depend on. Keep it, or move the work to another clone first.
 </Callout>
 
@@ -177,7 +177,7 @@ can't import that export.
 November 13, 2026: Conductor Cloud goes read-only — chats readable, exports available, agents stop
 taking messages. November 20, 2026: shutdown, data deletion begins.
 
-EpsilonKit hosts nothing for you. Cloud work lands on your machine, or on an always-on machine you
+Epsilon Code hosts nothing for you. Cloud work lands on your machine, or on an always-on machine you
 control.
 
 ### Save your work
@@ -201,10 +201,10 @@ worktree in your usual clone with **Branch from** pointing at the remote branch.
 
 ### Keep agents running with the laptop closed
 
-Cloud workspaces ran while you were away; EpsilonKit can do the same on hardware you own — [Ways to
+Cloud workspaces ran while you were away; Epsilon Code can do the same on hardware you own — [Ways to
 run](/docs/ways-to-run):
 
-- **Paired [EpsilonKit server](/docs/remote-servers)** — a Mac mini, home server, or cloud VM
+- **Paired [Epsilon Code server](/docs/remote-servers)** — a Mac mini, home server, or cloud VM
   running the app headlessly; connect from your laptop or [phone](/docs/mobile). Agents keep
   working through laptop sleep.
 - **[SSH](/docs/ssh)** — worktrees on any SSH host while the UI stays local.
@@ -217,7 +217,7 @@ last commits and the open PR first."_
 
 ### Rebuild your routines
 
-Each Conductor routine becomes an [EpsilonKit automation](/docs/cli/automations), created on the
+Each Conductor routine becomes an [Epsilon Code automation](/docs/cli/automations), created on the
 paired server so the schedule runs while your laptop is dark.
 
 ## Related

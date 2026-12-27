@@ -9,6 +9,7 @@
     "start": "next start --port 3004",
     "lint": "oxlint --config .oxlintrc.json .",
     "check:media": "node scripts/check-media-budget.mjs",
+    "check:images": "node scripts/check-live-images.mjs",
     "check:seo": "node scripts/check-seo.mjs",
     "check:oauth-client": "node scripts/check-oauth-client.mjs",
     "check:brand": "node brand/check-tokens.mjs",

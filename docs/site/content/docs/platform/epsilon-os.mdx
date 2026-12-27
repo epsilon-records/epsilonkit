@@ -23,7 +23,7 @@ _spend_ limits, durable message passing, and cheap, auditable fan-out.
 
 We present **EpsilonOS**, the host and runtime layer of the Epsilon stack.
 EpsilonOS is not a kernel: it is an **agent-native supervisor** that turns a
-machine into a multi-tenant executor for agent harnesses (EpsilonKit/Pi),
+machine into a multi-tenant executor for agent harnesses (Epsilon Code/Pi),
 driven by an orchestrating control plane (Epsilon CEO). It contributes four
 design elements: (1) a **session-bus message-passing layer** with durable,
 replayable mail as the primary coordination primitive; (2) a **two-level,
@@ -40,7 +40,7 @@ upstreams: the engine lineage and Pi.
 
 ## 1. Introduction
 
-An "agent" in this document means a supervised harness process — EpsilonKit's
+An "agent" in this document means a supervised harness process — Epsilon Code's
 `pi` — that executes a task specification autonomously: it reads and writes
 files in a checkout, runs builds and tests, talks to model APIs, and
 communicates with its coordinator through structured messages until it reports
@@ -82,7 +82,7 @@ the host layer alone.
 - An architecture with a durable session bus, budget-aware scheduler, tiered
   isolation, and a multi-tenant daemon (§4).
 - The execution and control contracts by which Epsilon CEO drives EpsilonOS to
-  run EpsilonKit/Pi harnesses (§5).
+  run Epsilon Code/Pi harnesses (§5).
 - A migration strategy from Linux to a microkernel substrate (EPSILON-828) via
   a kernel abstraction layer (§6).
 - An evaluation plan, roadmap, and risk register (§7–§9).
@@ -199,7 +199,7 @@ non-privileged positions or sealed behind the broker/KAL boundaries:
 | -------------------------------------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Pi / EpsilonKit harness engine                                 | TypeScript            | Upstream lineage (the engine lineage, `earendil-works/pi`); rewriting a fork would violate the fork-isolation strategy (architecture.md §3) and forfeit the npm ecosystem (model SDKs, MCP, plugin authors). |
 | Harness-side plugin API and third-party plugins                | TypeScript            | Runs inside the harness; the sandbox, not the language, is the security boundary for plugin code.                                                                                                            |
-| EpsilonKit desktop UI                                          | TypeScript / Electron | Upstream-derived UI surface; no enforcement role.                                                                                                                                                            |
+| Epsilon Code desktop UI                                          | TypeScript / Electron | Upstream-derived UI surface; no enforcement role.                                                                                                                                                            |
 | Product sites and static tooling (e.g. `epsilon-ceo/build.py`) | Python                | Existing low-risk tooling with a strong stdlib fit; never runs privileged.                                                                                                                                   |
 | Network/config management                                      | Salt (Python/DSL)     | Chosen standard in the EPSILON-828 control-plane scope.                                                                                                                                                      |
 
@@ -243,8 +243,8 @@ POL[Policy engine<br/>tenants, tiers, egress]
 end
 KAL[Kernel Abstraction Layer]
 subgraph SANDBOXES["Sandbox pool"]
-SB1[Sandbox A<br/>EpsilonKit/Pi agent]
-SB2[Sandbox B<br/>EpsilonKit/Pi agent]
+SB1[Sandbox A<br/>Epsilon Code/Pi agent]
+SB2[Sandbox B<br/>Epsilon Code/Pi agent]
 SB3[Sandbox C<br/>worker agents]
 end
 GW[Model gateway<br/>spend enforcement]
@@ -524,10 +524,10 @@ checkpointing and KAL portability tractable.
 
 ## 5. Running the harness, driven by the control plane
 
-### 5.1 The harness contract (EpsilonKit/Pi inside)
+### 5.1 The harness contract (Epsilon Code/Pi inside)
 
 EpsilonOS is **harness-agnostic via a thin contract**; the reference
-implementation is EpsilonKit's `pi` agent harness — maintained as an
+implementation is Epsilon Code's `pi` agent harness — maintained as an
 upstream-tracked package from `earendil-works/pi` under the same fork
 strategy as the engine lineage (architecture.md §3). A harness must:
 
@@ -591,7 +591,7 @@ sandboxes, and mail.
 
 ### 5.4 Plugins under contract
 
-EpsilonKit's extensibility (extension points, manifests, the marketplace —
+Epsilon Code's extensibility (extension points, manifests, the marketplace —
 specification in architecture.md §5) crosses into EpsilonOS at exactly one
 seam: **capability claims are policy input**. A session's installed plugin
 set, from each `plugin.json`'s declared capabilities (`fs` scopes, `exec`,
@@ -776,7 +776,7 @@ operating system is judged by the organization it runs.
 1. epsilon-records. _epsilon-os README._ github.com/epsilon-records/epsilon-os.
 2. epsilon-records. _epsilon-kernel: a small 64-bit PC microkernel in Rust._
    github.com/epsilon-records/epsilon-kernel. (EPSILON-828.)
-3. Epsilon Records. _epsilonkit — the EpsilonKit/Pi agent harness (a fork of
+3. Epsilon Records. _epsilonkit — the Epsilon Code/Pi agent harness (a fork of
    the upstream engine, integrating `earendil-works/pi`)._ github.com/epsilon-records/epsilonkit. (EPSILON-873.)
 4. Zechner, M. / Earendil Works. _pi — the customizable coding-agent harness
    monorepo._ github.com/earendil-works/pi. (Second upstream, architecture.md §3.)

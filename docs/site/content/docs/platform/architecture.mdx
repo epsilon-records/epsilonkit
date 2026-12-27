@@ -97,7 +97,7 @@ product monorepo (§4) so the answer can flip without moving code.
 The engine that actually runs agent sessions: tools, permission modes, skills,
 extensions, themable TUI, session JSONL, subagents, and the
 coordinator/worker protocol (`ask`, `note`, `escalation`, `worker_done`).
-EpsilonKit (the desktop workspace and CLI, built on the upstream engine lineage) and `pi` (the
+Epsilon Code (the desktop workspace and CLI, built on the upstream engine lineage) and `pi` (the
 harness core, upstream `earendil-works/pi`) share one engine package; **both**
 upstreams are tracked with the same dedicated-branch strategy (§3), and the
 plugin platform built on these extension points is specified in §5. EpsilonOS
@@ -204,7 +204,7 @@ KIT -->|harness runs inside| OS
 
 | Repo                         | Contains                                                                                                                                                                                                    | Never contains                                            | Upstream                                                |
 | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------- |
-| `epsilonkit`                 | the `engine` package (upstream-derived harness: engine/`pi` tools, sessions, TUI, plus `earendil-works/pi` packages), EpsilonKit app shell, plugin SDK, harness docs                                        | Epsilon CEO product logic, EpsilonOS daemons, credentials | **yes — the upstream engine _and_ Pi, isolated per §3** |
+| `epsilonkit`                 | the `engine` package (upstream-derived harness: engine/`pi` tools, sessions, TUI, plus `earendil-works/pi` packages), Epsilon Code app shell, plugin SDK, harness docs                                        | Epsilon CEO product logic, EpsilonOS daemons, credentials | **yes — the upstream engine _and_ Pi, isolated per §3** |
 | `epsilon` (product monorepo) | Epsilon Code CLI/TUI, Epsilon CEO control plane (items, chats, automations, approvals, connectors, memory), product web/static, billing-adjacent product services                                           | any forked/upstream code; kernel/OS internals             | no                                                      |
 | `epsilon-os`                 | `epsilond` (Rust), KAL (linux + epsilon backends), scheduler, sandbox tiers, session bus, gitsrv/egress/gateway supervisors, this design                                                                    | agent-harness internals, product UI                       | no                                                      |
 | `epsilon-kernel`             | microkernel, boot/loaders, drivers-as-servers, node image build (EPSILON-823/828)                                                                                                                           | EpsilonOS policy layers, product code                     | no (reference OSes cited, not forked)                   |
@@ -286,7 +286,7 @@ as-is; the rule (§4.1) applies prospectively to their next moves.
 
 ## 5. Extensibility: plugin architecture and marketplace
 
-EpsilonKit/Pi is an extensible harness, and the ecosystem strategy is: **make
+Epsilon Code/Pi is an extensible harness, and the ecosystem strategy is: **make
 plugins the only way non-core behavior enters the harness, and make the
 sandbox contract the only way plugins reach the machine.** That keeps the
 fork small (§3) — most needs are met by plugins against stable extension
@@ -384,7 +384,7 @@ intersection allows, wherever they run.
   submit PRs (human or agent), CI verifies signature, provenance, capability
   rationale, and the compat matrix, and a review gate controls listing.
 - **Install.** `epsilon plugin search|install|pin|remove` (Epsilon Code) and
-  the EpsilonKit UI browse flow hit the same index; installs are per-profile
+  the Epsilon Code UI browse flow hit the same index; installs are per-profile
   and per-tenant, pinned by lockfile (exact version + signature), mirrored
   through the egress allow-list so sandboxes install offline from the broker.
 - **Updates are policy events.** A new version requesting _widened_
@@ -421,7 +421,7 @@ the sealed engine over stdio/IPC), and all enforcement code without
 exception. **The named places it cannot be, and why:** (a) the harness engine
 and plugin SDK — **TypeScript**, because it is upstream code under the fork
 strategy (§3) and a rewrite forfeits the plugin ecosystem and both patch
-queues; (b) EpsilonKit desktop UI — **TypeScript/Electron**, same reason, and
+queues; (b) Epsilon Code desktop UI — **TypeScript/Electron**, same reason, and
 no enforcement role; (c) low-risk product tooling (site builds like
 `epsilon-ceo/build.py`, data glue) — **Python**, existing tooling, never
 privileged; (d) infrastructure config — **Salt/YAML+Python DSL**, the

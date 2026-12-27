@@ -1,5 +1,5 @@
 {
-  "title": "Editing in EpsilonKit",
+  "title": "Editing in Epsilon Code",
   "defaultOpen": true,
   "pages": ["monaco", "markdown", "viewers", "file-explorer"]
 }

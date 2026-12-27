@@ -1,19 +1,19 @@
 ---
-title: EpsilonKit CLI overview
-description: Use the EpsilonKit CLI to script EpsilonKit from a terminal, manage worktrees, control agent terminals, automate the built-in browser, and install agent skills.
+title: Epsilon Code CLI overview
+description: Use the Epsilon Code CLI to script Epsilon Code from a terminal, manage worktrees, control agent terminals, automate the built-in browser, and install agent skills.
 keywords:
   - eki cli
   - epsilonkit cli
-  - EpsilonKit CLI
+  - Epsilon Code CLI
   - eki command line
-  - EpsilonKit skills
+  - Epsilon Code skills
   - npx skills add
   - agent CLI
 ---
 
 import { Callout, ImagePlaceholder } from '@/components/docs/prose'
 
-The EpsilonKit CLI is **`eki`** — one command-line interface for scripting a running EpsilonKit workspace from any shell. Create and inspect worktrees, drive agent terminals, open files and diffs, automate the built-in browser, run scheduled automations, share HTML/Markdown artifacts, and expose EpsilonKit-native tools to your own scripts and agents.
+The Epsilon Code CLI is **`eki`** — one command-line interface for scripting a running Epsilon Code workspace from any shell. Create and inspect worktrees, drive agent terminals, open files and diffs, automate the built-in browser, run scheduled automations, share HTML/Markdown artifacts, and expose Epsilon Code-native tools to your own scripts and agents.
 
 <Callout title="Naming note (EPSILON-882)">
   `eki` is the CLI's real name and the name used throughout these docs. The rename is still landing,
@@ -23,9 +23,9 @@ The EpsilonKit CLI is **`eki`** — one command-line interface for scripting a r
   (`--skill orca-cli` and friends) also keep their engine names for now.
 </Callout>
 
-The CLI ships with the desktop app; register it under [Settings → General → EpsilonKit CLI](/docs/settings). EpsilonKit keeps its own CLI first on a terminal's `PATH` even when a shell startup file adds an older global install, so scripts and agents always call the CLI that matches the running app. See [Install → Linux](/docs/install#linux) for package specifics.
+The CLI ships with the desktop app; register it under [Settings → General → Epsilon Code CLI](/docs/settings). Epsilon Code keeps its own CLI first on a terminal's `PATH` even when a shell startup file adds an older global install, so scripts and agents always call the CLI that matches the running app. See [Install → Linux](/docs/install#linux) for package specifics.
 
-Agents can install the matching EpsilonKit CLI skill with:
+Agents can install the matching Epsilon Code CLI skill with:
 
 ```bash
 npx skills add https://github.com/epsilon-records/epsilonkit --skill orca-cli
@@ -33,7 +33,7 @@ npx skills add https://github.com/epsilon-records/epsilonkit --skill orca-cli
 eki skills install --skill orca-cli
 ```
 
-See [Skills registry & MCP](/docs/cli/skills) for every installable EpsilonKit skill, including `eki skills install` / `eki skills update`.
+See [Skills registry & MCP](/docs/cli/skills) for every installable Epsilon Code skill, including `eki skills install` / `eki skills update`.
 
 ## Install & verify
 
@@ -55,7 +55,7 @@ eki worktree set --worktree active --pr null --json
 eki worktree rm --worktree id:<id> --force --json
 ```
 
-For selectors, setup flags, parent/child worktrees, and the broader command map, see [EpsilonKit CLI reference](/docs/cli/reference).
+For selectors, setup flags, parent/child worktrees, and the broader command map, see [Epsilon Code CLI reference](/docs/cli/reference).
 
 ## Terminal commands
 
@@ -72,7 +72,7 @@ eki terminal split --direction vertical --command "npm run dev" --json
 
 ## File commands
 
-Open files and diffs as tabs in their EpsilonKit worktree from a shell. They open without changing what you are looking at; add `--focus` to be brought to the file:
+Open files and diffs as tabs in their Epsilon Code worktree from a shell. They open without changing what you are looking at; add `--focus` to be brought to the file:
 
 ```
 eki file open src/App.tsx
@@ -88,11 +88,11 @@ Browser profiles isolate tab session state, so a script or agent can test with d
 
 ## Scheduled automations
 
-Use `eki automations` to create, inspect, run, and remove scheduled EpsilonKit tasks from a shell. Start with [Scheduled automations](/docs/cli/automations) when you want a recurring prompt to run against a repo or an existing worktree.
+Use `eki automations` to create, inspect, run, and remove scheduled Epsilon Code tasks from a shell. Start with [Scheduled automations](/docs/cli/automations) when you want a recurring prompt to run against a repo or an existing worktree.
 
 ## Artifacts
 
-Share HTML or Markdown as public view links through the signed-in EpsilonKit account (`eki artifacts share|update|list|delete`). Publishing follows **Settings → Artifacts → Allow publishing public artifact links**: on by default for new profiles, while profiles created before this default keep their previous setting. Command details: [CLI reference → Artifacts](/docs/cli/reference#artifacts).
+Share HTML or Markdown as public view links through the signed-in Epsilon Code account (`eki artifacts share|update|list|delete`). Publishing follows **Settings → Artifacts → Allow publishing public artifact links**: on by default for new profiles, while profiles created before this default keep their previous setting. Command details: [CLI reference → Artifacts](/docs/cli/reference#artifacts).
 
 ## Browser automation
 
@@ -115,7 +115,7 @@ eki browser screenshot --json
 
 ## Mobile emulator
 
-The CLI can also drive an iOS Simulator through EpsilonKit's mobile emulator bridge. It is scoped to the active worktree, so agents and scripts can attach a simulator, list the worktree's attached devices with `eki emulator list`, tap normalized coordinates, type text, send gestures, rotate the device, and shut it down without leaving EpsilonKit.
+The CLI can also drive an iOS Simulator through Epsilon Code's mobile emulator bridge. It is scoped to the active worktree, so agents and scripts can attach a simulator, list the worktree's attached devices with `eki emulator list`, tap normalized coordinates, type text, send gestures, rotate the device, and shut it down without leaving Epsilon Code.
 
 ```
 eki emulator list --json
@@ -130,7 +130,7 @@ eki emulator kill --json
 Use `--worktree <selector>`, `--device <udid-or-name>`, or `--emulator <id>` when a script needs an explicit target.
 
 <Callout>
-  For the full command surface including tabs, waits, cookies, and frames, see [EpsilonKit CLI
-  reference](/docs/cli/reference), then install the EpsilonKit CLI skill (see [Skills
+  For the full command surface including tabs, waits, cookies, and frames, see [Epsilon Code CLI
+  reference](/docs/cli/reference), then install the Epsilon Code CLI skill (see [Skills
   registry](/docs/cli/skills)) and point your agent at it.
 </Callout>

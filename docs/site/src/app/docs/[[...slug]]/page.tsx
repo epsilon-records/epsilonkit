@@ -34,34 +34,34 @@ export async function generateMetadata({
     return {}
   }
   const { title, description, keywords } = page.data
-  const resolvedDescription = description ?? `${title} — EpsilonKit documentation.`
+  const resolvedDescription = description ?? `${title} — Epsilon Code documentation.`
   const ogImagePath = slug && slug.length > 0 ? `/docs/og/${slug.join('/')}` : '/docs/og'
   const lastModified = getDocLastModified(page.path).toISOString()
 
   return {
-    title: `${title} — EpsilonKit Docs`,
+    title: `${title} — Epsilon Code Docs`,
     description: resolvedDescription,
     keywords,
     alternates: { canonical: `${siteUrl}${page.url}` },
     openGraph: {
       type: 'article',
       modifiedTime: lastModified,
-      title: `${title} — EpsilonKit Docs`,
+      title: `${title} — Epsilon Code Docs`,
       description: resolvedDescription,
       url: `${siteUrl}${page.url}`,
-      siteName: 'EpsilonKit',
+      siteName: 'Epsilon Code',
       images: [
         {
           url: ogImagePath,
           width: 1200,
           height: 630,
-          alt: `${title} — EpsilonKit Docs`
+          alt: `${title} — Epsilon Code Docs`
         }
       ]
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${title} — EpsilonKit Docs`,
+      title: `${title} — Epsilon Code Docs`,
       description: resolvedDescription,
       images: [ogImagePath]
     }
@@ -141,7 +141,7 @@ export default async function DocsPage({ params }: { params: Promise<{ slug?: st
   // Only include folder crumbs that have a real URL so every non-final BreadcrumbList item has `item`.
   const hasLinkedSection = Boolean(section?.indexUrl && section.indexUrl !== page.url)
   const breadcrumbs: BreadcrumbItem[] = [
-    { name: 'EpsilonKit', url: siteUrl },
+    { name: 'Epsilon Code', url: siteUrl },
     { name: 'Docs', url: `${siteUrl}/docs` },
     ...(hasLinkedSection && section?.indexUrl
       ? [{ name: section.name, url: `${siteUrl}${section.indexUrl}` }]
@@ -153,7 +153,7 @@ export default async function DocsPage({ params }: { params: Promise<{ slug?: st
 
   const jsonLd = buildDocJsonLd({
     title: page.data.title,
-    description: page.data.description ?? `${page.data.title} — EpsilonKit documentation.`,
+    description: page.data.description ?? `${page.data.title} — Epsilon Code documentation.`,
     url: page.url,
     ogImagePath,
     dateModified: lastModified,

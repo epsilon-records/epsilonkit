@@ -1,15 +1,15 @@
 ---
 title: Supported agents
-description: Explore all coding CLI agents preconfigured in EpsilonKit, including Claude Code, Codex, Antigravity, Gemini, Grok, DeepSeek Harness, Qoder, and ZCode.
+description: Explore all coding CLI agents preconfigured in Epsilon Code, including Claude Code, Codex, Antigravity, Gemini, Grok, DeepSeek Harness, Qoder, and ZCode.
 ---
 
 import { Callout } from '@/components/docs/prose'
 
-EpsilonKit can drive **any CLI agent** — the combobox launches a process in a terminal and that's the whole contract. The agents below ship preconfigured in the picker with one-click launch and setup; the table notes where EpsilonKit goes further with status hooks, usage tracking, structured chat, and account switching.
+Epsilon Code can drive **any CLI agent** — the combobox launches a process in a terminal and that's the whole contract. The agents below ship preconfigured in the picker with one-click launch and setup; the table notes where Epsilon Code goes further with status hooks, usage tracking, structured chat, and account switching.
 
 <Callout title="Engine reference">
-  Agent integrations are implemented in the orchestration engine behind EpsilonKit — the same
-  lineage as Pi. Which agents stay in the default picker, and their defaults here, are EpsilonKit's
+  Agent integrations are implemented in the orchestration engine behind Epsilon Code — the same
+  lineage as Pi. Which agents stay in the default picker, and their defaults here, are Epsilon Code's
   calls.
 </Callout>
 
@@ -22,13 +22,13 @@ EpsilonKit can drive **any CLI agent** — the combobox launches a process in a 
 
 ## Permissions default
 
-For new launches, EpsilonKit pre-fills each supported CLI's permission-bypass flag — `--dangerously-skip-permissions` for Claude, `--dangerously-bypass-approvals-and-sandbox` for Codex, `--yolo` for Gemini / Cursor / Crush / Kimi / Muse / Rovo Dev / Hermes / GitHub Copilot / Command Code, `--mode yolo` for ZCode, plus the equivalent flag for every other agent that exposes one. These flags allow an agent to act without confirming every shell command; review the trust boundary before using them.
+For new launches, Epsilon Code pre-fills each supported CLI's permission-bypass flag — `--dangerously-skip-permissions` for Claude, `--dangerously-bypass-approvals-and-sandbox` for Codex, `--yolo` for Gemini / Cursor / Crush / Kimi / Muse / Rovo Dev / Hermes / GitHub Copilot / Command Code, `--mode yolo` for ZCode, plus the equivalent flag for every other agent that exposes one. These flags allow an agent to act without confirming every shell command; review the trust boundary before using them.
 
-Use **Settings → Agents → Agent Permissions** when you want to switch all uncustomized terminal-agent launches between **Yolo** and **Manual**. Set the default for new Claude and Codex terminal and structured-chat sessions there as well; an existing chat keeps its own mode. If you already overrode a specific agent's launch arguments or environment, EpsilonKit leaves that agent alone so the global switch doesn't erase your custom command.
+Use **Settings → Agents → Agent Permissions** when you want to switch all uncustomized terminal-agent launches between **Yolo** and **Manual**. Set the default for new Claude and Codex terminal and structured-chat sessions there as well; an existing chat keeps its own mode. If you already overrode a specific agent's launch arguments or environment, Epsilon Code leaves that agent alone so the global switch doesn't erase your custom command.
 
-To restore prompts for one agent only, edit that agent's default arguments or environment in Settings. EpsilonKit treats a non-empty custom value as an explicit override and opts that agent out of future permission-mode migrations.
+To restore prompts for one agent only, edit that agent's default arguments or environment in Settings. Epsilon Code treats a non-empty custom value as an explicit override and opts that agent out of future permission-mode migrations.
 
-If an agent's CLI is installed outside `PATH`, expand its row in **Settings → Agents** and enter the executable's full path in **Command**. EpsilonKit lists the agent as installed once that path exists on the host that runs the workspace.
+If an agent's CLI is installed outside `PATH`, expand its row in **Settings → Agents** and enter the executable's full path in **Command**. Epsilon Code lists the agent as installed once that path exists on the host that runs the workspace.
 
 | Agent              | Notes                                                                                                                                                                                                                                                   | Docs                                                                                              |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
@@ -77,7 +77,7 @@ If an agent's CLI is installed outside `PATH`, expand its row in **Settings → 
 
 ## ZCode: pick a CLI that ships the TUI
 
-EpsilonKit drives ZCode through the `zcode` terminal CLI, so `zcode` on your `PATH` has to be a build that
+Epsilon Code drives ZCode through the `zcode` terminal CLI, so `zcode` on your `PATH` has to be a build that
 includes ZCode's TUI.
 
 The ZCode **desktop app** bundles the agent runtime without it. Pointing `zcode` at
@@ -87,10 +87,10 @@ The ZCode **desktop app** bundles the agent runtime without it. Pointing `zcode`
 Cannot find package '@zcode/tui' imported from .../zcode.cjs
 ```
 
-EpsilonKit's hooks still install correctly in that state, so the symptom looks like a broken integration when
+Epsilon Code's hooks still install correctly in that state, so the symptom looks like a broken integration when
 it is really a CLI that cannot render a session. Use a `zcode` that carries the TUI — build the CLI from
 [`zai-org/ZCode`](https://github.com/zai-org/ZCode) (`apps/zcode-cli`), or install a distribution that
 packages the runtime together with the TUI.
 
-Check what you have with `zcode --version`, and confirm `zcode` opens a session outside EpsilonKit before
+Check what you have with `zcode --version`, and confirm `zcode` opens a session outside Epsilon Code before
 reporting a harness problem.
