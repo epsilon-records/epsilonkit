@@ -18,7 +18,7 @@ Build a company worth a billion dollars with very few people. WhatsApp served ab
 
 ## 2. Rules
 
-- **The roster is the staff.** `organizations/employees/employees.json` is the only list of who works here. If a name is not on it, that person or bot is not staff, and live documents do not name them.
+- **The roster is the staff.** `organizations/employees/employees.json` is the only list of who works here. If a name is not on it, that person or agent is not staff, and live documents do not name them.
 - **Headcount is a cost, not a score.** Nobody reports team size as progress. We report users, revenue, shipped work and reliability.
 - **The default answer to a new role is no.** A role is added only when all of these are true: the work recurs, it cannot be automated, no current staff member can take it, it has one named outcome, and the owner approves it.
 - **Automate before hiring.** Try a script, a scheduled job or a temporary worker first. A temporary worker ends when its task ends and is never added to the roster.

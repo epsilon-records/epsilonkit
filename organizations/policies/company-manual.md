@@ -16,9 +16,9 @@ supersedes: null
 
 This manual is the single entry point to how Epsilon Records works: why we exist, how decisions are made, who is accountable, how humans and AI agents collaborate, and the operating policies for communication, engineering, security, privacy, finance, legal, marketing and conduct.
 
-It is written for a small, AI-native company: people working with an auditable workforce of AI orchestrators, workers, routines and bots. It is intentionally practical. A policy that cannot be followed in day-to-day work is a bug.
+It is written for a small, AI-native company: people working with an auditable workforce of AI orchestrators, workers, routines and agents. It is intentionally practical. A policy that cannot be followed in day-to-day work is a bug.
 
-**Scope.** This manual covers all work and conduct of Epsilon Records, its human founder/employees/contractors, its AI agents, bots, orchestrators, workers, routines and Orca sessions, and its external communications and vendors. Product-specific technical decisions remain in each project's decision log and `AGENTS.md`.
+**Scope.** This manual covers all work and conduct of Epsilon Records, its human founder/employees/contractors, its AI agents, orchestrators, workers, routines and Orca sessions, and its external communications and vendors. Product-specific technical decisions remain in each project's decision log and `AGENTS.md`.
 
 **Placement.** Canonical copies live in `epsilon-records/epsilonkit` under `organizations/policies/`, alongside the existing owner-approved pages [hr.md](hr.md), [hiring.md](hiring.md), [finance.md](finance.md) and [bot-defaults.md](bot-defaults.md). This page is a non-policy index and is not listed in [manifest.json](manifest.json); the 14 policy pages it indexes are listed there with status `draft`.
 
@@ -54,6 +54,19 @@ The following are **PROPOSED** as company values, grounded where noted in accept
 ### Draft culture — PROPOSED
 
 **PROPOSED:** Async-first and written by default, with a bias to shipping and verifying; direct, respectful feedback; no blame for honest mistakes reported promptly; documented handoffs; respect for focus time and boundaries; zero tolerance for harassment or retaliation. Specific behaviours are in [communication.md](communication.md), [performance.md](performance.md) and [conduct.md](conduct.md).
+
+### How we build — Lean Startup themes — Accepted (owner decision, 2026-12-27)
+
+We run the company on the ideas in Eric Ries's book "The Lean Startup":
+
+- **Build, measure, learn.** Every product change is an experiment. We build the smallest thing that tests an idea, measure what users do, and decide from that. The goal is to get through this loop quickly, not to produce more.
+- **Validated learning.** Progress is what we have proved about users with evidence, not how much we shipped. An untested belief is written down as an assumption.
+- **Minimum viable product.** The first release is the smallest version that lets us learn from real users. Polish comes after the idea is proved.
+- **Actionable metrics, not vanity metrics.** We track numbers that change a decision, such as activation, retention and revenue per user. Totals that only go up, such as sign-ups, commits or staff count, do not count as progress.
+- **Pivot or persevere.** At each quarterly review every product either shows that its numbers are moving or changes direction. Keeping a product that is not learning is a decision the owner makes on purpose.
+- **Small batches and continuous delivery.** We ship small changes often, so a problem is found within hours and is cheap to undo.
+- **Five whys.** After a failure we ask why until we reach the root cause, then fix the cause in proportion to the harm. We do not stop at the first symptom and we do not blame the person or agent who reported it.
+- **Go and see.** Decisions about users come from talking to them and watching them use the product, not from opinions inside the company.
 
 ### Staff size and time off — Accepted (owner decision, 2026-12-27)
 
@@ -103,7 +116,7 @@ The following chain is **accepted** and must not be contradicted by local practi
 - [hiring.md](hiring.md) — priority executive hires (CEO, CFO, CTO), selection criteria.
 - [lean-staff.md](lean-staff.md) — staying small on purpose: the roster is the staff, new roles need owner approval, quarterly roster review.
 - [finance.md](finance.md) — CFO cost-cutting mandate, vendor cost comparisons, quarterly valuation and 10-Q, annual 10-K, fiscal year.
-- [bot-defaults.md](bot-defaults.md) — default models by bot family, persona diversity, automatic application to new bots.
+- [bot-defaults.md](bot-defaults.md) — default models by agent family, persona diversity, automatic application to new agents.
 
 Recommended absorption: `org-and-roles.md` and `performance.md` should be read with `hr.md` and `hiring.md`; `spend-and-vendors.md` extends `finance.md`; `onboarding-offboarding.md` and `ai-usage.md` extend `bot-defaults.md` and `hiring.md`. Do not copy their text into new pages; link to them after placement.
 
