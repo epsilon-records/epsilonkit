@@ -1,0 +1,65 @@
+name: Docs preview build
+
+# Why: builds the docs site off the agent machine, so a docs pull request can be
+# checked and previewed on Netlify without a local build. It deploys nothing and
+# needs no secret: the Netlify-ready output is kept as an artifact for a draft deploy.
+on:
+  pull_request:
+    paths:
+      - 'docs/site/**'
+      - 'docs/openapi/**'
+      - '.github/workflows/docs-preview.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-preview-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: docs/site
+
+jobs:
+  build:
+    name: Build docs site
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: |
+            docs
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Enable pnpm
+        run: corepack enable
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check brand tokens
+        run: node brand/check-tokens.mjs
+
+      - name: Build with the Netlify Next.js runtime
+        run: npx --yes netlify-cli@27.31.0 build
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: docs-netlify-build
+          path: |
+            docs/site/.netlify/static
+            docs/site/.netlify/functions-internal
+            docs/site/.netlify/edge-functions
+            docs/site/.netlify/functions
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 3

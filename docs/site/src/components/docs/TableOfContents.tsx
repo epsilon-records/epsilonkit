@@ -45,7 +45,7 @@ function IconTooltip({
       <span
         role="tooltip"
         className={cn(
-          'pointer-events-none absolute right-0 bottom-full z-50 mb-1.5 whitespace-nowrap rounded-md border border-white/12 bg-popover px-2 py-1 text-[11px] font-medium leading-none text-popover-foreground shadow-[var(--shadow-floating)] transition-all duration-150',
+          'pointer-events-none absolute right-0 bottom-full z-50 mb-1.5 whitespace-nowrap rounded-md border border-border bg-popover px-2 py-1 text-[11px] font-medium leading-none text-popover-foreground shadow-[var(--shadow)] transition-all duration-150',
           forceOpen
             ? 'translate-y-0 opacity-100'
             : 'translate-y-0.5 opacity-0 group-hover/tip:translate-y-0 group-hover/tip:opacity-100 group-focus-within/tip:translate-y-0 group-focus-within/tip:opacity-100'

@@ -3,8 +3,7 @@ import Image from 'next/image'
 import { Blocks, Download } from 'lucide-react'
 import { GithubIcon } from '@/components/icons/BrandIcons'
 import { DocsMobileSiteMenu } from '@/components/layout/DocsMobileSiteMenu'
-import { cn } from '@/lib/class-names'
-import pluginsLinkStyles from './plugins-link.module.css'
+import { ThemeSwitch } from './ThemeSwitch'
 import siteChrome from './site-chrome.json'
 
 const SITE_ORIGIN = siteChrome.brand.siteOrigin
@@ -38,15 +37,15 @@ export async function DocsHeader() {
     <header className="fixed inset-x-0 top-0 z-50">
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 border-b border-white/[0.06] bg-background/80 backdrop-blur-xl transition-opacity duration-300 ease-out"
+        className="absolute inset-0 -z-10 border-b-2 border-border bg-card"
       />
       <div className="site-container flex h-16 items-center justify-between gap-4">
         <div className="flex items-center gap-8">
           <a
             href={SITE_ORIGIN}
-            className="flex items-center gap-2.5 text-white transition-opacity hover:opacity-80"
+            className="flex items-center gap-2.5 text-foreground transition-opacity hover:opacity-80"
           >
-            <Image src="/docs/logo.svg" alt="" width={28} height={24} preload />
+            <Image src="/docs/logo.svg" alt="" width={28} height={24} preload className="brand-logo" />
             <span className="text-[15px] font-semibold tracking-[-0.02em]">
               {siteChrome.brand.name}
             </span>
@@ -59,7 +58,7 @@ export async function DocsHeader() {
                   key={item.path}
                   href="/docs"
                   aria-current="page"
-                  className={`${item.responsiveClass} h-8 items-center px-2.5 text-[13.5px] font-medium tracking-[-0.005em] text-white transition-colors`}
+                  className={`${item.responsiveClass} h-8 items-center px-2.5 text-[13.5px] font-medium tracking-[-0.005em] text-foreground transition-colors`}
                 >
                   {item.label}
                 </Link>
@@ -67,7 +66,7 @@ export async function DocsHeader() {
                 <a
                   key={item.path}
                   href={`${SITE_ORIGIN}${item.path}`}
-                  className={`${item.responsiveClass} h-8 items-center px-2.5 text-[13.5px] font-medium tracking-[-0.005em] text-white/65 transition-colors hover:text-white`}
+                  className={`${item.responsiveClass} h-8 items-center px-2.5 text-[13.5px] font-medium tracking-[-0.005em] text-foreground transition-colors hover:text-foreground`}
                 >
                   {item.label}
                 </a>
@@ -82,7 +81,7 @@ export async function DocsHeader() {
               href={GITHUB_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-[13px] font-medium text-white/90 transition-colors hover:bg-white/[0.05] hover:text-white"
+              className="inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-[13px] font-medium text-foreground transition-colors hover:bg-accent hover:text-foreground"
             >
               <GithubIcon className="size-3.5" />
               {formattedStars ? (
@@ -95,10 +94,7 @@ export async function DocsHeader() {
 
           <a
             href={`${SITE_ORIGIN}/plugins`}
-            className={cn(
-              pluginsLinkStyles.link,
-              'hidden h-8 items-center justify-center gap-1.5 whitespace-nowrap rounded-md bg-white/[0.04] px-3 text-[13px] font-medium tracking-[-0.005em] text-white/85 outline-none transition-colors hover:bg-white/[0.07] hover:text-white focus-visible:ring-2 focus-visible:ring-white/50 sm:inline-flex'
-            )}
+            className="brand-button brand-button-quiet hidden h-8 items-center justify-center gap-1.5 whitespace-nowrap px-3 text-[13px] font-bold sm:inline-flex"
           >
             <Blocks className="size-3.5 shrink-0" aria-hidden="true" />
             Plugins
@@ -106,11 +102,13 @@ export async function DocsHeader() {
 
           <a
             href={`${SITE_ORIGIN}/download`}
-            className="hidden h-8 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md bg-primary px-3.5 text-[13px] font-medium tracking-[-0.005em] text-primary-foreground transition-colors hover:bg-white/90 sm:inline-flex"
+            className="brand-button brand-button-primary hidden h-8 items-center justify-center gap-2 whitespace-nowrap px-3.5 text-[13px] font-bold sm:inline-flex"
           >
             <Download className="size-4 shrink-0" aria-hidden="true" />
             Download
           </a>
+
+          <ThemeSwitch />
 
           <DocsMobileSiteMenu formattedStars={formattedStars} />
         </div>

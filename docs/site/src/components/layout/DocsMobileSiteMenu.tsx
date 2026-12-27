@@ -5,8 +5,6 @@ import { createPortal } from 'react-dom'
 import Link from 'next/link'
 import { Blocks, ChevronRight, Download, Menu, X } from 'lucide-react'
 import { GithubIcon } from '@/components/icons/BrandIcons'
-import { cn } from '@/lib/class-names'
-import pluginsLinkStyles from './plugins-link.module.css'
 import siteChrome from './site-chrome.json'
 
 const SITE_ORIGIN = siteChrome.brand.siteOrigin
@@ -51,7 +49,7 @@ export function DocsMobileSiteMenu({ formattedStars }: { formattedStars?: string
         aria-expanded={open}
         aria-controls="mobile-site-menu"
         onClick={() => setOpen((prev) => !prev)}
-        className="relative inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md border border-white/[0.1] text-white/80 transition-colors after:absolute after:-inset-1.5 hover:border-white/20 hover:text-white sm:hidden"
+        className="relative inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md border-2 border-border bg-card text-foreground transition-colors after:absolute after:-inset-1.5 hover:border-border hover:text-foreground sm:hidden"
       >
         {open ? (
           <X className="size-4" aria-hidden="true" />
@@ -72,17 +70,17 @@ export function DocsMobileSiteMenu({ formattedStars }: { formattedStars?: string
               <nav
                 id="mobile-site-menu"
                 aria-label="Site"
-                className="fixed inset-y-0 right-0 z-[70] flex w-[min(100vw-2.5rem,20rem)] flex-col border-s border-white/[0.08] bg-background shadow-2xl sm:hidden"
+                className="fixed inset-y-0 right-0 z-[70] flex w-[min(100vw-2.5rem,20rem)] flex-col border-s-2 border-border bg-background shadow-[var(--elev-pop)] sm:hidden"
               >
-                <div className="flex items-center justify-between border-b border-white/[0.08] py-1.5 pe-1.5 ps-4">
-                  <span className="text-[13px] font-semibold tracking-wide text-white/90">
+                <div className="flex items-center justify-between border-b-2 border-border py-1.5 pe-1.5 ps-4">
+                  <span className="text-[13px] font-semibold tracking-wide text-foreground">
                     Menu
                   </span>
                   <button
                     type="button"
                     aria-label="Close site menu"
                     onClick={close}
-                    className="inline-flex size-11 cursor-pointer items-center justify-center rounded-lg text-white/75 transition-colors hover:bg-white/[0.08] hover:text-white"
+                    className="inline-flex size-11 cursor-pointer items-center justify-center rounded-md text-foreground transition-colors hover:bg-accent hover:text-foreground"
                   >
                     <X className="size-5" aria-hidden="true" />
                   </button>
@@ -93,10 +91,7 @@ export function DocsMobileSiteMenu({ formattedStars }: { formattedStars?: string
                     <a
                       href={`${SITE_ORIGIN}/plugins`}
                       onClick={close}
-                      className={cn(
-                        pluginsLinkStyles.link,
-                        'inline-flex h-11 w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-md bg-white/[0.04] px-3 text-[14px] font-medium tracking-[-0.005em] text-white/85 transition-colors hover:bg-white/[0.07] hover:text-white'
-                      )}
+                      className="brand-button brand-button-quiet inline-flex h-11 w-full items-center justify-center gap-1.5 whitespace-nowrap px-3 text-[14px] font-bold"
                     >
                       <Blocks className="size-3.5 shrink-0" aria-hidden="true" />
                       Plugins
@@ -104,7 +99,7 @@ export function DocsMobileSiteMenu({ formattedStars }: { formattedStars?: string
                     <a
                       href={`${SITE_ORIGIN}/download`}
                       onClick={close}
-                      className="inline-flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-md bg-primary px-3 text-[14px] font-medium tracking-[-0.005em] text-primary-foreground transition-colors hover:bg-white/90"
+                      className="inline-flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap brand-button brand-button-primary px-3 text-[14px] font-bold"
                     >
                       <Download className="size-4 shrink-0" aria-hidden="true" />
                       Download
@@ -119,26 +114,26 @@ export function DocsMobileSiteMenu({ formattedStars }: { formattedStars?: string
                             href={href}
                             aria-current="page"
                             onClick={close}
-                            className="flex min-h-12 items-center justify-between rounded-lg bg-white/[0.08] px-3 text-[15px] font-medium text-white"
+                            className="flex min-h-12 items-center justify-between rounded-md bg-accent px-3 text-[15px] font-medium text-foreground"
                           >
                             {label}
-                            <ChevronRight className="size-4 text-white/30" aria-hidden="true" />
+                            <ChevronRight className="size-4 text-muted-foreground" aria-hidden="true" />
                           </Link>
                         ) : (
                           <a
                             href={href}
                             onClick={close}
-                            className="flex min-h-12 items-center justify-between rounded-lg px-3 text-[15px] font-medium text-white/80 transition-colors hover:bg-white/[0.05] hover:text-white"
+                            className="flex min-h-12 items-center justify-between rounded-md px-3 text-[15px] font-medium text-foreground transition-colors hover:bg-accent hover:text-foreground"
                           >
                             {label}
-                            <ChevronRight className="size-4 text-white/30" aria-hidden="true" />
+                            <ChevronRight className="size-4 text-muted-foreground" aria-hidden="true" />
                           </a>
                         )}
                       </li>
                     ))}
                   </ul>
 
-                  <div className="my-3 h-px bg-white/[0.08]" />
+                  <div className="my-3 h-0.5 bg-border" />
 
                   <ul className="space-y-0.5">
                     {socials.map(({ href, label, Icon }) => (
@@ -148,12 +143,12 @@ export function DocsMobileSiteMenu({ formattedStars }: { formattedStars?: string
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={close}
-                          className="flex min-h-11 items-center gap-3 rounded-lg px-3 text-[14px] text-white/70 transition-colors hover:bg-white/[0.05] hover:text-white"
+                          className="flex min-h-11 items-center gap-3 rounded-md px-3 text-[14px] text-foreground transition-colors hover:bg-accent hover:text-foreground"
                         >
                           <Icon className="size-4 shrink-0" />
                           {label}
                           {href === GITHUB_URL && formattedStars ? (
-                            <span className="ms-auto text-[12px] tabular-nums text-white/60">
+                            <span className="ms-auto text-[12px] tabular-nums text-foreground">
                               {formattedStars}
                             </span>
                           ) : null}

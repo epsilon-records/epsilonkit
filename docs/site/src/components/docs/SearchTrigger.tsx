@@ -58,7 +58,7 @@ export default function SearchTrigger() {
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={open ? dialogId : undefined}
-        className="flex w-full cursor-pointer items-center gap-2 rounded-md border border-border bg-card px-2 py-1.5 text-[13px] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+        className="flex w-full cursor-pointer items-center gap-2 rounded-md border-2 border-border bg-card px-2 py-1.5 text-[13px] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
       >
         <Search className="size-3.5 shrink-0" aria-hidden="true" />
         <span className="flex-1 text-left">Search docs</span>

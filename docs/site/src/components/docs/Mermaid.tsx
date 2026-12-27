@@ -44,7 +44,7 @@ export function Mermaid({ chart }: { chart: string }) {
 
   if (error) {
     return (
-      <div className="my-5 overflow-x-auto rounded-lg border border-border bg-card p-4">
+      <div className="my-5 overflow-x-auto rounded-md border-2 border-border bg-card shadow-[var(--shadow)] p-4">
         <p className="mb-2 text-sm text-muted-foreground">Could not render diagram: {error}</p>
         <pre className="font-mono text-[13px]">{chart}</pre>
       </div>
@@ -55,7 +55,7 @@ export function Mermaid({ chart }: { chart: string }) {
     <div
       ref={ref}
       aria-label="Diagram"
-      className="my-5 overflow-x-auto rounded-lg border border-border bg-card p-4 [&_svg]:mx-auto [&_svg]:max-w-full"
+      className="my-5 overflow-x-auto rounded-md border-2 border-border bg-card shadow-[var(--shadow)] p-4 [&_svg]:mx-auto [&_svg]:max-w-full"
     />
   )
 }

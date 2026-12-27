@@ -9,7 +9,7 @@ import { source } from '@/lib/source'
 
 export default function DocsSegmentLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground selection:bg-foreground/20 selection:text-foreground">
+    <div className="flex min-h-screen flex-col bg-background text-foreground">
       <DocsHeader />
       <DocsLayout
         tree={source.pageTree}
@@ -21,7 +21,7 @@ export default function DocsSegmentLayout({ children }: { children: ReactNode })
           collapsible: false,
           prefetch: false,
           banner: <SearchTrigger key="docs-search-trigger" />,
-          className: 'border-e-border/70 bg-transparent [&_#nd-sidebar]:bg-transparent'
+          className: 'border-e-border bg-transparent [&_#nd-sidebar]:bg-transparent'
         }}
         containerProps={{
           className: 'mt-16 flex-1 [--fd-banner-height:4rem]'

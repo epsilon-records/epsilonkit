@@ -211,19 +211,19 @@ export default async function DocsPage({ params }: { params: Promise<{ slug?: st
             <MdxBody components={getMDXComponents()} />
           </Prose>
 
-          <div className="mt-12 border-t border-border/70 pt-5 xl:hidden">
+          <div className="mt-12 border-t border-border pt-5 xl:hidden">
             <PageActions githubEditUrl={githubEditUrl} rawMarkdownPath={rawMarkdownPath} />
           </div>
 
           <nav
-            className="mt-10 flex flex-col items-stretch justify-between gap-3 border-t border-border/70 pt-8 text-sm sm:flex-row sm:items-center sm:gap-4 xl:mt-16"
+            className="mt-10 flex flex-col items-stretch justify-between gap-3 border-t border-border pt-8 text-sm sm:flex-row sm:items-center sm:gap-4 xl:mt-16"
             aria-label="Page navigation"
           >
             {previous ? (
               <Link
                 href={previous.url}
                 prefetch={false}
-                className="group flex-1 rounded-lg border border-border bg-card/50 p-4 transition-colors hover:border-ring/50 hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                className="group flex-1 rounded-md border-2 border-border bg-card shadow-[var(--shadow)] p-4 transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
               >
                 <div className="mb-1 flex items-center gap-1.5 text-[13px] text-muted-foreground">
                   <ArrowLeft className="size-3.5" aria-hidden="true" />
@@ -240,7 +240,7 @@ export default async function DocsPage({ params }: { params: Promise<{ slug?: st
               <Link
                 href={next.url}
                 prefetch={false}
-                className="group flex-1 rounded-lg border border-border bg-card/50 p-4 text-right transition-colors hover:border-ring/50 hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                className="group flex-1 rounded-md border-2 border-border bg-card shadow-[var(--shadow)] p-4 text-right transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
               >
                 <div className="mb-1 flex items-center justify-end gap-1.5 text-[13px] text-muted-foreground">
                   Next

@@ -111,7 +111,7 @@
   --color-fd-ring: var(--ring);
   --color-fd-overlay: color-mix(in srgb, var(--foreground) 40%, transparent);
 
-  --shadow-floating: 0 12px 32px rgb(0 0 0 / 0.32);
+  --shadow-floating: var(--elev-pop);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -200,11 +200,11 @@
 }
 
 .docs-toc-aside:hover .docs-toc-scroll::-webkit-scrollbar-thumb {
-  background-color: rgb(255 255 255 / 0.22);
+  background-color: color-mix(in srgb, var(--text) 30%, transparent);
 }
 
 .docs-toc-aside:hover .docs-toc-scroll::-webkit-scrollbar-thumb:hover {
-  background-color: rgb(255 255 255 / 0.38);
+  background-color: color-mix(in srgb, var(--text) 38%, transparent);
 }
 
 @supports (-moz-appearance: none) {
@@ -214,7 +214,7 @@
   }
 
   .docs-toc-aside:hover .docs-toc-scroll {
-    scrollbar-color: rgb(255 255 255 / 0.22) transparent;
+    scrollbar-color: color-mix(in srgb, var(--text) 30%, transparent) transparent;
   }
 }
 
@@ -229,7 +229,7 @@
 
 .docs-toc-rail path {
   fill: none;
-  stroke: rgb(255 255 255 / 0.14);
+  stroke: color-mix(in srgb, var(--text) 30%, transparent);
   stroke-width: 1px;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -282,20 +282,146 @@
 }
 
 #nd-sidebar [class*='before:bg-fd-border']::before {
-  background-color: rgb(255 255 255 / 0.14);
+  background-color: color-mix(in srgb, var(--text) 30%, transparent);
 }
 
 #nd-sidebar [data-orientation='vertical'] > div {
-  background-color: rgb(255 255 255 / 0.2);
+  background-color: color-mix(in srgb, var(--text) 30%, transparent);
 }
 
 #nd-sidebar [data-orientation='vertical'] > div:hover {
-  background-color: rgb(255 255 255 / 0.35);
+  background-color: color-mix(in srgb, var(--text) 35%, transparent);
 }
 
 @media (max-width: 767px) {
   #nd-sidebar-mobile {
     background-color: var(--background);
-    border-color: rgb(255 255 255 / 0.08);
+    border-color: color-mix(in srgb, var(--text) 30%, transparent);
+  }
+}
+
+/* ---- Epsilon standard look (EPSILON-1159): light ground by default, 2 px ink borders,
+ * hard offset shadows, 5 px corners, the accent as a flat fill. Every value comes from
+ * brand/tokens.css; nothing here defines a colour of its own. ---- */
+
+body {
+  font-weight: var(--weight-base);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: var(--weight-heading);
+  letter-spacing: -0.01em;
+}
+
+code,
+kbd,
+pre {
+  font-family: var(--font-mono);
+}
+
+:focus-visible {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* The mark ships white for dark grounds; ink it on the light ground. */
+.brand-logo {
+  filter: invert(1);
+}
+
+:root[data-theme='dark'] .brand-logo {
+  filter: none;
+}
+
+.brand-button {
+  border: var(--border-width) solid var(--line-control);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  box-shadow: 2px 2px 0 0 var(--line-control);
+  transition:
+    transform var(--dur-1) var(--ease-out),
+    box-shadow var(--dur-1) var(--ease-out),
+    background-color var(--dur-1) var(--ease-out);
+}
+
+.brand-button:hover {
+  background: var(--accent-soft);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 0 var(--line-control);
+}
+
+.brand-button:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.brand-button-primary,
+.brand-button-primary:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Main docs links take the text colour and an underline: the accent is never ink. */
+#nd-page article a:not([class]) {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+#nd-page article a:not([class]):hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Sidebar: ink divider, flat accent fill under the current page. */
+#nd-sidebar {
+  border-inline-end: var(--border-width) solid var(--line);
+}
+
+#nd-sidebar a[data-active='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: var(--weight-heading);
+}
+
+/* Highlighted code is a dark specimen in both themes. */
+figure.shiki {
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--radius);
+  background: var(--code-bg);
+  color: var(--code-fg);
+  box-shadow: var(--shadow);
+}
+
+figure.shiki code span {
+  color: var(--shiki-dark, inherit);
+}
+
+/* Fumadocs cards and callouts lift the same way as every Epsilon card. */
+[data-card],
+.fd-card,
+[class*='fd-callout'] {
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-button,
+  .brand-button:hover,
+  .brand-button:active {
+    transform: none;
   }
 }

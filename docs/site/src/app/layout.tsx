@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import { RootProvider } from 'fumadocs-ui/provider/next'
 import '@scalar/api-reference-react/style.css'
+import { themeInitScript } from '@/components/layout/ThemeSwitch'
 import './globals.css'
 
 const siteUrl = 'https://docs.epsilonkit.co'
@@ -68,13 +69,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className="dark bg-background text-foreground"
+      className="bg-background text-foreground"
       data-product="epsilonkit"
-      data-theme="dark"
+      data-theme="light"
       suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="font-sans antialiased" suppressHydrationWarning>
-        <RootProvider theme={{ enabled: false, forcedTheme: 'dark' }} search={{ enabled: false }}>
+        <RootProvider theme={{ enabled: false }} search={{ enabled: false }}>
           {children}
         </RootProvider>
       </body>

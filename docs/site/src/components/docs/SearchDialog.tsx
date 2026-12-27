@@ -212,7 +212,7 @@ export default function SearchDialog({ dialogId = 'docs-search-dialog', onClose 
         role="dialog"
         aria-modal="true"
         aria-label="Search documentation"
-        className="relative w-full max-w-2xl overflow-hidden rounded-xl border border-border bg-popover text-popover-foreground shadow-floating"
+        className="relative w-full max-w-2xl overflow-hidden rounded-md border-2 border-border bg-popover shadow-[var(--shadow)] text-popover-foreground"
       >
         <div className="flex items-center gap-3 border-b border-border px-4">
           <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
@@ -254,7 +254,7 @@ export default function SearchDialog({ dialogId = 'docs-search-dialog', onClose 
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={onClose}
-                  className="flex-1 rounded-md border border-border bg-card px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                  className="flex-1 rounded-md border-2 border-border bg-card px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
                 >
                   <div className="flex items-center gap-2.5 text-left">
                     <GitBranch className="size-4 shrink-0" aria-hidden="true" />
@@ -271,7 +271,7 @@ export default function SearchDialog({ dialogId = 'docs-search-dialog', onClose 
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={onClose}
-                  className="flex-1 rounded-md border border-border bg-card px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                  className="flex-1 rounded-md border-2 border-border bg-card px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
                 >
                   <div className="flex items-center gap-2.5 text-left">
                     <MessageCircle className="size-4 shrink-0" aria-hidden="true" />

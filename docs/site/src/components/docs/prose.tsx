@@ -17,16 +17,16 @@ export function Prose({ children, className }: { children: ReactNode; className?
         '[&_li]:marker:text-muted-foreground',
         '[&_a]:text-foreground [&_a]:underline [&_a]:decoration-foreground/30 [&_a]:underline-offset-4 [&_a:hover]:decoration-foreground/70',
         '[&_:is(h2,h3,h4)_a]:no-underline [&_:is(h2,h3,h4)_a:hover]:underline',
-        '[&_code]:rounded [&_code]:border [&_code]:border-border [&_code]:bg-muted/80 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[13px] [&_code]:text-foreground/90',
-        '[&_pre]:my-5 [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:border [&_pre]:border-border [&_pre]:bg-card [&_pre]:p-4 [&_pre]:font-mono [&_pre]:text-[13px]',
-        '[&_figure_pre]:my-0 [&_figure_pre]:rounded-none [&_figure_pre]:border-0 [&_figure_pre]:bg-transparent [&_figure_pre]:px-4 [&_figure_pre]:py-3.5',
+        '[&_code]:rounded-sm [&_code]:bg-muted [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[13px] [&_code]:text-foreground',
+        '[&_pre]:my-5 [&_pre]:overflow-x-auto [&_pre]:rounded-md [&_pre]:border-2 [&_pre]:border-border [&_pre]:bg-[var(--code-bg)] [&_pre]:text-[var(--code-fg)] [&_pre]:shadow-[var(--shadow)] [&_pre]:p-4 [&_pre]:font-mono [&_pre]:text-[13px]',
+        '[&_figure_pre]:my-0 [&_figure_pre]:rounded-none [&_figure_pre]:border-0 [&_figure_pre]:bg-transparent [&_figure_pre]:shadow-none [&_figure_pre]:px-4 [&_figure_pre]:py-3.5',
         '[&_pre_code]:border-0 [&_pre_code]:bg-transparent [&_pre_code]:p-0',
         '[&_strong]:font-semibold [&_strong]:text-foreground',
         '[&_hr]:my-10 [&_hr]:border-border',
-        '[&_blockquote]:my-5 [&_blockquote]:border-l-2 [&_blockquote]:border-border [&_blockquote]:pl-4 [&_blockquote]:text-muted-foreground',
+        '[&_blockquote]:my-5 [&_blockquote]:border-l-4 [&_blockquote]:border-border [&_blockquote]:pl-4 [&_blockquote]:text-muted-foreground',
         '[&_table]:my-6 [&_table]:block [&_table]:w-full [&_table]:max-w-full [&_table]:border-collapse [&_table]:overflow-x-auto [&_table]:text-sm',
-        '[&_th]:border-b [&_th]:border-border [&_th]:py-2 [&_th]:pr-4 [&_th]:text-left [&_th]:font-semibold [&_th]:text-foreground',
-        '[&_td]:border-b [&_td]:border-border/60 [&_td]:py-2 [&_td]:pr-4 [&_td]:align-top',
+        '[&_th]:border-b-2 [&_th]:border-border [&_th]:py-2 [&_th]:pr-4 [&_th]:text-left [&_th]:font-semibold [&_th]:text-foreground',
+        '[&_td]:border-b [&_td]:border-border [&_td]:py-2 [&_td]:pr-4 [&_td]:align-top',
         '[&_img]:h-auto [&_img]:max-w-full',
         className
       )}
@@ -38,7 +38,7 @@ export function Prose({ children, className }: { children: ReactNode; className?
 
 export function Callout({ children, title }: { children: ReactNode; title?: string }) {
   return (
-    <aside className="my-6 rounded-lg border border-border bg-card p-4 text-sm text-card-foreground/85 [&_p:first-child]:mt-0 [&_p:last-child]:mb-0">
+    <aside className="my-6 rounded-md border-2 border-border bg-card shadow-[var(--shadow)] p-4 text-sm text-card-foreground/85 [&_p:first-child]:mt-0 [&_p:last-child]:mb-0">
       {title && <div className="mb-1 font-semibold text-foreground">{title}</div>}
       {children}
     </aside>
@@ -112,7 +112,7 @@ export function ImagePlaceholder({
     const animated = isAnimatedClip(src)
     return (
       <figure
-        className="my-6 overflow-hidden rounded-lg border border-border bg-card"
+        className="my-6 overflow-hidden rounded-md border-2 border-border bg-card shadow-[var(--shadow)]"
         style={maxWidth ? { maxWidth } : undefined}
       >
         {animated ? (
@@ -120,7 +120,7 @@ export function ImagePlaceholder({
         ) : (
           <ZoomableImage src={src} alt={alt ?? caption} width={width} height={height} />
         )}
-        <figcaption className="flex items-start justify-between gap-4 border-t border-border/60 px-4 py-2 text-xs text-muted-foreground">
+        <figcaption className="flex items-start justify-between gap-4 border-t border-border px-4 py-2 text-xs text-muted-foreground">
           <span>{caption}</span>
           {width && !animated ? (
             <a
@@ -137,7 +137,7 @@ export function ImagePlaceholder({
     )
   }
   return (
-    <div className="my-6 rounded-lg border border-dashed border-border bg-card px-4 py-6 text-center font-mono text-xs text-muted-foreground">
+    <div className="my-6 rounded-md border-2 border-dashed border-border bg-card px-4 py-6 text-center font-mono text-xs text-muted-foreground">
       [ image placeholder — {caption} ]
     </div>
   )
