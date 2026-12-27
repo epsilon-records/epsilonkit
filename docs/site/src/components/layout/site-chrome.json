@@ -24,7 +24,7 @@
         "links": [
           { "label": "Download", "path": "/download" },
           { "label": "Changelog", "path": "/changelog" },
-          { "label": "Plugins", "path": "/plugins" },
+          { "label": "Plugins", "href": "/docs/plugins/overview" },
           { "label": "Enterprise", "path": "/enterprise" },
           { "label": "Docs", "path": "/docs" }
         ]
