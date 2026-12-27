@@ -11,6 +11,7 @@ Each policy file has frontmatter (`id`, `title`, `version`, `status`, `owner`, `
 - [HR policy](hr.md)
 - [Shared mailbox and honor policy](mailbox.md)
 - [Engineering practice](engineering-practice.md)
+- [RSI delivery time](delivery-time.md)
 - [DigitalOcean changes](digitalocean.md)
 - [Versions and commit messages](versions-and-commits.md)
 - [Who decides](decisions.md)
