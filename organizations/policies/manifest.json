@@ -25,6 +25,13 @@
       "status": "active"
     },
     {
+      "id": "lean-staff",
+      "title": "Lean Staff Policy",
+      "path": "lean-staff.md",
+      "version": 1,
+      "status": "active"
+    },
+    {
       "id": "finance-and-reporting",
       "title": "Finance, valuation and reporting",
       "path": "finance.md",
