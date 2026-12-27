@@ -15,6 +15,21 @@
       "linesRemoved": 0,
       "openTodos": [],
       "promptTextWithheld": true
+    },
+    {
+      "sessionId": "0527e4fb-ab22-4f27-9ea5-0c574e0ae5cc",
+      "agentSlug": "claude-code",
+      "model": "claude-opus-5-6",
+      "startedAt": "2026-12-27T09:33:13.283Z",
+      "endedAt": "2026-12-27T12:16:32.950Z",
+      "branch": "natehouk/epsilonkit-runtime-behaviour-spec",
+      "summary": "The runtime specification is written and I've reported it to the coordinator. It's at `~/.local/state/agent/epsilon-1122/spec-02-runtime.md`: 685 lines, private permissions (600). Each statement is marked as observed, taken from help text, or taken from the bundled guide. I used only read-only commands and opened no source code. What \"Not observed\" lists - Actions that change something: creating or removing workspaces, using terminals, launching or messaging agents, accounts,...",
+      "filesChanged": [],
+      "promptCount": 1,
+      "linesAdded": 0,
+      "linesRemoved": 0,
+      "openTodos": [],
+      "promptTextWithheld": true
     }
   ],
   "commits": [],
