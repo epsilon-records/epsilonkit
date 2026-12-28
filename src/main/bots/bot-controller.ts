@@ -20,7 +20,8 @@ import { join } from 'node:path'
 import type { BotPictureRevision } from '../../shared/bot-avatar'
 import type { Bot } from '../../shared/bot-types'
 import { botFolderName } from '../../shared/bots/bot-folder-name'
-import { assertBotNameFree, freeBotName } from './bot-free-name'
+import { freeBotName } from './bot-free-name'
+import { assertBotUpdatesAllowed, persistBotHomeChange } from './bot-home-rename'
 import { areHostBotsEnabled, assertHostBotsEnabled } from './bot-team-policy'
 import {
   applyBotUpdates,
@@ -34,8 +35,7 @@ import {
   type BotHomeFilesystem,
   type BotSpecialty,
   botHomeFolder,
-  readBotRoster,
-  writeBotHome
+  readBotRoster
 } from './bot-home'
 import { type BotSlackIcons, botSlackIconsOf } from './bot-slack-icon-store'
 import { type BotMemoryRecord, hostBotMemoryRecord } from './bot-memory-record'
@@ -238,9 +238,7 @@ export class BotController {
           : pictureChoice
             ? knownBotPicture(home)
             : home.bot
-      if (updates.name !== undefined) {
-        assertBotNameFree(store.getBotsIncludingPending?.() ?? store.getBots(), updates.name, botId)
-      }
+      assertBotUpdatesAllowed(store.getBotsIncludingPending?.() ?? store.getBots(), updates, botId)
       const updated: Bot = { ...applyBotUpdates(bot, updates), updatedAt: Date.now() }
       // Any picture, color or outfit choice counts, even one that sets the same value again. Every other edit
       // keeps the highest revision seen, so rewriting bot.json from a record that lost it can't lower it.
@@ -249,16 +247,13 @@ export class BotController {
         updated.avatarRevision = (bot.avatarRevision ?? 0) + 1
       }
       const next = stampBotLinkOwners(bot, updated, () => this.deps.accountUserId?.() ?? null)
-      if (home.known || pictureChoice) {
-        await writeBotHome(this.deps.filesystem, botHomeFolder(next, this.deps.botsRoot()), next)
+      if (next.folder !== bot.folder || home.known || pictureChoice) {
         this.specialties.delete(bot.id)
       }
-      if (next.name !== bot.name) {
-        store.updateFolderWorkspace(bot.folderWorkspaceId, { name: next.name })
-      }
+      await persistBotHomeChange(this.deps, store, bot, next, home.known || pictureChoice)
       store.saveBot(next)
       this.shareNames.saved(bot, next)
-      this.deps.notifyBotsWritten(next.name !== bot.name)
+      this.deps.notifyBotsWritten(next.name !== bot.name || next.folder !== bot.folder)
       if (next.agent !== bot.agent) {
         this.deps.botAgentChanged?.(next)
       }

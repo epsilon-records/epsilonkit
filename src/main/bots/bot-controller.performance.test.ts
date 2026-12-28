@@ -58,6 +58,7 @@ describe('unchanged bot edits', () => {
         replaceText: io,
         reserveDirectory: io,
         makeDirectory: io,
+        moveTree: io,
         removeTree: io
       }
       const bots = new BotController({

@@ -46,6 +46,13 @@ export const BotNameSchema = lazyZodSchema(() =>
   BotNameText.refine((name) => name.length > 0, 'Missing bot name')
 )
 
+/** A bot home folder's name under the Bots root: lowercase words joined by single hyphens, never a path. */
+export const BotFolderSchema = lazyZodSchema(() =>
+  z
+    .string()
+    .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'A slug is lowercase letters, digits and single hyphens')
+)
+
 /** A new bot's name; empty names it `UNNAMED_BOT_NAME`, numbered past the host's bots that hold it. */
 export const NewBotNameSchema = BotNameText
 
@@ -157,7 +164,7 @@ export const BotSchema = lazyZodSchema(() =>
     /** v1 bots live on this computer; SSH and WSL hosts come later. */
     hostId: z.literal(LOCAL_EXECUTION_HOST_ID),
     /** The home's name in ~/.orca/bots, reserved at create; never a path, so it cannot point outside. */
-    folder: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+    folder: BotFolderSchema,
     /** The bot's home folder workspace, in the hidden Bots project group. */
     folderWorkspaceId: z.string().min(1),
     agent: z.enum(BOT_AGENTS),
