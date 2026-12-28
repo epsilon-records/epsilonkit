@@ -1,4 +1,10 @@
-# Security Policy
+# EpsilonKit security reporting
+
+For a concern affecting this fork, email <nate@epsilonrecords.com> privately with the affected version and a brief description. Ask for a secure transfer channel before sharing sensitive evidence. Remove credentials and personal information. Do not post details in public issues, discussions, commits or pull requests.
+
+If the problem also affects upstream Orca, coordinate privately with the maintainers and follow the upstream process below. If you are unsure which project is affected, contact Epsilon privately first. The upstream scope and publication practices below describe Orca.
+
+## Upstream Orca security policy
 
 ## Reporting a Vulnerability
 

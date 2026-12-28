@@ -1,4 +1,10 @@
-# Contributing to Orca
+# Contributing to EpsilonKit
+
+For this fork, start with the [EpsilonKit development guide](../docs/epsilonkit-development.md) and the [Engineering handbook](https://madebyepsilon.com/handbook/engineering/). Follow the repository checks and pull request requirements below. See the [Epsilon contribution guide](https://github.com/epsilon-records/.github/blob/main/CONTRIBUTING.md) for ways to help.
+
+Report vulnerabilities privately through [this fork’s security policy](SECURITY.md). Keep sensitive details out of issues and pull requests.
+
+## Upstream Orca guidance
 
 Thanks for contributing to Orca.
 
