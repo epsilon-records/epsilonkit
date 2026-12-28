@@ -1,10 +1,10 @@
 ---
 id: engineering-practice
 title: Engineering practice
-version: 4
+version: 5
 status: active
 owner: Nathaniel Houk
-effective_date: 2026-12-23
+effective_date: 2026-12-28
 supersedes: null
 ---
 
@@ -14,6 +14,16 @@ supersedes: null
 - Paste the commands together with enough of their output to show the fix was verified: a short excerpt showing the passing result. Bare commands cannot be checked by a reviewer, so a result is what makes the record useful.
 - This applies to any ticket closed by an agent or employee, including small fixes.
 - A new idea for an existing project goes onto that project's ticket as a checklist item, instead of becoming a new ticket. Bugs, and work with its own owner, still get their own ticket. When a project has no open ticket, file one ticket for the project and add the ideas to it.
+
+## Two-week sprints
+
+We work in two-week sprints, from Monday through the second Sunday in Amsterdam time. Linear is the source of truth. The first sprint starts on 28 December 2026.
+
+- **Plan one outcome.** The delivery lead records a clear goal, how we will verify it and the dates in Linear. Select a realistic scope from the backlog. Give each commitment an owner and acceptance criteria. Record dependencies, priority and estimates when the team can support them.
+- **Keep Linear current.** Put committed work in the team cycle. If cycles are unavailable, use a dated sprint label and a linked goal issue. Update the issue when work starts, stalls, enters review or ships. Link the pull request and verification evidence. Record scope additions and removals with a reason. Keep the original creation date.
+- **Review blockers daily.** Check the board for blocked work, overdue commitments, unassigned work and reviews waiting for attention. Record the blocker, owner, next action and next check on the issue. Escalate unresolved dependencies through the reporting line. Finish work in progress before starting more.
+- **Review the result.** Compare completed work with the goal and changes in scope. Use the burnup chart for progress, Kanban for flow and the timeline for deadlines. A projection is a planning aid. Required tests, independent review and release approvals still apply.
+- **Hold a retrospective after every sprint.** Record what helped, what slowed delivery and what remains unfinished. Choose one improvement, assign an owner and date it in Linear. Reassess unfinished work before committing it again. Check the previous improvement at the next planning session.
 
 ## Storybook
 
