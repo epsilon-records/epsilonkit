@@ -1,5 +1,7 @@
 # EpsilonKit Linux development
 
+Before opening a pull request, read the [Engineering handbook](https://madebyepsilon.com/handbook/engineering/) for Epsilon’s review and testing practices.
+
 ## Build from a clean checkout
 
 Use Node.js 24.16 or later in the 24.x line, pnpm 12.18.0, Git, Python 3, a C++

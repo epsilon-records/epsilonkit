@@ -55,6 +55,8 @@ For a first conversation, try this prompt.
 
 ## Run locally on Linux
 
+For Epsilon’s review and testing practices, see the [Engineering handbook](https://madebyepsilon.com/handbook/engineering/).
+
 Use a graphical Linux session with Git, Node.js 24.16 or later in the 24.x line, pnpm 12.18.0, Python 3, a C++ toolchain, and the Linux runtime libraries for Electron.
 
 ```sh
