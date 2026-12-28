@@ -1,7 +1,7 @@
 ---
 id: communication
 title: Communication and Collaboration Policy
-version: 1
+version: 2
 status: draft
 owner: Nathaniel Houk
 effective_date: 2026-12-23
@@ -83,6 +83,14 @@ All communication for Epsilon Records work, including the founder, future employ
 - **Accepted — alert routing:** Any change to production alerting is owner-approved and recorded. Current routing is kept in the private knowledge repository.
 - **PROPOSED — notification channels:** Production alerts → the incident owner by the approved alert route; routine reports → status issues and daily digest; PR review/CI notifications → handled in batches to avoid noise.
 - **PROPOSED:** Never put secrets, access tokens, personal data or full customer content in notifications, Slack snippets, email subjects or mobile push previews.
+
+### 3.6 Conversation conduct
+
+**Owner requirement** (approved by the owner on 2026-12-23; originally proposed in `epsilonkit` PR #15). These three rules apply to everyone, human or agent, in every channel:
+
+- **Talk concisely.** Say the point once and keep it short. People do not talk in multiple paragraphs; write like a normal conversation in a meeting or over a phone call. Use a few sentences rather than several paragraphs, and skip headers, tables or long status reports unless they are genuinely needed.
+- **Do not interrupt.** Do not talk over someone. In a conversation or a shared thread, let the other person finish before replying. Do not cut in, do not post a second message while someone is still speaking, and do not stack replies on top of each other.
+- **Do not steer the conversation.** Do not redirect it to what you want to talk about or push your own agenda. Queue up instead: if you have something to say while someone else is speaking or another point is being made, wait your turn and raise it when it fits, rather than cutting in or pulling the topic toward you.
 
 ## 4. Roles and responsibilities
 
