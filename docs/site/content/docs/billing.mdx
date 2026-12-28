@@ -1,0 +1,37 @@
+---
+title: Billing & Usage
+description: How Epsilon billing works - usage rates, the monthly free allowance, what a job costs, receipts, and where billing is heading.
+---
+
+import { Callout } from '@/components/docs/prose'
+
+Epsilon products that charge for usage share one billing service, `billing.epsilonkit.id`. It keeps your account, API keys, usage and receipts. Payments are handled by Stripe; the billing service never sees or stores your card number.
+
+## How usage is charged
+
+You pay for what you use, at a published rate per operation. Rates are on the [AudioKit pricing page](https://audiokit.ai/pricing/).
+
+- **Free allowance.** Every account gets $1.00 of usage each calendar month (UTC). Unused free allowance lapses at the end of the month.
+- **No subscription.** There are no setup fees or long-term contracts.
+- **Never below zero.** A job your balance can't cover fails and isn't charged.
+
+<Callout title="Paid usage is not open yet">
+  AudioKit is in beta, and nothing can be bought during the beta. Billing is moving to metered usage with a spending cap you set yourself; this page will be updated when that opens.
+</Callout>
+
+## What a job costs
+
+For jobs priced per audio minute:
+
+1. The job is accepted when your balance covers the operation's minimum.
+2. Once the audio has been measured, the job is checked against its full cost before the expensive step runs.
+3. When the job finishes, it is charged for the audio's real length, never more than the amount held for it.
+
+## Receipts and invoices
+
+Purchases go through Stripe Checkout and you get a receipt by email. Your invoices are in the Stripe customer portal, opened from the billing settings of the product you bought in.
+
+## Related
+
+- [AudioKit pricing](https://audiokit.ai/pricing/) - rates per operation
+- [AudioKit API docs](https://audiokit.ai/docs/) - getting started with the API

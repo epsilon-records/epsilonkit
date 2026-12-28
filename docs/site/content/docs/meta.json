@@ -38,6 +38,8 @@
     "managed-configuration",
     "---Privacy & Telemetry---",
     "telemetry",
+    "---Billing---",
+    "billing",
     "---Troubleshooting & FAQ---",
     "troubleshooting",
     "github-errors"
