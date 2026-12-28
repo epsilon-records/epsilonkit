@@ -173,7 +173,7 @@ export function NativeChatBackgroundTasksStatus(liveProps: {
             step: workerDockStep(
               view?.operation?.toolName,
               view?.operation?.input,
-              view?.observedAt ?? 0
+              view?.operation?.observedAt ?? 0
             ),
             reason:
               state === 'failed' || state === 'unexpected' ? (view?.lastMessage ?? null) : null,

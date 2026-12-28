@@ -196,13 +196,24 @@ pub fn draw(f: &mut Frame, a: &App) {
         );
     }
     let inner = main.inner(Margin::new(3, 0));
-    let workers = if matches!(a.mode, Mode::Chat) {
+    let mut workers = if matches!(a.mode, Mode::Chat) {
         workers::lines(&a.workers, dim)
     } else {
         Vec::new()
     };
-    // The conversation keeps at least half the space; workers past the panel are cut.
+    // The conversation keeps at least half the space; the panel says how much it leaves out.
     let panel = (workers.len() as u16).min(inner.height.saturating_sub(10) / 2);
+    let hidden = workers.len() - panel as usize;
+    if hidden > 0 && panel > 0 {
+        workers.truncate(panel as usize - 1);
+        workers.push(
+            Line::from(format!(
+                "… {} more lines · enlarge the window, or run orchestration worker-watch",
+                hidden + 1
+            ))
+            .fg(dim),
+        );
+    }
     let [topic, history, crew, status, input, _pad] = Layout::vertical([
         Constraint::Length(3),
         Constraint::Min(1),

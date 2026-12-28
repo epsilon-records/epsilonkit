@@ -10,7 +10,15 @@ import {
 import type { WorkerDockEntry } from '../../../../../../../shared/orchestration/dock/worker-dock'
 
 /** Time since the worker started, ticking while the row is on screen. */
-export function WorkerDockElapsed({ row, visible }: { row: WorkerDockEntry; visible: boolean }) {
+export function WorkerDockElapsed({
+  id,
+  row,
+  visible
+}: {
+  id: string
+  row: WorkerDockEntry
+  visible: boolean
+}) {
   const t = useTranslate()
   const label = useNowSnapshot(
     1_000,
@@ -20,7 +28,11 @@ export function WorkerDockElapsed({ row, visible }: { row: WorkerDockEntry; visi
     },
     visible
   )
-  return label ? <span className="tabular-nums">{label}</span> : null
+  return label ? (
+    <span id={id} className="tabular-nums">
+      {label}
+    </span>
+  ) : null
 }
 
 function progressFacts(row: WorkerDockEntry, now: number, t: Translate, locale: string): string {
@@ -56,12 +68,21 @@ function progressFacts(row: WorkerDockEntry, now: number, t: Translate, locale: 
 }
 
 /** Usual time left and how long it has been quiet; nothing for a worker that waits or ended. */
-export function WorkerDockTimeLeft({ row, visible }: { row: WorkerDockEntry; visible: boolean }) {
+export function WorkerDockTimeLeft({
+  id,
+  row,
+  visible
+}: {
+  id: string
+  row: WorkerDockEntry
+  visible: boolean
+}) {
   const t = useTranslate()
   const locale = useIntlLocale()
   const facts = useNowSnapshot(30_000, (now) => progressFacts(row, now, t, locale), visible)
   return facts ? (
     <span
+      id={id}
       data-worker-dock-time-left=""
       className="block truncate text-2xs tabular-nums text-muted-foreground"
     >

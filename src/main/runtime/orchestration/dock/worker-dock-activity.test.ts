@@ -1,3 +1,4 @@
+import { latestDockStep } from './worker-dock-steps'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { WORKER_DOCK_UNVERIFIED_READY_MS } from '../../../../shared/orchestration/dock/worker-dock'
 import { OrchestrationDb } from '../db/orchestration-db'
@@ -105,6 +106,13 @@ describe('worker dock activity verdict', () => {
 })
 
 describe('worker dock progress facts', () => {
+  it('dates a new action even when it is shown the same as the last one', () => {
+    const path = 'x'.repeat(200)
+    const first = latestDockStep(undefined, { toolName: 'Read', toolInput: `${path}a` }, 1)
+    expect(latestDockStep(first, { toolName: 'Read', toolInput: `${path}a` }, 2).step?.at).toBe(1)
+    expect(latestDockStep(first, { toolName: 'Read', toolInput: `${path}b` }, 2).step?.at).toBe(2)
+  })
+
   function finished(
     model: string | undefined,
     seconds: number,

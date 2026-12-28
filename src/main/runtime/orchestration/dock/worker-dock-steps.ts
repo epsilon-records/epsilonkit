@@ -11,15 +11,21 @@ export function dockStepSignature(rows: readonly StepStatus[]): string {
   return JSON.stringify(rows.map((row) => [row.toolName, row.toolInput]))
 }
 
+type SeenStep = { step?: WorkerDockStep; stepKey?: string }
+
 /** The latest action seen, dated from when it was first seen. A turn between tools reports none, so
- *  the last one stands. */
+ *  the last one stands. Compared before masking and cutting, which can make two actions look alike;
+ *  the key stays on this host. */
 export function latestDockStep(
-  kept: WorkerDockStep | undefined,
+  kept: SeenStep | undefined,
   status: StepStatus,
   now: number
-): WorkerDockStep | undefined {
-  const seen = workerDockStep(status.toolName, status.toolInput, now)
-  return !seen || (kept?.tool === seen.tool && kept.input === seen.input) ? kept : seen
+): SeenStep {
+  const stepKey = dockStepSignature([status])
+  const step = workerDockStep(status.toolName, status.toolInput, now)
+  return !step || kept?.stepKey === stepKey
+    ? { step: kept?.step, stepKey: kept?.stepKey }
+    : { step, stepKey }
 }
 
 /** Wakes a dock subscription for step changes, several of them together. */

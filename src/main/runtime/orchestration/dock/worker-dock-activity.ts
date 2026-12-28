@@ -28,6 +28,7 @@ export type WorkerDockActivity = {
   /** Clean idle eviction; still ages out of the dock like an unverified row. */
   exited?: true
   step?: WorkerDockStep
+  stepKey?: string
 }
 type WorkerDockActivityStore = {
   revision: number
@@ -263,7 +264,7 @@ export function deriveActivity(
       ? JSON.stringify([row.process_incarnation, status.stateStartedAt, state])
       : state
     const kept = previous?.get(id)
-    const step = withSteps && fresh ? latestDockStep(kept?.step, status, now) : kept?.step
+    const { step, stepKey } = withSteps && fresh ? latestDockStep(kept, status, now) : (kept ?? {})
     if (kept?.episode === episode && kept.step === step) {
       next.set(id, kept)
     } else {
@@ -272,7 +273,7 @@ export function deriveActivity(
         state,
         changedAt: kept?.episode === episode ? kept.changedAt : now,
         ...(evictedIdle ? { exited: true } : {}),
-        ...(step ? { step } : {})
+        ...(step ? { step, stepKey } : {})
       })
       changed = true
     }

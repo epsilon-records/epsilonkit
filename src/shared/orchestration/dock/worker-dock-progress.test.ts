@@ -87,7 +87,7 @@ describe('step text', () => {
     ['{"client_secret": "hunter2value"}', 'hunter2value'],
     ['psql postgres://bob:hunter2value@db.test/app', 'hunter2value'],
     ['echo ghp_abcdefghijklmnopqrstuvwxyz012345', 'ghp_abcdef'],
-    ['echo sk-ant-REDACTED', 'abcdefghijkl'],
+    [`echo sk-ant-${'abcdefghijkl'.repeat(2)}`, 'abcdefghijkl'],
     [`${'x'.repeat(100)} TOKEN=hunter2value`, 'hunter']
   ])('masks the credential in %s', (input, secret) => {
     const step = workerDockStep('Bash', input, 1)

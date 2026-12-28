@@ -105,6 +105,7 @@ export const WorkerDockRow = memo(function WorkerDockRow({
 }) {
   const t = useTranslate()
   const detailId = useId()
+  const timingId = useId()
   const [wasExpanded, setWasExpanded] = useState(false)
   if (expandedDetail && !wasExpanded) {
     setWasExpanded(true)
@@ -175,6 +176,8 @@ export const WorkerDockRow = memo(function WorkerDockRow({
         <ActivityRowButton
           data-worker-dock-open={rowId}
           aria-label={label}
+          // The label replaces the row's text for screen readers, so the times are described apart.
+          aria-describedby={live ? `${timingId}-elapsed ${timingId}-left` : undefined}
           aria-disabled={row ? undefined : true}
           aria-expanded={expandedDetail ? true : wasExpanded ? false : undefined}
           aria-controls={expandedDetail ? detailId : undefined}
@@ -217,7 +220,7 @@ export const WorkerDockRow = memo(function WorkerDockRow({
           }
           meta={
             live && row.startedAt !== null ? (
-              <WorkerDockElapsed row={row} visible={visible} />
+              <WorkerDockElapsed id={`${timingId}-elapsed`} row={row} visible={visible} />
             ) : row && row.changedAt !== null ? (
               <Age at={row.changedAt} visible={visible} />
             ) : undefined
@@ -239,7 +242,9 @@ export const WorkerDockRow = memo(function WorkerDockRow({
                     {detail}
                   </span>
                 ) : null}
-                {estimated ? <WorkerDockTimeLeft row={row} visible={visible} /> : null}
+                {estimated ? (
+                  <WorkerDockTimeLeft id={`${timingId}-left`} row={row} visible={visible} />
+                ) : null}
               </>
             ) : undefined
           }

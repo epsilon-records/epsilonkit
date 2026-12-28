@@ -66,17 +66,9 @@ export const watchWorkers: CommandHandler = async ({ flags, client, json }) => {
     )
     return
   }
-  let stopped = false
   let lost = ''
   let readMs = READ_MS
   let drawn = 0
-  let wake: () => void = () => {}
-  const stop = () => {
-    stopped = true
-    wake()
-  }
-  process.once('SIGINT', stop)
-  process.once('SIGTERM', stop)
   const draw = () => {
     const at = Date.now()
     const columns = process.stdout.columns ?? 80
@@ -85,40 +77,29 @@ export const watchWorkers: CommandHandler = async ({ flags, client, json }) => {
       columns
     )
     // Only what fits is drawn, so moving the cursor up always reaches the frame's first line.
-    const lines = [frame, ...(lost ? [lost.slice(0, columns - 1)] : [])]
-      .join('\n')
-      .split('\n')
-      .slice(0, Math.max(1, (process.stdout.rows ?? 24) - 1))
-    process.stdout.write(`${drawn ? `\x1b[${drawn}A` : ''}\r\x1b[J${lines.join('\n')}\n`)
+    const lines = [...(lost ? [lost.slice(0, columns - 1)] : []), ...frame.split('\n')].slice(
+      0,
+      Math.max(1, (process.stdout.rows ?? 24) - 1)
+    )
+    // Wrapping is off while drawing: a wide character would push a line onto a second row.
+    process.stdout.write(
+      `${drawn ? `\x1b[${drawn}A` : ''}\r\x1b[J\x1b[?7l${lines.join('\n')}\x1b[?7h\n`
+    )
     drawn = lines.length
   }
-  const timer = setInterval(draw, TICK_MS)
-  try {
-    draw()
-    while (!stopped) {
-      await new Promise<void>((resolve) => {
-        const pause = setTimeout(resolve, readMs)
-        wake = () => {
-          clearTimeout(pause)
-          resolve()
-        }
-      })
-      if (stopped) {
-        break
-      }
-      try {
-        dock = (await readDock(client, party)).dock
-        lost = ''
-        readMs = READ_MS
-      } catch (error) {
-        readMs = Math.min(readMs * 2, MAX_READ_MS)
-        // Keep the last frame, and say it is old rather than let it look live.
-        lost = `Can't reach Orca; showing the last known state. ${error instanceof Error ? error.message : ''}`
-      }
+  // Ctrl+C ends the process at once, even mid-read: there is nothing to restore.
+  setInterval(draw, TICK_MS)
+  draw()
+  for (;;) {
+    await new Promise((resolve) => setTimeout(resolve, readMs))
+    try {
+      dock = (await readDock(client, party)).dock
+      lost = ''
+      readMs = READ_MS
+    } catch (error) {
+      readMs = Math.min(readMs * 2, MAX_READ_MS)
+      // Keep the last frame, and say it is old rather than let it look live.
+      lost = `Can't reach Orca; showing the last known state. ${error instanceof Error ? error.message : ''}`
     }
-  } finally {
-    clearInterval(timer)
-    process.off('SIGINT', stop)
-    process.off('SIGTERM', stop)
   }
 }
