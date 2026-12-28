@@ -1,7 +1,7 @@
 ---
 id: brand-identity
 title: Brand identity kit
-version: 2
+version: 3
 status: active
 owner: Nathaniel Houk
 effective_date: 2026-12-24
@@ -13,6 +13,34 @@ supersedes: null
 Epsilon looks like well-made hardware: flat colour, black lines, hard shadows, and one lit panel. Every Epsilon site and app uses this kit, with the exceptions under [Scope](#scope).
 
 Nate made the main choices (logo, neon, accents, Penpot) on 24 December 2026. Penpot is the only source of truth for design. That replaces `knowledge` shared decision 0058, which kept design in code only.
+
+## Naming and brand architecture
+
+**Epsilon** (10/10) is the parent and master brand. Its short name is internationally recognizable across technology and creative work.
+
+**Made by Epsilon** (9/10) is our public brand signature and trading name. Use it when signing our work and link to [madebyepsilon.com](https://madebyepsilon.com).
+
+### Portfolio
+
+The Epsilon portfolio includes Made by Epsilon, CEO by Epsilon, Epsilon Code, Epsilon OS, Epsilon Records, AudioKit, LabelKit, Epsilon Chess and Epsilon Audio.
+
+### Startup applications before incorporation
+
+Use these exact entries while the startup is unincorporated.
+
+| Field | Entry |
+| --- | --- |
+| Company | Epsilon |
+| Trading name | Made by Epsilon |
+| Website | https://madebyepsilon.com |
+| Status | Unincorporated startup |
+| Founder & CEO | Nathaniel J. Houk |
+
+### Possible future corporate name
+
+**Epsilon Industries** (8/10) is a prospective corporate name only. Both **Epsilon Industries B.V.** and **Epsilon Industries, Inc.** are candidates subject to name availability and trademark clearance. Do not use any of these names on current applications.
+
+After incorporation, use the exact registered name for all legal and financial purposes.
 
 ## Scope
 
