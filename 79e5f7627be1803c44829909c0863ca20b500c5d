@@ -1,0 +1,119 @@
+{
+  "origin": {
+    "version": 1,
+    "sessionId": "c5d45826-72b0-47f2-b595-6a45d4f5d738",
+    "model": "claude-opus-5-6",
+    "agent": "claude-code",
+    "promptCount": 1,
+    "promptTextWithheld": true,
+    "previousSessionId": "0527e4fb-ab22-4f27-9ea5-0c574e0ae5cc",
+    "filesRead": [
+      "/home/agent/.local/state/agent/epsilon-1205/shots/native-chat__tools__tasks__dock__NativeChatWorkerDock--openRows360.dark.png"
+    ],
+    "prompts": [
+      {
+        "index": 0,
+        "agent": "claude-code",
+        "model": "claude-opus-5-6",
+        "files": [
+          ".gitignore",
+          "docs/site/content/docs/cli/orchestration.mdx",
+          "native/epsilonkit-tui/README.md",
+          "native/epsilonkit-tui/src/main.rs",
+          "native/epsilonkit-tui/src/view.rs",
+          "src/cli/discovery/help.ts",
+          "src/cli/discovery/root-help-text-primary.ts",
+          "src/cli/dispatch/handler-group-manifest.ts",
+          "src/cli/orchestration/workers/worker-terminal-handlers.ts",
+          "src/cli/specs/orchestration-worker-specs.ts",
+          "src/main/runtime/orchestration/db/worker-dock-eligibility.ts",
+          "src/main/runtime/orchestration/dock/worker-dock-activity.test.ts",
+          "src/main/runtime/orchestration/dock/worker-dock-activity.ts",
+          "src/main/runtime/orchestration/dock/worker-dock-read.ts",
+          "src/renderer/src/components/native-chat/tools/tasks/NativeChatBackgroundTasksStatus.tsx",
+          "src/renderer/src/components/native-chat/tools/tasks/dock/NativeChatWorkerDock.fixture.tsx",
+          "src/renderer/src/components/native-chat/tools/tasks/dock/WorkerDockRow.test.tsx",
+          "src/renderer/src/components/native-chat/tools/tasks/dock/WorkerDockRow.tsx",
+          "src/renderer/src/i18n/locales/de.json",
+          "src/renderer/src/i18n/locales/en.json",
+          "src/renderer/src/i18n/locales/es.json",
+          "src/renderer/src/i18n/locales/fr.json",
+          "src/renderer/src/i18n/locales/ja.json",
+          "src/renderer/src/i18n/locales/ko.json",
+          "src/renderer/src/i18n/locales/pt.json",
+          "src/renderer/src/i18n/locales/ru.json",
+          "src/renderer/src/i18n/locales/tr.json",
+          "src/renderer/src/i18n/locales/zh-Hant.json",
+          "src/renderer/src/i18n/locales/zh.json",
+          "src/shared/orchestration/dock/worker-dock.ts",
+          "native/epsilonkit-tui/src/workers.rs",
+          "src/cli/orchestration/workers/worker-watch-handler.ts",
+          "src/cli/orchestration/workers/worker-watch-view.ts",
+          "src/main/runtime/orchestration/dock/worker-dock-comparable-runs.ts",
+          "src/main/runtime/orchestration/dock/worker-dock-progress-fields.ts",
+          "src/main/runtime/orchestration/dock/worker-dock-steps.ts",
+          "src/renderer/src/components/native-chat/tools/tasks/dock/WorkerDockProgress.tsx",
+          "src/shared/orchestration/dock/worker-dock-progress.test.ts",
+          "src/shared/orchestration/dock/worker-dock-progress.ts"
+        ],
+        "editsJson": "{\"promptIndex\":0,\"promptText\":\"\",\"agent\":\"claude\",\"edits\":[{\"file\":\".gitignore\",\"op\":\"write\",\"oldContent\":\"tsconfig.*.tsbuildinfo\\n\\n# Exclude accidental tsc output; retain hand-authored declarations below.\\nsrc/**/*.js\\nsrc/**/*.d.ts\\n/electron.vite.config.js\\n/electron.vite.config.d.ts\\n!src/main/types/hosted-git-info.d.ts\\n!src/preload/api-types.d.ts\\n!src/preload/index.d.ts\\n!src/renderer/src/env.d.ts\\n!src/renderer/src/mermaid.d.ts\\n!src/types/build-constants.d.ts\\n\\nnode_modules/\\n# Match symlinked installs too; the trailing-slash pattern only matches directories.\\nnode_modules\\n\\ndist/\\n# The declarative sample ships its prebuilt bundle so it installs without a build step.\\n!examples/plugins/hello-components/dist/\\ndist-electron/\\nout/\\n/build/\\nrelease/\\n!config/scripts/release/\\n!src/main/runtime/orchestration/terminal-authority/release/\\nnative/**/.build/\\nnative/windows-cli-launcher/target/\\nnative/windows-agent-hook/target/\\n# node-gyp output for the Windows native addons; generated per host and ABI.\\nnative/windows-notifications/build/\\nnative/windows-notifications/bin/\\nnative/windows-power/build/\\nnative/windows-power/bin/\\nnative/windows-registry/build/\\nnative/windows-registry/bin/\\nnative/windows-security/build/\\nnative/windows-security/bin/\\n.build/windows-security/\\n\\n.pnpm-store/\\npackage-lock.json\\n\\n.env\\n.env.local\\n.env.*.local\\n\\n.vscode/\\n.idea/\\n.serena/\\n*.swp\\n*.swo\\n*~\\n\\n# Keep metadata exclusions in sync with isOsMetadataSkillEntryName (skill-package-identity.ts).\\n*.stackdump\\n.DS_Store\\n._*\\nThumbs.db\\nehthumbs.db\\ndesktop.ini\\n\\n.oxlintcache\\n/.cache/vite/\\n/.cache/vite.lock/\\n/.cache/typecheck/\\n/cloud/.cache/typecheck/\\n/.cache/fixtures/\\n/.cache/check-changed.json\\n\\n*.log\\n*.log.*\\nnpm-debug.log*\\npnpm-debug.log*\\n\\ncoverage/\\n\\n# Prod release scan output (accidental adds)\\nprod-release-scan-*.md\\n\\n# Benchmark run output\\n/tests/tools/benchmarks/results/*.json\\n/.bench-fixtures/\\n\\ntmp/\\n.tmp/\\ndesign-docs/\\n.context/\\n.atl/\\n\\n# Machine-local agent hook endpoint files may contain auth tokens.\\n/agent-hooks/\\n\\n# Planning docs stay local; allow durable documentation below.\\ndocs/**\\n!docs/\\n!docs/site/\\n!docs/site/**\\n!docs/assets/\\n!docs/assets/**\\n!docs/readme/\\n!docs/readme/**\\n!docs/bug-reproductions/\\n!docs/bug-reproductions/**\\n!docs/STYLEGUIDE.md\\n!docs/glossary.md\\n!docs/development.md\\n!docs/plugin-architecture.md\\n!docs/styleguide/\\n!docs/styleguide/**\\n!docs/agents-md-refs/\\n!docs/agents-md-refs/**\\n!docs/mobile-terminal-shortcut-bar.md\\n!docs/connectors/\\n!docs/connectors/**\\n!docs/epsilon-method.md\\n!docs/epsilon-patterns.md\\n\\n.stably/*\\n!.stably/docs/\\n.playwright-cli\\n.validate-ui-screenshots/\\nvalidation-screenshots/\\n.stably-browser\\n\\n# Local scratch notes and PR evidence screenshots (not part of the product).\\n/notes/\\n/pr-evidence/\\n\\ntest-results/\\nplaywright-report/\\n\\n# Claude Code settings are machine-local.\\n**/.claude/settings.local.json\\n\\n# Agent skills are installed per machine.\\n/.claude/skills/\\n/.agents/skills/\\n/skills-lock.json\\n\\n# Generated Clawpatch state includes machine-local paths and review records.\\n/.clawpatch/\\n/mobile/.clawpatch/\\n\\n# Agent hook runtime endpoints (machine-local secrets)\\n/agent-hooks/\\nvalidation-screenshots/\\n\\nsrc/renderer/src/i18n/locales/.zh-catalog-cache.json\\nsrc/renderer/src/i18n/locales/.ko-catalog-cache.json\\nsrc/renderer/src/i18n/locales/.ja-catalog-cache.json\\nsrc/renderer/src/i18n/locales/.es-catalog-cache.json\\nsrc/renderer/src/i18n/locales/.fr-catalog-cache.json\\n\\ntests/tools/benchmarks/results/terminal-pipeline-*.json\\n\\n# Old release trees the cross-version wire harness extracts on demand\\ntests/e2e/.cross-version-checkouts/\\n\\n# Bundler installs gems here; keep linters out of the vendored tree.\\n/mobile/vendor/\\n\\n\\n# Generated by the CI unit-test sequencer (and by reproducing a shard locally).\\nci-shards/\\n\\n.build/preflight-benchmark/\\n/.build/windows-native-benchmark/\\n\\n.local/static-analysis-research/\\n\",\"newContent\":\"tsconfig.*.tsbuildinfo\\n\\n# Exclude accidental tsc output; retain hand-authored declarations below.\\nsrc/**/*.js\\nsrc/**/*.d.ts\\n/electron.vite.config.js\\n/electron.vite.config.d.ts\\n!src/main/types/hosted-git-info.d.ts\\n!src/preload/api-types.d.ts\\n!src/preload/index.d.ts\\n!src/renderer/src/env.d.ts\\n!src/renderer/src/mermaid.d.ts\\n!src/types/build-constants.d.ts\\n\\nnode_modules/\\n# Match symlinked installs too; the trailing-slash pattern only matches directories.\\nnode_modules\\n\\ndist/\\n# The declarative sample ships its prebuilt bundle so it installs without a build step.\\n!examples/plugins/hello-components/dist/\\ndist-electron/\\nout/\\n/build/\\nrelease/\\n!config/scripts/release/\\n!src/main/runtime/orchestration/terminal-authority/release/\\nnative/**/.build/\\nnative/epsilonkit-tui/target/\\nnative/windows-cli-launcher/target/\\nnative/windows-agent-hook/target/\\n# node-gyp output for the Windows native addons; generated per host and ABI.\\nnative/windows-notifications/build/\\nnative/windows-notifications/bin/\\nnative/windows-power/build/\\nnative/windows-power/bin/\\nnative/windows-registry/build/\\nnative/windows-registry/bin/\\nnative/windows-security/build/\\nnative/windows-security/bin/\\n.build/windows-security/\\n\\n.pnpm-store/\\npackage-lock.json\\n\\n.env\\n.env.local\\n.env.*.local\\n\\n.vscode/\\n.idea/\\n.serena/\\n*.swp\\n*.swo\\n*~\\n\\n# Keep metadata exclusions in sync with isOsMetadataSkillEntryName (skill-package-identity.ts).\\n*.stackdump\\n.DS_Store\\n._*\\nThumbs.db\\nehthumbs.db\\ndesktop.ini\\n\\n.oxlintcache\\n/.cache/vite/\\n/.cache/vite.lock/\\n/.cache/typecheck/\\n/cloud/.cache/typecheck/\\n/.cache/fixtures/\\n/.cache/check-changed.json\\n\\n*.log\\n*.log.*\\nnpm-debug.log*\\npnpm-debug.log*\\n\\ncoverage/\\n\\n# Prod release scan output (accidental adds)\\nprod-release-scan-*.md\\n\\n# Benchmark run output\\n/tests/tools/benchmarks/results/*.json\\n/.bench-fixtures/\\n\\ntmp/\\n.tmp/\\ndesign-docs/\\n.context/\\n.atl/\\n\\n# Machine-local agent hook endpoint files may contain auth tokens.\\n/agent-hooks/\\n\\n# Planning docs stay local; allow durable documentation below.\\ndocs/**\\n!docs/\\n!docs/site/\\n!docs/site/**\\n!docs/assets/\\n!docs/assets/**\\n!docs/readme/\\n!docs/readme/**\\n!docs/bug-reproductions/\\n!docs/bug-reproductions/**\\n!docs/STYLEGUIDE.md\\n!docs/glossary.md\\n!docs/development.md\\n!docs/plugin-architecture.md\\n!docs/styleguide/\\n!docs/styleguide/**\\n!docs/agents-md-refs/\\n!docs/agents-md-refs/**\\n!docs/mobile-terminal-shortcut-bar.md\\n!docs/connectors/\\n!docs/connectors/**\\n!docs/epsilon-method.md\\n!docs/epsilon-patterns.md\\n\\n.stably/*\\n!.stably/docs/\\n.playwright-cli\\n.validate-ui-screenshots/\\nvalidation-screenshots/\\n.stably-browser\\n\\n# Local scratch notes and PR evidence screenshots (not part of the product).\\n/notes/\\n/pr-evidence/\\n\\ntest-results/\\nplaywright-report/\\n\\n# Claude Code settings are machine-local.\\n**/.claude/settings.local.json\\n\\n# Agent skills are installed per machine.\\n/.claude/skills/\\n/.agents/skills/\\n/skills-lock.json\\n\\n# Generated Clawpatch state includes machine-local paths and review records.\\n/.clawpatch/\\n/mobile/.clawpatch/\\n\\n# Agent hook runtime endpoints (machine-local secrets)\\n/agent-hooks/\\nvalidation-screenshots/\\n\\nsrc/renderer/src/i18n/locales/.zh-catalog-cache.json\\nsrc/renderer/src/i18n/locales/.ko-catalog-cache.json\\nsrc/renderer/src/i18n/locales/.ja-catalog-cache.json\\nsrc/renderer/src/i18n/locales/.es-catalog-cache.json\\nsrc/renderer/src/i18n/locales/.fr-catalog-cache.json\\n\\ntests/tools/benchmarks/results/terminal-pipeline-*.json\\n\\n# Old release trees the cross-version wire harness extracts on demand\\ntests/e2e/.cross-version-checkouts/\\n\\n# Bundler installs gems here; keep linters out of the vendored tree.\\n/mobile/vendor/\\n\\n\\n# Generated by the CI unit-test sequencer (and by reproducing a shard locally).\\nci-shards/\\n\\n.build/preflight-benchmark/\\n/.build/windows-native-benchmark/\\n\\n.local/static-analysis-research/\\n\",\"source\":\"uncommitted\",\"evidence\":\"command_probe\",\"oldStart\":1,\"newStart\":1},{\"file\":\"docs/site/content/docs/cli/orchestration.mdx\",\"op\":\"write\",\"oldContent\":\"---\\ntitle: Orchestration\\ndescription: Coordinate multi-agent Runs, tasks, supervised workers, messages, and decision gates with the Orca orchestration CLI.\\n---\\n\\nimport { Callout } from '@/components/docs/prose'\\n\\nOrchestration is Orca's structured multi-agent layer: a **Run** (namespace + coordinator inbox), **Tasks**, **Dispatches**, supervised **workers**, messages, and decision gates.\\n\\nUse it when you need ownership, completion tracking, or a DAG. To send another agent a one-way message, use `orca orchestration send --to <terminal handle or orca_session_id:<id>> --subject \\\"<topic>\\\" --body \\\"<message>\\\"`; it needs no Run or Task. For full ownership handoffs without supervision, use `worktree create --agent` or `agent launch` from the `orca-cli` skill.\\n\\n<Callout title=\\\"Experimental\\\">\\n  Enable orchestration under Settings → Experimental before using these commands. The experimental\\n  Orchestration panel and its switch are temporarily unavailable. The CLI talks to the running Orca\\n  runtime, so `orca status --json` should succeed first.\\n</Callout>\\n\\n<Callout title=\\\"Legacy commands retired\\\">\\n  `orca orchestration run` and `run-stop` (and `coordinator-start` / `coordinator-stop`) perform\\n  **no effects**. They return recovery text pointing at `orca skills get orchestration --full`. Use\\n  the Run + worker-start flow below.\\n</Callout>\\n\\nWorkers can start helper workers up to the **Nested worker depth** in Settings. The default is 4; profiles previously set to 1 move to 4 once, and later choices are kept. Stopping a worker also stops its helpers.\\n\\n## Output\\n\\nEvery orchestration command prints a short view by default: the IDs and state the next command needs, with the next step last. `--json` prints the same fields as one line of JSON (`{\\\"ok\\\":true,\\\"result\\\":{...}}`). `--full --json` prints the complete record Orca returned as pretty JSON; `--full` alone prints the longer text receipt. A failed or unconfirmed outcome exits non-zero and writes `error: <code>: <message>` to stderr.\\n\\n## Core model\\n\\n- **Run** — durable namespace and home inbox. Never schedules or places workers.\\n- **Task** — a work item with a spec, dependencies, and status: `pending`, `ready`, `dispatched`, `completed`, `failed`, or `blocked`.\\n- **Dispatch** — one attempt of a task on a terminal; lifecycle authority for `worker_done`.\\n- **Message** — inbox mail (`status`, `dispatch`, `worker_done`, `escalation`, `question`, `heartbeat`, …).\\n- **Decision gate** — a coordinator-owned question that blocks a task until it is resolved.\\n\\nCompletion authority comes from the active dispatch context. Worker completion messages should include both `taskId` and `dispatchId`.\\n\\nTask IDs printed in terminals, such as `task_...`, are clickable links. Clicking one asks the Orca runtime for the task's current dispatch and focuses the assigned terminal, including when the task lives in a remote or SSH runtime.\\n\\n## Preferred supervised loop\\n\\n```bash\\norca orchestration run-create --objective \\\"Split checkout QA and summarize blockers\\\"\\norca orchestration task-create --spec \\\"Audit billing settings for mobile layout\\\" --task-title \\\"Billing audit\\\"\\norca orchestration worker-start --task <taskId> --worktree current --agent codex\\n# or new worktree:\\norca orchestration worker-start --task <taskId> --worktree new-child --name billing-audit --agent codex --setup run\\n# optional per-worker model / effort (Claude, Codex, Copilot, Cursor, Antigravity, Grok, Muse, Pi; not with --terminal):\\norca orchestration worker-start --task <taskId> --worktree current --agent claude --model <opaque-model-id> --effort high\\n```\\n\\n`--agent` takes any Orca agent ID enabled on the worker server, for example `claude`, `codex`, `copilot`, `cursor`, `antigravity`, `muse`, `opencode`, or `opencode2`. `--model` accepts opaque provider model IDs for Claude, Codex, Copilot, Cursor, Antigravity, Grok, Muse, and Pi (for example `--agent muse --model muse-spark-1.3`, or a model slug from `agy models` for Antigravity); Pi takes a `provider/id` selector and maps `--effort` to its own `--thinking` level (off, minimal, low, medium, high, xhigh, max); OpenCode accepts a per-launch model only in an existing worktree, when the execution host verifies its CLI version and model availability (kept to that worker without changing defaults), with optional `--effort` (`none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`, `default`; terminal non-default effort requires OpenCode 2.x). Other agents run the model from their own config. `--effort` requires `--model` and only applies when that agent/model supports the level; for Codex models newer than Orca's built-in list, `--effort` accepts the full known vocabulary (including `max` and `ultra`) when the installed Codex supports them. Neither flag can combine with `--terminal` (reuse an existing pane). Overrides apply to that launch only and show as `model` / `effort` in the start receipt (`--full --json` shows `launch.requested` / `launch.effective`). Federated starts need a worker host that advertises launch-preference support.\\n\\nFor a new worktree, omit `--name` to let Orca generate one.\\n\\nWhen [Chat UI](/docs/agents/native-chat) is on, `worker-start` launches supported agents the same way a new agent tab does: as a structured chat when the agent and host support it, otherwise as a terminal. `--terminal` still reuses an existing pane.\\n\\nOrca prepares trust for a local Antigravity child worktree before starting its worker. Antigravity supervision over SSH is not supported by this trust setup. See [Supported agents](/docs/agents/supported) for its regular agent features.\\n\\nAfter starting workers, end your turn. Orca wakes the coordinator when a worker reports, asks, or stops. In a chat, each message arrives whole: act on it. When the wake names a `check` command (a terminal, or a chat message too large to deliver whole), run it and handle every message it prints:\\n\\n```bash\\norca orchestration check --run <runId>\\n```\\n\\nWorker completion (from the worker pane; include injected IDs):\\n\\n```bash\\norca orchestration send \\\\\\n  --type worker_done \\\\\\n  --subject \\\"Completed mobile audit\\\" \\\\\\n  --body \\\"Fixed footer overlap; no follow-ups.\\\" \\\\\\n  --task-id <taskId> \\\\\\n  --dispatch-id <dispatchId> \\\\\\n  --outcome succeeded \\\\\\n  --files-modified \\\"src/app/settings/Billing.tsx\\\"\\n```\\n\\n`worker_done` requires `--outcome succeeded|failed`. `failed` means only that the worker could not finish (e.g. no access to the repo). Finished work is `succeeded` even when results are bad (e.g. tests found bugs); list the problems in the body.\\n\\nInspect / recover:\\n\\n```bash\\norca orchestration worker-show --dispatch <dispatchId>\\norca orchestration worker-read --dispatch <dispatchId> --limit 50\\norca orchestration worker-stop --dispatch <dispatchId>\\n# After an accepted worker_done: reuse the same terminal for a follow-up Dispatch, or release it\\n# (archives inspectable output, then closes only that coordinator-owned agent terminal):\\norca orchestration worker-release --dispatch <dispatchId>\\n# Keep a worker open after it finishes (or start it with worker-start --keep-open):\\norca orchestration worker-keep-open --dispatch <dispatchId>\\n# --retry-of reuses the failed worker's workspace unless --worktree is passed (repeat --on for another computer):\\norca orchestration worker-start --task <taskId> --retry-of <dispatchId> --agent codex\\n```\\n\\nWhen a worker stops at a permission prompt, the escalation names the prompt. Only a person can allow it, so carry on with other work until its closing message arrives; if it is holding up the task, deny it with a reason and the worker carries on another way:\\n\\n```bash\\norca orchestration deny --dispatch <dispatchId> --prompt <approvalId> --reason \\\"<what to do instead>\\\"\\n```\\n\\nIf the user turns on **Let coordinators approve worker permission prompts** in Orca's orchestration settings, the coordinator may also allow it with a reason. The user still sees Allow and Deny, and the first answer wins. The machine running the worker applies its own setting:\\n\\n```bash\\norca orchestration approve --dispatch <dispatchId> --prompt <approvalId> --reason \\\"<r\n/* [origin: editsJson truncated for note portability] */",
+        "treeSha": "54d35149b3913d6f37d215405bbbd27f20d20d79"
+      }
+    ],
+    "tokensUsed": 119197,
+    "costUsd": 25.3282,
+    "durationMs": 44486080,
+    "linesAdded": 2131,
+    "linesRemoved": 282,
+    "originUrl": "https://getorigin.io/sessions/c5d45826-72b0-47f2-b595-6a45d4f5d738",
+    "timestamp": "2026-12-28T04:00:39.595Z"
+  },
+  "attribution_record": {
+    "schema_version": "1.0",
+    "revision": {
+      "vcs": "git",
+      "id": "79e5f7627be1803c44829909c0863ca20b500c5d",
+      "diff_stats": {
+        "lines_added": 6,
+        "lines_removed": 1
+      }
+    },
+    "attribution_level": "commit",
+    "recorded_at": "2026-12-28T04:00:39.595Z",
+    "producer": {
+      "name": "origin-cli",
+      "version": "0.20261226.1911"
+    },
+    "contributions": [
+      {
+        "evidence": "session_capture",
+        "agent": {
+          "id": "claude-code"
+        },
+        "model": {
+          "id": "claude-opus-5-6"
+        },
+        "session": {
+          "id": "c5d45826-72b0-47f2-b595-6a45d4f5d738",
+          "reference_uri": "https://getorigin.io/sessions/c5d45826-72b0-47f2-b595-6a45d4f5d738",
+          "started_at": "2026-12-27T15:37:46.370Z",
+          "duration_ms": 44573225,
+          "prompt_count": 1,
+          "usage": {
+            "tokens": {
+              "input": 242,
+              "output": 118955,
+              "cache_read": 20171504,
+              "cache_write": 1226736
+            },
+            "cost": {
+              "amount": "25.3282",
+              "currency": "USD",
+              "basis": "estimated"
+            }
+          }
+        }
+      }
+    ]
+  }
+}
