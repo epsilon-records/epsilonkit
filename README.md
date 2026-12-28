@@ -1,5 +1,7 @@
 # EpsilonKit
 
+[![License: MIT and MITNC-1.0](https://img.shields.io/badge/license-MIT%20and%20MITNC--1.0-blue)](LICENSE)
+
 EpsilonKit is a desktop workspace for building software with AI agents. Start with a conversation, work on a Git project, and review the changes alongside your code and terminal.
 
 [Website](https://epsilonkit.co) · [Development setup](docs/epsilonkit-development.md) · [Report an issue](https://github.com/epsilon-records/epsilonkit/issues)
