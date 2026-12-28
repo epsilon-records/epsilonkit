@@ -1,0 +1,108 @@
+{
+  "origin": {
+    "version": 1,
+    "sessionId": "28ee0b95-9225-41f9-ac3c-797cadff8e97",
+    "model": "claude-opus-5-6",
+    "agent": "claude-code",
+    "promptCount": 2,
+    "promptTextWithheld": true,
+    "previousSessionId": "0527e4fb-ab22-4f27-9ea5-0c574e0ae5cc",
+    "prompts": [
+      {
+        "index": 0,
+        "agent": "claude-code",
+        "model": "claude-opus-5-6",
+        "editsJson": "{\"promptIndex\":0,\"promptText\":\"\",\"agent\":\"claude\",\"edits\":[],\"commits\":[],\"droppedFailedEdits\":0}"
+      },
+      {
+        "index": 1,
+        "agent": "claude-code",
+        "model": "claude-opus-5-6",
+        "files": [
+          "organizations/policies/README.md",
+          "organizations/policies/manifest.json",
+          "src/renderer/src/i18n/locales/de.json",
+          "src/renderer/src/i18n/locales/en.json",
+          "src/renderer/src/i18n/locales/es.json",
+          "src/renderer/src/i18n/locales/fr.json",
+          "src/renderer/src/i18n/locales/ja.json",
+          "src/renderer/src/i18n/locales/ko.json",
+          "src/renderer/src/i18n/locales/pt.json",
+          "src/renderer/src/i18n/locales/ru.json",
+          "src/renderer/src/i18n/locales/tr.json",
+          "src/renderer/src/i18n/locales/zh-Hant.json",
+          "src/renderer/src/i18n/locales/zh.json",
+          "mobile/src/i18n/locales/de.json",
+          "mobile/src/i18n/locales/en.json",
+          "mobile/src/i18n/locales/es.json",
+          "mobile/src/i18n/locales/fr.json",
+          "mobile/src/i18n/locales/ja.json",
+          "mobile/src/i18n/locales/ko.json",
+          "mobile/src/i18n/locales/pt.json",
+          "mobile/src/i18n/locales/ru.json",
+          "mobile/src/i18n/locales/tr.json",
+          "mobile/src/accounts/usage/codex-reset-credit.ts",
+          "src/renderer/src/components/agent-session-continuation/AgentSessionContinuationDialog.tsx",
+          "src/renderer/src/components/native-chat/usage/NativeChatAccountUsageCard.tsx",
+          "src/renderer/src/components/settings/accounts/accounts-claude-search.ts",
+          "src/renderer/src/components/settings/accounts/accounts-copilot-search.ts",
+          "src/renderer/src/components/settings/accounts/accounts-search.ts",
+          "src/renderer/src/components/settings/accounts/claude/claude-oauth-usage-setting.tsx",
+          "src/renderer/src/components/settings/accounts/providers/CopilotAccountsSection.tsx"
+        ],
+        "editsJson": "{\"promptIndex\":1,\"promptText\":\"\",\"agent\":\"claude\",\"edits\":[{\"file\":\".github/workflows/organization-registry.yml\",\"op\":\"write\",\"oldContent\":\"name: Organization registry\\n\\non:\\n  pull_request:\\n    paths:\\n      - 'organizations/**'\\n  push:\\n    branches: [main]\\n    paths:\\n      - 'organizations/rsi.json'\\n\\npermissions:\\n  contents: read\\n\\njobs:\\n  validate:\\n    runs-on: ubuntu-latest\\n    timeout-minutes: 5\\n    steps:\\n      - uses: actions/checkout@v4\\n      - uses: actions/setup-node@v4\\n        with:\\n          node-version: 24\\n      - run: node organizations/registry.mjs validate\\n      - run: node --test organizations/registry.test.mjs\\n      - run: node --test organizations/employees/employees.test.mjs\\n      - run: node --test organizations/employees/failed-state.test.mjs\\n      - run: node --test organizations/policies/manifest.test.mjs\\n      - run: node --test organizations/brand/build.test.mjs\\n\\n  sync:\\n    if: github.event_name == 'push' && github.ref == 'refs/heads/main'\\n    needs: validate\\n    runs-on: ubuntu-latest\\n    timeout-minutes: 5\\n    steps:\\n      - uses: actions/checkout@v4\\n      - name: Dispatch registry update to website repo\\n        env:\\n          TOKEN: ${{ secrets.ECOSYSTEM_SYNC_TOKEN }}\\n        run: |\\n          if [ -z \\\"$TOKEN\\\" ]; then\\n            echo \\\"ECOSYSTEM_SYNC_TOKEN is not configured; skipping dispatch (manual export/PR required).\\\"\\n            exit 0\\n          fi\\n          curl -fsS -X POST \\\\\\n            -H \\\"Authorization: Bearer $TOKEN\\\" \\\\\\n            -H \\\"Accept: application/vnd.github+json\\\" \\\\\\n            https://api.github.com/repos/epsilon-records/epsilon-web/dispatches \\\\\\n            -d '{\\\"event_type\\\":\\\"ecosystem-registry-updated\\\",\\\"client_payload\\\":{\\\"source\\\":\\\"epsilon-records/epsilonkit\\\",\\\"registry\\\":\\\"organizations/rsi.json\\\"}}'\\n\",\"newContent\":\"name: Organization registry\\n\\non:\\n  pull_request:\\n    paths:\\n      - 'organizations/**'\\n  push:\\n    branches: [main]\\n    paths:\\n      - 'organizations/rsi.json'\\n\\npermissions:\\n  contents: read\\n\\njobs:\\n  validate:\\n    runs-on: ubuntu-latest\\n    timeout-minutes: 5\\n    steps:\\n      - uses: actions/checkout@v4\\n      - uses: actions/setup-node@v4\\n        with:\\n          node-version: 24\\n      - run: node organizations/registry.mjs validate\\n      - run: node --test organizations/registry.test.mjs\\n      - run: node --test organizations/employees/employees.test.mjs\\n      - run: node --test organizations/employees/failed-state.test.mjs\\n      - run: node --test organizations/policies/manifest.test.mjs\\n      - run: node --test organizations/brand/build.test.mjs\\n      - run: node --test organizations/brand/check-wording.test.mjs\\n\\n  sync:\\n    if: github.event_name == 'push' && github.ref == 'refs/heads/main'\\n    needs: validate\\n    runs-on: ubuntu-latest\\n    timeout-minutes: 5\\n    steps:\\n      - uses: actions/checkout@v4\\n      - name: Dispatch registry update to website repo\\n        env:\\n          TOKEN: ${{ secrets.ECOSYSTEM_SYNC_TOKEN }}\\n        run: |\\n          if [ -z \\\"$TOKEN\\\" ]; then\\n            echo \\\"ECOSYSTEM_SYNC_TOKEN is not configured; skipping dispatch (manual export/PR required).\\\"\\n            exit 0\\n          fi\\n          curl -fsS -X POST \\\\\\n            -H \\\"Authorization: Bearer $TOKEN\\\" \\\\\\n            -H \\\"Accept: application/vnd.github+json\\\" \\\\\\n            https://api.github.com/repos/epsilon-records/epsilon-web/dispatches \\\\\\n            -d '{\\\"event_type\\\":\\\"ecosystem-registry-updated\\\",\\\"client_payload\\\":{\\\"source\\\":\\\"epsilon-records/epsilonkit\\\",\\\"registry\\\":\\\"organizations/rsi.json\\\"}}'\\n\",\"source\":\"uncommitted\",\"evidence\":\"command_probe\",\"oldStart\":1,\"newStart\":1},{\"file\":\".github/workflows/wording.yml\",\"op\":\"create\",\"newContent\":\"name: Wording\\n\\non:\\n  pull_request:\\n\\npermissions:\\n  contents: read\\n\\nconcurrency:\\n  group: wording-${{ github.event.pull_request.number }}\\n  cancel-in-progress: true\\n\\njobs:\\n  wording:\\n    runs-on: ubuntu-latest\\n    timeout-minutes: 5\\n    steps:\\n      - uses: actions/checkout@v4\\n        with:\\n          fetch-depth: 2\\n      - uses: actions/setup-node@v4\\n        with:\\n          node-version: 24\\n      # Warns only, until the owner makes it required.\\n      - run: git diff -U0 HEAD^1 HEAD | node organizations/brand/check-wording.mjs money --warn\\n\",\"source\":\"uncommitted\",\"evidence\":\"command_probe\",\"oldStart\":1,\"newStart\":1},{\"file\":\"docs/site/content/docs/agents/usage-tracking.mdx\",\"op\":\"write\",\"oldContent\":\"---\\ntitle: Usage & rate-limit tracking\\ndescription: Track live AI rate limits, reset timers, and credit balances across Claude, Codex, Gemini, Antigravity, Cursor, OpenCode, DeepSeek, and more in Orca.\\n---\\n\\nOrca tracks usage for Claude Code, Codex, Muse Code, Gemini, Antigravity, OpenCode / OpenCode Go, Kimi Code, MiniMax, Grok, Cursor, DeepSeek, GitHub Copilot CLI, ZCode, and GLM Coding Plans and surfaces it in the status bar, so you know how close you are to a rate limit before an agent stalls.\\n\\nAntigravity usage is read via `agy -p /usage` (requires `agy` 1.1.11 or newer) and appears by default whenever `agy` is installed. To stop background usage checks, hide Antigravity from the status bar menu (**Settings → Appearance → Status bar**) or disable the agent. The choice applies to the host running Antigravity.\\n\\nIn a Claude or Antigravity structured chat, type `/usage` to see the account and its remaining quota in the conversation.\\n\\n## What's shown\\n\\n- Current usage against the active account's plan.\\n- Time to reset for 5-hour, daily, weekly, and Claude Fable weekly windows (where applicable).\\n- A warning chip when you cross 80% of a limit.\\n- Provider credit balances when the provider reports one — Claude usage credits, OpenCode Zen balance, and Codex credits — alongside the usage limits. A provider that returns no balance reads as unavailable rather than zero.\\n- Today's estimated spend for supported API-key logins, when usage tracking is enabled in **Settings → Stats & Usage**. Claude and Codex logins on WSL are excluded. If today's usage has no known price, the chip can show tokens instead.\\n\\n## How it works\\n\\nThe source depends on the provider. For most providers, Orca fetches your usage over the network using the login that agent already has, or a key or session cookie you add in Orca Settings. Where a provider exposes local state — such as Muse Code's local session logs — Orca reads that locally; Muse usage is local token accounting and does not include a price estimate.\\n\\n- **OpenCode Go**: usage comes from its console API and needs your full `opencode.ai` Cookie header, including `__Host-console_session`, under **Settings → Accounts**. An `auth` cookie alone can find workspaces but cannot fetch Go usage.\\n- **Cursor**: Orca reads the existing Cursor sign-in on your computer and shows the plan's monthly usage in the status bar, Usage popover, and **Settings → Accounts → Cursor**. It does not sign you in; if the saved session expires, run `cursor-agent login`. A refused usage request reads as a usage failure, not an expired login.\\n- **DeepSeek prepaid balance**: add an API key under **Settings → Accounts → DeepSeek API**. Orca also uses `DEEPSEEK_API_KEY` when no key is saved in Orca. The balance appears in the Usage popover and on the paired mobile Accounts screen.\\n- **GitHub Copilot CLI**: AI credits appear in the status bar and Accounts.\\n- **ZCode**: the **Coding Plan** quota appears alongside the session history it reads from on-disk transcripts.\\n- **GLM Coding Plan**: link a plan directly under **Settings → Accounts → GLM Coding Plan** by picking the plan site (Z.AI or Zhipu BigModel) and saving the plan API key. No ZCode CLI sign-in is required, and a saved key takes priority over the ZCode CLI sign-in. The plan appears in the usage roster like any other provider.\\n\\n### Claude usage polling\\n\\n**Settings → Accounts → Claude → Claude usage polling** is on by default. Turn it off to stop Orca's requests to `https://api.anthropic.com/api/oauth/usage`, including manual refreshes, account switching, inactive-account previews, and refreshes from mobile or web clients. Turning it off cancels pending usage requests and removes their cached figures while retaining live terminal readings. A request already sent cannot be recalled.\\n\\nWith polling off, the meter uses Claude Code's [status-line data](https://code.claude.com/docs/en/statusline#rate-limit-usage): five-hour and weekly percentages and reset times. This requires a supported Claude Code version and Orca's status-line feed. Orca preserves a user-owned status line, so those sessions do not supply this feed. Without a reading, usage is unavailable until a terminal session reports it. Model-specific weekly windows, credits, and inactive-account readings require polling.\\n\\nThe persisted setting is `claudeOAuthUsageEnabled: false` to disable polling. It applies on the host running the agents, including a headless Orca server; configure each host separately. Hiding the Claude status-bar item controls visibility independently.\\n\\nWhen polling is enabled, Orca uses the token from your existing Claude Code login. Triggers include:\\n\\n- Once the Orca window is active after startup, then about every 15 minutes while it stays visible and focused.\\n- Bringing the window back to the front when the last check is more than 5 minutes old (sooner after a failed check).\\n- Switching the active Claude account or the runtime it runs in.\\n- Refreshing usage from the **Usage** popover or a Settings control that refreshes all usage, or changing OpenCode Go, MiniMax, or GLM Coding Plan usage credentials or settings. These refresh every provider, Claude included.\\n- Expanding the account list in the status bar's Claude account switcher, which fetches your other saved Claude accounts. The list opens expanded when an account needs sign-in.\\n- Orca Mobile or the web client connecting to this host or refreshing usage, which also fetches your other saved Claude accounts.\\n\\n## Multi-account accounting\\n\\nThe status bar always reflects the _active_ account. Other configured accounts are visible in the account switcher with their own usage.\\n\\nWhen **Switch accounts automatically** is on, a confirmed limit can move an eligible Codex chat, terminal or worker to the next saved account on that host. A Codex chat limit card offers **Auto-switch** when an eligible alternative is saved; turning it on resumes the chat and enables automatic switching. Orca waits for the current turn to finish before restarting the session on the selected account; the chat shows **Switching accounts automatically** while it works. A terminal moves only when that terminal reaches its own limit; other terminals can continue on their accounts. Manual account changes still follow the provider's normal restart rules.\\n\\n## Usage roster\\n\\nClick the usage segment in the status bar to open the **Usage** popover. It lists every tracked provider (icon · name · plan · soonest reset · per-window bars), sorted so the tightest limit is first. Use the header refresh control to fetch usage again, or refresh an individual row.\\n\\nWhen an eligible account has a usage reset available, choose **Use reset** from its usage row. Saved Claude and Codex account cards in **Settings → Accounts** also show usage, offer refresh, and show **Use reset** when the account has hit a limit that a reset can refill.\\n\\nIn a narrow window, the status bar keeps one line by hiding mini bars and labels, then showing one percentage per provider. If space is still tight, some provider chips become a **+N** chip. Click it to see every provider in the **Usage** popover. Providers at 80% usage or higher are collapsed last. When a provider reports a balance, it shows next to that provider's limits; in the narrow **Compact** segment, a provider that has hit a plan cap reveals its spendable balance.\\n\\n- **Detailed** — full bars, labels, and percentages for every window\\n- **Compact** — only the tightest window per provider\\n\\nUnder [Settings → Appearance](/docs/settings), choose **% used** vs **% remaining** for how those numbers read.\\n\\nRows without live numbers show a short status instead: **Loading usage…**, **not signed in**, **Usage unavailable**, **No usage data**, or a provider-specific error. Claude and Codex rows can drill into account switching; **Manage accounts** opens Settings.\\n\\n### Mobile\\n\\nOn the companion app, open the host **Accounts** screen for the same switcher/usage readout. When Codex has earned **rate-limit reset** credits, spend one from that screen (see [Mobile companion](/docs/mobile)).\\n\\n## Estimated cost (Stats)\\n\\nThe Stats breakdown may show **estimated cost** for known model families, including Claude Opus 5.5, Fable 5.1, and Codex GPT-5.6 and GPT-6 Astra, Sol, and Luna. Orca uses a local price table, not a live bill from the provider. **• inferred pricing** marks an estimate where Orca inferred the model. A Codex cost marked **• excludes unpriced models** leaves those models out of the estimate; the Overview also flags a partial total. Prefer the provider console for authoritative spend.\\n\",\"newContent\":\"---\\ntitle: Usage & rate-limit tracking\\ndescription: Track live AI rate limits, reset timers, and usage balances across Claude, Codex, Gemini, Antigravity, Cursor, OpenCode, DeepSeek, and more in Orca.\\n---\\n\\nOrca tracks usage for Claude Code, Codex, Muse Code, Gemini, Antigravity, OpenCode / OpenCode Go, Kimi Code, MiniMax, Grok, Cursor, DeepSeek, GitHub Copilot CLI, ZCode, and GLM Coding Plans and surfaces it in the status bar, so you know how close you are to a rate limit before an agent stalls.\\n\\nAntigravity usage is read via `agy -p /usage` (requires `agy` 1.1.11 or newer) and appears by default whenever `agy` is installed. To stop background usage checks, hide Antigravity from the status bar menu (**Settings → Appearance → Status bar**) or disable the agent. The choice applies to the host running Antigravity.\\n\\nIn a Claude or Antigravity structured chat, type `/usage` to see the account and its remaining quota in the conversation.\\n\\n## What's shown\\n\\n- Current usage against the active account's plan.\\n- Time to reset for 5-hour, daily, weekly, and Claude Fable weekly windows (where applicable).\\n- A warning chip when you cross 80% of a limit.\\n- Provider balances when the provider reports one — Claude extra usage, OpenCode Zen balance, and Codex extra usage — alongside the usage limits. A provider that returns no balance reads as unavailable rather than zero.\\n- Today's estimated spend for supported API-key logins, when usage tracking is enabled in **Settings → Stats & Usage**. Claude and Codex logins on WSL are excluded. If today's usage has no known price, the chip can show tokens instead.\\n\\n## How it works\\n\\nThe source depends on the provider. For most providers, Orca fetches your usage over the network using the login that agent already has, or a key or session cookie you add in Orca Settings. Where a provider exposes local state — such as Muse Code's local session logs — Orca reads that locally; Muse usage is local token accounting and does not include a price estimate.\\n\\n- **OpenCode Go**: usage comes from its console API and needs your full `opencode.ai` Cookie header, including `__Host-console_session`, under **Settings → Accounts**. An `auth` cookie alone can find workspaces but cannot fetch Go usage.\\n- **Cursor**: Orca reads the existing Cursor sign-in on your computer and shows the plan's monthly usage in the status bar, Usage popover, and **Settings → Accounts → Cursor**. It does not sign you in; if the saved session expires, run `cursor-agent login`. A refused usage request reads as a usage failure, not an expired login.\\n- **DeepSeek prepaid balance**: add an API key under **Settings → Accounts → DeepSeek API**. Orca also uses `DEEPSEEK_API_KEY` when no key is saved in Orca. The balance appears in the Usage popover and on the paired mobile Accounts screen.\\n- **GitHub Copilot CLI**: AI usage appears in the status bar and Accounts.\\n- **ZCode**: the **Coding Plan** quota appears alongside the session history it reads from on-disk transcripts.\\n- **GLM Coding Plan**: link a plan directly under **Settings → Accounts → GLM Coding Plan** b\n/* [origin: editsJson truncated for note portability] */"
+      }
+    ],
+    "tokensUsed": 164465,
+    "costUsd": 25.2148,
+    "durationMs": 55060608,
+    "linesAdded": 0,
+    "linesRemoved": 0,
+    "originUrl": "https://getorigin.io/sessions/28ee0b95-9225-41f9-ac3c-797cadff8e97",
+    "timestamp": "2026-12-28T00:46:20.280Z"
+  },
+  "attribution_record": {
+    "schema_version": "1.0",
+    "revision": {
+      "vcs": "git",
+      "id": "24ab18076735716147d1b3bcd2406ae441da3370"
+    },
+    "attribution_level": "commit",
+    "recorded_at": "2026-12-28T00:46:20.289Z",
+    "producer": {
+      "name": "origin-cli",
+      "version": "0.20261226.1911"
+    },
+    "contributions": [
+      {
+        "evidence": "session_capture",
+        "agent": {
+          "id": "claude-code"
+        },
+        "model": {
+          "id": "claude-opus-5-6"
+        },
+        "session": {
+          "id": "28ee0b95-9225-41f9-ac3c-797cadff8e97",
+          "reference_uri": "https://getorigin.io/sessions/28ee0b95-9225-41f9-ac3c-797cadff8e97",
+          "started_at": "2026-12-27T09:22:42.878Z",
+          "duration_ms": 55417411,
+          "prompt_count": 2,
+          "usage": {
+            "tokens": {
+              "input": 220,
+              "output": 164245,
+              "cache_read": 18712144,
+              "cache_write": 1175149
+            },
+            "cost": {
+              "amount": "25.2148",
+              "currency": "USD",
+              "basis": "estimated"
+            }
+          }
+        }
+      }
+    ]
+  }
+}
