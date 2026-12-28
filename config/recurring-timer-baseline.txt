@@ -4,6 +4,7 @@
 # This is a RATCHET: counts may only go DOWN.
 # Prune after removing intervals: pnpm check:recurring-timer-ratchet --prune
 1 src/cli/orchestration/messages/check-keepalive.ts
+1 src/cli/orchestration/workers/worker-watch-handler.ts # why: a one-second elapsed clock in a foreground command; it reads nothing and stops on Ctrl+C
 1 src/cli/runtime/serve/supervision/serve-supervised-service.ts
 1 src/cli/runtime/serve/updates/mac-app-update-bundle.ts
 1 src/main/agent-hooks/server/server-opencode-binder.ts

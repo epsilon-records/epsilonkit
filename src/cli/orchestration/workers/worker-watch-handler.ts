@@ -15,6 +15,7 @@ import {
 } from './worker-watch-view'
 
 const READ_MS = 2_000
+const MAX_READ_MS = 30_000
 const TICK_MS = 1_000
 /** Workers can start workers; deeper trees than this are cut rather than polled without end. */
 const MAX_DEPTH = 4
@@ -67,6 +68,7 @@ export const watchWorkers: CommandHandler = async ({ flags, client, json }) => {
   }
   let stopped = false
   let lost = ''
+  let readMs = READ_MS
   let drawn = 0
   let wake: () => void = () => {}
   const stop = () => {
@@ -95,7 +97,7 @@ export const watchWorkers: CommandHandler = async ({ flags, client, json }) => {
     draw()
     while (!stopped) {
       await new Promise<void>((resolve) => {
-        const pause = setTimeout(resolve, READ_MS)
+        const pause = setTimeout(resolve, readMs)
         wake = () => {
           clearTimeout(pause)
           resolve()
@@ -107,7 +109,9 @@ export const watchWorkers: CommandHandler = async ({ flags, client, json }) => {
       try {
         dock = (await readDock(client, party)).dock
         lost = ''
+        readMs = READ_MS
       } catch (error) {
+        readMs = Math.min(readMs * 2, MAX_READ_MS)
         // Keep the last frame, and say it is old rather than let it look live.
         lost = `Can't reach Orca; showing the last known state. ${error instanceof Error ? error.message : ''}`
       }
