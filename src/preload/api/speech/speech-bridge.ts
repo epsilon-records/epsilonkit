@@ -1,4 +1,9 @@
 import type { SecretAtRestProtection } from '../../../shared/secure-storage/secret-at-rest-protection'
+import type {
+  PersonVoiceProfile,
+  VoiceConsentRecord,
+  VoiceSampleUpload
+} from '../../../shared/speech/voice/voice-profile'
 import type { DictationCleanupResult } from '../../../shared/speech/dictation/dictation-cleanup'
 import { ipcRenderer } from 'electron'
 import { subscribeToIpc } from '../subscribe-to-ipc'
@@ -36,6 +41,33 @@ export const speechApi = {
     ipcRenderer.invoke('speech:saveOpenAiCompatibleProvider', provider),
   clearOpenAiCompatibleProvider: (): Promise<void> =>
     ipcRenderer.invoke('speech:clearOpenAiCompatibleProvider'),
+  getFishAudioKeyStatus: (): Promise<{
+    configured: boolean
+    protection: SecretAtRestProtection | null
+  }> => ipcRenderer.invoke('speech:getFishAudioKeyStatus'),
+  saveFishAudioKey: (apiKey: string): Promise<{ configured: boolean }> =>
+    ipcRenderer.invoke('speech:saveFishAudioKey', apiKey),
+  clearFishAudioKey: (): Promise<{ configured: boolean }> =>
+    ipcRenderer.invoke('speech:clearFishAudioKey'),
+  listVoiceProfiles: (): Promise<PersonVoiceProfile[]> =>
+    ipcRenderer.invoke('speech:listVoiceProfiles'),
+  getVoiceProfile: (botId: string): Promise<PersonVoiceProfile | null> =>
+    ipcRenderer.invoke('speech:getVoiceProfile', botId),
+  cloneVoice: (input: {
+    botId: string
+    title: string
+    samples: VoiceSampleUpload[]
+    consent: VoiceConsentRecord
+  }): Promise<PersonVoiceProfile> => ipcRenderer.invoke('speech:cloneVoice', input),
+  refreshVoiceProfile: (botId: string): Promise<PersonVoiceProfile> =>
+    ipcRenderer.invoke('speech:refreshVoiceProfile', botId),
+  removeVoiceProfile: (botId: string): Promise<boolean> =>
+    ipcRenderer.invoke('speech:removeVoiceProfile', botId),
+  speakAsPerson: (input: {
+    botId: string
+    text: string
+  }): Promise<{ audioBase64: string; contentType: string; voiceModelId: string }> =>
+    ipcRenderer.invoke('speech:speakAsPerson', input),
   downloadModel: (modelId: string): Promise<void> =>
     ipcRenderer.invoke('speech:downloadModel', modelId),
   cancelDownload: (modelId: string): Promise<void> =>

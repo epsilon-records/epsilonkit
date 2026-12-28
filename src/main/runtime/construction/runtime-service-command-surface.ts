@@ -6,6 +6,7 @@ import type { RuntimeMessageWaiters } from '../orchestration/mailbox/runtime-mes
 import type { RuntimeMobileDictationController } from '../speech/runtime-mobile-dictation-controller'
 import type { RuntimeMobileNotificationController } from '../push/notifications/runtime-mobile-notification-controller'
 import type { RuntimeMobileSpeechCatalog } from '../speech/runtime-mobile-speech-catalog'
+import type { RuntimeVoiceProfiles } from '../speech/runtime-voice-profiles'
 import type { LazyMobileSpeechOwners } from '../speech/lazy-mobile-speech-owners'
 import type { RuntimeNativeChatDraftResolutions } from '../agent-session/launch/runtime-native-chat-draft-resolutions'
 import type { RuntimeSessionSearchSettingsController } from '../integrations/ai-vault/runtime-session-search-settings'
@@ -96,6 +97,15 @@ export type RuntimeServiceCommandSurface = {
   getOpenAiSpeechKeyStatus: RuntimeMobileSpeechCatalog['openAiKeyStatus']
   setOpenAiSpeechKey: RuntimeMobileSpeechCatalog['setOpenAiKey']
   clearOpenAiSpeechKey: RuntimeMobileSpeechCatalog['clearOpenAiKey']
+  listVoiceProfiles: RuntimeVoiceProfiles['list']
+  getVoiceProfile: RuntimeVoiceProfiles['get']
+  getFishAudioVoiceKeyStatus: RuntimeVoiceProfiles['keyStatus']
+  setFishAudioVoiceKey: RuntimeVoiceProfiles['setKey']
+  clearFishAudioVoiceKey: RuntimeVoiceProfiles['clearKey']
+  clonePersonVoice: RuntimeVoiceProfiles['clone']
+  refreshPersonVoice: RuntimeVoiceProfiles['refresh']
+  speakAsPerson: RuntimeVoiceProfiles['speak']
+  removePersonVoice: RuntimeVoiceProfiles['remove']
   startMobileDictation: RuntimeMobileDictationController['start']
   feedMobileDictation: RuntimeMobileDictationController['feed']
   finishMobileDictation: RuntimeMobileDictationController['finish']
@@ -241,6 +251,23 @@ export function installRuntimeServiceCommandSurface(
       speechOwners.loadMobileSpeech().then((speech) => speech.setOpenAiKey(apiKey)),
     clearOpenAiSpeechKey: () =>
       speechOwners.loadMobileSpeech().then((speech) => speech.clearOpenAiKey()),
+    listVoiceProfiles: () => speechOwners.loadVoiceProfiles().then((voices) => voices.list()),
+    getVoiceProfile: (botId) =>
+      speechOwners.loadVoiceProfiles().then((voices) => voices.get(botId)),
+    getFishAudioVoiceKeyStatus: () =>
+      speechOwners.loadVoiceProfiles().then((voices) => voices.keyStatus()),
+    setFishAudioVoiceKey: (apiKey) =>
+      speechOwners.loadVoiceProfiles().then((voices) => voices.setKey(apiKey)),
+    clearFishAudioVoiceKey: () =>
+      speechOwners.loadVoiceProfiles().then((voices) => voices.clearKey()),
+    clonePersonVoice: (input) =>
+      speechOwners.loadVoiceProfiles().then((voices) => voices.clone(input)),
+    refreshPersonVoice: (botId) =>
+      speechOwners.loadVoiceProfiles().then((voices) => voices.refresh(botId)),
+    speakAsPerson: (request) =>
+      speechOwners.loadVoiceProfiles().then((voices) => voices.speak(request)),
+    removePersonVoice: (botId) =>
+      speechOwners.loadVoiceProfiles().then((voices) => voices.remove(botId)),
     startMobileDictation: (params) =>
       speechOwners.loadMobileDictation().then((dictation) => dictation.start(params)),
     feedMobileDictation: (params) => {

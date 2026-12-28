@@ -35,6 +35,7 @@ import type {
 import type { Store } from '../persistence/loading-store/store'
 import type { DictationCleanupResult } from '../../shared/speech/dictation/dictation-cleanup'
 import { cancelDictationCleanup, cleanUpDictatedText } from '../speech/dictation-cleanup-service'
+import { registerSpeechVoiceHandlers } from './speech-voices'
 import type { CommitMessageAgentEnvironmentResolvers } from '../text-generation/execution/commit-message-agent-environment'
 
 // Ten minutes of fast speech is under 20,000 characters; anything far past it isn't dictation.
@@ -47,6 +48,8 @@ export function registerSpeechHandlers(
   options?: { attachAudioPortListener?: boolean }
 ): (event: IpcMainEvent, sessionId: string) => void {
   reconcileUnsupportedSpeechSettings(store)
+
+  registerSpeechVoiceHandlers(ipc)
 
   ipc.handle(
     'speech:cleanUpDictation',
