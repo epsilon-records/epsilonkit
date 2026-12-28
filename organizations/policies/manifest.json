@@ -219,6 +219,13 @@
       "path": "conduct.md",
       "version": 1,
       "status": "draft"
+    },
+    {
+      "id": "delivery-time",
+      "title": "RSI delivery time",
+      "path": "delivery-time.md",
+      "version": 1,
+      "status": "draft"
     }
   ]
 }

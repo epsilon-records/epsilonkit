@@ -63,6 +63,7 @@ const NON_UNIT_TEST_RUNNERS = [
   },
   ...[
     'organizations/registry.test.mjs',
+    'organizations/delivery-reward.test.mjs',
     'organizations/employees/employees.test.mjs',
     'organizations/employees/failed-state.test.mjs',
     'organizations/policies/manifest.test.mjs',
