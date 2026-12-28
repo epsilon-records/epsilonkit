@@ -25090,6 +25090,11 @@
         "staysDefault": "{{email}} varsayılan hesap olarak kalacak"
       },
       "workerDock": {
+        "remainingRange": "Genellikle {{low}}–{{high}} kalır",
+        "remainingAbout": "Genellikle yaklaşık {{time}} kalır",
+        "remainingLonger": "Çoğu çalıştırmadan uzun",
+        "remainingUnknown": "Henüz süre tahmini yok",
+        "quiet": "{{time}} süredir yeni adım yok",
         "commandOutputPending": "Henüz çıktı yok.",
         "notNow": "Şimdi değil",
         "retry": "Yeniden dene",

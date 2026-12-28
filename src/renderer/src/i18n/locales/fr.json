@@ -24991,6 +24991,11 @@
         "staysDefault": "{{email}} reste le compte par défaut"
       },
       "workerDock": {
+        "remainingRange": "Reste en général {{low}}–{{high}}",
+        "remainingAbout": "Reste en général environ {{time}}",
+        "remainingLonger": "Plus long que la plupart des exécutions",
+        "remainingUnknown": "Pas encore d’estimation de durée",
+        "quiet": "Aucune nouvelle étape depuis {{time}}",
         "commandOutputPending": "Pas encore de sortie.",
         "notNow": "Pas maintenant",
         "retry": "Réessayer",

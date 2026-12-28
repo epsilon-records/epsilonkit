@@ -34,6 +34,11 @@ export const WorkerDockState = lazyZodSchema(() =>
     'coordinator'
   ])
 )
+/** The latest tool action seen: `at` is when it was first seen, so a long one can read as quiet. */
+export const WorkerDockStep = lazyZodSchema(() =>
+  z.object({ tool: z.string(), input: z.string().optional(), at: z.number() })
+)
+export type WorkerDockStep = z.infer<typeof WorkerDockStep>
 export const WorkerDockEntry = lazyZodSchema(() =>
   z.object({
     kind: z
@@ -54,6 +59,12 @@ export const WorkerDockEntry = lazyZodSchema(() =>
     progressNote: z.string().optional(),
     /** Epoch ms the note was written; absent from older hosts. */
     progressUpdatedAt: z.number().optional(),
+    /** Absent while no tool action was seen, and from older hosts. */
+    step: WorkerDockStep.optional(),
+    /** How long recent finished runs of the same model and kind took; absent from older hosts. */
+    comparableRunsMs: z.array(z.number()).optional(),
+    /** The worker's own session, whose dock lists the helpers it started; absent from older hosts. */
+    sessionId: z.string().optional(),
     settlement: z.string().nullable(),
     resultId: z.string().nullable(),
     stoppable: z.boolean(),

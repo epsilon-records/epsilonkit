@@ -54,7 +54,10 @@ const failed = worker(4, 'ORCA-21', 'Split the dock read model', 'failed', 8, {
   resultId: 'result:ctx_bot_4'
 })
 const rows = [
-  worker(1, 'ORCA-18', 'Fix streaming journal amplification', 'running', 12),
+  worker(1, 'ORCA-18', 'Fix streaming journal amplification', 'running', 12, {
+    step: { tool: 'Bash', input: 'pnpm test src/main/journal', at: minutes(11) },
+    comparableRunsMs: [3, 6, 9, 14, 17, 20, 24, 31, 38, 52].map((count) => count * 60_000)
+  }),
   worker(2, 'ORCA-19', 'Fix repeated worktree catalog scans', 'running', 9, {
     progressNote: 'Running renderer typecheck',
     progressUpdatedAt: minutes(1)

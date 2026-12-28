@@ -16,6 +16,10 @@ Press Ctrl+N with an empty draft. Use Tab to select a local Git worktree before 
 
 Tab and Shift+Tab cycle open chats. Enter sends one line, Ctrl+U clears a draft, and Page Up and Page Down scroll. Clear or send your draft before switching chats or refreshing the list with Ctrl+R. The selected chat refreshes after three seconds while working and ten seconds while idle. Esc exits.
 
+## Workers
+
+While the selected chat has workers, a panel above the message box shows each one's status, elapsed time, latest step and usual time left. The time left comes from recent finished runs of the same model (or the same agent, when no model is recorded); with too few it says there is no estimate yet. It refreshes every three seconds.
+
 ## Approvals
 
 Press Ctrl+P to inspect a pending one-time approval. Review the request, use the arrow keys to select a decision and press Enter to confirm. Esc goes back without answering. If the desktop already answered, refresh the chat. The TUI never retries a decision automatically.

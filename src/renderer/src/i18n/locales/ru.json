@@ -25967,6 +25967,11 @@
         "staysDefault": "По умолчанию остаётся {{email}}"
       },
       "workerDock": {
+        "remainingRange": "Обычно остаётся {{low}}–{{high}}",
+        "remainingAbout": "Обычно остаётся около {{time}}",
+        "remainingLonger": "Дольше большинства запусков",
+        "remainingUnknown": "Оценки времени пока нет",
+        "quiet": "Нет новых шагов: {{time}}",
         "commandOutputPending": "Вывода пока нет.",
         "notNow": "Не сейчас",
         "retry": "Повторить",

@@ -19,6 +19,7 @@ import { RuntimeClientError } from '../../runtime/connection/types'
 import { callOrchestrationMutation } from '../recovery/mutation-request'
 import { resolveOrchestrationTerminalHandle } from '../identity/terminal-identity'
 import { formatWorkerRelease, type WorkerReleaseReceipt } from './worker-output'
+import { watchWorkers } from './worker-watch-handler'
 import { formatWorkerListScope, resolveWorkerListRunScope } from './worker-list-run-scope'
 
 type WorkerApprovalAnswerView = {
@@ -152,6 +153,8 @@ export const ORCHESTRATION_WORKER_TERMINAL_HANDLERS: Record<string, CommandHandl
 
   'orchestration worker-keep-open': keepWorkerOpen,
   'orchestration worker-retain': keepWorkerOpen,
+
+  'orchestration worker-watch': watchWorkers,
 
   'orchestration worker-list': async ({ flags, client, cwd, json }) => {
     const terminalState = getOptionalStringFlag(flags, 'terminal-state')

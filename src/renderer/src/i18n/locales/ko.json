@@ -24033,6 +24033,11 @@
         "staysDefault": "{{email}} 계정이 기본으로 유지됩니다"
       },
       "workerDock": {
+        "remainingRange": "보통 {{low}}~{{high}} 남음",
+        "remainingAbout": "보통 약 {{time}} 남음",
+        "remainingLonger": "대부분의 실행보다 오래 걸림",
+        "remainingUnknown": "아직 예상 시간 없음",
+        "quiet": "{{time}} 동안 새 단계 없음",
         "commandOutputPending": "아직 출력이 없습니다.",
         "notNow": "나중에",
         "retry": "다시 시도",

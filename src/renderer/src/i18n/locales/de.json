@@ -25063,6 +25063,11 @@
         "staysDefault": "{{email}} bleibt der Standard"
       },
       "workerDock": {
+        "remainingRange": "Meist noch {{low}}–{{high}}",
+        "remainingAbout": "Meist noch etwa {{time}}",
+        "remainingLonger": "Länger als die meisten Läufe",
+        "remainingUnknown": "Noch keine Zeitschätzung",
+        "quiet": "Seit {{time}} kein neuer Schritt",
         "commandOutputPending": "Noch keine Ausgabe.",
         "notNow": "Nicht jetzt",
         "retry": "Erneut versuchen",

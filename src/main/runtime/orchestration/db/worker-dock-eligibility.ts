@@ -15,7 +15,8 @@ export const workerDockCurrentRowsSql = `SELECT ${WORKER_DOCK_FACT_COLUMNS} FROM
   WHERE source = ? AND state IN ('starting', 'ready', 'stopping')
   UNION ALL
   SELECT ${WORKER_DOCK_FACT_COLUMNS} FROM worker_dock_facts INDEXED BY worker_dock_source_state_time
-  WHERE source = ? AND state IN ('start_unknown', 'stop_unknown') AND changed_at > ?
+  WHERE source = ? AND state IN ('start_unknown', 'stop_unknown')
+    AND (changed_at > ? OR dispatch_id IN (SELECT value FROM json_each(?)))
   UNION ALL
   SELECT ${WORKER_DOCK_FACT_COLUMNS} FROM (
     SELECT ${WORKER_DOCK_FACT_COLUMNS} FROM worker_dock_facts f INDEXED BY worker_dock_source_state_time

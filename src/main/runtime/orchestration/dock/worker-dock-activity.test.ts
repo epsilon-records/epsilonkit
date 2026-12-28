@@ -103,3 +103,137 @@ describe('worker dock activity verdict', () => {
     expect(current.identities.map((row) => row.dispatchId)).toEqual([recent])
   })
 })
+
+describe('worker dock progress facts', () => {
+  function finished(
+    model: string | undefined,
+    seconds: number,
+    state = 'succeeded',
+    followUpOf?: string,
+    agent = 'claude'
+  ) {
+    const id = readyStructuredWorker(`structworker_${Math.random()}`, `session-${Math.random()}`)
+    const options = JSON.stringify({ launch: { effective: { agent, model } } })
+    db.db
+      .prepare(
+        "UPDATE worker_dispatches SET state = ?, start_options = ?, created_at = '2026-12-01 10:00:00' WHERE dispatch_id = ?"
+      )
+      .run(state, options, id)
+    db.db
+      .prepare(
+        "UPDATE dispatch_contexts SET completed_at = datetime('2026-12-01 10:00:00', ? || ' seconds'), follow_up_of_dispatch_id = ? WHERE id = ?"
+      )
+      .run(seconds, followUpOf ?? null, id)
+    return id
+  }
+
+  it('compares a worker only with finished runs of its own model and kind', () => {
+    const first = finished('model-a', 60)
+    finished('model-a', 120)
+    finished('model-b', 999)
+    finished('model-a', 888, 'failed')
+    finished('model-a', 777, 'succeeded', first)
+    const live = finished('model-a', 0, 'ready')
+    const row = readWorkerDock(db, { party, direction: 'around', currentOnly: true }).rows.find(
+      (entry) => entry.dispatchId === live
+    )
+    expect(row?.comparableRunsMs?.toSorted((a, b) => a - b)).toEqual([60_000, 120_000])
+  })
+
+  it('compares a worker with no known model only with such runs of the same agent', () => {
+    finished(undefined, 60, 'succeeded', undefined, 'opencode')
+    finished(undefined, 999)
+    finished('model-a', 888, 'succeeded', undefined, 'opencode')
+    const live = finished(undefined, 0, 'ready', undefined, 'opencode')
+    const row = readWorkerDock(db, { party, direction: 'around', currentOnly: true }).rows.find(
+      (entry) => entry.dispatchId === live
+    )
+    expect(row?.comparableRunsMs).toEqual([60_000])
+  })
+
+  it('keeps a worker whose start was never confirmed while its agent works, and only then', () => {
+    vi.useFakeTimers({ now: 1798300000000 })
+    const working = finished('model-a', 0, 'start_unknown')
+    const silent = finished('model-a', 0, 'start_unknown')
+    const bind = db.db.prepare(
+      'UPDATE dispatch_contexts SET assignee_handle = ?, process_incarnation = ? WHERE id = ?'
+    )
+    bind.run('structworker_busy', 'structured:busy', working)
+    bind.run('structworker_silent', 'structured:silent', silent)
+    db.db
+      .prepare('UPDATE worker_dock_facts SET changed_at = ? WHERE source = ?')
+      .run(1798300000000 - 3 * 60 * 60_000, source)
+    const pane = db.db
+      .prepare('SELECT assignee_pane_key AS pane FROM dispatch_contexts WHERE id = ?')
+      .get(working)?.pane
+    refreshWorkerDockActivity(db, party, {
+      readAgentStatusOfPanes: ([paneKey]) =>
+        paneKey === pane
+          ? [
+              {
+                paneKey,
+                state: 'working',
+                prompt: '',
+                connectionId: null,
+                receivedAt: 1798300000000,
+                stateStartedAt: 100
+              }
+            ]
+          : [],
+      readObservedAgentStatusPaneIdentityFn: (paneKey) =>
+        paneKey === pane
+          ? {
+              kind: 'observed',
+              dispatchId: working,
+              terminalHandle: 'structworker_busy',
+              processIncarnation: 'structured:busy'
+            }
+          : { kind: 'unobserved' },
+      getAgentStatusTerminalHandleForPaneKey: () => 'structworker_busy',
+      getTerminalProcessIncarnation: () => 'structured:busy'
+    })
+    const current = readWorkerDock(db, { party, direction: 'around', currentOnly: true })
+    expect(current.rows.map((row) => [row.dispatchId, row.state])).toEqual([[working, 'running']])
+  })
+
+  it('dates a step from when it began and keeps the running time beside it', () => {
+    vi.useFakeTimers({ now: 1798300000000 })
+    const id = readyStructuredWorker('structworker_step', 'session-step')
+    let tool = { toolName: 'Bash', toolInput: 'API_KEY=hunter2value pnpm test' }
+    const live: Parameters<typeof refreshWorkerDockActivity>[2] = {
+      ...runtime,
+      readAgentStatusOfPanes: ([paneKey]) => [
+        {
+          paneKey,
+          state: 'working',
+          prompt: '',
+          connectionId: null,
+          receivedAt: Date.now(),
+          stateStartedAt: 100,
+          ...tool
+        }
+      ],
+      readObservedAgentStatusPaneIdentityFn: () => ({
+        kind: 'observed',
+        dispatchId: id,
+        terminalHandle: 'structworker_step',
+        processIncarnation: 'structured:session-step'
+      }),
+      getAgentStatusTerminalHandleForPaneKey: () => 'structworker_step',
+      getTerminalProcessIncarnation: () => 'structured:session-step'
+    }
+    const read = () => {
+      refreshWorkerDockActivity(db, party, live)
+      return readWorkerDock(db, { party, direction: 'around' }).rows[0]
+    }
+    const step = { tool: 'Bash', input: 'API_KEY=*** pnpm test', at: 1798300000000 }
+    expect(read()).toMatchObject({ state: 'running', changedAt: 1798300000000, step })
+    vi.setSystemTime(1798300060000)
+    expect(read()).toMatchObject({ changedAt: 1798300000000, step })
+    tool = { toolName: 'Read', toolInput: 'src/a.ts' }
+    expect(read()).toMatchObject({
+      changedAt: 1798300000000,
+      step: { tool: 'Read', input: 'src/a.ts', at: 1798300060000 }
+    })
+  })
+})

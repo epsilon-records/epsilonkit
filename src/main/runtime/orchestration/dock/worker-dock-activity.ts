@@ -12,9 +12,13 @@ import {
 import { chatAssigneeSessionId } from '../workers/lifecycle/chat-assignee'
 import { chatPaneKey } from '../../../../shared/agent-session/view/structured-agent-session-projection'
 import { mintFleetAgentStatusEvidence } from '../../../../shared/orchestration/fleet/orchestration-fleet-agent-status-evidence'
-import type { WorkerDockEntry } from '../../../../shared/orchestration/dock/worker-dock'
+import type {
+  WorkerDockEntry,
+  WorkerDockStep
+} from '../../../../shared/orchestration/dock/worker-dock'
 import type { AgentStatusIpcPayload } from '../../../../shared/agent-status/contracts/agent-status-ipc-payload'
 import { agentBackgroundWait } from '../../../../shared/agent-status/lifecycle/agent-background-wait'
+import { dockStepSignature, latestDockStep, watchDockSteps } from './worker-dock-steps'
 import { sessionWorkerActivityBadge } from '../../../../shared/orchestration/workers/worker-activity-badge'
 
 export type WorkerDockActivity = {
@@ -23,6 +27,7 @@ export type WorkerDockActivity = {
   changedAt: number
   /** Clean idle eviction; still ages out of the dock like an unverified row. */
   exited?: true
+  step?: WorkerDockStep
 }
 type WorkerDockActivityStore = {
   revision: number
@@ -42,6 +47,16 @@ export function activityStore(db: OrchestrationDb): WorkerDockActivityStore {
     stores.set(db, store)
   }
   return store
+}
+
+/** Fresh agent status proves this worker runs, whatever its start record says. */
+export function provenLive(activity: WorkerDockActivity | undefined): boolean {
+  return (
+    activity !== undefined &&
+    !activity.exited &&
+    activity.state !== 'unavailable' &&
+    activity.state !== 'unexpected'
+  )
 }
 
 /** The source's ready workers' activity by dispatch, as last derived from agent status. */
@@ -106,32 +121,43 @@ export function workerDockActivitySource(
 ): { refresh: () => number | null; subscribe: (wake: () => void) => () => void } {
   const panes = new Set<string>()
   const seen = new Map<string, string>()
-  const signature = (pane: string) => paneSignature(paneStatuses(runtime, pane), Date.now())
+  const seenSteps = new Map<string, string>()
   return {
     refresh: () => {
       const expiresAt = refreshWorkerDockActivity(db, party, runtime, panes)
       for (const pane of seen.keys()) {
         if (!panes.has(pane)) {
           seen.delete(pane)
+          seenSteps.delete(pane)
         }
       }
       for (const pane of panes) {
-        seen.set(pane, signature(pane))
+        const rows = paneStatuses(runtime, pane)
+        seen.set(pane, paneSignature(rows, Date.now()))
+        seenSteps.set(pane, dockStepSignature(rows))
       }
       return expiresAt
     },
-    subscribe: (wake) =>
-      runtime.subscribeAgentStatusRowChanges((pane) => {
+    subscribe: (wake) => {
+      const steps = watchDockSteps(seenSteps, wake)
+      const unsubscribe = runtime.subscribeAgentStatusRowChanges((pane) => {
         if (!panes.has(pane)) {
           return
         }
-        const next = signature(pane)
-        if (seen.get(pane) === next) {
+        const rows = paneStatuses(runtime, pane)
+        const next = paneSignature(rows, Date.now())
+        if (seen.get(pane) !== next) {
+          seen.set(pane, next)
+          wake()
           return
         }
-        seen.set(pane, next)
-        wake()
+        steps.changed(pane, rows)
       })
+      return () => {
+        steps.close()
+        unsubscribe()
+      }
+    }
   }
 }
 
@@ -147,7 +173,9 @@ export function deriveActivity(
   candidates: readonly ActivityCandidate[],
   previous: ReadonlyMap<string, WorkerDockActivity> | undefined,
   panes: Set<string> | undefined,
-  now: number
+  now: number,
+  /** Other chats rows only count workers, so a step change there is no change. */
+  withSteps = false
 ): { next: Map<string, WorkerDockActivity>; changed: boolean; expiresAt: number | null } {
   let expiresAt: number | null = null
   // Only the panes these workers run in are read, never every pane's status.
@@ -235,10 +263,17 @@ export function deriveActivity(
       ? JSON.stringify([row.process_incarnation, status.stateStartedAt, state])
       : state
     const kept = previous?.get(id)
-    if (kept?.episode === episode) {
+    const step = withSteps && fresh ? latestDockStep(kept?.step, status, now) : kept?.step
+    if (kept?.episode === episode && kept.step === step) {
       next.set(id, kept)
     } else {
-      next.set(id, { episode, state, changedAt: now, ...(evictedIdle ? { exited: true } : {}) })
+      next.set(id, {
+        episode,
+        state,
+        changedAt: kept?.episode === episode ? kept.changedAt : now,
+        ...(evictedIdle ? { exited: true } : {}),
+        ...(step ? { step } : {})
+      })
       changed = true
     }
   }
@@ -269,7 +304,8 @@ export function refreshWorkerDockActivity(
     .prepare(
       `SELECT d.id, d.assignee_pane_key, d.assignee_handle, d.process_incarnation
     FROM worker_dock_facts f INDEXED BY worker_dock_source_state
-    JOIN dispatch_contexts d ON d.id = f.dispatch_id WHERE f.source = ? AND f.state = 'ready'`
+    JOIN dispatch_contexts d ON d.id = f.dispatch_id
+    WHERE f.source = ? AND f.state IN ('ready', 'start_unknown')`
     )
     .all(source)
   collectAssigneePanes(candidates, panes)
@@ -284,7 +320,8 @@ export function refreshWorkerDockActivity(
     candidates,
     store.bySource.get(source),
     panes,
-    Date.now()
+    Date.now(),
+    true
   )
   store.bySource.set(source, next)
   if (changed) {

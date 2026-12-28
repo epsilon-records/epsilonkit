@@ -23741,6 +23741,11 @@
         "staysDefault": "{{email}} が引き続き既定です"
       },
       "workerDock": {
+        "remainingRange": "通常は残り {{low}}～{{high}}",
+        "remainingAbout": "通常は残り約 {{time}}",
+        "remainingLonger": "ほとんどの実行より長くかかっています",
+        "remainingUnknown": "所要時間はまだ見積もれません",
+        "quiet": "{{time}}間、新しいステップなし",
         "commandOutputPending": "まだ出力はありません。",
         "notNow": "後で",
         "retry": "再試行",

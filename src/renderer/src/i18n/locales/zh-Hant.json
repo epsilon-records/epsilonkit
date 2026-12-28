@@ -25053,6 +25053,11 @@
         "staysDefault": "{{email}} 仍為預設"
       },
       "workerDock": {
+        "remainingRange": "通常還需 {{low}}–{{high}}",
+        "remainingAbout": "通常還需約 {{time}}",
+        "remainingLonger": "比大多數執行更久",
+        "remainingUnknown": "暫無時間估計",
+        "quiet": "已有 {{time}} 沒有新步驟",
         "commandOutputPending": "尚無輸出。",
         "notNow": "稍後再說",
         "retry": "重試",

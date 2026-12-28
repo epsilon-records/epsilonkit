@@ -83,6 +83,8 @@ orca orchestration send \
 Inspect / recover:
 
 ```bash
+# Live view of this chat's workers: elapsed time, latest step and usual time left (--once or --json for one read):
+orca orchestration worker-watch
 orca orchestration worker-show --dispatch <dispatchId>
 orca orchestration worker-read --dispatch <dispatchId> --limit 50
 orca orchestration worker-stop --dispatch <dispatchId>

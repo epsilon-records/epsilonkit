@@ -23554,6 +23554,11 @@
         "staysDefault": "{{email}} 仍为默认账户"
       },
       "workerDock": {
+        "remainingRange": "通常还需 {{low}}–{{high}}",
+        "remainingAbout": "通常还需约 {{time}}",
+        "remainingLonger": "比大多数运行更久",
+        "remainingUnknown": "暂无时间估计",
+        "quiet": "已有 {{time}} 没有新步骤",
         "commandOutputPending": "暂无输出。",
         "notNow": "暂不",
         "retry": "重试",

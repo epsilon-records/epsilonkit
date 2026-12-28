@@ -196,9 +196,17 @@ pub fn draw(f: &mut Frame, a: &App) {
         );
     }
     let inner = main.inner(Margin::new(3, 0));
-    let [topic, history, status, input, _pad] = Layout::vertical([
+    let workers = if matches!(a.mode, Mode::Chat) {
+        workers::lines(&a.workers, dim)
+    } else {
+        Vec::new()
+    };
+    // The conversation keeps at least half the space; workers past the panel are cut.
+    let panel = (workers.len() as u16).min(inner.height.saturating_sub(10) / 2);
+    let [topic, history, crew, status, input, _pad] = Layout::vertical([
         Constraint::Length(3),
         Constraint::Min(1),
+        Constraint::Length(panel),
         Constraint::Length(1),
         Constraint::Length(5),
         Constraint::Length(1),
@@ -272,6 +280,7 @@ pub fn draw(f: &mut Frame, a: &App) {
     } else {
         f.render_widget(transcript.scroll((offset, 0)), history);
     }
+    f.render_widget(Paragraph::new(workers), crew);
     f.render_widget(Line::from(a.notice.as_str()).fg(dim), status);
     let hint = if a.draft.is_empty() {
         if matches!(a.mode, Mode::New { .. }) {

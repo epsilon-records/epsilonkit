@@ -4,6 +4,7 @@ export { acknowledgeWorkerDock } from './worker-dock-acknowledgment'
 export { readWorkerDockResult } from './worker-dock-result'
 import { readWorkerDockSnapshot } from './worker-dock-read-snapshot'
 import { epoch, launchOptions } from './worker-dock-row-values'
+import { workerDockProgressFields } from './worker-dock-progress-fields'
 import {
   workerLaunchModel,
   workerStartOptionsAgentValue
@@ -25,7 +26,11 @@ import {
   readProviderFailureRows
 } from './worker-dock-provider-failures'
 import { workerDockCurrentRowsSql, workerDockEligibleSql } from '../db/worker-dock-eligibility'
-import { readWorkerDockActivity, workerDockActivityRevision } from './worker-dock-activity'
+import {
+  provenLive,
+  readWorkerDockActivity,
+  workerDockActivityRevision
+} from './worker-dock-activity'
 import {
   readWorkerDockElsewhere,
   workerDockElsewhereReadyCandidates,
@@ -131,6 +136,8 @@ function readWorkerDockOnce(
     const activity = readWorkerDockActivity(db, source)
     const current = request.currentOnly === true
     const now = Date.now()
+    // A busy host can miss a start it made: such a worker stays listed while its agent is seen working.
+    const provenIds = [...(activity ?? [])].flatMap(([id, seen]) => (provenLive(seen) ? [id] : []))
     const candidates = current
       ? `(${workerDockCurrentRowsSql}) f`
       : `worker_dock_facts f INDEXED BY worker_dock_eligible WHERE ${workerDockEligibleSql}`
@@ -155,19 +162,29 @@ function readWorkerDockOnce(
       f.state AS lifecycleState FROM ${candidates}`)
       .all(
         ...(current
-          ? [source, source, now - WORKER_DOCK_UNKNOWN_MS, source, now - WORKER_DOCK_FAILURE_MS]
+          ? [
+              source,
+              source,
+              now - WORKER_DOCK_UNKNOWN_MS,
+              JSON.stringify(provenIds),
+              source,
+              now - WORKER_DOCK_FAILURE_MS
+            ]
           : [source])
       )
       .flatMap((row) => {
         const identity = Metadata.parse(row)
         const ready = row.lifecycleState === 'ready'
-        const live = ready ? activity?.get(identity.dispatchId) : undefined
+        const seen = activity?.get(identity.dispatchId)
+        const live =
+          ready || (row.lifecycleState === 'start_unknown' && provenLive(seen)) ? seen : undefined
         if (current) {
           // An exited worker's dispatch is still open, so it ages out like an unverifiable one.
           const unverified = ready && workerDockReadyUnverified(activity, live)
           const window = unverified
             ? WORKER_DOCK_UNVERIFIED_READY_MS
-            : row.lifecycleState === 'start_unknown' || row.lifecycleState === 'stop_unknown'
+            : !live &&
+                (row.lifecycleState === 'start_unknown' || row.lifecycleState === 'stop_unknown')
               ? WORKER_DOCK_UNKNOWN_MS
               : identity.state === 'failed' || identity.state === 'unexpected'
                 ? WORKER_DOCK_FAILURE_MS
@@ -202,7 +219,8 @@ function readWorkerDockOnce(
     const details = new Map(
       workers.length
         ? db.db
-            .prepare(`SELECT f.dispatch_id, f.source, f.changed_at, f.report_id, f.reason,
+            .prepare(`SELECT f.dispatch_id, f.source, f.changed_at, f.report_id, f.reason, f.model,
+      d.follow_up_of_dispatch_id IS NOT NULL AS follow_up, d.assignee_orca_session_id,
       w.start_options, w.created_at, w.last_error, w.state,
       EXISTS(SELECT 1 FROM federated_dispatches remote WHERE remote.dispatch_id = f.dispatch_id) AS remote, d.last_failure, d.progress_note, d.progress_updated_at, COALESCE(t.task_title, t.spec) AS title, t.display_name
       FROM json_each(?) selected CROSS JOIN worker_dock_facts f ON f.dispatch_id = selected.value
@@ -219,7 +237,10 @@ function readWorkerDockOnce(
       }
       const launch = launchOptions(row.start_options)
       const agent = workerStartOptionsAgentValue(launch)
-      const active = row.state === 'starting' || row.state === 'ready'
+      const active =
+        row.state === 'starting' ||
+        row.state === 'ready' ||
+        (row.state === 'start_unknown' && identity.state !== 'unavailable')
       return WorkerDockEntry.parse({
         ...identity,
         source,
@@ -230,11 +251,11 @@ function readWorkerDockOnce(
         changedAt: identity.changedAt,
         startedAt: epoch(row.created_at),
         reason: row.reason ?? null,
-        ...(active && typeof row.progress_note === 'string' && row.progress_note
-          ? {
-              progressNote: row.progress_note,
-              progressUpdatedAt: epoch(row.progress_updated_at) ?? undefined
-            }
+        ...(active
+          ? workerDockProgressFields(db, row, agent, activity?.get(identity.dispatchId))
+          : {}),
+        ...(typeof row.assignee_orca_session_id === 'string'
+          ? { sessionId: row.assignee_orca_session_id }
           : {}),
         resultId: row.report_id ?? null,
         stoppable: row.state === 'ready' || row.state === 'start_unknown',

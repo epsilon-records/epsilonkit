@@ -129,6 +129,12 @@ function formatCommandFlagHelp(flag: string, commandPath: string[]): string {
   if (command === 'orchestration worker-read' && flag === 'cursor') {
     return '--cursor <cursor>      Opaque cursor returned by a previous worker-read page'
   }
+  if (command === 'orchestration worker-watch' && flag === 'session') {
+    return '--session <id>         Chat whose workers to watch (default: the chat this runs in)'
+  }
+  if (command === 'orchestration worker-watch' && flag === 'once') {
+    return '--once                 Print the current state and exit'
+  }
   if (command === 'orchestration worker-list' && flag === 'cursor') {
     return '--cursor <cursor>      Opaque page cursor copied from nextCursor'
   }

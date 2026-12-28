@@ -202,5 +202,18 @@ export const ORCHESTRATION_WORKER_COMMAND_SPECS: CommandSpec[] = [
       'Without --run the list is scoped to the Run bound to the calling terminal, and to every Run when there is no binding; the receipt reports which in scope.source (flag, bound, or all).',
       "--on <server> lists that paired server's own workers for your Run there (or all of them without a Run), paged with its own cursor."
     ]
+  },
+  {
+    path: ['orchestration', 'worker-watch'],
+    summary: 'Watch the workers a chat started: elapsed time, latest step and usual time left',
+    usage: 'orca orchestration worker-watch [--session <orca_session_id>] [--once] [--json]',
+    allowedFlags: [...GLOBAL_FLAGS, 'session', 'once'],
+    booleanFlags: ['once'],
+    notes: [
+      'Redraws every second in a terminal until Ctrl+C. With --once, --json or no terminal it prints the current state once.',
+      'Without --session it shows the workers of the chat it runs in. Helpers those workers started are nested under them.',
+      'Time left is the 10th to 90th percentile of what was left in up to 40 recent finished runs of the same model (or the same agent, when no model is recorded) that lasted at least this long. With too few runs it says there is no estimate yet.',
+      "The step is the worker's own progress note or its latest tool action, whichever is newer. Its reasoning is never included."
+    ]
   }
 ]

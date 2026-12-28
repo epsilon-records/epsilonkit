@@ -25281,6 +25281,11 @@
         "staysDefault": "{{email}} stays the default"
       },
       "workerDock": {
+        "remainingRange": "Usually {{low}}–{{high}} left",
+        "remainingAbout": "Usually about {{time}} left",
+        "remainingLonger": "Longer than most runs",
+        "remainingUnknown": "No time estimate yet",
+        "quiet": "No new step for {{time}}",
         "commandOutputPending": "No output yet.",
         "copyCommand": "Copy command",
         "notNow": "Not now",

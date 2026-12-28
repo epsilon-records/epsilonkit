@@ -24335,6 +24335,11 @@
         "staysDefault": "{{email}} sigue como predeterminada"
       },
       "workerDock": {
+        "remainingRange": "Normalmente quedan {{low}}–{{high}}",
+        "remainingAbout": "Normalmente quedan unos {{time}}",
+        "remainingLonger": "Más largo que la mayoría de las ejecuciones",
+        "remainingUnknown": "Aún no hay estimación de tiempo",
+        "quiet": "Sin pasos nuevos desde hace {{time}}",
         "commandOutputPending": "Aún no hay salida.",
         "notNow": "Ahora no",
         "retry": "Reintentar",

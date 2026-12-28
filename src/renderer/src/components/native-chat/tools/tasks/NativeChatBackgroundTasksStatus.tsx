@@ -12,6 +12,7 @@ import {
   agentChildRowName,
   agentChildRowDetailText
 } from '@/components/agent/status/agent-child-row-text'
+import { workerDockStep } from '../../../../../../shared/orchestration/dock/worker-dock-progress'
 import { compareWorkerDockEntries } from '../../../../../../shared/orchestration/dock/worker-dock'
 import { backgroundTaskRowStopId } from '../../../../../../shared/agent-status/presentation/background-tasks/background-task-roster'
 import { structuredSessionBackgroundTaskGroups } from './background-task-roster'
@@ -169,6 +170,11 @@ export function NativeChatBackgroundTasksStatus(liveProps: {
             state,
             changedAt: view?.settledAt ?? row.firstObservedAt ?? null,
             startedAt: row.firstObservedAt || null,
+            step: workerDockStep(
+              view?.operation?.toolName,
+              view?.operation?.input,
+              view?.observedAt ?? 0
+            ),
             reason:
               state === 'failed' || state === 'unexpected' ? (view?.lastMessage ?? null) : null,
             settlement: null,

@@ -11,6 +11,8 @@ import { WorkerDockRowAction } from './WorkerDockRowAction'
 import { WorkerDockRowDetail } from './WorkerDockRowDetail'
 import type { WorkerDockExpandedDetail } from './worker-dock-open'
 import { WorkerDockGlyph } from './WorkerDockGlyph'
+import { WorkerDockElapsed, WorkerDockTimeLeft } from './WorkerDockProgress'
+import { workerProgressSummary } from '../../../../../../../shared/orchestration/dock/worker-dock-progress'
 import { workerDockGlyph } from './worker-dock-card-order'
 import { useNowSnapshot } from '@/lib/window-activity/use-now'
 import { formatUiShortTimeAgo } from '@/i18n/short-time-ago'
@@ -134,7 +136,9 @@ export const WorkerDockRow = memo(function WorkerDockRow({
       ? row.progressNote
       : ''
   const progressAge = useProgressNoteAge(row?.progressUpdatedAt)
-  const progress = progressNote ? `${progressNote} ${progressAge}` : ''
+  const running = row?.state === 'running' && !row.retired
+  const summary = running ? workerProgressSummary(row) : progressNote
+  const progress = summary && summary === progressNote ? `${progressNote} ${progressAge}` : summary
   const label = [
     mixed && row ? workerDockKindLabel(t, row.kind) : '',
     row ? workerDockSpokenTitle(row.kind, title) : title,
@@ -146,8 +150,16 @@ export const WorkerDockRow = memo(function WorkerDockRow({
     .filter(Boolean)
     .join(' · ')
   // Line 2 only when it says something the icon and title do not: a state other than plain running,
-  // else its note (the label above also says when the note was written).
-  const detail = row && row.state !== 'running' ? state : progressNote
+  // else its note or latest tool action (the label above also says when a note was written).
+  const detail = row && row.state !== 'running' ? state : summary
+  const live =
+    row !== undefined &&
+    !row.retired &&
+    (row.kind === 'worker' || row.kind === 'agent') &&
+    row.state !== 'failed' &&
+    row.state !== 'unexpected' &&
+    row.state !== 'idle'
+  const estimated = live && (row.state === 'running' || row.state === 'starting')
   return (
     <div
       data-worker-dock-row={rowId}
@@ -167,7 +179,7 @@ export const WorkerDockRow = memo(function WorkerDockRow({
           aria-expanded={expandedDetail ? true : wasExpanded ? false : undefined}
           aria-controls={expandedDetail ? detailId : undefined}
           className={cn(
-            expandedDetail ? 'pb-1 pt-2' : detail ? 'py-2' : 'py-1.5',
+            expandedDetail ? 'pb-1 pt-2' : detail || estimated ? 'py-2' : 'py-1.5',
             'after:absolute after:inset-0 after:rounded-md focus-visible:ring-0 focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring'
           )}
           onClick={(event) => {
@@ -204,7 +216,11 @@ export const WorkerDockRow = memo(function WorkerDockRow({
             </span>
           }
           meta={
-            row && row.changedAt !== null ? <Age at={row.changedAt} visible={visible} /> : undefined
+            live && row.startedAt !== null ? (
+              <WorkerDockElapsed row={row} visible={visible} />
+            ) : row && row.changedAt !== null ? (
+              <Age at={row.changedAt} visible={visible} />
+            ) : undefined
           }
           // Hidden while Stop or Clear shows over it, so a wide age never peeks out beside the action.
           metaClassName={
@@ -213,13 +229,18 @@ export const WorkerDockRow = memo(function WorkerDockRow({
               : 'group-[:hover:has([data-worker-dock-action])]/worker:invisible group-[:focus-within:has([data-worker-dock-action])]/worker:invisible [@media(pointer:coarse)]:group-has-[[data-worker-dock-action]]/worker:invisible'
           }
           detail={
-            detail ? (
-              <span
-                data-worker-dock-detail=""
-                className="block truncate text-2xs text-muted-foreground"
-              >
-                {detail}
-              </span>
+            detail || estimated ? (
+              <>
+                {detail ? (
+                  <span
+                    data-worker-dock-detail=""
+                    className="block truncate text-2xs text-muted-foreground"
+                  >
+                    {detail}
+                  </span>
+                ) : null}
+                {estimated ? <WorkerDockTimeLeft row={row} visible={visible} /> : null}
+              </>
             ) : undefined
           }
         />
@@ -232,7 +253,7 @@ export const WorkerDockRow = memo(function WorkerDockRow({
             // Empty (no action applies), it draws nothing, so it never covers the age.
             'pointer-events-none absolute right-1.5 flex items-center gap-1 rounded-[4px] bg-accent pl-1 [&:not(:has(button,svg))]:hidden',
             // Centered on a one-line row, so a touch-sized action stays inside it.
-            detail ? 'top-1.5' : 'top-1/2 -translate-y-1/2',
+            detail || estimated ? 'top-1.5' : 'top-1/2 -translate-y-1/2',
             pending
               ? 'opacity-100 [&>*]:pointer-events-auto'
               : // Takes presses whenever it shows. Hover is not gated on (hover: hover): Linux can report

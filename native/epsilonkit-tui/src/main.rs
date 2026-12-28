@@ -9,6 +9,7 @@ use std::{io, process::Command, sync::mpsc, thread, time::Duration};
 
 mod actions;
 mod view;
+mod workers;
 use actions::Mode;
 type Reply = Result<Value, String>;
 fn cli(args: Vec<String>) -> Reply {
@@ -56,6 +57,7 @@ struct App {
     scroll: u16,
     pending: Option<(String, mpsc::Receiver<Reply>)>,
     reload: Option<std::time::Instant>,
+    workers: workers::Workers,
 }
 impl App {
     fn request(&mut self, op: &str) {
@@ -133,6 +135,7 @@ impl App {
         }
     }
     fn tick(&mut self) {
+        self.tick_workers();
         if self.reload.is_some_and(|t| t <= std::time::Instant::now()) {
             self.request("read")
         }
@@ -273,6 +276,7 @@ fn preview() -> App {
             json!({"kind":"tool","text":"pnpm test   ·   27 passed   ·   0 failed"}),
             json!({"role":"assistant","text":"Both fixes are in. New profiles open on chat. After a restart, the conversation is back and the terminal keeps its history."}),
         ],
+        workers: workers::sample(),
         ..App::default()
     }
 }
