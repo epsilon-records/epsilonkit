@@ -15,7 +15,7 @@ const DISPLAY_NAME_MAX = 80
 // Slack takes about one apps.manifest.update a minute from a configuration token.
 const UPDATE_GAP_MS = 61_000
 const MAX_RATE_LIMIT_WAITS = 3
-const TOKEN_ERRORS = new Set([
+export const TOKEN_ERRORS = new Set([
   'account_inactive',
   'invalid_auth',
   'not_authed',
@@ -97,16 +97,19 @@ export function readBots(statePath) {
   }
 }
 
-export function slackClient(token, { fetch = globalThis.fetch, wait = sleep, log } = {}) {
+/** `form` is for the token methods, which take no JSON and need no bearer token. */
+export function slackClient(token, { fetch = globalThis.fetch, wait = sleep, log, form } = {}) {
   return async (method, body) => {
     for (let waits = 0; ; waits++) {
       const response = await fetch(`https://slack.com/api/${method}`, {
         method: 'POST',
-        headers: {
-          Authorization: `Bearer ${token}`,
-          'Content-Type': 'application/json; charset=utf-8'
-        },
-        body: JSON.stringify(body),
+        headers: form
+          ? { 'Content-Type': 'application/x-www-form-urlencoded' }
+          : {
+              Authorization: `Bearer ${token}`,
+              'Content-Type': 'application/json; charset=utf-8'
+            },
+        body: form ? new URLSearchParams(body).toString() : JSON.stringify(body),
         redirect: 'error',
         signal: AbortSignal.timeout(30_000)
       })
@@ -157,9 +160,17 @@ export function withNames(manifest, { app, display }) {
 const shown = (text) => stripVTControlCharacters(String(text ?? '(none)')).replace(/\p{Cc}/gu, '')
 const describe = ({ app, display }) => `app "${shown(app)}", display "${shown(display)}"`
 
-/** Previews, or with `apply` makes, each target's name change. Returns counts; one bad app never stops
- *  the rest, a bad token does. */
-export async function changeNames({ targets, call, apply, backupDir, log, wait = sleep }) {
+/** Previews, or with `apply` makes, each target's name change. Returns counts, and tells `onResult`
+ *  each app that ended right or failed; one bad app never stops the rest, a bad token does. */
+export async function changeNames({
+  targets,
+  call,
+  apply,
+  backupDir,
+  log,
+  onResult,
+  wait = sleep
+}) {
   const counts = { right: 0, changed: 0, wouldChange: 0, failed: 0 }
   let updatedBefore = false
   for (const target of targets) {
@@ -170,6 +181,7 @@ export async function changeNames({ targets, call, apply, backupDir, log, wait =
       if (isDeepStrictEqual(next, manifest)) {
         counts.right++
         log(`${target.label}: already right`)
+        onResult?.(target, true)
         continue
       }
       log(`${target.label}: ${describe(old)} -> ${describe(target.names)}`)
@@ -196,6 +208,7 @@ export async function changeNames({ targets, call, apply, backupDir, log, wait =
         throw new Error('Slack accepted the change, but its manifest is not exactly what was sent')
       }
       counts.changed++
+      onResult?.(target, true)
       log(
         `  Changed and checked.${answer.permissions_updated ? ' Slack says to reinstall it.' : ''}`
       )
@@ -204,11 +217,21 @@ export async function changeNames({ targets, call, apply, backupDir, log, wait =
         throw error
       }
       counts.failed++
+      onResult?.(target, false)
       log(`${target.label}: FAILED, ${shown(error.message)}`)
     }
   }
   return counts
 }
+
+export const botTarget = (bot) => ({
+  appId: bot.appId,
+  label: bot.name,
+  names: { app: bot.name, display: bot.name }
+})
+
+export const defaultStatePath = () =>
+  join(homedir(), '.config/orca/profiles/local-default/profile-state.db')
 
 export function restoreTarget(file) {
   const { appId, label, manifest } = JSON.parse(readFileSync(file, 'utf8'))
@@ -218,7 +241,7 @@ export function restoreTarget(file) {
   return { appId, label, names: namesOf(manifest) }
 }
 
-function askHidden(question) {
+export function askHidden(question) {
   const { stdin, stderr } = process
   if (!stdin.isTTY) {
     throw new Error('Run this in a terminal: the token is typed at a prompt, never piped or passed')
@@ -268,15 +291,10 @@ async function main() {
     console.log(USAGE)
     return
   }
-  const state =
-    values.state ?? join(homedir(), '.config/orca/profiles/local-default/profile-state.db')
+  const state = values.state ?? defaultStatePath()
   const targets = values.restore
     ? [restoreTarget(values.restore)]
-    : slackBots(readBots(state), values).map((bot) => ({
-        appId: bot.appId,
-        label: bot.name,
-        names: { app: bot.name, display: bot.name }
-      }))
+    : slackBots(readBots(state), values).map(botTarget)
   console.log(`${targets.length} Slack app${targets.length === 1 ? '' : 's'} to check.`)
   const token = checkToken(await askHidden('Slack configuration access token (hidden): '))
   const stamp = new Date().toISOString().replace(/[:.]/g, '-')

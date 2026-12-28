@@ -1,7 +1,9 @@
 use super::*;
 use serde::{Deserialize, Serialize};
 use std::fs::{self, File, OpenOptions};
+#[cfg(unix)]
 use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt, PermissionsExt};
+use std::path::Path;
 
 #[derive(Serialize, Deserialize, Default, Clone, PartialEq, Debug)]
 pub struct State {
@@ -70,29 +72,69 @@ impl State {
         Ok(())
     }
 }
-pub fn root() -> Result<PathBuf> {
-    let p = env::var_os("EPSILONKIT_STATE")
-        .map(PathBuf::from)
-        .unwrap_or(
-            PathBuf::from(env::var("HOME")?).join("Library/Application Support/EpsilonKit Dogfood"),
-        );
-    ensure(p.is_absolute(), "State path must be absolute")?;
+#[cfg(unix)]
+fn default_root() -> Result<PathBuf> {
+    Ok(PathBuf::from(env::var("HOME")?).join("Library/Application Support/EpsilonKit Dogfood"))
+}
+#[cfg(windows)]
+fn default_root() -> Result<PathBuf> {
+    Ok(PathBuf::from(env::var("LOCALAPPDATA")?).join("EpsilonKit Dogfood"))
+}
+#[cfg(unix)]
+fn create_private_dir(p: &Path) -> Result<()> {
     fs::DirBuilder::new()
         .recursive(true)
         .mode(0o700)
-        .create(&p)?;
+        .create(p)?;
     let meta = p.symlink_metadata()?;
     ensure(
         meta.is_dir() && meta.permissions().mode() & 0o077 == 0,
         "Private state directory required",
-    )?;
+    )
+}
+// Windows has no mode bits: privacy comes from the user-only ACL LOCALAPPDATA passes down, so
+// anything outside the user's own profile is refused.
+#[cfg(windows)]
+fn create_private_dir(p: &Path) -> Result<()> {
+    fs::create_dir_all(p)?;
+    let profile = fs::canonicalize(env::var("LOCALAPPDATA")?)?;
+    ensure(
+        p.symlink_metadata()?.is_dir() && fs::canonicalize(p)?.starts_with(profile),
+        "Private state directory required",
+    )
+}
+#[cfg(unix)]
+fn private_file() -> OpenOptions {
+    let mut options = OpenOptions::new();
+    options.mode(0o600);
+    options
+}
+#[cfg(windows)]
+fn private_file() -> OpenOptions {
+    OpenOptions::new()
+}
+// Makes the rename durable. Windows cannot open a directory as a file, and NTFS journals renames.
+#[cfg(unix)]
+fn sync_dir(dir: &Path) -> Result<()> {
+    Ok(File::open(dir)?.sync_all()?)
+}
+#[cfg(windows)]
+fn sync_dir(_dir: &Path) -> Result<()> {
+    Ok(())
+}
+pub fn root() -> Result<PathBuf> {
+    let p = match env::var_os("EPSILONKIT_STATE") {
+        Some(state) => PathBuf::from(state),
+        None => default_root()?,
+    };
+    ensure(p.is_absolute(), "State path must be absolute")?;
+    create_private_dir(&p)?;
     Ok(p)
 }
 pub fn lock(name: &str) -> Result<File> {
-    Ok(OpenOptions::new()
+    Ok(private_file()
         .create(true)
         .truncate(false)
-        .mode(0o600)
         .read(true)
         .write(true)
         .open(root()?.join(name))?)
@@ -111,15 +153,12 @@ pub fn transact<T>(f: impl FnOnce(&mut State) -> Result<T>) -> Result<T> {
     let result = f(&mut state)?;
     if state != original {
         let tmp = dir.join(unique());
-        let mut file = OpenOptions::new()
-            .write(true)
-            .create_new(true)
-            .mode(0o600)
-            .open(&tmp)?;
+        let mut file = private_file().write(true).create_new(true).open(&tmp)?;
         serde_json::to_writer(&mut file, &state)?;
         file.sync_all()?;
+        drop(file);
         fs::rename(tmp, path)?;
-        File::open(dir)?.sync_all()?;
+        sync_dir(&dir)?;
     }
     Ok(result)
 }
